@@ -66,3 +66,8 @@
 {"id":"c66","kind":"diagnose","text":"HDSR 罗茨鼓风机电机反转","expect":"blower-hdsr-motor-reverse"}
 {"id":"c67","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机电机过热","expect":"blower-hdsr-motor-overheat"}
 {"id":"c68","kind":"diagnose","text":"HDSR 罗茨鼓风机电机转速过低","expect":"blower-hdsr-motor-low-speed"}
+{"id":"c69","kind":"diagnose","text":"Flygt 3153 不能启动","expect":"pump-flygt-3153-no-start"}
+{"id":"c70","kind":"diagnose","text":"飞力 3153 液位到了还不停","expect":"pump-flygt-3153-wont-stop"}
+{"id":"c71","kind":"diagnose","text":"Flygt 3153 频繁启停","expect":"pump-flygt-3153-rapid-cycle"}
+{"id":"c72","kind":"diagnose","text":"Flygt 3153 电机保护跳闸","expect":"pump-flygt-3153-trip"}
+{"id":"c73","kind":"diagnose","text":"飞力 3153 不出水","expect":"pump-flygt-3153-low-flow"}

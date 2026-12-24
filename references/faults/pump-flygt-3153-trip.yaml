@@ -1,0 +1,194 @@
+# 现象：泵运行但电机保护动作（7.4 Die Pumpe läuft, aber der Motorschutz löst aus）
+# 知识源：Flygt 3153 Montage-, Betriebs- und Wartungshandbuch 895519_13.0，7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus（references/manuals/flygt-3153.md，德文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3153-trip
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3153 系列
+  models: ["Flygt 3153 系列（手册 895519_13.0；3153.350/.390 为 Hard-Iron™ Chopper 切割型，具体型号按铭牌）"]
+title: 泵运行但电机保护动作
+phenomenon:
+  - Flygt 3153 运行后跳闸
+  - Flygt 3153 电机保护跳闸
+  - 飞力 3153 热保护跳闸
+  - 3153 热保护跳闸
+  - 热保护跳闸
+  - 飞力 3153 过载跳闸
+  - 3153 泵运行一会儿跳闸
+  - 3153 切割泵过载
+  - 潜污泵电机保护动作
+  - 切割泵跳闸
+  - 泵跳闸
+  - 电机保护跳闸
+  - 运行后跳闸
+  - 运行一会儿跳闸
+  - 过载跳闸
+  - 运行后热保护跳
+  - 电流大跳闸
+triage:
+  - id: q1
+    ask: 先核对电机保护整定值：是不是按铭牌（如适用还有电缆图）设得太低？
+    why: 7.4 节第一条原因是电机保护整定值太低，看整定值就能判断
+    options:
+      - key: a
+        text: 是，整定值设得太低
+        conclude: [c1]
+      - key: b
+        text: 不是，按铭牌设置正确
+        then: q2
+      - key: c
+        text: 没核对过整定值
+        then: q2
+  - id: q2
+    ask: 断电挂牌后用手盘叶轮：叶轮能不能轻松转动？
+    why: 7.4 节列了用手盘叶轮很困难，盘车就能确认
+    options:
+      - key: a
+        text: 盘不动或很费力
+        conclude: [c2]
+      - key: b
+        text: 能轻松转动
+        then: q3
+  - id: q3
+    ask: 请电工查三相进线：驱动单元三相是不是都收到正确电压（保险丝是否熔断、是否缺相）？
+    why: 7.4 节列了驱动单元三相没有都得到正确电压
+    options:
+      - key: a
+        text: 缺相或三相电压不正确，或保险丝熔断
+        conclude: [c3]
+      - key: b
+        text: 三相电压正常，保险丝完好
+        then: q4
+  - id: q4
+    ask: 看运行电流表：三相电流是不是不一致，或比正常高？
+    why: 7.4 节列了相电流不一致或过高
+    options:
+      - key: a
+        text: 是，三相电流不一致或过高
+        conclude: [c4]
+      - key: b
+        text: 不是，三相电流平衡且正常
+        then: q5
+      - key: c
+        text: 没测或说不清
+        then: q5
+  - id: q5
+    ask: 请电工用 1000 V DC 兆欧表测定子绝缘：相间及相对地绝缘是不是 > 5 MΩ？
+    why: 7.4 节列了定子相间/对地绝缘损坏，并给出 > 5 MΩ 的判据
+    options:
+      - key: a
+        text: 不是，绝缘不大于 5 MΩ
+        conclude: [c5]
+      - key: b
+        text: 是，绝缘大于 5 MΩ
+        then: q6
+      - key: c
+        text: 没测或说不清
+        then: q6
+  - id: q6
+    ask: 核对输送介质密度：是不是超过 1100 kg/m³？
+    why: 7.4 节列了输送介质密度过高，并给出最大密度 1100 kg/m³
+    options:
+      - key: a
+        text: 是，密度超过 1100 kg/m³
+        conclude: [c6]
+      - key: b
+        text: 不是，密度未超过 1100 kg/m³
+        then: q7
+  - id: q7
+    ask: 检查过载保护装置本身：有没有损坏或误动作？
+    why: 7.4 节列了过载保护装置故障
+    options:
+      - key: a
+        text: 有，过载保护装置故障
+        conclude: [c7]
+      - key: b
+        text: 没有，过载保护正常
+        other: 7.4 节列的七类原因（电机保护整定太低、叶轮难盘动、三相未得到正确电压、相电流不一致或过高、定子绝缘损坏、介质密度过高、过载保护装置故障）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 电机保护整定值设得太低。
+    prior: high
+    confirm: 核对电机保护整定值，低于铭牌（或电缆图）要求
+    fix: 按铭牌（如适用，并按电缆图）设置电机保护开关。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Der Motorschutz ist zu niedrig eingestellt."
+  - id: c2
+    cause: 用手盘叶轮很困难。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动或很费力，可能被杂物缠绕
+    fix: 清理叶轮，清理集水井，检查叶轮是否调整正确。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Das Laufrad lässt sich mit der Hand nur schwer drehen."
+  - id: c3
+    cause: 驱动单元三相没有都得到正确电压。
+    prior: high
+    confirm: 电工测三相进线，缺相或电压不正确，或保险丝熔断
+    fix: 检查保险丝，更换已动作的保险丝；保险丝完好时通知持证电工。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Die Antriebseinheit erhält nicht auf allen drei Phasen die korrekte Spannung."
+  - id: c4
+    cause: 相电流不一致或过高。
+    prior: medium
+    confirm: 运行电流表显示三相电流不平衡，或相电流高于正常值
+    fix: 联系当地 Xylem 服务车间。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Die Phasenströme sind unterschiedlich oder zu hoch."
+  - id: c5
+    cause: 定子相间和对地绝缘损坏。
+    prior: medium
+    confirm: 用 1000 V DC 兆欧表测定子相间及相对地绝缘，结果不大于 5 MΩ
+    fix: 用 1000 V DC 兆欧表确认绝缘 > 5 MΩ；低于此值联系当地 Xylem 服务车间。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Die Isolierung zwischen den Phasen und der Masse im Stator ist defekt."
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Überprüfen Sie mit einem Isolationsmessgerät mit 1000 VDC, ob der Widerstand zwischen den Phasen und zwischen einer beliebigen Phase und der Masse > 5 MΩ ist."
+  - id: c6
+    cause: 输送介质密度过高。
+    prior: medium
+    confirm: 核对介质密度，超过最大允许值 1100 kg/m³
+    fix: 确认最大密度为 1100 kg/m³；更换叶轮、改用更合适的泵，或联系当地 Xylem 服务车间。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Die Dichte des Fördermediums ist zu hoch."
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Stellen Sie sicher, dass die maximale Dichte 1100 kg/m3 beträgt."
+  - id: c7
+    cause: 过载保护装置故障。
+    prior: low
+    confirm: 检查过载保护装置本身损坏或误动作
+    fix: 更换过载保护；问题仍存在时联系销售或授权服务代表并提供序列号。
+    sources:
+      - type: manual
+        doc: flygt-3153
+        section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
+        quote: "Der Überlastschutz verzeichnet eine Störung."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电机保护动作后不得反复强行复位启动，先停机断电查原因
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮时，只走吊环/吊链，不能拉电缆
