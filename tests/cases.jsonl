@@ -41,3 +41,8 @@
 {"id":"c41","kind":"diagnose","text":"KSB Amarex N 潜污泵电流消耗过大，电机过载","expect":"pump-ksb-amarex-overcurrent"}
 {"id":"c42","kind":"diagnose","text":"KSB Amarex N 潜污泵扬程偏低，打不高","expect":"pump-ksb-amarex-low-head"}
 {"id":"c43","kind":"diagnose","text":"KSB Amarex N 潜污泵振动大，噪音大","expect":"pump-ksb-amarex-vibration-noise"}
+{"id":"c44","kind":"diagnose","text":"Flygt 3102 潜污泵不能启动，控制柜有报警","expect":"pump-flygt-3102-no-start"}
+{"id":"c45","kind":"diagnose","text":"Flygt 3102 潜污泵液位到了还不停机","expect":"pump-flygt-3102-wont-stop"}
+{"id":"c46","kind":"diagnose","text":"Flygt 3102 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3102-rapid-cycle"}
+{"id":"c47","kind":"diagnose","text":"Flygt 3102 潜污泵电机保护跳闸","expect":"pump-flygt-3102-trip"}
+{"id":"c48","kind":"diagnose","text":"Flygt 3102 潜污泵不出水","expect":"pump-flygt-3102-low-flow"}

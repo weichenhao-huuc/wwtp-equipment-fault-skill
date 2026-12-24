@@ -21,3 +21,5 @@
 {"id":"i21","text":"格兰富 SLV 泵功耗大","expect":"line:grundfos-sl"}
 {"id":"i22","text":"KSB Amarex N 潜污泵不转","expect":"line:ksb-amarex"}
 {"id":"i23","text":"Xylem Flygt N 系列潜污泵","expect":"line:flygt-n"}
+{"id":"i24","text":"Flygt 3102 潜污泵不启动","expect":"line:flygt-3102"}
+{"id":"i25","text":"飞力 N 3153 潜污泵不出水","expect":"line:flygt-n"}

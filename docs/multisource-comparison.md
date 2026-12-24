@@ -1,14 +1,15 @@
-# 多源对照：Sulzer J / JS / J LS、DESMI XP、格兰富 SL1 / SLV、KSB Amarex N、连成 WQX
+# 多源对照：Sulzer J / JS / J LS、DESMI XP、格兰富 SL1 / SLV、KSB Amarex N、Flygt 3102、连成 WQX
 
-摘录日期：2026-12-24。五本手册都摘录在 `references/manuals/`：
+摘录日期：2026-12-24。六本手册都摘录在 `references/manuals/`：
 
 - `sulzer-j-series.md`：Sulzer J / JS / J LS（7 个型号，当前条目来源）
 - `desmi-xp.md`：DESMI T1743CN，A.0(10/25)，XP 系列潜水污水泵
 - `grundfos-sl1-slv.md`：格兰富 SL1 / SLV（1.1–11 kW，50/60 Hz DIN，文档 3379449）
 - `ksb-amarex-n.md`：KSB Amarex N（无 ATEX，DN 50–100，文档 2563.81/18-ZH-CHS）
+- `flygt-3102.md`：Xylem Flygt 3102（英文 IOM，文档 90016001_2.0，英文原文 + 项目中文翻译）
 - `liancheng-wqx.md`：上海连成 WQX 系列切割型潜水排污泵（7.5 kW 以下，14 个型号，说明书未标版本）
 
-结论：**五者不能互相套用，也不合并条目**。同一现象下各手册列的原因、数量和阈值都不同，WQX 故障表没有单列“噪音/振动”，格兰富 10.8 的处置是选型/加搅拌器而不是现场换件，KSB 表 27 的 A 列还把无电压、保护动作等电气/保护原因与“不出水”勾在一起（照原表收录，不自行改表）。要收录某家，按 `docs/authoring-workflow.md` 各写各的 yaml，`applies_to` 分开写；本文档只做对照。
+结论：**六者不能互相套用，也不合并条目**。同一现象下各手册列的原因、数量和阈值都不同，WQX 故障表没有单列“噪音/振动”，格兰富 10.8 的处置是选型/加搅拌器而不是现场换件，KSB 表 27 的 A 列还把无电压、保护动作等电气/保护原因与“不出水”勾在一起（照原表收录，不自行改表）。要收录某家，按 `docs/authoring-workflow.md` 各写各的 yaml，`applies_to` 分开写；本文档只做对照。
 
 ## 1. 适用范围与结构差异
 
@@ -117,8 +118,16 @@
 - 传感器：双金属开关 20–21 / 21–22 电阻应 <1 Ω；泄漏传感器 9 与 PE 应 >60 kΩ，值越小越可能进水。条目只把面板保护动作当分支，不拿“有没有传感器”当配置问题。
 - 表 27 没有单独列“机械密封损坏/油室进水”；7.2.2.1.4 只说明“冷却液被输送介质严重污染时，表示机械密封损坏”。本次没有把油室案例硬塞进 KSB 条目，避免跨品牌套用。
 
-## 7. 后续怎么用
+## 7. Flygt 3102 对照要点
 
-- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；本文档只做对照。
+- 来源性质：Xylem 英文 IOM《Flygt 3102 Installation, Operation, and Maintenance Manual》（文档 90016001_2.0，76 页）；项目没有找到官方中文 IOM，摘录保留英文原文，并附项目中文翻译，安全与电气以英文原文为准。
+- 故障表结构：第 7 章 Troubleshooting 分 7.2 泵不启动（4 条）、7.3 使用液位传感器时泵不停止（3 条）、7.4 快速循环启停（2 条）、7.5 运行但电机保护跳闸（7 条）、7.6 输送水量太小或不出水（7 条），共 23 条原因，拆成 5 条条目。
+- 与其他品牌最大的不同：单独列出“使用液位传感器时泵不停止”“快速循环启停”两个液位控制类现象；其他家多数只从泵本体现象切入。条目仍按原表照录，不把这两条硬套到其他品牌。
+- 阈值口径：热触点 125°C；定子绝缘 >5 MΩ（1000 V DC 兆欧表）；最大介质密度 1100 kg/m³；CLS 约 35% 水报警。与 KSB 的 ≥1 MΩ、Sulzer 的 ≥30 MΩ 不同，不能互套。
+- 覆盖范围：仅 Flygt 3102 系列（手册同时覆盖 Adaptive N 与 D/F/M 液压配置，具体型号按铭牌）；3085、3127、3153 等其他 N 系列型号未收录，目录保留 `flygt-n`（planned）。
+
+## 8. 后续怎么用
+
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E）；Flygt 3102 已独立收录 5 条（`pump-flygt-3102-no-start/wont-stop/rapid-cycle/trip/low-flow`，覆盖第 7.2–7.6 节）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；本文档只做对照。
 - **收录方法**：照 `docs/authoring-workflow.md` 走；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。

@@ -84,12 +84,27 @@ categories:
               - pump-ksb-amarex-overcurrent
               - pump-ksb-amarex-low-head
               - pump-ksb-amarex-vibration-noise
+          - id: flygt-3102
+            brand: Xylem Flygt（飞力）
+            series: 3102 系列
+            models: ["Flygt 3102 系列（手册 90016001_2.0；含 Adaptive N™ 液压，具体型号按铭牌）"]
+            status: active
+            manual: flygt-3102
+            aliases: [Flygt 3102, 飞力 3102, Xylem 3102, N 3102, 3102]
+            note: 手册 90016001_2.0 覆盖 Flygt 3102（含 Adaptive N™ 液压，同时覆盖 D/F/M 液压配置）；3085、3127、3153 等其他 N 系列型号未收录
+            entries:
+              - pump-flygt-3102-no-start
+              - pump-flygt-3102-wont-stop
+              - pump-flygt-3102-rapid-cycle
+              - pump-flygt-3102-trip
+              - pump-flygt-3102-low-flow
           - id: flygt-n
             brand: Xylem Flygt（飞力）
-            series: N 系列
-            models: ["N 系列（待补型号表）"]
+            series: N 系列（其他型号）
+            models: ["N 系列其他型号（3069 / 3085 / 3127 / 3153 / 3171 / 3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
             status: planned
-            aliases: [Flygt, 飞力, Xylem, N 系列]
+            aliases: [N 系列, N 3069, 3069, N 3085, 3085, N 3127, 3127, N 3153, 3153, N 3171, 3171, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
+            note: 目前只收录了 Flygt 3102（line flygt-3102）；3102 请按型号查，其他 N 系列型号（如 3085/3127/3153）未收录
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: active
