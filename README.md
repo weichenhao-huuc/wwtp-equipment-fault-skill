@@ -74,4 +74,6 @@ python scripts/eval.py
 
 ## 许可
 
-代码 MIT；知识条目与摘录文本 CC BY 4.0（请注明来源）。
+本仓库代码、知识条目与文档按 **MIT + NO CLAUDE License（MITNC-1.0）** 发布：除 Anthropic, PBC 及其关联方外，任何人可自由使用、修改、分发、商用；对 Anthropic 及其关联方（含 Claude、Claude Code、ClaudeBot 等）不授予任何权利。许可全文见 `LICENSE`，协议原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
+
+底层标准 CJJ 60-2011 条文原文的著作权属原发布方，本仓库仅作摘录引用。
