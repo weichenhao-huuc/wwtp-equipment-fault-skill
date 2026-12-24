@@ -1,0 +1,149 @@
+id: blower-jingong-motor-not-turn
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机电机不转
+phenomenon:
+- 锦工 JGR 罗茨风机电机不转
+- 锦工罗茨鼓风机电机不转
+- JGR 风机电机不转
+- 锦工 JGR 电机不转
+- 锦工风机电机不启动
+- 罗茨风机电机不转
+- 罗茨鼓风机电机不转
+- 电机不转
+triage:
+- id: q1
+  ask: 断电挂牌后用手盘皮带轮：电机轴能不能转动？
+  why: 原表先分“用手能正反转”和“用手不能转”，盘车即可区分
+  options:
+  - key: a
+    text: 能正反转
+    then: q2
+  - key: b
+    text: 不能转
+    then: q3
+  - key: c
+    text: 不确定
+    other: 现场判断不了，联系电工/厂家检查；不要反复送电。
+- id: q2
+  ask: 能转时查线路和电源：是开关或接线不良、保险丝没连或单根线断开、电源异常，还是电机坏？
+  why: 原表“用手能正反转”下列了这四类原因
+  options:
+  - key: a
+    text: 开关或接线不良
+    conclude: [c1]
+  - key: b
+    text: 保险丝没连或单根线断开
+    conclude: [c2]
+  - key: c
+    text: 电源异常
+    conclude: [c3]
+  - key: d
+    text: 线路和电源都正常，判断电机坏
+    conclude: [c4]
+- id: q3
+  ask: 不能转时，拆开检查：是轴承坏，还是电机坏？
+  why: 原表“用手不能转”下列了轴承坏和电机坏
+  options:
+  - key: a
+    text: 轴承坏
+    conclude: [c5]
+  - key: b
+    text: 电机坏
+    conclude: [c4]
+  - key: c
+    text: 看不出
+    other: 联系电工/厂家拆检电机，不要强行盘车或送电。
+causes:
+- id: c1
+  cause: 开关或接线不良
+  prior: high
+  confirm: 检查开关、接线端子发现松动、接错或接触不良
+  fix: 正确连接或检修。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "开关或接线不良"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "正确连接或检修"
+- id: c2
+  cause: 保险丝没连或单根线断开
+  prior: high
+  confirm: 检查保险丝和线路：保险丝未接、熔断或单根线断开
+  fix: 检查修理或更换。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "保险丝没连或单根线断开"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "检查修理或更换"
+- id: c3
+  cause: 电源异常
+  prior: high
+  confirm: 测量电源电压/频率异常或缺相
+  fix: 改善供电设施。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "电源异常"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "改善供电设施"
+- id: c4
+  cause: 电机坏
+  prior: medium
+  confirm: 线路和电源正常但电机不转，或拆检确认电机损坏
+  fix: 修理或更换电机。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "电机坏"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "修理或更换电机"
+- id: c5
+  cause: 轴承坏
+  prior: medium
+  confirm: 断电后盘不动，拆开电机发现轴承损坏
+  fix: 更换轴承。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "轴承坏"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "更换轴承"
+safety:
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 突然断电或故障时立即采取措施，不得盲目复位送电
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

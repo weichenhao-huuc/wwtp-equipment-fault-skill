@@ -1,0 +1,144 @@
+id: blower-fengyuan-vibration
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机振动增大
+phenomenon:
+- 丰源罗茨风机振动大
+- 章丘丰源罗茨鼓风机振动
+- 丰源风机振动增大
+- 丰源 FSR 振动大
+- 丰源罗茨鼓风机
+- 振动大
+- 振动增大
+triage:
+- id: q1
+  ask: 停机清理检查叶轮：是不是叶轮平衡破坏、有异物粘附？
+  why: 原表振动增大第一条是叶轮平衡破坏、有异物粘附
+  options:
+  - key: a
+    text: 叶轮平衡破坏、有异物粘附
+    conclude: [c1]
+  - key: b
+    text: 叶轮没有异物粘附
+    then: q2
+- id: q2
+  ask: 检查轴承：是否磨损或损坏？
+  why: 原表列轴承磨损或损坏
+  options:
+  - key: a
+    text: 轴承磨损或损坏
+    conclude: [c2]
+  - key: b
+    text: 轴承正常
+    then: q3
+- id: q3
+  ask: 检查地脚和连接螺栓：是不是紧固螺栓松动？
+  why: 原表列紧固螺栓松动
+  options:
+  - key: a
+    text: 紧固螺栓松动
+    conclude: [c3]
+  - key: b
+    text: 螺栓不松
+    then: q4
+- id: q4
+  ask: 检查齿轮：是否损坏？
+  why: 原表列齿轮损坏
+  options:
+  - key: a
+    text: 齿轮损坏
+    conclude: [c4]
+  - key: b
+    text: 齿轮正常
+    then: q5
+- id: q5
+  ask: 检查联轴器：是否不同心？
+  why: 原表最后一条是联轴器不同心
+  options:
+  - key: a
+    text: 联轴器不同心
+    conclude: [c5]
+  - key: b
+    text: 联轴器同心
+    other: 振动增大表列的五类原因（叶轮平衡破坏/异物粘附、轴承磨损或损坏、紧固螺栓松动、齿轮损坏、联轴器不同心）均已排除，联系厂家检查。
+causes:
+- id: c1
+  cause: 叶轮平衡破坏、有异物粘附
+  prior: high
+  confirm: 叶轮表面粘附异物或平衡块脱落，振动增大
+  fix: 清理叶轮附着物。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "叶轮平衡破坏、有异物粘附"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "清理叶轮附着物"
+- id: c2
+  cause: 轴承磨损或损坏
+  prior: high
+  confirm: 检查轴承磨损或损坏，振动/温度异常
+  fix: 更换轴承。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "轴承磨损或损坏"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换轴承"
+- id: c3
+  cause: 紧固螺栓松动
+  prior: high
+  confirm: 地脚或连接螺栓松动
+  fix: 检查连接螺栓、紧固。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "紧固螺栓松动"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查连接螺栓、紧固"
+- id: c4
+  cause: 齿轮损坏
+  prior: medium
+  confirm: 拆检发现齿轮损坏、啮合异常
+  fix: 更换齿轮。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "齿轮损坏"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换齿轮"
+- id: c5
+  cause: 联轴器不同心
+  prior: medium
+  confirm: 用百分表/直尺检查联轴器不同心或偏斜
+  fix: 调整联轴器。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "联轴器不同心"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "调整联轴器"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

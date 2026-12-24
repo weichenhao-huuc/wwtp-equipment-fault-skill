@@ -1,0 +1,96 @@
+id: blower-fengyuan-shaft-impeller
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机轴叶轮损坏
+phenomenon:
+- 丰源罗茨风机叶轮坏
+- 章丘丰源罗茨鼓风机叶轮损坏
+- 丰源风机轴弯曲
+- 丰源 FSR 叶轮损坏
+- 丰源罗茨鼓风机
+- 叶轮损坏
+- 轴损坏
+triage:
+- id: q1
+  ask: 看运行记录：是不是超负荷运行？
+  why: 原表轴、叶轮损坏第一条是超负荷
+  options:
+  - key: a
+    text: 超负荷
+    conclude: [c1]
+  - key: b
+    text: 没有超负荷
+    then: q2
+- id: q2
+  ask: 检查系统和叶轮：有没有系统气体回流、叶轮撞击？
+  why: 原表列系统气体回流，叶轮撞击
+  options:
+  - key: a
+    text: 系统气体回流、叶轮撞击
+    conclude: [c2]
+  - key: b
+    text: 没有气体回流或叶轮撞击
+    then: q3
+- id: q3
+  ask: 查齿轮：齿轮位置是否失常？
+  why: 原表列齿轮位置失常
+  options:
+  - key: a
+    text: 齿轮位置失常
+    conclude: [c3]
+  - key: b
+    text: 齿轮位置正常
+    other: 轴、叶轮损坏表列的三类原因（超负荷、系统气体回流/叶轮撞击、齿轮位置失常）均已排除，联系厂家拆检。
+causes:
+- id: c1
+  cause: 超负荷
+  prior: high
+  confirm: 电流/压力超过额定，超负荷运行
+  fix: 查找原因、降低负荷。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "超负荷"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "查找原因、降低负荷"
+- id: c2
+  cause: 系统气体回流，叶轮撞击
+  prior: medium
+  confirm: 止回阀失效或系统气体回流，拆检发现叶轮撞击痕迹
+  fix: 采取措施防止气体回流。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "系统气体回流，叶轮撞击"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "采取措施防止气体回流"
+- id: c3
+  cause: 齿轮位置失常
+  prior: medium
+  confirm: 拆检发现同步齿轮位置失常
+  fix: 调整齿轮。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "齿轮位置失常"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "调整齿轮"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

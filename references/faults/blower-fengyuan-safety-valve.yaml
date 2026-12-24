@@ -1,0 +1,71 @@
+id: blower-fengyuan-safety-valve
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机安全阀失灵
+phenomenon:
+- 丰源罗茨风机安全阀失灵
+- 章丘丰源罗茨鼓风机安全阀
+- 丰源风机安全阀漏气
+- 丰源 FSR 安全阀
+- 丰源罗茨鼓风机
+- 安全阀失灵
+triage:
+- id: q1
+  ask: 查安全阀设定：压力调整是否有误？
+  why: 原表安全阀失灵第一条是压力调整有误
+  options:
+  - key: a
+    text: 压力调整有误
+    conclude: [c1]
+  - key: b
+    text: 压力调整正确
+    then: q2
+- id: q2
+  ask: 查安全阀弹簧：是否失效？
+  why: 原表列弹簧失效
+  options:
+  - key: a
+    text: 弹簧失效
+    conclude: [c2]
+  - key: b
+    text: 弹簧正常
+    other: 安全阀失灵表列的两类原因（压力调整有误、弹簧失效）均已排除，联系厂家检查阀座密封。
+causes:
+- id: c1
+  cause: 压力调整有误
+  prior: high
+  confirm: 核对安全阀设定压力与铭牌/说明要求不符
+  fix: 重新调整。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "压力调整有误"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "重新调整"
+- id: c2
+  cause: 弹簧失效
+  prior: medium
+  confirm: 安全阀弹簧疲劳、断裂或失效
+  fix: 更换。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "弹簧失效"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换"
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

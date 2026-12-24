@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（41 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德系列） |
-| `tests/cases.jsonl` | 检索分类测试（78 条：Sulzer/DESMI/格兰富/KSB Amarex N/Flygt 3102/3127/3085/3153/连成 WQX/兰江格栅/华东风机 HDSR/百事德 BKW 正例、6 条歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（376 条：Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22 + 格兰富 34 + KSB 40 + Flygt 3102 28 + Flygt 3127 28 + Flygt 3085 28 + Flygt 3153 28 + 华东风机 HDSR 57 + 百事德 BKW 33） |
+| `tests/identify.jsonl` | 设备定位测试（51 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德/锦工/丰源系列） |
+| `tests/cases.jsonl` | 检索分类测试（97 条：Sulzer/DESMI/格兰富/KSB Amarex N/Flygt 3102/3127/3085/3153/连成 WQX/兰江格栅/华东风机 HDSR/百事德 BKW/锦工 JGR/丰源 FSR 正例、6 条歧义、超范围、模糊） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（474 条：Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22 + 格兰富 34 + KSB 40 + Flygt 3102 28 + Flygt 3127 28 + Flygt 3085 28 + Flygt 3153 28 + 华东风机 HDSR 57 + 百事德 BKW 33 + 锦工 JGR 56 + 丰源 FSR 42） |
 
-`python scripts/eval.py` 现在跑三块：检索分类 78 + 设备定位 41 + 追问树 376 = 495 项。
+`python scripts/eval.py` 现在跑三块：检索分类 97 + 设备定位 51 + 追问树 474 = 622 项。
 
 ## 以后怎么加新设备/新案例
 

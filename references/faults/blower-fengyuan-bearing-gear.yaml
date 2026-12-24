@@ -1,0 +1,73 @@
+id: blower-fengyuan-bearing-gear
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机轴承齿轮损坏
+phenomenon:
+- 丰源罗茨风机轴承坏
+- 章丘丰源罗茨鼓风机齿轮坏
+- 丰源风机轴承齿轮损坏
+- 丰源 FSR 轴承齿轮
+- 丰源罗茨鼓风机
+- 轴承齿轮损坏
+- 齿轮损坏
+- 轴承损坏
+triage:
+- id: q1
+  ask: 看油位和油质：是不是润滑不良、油量不足或油质欠佳？
+  why: 原表轴承、齿轮损坏第一条是润滑不良、油量不足、油质欠佳
+  options:
+  - key: a
+    text: 润滑不良、油量不足或油质欠佳
+    conclude: [c1]
+  - key: b
+    text: 润滑和油质正常
+    then: q2
+- id: q2
+  ask: 看运行记录/电流：是不是超负荷运行导致磨损？
+  why: 原表列超负荷运行，导致磨损
+  options:
+  - key: a
+    text: 超负荷运行
+    conclude: [c2]
+  - key: b
+    text: 没有超负荷
+    other: 轴承、齿轮损坏表列的两类原因（润滑不良/油量不足/油质欠佳、超负荷运行）均已排除，联系厂家检查。
+causes:
+- id: c1
+  cause: 润滑不良、油量不足，油质欠佳
+  prior: high
+  confirm: 看油位和油质：油量不足、油变黑/乳化/含杂质
+  fix: 检查油位更换新油。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "润滑不良、油量不足，油质欠佳"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查油位更换新油"
+- id: c2
+  cause: 超负荷运行，导致磨损
+  prior: medium
+  confirm: 电流/压力超过额定，长期超负荷运行
+  fix: 更换。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "超负荷运行，导致磨损"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

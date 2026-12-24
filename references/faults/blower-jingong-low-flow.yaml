@@ -1,0 +1,159 @@
+id: blower-jingong-low-flow
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机空气量不足
+phenomenon:
+- 锦工 JGR 罗茨风机风量不足
+- 锦工罗茨鼓风机风量小
+- JGR 罗茨风机风小
+- 锦工风机没风
+- 锦工 JGR 空气量不足
+- 罗茨风机风量不足
+- 罗茨鼓风机风量小
+- 风量不足
+- 风量小
+- 没风
+triage:
+- id: q1
+  ask: 检查进出气管道、法兰和接头：有没有漏气？
+  why: 原表空气量不足第一条是管道漏气
+  options:
+  - key: a
+    text: 管道漏气
+    conclude: [c1]
+  - key: b
+    text: 管道不漏气
+    then: q2
+- id: q2
+  ask: 查安全阀：有没有漏气？
+  why: 原表列安全阀漏气，会分流导致风量不足
+  options:
+  - key: a
+    text: 安全阀漏气
+    conclude: [c2]
+  - key: b
+    text: 安全阀不漏气
+    then: q3
+- id: q3
+  ask: 查吸入消音器/滤芯：有没有堵塞？
+  why: 原表列吸入消音器堵塞
+  options:
+  - key: a
+    text: 吸入消音器堵塞
+    conclude: [c3]
+  - key: b
+    text: 吸入消音器不堵
+    then: q4
+- id: q4
+  ask: 停机看皮带：V 型带有没有打滑？
+  why: 原表列 V 型带打滑
+  options:
+  - key: a
+    text: V 型带打滑
+    conclude: [c4]
+  - key: b
+    text: 皮带不打滑
+    then: q5
+- id: q5
+  ask: 看压力表：排气压力是否突然上升？
+  why: 原表最后一条是排气压力突然上升，处置写“见*注释”
+  options:
+  - key: a
+    text: 排气压力突然上升
+    conclude: [c5]
+  - key: b
+    text: 压力正常
+    other: 空气量不足表列的五类原因（管道漏气、安全阀漏气、吸入消音器堵塞、V 型带打滑、排气压力突然上升）均已排除，联系厂家检查转子和间隙。
+causes:
+- id: c1
+  cause: 管道漏气
+  prior: high
+  confirm: 检查管路法兰、接头发现漏气（听声或涂皂液起泡）
+  fix: 拧紧连接螺栓。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "管道漏气"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "拧紧连接螺栓"
+- id: c2
+  cause: 安全阀漏气
+  prior: medium
+  confirm: 安全阀处有泄漏声或涂皂液起泡
+  fix: 调整安全阀。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "安全阀漏气"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整安全阀"
+- id: c3
+  cause: 吸入消音器堵塞
+  prior: medium
+  confirm: 吸入消音器/滤芯脏堵、压差大
+  fix: 清洗或更换滤芯。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "吸入消音器堵塞"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "清洗或更换滤芯"
+- id: c4
+  cause: V 型带打滑
+  prior: medium
+  confirm: 停机看 V 带：有打滑痕迹、过松或磨损
+  fix: 调整 V 型带张力。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "V 型带打滑"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整V 型带张力"
+- id: c5
+  cause: 排气压力突然上升
+  prior: medium
+  confirm: 排气压力表读数突然升高
+  fix: 见*注释：按 blower-jingong-pressure-surge 条目的六类原因排查。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "排气压力突然上升"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "见*注释"
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

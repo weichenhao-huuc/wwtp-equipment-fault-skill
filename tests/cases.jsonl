@@ -76,3 +76,22 @@
 {"id":"c76","kind":"diagnose","text":"BKW 罗茨风机过热","expect":"blower-bkw-overheat"}
 {"id":"c77","kind":"diagnose","text":"百事德 BKW 漏油","expect":"blower-bkw-oil-leak"}
 {"id":"c78","kind":"diagnose","text":"BKW 罗茨风机风量不足","expect":"blower-bkw-low-flow"}
+{"id":"c79","kind":"diagnose","text":"锦工 JGR 罗茨风机不转","expect":"blower-jingong-not-turn"}
+{"id":"c80","kind":"diagnose","text":"锦工罗茨鼓风机异响","expect":"blower-jingong-noise"}
+{"id":"c81","kind":"diagnose","text":"JGR 罗茨风机过热","expect":"blower-jingong-overheat"}
+{"id":"c82","kind":"diagnose","text":"锦工 JGR 风量不足","expect":"blower-jingong-low-flow"}
+{"id":"c83","kind":"diagnose","text":"锦工罗茨风机漏油","expect":"blower-jingong-oil-leak"}
+{"id":"c84","kind":"diagnose","text":"锦工 JGR 电机不转","expect":"blower-jingong-motor-not-turn"}
+{"id":"c85","kind":"diagnose","text":"锦工罗茨鼓风机电机反转","expect":"blower-jingong-motor-reverse"}
+{"id":"c86","kind":"diagnose","text":"JGR 风机电机过热","expect":"blower-jingong-motor-overheat"}
+{"id":"c87","kind":"diagnose","text":"锦工罗茨风机转速过低","expect":"blower-jingong-motor-low-speed"}
+{"id":"c88","kind":"diagnose","text":"锦工 JGR 排气压力突然上升","expect":"blower-jingong-pressure-surge"}
+{"id": "c89", "kind": "diagnose", "text": "丰源罗茨风机风量不足", "expect": "blower-fengyuan-low-flow"}
+{"id": "c90", "kind": "diagnose", "text": "章丘丰源罗茨鼓风机电流大", "expect": "blower-fengyuan-overcurrent"}
+{"id": "c91", "kind": "diagnose", "text": "丰源罗茨风机过热", "expect": "blower-fengyuan-overheat"}
+{"id": "c92", "kind": "diagnose", "text": "丰源罗茨风机撞击声", "expect": "blower-fengyuan-impact"}
+{"id": "c93", "kind": "diagnose", "text": "丰源 FSR 轴承齿轮损坏", "expect": "blower-fengyuan-bearing-gear"}
+{"id": "c94", "kind": "diagnose", "text": "章丘丰源罗茨风机叶轮损坏", "expect": "blower-fengyuan-shaft-impeller"}
+{"id": "c95", "kind": "diagnose", "text": "丰源罗茨鼓风机漏油", "expect": "blower-fengyuan-oil-leak"}
+{"id": "c96", "kind": "diagnose", "text": "丰源罗茨风机振动大", "expect": "blower-fengyuan-vibration"}
+{"id": "c97", "kind": "diagnose", "text": "丰源罗茨鼓风机安全阀失灵", "expect": "blower-fengyuan-safety-valve"}

@@ -39,3 +39,13 @@
 {"id":"i39","text":"百事德 BKW 风机振动大","expect":"line:baishide-bkw"}
 {"id":"i40","text":"BKW 罗茨鼓风机漏油","expect":"line:baishide-bkw"}
 {"id":"i41","text":"百事德 BK 型罗茨风机","expect":"line:baishide-bk"}
+{"id":"i42","text":"锦工 JGR 三叶罗茨鼓风机","expect":"line:jingong-jgr"}
+{"id":"i43","text":"JGR 罗茨鼓风机不转","expect":"line:jingong-jgr"}
+{"id":"i44","text":"章丘锦工罗茨风机风量小","expect":"line:jingong-jgr"}
+{"id":"i45","text":"山东锦工 JGR 电机过热","expect":"line:jingong-jgr"}
+{"id":"i46","text":"锦工风机超压","expect":"line:jingong-jgr"}
+{"id": "i47", "text": "章丘丰源罗茨鼓风机", "expect": "line:fengyuan-fsr"}
+{"id": "i48", "text": "丰源 FSR 罗茨风机", "expect": "line:fengyuan-fsr"}
+{"id": "i49", "text": "山东丰源罗茨风机", "expect": "line:fengyuan-fsr"}
+{"id": "i50", "text": "丰源罗茨鼓风机风量小", "expect": "line:fengyuan-fsr"}
+{"id": "i51", "text": "丰源 FSR 漏油", "expect": "line:fengyuan-fsr"}

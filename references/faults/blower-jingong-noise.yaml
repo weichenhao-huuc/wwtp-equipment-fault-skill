@@ -1,0 +1,330 @@
+id: blower-jingong-noise
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机异常声或振动
+phenomenon:
+- 锦工 JGR 罗茨风机异响
+- 锦工罗茨鼓风机振动大
+- JGR 罗茨风机噪音大
+- 锦工风机声音异常
+- JGR 罗茨鼓风机异响
+- 锦工 JGR 异常声或振动
+- 罗茨风机异响
+- 罗茨鼓风机振动大
+- 异常声音
+- 异常振动
+- 异响
+- 振动大
+- 噪音大
+triage:
+- id: q1
+  ask: 停机看皮带和皮带轮：是皮带打滑/松紧不对、皮带轮不正，还是皮带轮与皮带罩摩擦？
+  why: 先查外部皮带传动，最便宜、不用拆机
+  options:
+  - key: a
+    text: 打滑、V 型带太松或太紧
+    conclude: [c1]
+  - key: b
+    text: 皮带轮不正
+    conclude: [c2]
+  - key: c
+    text: 皮带轮与皮带罩摩擦
+    conclude: [c3]
+  - key: d
+    text: 皮带和皮带轮都正常
+    then: q2
+- id: q2
+  ask: 看润滑油和齿轮油：是润滑油缺乏或老化，还是齿轮油缺乏或老化？
+  why: 原表把润滑油和齿轮油分列，油位/油质可现场观察
+  options:
+  - key: a
+    text: 润滑油缺乏或老化
+    conclude: [c4]
+  - key: b
+    text: 齿轮油缺乏或老化
+    conclude: [c5]
+  - key: c
+    text: 两种油都正常
+    then: q3
+- id: q3
+  ask: 听安全阀或涂肥皂液检查：安全阀是否漏气？
+  why: 原表列安全阀漏气，可听或涂皂液确认
+  options:
+  - key: a
+    text: 安全阀漏气
+    conclude: [c6]
+  - key: b
+    text: 安全阀不漏气
+    then: q4
+- id: q4
+  ask: 查基础和管道：是地基强度不够、管道共鸣，还是地脚螺栓太松？
+  why: 原表把基础/管道/地脚螺栓引起的振动分列，按现场可见项区分
+  options:
+  - key: a
+    text: 地基强度不够
+    conclude: [c7]
+  - key: b
+    text: 管道共鸣
+    conclude: [c8]
+  - key: c
+    text: 地脚螺栓太松
+    conclude: [c10]
+  - key: d
+    text: 基础和管道都正常
+    then: q5
+- id: q5
+  ask: 看压力表：排气压力是否突然上升？
+  why: 原表列排气压力突然上升，处置写“见*注释”
+  options:
+  - key: a
+    text: 排气压力突然上升
+    conclude: [c9]
+  - key: b
+    text: 压力正常
+    then: q6
+- id: q6
+  ask: 断电挂牌后盘车或打开检查口：是转子干扰，还是机壳内有杂物？
+  why: 排除外部传动后，再查内部转子和机壳
+  options:
+  - key: a
+    text: 转子干扰
+    conclude: [c11]
+  - key: b
+    text: 机壳内有杂物
+    conclude: [c12]
+  - key: c
+    text: 内部没有干扰或杂物
+    then: q7
+- id: q7
+  ask: 查出口逆止阀：是否损坏（卡住、关不严或破损）？
+  why: 原表最后一条是逆止阀坏
+  options:
+  - key: a
+    text: 逆止阀坏
+    conclude: [c13]
+  - key: b
+    text: 逆止阀正常
+    other: 异常声或振动表列的十三类原因均已排除，联系厂家检查转子和齿轮间隙。
+causes:
+- id: c1
+  cause: 打滑、V 型带太松或太紧
+  prior: high
+  confirm: 停机看 V 带：有打滑痕迹，或过松/过紧
+  fix: 调整 V 型带张力。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "打滑、V 型带太松或太紧"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整 V 型带张力"
+- id: c2
+  cause: 皮带轮不正
+  prior: high
+  confirm: 两皮带轮不在同一平面、明显偏斜
+  fix: 调整皮带轮。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "皮带轮不正"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整皮带轮"
+- id: c3
+  cause: 皮带轮与皮带罩摩擦
+  prior: high
+  confirm: 皮带罩内侧有摩擦痕迹，或运行时皮带轮碰罩壳
+  fix: 调整皮带罩。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "皮带轮与皮带罩摩擦"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整皮带罩"
+- id: c4
+  cause: 润滑油缺乏或老化
+  prior: medium
+  confirm: 轴承润滑点油脂不足、干涸或老化
+  fix: 补充或更换。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "润滑油缺乏或老化"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "补充或更换"
+  - type: case
+    case_id: chen-lin-qiong-2018
+    title: 罗茨风机轴承损坏的频谱分析及现场处理
+    author: 陈林琼
+    year: 2018
+    venue: 工业、生产
+    note: 跨品牌旁证：案例为炼化装置皮带传动罗茨风机，轴承损坏时振动 10.62 mm/s、温度 83℃，拆检保持架和滚珠脱落；本条目按手册只列润滑油缺乏或老化，未增补轴承损坏原因，也不套用案例的轴承型号和阈值
+    quote: "最高振值4H点为10.62mm/s，轴承温度达83℃"
+
+- id: c5
+  cause: 齿轮油缺乏或老化
+  prior: medium
+  confirm: 看齿轮油油标：油位低于油标中心，或油液变黑/乳化/老化
+  fix: 补充或更换。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "齿轮油缺乏或老化"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "补充或更换"
+- id: c6
+  cause: 安全阀漏气
+  prior: medium
+  confirm: 运行时安全阀处有泄漏声，或涂肥皂液起泡
+  fix: 调整安全阀。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "安全阀漏气"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整安全阀"
+- id: c7
+  cause: 地基强度不够
+  prior: low
+  confirm: 地脚螺栓已拧紧但基础仍明显振动、开裂或下沉
+  fix: 加强地基强度。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "地基强度不够"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "加强地基强度"
+- id: c8
+  cause: 管道共鸣
+  prior: low
+  confirm: 振动/噪声随管道走向明显，改变支架或加消音器后减轻
+  fix: 通过消音器、支架消除。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "管道共鸣"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "通过消音器、支架消除"
+- id: c9
+  cause: 排气压力突然上升
+  prior: medium
+  confirm: 压力表读数突然升高，超过正常设定/设计压力
+  fix: 见*注释：按 blower-jingong-pressure-surge 条目的六类原因排查（阀门关闭、水位上升、进气管堵塞、管道堵塞、阀门坏或拧反方向、气流过强）。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "排气压力突然上升"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "见*注释"
+- id: c10
+  cause: 地脚螺栓太松
+  prior: high
+  confirm: 检查底座地脚螺栓：螺母松动、可手拧或振动明显
+  fix: 拧紧。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "地脚螺栓太松"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "拧紧"
+- id: c11
+  cause: 转子干扰
+  prior: medium
+  confirm: 盘车或拆检发现转子之间或转子与机壳碰擦、有磨痕
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "转子干扰"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "拆开修理"
+  - type: case
+    case_id: yu-ming-2012
+    title: 罗茨鼓风机叶轮损坏事故原因分析及措施
+    author: 虞明、方佳浩
+    year: 2012
+    venue: 风机技术
+    note: 跨品牌旁证：4 台 QT3L64WC 型罗茨鼓风机因同步齿轮磨损/断齿、叶轮与机壳碰撞，振动 28mm/s、噪声 115dB，最终叶轮损坏；只作“转子干扰/内部碰撞会表现为异常声或振动”的旁证，不套用型号和阈值
+    quote: "自投运以来风机振动大，振动值甚至达到28mm/s，已超过国家规范一倍多；噪声达到115dB"
+
+- id: c12
+  cause: 机壳内有杂物
+  prior: medium
+  confirm: 拆开机壳看到异物、铁屑或杂物
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "机壳内有杂物"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "拆开修理"
+- id: c13
+  cause: 逆止阀坏
+  prior: medium
+  confirm: 检查出口逆止阀：阀瓣卡住、关闭不严或损坏
+  fix: 更换。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "逆止阀坏"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "更换"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

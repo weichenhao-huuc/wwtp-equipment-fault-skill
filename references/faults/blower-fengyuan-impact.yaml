@@ -1,0 +1,147 @@
+id: blower-fengyuan-impact
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机撞击声
+phenomenon:
+- 丰源罗茨风机撞击声
+- 章丘丰源罗茨鼓风机敲击
+- 丰源风机有撞击声
+- 丰源 FSR 异响撞击
+- 丰源罗茨鼓风机
+- 撞击声
+- 敲击声
+triage:
+- id: q1
+  ask: 看压力表：压力是不是升高？
+  why: 原表撞击声里两度列压力升高，先看压力表最便宜
+  options:
+  - key: a
+    text: 压力升高
+    then: q2
+  - key: b
+    text: 压力正常
+    then: q3
+- id: q2
+  ask: 判断压力升高程度并检查主从动轴：是普通压力升高，还是压力异常升高伴主从动轴弯曲？
+  why: 原表把“压力升高”和“压力异常升高，主从动轴弯曲”分列
+  options:
+  - key: a
+    text: 仅压力升高（系统阻力引起）
+    conclude: [c2]
+  - key: b
+    text: 压力异常升高，拆检发现主从动轴弯曲
+    conclude: [c4]
+  - key: c
+    text: 说不清
+    other: 先按系统阻力排查；无法判断轴是否弯曲时联系厂家拆检。
+- id: q3
+  ask: 查齿轮：齿轮位置是否失常？
+  why: 原表撞击声第一条是齿轮位置失常
+  options:
+  - key: a
+    text: 齿轮位置失常
+    conclude: [c1]
+  - key: b
+    text: 齿轮位置正常
+    then: q4
+- id: q4
+  ask: 检查齿轮磨损：间隙是否过大？
+  why: 原表列齿轮磨损间隙过大
+  options:
+  - key: a
+    text: 齿轮磨损间隙过大
+    conclude: [c3]
+  - key: b
+    text: 齿轮间隙正常
+    then: q5
+- id: q5
+  ask: 检查轴承：是否磨损严重、游隙增大？
+  why: 原表列轴承磨损严重，游隙增大
+  options:
+  - key: a
+    text: 轴承磨损严重、游隙增大
+    conclude: [c5]
+  - key: b
+    text: 轴承正常
+    other: 撞击声表列的五类原因（齿轮位置失常、压力升高、齿轮磨损间隙过大、压力异常升高伴主从动轴弯曲、轴承磨损严重）均已排除，联系厂家拆检。
+causes:
+- id: c1
+  cause: 齿轮位置失常
+  prior: high
+  confirm: 检查同步齿轮位置失准、啮合异常
+  fix: 调整齿轮位置。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "齿轮位置失常"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "调整齿轮位置"
+- id: c2
+  cause: 压力升高
+  prior: high
+  confirm: 压力表升高，系统阻力增大
+  fix: 检查系统排除升压原因。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "压力升高"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查系统排除升压原因"
+- id: c3
+  cause: 齿轮磨损间隙过大
+  prior: medium
+  confirm: 检查齿轮磨损，啮合间隙过大
+  fix: 更换齿轮。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "齿轮磨损间隙过大"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换齿轮"
+- id: c4
+  cause: 压力异常升高，主从动轴弯曲
+  prior: medium
+  confirm: 压力异常升高，拆检发现主从动轴弯曲
+  fix: 更换主从动轴。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "压力异常升高，主从动轴弯曲"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换主从动轴"
+- id: c5
+  cause: 轴承磨损严重，游隙增大
+  prior: medium
+  confirm: 检查轴承磨损严重、游隙增大
+  fix: 更换轴承。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "轴承磨损严重，游隙增大"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "更换轴承"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

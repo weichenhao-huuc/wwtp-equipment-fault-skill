@@ -374,3 +374,101 @@
 {"id":"t374","fault":"blower-bkw-low-flow","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"b","q6":"a"},"expect":"conclude:c6"}
 {"id":"t375","fault":"blower-bkw-low-flow","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"b","q6":"b","q7":"a"},"expect":"conclude:c7"}
 {"id":"t376","fault":"blower-bkw-low-flow","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"b","q6":"b","q7":"b"},"expect":"other"}
+{"id":"t377","fault":"blower-jingong-not-turn","answers":{"q1":"a","q2":"a"},"expect":"conclude:c1"}
+{"id":"t378","fault":"blower-jingong-not-turn","answers":{"q1":"a","q2":"b"},"expect":"other"}
+{"id":"t379","fault":"blower-jingong-not-turn","answers":{"q1":"b","q3":"a"},"expect":"conclude:c2"}
+{"id":"t380","fault":"blower-jingong-not-turn","answers":{"q1":"b","q3":"b"},"expect":"conclude:c3"}
+{"id":"t381","fault":"blower-jingong-not-turn","answers":{"q1":"b","q3":"c"},"expect":"other"}
+{"id":"t382","fault":"blower-jingong-not-turn","answers":{"q1":"c"},"expect":"other"}
+{"id":"t383","fault":"blower-jingong-noise","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t384","fault":"blower-jingong-noise","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t385","fault":"blower-jingong-noise","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t386","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"a"},"expect":"conclude:c4"}
+{"id":"t387","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"b"},"expect":"conclude:c5"}
+{"id":"t388","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"a"},"expect":"conclude:c6"}
+{"id":"t389","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"a"},"expect":"conclude:c7"}
+{"id":"t390","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"b"},"expect":"conclude:c8"}
+{"id":"t391","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"c"},"expect":"conclude:c10"}
+{"id":"t392","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"d","q5":"a"},"expect":"conclude:c9"}
+{"id":"t393","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"d","q5":"b","q6":"a"},"expect":"conclude:c11"}
+{"id":"t394","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"d","q5":"b","q6":"b"},"expect":"conclude:c12"}
+{"id":"t395","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"d","q5":"b","q6":"c","q7":"a"},"expect":"conclude:c13"}
+{"id":"t396","fault":"blower-jingong-noise","answers":{"q1":"d","q2":"c","q3":"b","q4":"d","q5":"b","q6":"c","q7":"b"},"expect":"other"}
+{"id":"t397","fault":"blower-jingong-overheat","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t398","fault":"blower-jingong-overheat","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t399","fault":"blower-jingong-overheat","answers":{"q1":"b","q2":"b","q3":"a"},"expect":"conclude:c3"}
+{"id":"t400","fault":"blower-jingong-overheat","answers":{"q1":"b","q2":"b","q3":"b"},"expect":"other"}
+{"id":"t401","fault":"blower-jingong-low-flow","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t402","fault":"blower-jingong-low-flow","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t403","fault":"blower-jingong-low-flow","answers":{"q1":"b","q2":"b","q3":"a"},"expect":"conclude:c3"}
+{"id":"t404","fault":"blower-jingong-low-flow","answers":{"q1":"b","q2":"b","q3":"b","q4":"a"},"expect":"conclude:c4"}
+{"id":"t405","fault":"blower-jingong-low-flow","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"a"},"expect":"conclude:c5"}
+{"id":"t406","fault":"blower-jingong-low-flow","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"b"},"expect":"other"}
+{"id":"t407","fault":"blower-jingong-oil-leak","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t408","fault":"blower-jingong-oil-leak","answers":{"q1":"b"},"expect":"other"}
+{"id":"t409","fault":"blower-jingong-motor-not-turn","answers":{"q1":"a","q2":"a"},"expect":"conclude:c1"}
+{"id":"t410","fault":"blower-jingong-motor-not-turn","answers":{"q1":"a","q2":"b"},"expect":"conclude:c2"}
+{"id":"t411","fault":"blower-jingong-motor-not-turn","answers":{"q1":"a","q2":"c"},"expect":"conclude:c3"}
+{"id":"t412","fault":"blower-jingong-motor-not-turn","answers":{"q1":"a","q2":"d"},"expect":"conclude:c4"}
+{"id":"t413","fault":"blower-jingong-motor-not-turn","answers":{"q1":"b","q3":"a"},"expect":"conclude:c5"}
+{"id":"t414","fault":"blower-jingong-motor-not-turn","answers":{"q1":"b","q3":"b"},"expect":"conclude:c4"}
+{"id":"t415","fault":"blower-jingong-motor-not-turn","answers":{"q1":"b","q3":"c"},"expect":"other"}
+{"id":"t416","fault":"blower-jingong-motor-not-turn","answers":{"q1":"c"},"expect":"other"}
+{"id":"t417","fault":"blower-jingong-motor-reverse","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t418","fault":"blower-jingong-motor-reverse","answers":{"q1":"b"},"expect":"other"}
+{"id":"t419","fault":"blower-jingong-motor-overheat","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t420","fault":"blower-jingong-motor-overheat","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t421","fault":"blower-jingong-motor-overheat","answers":{"q1":"b","q2":"b","q3":"a"},"expect":"conclude:c3"}
+{"id":"t422","fault":"blower-jingong-motor-overheat","answers":{"q1":"b","q2":"b","q3":"b"},"expect":"other"}
+{"id":"t423","fault":"blower-jingong-motor-low-speed","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t424","fault":"blower-jingong-motor-low-speed","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t425","fault":"blower-jingong-motor-low-speed","answers":{"q1":"b","q2":"b"},"expect":"other"}
+{"id":"t426","fault":"blower-jingong-pressure-surge","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t427","fault":"blower-jingong-pressure-surge","answers":{"q1":"b"},"expect":"conclude:c5"}
+{"id":"t428","fault":"blower-jingong-pressure-surge","answers":{"q1":"c","q2":"a"},"expect":"conclude:c2"}
+{"id":"t429","fault":"blower-jingong-pressure-surge","answers":{"q1":"c","q2":"b","q3":"a"},"expect":"conclude:c3"}
+{"id":"t430","fault":"blower-jingong-pressure-surge","answers":{"q1":"c","q2":"b","q3":"b","q4":"a"},"expect":"conclude:c4"}
+{"id":"t431","fault":"blower-jingong-pressure-surge","answers":{"q1":"c","q2":"b","q3":"b","q4":"b","q5":"a"},"expect":"conclude:c6"}
+{"id":"t432","fault":"blower-jingong-pressure-surge","answers":{"q1":"c","q2":"b","q3":"b","q4":"b","q5":"b"},"expect":"other"}
+{"id": "t433", "fault": "blower-fengyuan-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c2"}
+{"id": "t434", "fault": "blower-fengyuan-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c3"}
+{"id": "t435", "fault": "blower-fengyuan-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t436", "fault": "blower-fengyuan-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c1"}
+{"id": "t437", "fault": "blower-fengyuan-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t438", "fault": "blower-fengyuan-overcurrent", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t439", "fault": "blower-fengyuan-overcurrent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t440", "fault": "blower-fengyuan-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t441", "fault": "blower-fengyuan-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t442", "fault": "blower-fengyuan-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t443", "fault": "blower-fengyuan-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t444", "fault": "blower-fengyuan-overheat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t445", "fault": "blower-fengyuan-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c5"}
+{"id": "t446", "fault": "blower-fengyuan-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c3"}
+{"id": "t447", "fault": "blower-fengyuan-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t448", "fault": "blower-fengyuan-impact", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t449", "fault": "blower-fengyuan-impact", "answers": {"q1": "a", "q2": "b"}, "expect": "conclude:c4"}
+{"id": "t450", "fault": "blower-fengyuan-impact", "answers": {"q1": "a", "q2": "c"}, "expect": "other"}
+{"id": "t451", "fault": "blower-fengyuan-impact", "answers": {"q1": "b", "q3": "a"}, "expect": "conclude:c1"}
+{"id": "t452", "fault": "blower-fengyuan-impact", "answers": {"q1": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t453", "fault": "blower-fengyuan-impact", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t454", "fault": "blower-fengyuan-impact", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t455", "fault": "blower-fengyuan-bearing-gear", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t456", "fault": "blower-fengyuan-bearing-gear", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t457", "fault": "blower-fengyuan-bearing-gear", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t458", "fault": "blower-fengyuan-shaft-impeller", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t459", "fault": "blower-fengyuan-shaft-impeller", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t460", "fault": "blower-fengyuan-shaft-impeller", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t461", "fault": "blower-fengyuan-shaft-impeller", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t462", "fault": "blower-fengyuan-oil-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t463", "fault": "blower-fengyuan-oil-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t464", "fault": "blower-fengyuan-oil-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t465", "fault": "blower-fengyuan-oil-leak", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t466", "fault": "blower-fengyuan-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t467", "fault": "blower-fengyuan-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t468", "fault": "blower-fengyuan-vibration", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t469", "fault": "blower-fengyuan-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t470", "fault": "blower-fengyuan-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t471", "fault": "blower-fengyuan-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t472", "fault": "blower-fengyuan-safety-valve", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t473", "fault": "blower-fengyuan-safety-valve", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t474", "fault": "blower-fengyuan-safety-valve", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}

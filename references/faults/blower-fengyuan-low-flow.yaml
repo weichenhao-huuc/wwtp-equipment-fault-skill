@@ -1,0 +1,120 @@
+id: blower-fengyuan-low-flow
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机风量不足
+phenomenon:
+- 丰源罗茨风机风量不足
+- 章丘丰源罗茨鼓风机风量小
+- 丰源风机没风
+- 丰源 FSR 风机风量不足
+- 丰源罗茨鼓风机
+- 风量不足
+- 风量小
+triage:
+- id: q1
+  ask: 停机看皮带：是不是皮带太松、转速下降？
+  why: 先查外部皮带，最便宜；原表列皮带太松、转速下降
+  options:
+  - key: a
+    text: 是，皮带太松或转速下降
+    conclude: [c2]
+  - key: b
+    text: 不是，皮带张紧和转速正常
+    then: q2
+- id: q2
+  ask: 查进口过滤器：网眼是不是堵塞？
+  why: 原表列过滤器网眼堵塞
+  options:
+  - key: a
+    text: 过滤器网眼堵塞
+    conclude: [c3]
+  - key: b
+    text: 过滤器不堵
+    then: q3
+- id: q3
+  ask: 检查管道：有没有泄漏？
+  why: 原表列管道泄露
+  options:
+  - key: a
+    text: 管道泄漏
+    conclude: [c4]
+  - key: b
+    text: 管道不泄漏
+    then: q4
+- id: q4
+  ask: 停机油门/拆检：叶轮是否磨损、间隙过大？
+  why: 原表列叶轮磨损，间隙过大
+  options:
+  - key: a
+    text: 叶轮磨损、间隙过大
+    conclude: [c1]
+  - key: b
+    text: 叶轮和间隙正常
+    other: 风量不足表列的四类原因（叶轮磨损间隙过大、皮带太松转速下降、过滤器网眼堵塞、管道泄露）均已排除，联系厂家检查。
+causes:
+- id: c1
+  cause: 叶轮磨损，间隙过大
+  prior: medium
+  confirm: 停机检查或拆检发现叶轮磨损、间隙超过要求
+  fix: 修复叶轮或更换。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "叶轮磨损，间隙过大"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "修复叶轮或更换"
+- id: c2
+  cause: 皮带太松、转速下降
+  prior: high
+  confirm: 停机看皮带过松，测转速低于正常
+  fix: 张紧三角带。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "皮带太松、转速下降"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "张紧三角带"
+- id: c3
+  cause: 过滤器网眼堵塞
+  prior: high
+  confirm: 进口过滤器滤网脏堵、压差大
+  fix: 清洗过滤器或更换。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "过滤器网眼堵塞"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "清洗过滤器或更换"
+- id: c4
+  cause: 管道泄露
+  prior: high
+  confirm: 检查管道、法兰发现漏气
+  fix: 检查管道。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "管道泄露"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查管道"
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

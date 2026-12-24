@@ -1,0 +1,176 @@
+id: blower-jingong-pressure-surge
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机排气压力突然上升
+phenomenon:
+- 锦工 JGR 罗茨风机超压
+- 锦工罗茨鼓风机压力高
+- JGR 风机憋压
+- 锦工 JGR 排气压力突然上升
+- 锦工风机压力飙升
+- 罗茨鼓风机排气压力突然上升
+- 罗茨风机压力突然升高
+- 排气压力突然上升
+- 超压
+- 憋压
+triage:
+- id: q1
+  ask: 先看排气阀门：阀门是否关闭、损坏或拧反方向？
+  why: 脚注子表前几条都是阀门问题，先查阀门最便宜
+  options:
+  - key: a
+    text: 阀门关闭
+    conclude: [c1]
+  - key: b
+    text: 阀门坏或拧反方向
+    conclude: [c5]
+  - key: c
+    text: 阀门正常打开
+    then: q2
+- id: q2
+  ask: 看曝气池/集水井水位：水位是否上升？
+  why: 水位上升会增加背压
+  options:
+  - key: a
+    text: 水位上升
+    conclude: [c2]
+  - key: b
+    text: 水位正常
+    then: q3
+- id: q3
+  ask: 查进气管：有没有堵塞？
+  why: 原表列进气管堵塞
+  options:
+  - key: a
+    text: 进气管堵塞
+    conclude: [c3]
+  - key: b
+    text: 进气管畅通
+    then: q4
+- id: q4
+  ask: 查排气管道：有没有堵塞？
+  why: 原表列管道堵塞
+  options:
+  - key: a
+    text: 管道堵塞
+    conclude: [c4]
+  - key: b
+    text: 管道畅通
+    then: q5
+- id: q5
+  ask: 看转速或气流：是不是气流过强（转速过高）？
+  why: 原表列气流过强，处置是降低转速或排气
+  options:
+  - key: a
+    text: 气流过强
+    conclude: [c6]
+  - key: b
+    text: 气流正常
+    other: 排气压力突然上升脚注子表列的六类原因均已排除，联系厂家检查压力表和安全阀设定。
+causes:
+- id: c1
+  cause: 阀门关闭
+  prior: high
+  confirm: 排气阀门未打开或关死
+  fix: 充分打开阀门。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "阀门关闭"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "充分打开阀门"
+- id: c2
+  cause: 水位上升
+  prior: high
+  confirm: 曝气池/集水井水位上升，背压增大
+  fix: 调整水位。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "水位上升"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "调整水位"
+- id: c3
+  cause: 进气管堵塞
+  prior: medium
+  confirm: 检查进气管发现杂物堵塞
+  fix: 清除杂物。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "进气管堵塞"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "清除杂物"
+- id: c4
+  cause: 管道堵塞
+  prior: medium
+  confirm: 检查排气管道发现堵塞
+  fix: 清除杂物。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "管道堵塞"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "清除杂物"
+- id: c5
+  cause: 阀门坏或拧反方向
+  prior: medium
+  confirm: 阀门损坏或安装/拧开方向反了
+  fix: 更换或反方向拧。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "阀门坏或拧反方向"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "更换或反方向拧"
+- id: c6
+  cause: 气流过强
+  prior: low
+  confirm: 转速过高或排气过强，气流超过正常范围
+  fix: 降低转速或排气。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "气流过强"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "降低转速或排气"
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

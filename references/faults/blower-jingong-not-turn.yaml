@@ -1,0 +1,115 @@
+id: blower-jingong-not-turn
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机不转
+phenomenon:
+- 锦工 JGR 罗茨风机不转
+- 锦工罗茨鼓风机不转
+- JGR 罗茨风机不转
+- 锦工风机不转
+- JGR 罗茨鼓风机不转
+- 锦工 JGR 启动不了
+- 罗茨风机不转
+- 罗茨鼓风机不转
+triage:
+- id: q1
+  ask: 断电挂牌后用手盘皮带轮：风机转子能不能盘动？
+  why: 先区分电气/电机问题和转子卡住，盘车最便宜且不用通电
+  options:
+  - key: a
+    text: 能盘动
+    then: q2
+  - key: b
+    text: 盘不动
+    then: q3
+  - key: c
+    text: 看不出或现场不能盘车
+    other: 现场判断不了，联系电工/厂家检查；不要反复通电试机。
+- id: q2
+  ask: 盘得动时，请电工查电机：电机是否损坏（绕组烧、轴承卡等）？
+  why: 原表“用手能正反转—电机坏”说明能盘动时对应电机损坏
+  options:
+  - key: a
+    text: 电机坏
+    conclude: [c1]
+  - key: b
+    text: 电机检查正常
+    other: 表列不转的三类原因（电机坏、转子卡住、内含杂物）中，转子能盘动且电机正常，联系厂家进一步检查。
+- id: q3
+  ask: 盘不动时，拆开进/排气连接管或检查口：是转子卡住，还是内含杂物？
+  why: 原表“用手不能转”分转子卡住和内含杂物，拆开即可区分
+  options:
+  - key: a
+    text: 转子卡住
+    conclude: [c2]
+  - key: b
+    text: 内含杂物
+    conclude: [c3]
+  - key: c
+    text: 看不出
+    other: 表列三类原因均已排除或无法确认，联系厂家拆检，不要强行盘车。
+causes:
+- id: c1
+  cause: 电机坏
+  prior: high
+  confirm: 皮带轮能正反转，电工检查确认电机损坏
+  fix: 修理或更换电机。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "电机坏"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "修理或更换电机"
+- id: c2
+  cause: 转子卡住
+  prior: high
+  confirm: 断电挂牌后盘不动，拆开检查发现转子卡住
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "转子卡住"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "拆开修理"
+- id: c3
+  cause: 内含杂物
+  prior: high
+  confirm: 盘不动，拆开进/排气连接管或检查口可见杂物
+  fix: 拆开修理；清除杂物并检查叶轮有无损伤。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "内含杂物"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "拆开修理"
+safety:
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 突然断电或故障时立即采取措施，不得盲目复位送电
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

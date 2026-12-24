@@ -1,0 +1,98 @@
+id: blower-fengyuan-overcurrent
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机电机超载电流过大
+phenomenon:
+- 丰源罗茨风机电流大
+- 章丘丰源罗茨鼓风机过载
+- 丰源风机电机超载
+- 丰源 FSR 电流过大
+- 丰源罗茨鼓风机
+- 电机超载
+- 电流过大
+- 电流大
+- 电流高
+triage:
+- id: q1
+  ask: 看电流表和进口过滤器：电流超额定且过滤器是否堵塞？
+  why: 原表电机超载电流过大第一条是过滤器堵塞
+  options:
+  - key: a
+    text: 过滤器堵塞
+    conclude: [c1]
+  - key: b
+    text: 过滤器不堵
+    then: q2
+- id: q2
+  ask: 检查系统管路：是不是堵塞？
+  why: 原表列系统管路堵塞
+  options:
+  - key: a
+    text: 系统管路堵塞
+    conclude: [c2]
+  - key: b
+    text: 系统管路不堵
+    then: q3
+- id: q3
+  ask: 停机盘车/拆检：叶轮与机壳、墙板有没有摩擦？
+  why: 原表列风机叶轮与机壳、墙板摩擦
+  options:
+  - key: a
+    text: 叶轮与机壳、墙板摩擦
+    conclude: [c3]
+  - key: b
+    text: 没有摩擦
+    other: 电机超载电流过大表列的三类原因（过滤器堵塞、系统管路堵塞、风机叶轮与机壳/墙板摩擦）均已排除，联系厂家检查。
+causes:
+- id: c1
+  cause: 过滤器堵塞
+  prior: high
+  confirm: 进口过滤器滤网脏堵、压差大，电流超额定
+  fix: 清除过滤器。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "过滤器堵塞"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "清除过滤器"
+- id: c2
+  cause: 系统管路堵塞
+  prior: high
+  confirm: 检查系统管路发现堵塞、阻力增大
+  fix: 检查系统。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "系统管路堵塞"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查系统"
+- id: c3
+  cause: 风机叶轮与机壳、墙板摩擦
+  prior: medium
+  confirm: 盘车或拆检发现叶轮与机壳、墙板碰擦、磨痕
+  fix: 调整叶轮与墙板间隙。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "风机叶轮与机壳、墙板摩擦"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "调整叶轮与墙板间隙"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

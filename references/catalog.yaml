@@ -272,6 +272,55 @@ categories:
               - blower-bkw-overheat
               - blower-bkw-oil-leak
               - blower-bkw-low-flow
+          - id: jingong-jgr
+            brand: 章丘市锦工机械有限公司（山东锦工）
+            series: JGR 系列三叶罗茨鼓风机
+            models:
+              - JGR-50(H)
+              - JGR-65(H)
+              - JGR-80(H)
+              - JGR-100(H)
+              - JGR-125
+              - JGR-125HB
+              - JGR-150
+              - JGR-150HB
+              - JGR-175
+              - JGR-200
+              - JGR-200HB
+              - JGR-250HB
+            status: active
+            manual: jingong-jgr
+            aliases: [锦工, 锦工 JGR, JGR, 锦工罗茨风机, 锦工风机, 章丘锦工, 山东锦工, JGR 罗茨风机]
+            note: 手册为《三叶罗茨鼓风机使用说明书》（章丘市锦工机械有限公司，JGR 系列，16 页正式 PDF，厂家官网 sevnz.com 直链）；覆盖鼓风机侧与电机侧故障表并含“*排气压力突然上升”脚注子表；不覆盖锦工其他系列
+            entries:
+              - blower-jingong-not-turn
+              - blower-jingong-noise
+              - blower-jingong-overheat
+              - blower-jingong-low-flow
+              - blower-jingong-oil-leak
+              - blower-jingong-motor-not-turn
+              - blower-jingong-motor-reverse
+              - blower-jingong-motor-overheat
+              - blower-jingong-motor-low-speed
+              - blower-jingong-pressure-surge
+          - id: fengyuan-fsr
+            brand: 山东章丘丰源机械有限公司
+            series: FSR 系列罗茨鼓风机（普通/高压系列）
+            models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+            status: active
+            manual: fengyuan-fsr
+            aliases: [丰源, 丰源罗茨风机, 丰源罗茨鼓风机, 章丘丰源, 山东丰源, 丰源 FSR, FSR 罗茨风机, 章丘丰源罗茨风机]
+            note: 手册为《罗茨鼓风机使用说明书》（山东章丘丰源机械有限公司，28 页正式 PDF，第三方环保公司网站 shbenke.com 托管）；第八章故障表 9 个现象、32 条原因；不覆盖其他厂家或丰源其他系列
+            entries:
+              - blower-fengyuan-low-flow
+              - blower-fengyuan-overcurrent
+              - blower-fengyuan-overheat
+              - blower-fengyuan-impact
+              - blower-fengyuan-bearing-gear
+              - blower-fengyuan-shaft-impeller
+              - blower-fengyuan-oil-leak
+              - blower-fengyuan-vibration
+              - blower-fengyuan-safety-valve
       - id: centrifugal-blower
         name: 离心鼓风机/空气悬浮鼓风机
         status: planned

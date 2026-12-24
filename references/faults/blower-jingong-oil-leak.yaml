@@ -1,0 +1,61 @@
+id: blower-jingong-oil-leak
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机漏油
+phenomenon:
+- 锦工 JGR 罗茨风机漏油
+- 锦工罗茨鼓风机漏油
+- JGR 罗茨风机漏油
+- 锦工风机漏油
+- 锦工 JGR 油位高
+- 罗茨风机漏油
+- 罗茨鼓风机漏油
+- 漏油
+triage:
+- id: q1
+  ask: 停机看齿轮油油标：油位是不是高于油标中央（齿轮油过多）？
+  why: 原表漏油只有齿轮油过多一条，油标可直接观察
+  options:
+  - key: a
+    text: 是，油位高于油标中央
+    conclude: [c1]
+  - key: b
+    text: 不是，油位正常或偏低
+    other: 漏油表只列齿轮油过多一条，油位不高时联系厂家检查油封和结合面。
+causes:
+- id: c1
+  cause: 齿轮油过多
+  prior: high
+  confirm: 停机时油位高于油标中央
+  fix: 加油至油标中央（停机状态）。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "齿轮油过多"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "加油至油标中央"
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

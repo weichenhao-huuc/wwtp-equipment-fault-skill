@@ -1,0 +1,110 @@
+id: blower-jingong-overheat
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 章丘市锦工机械有限公司（山东锦工）
+  series: JGR 系列三叶罗茨鼓风机
+  models:
+  - JGR-50(H)
+  - JGR-65(H)
+  - JGR-80(H)
+  - JGR-100(H)
+  - JGR-125
+  - JGR-125HB
+  - JGR-150
+  - JGR-150HB
+  - JGR-175
+  - JGR-200
+  - JGR-200HB
+  - JGR-250HB
+title: 罗茨鼓风机过热
+phenomenon:
+- 锦工 JGR 罗茨风机过热
+- 锦工罗茨鼓风机温度高
+- JGR 罗茨风机发热
+- 锦工风机异常发热
+- 锦工 JGR 温度高
+- 罗茨风机过热
+- 罗茨鼓风机发热
+- 风机温度高
+- 异常发热
+triage:
+- id: q1
+  ask: 看排气压力表：排气压力是否突然上升？
+  why: 原表过热第一条就是排气压力突然上升，压力表可直接读
+  options:
+  - key: a
+    text: 排气压力突然上升
+    conclude: [c1]
+  - key: b
+    text: 排气压力正常
+    then: q2
+- id: q2
+  ask: 看机房温度和通风：机房内温度是否超过 40℃ 或明显闷热？
+  why: 原表列机房内温度超过 40℃，可直接观察
+  options:
+  - key: a
+    text: 机房内温度超过 40℃
+    conclude: [c2]
+  - key: b
+    text: 机房温度正常、通风良好
+    then: q3
+- id: q3
+  ask: 查吸入消音器/滤芯：是否堵塞（压差大、进气不畅）？
+  why: 原表列吸入消音器堵塞
+  options:
+  - key: a
+    text: 吸入消音器堵塞
+    conclude: [c3]
+  - key: b
+    text: 吸入消音器不堵
+    other: 过热表列的三类原因（排气压力突然上升、机房内温度超过 40℃、吸入消音器堵塞）均已排除，联系厂家检查间隙和润滑。
+causes:
+- id: c1
+  cause: 排气压力突然上升
+  prior: high
+  confirm: 排气压力表读数突然升高，超过正常设定/设计压力
+  fix: 见*注释：按 blower-jingong-pressure-surge 条目的六类原因排查。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "排气压力突然上升"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "见*注释"
+- id: c2
+  cause: 机房内温度超过 40℃
+  prior: high
+  confirm: 机房温度计或手感明显超过 40℃、通风不足
+  fix: 增加通风量。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "机房内温度超过 40℃"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "增加通风量"
+- id: c3
+  cause: 吸入消音器堵塞
+  prior: medium
+  confirm: 吸入消音器/滤芯脏堵、压差大、进气不畅
+  fix: 清洗或更换滤芯。
+  sources:
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "吸入消音器堵塞"
+  - type: manual
+    doc: jingong-jgr
+    section: 九 风机常见故障、原因及排除对策
+    quote: "清洗或更换滤芯"
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

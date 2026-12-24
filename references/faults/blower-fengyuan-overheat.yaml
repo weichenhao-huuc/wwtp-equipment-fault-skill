@@ -1,0 +1,144 @@
+id: blower-fengyuan-overheat
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东章丘丰源机械有限公司
+  series: FSR 系列罗茨鼓风机（普通/高压系列）
+  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+title: 罗茨鼓风机过热
+phenomenon:
+- 丰源罗茨风机过热
+- 章丘丰源罗茨鼓风机温度高
+- 丰源风机发热
+- 丰源 FSR 过热
+- 丰源罗茨鼓风机
+- 风机过热
+- 温度高
+triage:
+- id: q1
+  ask: 停机看主、副油箱油标：润滑油是不是过多？
+  why: 原表风机过热第一条是主、副油箱润滑油过多，油标可直接看
+  options:
+  - key: a
+    text: 主、副油箱润滑油过多
+    conclude: [c1]
+  - key: b
+    text: 油位正常
+    then: q2
+- id: q2
+  ask: 看压力表：排气压力是否突然升压？
+  why: 原表列排气压力突然升压
+  options:
+  - key: a
+    text: 排气压力突然升压
+    conclude: [c2]
+  - key: b
+    text: 压力正常
+    then: q3
+- id: q3
+  ask: 如为水冷高压风机，查冷却水：水温/流量是否异常（冷却不良）？不是水冷或正常选“正常”。
+  why: 原表列冷却不良，适用于水冷高压风机
+  options:
+  - key: a
+    text: 冷却不良（水温高或流量不足）
+    conclude: [c4]
+  - key: b
+    text: 不是水冷或冷却正常
+    then: q4
+- id: q4
+  ask: 看机房温度：环境（机房）温度是不是升高？
+  why: 原表列环境（机房）温度升高
+  options:
+  - key: a
+    text: 机房温度升高
+    conclude: [c5]
+  - key: b
+    text: 机房温度正常
+    then: q5
+- id: q5
+  ask: 停机检查：叶轮是否磨损、间隙过大？
+  why: 原表最后一条是叶轮磨损间隙过大
+  options:
+  - key: a
+    text: 叶轮磨损间隙过大
+    conclude: [c3]
+  - key: b
+    text: 叶轮和间隙正常
+    other: 风机过热表列的五类原因（主副油箱润滑油过多、排气压力突然升压、叶轮磨损间隙过大、冷却不良、环境温度升高）均已排除，联系厂家检查。
+causes:
+- id: c1
+  cause: 主、副油箱润滑油过多
+  prior: high
+  confirm: 停机看油标，油位高于正常
+  fix: 调整油位。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "主、副油箱润滑油过多"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "调整油位"
+- id: c2
+  cause: 排气压力突然升压
+  prior: high
+  confirm: 排气压力表突然升高
+  fix: 检查系统排除阻力。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "排气压力突然升压"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查系统排除阻力"
+- id: c3
+  cause: 叶轮磨损间隙过大
+  prior: medium
+  confirm: 停机检查发现叶轮磨损、间隙过大
+  fix: 修复叶轮。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "叶轮磨损间隙过大"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "修复叶轮"
+- id: c4
+  cause: 冷却不良
+  prior: medium
+  confirm: 水冷高压风机冷却水温度过高或流量不足
+  fix: 检查冷却水温度、流量。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "冷却不良"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "检查冷却水温度、流量"
+- id: c5
+  cause: 环境（机房）温度升高
+  prior: medium
+  confirm: 机房温度升高、通风散热不足
+  fix: 增加通风、加强散热。
+  sources:
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "环境（机房）温度升高"
+  - type: manual
+    doc: fengyuan-fsr
+    section: 八 故障分析和排除
+    quote: "增加通风、加强散热"
+safety:
+- clause: 3.10.4
+  quote: 鼓风机房应保证良好的通风。正常运行时，出风管压力不应超过设计压力值。停止运行后，应关闭进、出气闸阀或调节阀。长期停用的水冷却鼓风机，应将水冷却系统的存水放空。
+  note: 鼓风机房应保证良好通风，出风管压力不应超过设计压力值
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
