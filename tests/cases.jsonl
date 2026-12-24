@@ -71,3 +71,8 @@
 {"id":"c71","kind":"diagnose","text":"Flygt 3153 频繁启停","expect":"pump-flygt-3153-rapid-cycle"}
 {"id":"c72","kind":"diagnose","text":"Flygt 3153 电机保护跳闸","expect":"pump-flygt-3153-trip"}
 {"id":"c73","kind":"diagnose","text":"飞力 3153 不出水","expect":"pump-flygt-3153-low-flow"}
+{"id":"c74","kind":"diagnose","text":"百事德 BKW 罗茨风机不转","expect":"blower-bkw-not-turn"}
+{"id":"c75","kind":"diagnose","text":"百事德 BKW 罗茨风机异响","expect":"blower-bkw-noise"}
+{"id":"c76","kind":"diagnose","text":"BKW 罗茨风机过热","expect":"blower-bkw-overheat"}
+{"id":"c77","kind":"diagnose","text":"百事德 BKW 漏油","expect":"blower-bkw-oil-leak"}
+{"id":"c78","kind":"diagnose","text":"BKW 罗茨风机风量不足","expect":"blower-bkw-low-flow"}

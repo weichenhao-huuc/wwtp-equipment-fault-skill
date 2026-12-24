@@ -34,3 +34,8 @@
 {"id":"i34","text":"飞力 3153 电机保护跳闸","expect":"line:flygt-3153"}
 {"id":"i35","text":"3153 切割泵流量不足","expect":"line:flygt-3153"}
 {"id":"i36","text":"3153 泵不转","expect":"line:flygt-3153"}
+{"id":"i37","text":"百事德 BKW 罗茨鼓风机不转","expect":"line:baishide-bkw"}
+{"id":"i38","text":"BKW 型三叶罗茨风机风量不足","expect":"line:baishide-bkw"}
+{"id":"i39","text":"百事德 BKW 风机振动大","expect":"line:baishide-bkw"}
+{"id":"i40","text":"BKW 罗茨鼓风机漏油","expect":"line:baishide-bkw"}
+{"id":"i41","text":"百事德 BK 型罗茨风机","expect":"line:baishide-bk"}

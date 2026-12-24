@@ -1,0 +1,196 @@
+id: blower-bkw-low-flow
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 百事德机械（江苏）有限公司
+  series: BKW 型三叶罗茨鼓风机
+  models: [BKW 型（说明书未列具体型号表，具体型号按铭牌）]
+title: 罗茨鼓风机风量不足
+phenomenon:
+- 百事德 BKW 罗茨风机风量不足
+- BKW 罗茨风机风小
+- 百事德罗茨鼓风机风量小
+- 百事德风机没风
+- BKW 风机风量不足
+- 百事德 BKW 风量小
+- 罗茨风机风量不足
+- 罗茨鼓风机风量小
+- 风量不足
+- 风量小
+- 没风
+triage:
+- id: q1
+  ask: 检查进出气管道、法兰和接头：有没有漏气？
+  why: 表里风量不足第一条是管道漏气，外观/涂皂液可查
+  options:
+  - key: a
+    text: 管道漏气
+    conclude: [c1]
+  - key: b
+    text: 管道不漏气
+    then: q2
+- id: q2
+  ask: 查安全阀：有没有动作、漏气或设定不对？
+  why: 表里列了安全阀的动作，会分流导致风量不足
+  options:
+  - key: a
+    text: 安全阀动作或漏气
+    conclude: [c2]
+  - key: b
+    text: 安全阀正常
+    then: q3
+- id: q3
+  ask: 看排风压力表：排风压力是不是上升？
+  why: 表里列了排风压力上升
+  options:
+  - key: a
+    text: 排风压力上升
+    conclude: [c3]
+  - key: b
+    text: 排风压力正常
+    then: q4
+- id: q4
+  ask: 看吸气侧压力/真空表：吸气压力是不是上升（进气阻力偏大）？
+  why: 表里列了吸气压力上升
+  options:
+  - key: a
+    text: 吸气压力上升
+    conclude: [c4]
+  - key: b
+    text: 吸气压力正常
+    then: q5
+- id: q5
+  ask: 停机看皮带：有没有打滑、过松？
+  why: 表里列了皮带打滑
+  options:
+  - key: a
+    text: 皮带打滑
+    conclude: [c5]
+  - key: b
+    text: 皮带不打滑
+    then: q6
+- id: q6
+  ask: 测风机转速：是不是低于铭牌转速（转数不足）？
+  why: 表里列了转数不足，转速表或变频器可读
+  options:
+  - key: a
+    text: 转数不足
+    conclude: [c6]
+  - key: b
+    text: 转速正常
+    then: q7
+- id: q7
+  ask: 查空气滤清器：是不是堵塞？
+  why: 表里最后一条是空气滤清器堵塞
+  options:
+  - key: a
+    text: 空气滤清器堵塞
+    conclude: [c7]
+  - key: b
+    text: 空气滤清器不堵
+    other: 风量不足表列的七类原因（管道漏气、安全阀动作、排风压力上升、吸气压力上升、皮带打滑、转数不足、空气滤清器堵塞）均已排除，联系厂家检查转子和间隙。
+causes:
+- id: c1
+  cause: 管道漏气
+  prior: high
+  confirm: 检查管路法兰、接头发现漏气（听声或涂皂液起泡）
+  fix: 消除配管部位的漏气。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 管道漏气
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 消除配管部位的漏气
+- id: c2
+  cause: 安全阀的动作
+  prior: medium
+  confirm: 安全阀动作或漏气，部分气流从安全阀分流
+  fix: 重调安全阀。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 安全阀的动作
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 重调安全阀
+- id: c3
+  cause: 排风压力上升
+  prior: medium
+  confirm: 排风压力表读数上升，超出正常值
+  fix: 除掉排风侧压力上升原因。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 排风压力上升
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 除掉排风侧压力上升原因
+- id: c4
+  cause: 吸气压力上升
+  prior: medium
+  confirm: 吸气侧压力/真空表显示进气阻力增大
+  fix: 除掉吸气侧压力上升原因；检查进气滤清器和管路。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 吸气压力上升
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 除掉吸气侧压力上升原因
+- id: c5
+  cause: 皮带打滑
+  prior: medium
+  confirm: 停机看 V 带：有打滑痕迹、过松或磨损
+  fix: 拉紧皮带或更换皮带。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 皮带打滑
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 拉紧皮带或更换皮带
+- id: c6
+  cause: 转数不足
+  prior: medium
+  confirm: 实测风机转速低于铭牌转速
+  fix: 检查皮带张紧度。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 转数不足
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 检查皮带张紧度
+- id: c7
+  cause: 空气滤清器堵塞
+  prior: medium
+  confirm: 空气滤清器压差大、滤芯脏堵
+  fix: 清扫空气滤清器。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 空气滤清器堵塞
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 清扫空气滤清器
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机

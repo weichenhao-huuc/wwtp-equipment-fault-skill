@@ -1,0 +1,123 @@
+id: blower-bkw-overheat
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 百事德机械（江苏）有限公司
+  series: BKW 型三叶罗茨鼓风机
+  models: [BKW 型（说明书未列具体型号表，具体型号按铭牌）]
+title: 罗茨鼓风机异常发热
+phenomenon:
+- 百事德 BKW 罗茨风机过热
+- BKW 罗茨风机发热
+- 百事德罗茨鼓风机温度高
+- 百事德风机异常发热
+- BKW 风机过热
+- 百事德 BKW 温度高
+- 罗茨风机过热
+- 罗茨鼓风机发热
+- 风机温度高
+- 异常发热
+triage:
+- id: q1
+  ask: 看排气压力表：排风压力是不是上升（超过铭牌值或高于正常）？
+  why: 表里异常发热列了排风压力上升，压力表可直接观察
+  options:
+  - key: a
+    text: 排风压力上升
+    conclude: [c2]
+  - key: b
+    text: 排风压力正常
+    then: q2
+- id: q2
+  ask: 看机房温度和通风：是不是室内换气不足（室温超过 40℃ 或明显闷热）？
+  why: 表里列了室内换气不足，机房温度可直接观察
+  options:
+  - key: a
+    text: 室内换气不足
+    conclude: [c3]
+  - key: b
+    text: 通风和室温正常
+    then: q3
+- id: q3
+  ask: 查空气滤清器：是不是堵塞（压差大、进气不畅）？
+  why: 表里列了空气滤清器堵塞
+  options:
+  - key: a
+    text: 空气滤清器堵塞
+    conclude: [c4]
+  - key: b
+    text: 空气滤清器不堵
+    then: q4
+- id: q4
+  ask: 停机检查地脚、端盖、法兰等紧固部位：有没有松动？
+  why: 表里最后一条是部分紧固部位松动，需停机检查
+  options:
+  - key: a
+    text: 有紧固部位松动
+    conclude: [c1]
+  - key: b
+    text: 紧固部位没有松动
+    other: 异常发热表列的四类原因（部分紧固部位松动、排风压力上升、室内换气不足、空气滤清器堵塞）均已排除，联系厂家检查轴承和润滑。
+causes:
+- id: c1
+  cause: 部分紧固部位松动
+  prior: medium
+  confirm: 停机检查地脚、端盖、法兰等紧固件发现松动
+  fix: 将松动部位紧固。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 部分紧固部位松动
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 将松动部位紧固
+- id: c2
+  cause: 排风压力上升
+  prior: high
+  confirm: 排气压力表读数上升，超过铭牌值或正常值
+  fix: 原手册处置写“除掉吸入压力上升的原因”；原文原因栏“排风”与处置“吸入”不一致，照录，现场同时核对排气侧和吸气侧阻力并联系厂家确认。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 排风压力上升
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 除掉吸入压力上升的原因
+- id: c3
+  cause: 室内换气不足
+  prior: medium
+  confirm: 机房室温超过 40℃、闷热或通风不足
+  fix: 检查或改善换气设施,降低室内温度；按 CJJ 60 要求保证鼓风机房良好通风。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 室内换气不足
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 检查或改善换气设施,降低室内温度
+- id: c4
+  cause: 空气滤清器堵塞
+  prior: medium
+  confirm: 空气滤清器压差大、滤芯脏堵、进气不畅
+  fix: 清扫空气滤清器。
+  sources:
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 空气滤清器堵塞
+  - type: manual
+    doc: baishide-bkw
+    section: 七 故障原因及其措施
+    quote: 清扫空气滤清器
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.4
+  quote: 鼓风机房应保证良好的通风。正常运行时，出风管压力不应超过设计压力值。停止运行后，应关闭进、出气闸阀或调节阀。长期停用的水冷却鼓风机，应将水冷却系统的存水放空。
+  note: 鼓风机房应保证良好通风，出风管压力不应超过设计压力值
