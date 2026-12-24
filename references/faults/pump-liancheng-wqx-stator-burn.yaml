@@ -1,0 +1,129 @@
+# 现象：定子烧坏（故障 3）
+# 知识源：上海连成 WQX 系列切割型潜水排污泵产品说明书 故障原因及排除方法（references/manuals/liancheng-wqx.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-liancheng-wqx-stator-burn
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: 上海连成
+  series: WQX
+  models: [40WQX7-7-0.75, 40WQX8-10-1.1, 40WQX8-15-1.5, 50WQX15-7-1.1, 50WQX15-11-1.5, 50WQX15-16-2.2, 50WQX15-22-3, 50WQX15-30-4, 50WQX25-25-5.5, 50WQX25-32-7.5, 65WQX30-10-3, 65WQX30-15-4, 65WQX30-22-5.5, 65WQX30-30-7.5]
+title: 水泵定子烧坏
+phenomenon:
+  - 定子烧坏
+  - 电机烧坏
+  - 电机烧了
+  - 绕组烧坏
+  - 线圈烧坏
+  - 烧电机
+triage:
+  - id: q1
+    ask: 查电源和线路（请电工确认）：有没有缺相运行，比如某相没电、熔丝熔断、接线松脱？
+    why: 故障 3 第一条原因是缺相运行，先查外部电源
+    options:
+      - key: a
+        text: 有缺相或某相断线
+        conclude: [c1]
+      - key: b
+        text: 三相电源和线路正常
+        then: q2
+      - key: c
+        text: 没查或说不清
+        then: q2
+  - id: q2
+    ask: 看抽送介质：是不是浓度过大（很稠、含固明显偏多）？
+    why: 故障 3 第二条原因是被抽介质浓度过大
+    options:
+      - key: a
+        text: 是，介质很稠、浓度大
+        conclude: [c2]
+      - key: b
+        text: 不是，介质正常
+        then: q3
+  - id: q3
+    ask: 断电挂牌后盘叶轮并检查：叶轮是不是卡死盘不动，或者明显松动、晃动？
+    why: 故障 3 第三条原因是叶轮卡死或松动
+    options:
+      - key: a
+        text: 叶轮卡死或明显松动
+        conclude: [c3]
+      - key: b
+        text: 叶轮不卡也不松
+        then: q4
+  - id: q4
+    ask: 检查油室和机械密封：油室里的油有没有乳化/进水，漏水探头有没有报警，机械密封有没有损坏？
+    why: 故障 3 第四条原因是密封损坏导致电机进水
+    options:
+      - key: a
+        text: 油室乳化/进水、漏水报警或机械密封损坏
+        conclude: [c4]
+      - key: b
+        text: 油室和机械密封正常
+        then: q5
+  - id: q5
+    ask: 检查电机端盖、螺栓等紧固件和电机内部：有没有紧固件松动、进水痕迹？
+    why: 故障 3 最后一条原因是紧固件松动造成电机进水
+    options:
+      - key: a
+        text: 有紧固件松动或进水痕迹
+        conclude: [c5]
+      - key: b
+        text: 紧固件都紧、没有进水
+        other: 表列五类原因（缺相运行、被抽介质浓度过大、叶轮卡死或松动、密封损坏电机进水、紧固件松动造成电机进水）均已排除，联系厂家。
+causes:
+  - id: c1
+    cause: 缺相运行
+    prior: high
+    confirm: 电工查线路发现缺相、某相没电、熔丝熔断或接线松脱
+    fix: 查清线路，清除故障。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障3a"
+        quote: "a)缺相运行"
+  - id: c2
+    cause: 被抽介质浓度过大
+    prior: medium
+    confirm: 抽送介质明显稠、含固偏多
+    fix: 用水稀释。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障3b"
+        quote: "b)被抽介质浓度过大"
+  - id: c3
+    cause: 叶轮卡死或松动
+    prior: medium
+    confirm: 断电挂牌后盘叶轮，卡死盘不动，或手推有明显松动/晃动
+    fix: 清除脏物，拧紧叶轮紧固螺钉。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障3c"
+        quote: "c)叶轮卡死或松动"
+  - id: c4
+    cause: 密封损坏电机进水
+    prior: medium
+    confirm: 油室油乳化/进水、漏水探头报警；拆检发现机械密封损坏
+    fix: 更换机械密封或“O”型密封圈。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障3d"
+        quote: "d)密封损坏电机进水"
+  - id: c5
+    cause: 紧固件松动造成电机进水
+    prior: low
+    confirm: 检查电机端盖、螺栓等紧固件有松动，电机内部有进水痕迹
+    fix: 拧紧各部紧固件。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障3e"
+        quote: "e)紧固件松动造成电机进水"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 定子烧坏属于电机严重故障，必须立即停机并上报，不得反复试车
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流读数超过额定值应及时停车检查

@@ -56,14 +56,26 @@ categories:
               - pump-desmi-xp-oil-seal
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
-        status: planned
+        status: active
         aka: [切割泵, 切割型潜污泵, 切割潜污泵, WQX, 连成WQX]
         typical_locations: [集水井, 住宅小区污水井, 小型提升泵站]
         traits:
           - 外形与普通潜污泵相似，底部进水口带旋转刀具/切割盘
           - 主要用于含长纤维、易缠绕的污水
         excludes: [普通潜污泵（无切割刀具）]
-        note: 连成 WQX 手册已摘录（liancheng-wqx），故障表没有噪音/振动条目；条目待建
+        lines:
+          - id: liancheng-wqx
+            brand: 上海连成
+            series: WQX
+            models: [40WQX7-7-0.75, 40WQX8-10-1.1, 40WQX8-15-1.5, 50WQX15-7-1.1, 50WQX15-11-1.5, 50WQX15-16-2.2, 50WQX15-22-3, 50WQX15-30-4, 50WQX25-25-5.5, 50WQX25-32-7.5, 65WQX30-10-3, 65WQX30-15-4, 65WQX30-22-5.5, 65WQX30-30-7.5]
+            status: active
+            manual: liancheng-wqx
+            aliases: [连成, 上海连成, WQX, 连成WQX, WQX系列]
+            entries:
+              - pump-liancheng-wqx-low-flow
+              - pump-liancheng-wqx-no-start
+              - pump-liancheng-wqx-stator-burn
+              - pump-liancheng-wqx-overcurrent
       - id: screw-pump
         name: 螺杆泵（污泥/加药输送）
         status: planned

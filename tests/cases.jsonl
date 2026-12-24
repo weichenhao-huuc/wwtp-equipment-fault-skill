@@ -17,10 +17,13 @@
 {"id":"c17","kind":"diagnose","text":"代斯米 XP 潜污泵振动大，有异响","expect":"pump-desmi-xp-noise"}
 {"id":"c18","kind":"diagnose","text":"DESMI XP 油室放出来的油乳化发白了","expect":"pump-desmi-xp-oil-seal"}
 {"id":"c19","kind":"ambiguous","text":"潜污泵不转","expect":null,"note":"未给品牌，两个品牌都有不转条目，应先确认型号"}
-{"id":"c20","kind":"out_of_scope","text":"连成 WQX 切割泵不出水","expect":null,"note":"目录已建、条目未收录，不套用其他品牌"}
+{"id":"c20","kind":"diagnose","text":"连成 WQX 切割泵不出水","expect":"pump-liancheng-wqx-low-flow"}
 {"id":"c21","kind":"diagnose","text":"南京兰江泵业 回转式格栅清污机过载报警、停机","expect":"screen-lanjiang-overload"}
 {"id":"c22","kind":"diagnose","text":"南京兰江 回转式格栅清污机链条跑偏、单边磨损","expect":"screen-lanjiang-chain-deviation"}
 {"id":"c23","kind":"diagnose","text":"兰江回转式格栅清污机卸渣不净，杂物粘连耙齿","expect":"screen-lanjiang-poor-discharge"}
 {"id":"c24","kind":"diagnose","text":"兰江回转式格栅清污机运行异响、振动大","expect":"screen-lanjiang-noise"}
 {"id":"c25","kind":"diagnose","text":"格栅机过载报警停机，链条上缠着纤维","expect":"screen-lanjiang-overload","note":"未给品牌，库里只有兰江这一条回转式格栅系列，lookup 会提示先核对铭牌"}
 {"id":"c26","kind":"diagnose","text":"回转式格栅除污机有异响，振动大","expect":"screen-lanjiang-noise"}
+{"id":"c27","kind":"diagnose","text":"上海连成 WQX 切割泵不能起动，控制柜没反应","expect":"pump-liancheng-wqx-no-start"}
+{"id":"c28","kind":"diagnose","text":"连成 WQX 潜污泵定子烧坏，绕组烧了","expect":"pump-liancheng-wqx-stator-burn"}
+{"id":"c29","kind":"diagnose","text":"连成 WQX 泵电流过大，电流表读数偏高","expect":"pump-liancheng-wqx-overcurrent"}

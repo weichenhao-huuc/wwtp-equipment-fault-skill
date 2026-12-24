@@ -1,6 +1,6 @@
 {"id":"i01","text":"Sulzer J7 启动就跳","expect":"line:sulzer-j"}
 {"id":"i02","text":"DESMI XP 的泵流量小","expect":"line:desmi-xp"}
-{"id":"i03","text":"连成 WQX 切割泵不出水","expect":"type:submersible-cutting-pump"}
+{"id":"i03","text":"连成 WQX 切割泵不出水","expect":"line:liancheng-wqx"}
 {"id":"i04","text":"池子里的泵不转了，有嗡嗡声","expect":"category:pump"}
 {"id":"i05","text":"泵坏了","expect":"category:pump"}
 {"id":"i06","text":"进水渠上的齿耙卡住了","expect":"type:bar-screen"}
@@ -15,3 +15,5 @@
 {"id":"i15","text":"格栅机卡了，泵也不转了","expect":"multi:category:pump,type:bar-screen"}
 {"id":"i16","text":"南京兰江泵业回转式格栅清污机过载报警","expect":"line:lanjiang-rotary-screen"}
 {"id":"i17","text":"回转式格栅除污机链条跑偏","expect":"line:lanjiang-rotary-screen"}
+{"id":"i18","text":"切割潜污泵不转","expect":"type:submersible-cutting-pump"}
+{"id":"i19","text":"上海连成 WQX 不能起动","expect":"line:liancheng-wqx"}

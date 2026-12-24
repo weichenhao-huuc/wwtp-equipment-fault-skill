@@ -56,7 +56,7 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | 用户描述 | scope 结果 | 行为 |
 |---|---|---|
 | 提到 active 系列的品牌/型号（Sulzer、J7…） | active + allowed 条目集 | 只在该系列条目里打分 |
-| 提到 planned 系列/子类（连成 WQX、罗茨鼓风机…） | planned | 直接返回空，由调用方答“未收录” |
+| 提到 planned 系列/子类（罗茨鼓风机、转鼓格栅…） | planned | 直接返回空，由调用方答“未收录” |
 | 没提型号，但多个系列最高分并列 | ambiguous | 返回空，要求先确认型号/品牌 |
 | 没提型号，只有一个 active 系列命中 | active（不限制） | 正常返回，但额外打印警告：先核对铭牌，不是该系列不能套用 |
 | 没命中或分数 < 2 | none | need_more_info |
@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（17 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格栅系列） |
-| `tests/cases.jsonl` | 检索分类测试（26 条：Sulzer/DESMI/兰江格栅正例、6 条双品牌歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（78 条：Sulzer 26 + DESMI 38 + 兰江格栅 14） |
+| `tests/identify.jsonl` | 设备定位测试（19 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格栅/连成系列） |
+| `tests/cases.jsonl` | 检索分类测试（29 条：Sulzer/DESMI/连成 WQX/兰江格栅正例、6 条歧义、超范围、模糊） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（100 条：Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22） |
 
-`python scripts/eval.py` 现在跑三块：检索分类 26 + 设备定位 17 + 追问树 78 = 121 项。
+`python scripts/eval.py` 现在跑三块：检索分类 29 + 设备定位 19 + 追问树 100 = 148 项。
 
 ## 以后怎么加新设备/新案例
 
@@ -95,6 +95,6 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 ## 有意的取舍
 
 - **纯关键词、零模型**：resolve/lookup 都是 Python 规则，不需要密钥，宿主 Agent 只做“把结果转成自然语言”；误判时宁可回 unknown / ambiguous 让人补信息，不硬猜。
-- **planned 不占位条目**：连成 WQX、鼓风机、转鼓格栅等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、格栅 `bar-screen` 已按这个流程从 planned 转为 active）。
+- **planned 不占位条目**：其他品牌泵、鼓风机、转鼓格栅等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格栅 `bar-screen` 已按这个流程从 planned 转为 active）。
 - **目录别称唯一**：同一个别称不能挂在两个子类下（validate 会报），避免定位时互相抢；真要兼容多叫法就都写进同一个子类的 aka。
 - **目录不是知识**：traits 只用于“认设备”，排故原因/处置/阈值一律只能来自对应 line 的手册摘录或案例。`resolve` 的输出不构成排故结论。

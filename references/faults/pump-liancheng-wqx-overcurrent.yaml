@@ -1,0 +1,87 @@
+# 现象：电流过大（故障 4）
+# 知识源：上海连成 WQX 系列切割型潜水排污泵产品说明书 故障原因及排除方法（references/manuals/liancheng-wqx.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-liancheng-wqx-overcurrent
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: 上海连成
+  series: WQX
+  models: [40WQX7-7-0.75, 40WQX8-10-1.1, 40WQX8-15-1.5, 50WQX15-7-1.1, 50WQX15-11-1.5, 50WQX15-16-2.2, 50WQX15-22-3, 50WQX15-30-4, 50WQX25-25-5.5, 50WQX25-32-7.5, 65WQX30-10-3, 65WQX30-15-4, 65WQX30-22-5.5, 65WQX30-30-7.5]
+title: 水泵电流过大
+phenomenon:
+  - 电流过大
+  - 电流大
+  - 电流偏高
+  - 过流
+  - 超电流
+  - 电流超额定
+  - 电流表读数高
+triage:
+  - id: q1
+    ask: 断电挂牌后检查管道和叶轮：管道有没有堵，叶轮有没有被杂物缠住？
+    why: 故障 4 第一条原因是管道、叶轮被堵
+    options:
+      - key: a
+        text: 管道或叶轮有堵塞物
+        conclude: [c1]
+      - key: b
+        text: 管道和叶轮没有堵塞
+        then: q2
+  - id: q2
+    ask: 看抽送液体：密度或粘度是不是明显偏高（很稠、含固多）？
+    why: 故障 4 第二条原因是抽送液体的密度或粘度较高
+    options:
+      - key: a
+        text: 是，液体密度或粘度偏高
+        conclude: [c2]
+      - key: b
+        text: 不是，液体正常
+        then: q3
+  - id: q3
+    ask: 看出口阀开度和流量：出口阀是不是开得过大、流量超过额定？
+    why: 故障 4 最后一条原因是流量过大
+    options:
+      - key: a
+        text: 是，出口阀开得过大、流量超过额定
+        conclude: [c3]
+      - key: b
+        text: 出口阀和流量正常
+        other: 表列三类原因（管道和叶轮被堵、抽送液体密度或粘度较高、流量过大）均已排除，联系厂家。
+causes:
+  - id: c1
+    cause: 管道、叶轮被堵
+    prior: high
+    confirm: 断电挂牌后检查管道和叶轮，发现堵塞物或盘叶轮卡滞
+    fix: 清理管道和叶轮中的堵塞物。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障4a"
+        quote: "a)管道、叶轮被堵"
+  - id: c2
+    cause: 抽送液体的密度或粘度较高
+    prior: medium
+    confirm: 抽送液体明显稠、密度或粘度偏高
+    fix: 改变抽送液体的密度或粘度。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障4b"
+        quote: "b)抽送液体的密度或粘度较高"
+  - id: c3
+    cause: 流量过大
+    prior: medium
+    confirm: 出口阀开度过大，实际流量超过额定
+    fix: 关小出口阀，减小流量。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障4c"
+        quote: "c)流量过大"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电流表显示值过高必须立即停机检查
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流读数超过电动机额定值应及时停车检查，不得带病运行

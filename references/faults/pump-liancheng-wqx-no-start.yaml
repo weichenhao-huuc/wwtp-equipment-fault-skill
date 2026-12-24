@@ -1,0 +1,136 @@
+# 现象：不能起动（故障 2）
+# 知识源：上海连成 WQX 系列切割型潜水排污泵产品说明书 故障原因及排除方法（references/manuals/liancheng-wqx.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-liancheng-wqx-no-start
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: 上海连成
+  series: WQX
+  models: [40WQX7-7-0.75, 40WQX8-10-1.1, 40WQX8-15-1.5, 50WQX15-7-1.1, 50WQX15-11-1.5, 50WQX15-16-2.2, 50WQX15-22-3, 50WQX15-30-4, 50WQX25-25-5.5, 50WQX25-32-7.5, 65WQX30-10-3, 65WQX30-15-4, 65WQX30-22-5.5, 65WQX30-30-7.5]
+title: 水泵不能起动
+phenomenon:
+  - 不能起动
+  - 不能启动
+  - 启动不了
+  - 不启动
+  - 不转
+  - 合闸没反应
+  - 没反应
+triage:
+  - id: q1
+    ask: 请电工用电压表测进线端三相电源：有没有缺相（某相没电、熔丝熔断）？
+    why: 故障 2 第一条原因是缺相，先查电源，不用拆泵
+    options:
+      - key: a
+        text: 缺相或某相没电、熔丝熔断
+        conclude: [c1]
+      - key: b
+        text: 三相电源都有电
+        then: q2
+      - key: c
+        text: 没测或说不清
+        then: q2
+  - id: q2
+    ask: 看控制柜：启动按钮、接触器、热继电器有没有跳闸、烧蚀、接线松脱或动作异常？
+    why: 故障 2 最后一条原因是电器控制故障
+    options:
+      - key: a
+        text: 控制柜有跳闸、烧蚀、松脱或动作异常
+        conclude: [c5]
+      - key: b
+        text: 控制柜看起来正常
+        then: q3
+      - key: c
+        text: 说不清
+        then: q3
+  - id: q3
+    ask: 断电挂牌后盘叶轮（或打开进水口看）：叶轮能不能盘动，有没有被杂物缠住、卡住？
+    why: 故障 2 第二条原因是叶轮卡住
+    options:
+      - key: a
+        text: 叶轮卡住、盘不动或被杂物缠住
+        conclude: [c2]
+      - key: b
+        text: 叶轮能盘动，没有卡住
+        then: q4
+  - id: q4
+    ask: 请电工用欧姆表测量绕组接头和电缆：有没有断路、不通？
+    why: 故障 2 第三条原因是绕组接头或电缆断路
+    options:
+      - key: a
+        text: 有断路/不通
+        conclude: [c3]
+      - key: b
+        text: 绕组接头和电缆都通
+        then: q5
+      - key: c
+        text: 没测或说不清
+        then: q5
+  - id: q5
+    ask: 请电工检查绕组（并测绝缘电阻，说明书要求不低于2兆欧）：定子绕组是不是烧坏（烧焦、烧黑或电工判定损坏）？
+    why: 故障 2 第四条原因是定子绕组烧坏
+    options:
+      - key: a
+        text: 是，定子绕组烧坏或绝缘检查判定损坏
+        conclude: [c4]
+      - key: b
+        text: 没有烧坏
+        other: 表列五类原因（缺相、叶轮卡住、绕组接头或电缆断路、定子绕组烧坏、电器控制故障）均已排除，联系厂家或持证电工检查。
+causes:
+  - id: c1
+    cause: 缺相
+    prior: high
+    confirm: 电工测进线端三相电源，发现缺相、某相没电或熔丝熔断
+    fix: 检查线路。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障2a"
+        quote: "a)缺相"
+  - id: c2
+    cause: 叶轮卡住
+    prior: high
+    confirm: 断电挂牌后盘叶轮卡不动，或进水口看到杂物缠住叶轮
+    fix: 清除杂物。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障2b"
+        quote: "b)叶轮卡住"
+  - id: c3
+    cause: 绕组接头或电缆断路
+    prior: medium
+    confirm: 电工用欧姆表测绕组接头和电缆，发现断路/不导通
+    fix: 用欧姆表检查修复。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障2c"
+        quote: "c)绕组接头或电缆断路"
+  - id: c4
+    cause: 定子绕组烧坏
+    prior: medium
+    confirm: 绕组烧焦、烧黑，或电工检查判定绕组损坏（绝缘电阻低于说明书要求 2 兆欧时应拆机检修）
+    fix: 进行修理，更换绕组。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障2d"
+        quote: "d)定子绕组烧坏"
+  - id: c5
+    cause: 电器控制故障
+    prior: medium
+    confirm: 控制柜启动按钮、接触器、热继电器等有跳闸、烧蚀、接线松脱或动作异常
+    fix: 检查控制柜，修理后调换电器零件。
+    sources:
+      - type: manual
+        doc: liancheng-wqx
+        section: "故障2e"
+        quote: "e)电器控制故障"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电机严重故障或异常时立即停机上报，电气检查由合格电工进行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵检查时只走吊环/吊链
