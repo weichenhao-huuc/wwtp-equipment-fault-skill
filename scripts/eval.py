@@ -17,11 +17,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lookup import MIN_SCORE, lookup  # noqa: E402
+from resolve import identify  # noqa: E402
 from triage import load_faults, walk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "tests" / "cases.jsonl"
 PATHS = ROOT / "tests" / "triage_paths.jsonl"
+IDENTIFY = ROOT / "tests" / "identify.jsonl"
+
+
+def identify_outcome(res: dict) -> str:
+    kind = res["kind"]
+    if kind == "line":
+        return f"line:{res['line']['id']}"
+    if kind == "lines":
+        return "lines:" + ",".join(sorted(l["id"] for l in res["lines"]))
+    if kind == "type":
+        return f"type:{res['type']['id']}"
+    if kind == "category":
+        return f"category:{res['category']['id']}"
+    return "unknown"
 
 
 def predict(text: str):
@@ -64,7 +79,27 @@ def main() -> int:
     for cid, exp, pred in misses:
         print(f"  未命中 {cid}: 期望 {exp}，实际 {pred}")
 
-    # 2) 追问树
+    # 2) 设备定位
+    if IDENTIFY.exists():
+        irows = [json.loads(l) for l in IDENTIFY.read_text(encoding="utf-8").splitlines() if l.strip()]
+        iok, imiss = 0, []
+        for r in irows:
+            got = identify_outcome(identify(r["text"]))
+            exp = r["expect"]
+            if exp.startswith("lines:"):
+                exp = "lines:" + ",".join(sorted(exp.split(":", 1)[1].split(",")))
+            if got == exp:
+                iok += 1
+            else:
+                imiss.append((r["id"], exp, got))
+        print("\n== 设备定位（resolve） ==")
+        print(f"  合计 {iok}/{len(irows)}")
+        for iid, exp, got in imiss:
+            print(f"  未命中 {iid}: 期望 {exp}，实际 {got}")
+        total += len(irows)
+        bad += len(imiss)
+
+    # 3) 追问树
     if PATHS.exists():
         faults = load_faults()
         prows = [json.loads(l) for l in PATHS.read_text(encoding="utf-8").splitlines() if l.strip()]

@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """零模型检索：把一句现场描述匹配到 references/faults/*.yaml。
 
-不调用任何大模型、不需要密钥。只做两件事：
-1. 用 phenomenon 关键词做子串打分，给出候选条目；
-2. 分数不够（< MIN_SCORE）时明确返回 need_more_info / out_of_scope，不硬猜。
+不调用任何大模型、不需要密钥。流程：
+1. 先看有没有提到型号/品牌（Sulzer、J7、DESMI、WQX…）：
+   - 命中已收录系列 → 只在该系列条目里打分；
+   - 命中已建目录但未收录条目的系列/子类 → 直接返回空（不跨品牌凑答案）；
+2. 没提型号 → 全部已收录条目打分，但最高分并列且分属不同系列时视为歧义，返回空让上层追问型号；
+3. 分数不够（< MIN_SCORE）返回空，由上层回 need_more_info / 未收录。
 
 用法：
     python scripts/lookup.py "Sulzer J7 的泵一启动就跳，热保护动作"
+    python scripts/lookup.py "池子里的泵不转了，嗡嗡响"
 """
 from __future__ import annotations
 
@@ -16,6 +20,8 @@ from pathlib import Path
 
 import yaml
 
+from catalog import entry_index, iter_lines, iter_types, load_catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
 MIN_SCORE = 2
@@ -24,7 +30,7 @@ _PUNCT = r"[\s，。、；：！？,.;:!?（）()\[\]\"'“”‘’\-—/]"
 
 
 def norm(text: str) -> str:
-    return re.sub(_PUNCT, "", str(text))
+    return re.sub(_PUNCT, "", str(text)).lower()
 
 
 def load_faults() -> list[dict]:
@@ -32,6 +38,46 @@ def load_faults() -> list[dict]:
     for p in sorted(FAULTS.glob("*.yaml")):
         items.append(yaml.safe_load(p.read_text(encoding="utf-8")))
     return items
+
+
+def _tokens(*lists) -> list[str]:
+    out = []
+    for lst in lists:
+        for item in lst or []:
+            for part in str(item).split("/"):
+                part = part.strip()
+                if len(norm(part)) >= 2:
+                    out.append(part)
+    return out
+
+
+def scope(text: str) -> dict:
+    """返回 {kind: active|planned|planned_type|ambiguous|none, ...}。"""
+    cat = load_catalog()
+    nt = norm(text)
+    hits = []
+    for c, t, line in iter_lines(cat):
+        toks = _tokens(line.get("aliases"), line.get("models"), [line.get("series", "")])
+        if any(norm(tok) in nt for tok in toks):
+            hits.append((c, t, line))
+    if hits:
+        active = [x for x in hits if x[2].get("status") == "active" and x[2].get("entries")]
+        if active:
+            ids = {x[2]["id"] for x in active}
+            if len(ids) == 1:
+                c, t, line = active[0]
+                return {"kind": "active", "line": line, "allowed": set(line.get("entries") or [])}
+            return {"kind": "ambiguous", "lines": [x[2] for x in active]}
+        c, t, line = hits[0]
+        return {"kind": "planned", "category": c, "type": t, "line": line}
+
+    for c, t in iter_types(cat):
+        if t.get("status") != "planned":
+            continue
+        toks = [x for x in (t.get("aka") or []) + [t.get("name", "")] if len(norm(x)) >= 2]
+        if any(norm(kw) in nt for kw in toks):
+            return {"kind": "planned_type", "category": c, "type": t}
+    return {"kind": "none"}
 
 
 def score_item(text: str, item: dict) -> tuple[int, list[str]]:
@@ -46,12 +92,26 @@ def score_item(text: str, item: dict) -> tuple[int, list[str]]:
 
 
 def lookup(text: str, topk: int = 3) -> list[dict]:
+    sc = scope(text)
+    if sc["kind"] in ("planned", "planned_type", "ambiguous"):
+        return []
+    allowed = sc.get("allowed")
+    idx = entry_index(load_catalog())
     results = []
     for item in load_faults():
+        eid = str(item.get("id"))
+        if allowed is not None and eid not in allowed:
+            continue
         s, hits = score_item(text, item)
         if s > 0:
             results.append({"score": s, "hits": hits, "item": item})
     results.sort(key=lambda r: (-r["score"], r["item"]["id"]))
+    # 最高分并列且分属不同系列 → 歧义，不硬选
+    if len(results) > 1 and results[0]["score"] == results[1]["score"]:
+        l0 = idx.get(results[0]["item"]["id"], {}).get("line", {}).get("id")
+        l1 = idx.get(results[1]["item"]["id"], {}).get("line", {}).get("id")
+        if l0 != l1:
+            return []
     return results[:topk]
 
 
@@ -62,6 +122,24 @@ def main() -> int:
     if not text:
         print('用法: python scripts/lookup.py "现象描述"')
         return 2
+
+    sc = scope(text)
+    if sc["kind"] == "planned":
+        line = sc["line"]
+        print(f"out_of_scope：{sc['category']['name']} > {sc['type']['name']} > {line['brand']} {line.get('series', '')} 已建目录但条目未收录，不要套用其他品牌条目。")
+        if line.get("note"):
+            print(f"备注：{line['note']}")
+        return 0
+    if sc["kind"] == "planned_type":
+        t = sc["type"]
+        print(f"out_of_scope：{sc['category']['name']} > {t['name']} 目录已建但条目未收录。")
+        if t.get("note"):
+            print(f"备注：{t['note']}")
+        return 0
+    if sc["kind"] == "ambiguous":
+        print("need_more_info：描述里同时命中多个系列，先确认型号/品牌；不要直接选条目。")
+        print("候选：" + "；".join(f"{l['brand']} {l.get('series', '')}（{l['id']}）" for l in sc["lines"]))
+        return 0
 
     results = lookup(text)
     if not results or results[0]["score"] < MIN_SCORE:
@@ -76,6 +154,8 @@ def main() -> int:
     at = item.get("applies_to", {})
     print(f"命中：{item['id']} — {item['title']}")
     print(f"设备：{item['equipment']}｜适用：{at.get('brand')} {at.get('series')}｜型号：{', '.join(at.get('models', []))}")
+    if sc["kind"] == "none":
+        print("注意：用户没给型号，当前库里只有这一个系列有该现象条目；回答前先和用户核对铭牌品牌/型号，不是该系列不能套用。")
     print(f"匹配关键词：{', '.join(top['hits'])}（score={top['score']}）")
     if len(results) > 1:
         print("其他候选：" + "；".join(f"{r['item']['id']}({r['score']})" for r in results[1:]))

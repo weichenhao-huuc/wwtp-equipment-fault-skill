@@ -25,6 +25,8 @@ from pathlib import Path
 
 import yaml
 
+from catalog import CATALOG, entry_index, iter_lines, iter_types, load_catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
 MANUALS = ROOT / "references" / "manuals"
@@ -248,6 +250,94 @@ def check_fault(p: Path, data, all_ids: set[str], excerpts, manuals) -> list[str
     return [f"{fname}: {e}" for e in errs]
 
 
+def check_catalog(loaded: dict[str, tuple[Path, dict]]) -> list[str]:
+    """校验 references/catalog.yaml 与 faults/*.yaml 的对应关系。"""
+    errs: list[str] = []
+    if not CATALOG.exists():
+        return ["references/catalog.yaml 不存在"]
+    try:
+        cat = load_catalog()
+    except Exception as e:  # noqa: BLE001
+        return [f"catalog.yaml 解析失败: {e}"]
+
+    cat_ids, type_ids, line_ids = set(), set(), set()
+    seen_entries: dict[str, str] = {}
+
+    for c in cat.get("categories", []) or []:
+        cid = c.get("id")
+        if not cid or cid in cat_ids:
+            errs.append(f"catalog 大类 id 缺失或重复: {cid!r}")
+        cat_ids.add(str(cid))
+        for k in ("name", "aka"):
+            if not c.get(k):
+                errs.append(f"catalog 大类 {cid} 缺 {k}")
+        for t in c.get("types", []) or []:
+            tid = t.get("id")
+            if not tid or tid in type_ids:
+                errs.append(f"catalog 子类 id 缺失或重复: {tid!r}")
+            type_ids.add(str(tid))
+            st = t.get("status")
+            if st not in ("active", "planned"):
+                errs.append(f"catalog 子类 {tid} status 必须是 active/planned，实际 {st!r}")
+            for k in ("name", "aka", "traits", "typical_locations"):
+                if not t.get(k):
+                    errs.append(f"catalog 子类 {tid} 缺 {k}")
+            lines = t.get("lines", []) or []
+            if st == "active" and not lines:
+                errs.append(f"catalog 子类 {tid} 标 active 但没有系列")
+            for line in lines:
+                lid = line.get("id")
+                if not lid or lid in line_ids:
+                    errs.append(f"catalog 系列 id 缺失或重复: {lid!r}")
+                line_ids.add(str(lid))
+                lst = line.get("status")
+                if lst not in ("active", "planned"):
+                    errs.append(f"catalog 系列 {lid} status 必须是 active/planned，实际 {lst!r}")
+                entries = [str(x) for x in (line.get("entries") or [])]
+                if lst == "active":
+                    for k in ("brand", "series", "models", "manual"):
+                        if not line.get(k):
+                            errs.append(f"catalog 系列 {lid} 缺 {k}")
+                    if not entries:
+                        errs.append(f"catalog 系列 {lid} 标 active 但没有 entries")
+                elif entries:
+                    errs.append(f"catalog 系列 {lid} 标 planned 却列了 entries")
+                if line.get("manual"):
+                    mp = MANUALS / f"{line['manual']}.md"
+                    if not mp.exists():
+                        errs.append(f"catalog 系列 {lid} 的手册摘录 references/manuals/{line['manual']}.md 不存在")
+                for e in entries:
+                    if e in seen_entries:
+                        errs.append(f"catalog 条目 {e} 重复挂在 {seen_entries[e]} 和 {lid}")
+                    seen_entries[e] = str(lid)
+                    if e not in loaded:
+                        errs.append(f"catalog 系列 {lid} 引用了不存在的条目 {e}")
+                        continue
+                    data = loaded[e][1]
+                    at = data.get("applies_to") or {}
+                    if at.get("brand") != line.get("brand"):
+                        errs.append(f"{e}: applies_to.brand({at.get('brand')}) 与 catalog 系列 {lid} 的 brand({line.get('brand')}) 不一致")
+                    if at.get("series") != line.get("series"):
+                        errs.append(f"{e}: applies_to.series({at.get('series')}) 与 catalog 系列 {lid} 的 series({line.get('series')}) 不一致")
+                    if list(at.get("models") or []) != list(line.get("models") or []):
+                        errs.append(f"{e}: applies_to.models 与 catalog 系列 {lid} 的 models 不一致")
+
+    for eid in loaded:
+        if eid not in seen_entries:
+            errs.append(f"条目 {eid} 没有登记进 references/catalog.yaml（每个条目必须挂在一条 active 系列下）")
+
+    # 别称不要在不同子类/系列间重复（避免定位互相抢）
+    token_owner: dict[str, str] = {}
+    for c, t in iter_types(cat):
+        for kw in (t.get("aka") or []):
+            k = norm(kw).lower()
+            if k in token_owner and token_owner[k] != t.get("id"):
+                errs.append(f"catalog 别称 {kw!r} 同时属于 {token_owner[k]} 和 {t.get('id')}")
+            token_owner[k] = str(t.get("id"))
+
+    return errs
+
+
 def main() -> int:
     excerpts = load_excerpts()
     manuals = ManualCache()
@@ -277,8 +367,18 @@ def main() -> int:
                 print(f"   - {e}")
         else:
             print(f"[ OK ] {p.name}")
-    print(f"\n共 {len(files)} 条，通过 {len(files) - bad} 条，失败 {bad} 条")
-    return 1 if bad else 0
+
+    cat_errs = check_catalog(loaded)
+    fault_bad = bad
+    if cat_errs:
+        print("[FAIL] references/catalog.yaml")
+        for e in cat_errs:
+            print(f"   - {e}")
+    else:
+        print("[ OK ] references/catalog.yaml")
+
+    print(f"\n故障条目 {len(files)} 条：通过 {len(files) - fault_bad} 条，失败 {fault_bad} 条；目录校验：{'失败' if cat_errs else '通过'}")
+    return 1 if (bad or cat_errs) else 0
 
 
 if __name__ == "__main__":

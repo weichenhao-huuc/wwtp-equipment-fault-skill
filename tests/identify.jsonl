@@ -1,0 +1,14 @@
+{"id":"i01","text":"Sulzer J7 启动就跳","expect":"line:sulzer-j"}
+{"id":"i02","text":"DESMI XP 的泵流量小","expect":"line:desmi-xp"}
+{"id":"i03","text":"连成 WQX 切割泵不出水","expect":"type:submersible-cutting-pump"}
+{"id":"i04","text":"池子里的泵不转了，有嗡嗡声","expect":"category:pump"}
+{"id":"i05","text":"泵坏了","expect":"category:pump"}
+{"id":"i06","text":"进水渠上的齿耙卡住了","expect":"type:bar-screen"}
+{"id":"i07","text":"格栅机齿耙卡住了","expect":"type:bar-screen"}
+{"id":"i08","text":"鼓风机房的罗茨风机出口压力不够","expect":"type:roots-blower"}
+{"id":"i09","text":"二沉池上的刮泥机不走了","expect":"type:scraper"}
+{"id":"i10","text":"污泥脱水机压不出泥","expect":"category:dewatering"}
+{"id":"i11","text":"阀门关不严","expect":"type:gate-valve"}
+{"id":"i12","text":"不知道是什么东西，就在池子边嗡嗡响","expect":"unknown"}
+{"id":"i13","text":"加药间的隔膜泵不打药","expect":"type:dosing-pump"}
+{"id":"i14","text":"Sulzer 和 DESMI 哪个好","expect":"lines:desmi-xp,sulzer-j"}

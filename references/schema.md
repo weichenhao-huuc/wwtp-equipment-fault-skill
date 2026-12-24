@@ -2,7 +2,7 @@
 
 > 写条目之前先读 [`docs/authoring-workflow.md`](../docs/authoring-workflow.md)：完整工作流（抓手册 → 建条目 → 写 triage → 补案例 → 测试 → 提交）、自检表和已知坑位。
 
-每条故障 = `references/faults/<id>.yaml` 一个文件，文件名即 `id`。
+每条故障 = `references/faults/<id>.yaml` 一个文件，文件名即 `id`。条目必须登记在 `references/catalog.yaml` 的一条 active 系列（line）下，且 `applies_to` 与 line 的 brand/series/models 一致（validate.py 会查）。
 
 ## 字段
 
@@ -74,14 +74,16 @@
 2. 追问树结构合法：节点 id 唯一、选项四选一、`then` / `conclude` / `see` 都能落到存在的东西、节点全部可达、每个 cause 都被引用；
 3. `manual` 的 quote 必须是 `references/manuals/<doc>.md` 的逐字子串（去空白后比对）；
 4. `regulation` / `safety` 的 clause 必须在 `references/standards/cjj60-excerpts.txt` 中，quote 逐字出自该条；
-5. `case` 的 `case_id` 必须对应 `references/cases/<case_id>.md`，`quote` 逐字出自该摘录；同时写题录 title / author / year / venue（题录不完整的如实标注）；`experience` 必须有 url。
+5. `case` 的 `case_id` 必须对应 `references/cases/<case_id>.md`，`quote` 逐字出自该摘录；同时写题录 title / author / year / venue（题录不完整的如实标注）；`experience` 必须有 url；
+6. 目录校验：每个条目必须且只能登记在 `references/catalog.yaml` 的一条 active 系列下，`applies_to` 的 brand/series/models 与该系列一致；active 系列必须有条目、planned 系列不得挂条目；别称不能跨子类重复。
 
 ## 新增一条怎么做
 
-1. **先放手册**：把用到的说明书段落/故障表逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
-2. **再写条目**：`references/faults/<id>.yaml`，`applies_to` 写清型号范围，`triage` 按“先便宜后拆机”排问题，`causes` 的 confirm/fix 照手册原文来；
+0. **先定目录位置**：在 `references/catalog.yaml` 里确认/新建大类→子类→系列（只建目录不写条目用 planned）；
+1. **再放手册**：把用到的说明书段落/故障表逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
+2. **再写条目**：`references/faults/<id>.yaml`，`applies_to` 写清型号范围，`triage` 按“先便宜后拆机”排问题，`causes` 的 confirm/fix 照手册原文来；把 id 登记到 catalog 系列的 `entries` 并把系列标 active；
 3. **补案例**（可选，L2）：找到公开可查的期刊/案例库文章，把题录+原句抄进 `references/cases/<case_id>.md`（写清作者/标题/期刊/年份/链接/摘录日期），条目里用 `type: case` 引用；跨品牌/跨机型的要写 `note` 说明；案例里出现手册没列的现场原因，也可以加一条 cause 并写明“表 6 未列，案例补充”；
-4. **补测试**：`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
+4. **补测试**：`tests/identify.jsonl` 加定位用例，`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
 5. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过才提交；顺便核对 README 里的数字。
 
 ## v1 条目说明

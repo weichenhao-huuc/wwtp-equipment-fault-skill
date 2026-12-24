@@ -1,0 +1,242 @@
+# 设备目录（taxonomy + 系列/条目索引）——全库唯一的总入口
+#
+# 层级：大类 category → 子类 type → 品牌/系列 line → 故障条目 entries
+# 用途：
+#   1. resolve.py：现场不知道设备是什么/哪个大类时，按位置、外观、用途、叫法逐级定位
+#   2. lookup.py：先按型号/品牌锁定 line，再在 line 内的条目里检索，防止跨品牌串条目
+#   3. validate.py：校验每个条目恰好挂在一条 active line 下，applies_to 与 line 一致
+# status 取值：active（已收录故障条目）/ planned（已建目录、手册或案例在收集，条目未建）
+schema_version: 1
+
+categories:
+  - id: pump
+    name: 泵类
+    aka: [泵, 水泵]
+    typical_locations: [进水泵房, 提升泵房, 集水井, 泵坑, 污泥泵房, 加药间]
+    traits: [有进口和出口管道, 电机带动叶轮或转子, 靠液位/阀位/压力表判断运行]
+    types:
+      - id: submersible-sewage-pump
+        name: 潜水排污泵
+        status: active
+        aka: [潜污泵, 潜水泵, 潜水排污泵, 潜水污水泵, 污水潜水泵, 潜水泵, 集水井泵]
+        typical_locations: [集水井, 进水泵房, 提升泵房, 泵坑, 调节池]
+        traits:
+          - 泵和电机连成一体，整机泡在液下，外面看不到联轴器和皮带
+          - 顶部有吊环/吊链，电缆从顶部引出，常配自动耦合器或导轨
+          - 靠浮球/液位计自动启停，出口是法兰或软管
+        excludes:
+          - 卧式离心泵（地面安装，能看见联轴器和底座）
+          - 长轴液下泵（有立柱、传动轴和联轴器，常见于循环泵坑）
+          - 螺杆泵/加药泵（体积小，接药箱和计量管路）
+        lines:
+          - id: sulzer-j
+            brand: Sulzer（苏尔寿）
+            series: J / JS / J LS
+            models: [J4, J7, JS4, JS7, JS8, J4 LS, J7 LS]
+            status: active
+            manual: sulzer-j-series
+            aliases: [sulzer, 苏尔寿, J4, J7, JS4, JS7, JS8, J4LS, J7LS]
+            entries:
+              - pump-sulzer-j-no-start
+              - pump-sulzer-j-trip
+              - pump-sulzer-j-low-flow
+              - pump-sulzer-j-noise
+          - id: desmi-xp
+            brand: DESMI（代斯米）
+            series: XP
+            status: planned
+            manual: desmi-xp
+            aliases: [desmi, 代斯米, XP]
+            note: 手册 T1743CN 已摘录、多源对照已完成，故障条目待建
+      - id: submersible-cutting-pump
+        name: 切割型潜水排污泵
+        status: planned
+        aka: [切割泵, 切割型潜污泵, 切割潜污泵, WQX, 连成WQX]
+        typical_locations: [集水井, 住宅小区污水井, 小型提升泵站]
+        traits:
+          - 外形与普通潜污泵相似，底部进水口带旋转刀具/切割盘
+          - 主要用于含长纤维、易缠绕的污水
+        excludes: [普通潜污泵（无切割刀具）]
+        note: 连成 WQX 手册已摘录（liancheng-wqx），故障表没有噪音/振动条目；条目待建
+      - id: screw-pump
+        name: 螺杆泵（污泥/加药输送）
+        status: planned
+        aka: [螺杆泵, 单螺杆泵, 污泥螺杆泵, 加药螺杆泵]
+        typical_locations: [污泥泵房, 脱水机房, 加药间]
+        traits: [有定子和转子（橡胶定子）, 出口脉动小、可输送高粘度污泥, 常配变频]
+        excludes: [潜污泵（无定子）]
+      - id: dosing-pump
+        name: 计量泵/加药泵
+        status: planned
+        aka: [计量泵, 加药泵, 隔膜泵, 柱塞泵]
+        typical_locations: [加药间, 消毒间, 絮凝剂配制区]
+        traits: [体积小, 接药箱和细药管, 流量可调, 有隔膜或柱塞]
+        excludes: [污水提升泵]
+
+  - id: screening
+    name: 格栅/拦污设备
+    aka: [格栅, 格栅机, 除污机, 拦污设备]
+    typical_locations: [粗格栅渠, 细格栅渠, 进水泵房前池]
+    traits: [横跨在进水渠上, 有栅条/栅隙, 齿耙或转鼓把垃圾捞起, 后接螺旋或皮带输送机]
+    types:
+      - id: bar-screen
+        name: 格栅机（回转式/阶梯式/链条式）
+        status: planned
+        aka: [格栅机, 回转格栅, 阶梯格栅, 链条格栅, 齿耙, 耙齿, 细格栅, 粗格栅, 机械格栅]
+        typical_locations: [粗格栅渠, 细格栅渠, 进水渠]
+        traits: [有栅条和齿耙, 电机减速机带动链条/耙齿做回转或往复运动, 常报卡阻/过载跳停]
+        excludes: [转鼓格栅（圆筒形）]
+      - id: drum-screen
+        name: 转鼓格栅（转鼓式细格栅）
+        status: planned
+        aka: [转鼓, 转鼓格栅, 转鼓式格栅, 细格栅转鼓]
+        typical_locations: [细格栅渠, 膜前端]
+        traits: [圆筒形转鼓, 鼓面有滤网/栅缝, 内部有螺旋输送或冲洗装置]
+        excludes: [耙齿式格栅]
+
+  - id: blower-aeration
+    name: 鼓风/曝气设备
+    aka: [鼓风机, 风机, 曝气设备]
+    typical_locations: [鼓风机房, 曝气池边, 生化池]
+    traits: [出口接风管到曝气池, 有消音器/过滤器/止回阀, 运行声音大]
+    types:
+      - id: roots-blower
+        name: 罗茨鼓风机
+        status: planned
+        aka: [罗茨风机, 罗茨鼓风机, 三叶罗茨, 罗茨]
+        typical_locations: [鼓风机房, 曝气池旁]
+        traits: [机头有两个转子（三叶）, 皮带或联轴器传动, 有气压表和泄压阀, 声音低沉]
+        excludes: [离心鼓风机（蜗壳大、高速）]
+      - id: centrifugal-blower
+        name: 离心鼓风机/空气悬浮鼓风机
+        status: planned
+        aka: [离心风机, 离心鼓风机, 空气悬浮风机, 磁悬浮风机, 单级高速]
+        typical_locations: [鼓风机房]
+        traits: [蜗壳式, 转速高, 常带变频器和轴承温度/振动监测]
+        excludes: [罗茨鼓风机（容积式、皮带传动）]
+      - id: surface-aerator
+        name: 表面曝气机
+        status: planned
+        aka: [表曝机, 表面曝气机, 倒伞曝气机, 转刷曝气机]
+        typical_locations: [氧化沟, 卡鲁塞尔池]
+        traits: [飘在池面, 有叶轮/转刷打水, 通过水面翻花充氧]
+        excludes: [鼓风曝气（池底有曝气头）]
+
+  - id: sludge-scraper
+    name: 排泥/刮泥设备
+    aka: [刮泥机, 吸泥机, 排泥设备]
+    typical_locations: [初沉池, 二沉池, 浓缩池]
+    traits: [安装在圆形或矩形沉淀池上, 有桁架/刮板/吸泥管, 绕池中心或沿池边行走]
+    types:
+      - id: scraper
+        name: 刮泥机（中心/周边传动）
+        status: planned
+        aka: [刮泥机, 中心传动刮泥机, 周边传动刮泥机, 刮泥桥, 刮板]
+        typical_locations: [初沉池, 二沉池, 浓缩池]
+        traits: [池面有桥架/桁架, 底部刮板把泥刮到泥斗, 有行走轮或中心驱动]
+        excludes: [吸泥机（带吸泥管和排泥槽）]
+      - id: suction-dredger
+        name: 吸泥机
+        status: planned
+        aka: [吸泥机, 虹吸吸泥机, 行车式吸泥机]
+        typical_locations: [二沉池, 平流沉淀池]
+        traits: [有吸泥管/虹吸管, 沿池长行走, 把污泥吸到排泥槽]
+        excludes: [刮泥机]
+
+  - id: dewatering
+    name: 污泥脱水设备
+    aka: [脱水机, 压滤机, 污泥脱水机]
+    typical_locations: [污泥脱水机房, 污泥浓缩脱水车间]
+    traits: [前端有加药絮凝, 进泥是含水率高的污泥, 出泥是泥饼, 有滤液回流]
+    types:
+      - id: belt-filter
+        name: 带式压滤机
+        status: planned
+        aka: [带式压滤机, 带式脱水机, 压滤带, 滤布]
+        typical_locations: [污泥脱水机房]
+        traits: [上下两条滤布夹着泥走, 有张紧辊和刮泥板, 连续运行]
+        excludes: [板框压滤机（间歇、滤板）]
+      - id: plate-filter
+        name: 板框压滤机
+        status: planned
+        aka: [板框压滤机, 板框机, 滤板, 隔膜压滤机]
+        typical_locations: [污泥脱水机房]
+        traits: [一排滤板压紧后进泥, 间歇卸泥, 有液压站/拉板小车]
+        excludes: [带式压滤机]
+      - id: decanter
+        name: 离心脱水机（卧螺沉降离心机）
+        status: planned
+        aka: [离心脱水机, 卧螺离心机, 卧螺, 差速器]
+        typical_locations: [污泥脱水机房]
+        traits: [卧式圆筒转鼓高速旋转, 有差速器和主副电机, 振动和噪音明显]
+        excludes: [带式/板框压滤机]
+      - id: screw-press
+        name: 叠螺脱水机
+        status: planned
+        aka: [叠螺, 叠螺脱水机, 叠螺机, 螺旋压榨]
+        typical_locations: [污泥脱水机房, 小型污水站]
+        traits: [倾斜安装, 由固定环和游动环叠成, 内部有螺旋轴]
+        excludes: [卧螺离心机]
+
+  - id: dosing-mixing
+    name: 加药与搅拌设备
+    aka: [搅拌器, 搅拌机, 加药设备]
+    typical_locations: [加药间, 调节池, 厌氧池, 缺氧池, 反应池]
+    traits: [搅拌/混合作用, 有电机带动的叶轮或桨叶]
+    types:
+      - id: submersible-mixer
+        name: 潜水搅拌器/推流器
+        status: planned
+        aka: [潜水搅拌器, 潜水搅拌机, 推流器, 潜水推进器]
+        typical_locations: [调节池, 厌氧池, 缺氧池]
+        traits: [整机浸没在水中, 有导杆/吊链固定, 叶轮是桨叶式, 推动池内水流]
+        excludes: [潜水排污泵（出口接管道）]
+      - id: mixer
+        name: 搅拌机（立式/桨式）
+        status: planned
+        aka: [搅拌机, 立式搅拌机, 桨式搅拌机, 框式搅拌机, 搅拌桨]
+        typical_locations: [溶药池, 混合池, 反应池]
+        traits: [电机在池顶/平台上, 长轴伸入池内带桨叶]
+        excludes: [潜水搅拌器（整机在水下）]
+
+  - id: conveying
+    name: 输送设备
+    aka: [输送机, 输送设备]
+    typical_locations: [格栅间, 脱水机房, 污泥堆棚]
+    traits: [输送栅渣/泥饼/污泥, 有电机减速机和长条形槽体]
+    types:
+      - id: screw-conveyor
+        name: 螺旋输送机
+        status: planned
+        aka: [螺旋输送机, 无轴螺旋, 有轴螺旋, 螺旋输送]
+        typical_locations: [格栅后, 脱水机下方]
+        traits: [U 型槽体内有螺旋叶片/无轴螺旋, 出口有落料口]
+        excludes: [皮带输送机]
+      - id: belt-conveyor
+        name: 皮带输送机
+        status: planned
+        aka: [皮带输送机, 皮带机, 输送带]
+        typical_locations: [泥饼堆棚, 栅渣外运]
+        traits: [有环形皮带、滚筒和托辊, 表面输送泥饼或栅渣]
+        excludes: [螺旋输送机]
+
+  - id: valve-gate
+    name: 阀门与闸门
+    aka: [阀门, 闸门, 启闭机]
+    typical_locations: [出水井, 进水渠, 池壁, 管道上]
+    traits: [装在管道或渠道上, 用来截断/调节水流, 有手轮、执行器或丝杆]
+    types:
+      - id: gate-valve
+        name: 阀门（闸阀/蝶阀/止回阀）
+        status: planned
+        aka: [闸阀, 蝶阀, 止回阀, 截止阀, 电动阀, 阀门]
+        typical_locations: [出水管道, 泵出口, 加药管]
+        traits: [阀体在管道中, 有手轮/电动执行器, 止回阀靠介质推开]
+        excludes: [渠道闸门/启闭机]
+      - id: penstock
+        name: 闸门与启闭机
+        status: planned
+        aka: [闸门, 启闭机, 螺杆启闭机, 闸板, 拍门]
+        typical_locations: [进水渠, 池壁, 检修井]
+        traits: [方形或圆形闸板, 丝杆/卷扬启闭, 有启闭机平台]
+        excludes: [管道阀门]

@@ -22,13 +22,15 @@
    - 型号范围（3.1 节）、限值（C.W.L.、绝缘电阻、油量）、故障排除表（表 6）都要落进去；
    - 不改写、不总结——`validate.py` 会拿 `quote` 去这个文件里做去空白后的子串比对。
 
-## 2. 建条目（一个现象一个 yaml）
+## 2. 建条目（先登记目录，一个现象一个 yaml）
 
+0. 先在 `references/catalog.yaml` 找到归属：大类 → 子类 → 系列（line）。新设备先建目录（aka / 常见位置 / traits / excludes 写全）；还没条目的标 `planned`，别挂空 entries。
 1. 现象直接取手册故障表的“故障”列，一条现象一个 `references/faults/<id>.yaml`；
-2. `id` 格式：`<设备>-<品牌>-<现象>`，如 `pump-sulzer-j-low-flow`；文件名 = id；
-3. `applies_to` 必须写全 `brand / series / models`，从手册型号表抄，**不能想当然**；
+2. `id` 格式：`<设备缩写>-<品牌系列>-<现象>`，如 `pump-sulzer-j-low-flow`；文件名 = id；
+3. `applies_to` 必须写全 `brand / series / models`，必须和 catalog 里对应 line 完全一致（validate 会查）；
 4. `phenomenon` 列 6–12 个现场大白话关键词（越贴近工人说法越好）；
-5. `title` 一句话，和 phenomenon 的口径一致。
+5. `title` 一句话，和 phenomenon 的口径一致；
+6. 把条目 id 写进 catalog 该 line 的 `entries`，line 的 `status` 改 `active`。
 
 ## 3. 写 causes
 
@@ -76,7 +78,8 @@
 
 ## 7. 测试（必写，不然 CI 没活干）
 
-1. `tests/cases.jsonl`：新增条目至少加 1 条正例；另外定期加负例/歧义（超范围、未收录、太模糊）；
+1. `tests/identify.jsonl`：新增设备子类/系列至少加 1 条现场定位用例（命中系列或子类，planned 就期望定位到它、由 lookup 判未收录）；
+2. `tests/cases.jsonl`：新增条目至少加 1 条正例；另外定期加负例/歧义（超范围、未收录、太模糊）；
 2. `tests/triage_paths.jsonl`：
    - 每个 cause 至少一条路径能 `conclude` 到它；
    - `see` / `other` / `need_answer` 各至少测一次；
@@ -97,7 +100,9 @@
 - [ ] 每个 `cause` 至少一条 manual 逐字 quote，且被 `conclude` 引用？
 - [ ] 跨品牌/跨机型案例写 `note` 了吗？题录不全有如实标注吗？
 - [ ] `safety` 照原文没弱化？
+- [ ] 条目已登记进 `catalog.yaml`，applies_to 与 line 的 brand/series/models 一致？
 - [ ] 新增节点/分支，`triage_paths.jsonl` 同步了吗？
+- [ ] 新增设备，`identify.jsonl` 加定位用例了吗？
 - [ ] README 里的数字（原因数、案例数、eval 项数、追问路径数）同步了吗？
 - [ ] `validate.py` + `eval.py` 全绿、CI 绿？
 
