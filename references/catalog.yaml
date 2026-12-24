@@ -91,20 +91,48 @@ categories:
             status: active
             manual: flygt-3102
             aliases: [Flygt 3102, 飞力 3102, Xylem 3102, N 3102, 3102]
-            note: 手册 90016001_2.0 覆盖 Flygt 3102（含 Adaptive N™ 液压，同时覆盖 D/F/M 液压配置）；3085、3127、3153 等其他 N 系列型号未收录
+            note: 手册 90016001_2.0 覆盖 Flygt 3102（含 Adaptive N™ 液压，同时覆盖 D/F/M 液压配置）；3153 等其他 N 系列型号未收录
             entries:
               - pump-flygt-3102-no-start
               - pump-flygt-3102-wont-stop
               - pump-flygt-3102-rapid-cycle
               - pump-flygt-3102-trip
               - pump-flygt-3102-low-flow
+          - id: flygt-3127
+            brand: Xylem Flygt（飞力）
+            series: 3127 系列
+            models: ["Flygt 3127 系列（手册 90016101_2.0；含 Adaptive N™ 液压，具体型号按铭牌）"]
+            status: active
+            manual: flygt-3127
+            aliases: [Flygt 3127, 飞力 3127, Xylem 3127, N 3127, 3127]
+            note: 手册 90016101_2.0 覆盖 Flygt 3127（含 Adaptive N™ 液压，同时覆盖 D/F/M 液压配置）；其他 N 系列型号未在本条目覆盖
+            entries:
+              - pump-flygt-3127-no-start
+              - pump-flygt-3127-wont-stop
+              - pump-flygt-3127-rapid-cycle
+              - pump-flygt-3127-trip
+              - pump-flygt-3127-low-flow
+          - id: flygt-3085
+            brand: Xylem Flygt（飞力）
+            series: 3085 系列
+            models: ["Flygt 3085 系列（手册 898548_10.0；含 Adaptive N™ 液压，具体型号按铭牌）"]
+            status: active
+            manual: flygt-3085
+            aliases: [Flygt 3085, 飞力 3085, Xylem 3085, N 3085, 3085]
+            note: 手册 898548_10.0 覆盖 Flygt 3085（含 Adaptive N™ 液压，同时覆盖 C/D/F/M/N 等液压配置）；其他 N 系列型号未在本条目覆盖
+            entries:
+              - pump-flygt-3085-no-start
+              - pump-flygt-3085-wont-stop
+              - pump-flygt-3085-rapid-cycle
+              - pump-flygt-3085-trip
+              - pump-flygt-3085-low-flow
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）
-            models: ["N 系列其他型号（3069 / 3085 / 3127 / 3153 / 3171 / 3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
+            models: ["N 系列其他型号（3069 / 3153 / 3171 / 3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
             status: planned
-            aliases: [N 系列, N 3069, 3069, N 3085, 3085, N 3127, 3127, N 3153, 3153, N 3171, 3171, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
-            note: 目前只收录了 Flygt 3102（line flygt-3102）；3102 请按型号查，其他 N 系列型号（如 3085/3127/3153）未收录
+            aliases: [N 系列, N 3069, 3069, N 3153, 3153, N 3171, 3171, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
+            note: 目前已收录 Flygt 3102 / 3127 / 3085（line flygt-3102 / flygt-3127 / flygt-3085）；这些型号请按具体系列查，其他 N 系列型号（如 3153）未收录
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: active
@@ -184,11 +212,31 @@ categories:
     types:
       - id: roots-blower
         name: 罗茨鼓风机
-        status: planned
+        status: active
         aka: [罗茨风机, 罗茨鼓风机, 三叶罗茨, 罗茨]
         typical_locations: [鼓风机房, 曝气池旁]
         traits: [机头有两个转子（三叶）, 皮带或联轴器传动, 有气压表和泄压阀, 声音低沉]
         excludes: [离心鼓风机（蜗壳大、高速）]
+        lines:
+          - id: huadong-hdsr
+            brand: 山东华东风机
+            series: HDSR 系列
+            models: ["HDSR-50", "HDSR-65", "HDSR-80", "HDSR-100", "HDSR-125", "HDSR-150", "HDSR-175", "HDSR-200", "HDSR-250", "HDSR-300"]
+            status: active
+            manual: huadong-hdsr
+            aliases: [华东风机, 华东 HDSR, HDSR, HDSR 罗茨, 华东风机 HDSR, HDSR 系列]
+            note: 手册为《华东风机 HDSR 系列三叶罗茨鼓风机使用说明书》（山东华东风机有限公司）；不覆盖百事德 BKW 等其他品牌/系列
+            entries:
+              - blower-hdsr-not-turn
+              - blower-hdsr-noise
+              - blower-hdsr-overheat
+              - blower-hdsr-low-flow
+              - blower-hdsr-pressure-surge
+              - blower-hdsr-oil-leak
+              - blower-hdsr-motor-not-turn
+              - blower-hdsr-motor-reverse
+              - blower-hdsr-motor-overheat
+              - blower-hdsr-motor-low-speed
       - id: centrifugal-blower
         name: 离心鼓风机/空气悬浮鼓风机
         status: planned

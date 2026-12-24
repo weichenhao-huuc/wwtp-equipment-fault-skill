@@ -1,0 +1,171 @@
+# 现象：泵输送水量太小或不出水（7.6 The pump delivers too little or no water）
+# 知识源：Flygt 3127 Installation, Operation, and Maintenance Manual 90016101_2.0 第 7.6 节（references/manuals/flygt-3127.md，英文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3127-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3127 系列
+  models: ["Flygt 3127 系列（手册 90016101_2.0；含 Adaptive N™ 液压，具体型号按铭牌）"]
+title: 泵输送水量太小或不出水
+phenomenon:
+  - Flygt 3127 出水量少
+  - Flygt 3127 不出水
+  - 飞力 3127 流量不足
+  - 3127 泵流量小
+  - 泵输送流量太小
+  - 泵不出水
+  - 泵抽水量少
+  - 潜污泵出水量少
+triage:
+  - id: q1
+    ask: 看铭牌上的旋向标记（L=左、R=右），启动瞬间叶轮转向是不是和标记一致，有没有转反？
+    why: 第 7.6 节第一条原因是叶轮转向错误，铭牌给出 L/R 旋向
+    options:
+      - key: a
+        text: 转反了，和铭牌标记不一致
+        conclude: [c1]
+      - key: b
+        text: 转向正确
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 看进出口阀门：有没有阀门位置不对、没打开或装反？
+    why: 第 7.6 节列了一个或多个阀门位置不对
+    options:
+      - key: a
+        text: 有，阀门位置不对、没开或装反
+        conclude: [c2]
+      - key: b
+        text: 没有，阀门位置和方向都正常
+        then: q3
+  - id: q3
+    ask: 断电挂牌后盘叶轮：叶轮能不能轻松转动？
+    why: 第 7.6 节列了用手盘叶轮很困难
+    options:
+      - key: a
+        text: 盘不动或很费力
+        conclude: [c3]
+      - key: b
+        text: 能轻松转动
+        then: q4
+  - id: q4
+    ask: 检查进/出水管路：有没有管道堵塞？
+    why: 第 7.6 节列了管道堵塞
+    options:
+      - key: a
+        text: 有，管道堵塞
+        conclude: [c4]
+      - key: b
+        text: 没有，管道通畅
+        then: q5
+  - id: q5
+    ask: 检查管道和接头：有没有泄漏？
+    why: 第 7.6 节列了管道和接头泄漏
+    options:
+      - key: a
+        text: 有，管道或接头泄漏
+        conclude: [c5]
+      - key: b
+        text: 没有，管道和接头无泄漏
+        then: q6
+  - id: q6
+    ask: 检查叶轮、泵体和泵壳：有没有磨损迹象？
+    why: 第 7.6 节列了叶轮、泵和泵壳磨损
+    options:
+      - key: a
+        text: 有，叶轮、泵体或泵壳已磨损
+        conclude: [c6]
+      - key: b
+        text: 没有明显磨损
+        then: q7
+  - id: q7
+    ask: 看运行液位：液位是不是太低（低于最低液位或吸入空气）？
+    why: 第 7.6 节列了液位太低
+    options:
+      - key: a
+        text: 是，液位太低或吸入空气
+        conclude: [c7]
+      - key: b
+        text: 不是，运行液位正常
+        other: 第 7.6 节列的七类原因（叶轮转向错误、阀门位置不对、叶轮难盘动、管道堵塞、管道和接头泄漏、叶轮/泵/泵壳磨损、液位太低）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 叶轮转向错误。
+    prior: high
+    confirm: 启动瞬间叶轮转向与铭牌 L/R 标记不一致
+    fix: 三相泵互换两根相线；单相泵联系销售或授权服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "The impeller rotates in the wrong direction."
+  - id: c2
+    cause: 一个或多个阀门位置不对。
+    prior: high
+    confirm: 现场检查阀门开度、安装方向和位置，有阀门未打开或装反
+    fix: 把位置不对的阀门复位，必要时更换；按介质流向检查所有阀门是否装对，检查所有阀门是否开到位。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "One or more of the valves are set in the wrong positions."
+  - id: c3
+    cause: 用手盘叶轮很困难。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动或很费力
+    fix: 清理叶轮，清理集水井，检查叶轮是否修整正确。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "The impeller is difficult to rotate by hand."
+  - id: c4
+    cause: 管道堵塞。
+    prior: high
+    confirm: 检查进/出水管路发现堵塞或过流不畅
+    fix: 清理管道，保证流通顺畅。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "The pipes are obstructed."
+  - id: c5
+    cause: 管道和接头泄漏。
+    prior: medium
+    confirm: 检查管道、法兰和接头，发现渗漏
+    fix: 找出泄漏并密封。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "The pipes and joints leak."
+  - id: c6
+    cause: 叶轮、泵和泵壳有磨损迹象。
+    prior: medium
+    confirm: 拆检或外观检查发现叶轮、泵体、泵壳磨损
+    fix: 更换磨损零件。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "There are signs of wear on the impeller, pump, and casing."
+  - id: c7
+    cause: 液位太低。
+    prior: medium
+    confirm: 运行水位低于最低液位，或泵吸入空气/无法灌泵
+    fix: 检查液位传感器设定是否正确；按安装型式增加引水措施（如底阀）；问题仍存在时联系销售或授权服务代表并提供序列号。
+    sources:
+      - type: manual
+        doc: flygt-3127
+        section: "7.6"
+        quote: "The liquid level is too low."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 流量明显过低或不出水时，若电流、电压异常或出现异常声响，立即停机检查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮时，只走吊环/吊链，不能拉电缆

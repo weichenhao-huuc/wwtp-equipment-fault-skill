@@ -23,3 +23,10 @@
 {"id":"i23","text":"Xylem Flygt N 系列潜污泵","expect":"line:flygt-n"}
 {"id":"i24","text":"Flygt 3102 潜污泵不启动","expect":"line:flygt-3102"}
 {"id":"i25","text":"飞力 N 3153 潜污泵不出水","expect":"line:flygt-n"}
+{"id":"i26","text":"Flygt 3127 潜污泵不启动","expect":"line:flygt-3127"}
+{"id":"i27","text":"飞力 3127 电机保护跳闸","expect":"line:flygt-3127"}
+{"id":"i28","text":"Flygt 3085 潜污泵不启动","expect":"line:flygt-3085"}
+{"id":"i29","text":"飞力 3085 电机保护跳闸","expect":"line:flygt-3085"}
+{"id":"i30","text":"华东风机 HDSR 罗茨鼓风机不转","expect":"line:huadong-hdsr"}
+{"id":"i31","text":"HDSR-125 罗茨风机风量不足","expect":"line:huadong-hdsr"}
+{"id":"i32","text":"罗茨鼓风机不转","expect":"type:roots-blower"}

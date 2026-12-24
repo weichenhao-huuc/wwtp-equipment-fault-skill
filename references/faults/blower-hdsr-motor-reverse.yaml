@@ -1,0 +1,63 @@
+id: blower-hdsr-motor-reverse
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东华东风机
+  series: HDSR 系列
+  models:
+  - HDSR-50
+  - HDSR-65
+  - HDSR-80
+  - HDSR-100
+  - HDSR-125
+  - HDSR-150
+  - HDSR-175
+  - HDSR-200
+  - HDSR-250
+  - HDSR-300
+title: 罗茨鼓风机电机反转
+phenomenon:
+- HDSR 罗茨风机反转
+- 华东风机转向反了
+- 罗茨鼓风机电机反转
+- 罗茨风机倒转
+- 风机旋转方向反了
+- 电机反转
+- 反转
+- 转向反了
+triage:
+- id: q1
+  ask: 检查电源接线和接头：是否连接错误（相序接反）？
+  why: 电机反转在故障表里只列了“连接错误”
+  options:
+  - key: a
+    text: 是，接线连接错误
+    conclude:
+    - c1
+  - key: b
+    text: 接线正确但仍反转
+    other: 故障表电机反转只列了“连接错误”，接线正确时联系厂家/电工检查控制回路和电机。
+causes:
+- id: c1
+  cause: 连接错误
+  prior: high
+  confirm: 检查电源接线/接头相序，确认连接错误（从皮带轮侧看主动轴应逆时针）
+  fix: 检查接头（按正确相序重新接线）。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 连接错误
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 检查接头
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时应立即按操作程序停机
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 突然断电或故障时立即采取措施

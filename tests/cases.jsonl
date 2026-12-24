@@ -46,3 +46,23 @@
 {"id":"c46","kind":"diagnose","text":"Flygt 3102 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3102-rapid-cycle"}
 {"id":"c47","kind":"diagnose","text":"Flygt 3102 潜污泵电机保护跳闸","expect":"pump-flygt-3102-trip"}
 {"id":"c48","kind":"diagnose","text":"Flygt 3102 潜污泵不出水","expect":"pump-flygt-3102-low-flow"}
+{"id":"c49","kind":"diagnose","text":"Flygt 3127 潜污泵不能启动，控制柜有报警","expect":"pump-flygt-3127-no-start"}
+{"id":"c50","kind":"diagnose","text":"Flygt 3127 潜污泵液位到了还不停机","expect":"pump-flygt-3127-wont-stop"}
+{"id":"c51","kind":"diagnose","text":"Flygt 3127 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3127-rapid-cycle"}
+{"id":"c52","kind":"diagnose","text":"Flygt 3127 潜污泵电机保护跳闸","expect":"pump-flygt-3127-trip"}
+{"id":"c53","kind":"diagnose","text":"Flygt 3127 潜污泵不出水","expect":"pump-flygt-3127-low-flow"}
+{"id":"c54","kind":"diagnose","text":"Flygt 3085 潜污泵不能启动，控制柜有报警","expect":"pump-flygt-3085-no-start"}
+{"id":"c55","kind":"diagnose","text":"Flygt 3085 潜污泵液位到了还不停机","expect":"pump-flygt-3085-wont-stop"}
+{"id":"c56","kind":"diagnose","text":"Flygt 3085 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3085-rapid-cycle"}
+{"id":"c57","kind":"diagnose","text":"Flygt 3085 潜污泵电机保护跳闸","expect":"pump-flygt-3085-trip"}
+{"id":"c58","kind":"diagnose","text":"Flygt 3085 潜污泵不出水","expect":"pump-flygt-3085-low-flow"}
+{"id":"c59","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机不转，手盘也盘不动","expect":"blower-hdsr-not-turn"}
+{"id":"c60","kind":"diagnose","text":"HDSR 罗茨鼓风机异响振动大","expect":"blower-hdsr-noise"}
+{"id":"c61","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机过热，机壳烫手","expect":"blower-hdsr-overheat"}
+{"id":"c62","kind":"diagnose","text":"HDSR 罗茨鼓风机气流不足，风量小","expect":"blower-hdsr-low-flow"}
+{"id":"c63","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机排气压力突然上升","expect":"blower-hdsr-pressure-surge"}
+{"id":"c64","kind":"diagnose","text":"HDSR 罗茨鼓风机漏油","expect":"blower-hdsr-oil-leak"}
+{"id":"c65","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机电机不转","expect":"blower-hdsr-motor-not-turn"}
+{"id":"c66","kind":"diagnose","text":"HDSR 罗茨鼓风机电机反转","expect":"blower-hdsr-motor-reverse"}
+{"id":"c67","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机电机过热","expect":"blower-hdsr-motor-overheat"}
+{"id":"c68","kind":"diagnose","text":"HDSR 罗茨鼓风机电机转速过低","expect":"blower-hdsr-motor-low-speed"}

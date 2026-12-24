@@ -1,0 +1,90 @@
+# 现象：使用液位传感器时泵不停止（7.2 The pump does not stop when a level sensor is used）
+# 知识源：Flygt 3085 Installation, Operation, and Maintenance Manual 898548_10.0 第 7.2 节（references/manuals/flygt-3085.md，英文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3085-wont-stop
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3085 系列
+  models: ["Flygt 3085 系列（手册 898548_10.0；含 Adaptive N™ 液压，具体型号按铭牌）"]
+title: 使用液位传感器时泵不停止
+phenomenon:
+  - Flygt 3085 不停机
+  - Flygt 3085 液位到了还不停
+  - 飞力 3085 不停止
+  - 3085 泵不停机
+  - 泵不停机
+  - 不停机
+  - 液位到了还不停
+  - 液位传感器不停止
+  - 泵抽不到停止液位
+  - 停泵液位不动作
+triage:
+  - id: q1
+    ask: 看泵能不能把集水井抽到停止液位：水位能不能降到停止液位？
+    why: 第 7.2 节第一条原因是泵无法把集水井抽到停止液位
+    options:
+      - key: a
+        text: 抽不到，水位降不到停止液位
+        conclude: [c1]
+      - key: b
+        text: 能抽到停止液位，但泵还不停
+        then: q2
+  - id: q2
+    ask: 检查液位传感设备：液位调节器有没有脏污、卡住或失灵，接触器和控制回路是否正常？
+    why: 第 7.2 节列了液位检测设备故障，包含液位调节器、接触器和控制回路
+    options:
+      - key: a
+        text: 有，液位调节器或控制回路异常
+        conclude: [c2]
+      - key: b
+        text: 没有，液位调节器和控制回路都正常
+        then: q3
+  - id: q3
+    ask: 看停止液位设定：是不是设得太低？
+    why: 第 7.2 节列了停止液位设得太低
+    options:
+      - key: a
+        text: 是，停止液位设得太低
+        conclude: [c3]
+      - key: b
+        text: 不是，停止液位设定合理
+        other: 第 7.2 节列的三类原因（泵无法抽到停止液位、液位检测设备故障、停止液位设得太低）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 泵无法把集水井抽到停止液位。
+    prior: high
+    confirm: 运行中水位降不到停止液位；检查管道/排出连接泄漏、叶轮堵塞、止回阀失灵或泵能力不足
+    fix: 检查管道和/或排出连接有无泄漏、叶轮是否堵塞、止回阀是否正常、泵能力是否足够；容量不足时联系销售或授权服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3085
+        section: "7.2"
+        quote: "The pump is unable to empty the sump to the stop level."
+  - id: c2
+    cause: 液位检测设备故障。
+    prior: high
+    confirm: 液位调节器脏污、卡住或动作不正常，接触器或控制回路异常
+    fix: 清洁液位调节器，检查其功能，检查接触器和控制回路，更换所有损坏件。
+    sources:
+      - type: manual
+        doc: flygt-3085
+        section: "7.2"
+        quote: "There is a malfunction in the level-sensing equipment."
+  - id: c3
+    cause: 停止液位设得太低。
+    prior: medium
+    confirm: 现场查看停止液位设定值，低于实际可达到的停泵液位
+    fix: 调高停止液位；问题仍存在时联系销售或授权服务代表并提供序列号。
+    sources:
+      - type: manual
+        doc: flygt-3085
+        section: "7.2"
+        quote: "The stop level is set too low."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 泵无法停机会导致低液位运行；电流、电压异常或出现异常声响时立即停机排查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮或止回阀时，只走吊环/吊链，不能拉电缆

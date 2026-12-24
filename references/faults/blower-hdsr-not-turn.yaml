@@ -1,0 +1,122 @@
+id: blower-hdsr-not-turn
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东华东风机
+  series: HDSR 系列
+  models:
+  - HDSR-50
+  - HDSR-65
+  - HDSR-80
+  - HDSR-100
+  - HDSR-125
+  - HDSR-150
+  - HDSR-175
+  - HDSR-200
+  - HDSR-250
+  - HDSR-300
+title: 罗茨鼓风机不转（电机能转/不能盘动/机内杂物）
+phenomenon:
+- HDSR 罗茨风机不转
+- 华东风机不转
+- 罗茨鼓风机不转
+- 罗茨风机不能启动
+- 风机盘不动
+- 罗茨风机卡死
+- 风机转不动
+- 风机不转
+- 不转
+- 盘不动
+- 风机卡死
+triage:
+- id: q1
+  ask: 断电挂牌后手盘皮带轮/联轴器：风机转子能不能转动？
+  why: 故障表把“风机不转”先分成用手能正反转和用手不能转两类
+  options:
+  - key: a
+    text: 能正反自由转动
+    then: q2
+  - key: b
+    text: 盘不动或卡死
+    then: q3
+  - key: c
+    text: 看不出或没有工具盘车
+    other: 现场判断不了，先按表列原因排查或联系厂家；不要强行通电启动。
+- id: q2
+  ask: 能转动时请电工检查：电机是否损坏（绕组、供电或电机本体异常）？
+  why: “用手能正反转”在表中对应电机损坏
+  options:
+  - key: a
+    text: 电机损坏
+    conclude:
+    - c1
+  - key: b
+    text: 电机正常
+    other: 故障表列的三类原因（电机损坏、转子堵住、内含杂物）均未对上，联系厂家检查风机本体与控制回路。
+  - key: c
+    text: 看不出或未检查
+    other: 现场判断不了，联系厂家或电工检查电机；不要反复通电。
+- id: q3
+  ask: 盘不动时拆开检查：是转子堵住/转子卡死，还是机壳内进了杂物？
+  why: “用手不能转”在表中对应转子堵住或内含杂物
+  options:
+  - key: a
+    text: 转子堵住或转子干涉卡死
+    conclude:
+    - c2
+  - key: b
+    text: 机壳内有杂物
+    conclude:
+    - c3
+  - key: c
+    text: 看不出
+    other: 现场判断不了，联系厂家拆检；不要强行盘车或通电。
+causes:
+- id: c1
+  cause: 电机损坏
+  prior: high
+  confirm: 断电后手盘能正反自由转动，电工检查电机绕组/供电/电机本体异常
+  fix: 维修或更换电机。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 电机损坏
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 维修或更换电机
+- id: c2
+  cause: 转子堵住
+  prior: high
+  confirm: 断电挂牌后手盘皮带轮盘不动，拆开机壳见转子卡死/间隙异常
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 转子堵住
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 拆开修理
+- id: c3
+  cause: 内含杂物
+  prior: medium
+  confirm: 断电挂牌后拆开机壳，看到机壳内有异物、杂物
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 内含杂物
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 拆开修理
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时应立即按操作程序停机

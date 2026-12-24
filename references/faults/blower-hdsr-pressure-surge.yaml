@@ -1,0 +1,181 @@
+id: blower-hdsr-pressure-surge
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东华东风机
+  series: HDSR 系列
+  models:
+  - HDSR-50
+  - HDSR-65
+  - HDSR-80
+  - HDSR-100
+  - HDSR-125
+  - HDSR-150
+  - HDSR-175
+  - HDSR-200
+  - HDSR-250
+  - HDSR-300
+title: 罗茨鼓风机排气压力突然上升
+phenomenon:
+- HDSR 罗茨风机压力突然升高
+- 华东风机超压
+- 罗茨鼓风机排气压力高
+- 罗茨风机憋压
+- 风机出口压力突然上升
+- 罗茨风机压力飙升
+- 罗茨鼓风机排气压力突然上升
+- 排气压力突然上升
+- 压力突然升高
+- 超压
+- 憋压
+triage:
+- id: q1
+  ask: 先看排气阀门：阀门是否关闭、损坏或拧反方向？
+  why: 排气压力突然上升先查出口阀门，表里前几项都是阀门问题
+  options:
+  - key: a
+    text: 阀门关闭
+    conclude:
+    - c1
+  - key: b
+    text: 阀门坏或拧反方向
+    conclude:
+    - c5
+  - key: c
+    text: 阀门正常打开
+    then: q2
+- id: q2
+  ask: 看曝气池/集水井水位：水位是否上升？
+  why: 水位上升会增加背压
+  options:
+  - key: a
+    text: 水位上升
+    conclude:
+    - c2
+  - key: b
+    text: 水位正常
+    then: q3
+- id: q3
+  ask: 查进气管：进气管是否堵塞？
+  why: 进气堵塞会造成压力异常
+  options:
+  - key: a
+    text: 进气管堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 进气管畅通
+    then: q4
+- id: q4
+  ask: 查排气管道：管道是否堵塞？
+  why: 排气堵塞会直接憋高压力
+  options:
+  - key: a
+    text: 管道堵塞
+    conclude:
+    - c4
+  - key: b
+    text: 管道畅通
+    then: q5
+- id: q5
+  ask: 看风量/转速：气流是否过强（转速过高或风量偏大）？
+  why: 表里最后一条是气流过强
+  options:
+  - key: a
+    text: 气流过强
+    conclude:
+    - c6
+  - key: b
+    text: 气流正常
+    other: 排气压力突然上升表列的六类原因均已排除，联系厂家检查压力表和安全阀设定。
+causes:
+- id: c1
+  cause: 阀门关闭
+  prior: high
+  confirm: 现场看排气阀门处于关闭或基本关闭位置
+  fix: 充分打开阀门。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 阀门关闭
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 充分打开阀门
+- id: c2
+  cause: 水位上升
+  prior: high
+  confirm: 看曝气池/集水井液位，比正常水位明显上升
+  fix: 调整水位。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 水位上升
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 调整水位
+- id: c3
+  cause: 进气管堵塞
+  prior: medium
+  confirm: 检查进气管/过滤器，有杂物堵塞
+  fix: 清楚杂物。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 进气管堵塞
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 清楚杂物
+- id: c4
+  cause: 管道堵塞
+  prior: medium
+  confirm: 检查排气管道，有杂物或积水堵塞
+  fix: 清楚杂物。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 管道堵塞
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 清楚杂物
+- id: c5
+  cause: 阀门坏或拧反方向
+  prior: medium
+  confirm: 检查阀门：阀芯损坏、卡死或安装/拧的方向与气流相反
+  fix: 更换或反方向拧。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 阀门坏或拧反方向
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 更换或反方向拧
+- id: c6
+  cause: 气流过强
+  prior: low
+  confirm: 看转速/风量：转速调得过高或风量明显偏大
+  fix: 降低转速或排气。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 气流过强
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 降低转速或排气
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时应立即按操作程序停机

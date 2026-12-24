@@ -1,0 +1,317 @@
+id: blower-hdsr-noise
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 山东华东风机
+  series: HDSR 系列
+  models:
+  - HDSR-50
+  - HDSR-65
+  - HDSR-80
+  - HDSR-100
+  - HDSR-125
+  - HDSR-150
+  - HDSR-175
+  - HDSR-200
+  - HDSR-250
+  - HDSR-300
+title: 罗茨鼓风机异常声或振动
+phenomenon:
+- HDSR 罗茨风机异响
+- 华东风机噪音大
+- 罗茨鼓风机振动大
+- 罗茨风机声音异常
+- 罗茨风机嗡嗡响
+- 风机异常振动
+- 罗茨风机噪声大
+- 罗茨鼓风机异响
+- 异响
+- 振动大
+- 噪音大
+- 异常声或振动
+- 声音异常
+- 振动
+triage:
+- id: q1
+  ask: 先看皮带和皮带轮：有没有打滑/松紧不对、皮带轮不正、皮带轮与皮带罩摩擦？
+  why: 先查外部皮带传动，最便宜、不用拆机
+  options:
+  - key: a
+    text: 打滑、V 型带太紧或太松
+    conclude:
+    - c1
+  - key: b
+    text: 皮带轮不正
+    conclude:
+    - c2
+  - key: c
+    text: 皮带轮与皮带罩摩擦
+    conclude:
+    - c3
+  - key: d
+    text: 这些外观检查都正常
+    then: q2
+- id: q2
+  ask: 看油标和油质：齿轮油或轴承油是否缺乏或老化？
+  why: 排除皮带后查润滑，油位/油质可现场观察
+  options:
+  - key: a
+    text: 齿轮油缺乏或老化
+    conclude:
+    - c5
+  - key: b
+    text: 轴承油缺乏或老化
+    conclude:
+    - c4
+  - key: c
+    text: 两种油都正常
+    then: q3
+- id: q3
+  ask: 听安全阀或涂肥皂液检查：安全阀是否漏气？
+  why: 安全阀漏气会产生异常声，可听或涂皂液确认
+  options:
+  - key: a
+    text: 安全阀漏气
+    conclude:
+    - c6
+  - key: b
+    text: 安全阀不漏气
+    then: q4
+- id: q4
+  ask: 查基础和管道：地脚螺栓松、基础强度不够、管道共鸣，属于哪一种？
+  why: 表里把基础/管道引起的振动列在一起，按现场可见项区分
+  options:
+  - key: a
+    text: 地脚螺栓太松
+    conclude:
+    - c10
+  - key: b
+    text: 地基强度不够
+    conclude:
+    - c7
+  - key: c
+    text: 管道共鸣
+    conclude:
+    - c8
+  - key: d
+    text: 基础和管道都正常
+    then: q5
+- id: q5
+  ask: 查机壳、转子和逆止阀：机壳内有杂物、转子干扰、逆止阀坏，属于哪一种？
+  why: 排除外部传动/基础后，再查机壳内部和止回阀
+  options:
+  - key: a
+    text: 机壳内有杂物
+    conclude:
+    - c12
+  - key: b
+    text: 转子干扰（转子碰擦）
+    conclude:
+    - c11
+  - key: c
+    text: 逆止阀坏
+    conclude:
+    - c13
+  - key: d
+    text: 都正常
+    then: q6
+- id: q6
+  ask: 看压力表：排气压力是否突然上升？
+  why: 表里最后一条是排气压力突然上升，处置原表写“见*注释”
+  options:
+  - key: a
+    text: 排气压力突然上升
+    conclude:
+    - c9
+  - key: b
+    text: 压力正常
+    other: 异常声或振动表列的十三类原因均已排除，联系厂家检查转子间隙、齿轮和轴承。
+causes:
+- id: c1
+  cause: 打滑、V 型带太紧或太松
+  prior: high
+  confirm: 停机检查 V 带：有打滑痕迹，或用拇指压皮带中间松紧明显不对
+  fix: 调整 V 型带的张力。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 打滑、V 型带太紧或太松
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 调整V 型带的张力
+- id: c2
+  cause: 皮带轮不正
+  prior: high
+  confirm: 看皮带轮端面：两轮不在同一平面、明显偏斜
+  fix: 调整皮带轮。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 皮带轮不正
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 调整皮带轮
+- id: c3
+  cause: 皮带轮与皮带罩摩擦
+  prior: high
+  confirm: 看皮带罩内侧：有摩擦痕迹，或运行时皮带轮碰到罩壳
+  fix: 调整皮带罩。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 皮带轮与皮带罩摩擦
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 调整皮带罩
+- id: c4
+  cause: 轴承油缺乏或老化
+  prior: medium
+  confirm: 打开轴承润滑点：油脂不足、变黑或老化
+  fix: 重新换油。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 轴承油缺乏或老化
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 重新换油
+- id: c5
+  cause: 齿轮油缺乏或老化
+  prior: medium
+  confirm: 看油标：油位低于油标中心，或油液变黑/乳化/老化
+  fix: 重新换油。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 齿轮油缺乏或老化
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 重新换油
+- id: c6
+  cause: 安全阀漏气
+  prior: medium
+  confirm: 运行时听安全阀处有持续泄漏声，或涂肥皂液起泡
+  fix: 调整安全阀。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 安全阀漏气
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 调整安全阀
+- id: c7
+  cause: 地基强度不够
+  prior: low
+  confirm: 地脚螺栓已拧紧但基础仍明显振动、开裂或下沉
+  fix: 加强地基强度。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 地基强度不够
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 加强地基强度
+- id: c8
+  cause: 管道共鸣
+  prior: low
+  confirm: 振动/噪声随管道走向明显，管道支架薄弱，改变支架或加消音器后减轻
+  fix: 通过消音器、支架消除。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 管道共鸣
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 通过消音器、支架消除
+- id: c9
+  cause: 排气压力突然上升
+  prior: medium
+  confirm: 压力表读数突然升高，超出正常设定/设计压力
+  fix: 见*注释（原手册未给出注释内容，按超压排查：检查阀门、水位、进排气管堵塞，必要时停机联系厂家）。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 排气压力突然上升
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 见*注释
+- id: c10
+  cause: 地脚螺栓太松
+  prior: high
+  confirm: 检查底座地脚螺栓：螺母松动、可手拧或振动明显
+  fix: 拧紧。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 地脚螺栓太松
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 拧紧
+- id: c11
+  cause: 转子干扰
+  prior: medium
+  confirm: 拆开机壳可见转子之间或转子与机壳碰擦、有磨痕
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 转子干扰
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 拆开修理
+- id: c12
+  cause: 机壳内有杂物
+  prior: medium
+  confirm: 拆开机壳看到异物、铁屑或杂物
+  fix: 拆开修理。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 机壳内有杂物
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 拆开修理
+- id: c13
+  cause: 逆止阀坏
+  prior: medium
+  confirm: 检查出口止回阀：阀瓣卡住、关闭不严或损坏
+  fix: 更换。
+  sources:
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 逆止阀坏
+  - type: manual
+    doc: huadong-hdsr
+    section: 九 故障表
+    quote: 更换
+safety:
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时应立即按操作程序停机
