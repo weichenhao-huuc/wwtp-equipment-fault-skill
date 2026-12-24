@@ -92,6 +92,14 @@ causes:
         doc: sulzer-j-series
         section: "12 表6"
         quote: "叶轮或吸水罩磨损。"
+      - type: case
+        case_id: wang-youjun
+        title: 潜水泵的常见故障及对策
+        author: 王友军, 朱军
+        year: "2014（网络收录 PDF，原刊未标注）"
+        venue: 网络收录 PDF
+        note: 旁证：潜水泵流量不足五类原因之一为叶轮口环磨损→口环间隙超标、内漏严重→出水量降低
+        quote: "水中杂质过多、叶轮松动后泵轴摆动增大、电机轴承损坏后泵轴摆动过大或泵轴弯曲,都将会引起叶轮口环与泵壳产生刮擦,造成叶轮口环磨损,从而引起口环间隙超标,泵内漏严重,泵的出水量将会降低。"
   - id: c2
     cause: 软管可能扭结或堵塞
     prior: medium
@@ -136,6 +144,14 @@ causes:
         doc: sulzer-j-series
         section: "12 表6"
         quote: "过滤器堵塞或被掩埋。"
+      - type: case
+        case_id: wang-youjun
+        title: 潜水泵的常见故障及对策
+        author: 王友军, 朱军
+        year: "2014（网络收录 PDF，原刊未标注）"
+        venue: 网络收录 PDF
+        note: 旁证：潜水泵流量不足五类原因之一为叶轮堵塞
+        quote: "这些杂物最后都会进入泵体堵塞叶轮,造成出水量降低。"
   - id: c6
     cause: 电机反转
     prior: medium

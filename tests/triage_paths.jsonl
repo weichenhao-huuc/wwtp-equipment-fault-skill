@@ -11,7 +11,8 @@
 {"id":"t11","fault":"pump-sulzer-j-trip","answers":{"q1":"b","q2":"c","q3":"a"},"expect":"conclude:c4"}
 {"id":"t12","fault":"pump-sulzer-j-trip","answers":{"q1":"b","q2":"c","q3":"b"},"expect":"conclude:c6"}
 {"id":"t13","fault":"pump-sulzer-j-trip","answers":{"q1":"b","q2":"c","q3":"c","q4":"a"},"expect":"conclude:c5"}
-{"id":"t14","fault":"pump-sulzer-j-trip","answers":{"q1":"b","q2":"c","q3":"c","q4":"b"},"expect":"other"}
+{"id":"t14","fault":"pump-sulzer-j-trip","answers":{"q1":"b","q2":"c","q3":"c","q4":"b","q5":"a"},"expect":"conclude:c7"}
+{"id":"t26","fault":"pump-sulzer-j-trip","answers":{"q1":"b","q2":"c","q3":"c","q4":"b","q5":"b"},"expect":"other"}
 {"id":"t15","fault":"pump-sulzer-j-low-flow","answers":{"q1":"a"},"expect":"conclude:c4"}
 {"id":"t16","fault":"pump-sulzer-j-low-flow","answers":{"q1":"b","q2":"a"},"expect":"conclude:c3"}
 {"id":"t17","fault":"pump-sulzer-j-low-flow","answers":{"q1":"b","q2":"b","q3":"a"},"expect":"conclude:c2"}

@@ -105,7 +105,12 @@ def main() -> int:
             print(f"      怎么确认：{c['confirm']}")
             print(f"      处置：{c['fix']}")
             for s in c["sources"]:
-                print(f"      出处：{s.get('doc')} {s.get('section')} — “{s['quote']}”")
+                if s.get("type") == "manual":
+                    print(f"      出处：{s.get('doc')} {s.get('section')} — “{s['quote']}”")
+                elif s.get("type") == "case":
+                    print(f"      案例：{s.get('author')}《{s.get('title')}》，{s.get('venue')}，{s.get('year')} — “{s['quote']}”")
+                else:
+                    print(f"      出处：{s.get('type')} — “{s['quote']}”")
         print("安全条款：")
         for s in fault["safety"]:
             print(f"  - CJJ 60-2011 {s['clause']}：“{s['quote']}”")

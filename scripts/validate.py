@@ -9,7 +9,8 @@
 3. sources 按类型分别校验：
    - manual：doc 对应 references/manuals/<doc>.md，quote 逐字出自该文件（去空白后子串）
    - regulation：clause 在 references/standards/cjj60-excerpts.txt 中，quote 逐字出自该条
-   - case：必须写题录 title / author / year / venue，quote 非空（不能逐字比原文，只能靠题录约束）
+   - case：case_id 对应 references/cases/<case_id>.md，quote 逐字出自该文件（去空白后子串）；
+     同时写题录 title / author / year / venue
    - experience：必须写 url，quote 非空
 4. safety 每条引用 CJJ 60 条文：clause 在摘录中，quote 逐字出自该条（去空白后子串）。
 
@@ -27,6 +28,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
 MANUALS = ROOT / "references" / "manuals"
+CASES = ROOT / "references" / "cases"
 EXCERPTS = ROOT / "references" / "standards" / "cjj60-excerpts.txt"
 
 REQUIRED = ["id", "equipment", "applies_to", "title", "phenomenon", "triage", "causes", "safety"]
@@ -109,9 +111,16 @@ def check_source(s, excerpts, manuals, errs: list[str], where: str) -> None:
         elif norm(quote) not in excerpts[base]:
             errs.append(f"{where}: quote 与 {clause} 原文对不上（需逐字抄录）")
     elif st == "case":
-        for k in ("title", "author", "year", "venue"):
+        for k in ("case_id", "title", "author", "year", "venue"):
             if not s.get(k):
-                errs.append(f"{where}: case 来源缺题录字段 {k}")
+                errs.append(f"{where}: case 来源缺字段 {k}")
+        cid = s.get("case_id")
+        if cid:
+            p = CASES / f"{cid}.md"
+            if not p.exists():
+                errs.append(f"{where}: 案例摘录 references/cases/{cid}.md 不存在")
+            elif norm(quote) not in norm(p.read_text(encoding="utf-8")):
+                errs.append(f"{where}: quote 与案例摘录 {cid} 对不上（需逐字抄录）")
     elif st == "experience":
         if not s.get("url"):
             errs.append(f"{where}: experience 来源缺 url")

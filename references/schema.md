@@ -53,12 +53,14 @@
 - type: regulation    # CJJ 60 条文（只做安全红线 / 阈值）
   clause: "3.2.5"
   quote: "..."
-- type: case          # 期刊维修案例（L2，待补）
+- type: case          # 期刊/案例库维修案例（L2，补充现场实例）
+  case_id: huang-jie-2001   # 对应 references/cases/huang-jie-2001.md
   title: 篇名
   author: 作者
-  year: 2020
+  year: 2001
   venue: 期刊名
-  quote: 摘要原句
+  note: 跨品牌/跨机型旁证时说明（可选）
+  quote: 摘要或正文原句   # 必须逐字出自该案例摘录文件
 - type: experience    # 行业经验（L3）
   url: https://...
   quote: 原话
@@ -70,12 +72,13 @@
 2. 追问树结构合法：节点 id 唯一、选项四选一、`then` / `conclude` / `see` 都能落到存在的东西、节点全部可达、每个 cause 都被引用；
 3. `manual` 的 quote 必须是 `references/manuals/<doc>.md` 的逐字子串（去空白后比对）；
 4. `regulation` / `safety` 的 clause 必须在 `references/standards/cjj60-excerpts.txt` 中，quote 逐字出自该条；
-5. `case` 必须有题录四要素；`experience` 必须有 url。
+5. `case` 的 `case_id` 必须对应 `references/cases/<case_id>.md`，`quote` 逐字出自该摘录；同时写题录 title / author / year / venue（题录不完整的如实标注）；`experience` 必须有 url。
 
 ## 新增一条怎么做
 
 1. **先放手册**：把用到的说明书段落/故障表逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
 2. **再写条目**：`references/faults/<id>.yaml`，`applies_to` 写清型号范围，`triage` 按“先便宜后拆机”排问题，`causes` 的 confirm/fix 照手册原文来；
+2.5 **补案例**（可选，L2）：找到公开可查的期刊/案例库文章，把题录+原句抄进 `references/cases/<case_id>.md`（写清作者/标题/期刊/年份/链接/摘录日期），条目里用 `type: case` 引用；跨品牌/跨机型的要写 `note` 说明；案例里出现手册没列的现场原因，也可以加一条 cause 并写明“表 6 未列，案例补充”；
 3. **补测试**：`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
 4. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过才提交。
 
