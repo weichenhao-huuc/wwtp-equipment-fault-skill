@@ -1,5 +1,7 @@
 # 条目 schema（v2：型号手册 + 追问树）
 
+> 写条目之前先读 [`docs/authoring-workflow.md`](../docs/authoring-workflow.md)：完整工作流（抓手册 → 建条目 → 写 triage → 补案例 → 测试 → 提交）、自检表和已知坑位。
+
 每条故障 = `references/faults/<id>.yaml` 一个文件，文件名即 `id`。
 
 ## 字段

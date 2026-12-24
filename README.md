@@ -49,7 +49,9 @@
 ├── tests/
 │   ├── cases.jsonl             # 13 题：检索分类（9 diagnose + 3 超范围 + 1 模糊）
 │   └── triage_paths.jsonl      # 26 条：追问树有效路径
-├── docs/prior-art.md           # 动手前的查重记录
+├── docs/
+│   ├── authoring-workflow.md   # 写条目的工作流 SOP（分层、triage 规则、案例、自检表、坑位）
+│   └── prior-art.md            # 动手前的查重记录
 └── .github/workflows/ci.yml
 ```
 
