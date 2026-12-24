@@ -151,6 +151,12 @@ def main() -> int:
 
     top = results[0]
     item = top["item"]
+    matched = [r for r in results if r["score"] >= MIN_SCORE]
+    if len(matched) > 1:
+        print(f"一次提到多个现象：命中 {len(matched)} 条条目，不合并、一次只查一条：")
+        for r in matched:
+            print(f"  - {r['item']['id']} — {r['item']['title']}（score={r['score']}）")
+        print("先让用户选一个先查（影响进水/溢流 > 设备损坏风险 > 噪音），以下只展示分数最高的一条的起步问句。\n")
     at = item.get("applies_to", {})
     print(f"命中：{item['id']} — {item['title']}")
     print(f"设备：{item['equipment']}｜适用：{at.get('brand')} {at.get('series')}｜型号：{', '.join(at.get('models', []))}")

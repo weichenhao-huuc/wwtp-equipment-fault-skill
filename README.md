@@ -16,7 +16,7 @@
 | 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**，并下钻到**型号**（`applies_to` 写明品牌/系列/型号） |
 | 形态 | 静态故障树 + Streamlit 应用，必须接 Ollama 或在线 API | **追问树**：一次只问一个问题，走 `then / conclude / see / other` 四种落点；Skill 包离线可跑，宿主自带模型 |
 | 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条原因 `quote` 逐字出自厂家说明书摘录，`validate.py` 去空白后子串比对，对不上 CI 就红；7 篇补充维修案例的 `quote` 同样逐字出自 `references/cases/` 摘录并带题录；安全条款逐字出自 CJJ 60 摘录 |
-| 质量保证 | 53 个零模型测试 | `validate.py` 结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（53 项），GitHub Actions 自动跑 |
+| 质量保证 | 54 个零模型测试 | `validate.py` 结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（54 项），GitHub Actions 自动跑 |
 
 ## 仓库结构
 
@@ -54,7 +54,7 @@
 │   └── eval.py                 # 跑 tests/ 下三个种子集：检索分类 + 设备定位 + 追问路径
 ├── tests/
 │   ├── cases.jsonl             # 13 题：检索分类（9 diagnose + 3 超范围 + 1 模糊）
-│   ├── identify.jsonl          # 14 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义）
+│   ├── identify.jsonl          # 15 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义）
 │   └── triage_paths.jsonl      # 26 条：追问树有效路径
 ├── docs/
 │   ├── framework.md            # 整体框架：设备目录、未知设备定位、按系列检索防串条目
@@ -82,7 +82,7 @@ python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 # 4. 按追问树走（q1 回答 b，q4 回答 a）
 python scripts/triage.py pump-sulzer-j-no-start --answers "q1=b,q4=a"
 
-# 5. 跑种子评测（检索分类 13 + 设备定位 14 + 追问路径 26 = 53 项）
+# 5. 跑种子评测（检索分类 13 + 设备定位 15 + 追问路径 26 = 54 项）
 python scripts/eval.py
 ```
 

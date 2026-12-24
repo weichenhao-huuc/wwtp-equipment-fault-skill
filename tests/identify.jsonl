@@ -12,3 +12,4 @@
 {"id":"i12","text":"不知道是什么东西，就在池子边嗡嗡响","expect":"unknown"}
 {"id":"i13","text":"加药间的隔膜泵不打药","expect":"type:dosing-pump"}
 {"id":"i14","text":"Sulzer 和 DESMI 哪个好","expect":"lines:desmi-xp,sulzer-j"}
+{"id":"i15","text":"格栅机卡了，泵也不转了","expect":"multi:category:pump,type:bar-screen"}

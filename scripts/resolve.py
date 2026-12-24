@@ -97,6 +97,39 @@ def identify(text: str) -> dict:
     return {"kind": "unknown"}
 
 
+_SPLIT = re.compile(r"[，。；;！!？?\n]|还有|另外|然后|同时")
+
+
+def identify_all(text: str) -> list[dict]:
+    """一句话里提到多个设备/线索时，拆成小句分别定位，返回去重后的结果列表。
+
+    不自动合并，也不替用户挑一个：结果 >1 条时由上层列出来让用户选先查哪个。
+    """
+    clauses = [c.strip() for c in _SPLIT.split(str(text)) if c and c.strip()]
+    out: list[dict] = []
+    seen: set[str] = set()
+    for clause in clauses:
+        r = identify(clause)
+        if r["kind"] == "unknown":
+            continue
+        if r["kind"] == "line":
+            key = "line:" + r["line"]["id"]
+        elif r["kind"] == "lines":
+            key = "lines:" + ",".join(sorted(l["id"] for l in r["lines"]))
+        elif r["kind"] == "type":
+            key = "type:" + r["type"]["id"]
+        else:
+            key = "category:" + r["category"]["id"]
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    if not out:
+        r = identify(text)
+        if r["kind"] != "unknown":
+            out.append(r)
+    return out
+
+
 def describe(res: dict) -> str:
     """把 identify 结果转成给现场/Agent 看的中文说明。"""
     kind = res["kind"]
@@ -164,7 +197,18 @@ def main() -> int:
     if not text:
         print(__doc__)
         return 2
-    print(describe(identify(text)))
+    results = identify_all(text)
+    if not results:
+        print(describe({"kind": "unknown"}))
+        return 0
+    if len(results) == 1:
+        print(describe(results[0]))
+        return 0
+    print(f"一次说了 {len(results)} 个设备/线索，分别定位如下（不合并，一次只查一个）：")
+    for i, r in enumerate(results, 1):
+        print(f"\n[{i}]")
+        print(describe(r))
+    print("\n先让用户选一个先查（优先会影响进水/溢流或有人身安全风险的），再拿选中的那个去 lookup / triage。")
     return 0
 
 

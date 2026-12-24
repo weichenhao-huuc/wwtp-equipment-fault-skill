@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lookup import MIN_SCORE, lookup  # noqa: E402
-from resolve import identify  # noqa: E402
+from resolve import identify_all  # noqa: E402
 from triage import load_faults, walk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +37,16 @@ def identify_outcome(res: dict) -> str:
     if kind == "category":
         return f"category:{res['category']['id']}"
     return "unknown"
+
+
+def identify_outcome_all(text: str) -> str:
+    res = identify_all(text)
+    if not res:
+        return "unknown"
+    outs = [identify_outcome(r) for r in res]
+    if len(outs) == 1:
+        return outs[0]
+    return "multi:" + ",".join(sorted(outs))
 
 
 def predict(text: str):
@@ -84,10 +94,13 @@ def main() -> int:
         irows = [json.loads(l) for l in IDENTIFY.read_text(encoding="utf-8").splitlines() if l.strip()]
         iok, imiss = 0, []
         for r in irows:
-            got = identify_outcome(identify(r["text"]))
+            got = identify_outcome_all(r["text"])
             exp = r["expect"]
             if exp.startswith("lines:"):
                 exp = "lines:" + ",".join(sorted(exp.split(":", 1)[1].split(",")))
+            if exp.startswith("multi:"):
+                parts = exp.split(":", 1)[1].split(",")
+                exp = "multi:" + ",".join(sorted(parts))
             if got == exp:
                 iok += 1
             else:
