@@ -72,10 +72,18 @@ categories:
               - pump-grundfos-sl-clog
           - id: ksb-amarex
             brand: KSB（凯士比）
-            series: Amarex N / Amarex
-            models: ["Amarex N / Amarex NS 系列（待补型号表）"]
-            status: planned
-            aliases: [KSB, 凯士比, Amarex, Amarex N, Amarex NS]
+            series: Amarex N
+            models: ["Amarex N 系列（DN 50–100，2 极 002–042 / 4 极 004–044，无 ATEX；具体型号按铭牌）"]
+            status: active
+            manual: ksb-amarex-n
+            aliases: [KSB, 凯士比, Amarex N]
+            note: 仅收录无 ATEX 的 Amarex N（手册 2563.81）；Amarex NS（切割型，手册 2563.86）和防爆型未收录，不要套用本系列条目
+            entries:
+              - pump-ksb-amarex-no-liquid
+              - pump-ksb-amarex-low-flow
+              - pump-ksb-amarex-overcurrent
+              - pump-ksb-amarex-low-head
+              - pump-ksb-amarex-vibration-noise
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列

@@ -1,0 +1,134 @@
+# 现象：扬程偏低（故障 D）
+# 知识源：KSB Amarex N 安装维护手册 2563.81/18-ZH-CHS 第 8 章表 27（references/manuals/ksb-amarex-n.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ksb-amarex-low-head
+equipment: 潜水排污泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Amarex N
+  models: ["Amarex N 系列（DN 50–100，2 极 002–042 / 4 极 004–044，无 ATEX；具体型号按铭牌）"]
+title: 扬程偏低
+phenomenon:
+  - KSB 扬程偏低
+  - Amarex N 扬程不够
+  - 扬程偏低
+  - 打不高
+  - 送水高度不够
+  - 出口压力低
+  - 泵扬程不足
+triage:
+  - id: q1
+    ask: 启动瞬间看旋转方向：叶轮是不是按泵壳箭头方向逆时针转，有没有转反？
+    why: 表 27 的 D 列列了旋转方向错误，先做不拆泵的转向检查
+    options:
+      - key: a
+        text: 转反了，和泵壳箭头方向不一致
+        conclude: [c5]
+      - key: b
+        text: 转向正确，叶轮为逆时针
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮、看进水管路：有没有阻塞、沉淀物或叶轮盘不动？
+    why: 表 27 的 D 列列了进水管路或叶轮阻塞
+    options:
+      - key: a
+        text: 有，进水管路或叶轮被沉淀物、杂物阻塞
+        conclude: [c1]
+      - key: b
+        text: 没有，管路和叶轮通畅
+        then: q3
+  - id: q3
+    ask: 看输送介质：有没有混入不允许的空气或气体（进水口吸气、大量气泡或泡沫）？
+    why: 表 27 的 D 列列了输送介质混有不允许的空气或气体
+    options:
+      - key: a
+        text: 有，介质里混入空气或气体
+        conclude: [c4]
+      - key: b
+        text: 没有，介质中无明显空气或气体
+        then: q4
+  - id: q4
+    ask: 查升液管（管道和密封件）：有没有破损、漏气或密封垫损坏？
+    why: 表 27 的 D 列列了升液管损坏（管道和密封件）
+    options:
+      - key: a
+        text: 有，升液管或密封垫损坏、漏气
+        conclude: [c3]
+      - key: b
+        text: 没有，升液管和密封完好
+        then: q5
+  - id: q5
+    ask: 查运行和检修记录：内部部件（叶轮、密封、轴承）有没有磨损？
+    why: 表 27 的 D 列列了内部部件磨损，只能靠检修记录或拆检确认
+    options:
+      - key: a
+        text: 有，内部部件已磨损
+        conclude: [c2]
+      - key: b
+        text: 没有磨损记录，或不清楚
+        other: 表 27 中 D 症状列的五类原因（进水管路或叶轮阻塞、内部部件磨损、升液管损坏、介质混有空气或气体、旋转方向错误）均已排除，联系 KSB。
+causes:
+  - id: c1
+    cause: 进水管路或叶轮阻塞。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动，或检查进水管路、叶轮发现沉淀物/杂物阻塞
+    fix: 清除泵和/或管道中的沉淀物
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 D"
+        quote: "进水管路或叶轮阻塞"
+  - id: c2
+    cause: 内部部件磨损。
+    prior: low
+    confirm: 对照运行数据或检修记录，扬程/效率逐年下降，拆检发现叶轮/密封/轴承磨损
+    fix: 更换磨损的零件
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 D"
+        quote: "内部部件磨损"
+  - id: c3
+    cause: 升液管损坏（管道和密封件）。
+    prior: medium
+    confirm: 检查升液管、管道接口和密封垫圈，有破损、漏气或渗漏
+    fix: 更换损坏的升液管和密封垫圈
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 D"
+        quote: "升液管损坏（管道和密封件）"
+  - id: c4
+    cause: 输送介质混有不允许的空气或气体。
+    prior: medium
+    confirm: 现场看到进水口吸气、介质中大量气泡/泡沫或气体混入
+    fix: 敬请咨询
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 D"
+        quote: "输送介质混有不允许的空气或气体"
+  - id: c5
+    cause: 旋转方向错误。
+    prior: high
+    confirm: 启动瞬间看叶轮转向与泵壳箭头不一致（Amarex N 正确为逆时针）
+    fix: 检查电机的电气连接和（如有必要）控制系统。
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 D"
+        quote: "旋转方向错误"
+      - type: manual
+        doc: ksb-amarex-n
+        section: "5.2.3"
+        quote: "通过泵的开口查看，叶轮的旋转方向必须为逆时针（泵壳上有带旋转方向的箭头标记）。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 扬程或出口压力明显过低、电流/电压异常时，立即停机排查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮或进水管路时，只走吊环/吊链，不能拉电缆

@@ -1,0 +1,178 @@
+# 现象：泵运行有振动和噪声（故障 E）
+# 知识源：KSB Amarex N 安装维护手册 2563.81/18-ZH-CHS 第 8 章表 27（references/manuals/ksb-amarex-n.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ksb-amarex-vibration-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Amarex N
+  models: ["Amarex N 系列（DN 50–100，2 极 002–042 / 4 极 004–044，无 ATEX；具体型号按铭牌）"]
+title: 泵运行有振动和噪声
+phenomenon:
+  - KSB 振动大
+  - Amarex N 噪音大
+  - 泵运行有振动和噪声
+  - 泵振动大
+  - 泵噪音大
+  - 泵异响
+  - 潜污泵振动
+  - 潜污泵噪音
+triage:
+  - id: q1
+    ask: 启动瞬间看旋转方向：叶轮是不是按泵壳箭头方向逆时针转，有没有转反？
+    why: 表 27 的 E 列列了旋转方向错误，转向不对会直接引起振动和噪声
+    options:
+      - key: a
+        text: 转反了，和泵壳箭头方向不一致
+        conclude: [c6]
+      - key: b
+        text: 转向正确，叶轮为逆时针
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮并看叶轮侧面：有没有灰尘或纤维缠绕，叶轮能不能轻松转动？
+    why: 表 27 的 E 列列了叶轮侧面的灰尘/纤维，定子转动受阻
+    options:
+      - key: a
+        text: 有，叶轮缠住灰尘/纤维或盘不动
+        conclude: [c2]
+      - key: b
+        text: 能轻松盘动，叶轮没有缠杂物
+        then: q3
+  - id: q3
+    ask: 对照数据表看运行工况：流量/扬程是不是落在非允许工作区域（部分负载/过载）？
+    why: 表 27 的 E 列列了泵在非允许的工作区域内运行（部分负载/过载）
+    options:
+      - key: a
+        text: 是，运行点偏离允许工作区域
+        conclude: [c1]
+      - key: b
+        text: 不是，运行点在允许范围内
+        then: q4
+      - key: c
+        text: 说不清或没有运行数据
+        then: q4
+  - id: q4
+    ask: 看输送介质：有没有混入不允许的空气或气体（进水口吸气、大量气泡或泡沫）？
+    why: 表 27 的 E 列列了输送介质混有不允许的空气或气体
+    options:
+      - key: a
+        text: 有，介质里混入空气或气体
+        conclude: [c4]
+      - key: b
+        text: 没有，介质中无明显空气或气体
+        then: q5
+  - id: q5
+    ask: 就地听轴承、摸轴承座或测轴承温度：有没有滚动轴承损坏的异响或轴承温升过高？
+    why: 表 27 的 E 列列了滚动轴承损坏，轴承异响和温升可现场观察
+    options:
+      - key: a
+        text: 有，轴承异响或轴承温升过高
+        conclude: [c7]
+      - key: b
+        text: 没有，轴承声音和温度正常
+        then: q6
+  - id: q6
+    ask: 查检修记录或拆检：内部部件（叶轮、密封、轴承）有没有磨损？
+    why: 表 27 的 E 列列了内部部件磨损，只能靠检修记录或拆检确认
+    options:
+      - key: a
+        text: 有，内部部件磨损
+        conclude: [c3]
+      - key: b
+        text: 没有磨损记录，或不清楚
+        then: q7
+  - id: q7
+    ask: 以上都排除后，振动是不是只在某台特定设备或安装位置出现、与泵本身无关？
+    why: 表 27 的 E 列最后一条是“与具体设备有关的振动”，处置是咨询厂家
+    options:
+      - key: a
+        text: 是，振动只在特定设备/安装位置出现
+        conclude: [c5]
+      - key: b
+        text: 不是，找不到与具体设备有关的振动
+        other: 表 27 中 E 症状列的七类原因（非允许工作区域运行、叶轮灰尘/纤维定子转动受阻、内部部件磨损、介质混有空气或气体、与具体设备有关的振动、旋转方向错误、滚动轴承损坏）均已排除，联系 KSB。
+causes:
+  - id: c1
+    cause: 泵在非允许的工作区域内运行（部分负载/过载）。
+    prior: medium
+    confirm: 对照数据表核对流量和扬程，运行点偏离允许工作区域（部分负载或过载）
+    fix: 检查泵的运行数据
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "泵在非允许的工作区域内运行（部分负载/过载）"
+  - id: c2
+    cause: 叶轮侧面的灰尘/纤维；定子转动受阻。
+    prior: high
+    confirm: 断电挂牌后盘叶轮不灵活，或看叶轮侧面有灰尘/纤维缠绕
+    fix: 检查叶轮是否可轻松转动，必要时清洁叶轮
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "叶轮侧面的灰尘/纤维；定子转动受阻"
+  - id: c3
+    cause: 内部部件磨损。
+    prior: low
+    confirm: 拆检或查检修记录发现叶轮、密封或轴承等内部部件磨损
+    fix: 更换磨损的零件
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "内部部件磨损"
+  - id: c4
+    cause: 输送介质混有不允许的空气或气体。
+    prior: medium
+    confirm: 现场看到进水口吸气、介质中大量气泡/泡沫或气体混入
+    fix: 敬请咨询
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "输送介质混有不允许的空气或气体"
+  - id: c5
+    cause: 与具体设备有关的振动。
+    prior: low
+    confirm: 其他原因排除后，振动只在特定设备或安装位置出现，与泵本体无关
+    fix: 敬请咨询
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "与具体设备有关的振动"
+  - id: c6
+    cause: 旋转方向错误。
+    prior: high
+    confirm: 启动瞬间看叶轮转向与泵壳箭头不一致（Amarex N 正确为逆时针）
+    fix: 检查电机的电气连接和（如有必要）控制系统。
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "旋转方向错误"
+      - type: manual
+        doc: ksb-amarex-n
+        section: "5.2.3"
+        quote: "通过泵的开口查看，叶轮的旋转方向必须为逆时针（泵壳上有带旋转方向的箭头标记）。"
+  - id: c7
+    cause: 滚动轴承损坏。
+    prior: medium
+    confirm: 就地听轴承有损坏异响，或测轴承温升过高
+    fix: 敬请咨询
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 E"
+        quote: "滚动轴承损坏"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 突然出现异常声响或振动、轴承温升过高时，必须立即停机
+  - clause: "3.2.4"
+    quote: "水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。"
+    note: 轴承温升不得超过环境温度 35℃或设定温度，机组不得有异常噪声或振动

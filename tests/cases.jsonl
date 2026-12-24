@@ -35,4 +35,9 @@
 {"id":"c35","kind":"diagnose","text":"格兰富 SLV 潜污泵功耗大，电流偏大","expect":"pump-grundfos-sl-slv-high-power"}
 {"id":"c36","kind":"diagnose","text":"格兰富 SL1 潜污泵噪音大，振动大","expect":"pump-grundfos-sl-noise"}
 {"id":"c37","kind":"diagnose","text":"格兰富 SL1 潜污泵泵堵塞，液体含大颗粒","expect":"pump-grundfos-sl-clog"}
-{"id":"c38","kind":"out_of_scope","text":"KSB Amarex N 潜污泵不能启动","expect":null,"note":"KSB Amarex 已建目录、条目未收录，应答未收录，不能套用格兰富或 Sulzer 条目"}
+{"id":"c38","kind":"out_of_scope","text":"KSB Amarex N 潜污泵不能启动","expect":null,"note":"KSB Amarex N 已收录，但表 27 没有单独的“不能启动”现象条目；不硬套其他条目，先追问具体现象"}
+{"id":"c39","kind":"diagnose","text":"KSB Amarex N 潜污泵运行但不出水，不输送液体","expect":"pump-ksb-amarex-no-liquid"}
+{"id":"c40","kind":"diagnose","text":"KSB Amarex N 潜污泵出水量小，输送流量太小","expect":"pump-ksb-amarex-low-flow"}
+{"id":"c41","kind":"diagnose","text":"KSB Amarex N 潜污泵电流消耗过大，电机过载","expect":"pump-ksb-amarex-overcurrent"}
+{"id":"c42","kind":"diagnose","text":"KSB Amarex N 潜污泵扬程偏低，打不高","expect":"pump-ksb-amarex-low-head"}
+{"id":"c43","kind":"diagnose","text":"KSB Amarex N 潜污泵振动大，噪音大","expect":"pump-ksb-amarex-vibration-noise"}

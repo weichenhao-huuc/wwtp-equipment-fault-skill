@@ -1,0 +1,176 @@
+# 现象：泵运行但不输送液体（故障 A）
+# 知识源：KSB Amarex N 安装维护手册 2563.81/18-ZH-CHS 第 8 章表 27（references/manuals/ksb-amarex-n.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ksb-amarex-no-liquid
+equipment: 潜水排污泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Amarex N
+  models: ["Amarex N 系列（DN 50–100，2 极 002–042 / 4 极 004–044，无 ATEX；具体型号按铭牌）"]
+title: 泵运行但不输送液体
+phenomenon:
+  - KSB 泵不出水
+  - Amarex N 不出水
+  - 泵运行但不输送液体
+  - 泵运行但不出水
+  - 不输送液体
+  - 泵运转但不出水
+  - 启动后不上水
+  - 潜污泵抽不上水
+  - 泵没有流量
+  - 电机不转没有电压
+triage:
+  - id: q1
+    ask: 先看控制柜有没有保护动作或报警：是泄漏监控脱扣、绕组温度监控关闭，还是温度限制器（防爆保护）脱扣？
+    why: 表 27 的 A 列把三类保护动作单独列为原因，控制柜面板能直接区分
+    options:
+      - key: a
+        text: 泄漏监控装置已脱扣
+        conclude: [c8]
+      - key: b
+        text: 绕组温度监控器已关闭（绕组温度过高）
+        conclude: [c6]
+      - key: c
+        text: 温度限制器（防爆保护）脱扣
+        conclude: [c7]
+      - key: d
+        text: 没有这些保护动作，或看不出
+        then: q2
+  - id: q2
+    ask: 到现场先确认：电机到底转不转？
+    why: 表 27 的 A 列同时列了没电压、线圈或电缆损坏这两类电气原因，先分开“电机在转”和“电机不转”
+    options:
+      - key: a
+        text: 电机在转，但不出水
+        then: q3
+      - key: b
+        text: 电机不转，电工测进线没有电压
+        conclude: [c4]
+      - key: c
+        text: 电机不转，进线有电压，电工检查发现线圈或电缆损坏
+        conclude: [c5]
+      - key: d
+        text: 电机不转，进线有电压，线圈和电缆检查也正常
+        other: 表 27 中 A 症状下的电气与保护类原因（无电压、线圈或电缆损坏、绕组温度监控关闭、温度限制器脱扣、泄漏监控脱扣）未见异常；电机仍不转，联系 KSB。
+  - id: q3
+    ask: 看泵和进水管路的排气情况：启动前有没有把泵和管道完全排气，或排气后是否恢复出水？
+    why: 表 27 的 A 列第一条机械原因是泵和管道没有完全排气
+    options:
+      - key: a
+        text: 没排过气，或排气后恢复出水
+        conclude: [c1]
+      - key: b
+        text: 已排气，排气后仍不出水
+        then: q4
+  - id: q4
+    ask: 断电挂牌后看泵入口和止回阀：有没有堆积物堵塞？
+    why: 表 27 的 A 列列了泵入口因堆积物堵塞，清理入口、泵零件和止回阀
+    options:
+      - key: a
+        text: 有，入口或止回阀被堆积物堵住
+        conclude: [c2]
+      - key: b
+        text: 没有，入口和止回阀通畅
+        then: q5
+  - id: q5
+    ask: 查升液管（管道和密封件）：有没有破损、漏气或密封垫损坏？
+    why: 表 27 的 A 列列了升液管损坏（管道和密封件）
+    options:
+      - key: a
+        text: 有，升液管或密封垫损坏、漏气
+        conclude: [c3]
+      - key: b
+        text: 没有，升液管和密封完好
+        other: 表 27 中 A 症状列的八类原因（未完全排气、入口堆积物堵塞、升液管损坏、无电压、线圈或电缆损坏、绕组温度监控关闭、温度限制器脱扣、泄漏监控脱扣）均已排除，联系 KSB。
+causes:
+  - id: c1
+    cause: 泵和管道没有完全排气。
+    prior: high
+    confirm: 启动前未完全排气，或排气后泵恢复出水；泵和进水管路内存有空气
+    fix: 排气，为此从支脚弯头上抬起泵并再次放置
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "泵和管道没有完全排气"
+  - id: c2
+    cause: 泵入口因堆积物而堵塞。
+    prior: high
+    confirm: 断电挂牌后检查进水口、泵入口和止回阀，可见堆积物堵塞；清理后恢复
+    fix: 清洁入口、泵零件和止回阀
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "泵入口因堆积物而堵塞"
+  - id: c3
+    cause: 升液管损坏（管道和密封件）。
+    prior: medium
+    confirm: 检查升液管、管道接口和密封垫圈，有破损、漏气或渗漏
+    fix: 更换损坏的升液管和密封垫圈
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "升液管损坏（管道和密封件）"
+  - id: c4
+    cause: 电机不运转，因为没有电压。
+    prior: high
+    confirm: 合闸后请电工测电机进线，无电压（失电或缺相）
+    fix: 检查电气安装状况，告知能源供应商
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "电机不运转，因为没有电压"
+  - id: c5
+    cause: 电机线圈或电缆损坏。
+    prior: medium
+    confirm: 电工测绕组/电缆绝缘电阻低于 1 MΩ，或发现线圈、电缆断线烧损
+    fix: 更换新的 KSB 原装部件，或者咨询
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "电机线圈或电缆损坏"
+      - type: manual
+        doc: ksb-amarex-n
+        section: "7.2.1.3"
+        quote: "如果某一电气连接线的绝缘电阻小于 1 MΩ，则其已损坏，必须更换。"
+  - id: c6
+    cause: 绕组温度监控器由于绕组温度过高已关闭。
+    prior: medium
+    confirm: 控制柜显示绕组温度监控器已动作/绕组超温，冷却后泵自动恢复
+    fix: 冷却后，泵会自动再次开启
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "绕组温度监控器由于绕组温度过高已关闭"
+  - id: c7
+    cause: 因绕组温度超出允许范围而导致温度限制器（防爆保护）脱扣。
+    prior: low
+    confirm: 控制柜显示温度限制器（防爆保护）已脱扣
+    fix: 由受过专业培训的人员确认故障原因并解除故障
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "因绕组温度超出允许范围而导致温度限制器（防爆保护）脱扣。"
+  - id: c8
+    cause: 电机的泄漏监控装置已脱扣。
+    prior: medium
+    confirm: 控制柜显示电机泄漏监控装置已脱扣，或泄漏传感器电阻（9 与 PE）偏离 >60 kΩ 并偏低
+    fix: 由受过专业培训的人员确认故障原因并解除故障
+    sources:
+      - type: manual
+        doc: ksb-amarex-n
+        section: "8 表27 A"
+        quote: "电机的泄漏监控装置已脱扣"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 不出水且电流/电压异常、保护动作或电机严重故障时，立即停机断电排查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查入口、叶轮或升液管时，只走吊环/吊链，不能拉电缆
