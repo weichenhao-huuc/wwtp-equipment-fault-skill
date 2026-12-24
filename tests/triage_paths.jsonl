@@ -62,3 +62,17 @@
 {"id":"t62","fault":"pump-desmi-xp-oil-seal","answers":{"q1":"a"},"expect":"conclude:c1"}
 {"id":"t63","fault":"pump-desmi-xp-oil-seal","answers":{"q1":"b"},"expect":"conclude:c2"}
 {"id":"t64","fault":"pump-desmi-xp-oil-seal","answers":{"q1":"c"},"expect":"other"}
+{"id":"t65","fault":"screen-lanjiang-overload","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t66","fault":"screen-lanjiang-overload","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t67","fault":"screen-lanjiang-overload","answers":{"q1":"c","q2":"a"},"expect":"conclude:c3"}
+{"id":"t68","fault":"screen-lanjiang-overload","answers":{"q1":"c","q2":"b"},"expect":"other"}
+{"id":"t69","fault":"screen-lanjiang-chain-deviation","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t70","fault":"screen-lanjiang-chain-deviation","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t71","fault":"screen-lanjiang-chain-deviation","answers":{"q1":"b","q2":"b"},"expect":"other"}
+{"id":"t72","fault":"screen-lanjiang-poor-discharge","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t73","fault":"screen-lanjiang-poor-discharge","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t74","fault":"screen-lanjiang-poor-discharge","answers":{"q1":"b","q2":"b"},"expect":"other"}
+{"id":"t75","fault":"screen-lanjiang-noise","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t76","fault":"screen-lanjiang-noise","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t77","fault":"screen-lanjiang-noise","answers":{"q1":"b","q2":"b"},"expect":"conclude:c3"}
+{"id":"t78","fault":"screen-lanjiang-noise","answers":{"q1":"b","q2":"c"},"expect":"other"}

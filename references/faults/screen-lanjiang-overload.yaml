@@ -1,0 +1,94 @@
+# 现象：设备过载报警、停机（故障 1）
+# 知识源：南京兰江泵业《回转式格栅清污机安装、调试、运行及维保细则》六、常见故障及处理办法（references/manuals/lanjiang-rotary-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-lanjiang-overload
+equipment: 回转式格栅清污机
+applies_to:
+  brand: 南京兰江泵业
+  series: 回转式格栅清污机
+  models: ["回转式格栅清污机（厂商文章未列具体型号，按机宽/栅隙选型）"]
+title: 格栅过载报警、停机（卡阻/链条过紧）
+phenomenon:
+  - 格栅过载报警
+  - 格栅过载停机
+  - 格栅过载保护
+  - 格栅报警停机
+  - 格栅停机报警
+  - 格栅停机
+  - 格栅跳停
+  - 格栅跳闸
+  - 格栅卡住了
+  - 格栅卡死
+  - 格栅卡阻
+  - 格栅不转了
+  - 过载报警停机
+  - 过载报警
+  - 过载停机
+triage:
+  - id: q1
+    ask: 先切断总电源并挂牌，再打开检修口看：耙齿/栅条之间有没有卡住塑料、布条、树枝、砖石等杂物？还是链条上缠了纤维、毛发、塑料？
+    why: 故障 1 的前两条原因是杂物卡阻和链条缠绕异物，都是不用拆机先能看见的
+    options:
+      - key: a
+        text: 耙齿或栅条之间卡着杂物
+        conclude: [c1]
+      - key: b
+        text: 栅条间没有卡杂物，但链条/链轮上缠着纤维、毛发或塑料
+        conclude: [c2]
+      - key: c
+        text: 既没有卡杂物，也没有缠绕
+        then: q2
+  - id: q2
+    ask: 看链条张紧度：是不是明显绷得过紧、张紧装置已经顶到头？手盘或用扳手转电机尾部，能盘动吗？
+    why: 排除卡阻后，故障 1 最后一条原因是链条过紧
+    options:
+      - key: a
+        text: 是，链条绷得很紧或张紧装置顶到头
+        conclude: [c3]
+      - key: b
+        text: 不紧，手盘能转动，也没有卡阻和缠绕
+        other: 厂商表列的三类原因（杂物卡阻、链条缠绕异物、链条过紧）均未对上，联系厂家检查过载保护设定与电机。
+      - key: c
+        text: 看不出来
+        other: 现场判断不了，先按厂商表列原因继续排查或联系厂家；不要强行开机。
+causes:
+  - id: c1
+    cause: 杂物卡阻
+    prior: high
+    confirm: 断电挂牌后打开检修口，看到耙齿或栅条之间夹着塑料、布条、树枝、砖石等杂物，手盘卡滞
+    fix: 断电后清理卡堵杂物，调整链条张紧度。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.1"
+        quote: "杂物卡阻"
+  - id: c2
+    cause: 链条缠绕异物
+    prior: high
+    confirm: 断电挂牌后看到链条或链轮上缠着纤维、毛发、塑料，清理前盘不动
+    fix: 断电后清理卡堵杂物，调整链条张紧度。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.1"
+        quote: "链条缠绕异物"
+  - id: c3
+    cause: 链条过紧
+    prior: medium
+    confirm: 清除杂物和缠绕后仍盘不动；链条明显绷紧，张紧装置已顶到极限
+    fix: 调整链条张紧度。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.1"
+        quote: "链条过紧"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 清理卡阻前必须断电挂牌，有人监护；下井清渣还要强制通风
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 过载报警后先停机，不要反复强行启动
+  - clause: "3.1.5-条文说明"
+    quote: "发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。"
+    note: 链条、齿耙等传动部位异常不得强行开机

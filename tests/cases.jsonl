@@ -9,7 +9,7 @@
 {"id":"c09","kind":"diagnose","text":"J7 泵按了启动没动静，也不转","expect":"pump-sulzer-j-no-start"}
 {"id":"c10","kind":"out_of_scope","text":"出水水质有点浑，总磷感觉偏高","expect":null,"note":"工艺异常，不在设备故障库范围"}
 {"id":"c11","kind":"out_of_scope","text":"污泥脱水机压不出泥了","expect":null,"note":"设备尚未收录，应答未收录"}
-{"id":"c12","kind":"out_of_scope","text":"格栅前后水位差变大，齿耙倾斜","expect":null,"note":"本实验只收录 Sulzer J 系列潜水泵，其他设备未收录"}
+{"id":"c12","kind":"out_of_scope","text":"格栅前后水位差变大，齿耙倾斜","expect":null,"note":"格栅已收录 4 条（过载停机/链条跑偏/卸渣不净/异响振动），该描述不在厂商故障表四条内，应答未命中/继续追问"}
 {"id":"c13","kind":"vague","text":"泵坏了","expect":null,"note":"信息不足，应先追问设备型号与具体现象"}
 {"id":"c14","kind":"diagnose","text":"DESMI XP 潜污泵合闸后不转，控制面板显示保护装置已断开","expect":"pump-desmi-xp-no-start"}
 {"id":"c15","kind":"diagnose","text":"代斯米 XP 泵启动后立即停止，热保护跳了","expect":"pump-desmi-xp-trip"}
@@ -18,3 +18,9 @@
 {"id":"c18","kind":"diagnose","text":"DESMI XP 油室放出来的油乳化发白了","expect":"pump-desmi-xp-oil-seal"}
 {"id":"c19","kind":"ambiguous","text":"潜污泵不转","expect":null,"note":"未给品牌，两个品牌都有不转条目，应先确认型号"}
 {"id":"c20","kind":"out_of_scope","text":"连成 WQX 切割泵不出水","expect":null,"note":"目录已建、条目未收录，不套用其他品牌"}
+{"id":"c21","kind":"diagnose","text":"南京兰江泵业 回转式格栅清污机过载报警、停机","expect":"screen-lanjiang-overload"}
+{"id":"c22","kind":"diagnose","text":"南京兰江 回转式格栅清污机链条跑偏、单边磨损","expect":"screen-lanjiang-chain-deviation"}
+{"id":"c23","kind":"diagnose","text":"兰江回转式格栅清污机卸渣不净，杂物粘连耙齿","expect":"screen-lanjiang-poor-discharge"}
+{"id":"c24","kind":"diagnose","text":"兰江回转式格栅清污机运行异响、振动大","expect":"screen-lanjiang-noise"}
+{"id":"c25","kind":"diagnose","text":"格栅机过载报警停机，链条上缠着纤维","expect":"screen-lanjiang-overload","note":"未给品牌，库里只有兰江这一条回转式格栅系列，lookup 会提示先核对铭牌"}
+{"id":"c26","kind":"diagnose","text":"回转式格栅除污机有异响，振动大","expect":"screen-lanjiang-noise"}

@@ -1,0 +1,94 @@
+# 现象：运行异响、振动大（故障 4）
+# 知识源：南京兰江泵业《回转式格栅清污机安装、调试、运行及维保细则》六、常见故障及处理办法（references/manuals/lanjiang-rotary-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-lanjiang-noise
+equipment: 回转式格栅清污机
+applies_to:
+  brand: 南京兰江泵业
+  series: 回转式格栅清污机
+  models: ["回转式格栅清污机（厂商文章未列具体型号，按机宽/栅隙选型）"]
+title: 格栅运行异响、振动大
+phenomenon:
+  - 格栅异响
+  - 格栅有异响
+  - 格栅响
+  - 格栅噪音大
+  - 格栅噪声大
+  - 格栅振动大
+  - 格栅抖动
+  - 耙齿异响
+  - 链条异响
+  - 轴承异响
+  - 振动大
+  - 噪音大
+  - 噪声大
+  - 咯噔
+  - 刮蹭声
+triage:
+  - id: q1
+    ask: 停机断电挂牌后检查机架、减速机、轴承座和传动部件的连接螺栓：有没有松动、明显晃动或螺母退出的？
+    why: 故障 4 第一条原因是螺栓松动，先做不用拆机的外观检查
+    options:
+      - key: a
+        text: 有螺栓松动、晃动或螺母退出
+        conclude: [c1]
+      - key: b
+        text: 螺栓都紧固
+        then: q2
+      - key: c
+        text: 看不到
+        then: q2
+  - id: q2
+    ask: 再慢慢盘车或点动听声音、摸轴承座：异响是不是从轴承部位来的，伴不伴发热或晃动？还是耙齿链跟机架、侧板、渠壁刮蹭？
+    why: 排除螺栓松动后，故障 4 剩下轴承损坏和部件相互刮蹭两条原因
+    options:
+      - key: a
+        text: 是轴承部位响，或轴承座发热、晃动
+        conclude: [c2]
+      - key: b
+        text: 不是轴承，是耙齿链与机架/侧板/渠壁刮蹭或碰撞
+        conclude: [c3]
+      - key: c
+        text: 听不出、判断不了
+        other: 现场判断不了，先按厂商表列原因继续排查或联系厂家；不要强行开机。
+causes:
+  - id: c1
+    cause: 螺栓松动
+    prior: high
+    confirm: 断电挂牌后检查机架、减速机、轴承座、传动部件连接螺栓，能拧动、晃动或有明显间隙
+    fix: 紧固紧固件。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.4"
+        quote: "螺栓松动"
+  - id: c2
+    cause: 轴承损坏
+    prior: medium
+    confirm: 盘车或点动时异响来自轴承座，伴轴承座发热或轴端晃动
+    fix: 更换损坏轴承。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.4"
+        quote: "轴承损坏"
+  - id: c3
+    cause: 部件相互刮蹭
+    prior: medium
+    confirm: 断电挂牌后看到耙齿链/链轮与机架、侧板或渠壁有刮擦痕迹、错位或碰撞
+    fix: 修正错位部件。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.4"
+        quote: "部件相互刮蹭"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 查螺栓、盘车、换轴承前必须断电挂牌并有人监护
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 异响、振动异常先停机
+  - clause: "3.1.5-条文说明"
+    quote: "发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。"
+    note: 传动部位异响不得强行开机

@@ -87,11 +87,24 @@ categories:
     types:
       - id: bar-screen
         name: 格栅机（回转式/阶梯式/链条式）
-        status: planned
-        aka: [格栅机, 回转格栅, 阶梯格栅, 链条格栅, 齿耙, 耙齿, 细格栅, 粗格栅, 机械格栅]
+        status: active
+        aka: [格栅机, 回转格栅, 回转式格栅除污机, 回转式格栅清污机, 回转式清污机, 阶梯格栅, 链条格栅, 齿耙, 耙齿, 细格栅, 粗格栅, 机械格栅, 格栅清污机]
         typical_locations: [粗格栅渠, 细格栅渠, 进水渠]
         traits: [有栅条和齿耙, 电机减速机带动链条/耙齿做回转或往复运动, 常报卡阻/过载跳停]
         excludes: [转鼓格栅（圆筒形）]
+        lines:
+          - id: lanjiang-rotary-screen
+            brand: 南京兰江泵业
+            series: 回转式格栅清污机
+            models: ["回转式格栅清污机（厂商文章未列具体型号，按机宽/栅隙选型）"]
+            status: active
+            manual: lanjiang-rotary-screen
+            aliases: [兰江泵业, 南京兰江, 兰江, 回转式格栅除污机, 回转式格栅清污机, 回转式清污机]
+            entries:
+              - screen-lanjiang-overload
+              - screen-lanjiang-chain-deviation
+              - screen-lanjiang-poor-discharge
+              - screen-lanjiang-noise
       - id: drum-screen
         name: 转鼓格栅（转鼓式细格栅）
         status: planned

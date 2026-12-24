@@ -1,0 +1,78 @@
+# 现象：链条跑偏、单边磨损（故障 2）
+# 知识源：南京兰江泵业《回转式格栅清污机安装、调试、运行及维保细则》二、六（references/manuals/lanjiang-rotary-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-lanjiang-chain-deviation
+equipment: 回转式格栅清污机
+applies_to:
+  brand: 南京兰江泵业
+  series: 回转式格栅清污机
+  models: ["回转式格栅清污机（厂商文章未列具体型号，按机宽/栅隙选型）"]
+title: 格栅链条跑偏、单边磨损
+phenomenon:
+  - 链条跑偏
+  - 跑偏
+  - 单边磨损
+  - 链条偏磨
+  - 链条磨
+  - 啃链
+  - 链条贴边
+  - 一侧磨损
+  - 两边不一样
+triage:
+  - id: q1
+    ask: 停机断电挂牌后看两侧张紧装置：两边张紧刻度或顶紧位置是不是明显不一样，一边紧一边松？
+    why: 故障 2 第一条原因是两侧张紧度不一致，先看不用拆机的位置
+    options:
+      - key: a
+        text: 是，两侧明显不一致
+        conclude: [c1]
+      - key: b
+        text: 两侧基本一致
+        then: q2
+      - key: c
+        text: 看不出来
+        then: q2
+  - id: q2
+    ask: 看机架安装：机架中心线是不是对正渠道中心线？整机有没有明显歪斜（厂家安装要求垂直度偏差≤1/1000）？
+    why: 排除张紧问题后，故障 2 第二条原因是安装偏移
+    options:
+      - key: a
+        text: 机架歪斜、中心线偏，或明显不垂直
+        conclude: [c2]
+      - key: b
+        text: 机架对中、垂直，没有歪
+        other: 厂商表列的两类原因（两侧张紧度不一致、安装偏移）均未对上，联系厂家检查链轮、导轨和链条本身。
+      - key: c
+        text: 看不出来
+        other: 现场判断不了，先按厂商表列原因继续排查或联系厂家；不要强行开机。
+causes:
+  - id: c1
+    cause: 两侧张紧度不一致
+    prior: high
+    confirm: 断电挂牌后看两侧张紧装置刻度/顶紧位置是否不一致，手盘时链条是否向一侧贴靠
+    fix: 对称调节张紧装置，保证两侧张紧一致。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.2"
+        quote: "两侧张紧度不一致"
+  - id: c2
+    cause: 安装偏移
+    prior: medium
+    confirm: 机架中心线与渠道中心线不重合，或整机不垂直、垂直度偏差超过厂家安装要求 1/1000
+    fix: 重新校准设备垂直度，对称调节张紧装置。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.2"
+        quote: "安装偏移"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 调整张紧、校准机架前必须断电挂牌并有人监护
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 发现跑偏、单边磨损先停机
+  - clause: "3.1.5-条文说明"
+    quote: "发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。"
+    note: 链条等传动部位异常不得强行开机

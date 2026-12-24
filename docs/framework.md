@@ -16,7 +16,7 @@
 references/catalog.yaml
   category（大类：泵类 / 格栅 / 鼓风曝气 / 排泥刮泥 / 污泥脱水 / 加药搅拌 / 输送 / 阀门闸门）
     └ type（子类：潜水排污泵 / 切割型潜污泵 / 罗茨鼓风机 / 板框压滤机 …）
-         └ line（品牌系列：Sulzer J / DESMI XP / 连成 WQX …）
+         └ line（品牌系列：Sulzer J / DESMI XP / 南京兰江泵业回转式格栅清污机 / 连成 WQX …）
               └ entries（故障条目：references/faults/<id>.yaml）
 ```
 
@@ -33,9 +33,9 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 
 1. **命中品牌/型号词**（Sulzer、J7、DESMI、WQX…）→ 直接定位到系列或子类；
    - line 是 active → 列出型号和条目数，提示核对铭牌后进 lookup；
-   - line 是 planned（如连成 WQX 子类、格栅机）→ 明说“目录已建、条目未收录，不要套别的品牌”。
+   - line 是 planned（如连成 WQX 子类）→ 明说“目录已建、条目未收录，不要套别的品牌”。
 2. **命中子类别称**（潜污泵、齿耙、罗茨风机、刮泥机…）→ 定位到子类，给出 traits 让现场确认；
-   - planned 子类（格栅机等）→ 明说未收录。
+   - planned 子类（罗茨鼓风机、转鼓格栅等）→ 明说未收录。
 3. **只命中大类泛称**（“泵”“阀门”“风机”）→ 停在大类，列出该大类下的子类、常见位置、外观特征，让用户再选一次。
 4. **什么都没命中** → 明确说“没认出设备，不要猜”，列出 8 个大类和各自常见位置，只问两个问题：**装在厂里哪个位置？长什么样、干什么用？**
 5. **同时命中多个系列**（如“Sulzer 和 DESMI 哪个好”）→ 返回候选列表让用户选，不自动挑一个。
@@ -56,7 +56,7 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | 用户描述 | scope 结果 | 行为 |
 |---|---|---|
 | 提到 active 系列的品牌/型号（Sulzer、J7…） | active + allowed 条目集 | 只在该系列条目里打分 |
-| 提到 planned 系列/子类（连成 WQX、格栅机…） | planned | 直接返回空，由调用方答“未收录” |
+| 提到 planned 系列/子类（连成 WQX、罗茨鼓风机…） | planned | 直接返回空，由调用方答“未收录” |
 | 没提型号，但多个系列最高分并列 | ambiguous | 返回空，要求先确认型号/品牌 |
 | 没提型号，只有一个 active 系列命中 | active（不限制） | 正常返回，但额外打印警告：先核对铭牌，不是该系列不能套用 |
 | 没命中或分数 < 2 | none | need_more_info |
@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（15 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句） |
-| `tests/cases.jsonl` | 检索分类测试（20 条：Sulzer/DESMI 正例、6 条双品牌歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（64 条：Sulzer 26 + DESMI 38） |
+| `tests/identify.jsonl` | 设备定位测试（17 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格栅系列） |
+| `tests/cases.jsonl` | 检索分类测试（26 条：Sulzer/DESMI/兰江格栅正例、6 条双品牌歧义、超范围、模糊） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（78 条：Sulzer 26 + DESMI 38 + 兰江格栅 14） |
 
-`python scripts/eval.py` 现在跑三块：检索分类 20 + 设备定位 15 + 追问树 64 = 99 项。
+`python scripts/eval.py` 现在跑三块：检索分类 26 + 设备定位 17 + 追问树 78 = 121 项。
 
 ## 以后怎么加新设备/新案例
 
@@ -95,6 +95,6 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 ## 有意的取舍
 
 - **纯关键词、零模型**：resolve/lookup 都是 Python 规则，不需要密钥，宿主 Agent 只做“把结果转成自然语言”；误判时宁可回 unknown / ambiguous 让人补信息，不硬猜。
-- **planned 不占位条目**：连成 WQX、格栅、鼓风机等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP 已按这个流程从 planned 转为 active）。
+- **planned 不占位条目**：连成 WQX、鼓风机、转鼓格栅等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、格栅 `bar-screen` 已按这个流程从 planned 转为 active）。
 - **目录别称唯一**：同一个别称不能挂在两个子类下（validate 会报），避免定位时互相抢；真要兼容多叫法就都写进同一个子类的 aka。
 - **目录不是知识**：traits 只用于“认设备”，排故原因/处置/阈值一律只能来自对应 line 的手册摘录或案例。`resolve` 的输出不构成排故结论。

@@ -114,7 +114,7 @@ def main() -> int:
         print("安全条款：")
         for s in fault["safety"]:
             print(f"  - CJJ 60-2011 {s['clause']}：“{s['quote']}”")
-        print(f"  参考：{fault['applies_to']['brand']} {fault['applies_to']['series']} 说明书（{fault['applies_to']['models']}）")
+        print(f"  参考：{fault['applies_to']['brand']} {fault['applies_to']['series']} 厂商资料（{fault['applies_to']['models']}）")
     return 0
 
 

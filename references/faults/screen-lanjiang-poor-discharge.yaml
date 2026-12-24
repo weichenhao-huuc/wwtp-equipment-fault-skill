@@ -1,0 +1,76 @@
+# 现象：卸渣不净、杂物粘连耙齿（故障 3）
+# 知识源：南京兰江泵业《回转式格栅清污机安装、调试、运行及维保细则》六、常见故障及处理办法（references/manuals/lanjiang-rotary-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-lanjiang-poor-discharge
+equipment: 回转式格栅清污机
+applies_to:
+  brand: 南京兰江泵业
+  series: 回转式格栅清污机
+  models: ["回转式格栅清污机（厂商文章未列具体型号，按机宽/栅隙选型）"]
+title: 格栅卸渣不净，杂物粘连耙齿
+phenomenon:
+  - 卸渣不净
+  - 卸渣不
+  - 渣卸不掉
+  - 杂物粘连耙齿
+  - 粘耙齿
+  - 耙齿粘
+  - 栅渣不掉
+  - 不下渣
+  - 掉渣少
+  - 卸料不净
+triage:
+  - id: q1
+    ask: 停机断电挂牌后看顶部清渣刷：刷毛是不是明显磨短、倒伏、脱落，或者根本刷不到耙齿？
+    why: 故障 3 第一条原因是清渣刷磨损，先看不用拆机的外部部件
+    options:
+      - key: a
+        text: 是，刷毛磨短/倒伏/脱落或刷不到耙齿
+        conclude: [c1]
+      - key: b
+        text: 刷毛完整、位置正常
+        then: q2
+      - key: c
+        text: 看不清
+        then: q2
+  - id: q2
+    ask: 看捞上来的栅渣：是不是稀糊成团、滴水很多、粘在耙齿上不掉（含水率很高）？
+    why: 排除清渣刷问题后，故障 3 第二条原因是栅渣含水率过高
+    options:
+      - key: a
+        text: 是，栅渣稀糊成团、滴水多
+        conclude: [c2]
+      - key: b
+        text: 栅渣不稀、比较干，但还是粘着不掉
+        other: 厂商表列的两类原因（清渣刷磨损、栅渣含水率过高）均未对上，联系厂家检查卸渣口和耙齿结构。
+      - key: c
+        text: 判断不了
+        other: 现场判断不了，先按厂商表列原因继续排查或联系厂家。
+causes:
+  - id: c1
+    cause: 清渣刷磨损
+    prior: high
+    confirm: 断电挂牌后看顶部清渣刷，刷毛明显磨短、倒伏、缺失，或刷毛与耙齿间隙过大刷不到
+    fix: 更换清渣刷，辅助人工清理。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.3"
+        quote: "清渣刷磨损"
+  - id: c2
+    cause: 栅渣含水率过高
+    prior: medium
+    confirm: 栅渣稀糊成团、滴水明显、粘在耙齿上不掉
+    fix: 辅助人工清理。
+    sources:
+      - type: manual
+        doc: lanjiang-rotary-screen
+        section: "六.3"
+        quote: "栅渣含水率过高"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 换清渣刷、人工清渣必须断电挂牌并有人监护
+  - clause: "3.1.3"
+    quote: "拦截型格栅应及时清除栅条（鼓、耙）、格栅出渣口及机架上悬挂的杂物；应定期对栅条校正；当汛期及进水量增加时，应加强巡视，增加清污次数。"
+    note: 卸渣口和耙齿粘连杂物要及时清除
