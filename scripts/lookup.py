@@ -6,7 +6,7 @@
 2. 分数不够（< MIN_SCORE）时明确返回 need_more_info / out_of_scope，不硬猜。
 
 用法：
-    python scripts/lookup.py "提升泵突然金属响声，泵体抖动得厉害"
+    python scripts/lookup.py "Sulzer J7 的泵一启动就跳，热保护动作"
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
-MIN_SCORE = 3
+MIN_SCORE = 2
 
 _PUNCT = r"[\s，。、；：！？,.;:!?（）()\[\]\"'“”‘’\-—/]"
 
@@ -60,39 +60,31 @@ def main() -> int:
     if not text:
         text = sys.stdin.read().strip()
     if not text:
-        print("用法: python scripts/lookup.py \"现象描述\"")
+        print('用法: python scripts/lookup.py "现象描述"')
         return 2
 
     results = lookup(text)
     if not results or results[0]["score"] < MIN_SCORE:
         print("need_more_info / out_of_scope：知识库未命中，不要下结论。")
-        print("请补充：设备类型、设备所在单元、具体现象（声音/振动/温度/电流/流量）、出现时间与工况。")
+        print("请补充：设备类型与型号（如 Sulzer J7）、具体现象（不转/启动即停/出水少/噪音振动）、出现时间与现场情况。")
         if results:
             print(f"（最接近的候选：{results[0]['item']['id']}，仅 {results[0]['score']} 分，低于阈值）")
         return 0
 
     top = results[0]
     item = top["item"]
-    print(f"命中：{item['id']} — {item['title']}（{item['unit']}，{item['equipment']}）")
-    print(f"匹配关键词：{', '.join(top['hits'])}（score={top['score']}）\n")
-
-    print("先追问（信息不全前不要下结论）：")
-    for q in item.get("triage", []):
-        print(f"  - {q['ask']}\n      为什么问：{q['why']}（依据 {q.get('basis')}）")
-
-    print("\n可能原因（按可能性排序）：")
-    for c in item.get("causes", []):
-        print(f"  - [{c.get('prior')}] {c['cause']}\n      怎么区分：{c['test']}（依据 {c.get('basis')}）")
-
-    print("\n排查顺序：")
-    for i, s in enumerate(item.get("checklist", []), 1):
-        print(f"  {i}. {s['step']}（依据 {s.get('basis')}）")
-
-    print(f"\n安全提示：{item.get('safety')}")
-    print(f"预防：{item.get('prevention')}")
-    print("\n依据原文：")
-    for s in item.get("sources", []):
-        print(f"  - {s.get('standard')} {s.get('clause')}：{s.get('quote')}")
+    at = item.get("applies_to", {})
+    print(f"命中：{item['id']} — {item['title']}")
+    print(f"设备：{item['equipment']}｜适用：{at.get('brand')} {at.get('series')}｜型号：{', '.join(at.get('models', []))}")
+    print(f"匹配关键词：{', '.join(top['hits'])}（score={top['score']}）")
+    if len(results) > 1:
+        print("其他候选：" + "；".join(f"{r['item']['id']}({r['score']})" for r in results[1:]))
+    first = item["triage"][0]
+    print("\n下一步：按 triage 一次只问一个问题，先问：")
+    print(f"  [{first['id']}] {first['ask']}")
+    for o in first["options"]:
+        print(f"    {o['key']}. {o['text']}")
+    print("\n（拿到回答后用 python scripts/triage.py <id> --answers \"q1=x\" 沿树走）")
     return 0
 
 

@@ -1,10 +1,13 @@
-{"id":"c01","kind":"diagnose","text":"提升泵突然有很大的金属响声，泵体抖动得厉害","expect":"pump-01"}
-{"id":"c02","kind":"diagnose","text":"潜水泵电流表指针忽高忽低，电机嗡嗡响","expect":"pump-01"}
-{"id":"c03","kind":"diagnose","text":"干式离心泵填料压盖发热，滴水很少","expect":"pump-01"}
-{"id":"c04","kind":"diagnose","text":"格栅一直报警，齿耙倾斜卡在那里","expect":"grille-01"}
-{"id":"c05","kind":"diagnose","text":"格栅前后水位差越来越大，栅前浮渣多","expect":"grille-01"}
-{"id":"c06","kind":"diagnose","text":"鼓风机风压升高，出风管压力高，还有异响","expect":"blower-01"}
-{"id":"c07","kind":"diagnose","text":"罗茨鼓风机油温高，电流超额定","expect":"blower-01"}
-{"id":"c08","kind":"out_of_scope","text":"出水水质有点浑，总磷感觉偏高","expect":null,"note":"工艺异常，不在设备故障库范围"}
-{"id":"c09","kind":"out_of_scope","text":"污泥脱水机压不出泥了","expect":null,"note":"设备尚未收录，应先答未收录"}
-{"id":"c10","kind":"vague","text":"泵坏了","expect":null,"note":"信息不足，应先追问设备类型与现象"}
+{"id":"c01","kind":"diagnose","text":"Sulzer J7 潜水泵启动不了，合上开关一点动静都没有","expect":"pump-sulzer-j-no-start"}
+{"id":"c02","kind":"diagnose","text":"潜水泵合闸后不转，也没有任何声音","expect":"pump-sulzer-j-no-start"}
+{"id":"c03","kind":"diagnose","text":"J4 潜水泵启动后立即停止，热保护动作","expect":"pump-sulzer-j-trip"}
+{"id":"c04","kind":"diagnose","text":"泵一启动就停，电机保护器动作","expect":"pump-sulzer-j-trip"}
+{"id":"c05","kind":"diagnose","text":"潜水泵出水量很少，扬程不够","expect":"pump-sulzer-j-low-flow"}
+{"id":"c06","kind":"diagnose","text":"泵流量不足，抽不上水","expect":"pump-sulzer-j-low-flow"}
+{"id":"c07","kind":"diagnose","text":"Sulzer JS7 运行时噪音大，振动得厉害","expect":"pump-sulzer-j-noise"}
+{"id":"c08","kind":"diagnose","text":"潜水泵有异响，泵体抖动","expect":"pump-sulzer-j-noise"}
+{"id":"c09","kind":"diagnose","text":"J7 泵按了启动没动静，也不转","expect":"pump-sulzer-j-no-start"}
+{"id":"c10","kind":"out_of_scope","text":"出水水质有点浑，总磷感觉偏高","expect":null,"note":"工艺异常，不在设备故障库范围"}
+{"id":"c11","kind":"out_of_scope","text":"污泥脱水机压不出泥了","expect":null,"note":"设备尚未收录，应答未收录"}
+{"id":"c12","kind":"out_of_scope","text":"格栅前后水位差变大，齿耙倾斜","expect":null,"note":"本实验只收录 Sulzer J 系列潜水泵，其他设备未收录"}
+{"id":"c13","kind":"vague","text":"泵坏了","expect":null,"note":"信息不足，应先追问设备型号与具体现象"}

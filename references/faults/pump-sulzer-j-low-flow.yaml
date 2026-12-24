@@ -1,0 +1,159 @@
+# 现象：泵的扬程和泵送量较低
+# 知识源：Sulzer J / JS / J LS 系列说明书 第 12 节 表 6（references/manuals/sulzer-j-series.md）
+id: pump-sulzer-j-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer（苏尔寿）
+  series: J / JS / J LS
+  models: [J4, J7, JS4, JS7, JS8, J4 LS, J7 LS]
+title: 泵的扬程和泵送量较低（出水量小、抽不上水）
+phenomenon:
+  - 泵的扬程和泵送量较低
+  - 扬程低
+  - 扬程不够
+  - 扬程不足
+  - 流量低
+  - 流量小
+  - 流量不足
+  - 出水量少
+  - 出水量小
+  - 泵送量低
+  - 抽不上水
+  - 出水没劲
+triage:
+  - id: q1
+    ask: 出水闸阀开到头了吗？
+    why: 最便宜的一步先做——闸阀没开，后面的都不用查
+    options:
+      - key: a
+        text: 没开，或者没全开
+        conclude: [c4]
+      - key: b
+        text: 已经开到头
+        then: q2
+  - id: q2
+    ask: 看水位：泵是不是完全浸没？水位有没有低于本型号的 C.W.L.（J4/J7 50 mm、JS4/JS7/JS8 85 mm、J4 LS/J7 LS 2 mm）？有没有吸气声？
+    why: 水位低于持续运行水位会吸入空气，流量直接掉下来，还伤泵
+    options:
+      - key: a
+        text: 水位低、有吸气声，或低于 C.W.L.
+        conclude: [c3]
+      - key: b
+        text: 完全浸没，水位正常
+        then: q3
+  - id: q3
+    ask: 出水软管有没有打折、被压扁或者堵塞？
+    why: 软管扭结或堵塞是表 6 单列的原因
+    options:
+      - key: a
+        text: 有打折、压扁或堵塞
+        conclude: [c2]
+      - key: b
+        text: 软管正常
+        then: q4
+  - id: q4
+    ask: 进水口过滤器（吸水罩）堵没堵？泵是不是陷在泥里被埋住了？
+    why: 过滤器堵塞或被掩埋进水不足，流量同样上不来
+    options:
+      - key: a
+        text: 过滤器堵，或被沉积物掩埋
+        conclude: [c5]
+      - key: b
+        text: 没堵、没埋
+        then: q5
+  - id: q5
+    ask: 转向对不对？启动瞬间从上方俯视，泵应该逆时针方向猛然转动（也可以看出水情况）
+    why: 三相接线接错会反转，反转时扬程流量明显偏低
+    options:
+      - key: a
+        text: 转向反了
+        conclude: [c6]
+      - key: b
+        text: 转向正常
+        then: q6
+  - id: q6
+    ask: 拆检叶轮和吸水罩：有没有磨损、间隙变大（叶轮磨秃、口环间隙大）？
+    why: 六步里只有这一步要拆泵，放最后；叶轮或吸水罩磨损是表 6 在本现象下第一条原因
+    options:
+      - key: a
+        text: 叶轮或吸水罩磨损
+        conclude: [c1]
+      - key: b
+        text: 叶轮、吸水罩没有明显磨损
+        other: 表 6 在本现象下的六类原因（叶轮或吸水罩磨损、软管扭结或堵塞、水位过低吸入空气、闸阀未打开、过滤器堵塞或被掩埋、电机反转）均已排除，请联系当地 Sulzer 代表。
+causes:
+  - id: c1
+    cause: 叶轮或吸水罩磨损
+    prior: medium
+    confirm: 拆检叶轮、吸水罩，看叶片磨秃或与口环间隙变大
+    fix: 更换
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "叶轮或吸水罩磨损。"
+  - id: c2
+    cause: 软管可能扭结或堵塞
+    prior: medium
+    confirm: 沿出水软管查有无打折、压痕、堵点
+    fix: 尽量减少软管的弯曲次数。(在碎屑较多的区域,请将水泵放入网篮中)
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "软管可能扭结或堵塞。"
+  - id: c3
+    cause: 水位过低，存在吸入空气的情况
+    prior: high
+    confirm: 看水位是否高于本型号 C.W.L.（表 5），听有无吸气声
+    fix: 重新调整泵的位置,直至泵完全浸没
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "水位过低,存在吸入空气的情况。"
+      - type: manual
+        doc: sulzer-j-series
+        section: "11.2 运行期间水位"
+        quote: "请勿在低于持续运行水位 (C.W.L.) 的情况下运行水泵，否则会损坏水泵，导致漏电和触电。"
+  - id: c4
+    cause: 出水闸阀未打开
+    prior: high
+    confirm: 现场看出水闸阀阀位（表 6 原文将其列为“检查闸阀是否打开”）
+    fix: 打开闸阀
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "检查闸阀是否打开。"
+  - id: c5
+    cause: 过滤器堵塞或被掩埋
+    prior: medium
+    confirm: 看吸水罩/过滤器是否堵塞，泵下方是否积泥掩埋
+    fix: 清除障碍物。在水泵下方放置混凝土块,以防止水泵吸入沉积物
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "过滤器堵塞或被掩埋。"
+  - id: c6
+    cause: 电机反转
+    prior: medium
+    confirm: 启动瞬间从上方俯视，泵应为逆时针方向猛然转动；反转则交换电源端子连接
+    fix: 交换电源端子连接
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "电机反转。"
+      - type: manual
+        doc: sulzer-j-series
+        section: "10.1.1 检查旋转方向"
+        quote: "启动瞬间，从上方俯视，泵会逆时针方向猛然转动。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

@@ -1,0 +1,114 @@
+# 现象：泵无法启动
+# 知识源：Sulzer J / JS / J LS 系列说明书 第 12 节 表 6（references/manuals/sulzer-j-series.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-sulzer-j-no-start
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer（苏尔寿）
+  series: J / JS / J LS
+  models: [J4, J7, JS4, JS7, JS8, J4 LS, J7 LS]
+title: 泵无法启动（合闸后不转、没动静）
+phenomenon:
+  - 泵无法启动
+  - 启动不了
+  - 不转
+  - 没反应
+  - 不动作
+  - 没动静
+  - 合闸没反应
+  - 按了启动没动静
+triage:
+  - id: q1
+    ask: 合上开关后，电机有没有“嗡”的一声或者任何动静？
+    why: 先把“电没送到”和“电送到了但转不动”分开，原因自然分成两支
+    options:
+      - key: a
+        text: 完全没声音、没动作
+        then: q2
+      - key: b
+        text: 有嗡嗡声或电流，但不转
+        then: q4
+      - key: c
+        text: 转一下就马上停，或者热保护/断路器动作
+        see: pump-sulzer-j-trip
+  - id: q2
+    ask: 电源侧看过没有：进线有没有电？控制柜里的断路器跳了没有？
+    why: 无供电和断路器跳闸都表现为“完全没动静”，先分这两种
+    options:
+      - key: a
+        text: 没电（停电或上一级掉闸）
+        conclude: [c1]
+      - key: b
+        text: 断路器跳了
+        conclude: [c3]
+      - key: c
+        text: 有电，断路器也没跳
+        then: q3
+  - id: q3
+    ask: 停电后检查电缆和接线端子：电缆有没有破损断线？接线端子有没有松脱？
+    why: 电源正常仍没动静，表 6 剩下的原因就是电缆断路或连接不良
+    options:
+      - key: a
+        text: 电缆断线、接线松动或烧坏
+        conclude: [c2]
+      - key: b
+        text: 电缆和接线都完好
+        then: q4
+  - id: q4
+    ask: 断电挂牌后，手动盘叶轮能不能盘动？叶轮有没有被杂物缠住？
+    why: 电送到了却转不动，表 6 对应的原因是叶轮受阻
+    options:
+      - key: a
+        text: 盘不动、卡住，或叶轮有杂物
+        conclude: [c4]
+      - key: b
+        text: 能盘动，也没有杂物
+        other: 表 6 列的四类原因（无供电、电缆断路或连接不良、断路器已跳闸、叶轮受阻）都已排除，请联系电气人员或当地 Sulzer 代表。
+causes:
+  - id: c1
+    cause: 无供电（即断电）
+    prior: high
+    confirm: 测量进线端有无电压；看上一级开关是否断开
+    fix: 恢复供电；属供电侧的，联系供电公司或电气维修人员
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "无供电(即断电)。"
+  - id: c2
+    cause: 电缆断路或连接不良
+    prior: medium
+    confirm: 停电后量电缆通断、检查接线端子是否松动或烧蚀
+    fix: 检查电缆或线路是否存在断路，修复或更换电缆
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "电缆断路或连接不良。"
+  - id: c3
+    cause: 断路器已跳闸
+    prior: medium
+    confirm: 看控制柜断路器是否处于跳闸位，并查清跳闸原因
+    fix: 找出原因并寻求专业人员的帮助；未查明原因前不要反复合闸
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "断路器已跳闸"
+  - id: c4
+    cause: 叶轮受阻
+    prior: high
+    confirm: 断电挂牌后手动盘车，叶轮盘不动或可见杂物缠绕
+    fix: 检查水泵并清除堵塞物
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "叶轮受阻。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

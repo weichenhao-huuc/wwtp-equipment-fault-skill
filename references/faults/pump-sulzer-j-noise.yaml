@@ -1,0 +1,93 @@
+# 现象：泵产生噪音或振动
+# 知识源：Sulzer J / JS / J LS 系列说明书 第 12 节 表 6（references/manuals/sulzer-j-series.md）
+id: pump-sulzer-j-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer（苏尔寿）
+  series: J / JS / J LS
+  models: [J4, J7, JS4, JS7, JS8, J4 LS, J7 LS]
+title: 泵产生噪音或振动
+phenomenon:
+  - 泵产生噪音或振动
+  - 噪音
+  - 噪声
+  - 噪音大
+  - 振动大
+  - 振动
+  - 异响
+  - 声音大
+  - 抖动
+  - 响得厉害
+triage:
+  - id: q1
+    ask: 泵是不是完全浸没？水位有没有低于本型号的 C.W.L.（J4/J7 50 mm、JS4/JS7/JS8 85 mm、J4 LS/J7 LS 2 mm）？
+    why: 水位不够、吸入空气或干运转本身就会出噪声并损坏水泵，先把这个排掉再谈别的
+    options:
+      - key: a
+        text: 没完全浸没，或水位低于 C.W.L.
+        other: 先按表 5 把水位恢复到完全浸没再听声音；吸入空气或干运转本身会产生噪声，还会损坏水泵。
+      - key: b
+        text: 完全浸没，水位正常
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮：有没有卡阻、刮擦或杂物缠绕？
+    why: 叶轮卡滞或缠绕也会表现为噪声/振动，先排除机械卡阻
+    options:
+      - key: a
+        text: 有卡阻、刮擦或杂物
+        see: pump-sulzer-j-no-start
+      - key: b
+        text: 没有卡阻，叶轮能自由盘动
+        then: q3
+  - id: q3
+    ask: 水位和叶轮都排除了，还响：拆检轴承和轴杆（或看近期有没有缺油、受过撞击）——
+    why: 表 6 在“噪音或振动”下只列了两条原因：电机轴承可能损坏、轴杆弯曲
+    options:
+      - key: a
+        text: 轴承磨损、缺油或有异响
+        conclude: [c1]
+      - key: b
+        text: 轴杆弯曲
+        conclude: [c2]
+      - key: c
+        text: 轴承和轴杆检查都正常
+        other: 表 6 在本现象下的两条原因（电机轴承可能损坏、轴杆弯曲）均已排除，请联系当地 Sulzer 代表。
+causes:
+  - id: c1
+    cause: 电机的轴承可能损坏
+    prior: high
+    confirm: 拆检轴承（磨损、缺油、转动有异响）；更换轴承需联系当地 Sulzer 代表
+    fix: 更换轴承，联系当地 Sulzer 代表
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "电机的轴承可能损坏。"
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "如需更换轴承，请联系当地 Sulzer 代表。"
+  - id: c2
+    cause: 轴杆弯曲
+    prior: low
+    confirm: 拆检测轴杆是否弯曲（或近期有无受过撞击、卡阻后强行启动）
+    fix: 改正，或联系当地 Sulzer 代表
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "轴杆弯曲。"
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "改正，或联系当地 Sulzer 代表。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 突然发生异常声响或振动属必须立即停机情形
+  - clause: "3.2.4-2"
+    quote: "轴承温升不得超过环境温度35℃或设定的温度；"
+    note: 伴随温升过高时按 3.2.5 停机
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

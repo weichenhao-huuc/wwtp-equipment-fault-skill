@@ -1,0 +1,143 @@
+# 现象：泵启动但立即停止，电机保护器动作
+# 知识源：Sulzer J / JS / J LS 系列说明书 第 12 节 表 6（references/manuals/sulzer-j-series.md）
+id: pump-sulzer-j-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer（苏尔寿）
+  series: J / JS / J LS
+  models: [J4, J7, JS4, JS7, JS8, J4 LS, J7 LS]
+title: 泵启动但立即停止（电机保护器动作、一启动就跳）
+phenomenon:
+  - 泵启动但立即停止
+  - 启动后立即停止
+  - 启动后马上停
+  - 一启动就停
+  - 启动就跳
+  - 启动就跳闸
+  - 热保护跳
+  - 保护器动作
+  - 电机保护器动作
+  - 跳停
+triage:
+  - id: q1
+    ask: 断电挂牌后，手动盘叶轮能不能盘动？有没有卡阻、缠绕？
+    why: 表 6 把“叶轮受阻”同时列在“无法启动”和“启动即停”两个现象下，先排它
+    options:
+      - key: a
+        text: 盘不动、卡住，或叶轮有杂物
+        conclude: [c1]
+      - key: b
+        text: 能盘动，也没有杂物
+        then: q2
+  - id: q2
+    ask: 量一下供电：电压是不是明显偏低？泵铭牌上的频率（50 Hz / 60 Hz）和电源频率对得上吗？
+    why: 启动电流大，电压降会直接让保护器动作；50 Hz 机型接 60 Hz 电源也是表 6 单列的原因
+    options:
+      - key: a
+        text: 电压偏低
+        conclude: [c2]
+      - key: b
+        text: 泵铭牌 50 Hz，实际电源 60 Hz
+        conclude: [c3]
+      - key: c
+        text: 电压、频率都正常
+        then: q3
+  - id: q3
+    ask: 看池底和进水口：泵是不是埋在沉积物里？过滤器（吸水罩）堵没堵？运行时水位够不够，会不会抽空干转？
+    why: 过滤器堵塞后长时间干转会过热跳闸；吸入过多沉积物会卡死叶轮
+    options:
+      - key: a
+        text: 过滤器堵，或水位低、泵干转
+        conclude: [c4]
+      - key: b
+        text: 泵被沉积物埋住
+        conclude: [c6]
+      - key: c
+        text: 都没有
+        then: q4
+  - id: q4
+    ask: 电机侧检查过没有：绝缘电阻（参考值≥30MΩ）、绕组和接线是否正常？
+    why: 以上都排除后，表 6 剩下的原因是电机异常
+    options:
+      - key: a
+        text: 绝缘电阻偏低，或绕组、接线异常
+        conclude: [c5]
+      - key: b
+        text: 绝缘和绕组都正常
+        other: 表 6 列的六类原因（叶轮受阻、电压降、50 Hz 机型在 60 Hz 电源下使用、过滤器堵塞且泵长时间干转、电机异常、水泵吸入过多沉积物）均已排除，请联系当地 Sulzer 代表。
+causes:
+  - id: c1
+    cause: 叶轮受阻
+    prior: high
+    confirm: 断电挂牌后手动盘车，叶轮盘不动或可见杂物缠绕
+    fix: 检查水泵并清除堵塞物
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "叶轮受阻。"
+  - id: c2
+    cause: 电压降
+    prior: high
+    confirm: 用电压表测启动前后的电压，明显低于额定值（可对照铭牌电压）
+    fix: 将电压修正为额定电压,或使用符合标准的延长电缆
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "电压降"
+  - id: c3
+    cause: 50 Hz 机型在 60 Hz 电源下使用
+    prior: medium
+    confirm: 对照泵铭牌上的频率和现场电源频率（铭牌 50 Hz、电源 60 Hz 即命中）
+    fix: 检查铭牌并更换泵或叶轮
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "50 Hz机型在60 Hz电源下使用。"
+  - id: c4
+    cause: 过滤器堵塞，且泵长时间干转
+    prior: medium
+    confirm: 看吸水罩/过滤器是否堵塞、运行水位是否过低（对照表 5 的 C.W.L. 值）
+    fix: 清除障碍物；运行时水位不得低于持续运行水位 (C.W.L.)
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "过滤器堵塞,且泵长时间干转。"
+      - type: manual
+        doc: sulzer-j-series
+        section: "11.2 运行期间水位"
+        quote: "干运转会损坏水泵。"
+  - id: c5
+    cause: 电机异常
+    prior: medium
+    confirm: 摇测绝缘电阻（参考值≥30MΩ），检查绕组和接线有无烧蚀、受潮
+    fix: 维修电机或更换为新电机
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "电机异常。"
+      - type: manual
+        doc: sulzer-j-series
+        section: "11.1 运行前"
+        quote: "绝缘电阻参考值≥30MΩ。"
+  - id: c6
+    cause: 水泵吸入过多沉积物
+    prior: low
+    confirm: 看池底积泥厚度，泵是否陷入泥里或紧贴池底
+    fix: 在水泵下方放置混凝土块,以防止水泵吸入沉积物
+    sources:
+      - type: manual
+        doc: sulzer-j-series
+        section: "12 表6"
+        quote: "水泵吸入过多沉积物。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

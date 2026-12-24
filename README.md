@@ -1,39 +1,47 @@
 # 污水厂设备故障排故 Skill
 
-一个给 AI Agent 用的**设备故障排故知识包**：把《城镇污水处理厂运行、维护及安全技术规程》（CJJ 60-2011）里和设备故障相关的条文，整理成可检索、可校验、逐条溯源的条目，让 Agent 在用户描述现场现象时**先追问、再按条文给排查顺序**，而不是凭记忆编。
+一个给 AI Agent 用的**设备故障排故知识包**：把设备厂家说明书里的“故障现象—原因—排除方法”表，改写成**能一步步追问的决策树**，每条原因都带原文出处；安全红线用《城镇污水处理厂运行、维护及安全技术规程》（CJJ 60-2011）条文原文。
 
-- 对象是**设备本体故障**：水泵、格栅、鼓风机、曝气器、刮泥机、脱水机、加药泵、阀门……
-- 不是工艺异常诊断（出水超标、污泥膨胀、生物泡沫那类是另一个问题，本库明确不接）。
-- **零大模型调用、零密钥**：仓库里只有知识条目 + 纯 Python 检索/校验脚本，模型由宿主 Agent 自带。
+- 对象是**设备本体故障**（泵、格栅、鼓风机……），不是工艺异常诊断（出水超标、污泥膨胀那类明确不接）。
+- **零大模型调用、零密钥**：仓库里只有知识条目 + 纯 Python 脚本，模型由宿主 Agent 自带。
 
-> 当前状态：**骨架 + 3 条样例条目 + 10 题种子测试集**（3 条：提升泵、格栅、鼓风机各 1 条，均逐条对应 CJJ 60 原文）。10/10 只是冒烟测试，样本太小，不作为指标。
+> 当前状态：**v2 试点** —— 先拿 **潜水排污泵 Sulzer（苏尔寿）J / JS / J LS 系列**（J4、J7、JS4、JS7、JS8、J4 LS、J7 LS）做实验：4 个现象（无法启动 / 启动即停 / 流量偏低 / 噪音振动）、约 20 条原因，全部逐字出自厂家说明书第 12 节 表 6 及第 5、10、11 节限值；安全门引 CJJ 60-2011。早期 CJJ 60 条文版 3 条已移到 `references/_archive_v1/`，只作对照。
+>
+> 为什么换源：CJJ 60 是“应…”的义务条款，不是“坏成什么样、怎么查”的排故知识；排故知识在厂家型号手册的故障表和现场案例里。CJJ 60 现在只当安全门和阈值用。
 
 ## 和最近的邻居差在哪
 
 | | [wastewater-ops-agent](https://github.com/xianyouxupeng/wastewater-ops-agent) | 本项目 |
 |---|---|---|
-| 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**：泵、格栅、鼓风机等机械电气故障 |
-| 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条 `basis` 落到 CJJ 60 条文号，`quote` 与摘录逐字比对，对不上 CI 就红 |
-| 形态 | Streamlit 应用，必须接 Ollama 或在线 API | Skill 包（`SKILL.md` + 数据 + 脚本），离线可跑，宿主自带模型 |
-| 质量保证 | 52 个纯函数测试 | `validate.py` 结构+引文校验 + `eval.py` 检索评测，GitHub Actions 自动跑 |
+| 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**，并下钻到**型号**（`applies_to` 写明品牌/系列/型号） |
+| 形态 | 静态故障树 + Streamlit 应用，必须接 Ollama 或在线 API | **追问树**：一次只问一个问题，走 `then / conclude / see / other` 四种落点；Skill 包离线可跑，宿主自带模型 |
+| 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条原因 `quote` 逐字出自厂家说明书摘录，`validate.py` 去空白后子串比对，对不上 CI 就红；安全条款逐字出自 CJJ 60 摘录 |
+| 质量保证 | 52 个纯函数测试 | `validate.py` 结构+追问树可达性+引文校验 + `eval.py` 跑检索分类和追问路径（38 项），GitHub Actions 自动跑 |
 
 ## 仓库结构
 
 ```
 ├── SKILL.md                    # 给宿主 Agent 的说明书：流程、输出模板、硬规则
 ├── references/
-│   ├── schema.md               # 条目字段定义
+│   ├── schema.md               # 条目字段定义与校验规则
+│   ├── manuals/
+│   │   └── sulzer-j-series.md  # 厂家说明书摘录（表6故障排除表、表5 C.W.L.、绝缘电阻等）
 │   ├── standards/
-│   │   └── cjj60-excerpts.txt  # 引用到的 CJJ 60 条文原文摘录（校验用，非全文）
-│   └── faults/
-│       ├── pump-01.yaml        # 提升泵异常声响/振动/轴承温升
-│       ├── grille-01.yaml      # 格栅卡阻/齿耙倾斜/传动限位故障
-│       └── blower-01.yaml      # 鼓风机风压/风量/油温/电流异常
+│   │   └── cjj60-excerpts.txt  # CJJ 60 条文摘录（现只用于 safety 安全门）
+│   ├── faults/
+│   │   ├── pump-sulzer-j-no-start.yaml   # 泵无法启动
+│   │   ├── pump-sulzer-j-trip.yaml       # 启动即停（电机保护器动作）
+│   │   ├── pump-sulzer-j-low-flow.yaml   # 扬程和泵送量偏低
+│   │   └── pump-sulzer-j-noise.yaml      # 噪音或振动
+│   └── _archive_v1/            # 早期 CJJ 60 条文版 3 条，不参与校验
 ├── scripts/
-│   ├── lookup.py               # 零模型检索：关键词打分，分不够就答未命中
-│   ├── validate.py             # 结构 + 条文号 + 引文逐字校验
-│   └── eval.py                 # 跑 tests/cases.jsonl 算 top1 命中率
-├── tests/cases.jsonl           # 种子测试集（10 题）
+│   ├── lookup.py               # 零模型检索：关键词打分，先给候选条目
+│   ├── triage.py               # 追问树执行器：按 answers 沿 triage 走到结论
+│   ├── validate.py             # 结构 + 追问树完整性 + 引文逐字校验
+│   └── eval.py                 # 跑 tests/ 下两个种子集：检索分类 + 追问路径
+├── tests/
+│   ├── cases.jsonl             # 13 题：检索分类（9 diagnose + 3 超范围 + 1 模糊）
+│   └── triage_paths.jsonl      # 25 条：追问树有效路径
 ├── docs/prior-art.md           # 动手前的查重记录
 └── .github/workflows/ci.yml
 ```
@@ -43,37 +51,41 @@
 ```bash
 pip install pyyaml
 
-# 1. 校验全部条目
+# 1. 校验全部条目（结构、追问树、引文逐字比对）
 python scripts/validate.py
 
-# 2. 检索一条现场描述（不会调用任何模型）
-python scripts/lookup.py "提升泵突然有很大的金属响声，泵体抖动得厉害"
+# 2. 检索一条现场描述
+python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 
-# 3. 跑评测
+# 3. 按追问树走（q1 回答 b，q4 回答 a）
+python scripts/triage.py pump-sulzer-j-no-start --answers "q1=b,q4=a"
+
+# 4. 跑种子评测（检索分类 13 题 + 追问路径 25 条）
 python scripts/eval.py
 ```
 
-把 `SKILL.md` 交给任意能读本地文件的 Agent 宿主即可使用；也可以用 `lookup.py` 的输出作为你自己的提示词素材。
+把 `SKILL.md` 交给能读本地文件的 Agent 宿主即可使用；脚本只是保证“不编”和“可复测”的护栏。
 
 ## 怎么新增一条
 
-1. 在 `references/standards/` 的摘录文件里，把用到的条文原文抄成 `[条文号]` 一段；
-2. 新建 `references/faults/<id>.yaml`，照着 `schema.md` 填；
-3. 跑 `python scripts/validate.py`，全过再提交。
+1. 把用到的厂家说明书段落逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
+2. 新建 `references/faults/<id>.yaml`，按 `schema.md` 填 `applies_to`、`triage`、`causes`、`safety`；
+3. `tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
+4. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过再提交。
 
 ## 路线图
 
-- [ ] 条目扩到 60–80 条，覆盖 9 类单元：格栅、提升泵、鼓风机、曝气器、二沉池、回流泵、脱水机、加药、除臭
-- [ ] 测试集扩到 30 题以上（含“信息不足”“超范围”两类反例），再写正式指标
-- [ ] 每类设备补“易混淆设备”条目（先看清是哪台设备再下结论）
-- [ ] 设备厂家手册作为第二类来源登记（`standard` 支持非标准文本）
+- [ ] 潜水排污泵扩到第二、三本手册（DESMI、连成 WQX），检验多源合并与分歧标注
+- [ ] 补 L2 期刊维修案例（`type: case`，题录+摘要原句）
+- [ ] 其他设备：格栅、罗茨鼓风机（百事德 BKW、华东风机 HDSR）等
+- [ ] 覆盖设备扩到 9 类、30 题以上测试集后再写正式指标
 
 ## 免责声明
 
-本项目为学习用途，非官方文件。摘录条文已尽量核对，但不保证与正式出版文本完全一致，现场作业请以现行有效的正式标准、设备厂家手册和本单位规程为准。任何操作须经值班长或工艺工程师确认。
+本项目为学习用途，非官方文件。摘录已尽量逐字核对，但不保证与原厂说明书、正式出版标准完全一致；现场作业请以现行有效的设备说明书、正式标准和本单位规程为准，电气作业必须由合格电工进行。任何操作须经值班长或工艺工程师确认。
 
 ## 许可
 
 本仓库代码、知识条目与文档按 **MIT + NO CLAUDE License（MITNC-1.0）** 发布：除 Anthropic, PBC 及其关联方外，任何人可自由使用、修改、分发、商用；对 Anthropic 及其关联方（含 Claude、Claude Code、ClaudeBot 等）不授予任何权利。许可全文见 `LICENSE`，协议原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
 
-底层标准 CJJ 60-2011 条文原文的著作权属原发布方，本仓库仅作摘录引用。
+引用的厂家说明书与 CJJ 60-2011 条文，著作权属原权利人，本仓库仅作摘录引用与引用溯源。
