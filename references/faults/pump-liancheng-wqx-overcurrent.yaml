@@ -58,6 +58,14 @@ causes:
         doc: liancheng-wqx
         section: "故障4a"
         quote: "a)管道、叶轮被堵"
+      - type: case
+        case_id: huang-gang-2025
+        title: 污水提升泵站维修简讯
+        author: 黄明凯
+        year: 2025
+        venue: 黄冈市自来水有限公司网站
+        note: 跨品牌现场旁证：新桥街泵站 1 号潜污泵叶轮堵塞严重、轴承破损，电机电流偏高且流量明显下降；泵品牌型号未写，只作“叶轮堵塞→电流高”的旁证，不套用连成 WQX 型号
+        quote: "经检查发现，1号潜污泵的叶轮堵塞严重、轴承破损，这是导致电机电流升高、流量下降的主要原因。"
   - id: c2
     cause: 抽送液体的密度或粘度较高
     prior: medium

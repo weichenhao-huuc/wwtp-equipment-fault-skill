@@ -91,6 +91,14 @@ causes:
         doc: liancheng-wqx
         section: "故障1b"
         quote: "b)流道堵塞"
+      - type: case
+        case_id: xian-ning-2020
+        title: 王英水厂污泥池潜水排污泵故障维修
+        author: 陈诗军
+        year: 2020
+        venue: 咸宁联合水务有限公司网站
+        note: 跨品牌现场旁证：王英水厂污泥池潜污泵因叶轮被异物堵塞，抽送量减少；泵品牌型号未写，只作“流道堵塞→流量不足”的旁证，不套用连成 WQX 型号
+        quote: "1#排泥池其中一台排污潜水排污泵，疑似叶轮内部局部空间被异物堵塞导致抽送量减少，另一台潜水排污泵疑似叶轮被异物卡死导致不能运转。"
   - id: c3
     cause: 被抽介质浓度过大
     prior: medium

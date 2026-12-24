@@ -30,7 +30,7 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
 
 - 设备目录 = `references/catalog.yaml`（大类 → 子类 → 品牌系列 → 条目；含常见位置、外观特征、别称，是定位与防串条目的总入口）；
 - 排故知识 = `references/manuals/sulzer-j-series.md`、`references/manuals/desmi-xp.md`、`references/manuals/grundfos-sl1-slv.md`、`references/manuals/ksb-amarex-n.md`、`references/manuals/flygt-3102.md`、`references/manuals/flygt-3127.md`、`references/manuals/flygt-3085.md`、`references/manuals/flygt-3153.md`、`references/manuals/huadong-hdsr.md`、`references/manuals/baishide-bkw.md`、`references/manuals/jingong-jgr.md`、`references/manuals/fengyuan-fsr.md`、`references/manuals/liancheng-wqx.md`、`references/manuals/lanjiang-rotary-screen.md`（厂商资料逐字摘录，含故障排除表、阈值等；四份 flygt 为 3102/3127/3085 英文、3153 德文原文 + 项目中文翻译，百事德 BKW、丰源 FSR 为第三方网站托管的厂家 PDF 全文摘录，兰江为厂商技术文章，文中已如实标注）；
-- 维修案例 = `references/cases/`（9 篇公开期刊/案例库摘录，L2 旁证；跨品牌/跨机型的在 `note` 里写明）；
+- 维修案例 = `references/cases/`（15 篇公开期刊/案例库/水务企业维修摘录，L2 旁证；跨品牌/跨机型的在 `note` 里写明）；
 - 安全门 = `references/standards/cjj60-excerpts.txt`（CJJ 60-2011 条文，只管“必须立即停机”“严禁牵提电缆”这类红线）；
 - 条目 = `references/faults/pump-sulzer-j-*.yaml`、`references/faults/pump-desmi-xp-*.yaml`、`references/faults/pump-grundfos-sl-*.yaml`、`references/faults/pump-ksb-amarex-*.yaml`、`references/faults/pump-flygt-3102-*.yaml`、`references/faults/pump-flygt-3127-*.yaml`、`references/faults/pump-flygt-3085-*.yaml`、`references/faults/pump-flygt-3153-*.yaml`、`references/faults/pump-liancheng-wqx-*.yaml`、`references/faults/screen-lanjiang-*.yaml`、`references/faults/blower-hdsr-*.yaml`、`references/faults/blower-bkw-*.yaml`、`references/faults/blower-jingong-*.yaml`、`references/faults/blower-fengyuan-*.yaml`，里面有写死的追问树 `triage`。
 

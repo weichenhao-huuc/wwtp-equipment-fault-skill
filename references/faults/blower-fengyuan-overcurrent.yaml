@@ -75,6 +75,14 @@ causes:
     doc: fengyuan-fsr
     section: 八 故障分析和排除
     quote: "检查系统"
+  - type: case
+    case_id: kang-ning-2016
+    title: 罗茨风机轴承温度高跳闸原因分析及处理措施
+    author: 康宁
+    year: 2016
+    venue: 中国高新技术企业
+    note: 跨品牌旁证：ASF300 罗茨风机出口管线堵塞导致电流偏高（43A，正常 30～32A），疏通后降至 31A；只作“系统管路堵塞→电流高”的旁证，不套用其额定电流等数值
+    quote: "至此已查找到本次罗茨风机前轴承温度高电流高原因：风机出口管线堵塞导致出口压力增加，风机出力增大，风机出力增大后电流随之上升"
 - id: c3
   cause: 风机叶轮与机壳、墙板摩擦
   prior: medium
