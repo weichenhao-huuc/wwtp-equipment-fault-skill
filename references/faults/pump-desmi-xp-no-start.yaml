@@ -1,0 +1,198 @@
+# 现象：水泵无法启动（故障 1/2）
+# 知识源：DESMI XP 系列操作维护说明书 第 7 节 故障诊断 表（references/manuals/desmi-xp.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-desmi-xp-no-start
+equipment: 潜水排污泵
+applies_to:
+  brand: DESMI（代斯米）
+  series: XP
+  models: ["XP 系列（铭牌 XP 开头，如 XP100-70-12/5.5/4）"]
+title: 水泵无法启动（合闸后不转、没反应或控制面板显示保护装置已断开）
+phenomenon:
+  - 泵无法启动
+  - 水泵无法启动
+  - 不能启动
+  - 启动不了
+  - 启动不起来
+  - 不转
+  - 不启动
+  - 合闸没反应
+  - 合闸后没动静
+  - 保护装置已断开
+triage:
+  - id: q1
+    ask: 合上开关后，控制面板有没有报警（比如显示“电机保护短路器或保护装置已断开”），还是完全没反应？
+    why: 第 7 节故障 1 是电源无电（没有报警），故障 2 是控制面板显示保护装置断开；先分这两条，后面的原因才不混
+    options:
+      - key: a
+        text: 有报警/保护装置断开显示
+        then: q2
+      - key: b
+        text: 没有报警，完全没反应
+        then: q3
+      - key: c
+        text: 看不到控制面板或说不清
+        then: q3
+  - id: q2
+    ask: 面板或保护器报的是哪一类：缺相、过载/热保护、湿敏（漏水/绝缘）、电缆故障，还是只写“保护装置已断开”？
+    why: 故障 2 的 a~h 子项按保护类型分，直接对应不同原因
+    options:
+      - key: a
+        text: 缺相
+        conclude: [c2]
+      - key: b
+        text: 过载/热保护，或电机很烫
+        then: q4
+      - key: c
+        text: 湿敏开关跳闸/漏水/绝缘
+        conclude: [c7]
+      - key: d
+        text: 电机电缆故障
+        conclude: [c8]
+      - key: e
+        text: 不知道，只显示保护装置已断开
+        then: q5
+  - id: q3
+    ask: 量一下进线电源（断路器/接触器电源侧）：有没有电？三相是不是都有电？电压是不是在 380V 的 -10%~+10% 范围内？
+    why: 故障 1 只列了电源无电；故障 2 列了缺相和电压不稳（-10%/+10%），先量电再拆泵
+    options:
+      - key: a
+        text: 完全没电
+        conclude: [c1]
+      - key: b
+        text: 缺一相或某相没电
+        conclude: [c2]
+      - key: c
+        text: 三相都有电，但电压明显偏高或偏低（超出 ±10%）
+        conclude: [c9]
+      - key: d
+        text: 三相都有电，电压正常
+        then: q4
+  - id: q4
+    ask: 断电挂牌后检查叶轮：手动盘车能不能盘动？叶轮有没有被杂物堵住？
+    why: 过载/通电不转，最常见的是叶轮被杂物卡住，先看机械再查电气
+    options:
+      - key: a
+        text: 盘不动，或叶轮被杂物堵住
+        conclude: [c4]
+      - key: b
+        text: 能盘动，没有杂物
+        then: q5
+  - id: q5
+    ask: 对照铭牌检查两项：电机保护断路器的整定值是否等于铭牌额定电流？电机是不是很烫/冷却不足（或连续频繁启动）？
+    why: 剩下的是保护整定错误、热保护跳开/冷却不足、暂时超载，按现场能看到的继续分
+    options:
+      - key: a
+        text: 整定值和铭牌额定电流不符
+        conclude: [c5]
+      - key: b
+        text: 电机很烫/冷却不足，或连续频繁启动
+        conclude: [c6]
+      - key: c
+        text: 都正常，但只是偶尔过载、冷却后能恢复
+        conclude: [c3]
+      - key: d
+        text: 都正常，也不是偶发
+        other: 表 7 故障 1/2 列的原因（电源无电、缺相、暂时超载、叶轮堵塞、保护断路器整定错误、热保护跳开/冷却不足、湿敏开关跳闸、电机电缆故障、电压不稳）均已排除，请联系代斯米或授权服务中心。
+causes:
+  - id: c1
+    cause: 电源无电
+    prior: high
+    confirm: 量进线/断路器电源侧，三相都没电；控制柜没电
+    fix: 恢复电源连接。手动启动水泵并检查接触器工作情况。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障1"
+        quote: "电源无电。"
+  - id: c2
+    cause: 缺失相位（缺相）
+    prior: high
+    confirm: 量三相电压，发现某一相缺失；或控制面板报缺相
+    fix: 恢复所有相位。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2a"
+        quote: "a）缺失相位。"
+  - id: c3
+    cause: 水泵暂时超载
+    prior: low
+    confirm: 保护动作属偶发，冷却复位后能自动恢复；反复出现说明还有别的原因
+    fix: 若该故障无法自动消除，则寻找故障原因并将其解决。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2b"
+        quote: "b）水泵暂时超载。"
+  - id: c4
+    cause: 叶轮被杂物堵塞
+    prior: high
+    confirm: 断电挂牌后盘叶轮或打开吸水口，发现叶轮卡住、有杂物缠绕
+    fix: 清理叶轮。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2c"
+        quote: "c）叶轮被杂物堵塞。"
+  - id: c5
+    cause: 电机保护断路器设置错误
+    prior: medium
+    confirm: 对照铭牌额定电流和保护断路器整定值，两者不一致
+    fix: 根据电机的额定电流来设置电机保护断路器。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2d"
+        quote: "d）电机保护断路器设置错误。"
+  - id: c6
+    cause: 热保护跳开、电机冷却不足
+    prior: medium
+    confirm: 刚跳时电机很烫、连续频繁启停，或电机外壳被污泥覆盖散热差
+    fix: 重新冷却电机。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2e"
+        quote: "e）热保护跳开。电机冷却不足。"
+  - id: c7
+    cause: 电机湿敏开关跳闸（电机进水/受潮）
+    prior: medium
+    confirm: 控制面板报湿敏/漏水/绝缘；摇测绝缘电阻低于 2 兆欧（说明书 8.2）
+    fix: 联系代斯米或者授权服务中心。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2f"
+        quote: "f）电机湿敏开关跳闸。"
+      - type: manual
+        doc: desmi-xp
+        section: "8.2 保养与维护"
+        quote: "电机相间和相对地间的绝缘电阻，其值不低于2兆欧，否则应拆机检修，同时应检查接地是否牢固可靠。"
+  - id: c8
+    cause: 电机电缆故障
+    prior: medium
+    confirm: 断电挂牌后检查电缆和接线盒有没有破损、进水、松动；通断或绝缘异常
+    fix: 联系代斯米或者授权服务中心。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2g"
+        quote: "g）电机电缆故障。"
+  - id: c9
+    cause: 电压不稳（超出 -10%/+10%）
+    prior: medium
+    confirm: 用电压表测进线/运行电压，超出额定 380V 的 -10%/+10% 范围
+    fix: 重置正确的电源，允差为-10%/+10%。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障2h"
+        quote: "h）电压不稳。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

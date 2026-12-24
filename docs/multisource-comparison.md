@@ -98,6 +98,6 @@
 
 ## 5. 后续怎么用
 
-- **不加条目**：DESMI、WQX 是不同品牌/系列，`applies_to` 不同，Sulzer 的 4 条 yaml 不动；本文档只作为下一批条目的输入。
-- **要收录 DESMI/WQX 时**：照 `docs/authoring-workflow.md` 走，新建 `references/faults/pump-desmi-xp-*.yaml`、`pump-liancheng-wqx-*.yaml`，各自 triage 从各自手册表出发；WQX 没有噪音/振动条目，不要硬写。
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；本文档只做对照。连成 WQX 手册已摘录、条目待建。
+- **收录方法**：照 `docs/authoring-workflow.md` 走，新建 `references/faults/pump-liancheng-wqx-*.yaml`，triage 从 WQX 手册表出发；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。

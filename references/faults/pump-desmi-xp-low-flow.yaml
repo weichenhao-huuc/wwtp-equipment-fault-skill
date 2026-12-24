@@ -1,0 +1,203 @@
+# 现象：水泵能运转，但流量不足/不出水（故障 3）
+# 知识源：DESMI XP 系列操作维护说明书 第 7 节 故障诊断 表（references/manuals/desmi-xp.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-desmi-xp-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: DESMI（代斯米）
+  series: XP
+  models: ["XP 系列（铭牌 XP 开头，如 XP100-70-12/5.5/4）"]
+title: 水泵能运转，但流量不足/不出水（扬程流量偏低）
+phenomenon:
+  - 流量不足
+  - 流量低
+  - 流量小
+  - 流量偏低
+  - 出水少
+  - 水量小
+  - 不出水
+  - 抽不上水
+  - 扬程不够
+  - 扬程不足
+  - 压力不够
+triage:
+  - id: q1
+    ask: 先看转向：启动瞬间从泵吸入口看，叶轮是不是逆时针方向转（从驱动端看顺时针）？
+    why: 故障 3 第一条是转向错误，不用拆泵；说明书 6.3 给了转向判据
+    options:
+      - key: a
+        text: 转向反了
+        conclude: [c1]
+      - key: b
+        text: 转向正确
+        then: q2
+      - key: c
+        text: 看不出来/不确定
+        then: q2
+  - id: q2
+    ask: 看出口管路：出水阀有没有开到头？阀门/止回阀有没有卡住或堵？管道有没有明显漏点？
+    why: 故障 3 列了阀门关闭或堵塞、止回阀非工作状态、管道系统泄漏，先在地面看
+    options:
+      - key: a
+        text: 阀门关着、卡住或止回阀坏了
+        conclude: [c5]
+      - key: b
+        text: 管路有明显泄漏
+        conclude: [c9]
+      - key: c
+        text: 阀门和管路看起来正常
+        then: q3
+  - id: q3
+    ask: 看吸入口和安装位置：水位够不够、吸水口有没有吸入空气？水泵有没有坐实在自动耦合器上？
+    why: 故障 3 列了进水管内有空气、未与自动耦合器连接到位，都是现场能看的
+    options:
+      - key: a
+        text: 水位低/吸入口吸入空气
+        conclude: [c6]
+      - key: b
+        text: 水泵没坐到自动耦合器位（吊链松、没落座）
+        conclude: [c8]
+      - key: c
+        text: 水位正常、泵坐到位
+        then: q4
+  - id: q4
+    ask: 断电挂牌后检查叶轮和管道：叶轮有没有松动或磨损？吸水口/管道里有没有杂物堵住？
+    why: 剩下要拆开看的：叶轮松动或磨损、水泵或管道系统被杂质堵塞
+    options:
+      - key: a
+        text: 叶轮松动或磨损
+        conclude: [c2]
+      - key: b
+        text: 水泵或管道被杂物堵住
+        conclude: [c3]
+      - key: c
+        text: 叶轮和管道都正常
+        then: q5
+  - id: q5
+    ask: 最后看介质和工况：介质是不是很稠、密度很大（含泥多）？出口压力是不是明显偏高（扬程过高）？水池冲水系统有没有被误启动？
+    why: 故障 3 剩下的三条：液体密度过高、扬程过高、误启动水池冲水系统
+    options:
+      - key: a
+        text: 介质很稠、密度大
+        conclude: [c7]
+      - key: b
+        text: 出口压力明显偏高/扬程过高
+        conclude: [c4]
+      - key: c
+        text: 冲水系统被误启动了
+        conclude: [c10]
+      - key: d
+        text: 都不像
+        other: 表 7 故障 3 列的 10 类原因均已排除，请联系代斯米或授权服务中心。
+causes:
+  - id: c1
+    cause: 转向错误
+    prior: high
+    confirm: 启动瞬间从泵吸入口看，叶轮应逆时针（从驱动端看顺时针）；反了就是接错相
+    fix: 互换电机的两个相位。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3a"
+        quote: "a）转向错误。"
+      - type: manual
+        doc: desmi-xp
+        section: "6.3 检查旋转的方向"
+        quote: "从泵吸入口看，叶轮为逆时针方向旋转。"
+  - id: c2
+    cause: 叶轮松动或磨损
+    prior: medium
+    confirm: 断电挂牌后检查叶轮，有松动或可见磨损
+    fix: 拧紧或替换叶轮。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3b"
+        quote: "b）叶轮松动或磨损。"
+  - id: c3
+    cause: 水泵或管道系统被杂质堵塞
+    prior: high
+    confirm: 拆开吸水口/管道，发现杂物堵塞
+    fix: 将杂物清理干净。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3c"
+        quote: "c）水泵或管道系统被杂质堵塞。"
+  - id: c4
+    cause: 水泵扬程过高
+    prior: medium
+    confirm: 测量出口压差，数值与水泵性能曲线对比，明显超出工况
+    fix: 测量压差，将数值与水泵性能曲线对比。将排水管的杂物排除。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3d"
+        quote: "d）水泵扬程过高。"
+  - id: c5
+    cause: 阀门关闭或堵塞，止回阀非工作状态
+    prior: high
+    confirm: 看出口阀门开度、阀体是否堵塞、止回阀是否卡住
+    fix: 清理或更换阀门。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3e"
+        quote: "e）阀门关闭或堵塞，止回阀非工作状态。"
+  - id: c6
+    cause: 水泵或进水管内有空气
+    prior: medium
+    confirm: 水位低于最低液位、吸水口露空吸入空气，或进水管积气
+    fix: 排空水泵和吸入管。提高水池内的停止液位。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3f"
+        quote: "f）水泵或进水管内有空气。"
+  - id: c7
+    cause: 泵送液体密度太高
+    prior: low
+    confirm: 看现场介质含泥量/粘稠程度，明显比设计介质稠
+    fix: 稀释液体。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3g"
+        quote: "g）泵送液体密度太高。"
+  - id: c8
+    cause: 水泵未与自动耦合器连接到位
+    prior: medium
+    confirm: 看水泵底座是否坐实在自动耦合器上、吊链是否松弛到位
+    fix: 将水箱内液体排空。将水泵提起，与自动耦合器重新连接。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3h"
+        quote: "h）水泵未与自动耦合器连接到位。"
+  - id: c9
+    cause: 管道系统出现泄漏
+    prior: medium
+    confirm: 沿出口管道检查漏水点，或灌水保压看压降
+    fix: 修理管道系统。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3i"
+        quote: "i）管道系统出现泄漏。"
+  - id: c10
+    cause: 误将水泵水池冲水系统启动
+    prior: low
+    confirm: 检查水池冲水系统是否被误开启（阀门/控制）
+    fix: 检查水泵功能并进行相应维修。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障3j"
+        quote: "j）误将水泵水池冲水系统启动。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

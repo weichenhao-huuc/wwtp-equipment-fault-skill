@@ -1,0 +1,73 @@
+# 现象：油室机油乳化/油位低（故障 6/7）
+# 知识源：DESMI XP 系列操作维护说明书 第 7 节 故障诊断 表、8.2 保养与维护（references/manuals/desmi-xp.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-desmi-xp-oil-seal
+equipment: 潜水排污泵
+applies_to:
+  brand: DESMI（代斯米）
+  series: XP
+  models: ["XP 系列（铭牌 XP 开头，如 XP100-70-12/5.5/4）"]
+title: 油室机油乳化/含水或油位低（机械密封渗漏）
+phenomenon:
+  - 机油乳化
+  - 油乳化
+  - 油发白
+  - 油室进水
+  - 机油含水
+  - 油位低
+  - 油位下降
+  - 放出的油少
+triage:
+  - id: q1
+    ask: 从油室放油口放一点油看看：油是不是乳化（发白/混水）？还是油位明显偏低、油很少或放不出油？
+    why: 故障 6 是机油水分过多或被乳化（对应下端机械密封渗漏），故障 7 是低油位（对应上端机械密封渗漏），一次看油就能分开
+    options:
+      - key: a
+        text: 油乳化/含水（发白、混水）
+        conclude: [c1]
+      - key: b
+        text: 油位低/油很少，但没有乳化
+        conclude: [c2]
+      - key: c
+        text: 油液正常、油位正常
+        other: 表 7 故障 6/7 列的机械密封渗漏原因已排除，请联系代斯米或授权服务中心。
+causes:
+  - id: c1
+    cause: 机油水分过多或被乳化（下端机械密封渗漏）
+    prior: high
+    confirm: 从油室放油口放油，油呈乳白色或混水；如换油后短时间漏水检测探头报警，说明书提示可能泵侧机械密封已损坏
+    fix: 联系代斯米或者授权服务中心。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障6"
+        quote: "机油水分过多或被乳化。"
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障6a"
+        quote: "a）下端机械密封渗漏。"
+      - type: manual
+        doc: desmi-xp
+        section: "8.2 保养与维护"
+        quote: "如果换油后运行很短时间漏水检测探头立即报警，可能泵侧机械密封已经损坏，应更换机械密封。"
+  - id: c2
+    cause: 低油位（上端机械密封渗漏）
+    prior: medium
+    confirm: 放油检查油量明显偏少/油位低，但油没有乳化
+    fix: 联系代斯米或者授权服务中心。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障7"
+        quote: "低油位。"
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障7a"
+        quote: "a）上端机械密封渗漏。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

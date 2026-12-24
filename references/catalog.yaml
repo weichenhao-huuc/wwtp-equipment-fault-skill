@@ -44,10 +44,16 @@ categories:
           - id: desmi-xp
             brand: DESMI（代斯米）
             series: XP
-            status: planned
+            models: ["XP 系列（铭牌 XP 开头，如 XP100-70-12/5.5/4）"]
+            status: active
             manual: desmi-xp
             aliases: [desmi, 代斯米, XP]
-            note: 手册 T1743CN 已摘录、多源对照已完成，故障条目待建
+            entries:
+              - pump-desmi-xp-no-start
+              - pump-desmi-xp-trip
+              - pump-desmi-xp-low-flow
+              - pump-desmi-xp-noise
+              - pump-desmi-xp-oil-seal
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: planned

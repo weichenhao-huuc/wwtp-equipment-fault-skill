@@ -1,0 +1,92 @@
+# 现象：水泵能启动，但立即停止（故障 4）
+# 知识源：DESMI XP 系列操作维护说明书 第 7 节 故障诊断 表（references/manuals/desmi-xp.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-desmi-xp-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: DESMI（代斯米）
+  series: XP
+  models: ["XP 系列（铭牌 XP 开头，如 XP100-70-12/5.5/4）"]
+title: 水泵能启动，但立即停止（跳停/保护动作）
+phenomenon:
+  - 启动后立即停止
+  - 启动后马上停
+  - 一启动就停
+  - 启动就跳
+  - 启动就跳闸
+  - 热保护跳
+  - 保护器动作
+  - 电机保护器动作
+  - 跳停
+triage:
+  - id: q1
+    ask: 先看水池液位和液位开关：池里的液位够不够？浮球/液位计有没有被杂物卡住，或者设置不对？
+    why: 故障 4 列了液位开关故障导致立即停止，这个不用拆泵先看
+    options:
+      - key: a
+        text: 液位开关被卡住、设置不对或坏了
+        conclude: [c3]
+      - key: b
+        text: 液位正常，液位开关没问题
+        then: q2
+      - key: c
+        text: 说不清
+        then: q2
+  - id: q2
+    ask: 断电挂牌后检查叶轮和进水口：有没有被杂物堵住？能不能盘动？
+    why: 故障 4 第一条原因是水泵堵塞后导致电机保护短路器跳闸，先排机械堵塞
+    options:
+      - key: a
+        text: 堵了，盘不动或有杂物
+        conclude: [c1]
+      - key: b
+        text: 没有杂物，能盘动
+        then: q3
+  - id: q3
+    ask: 摸一下或回忆跳停时的电机：是不是很烫？有没有连续频繁启停，或电机外壳被污泥盖住散热差？
+    why: 故障 4 最后一条是电机过热导致热敏开关跳闸
+    options:
+      - key: a
+        text: 是，电机过热
+        conclude: [c2]
+      - key: b
+        text: 不烫，也不频繁启停
+        other: 表 7 故障 4 列的三类原因（水泵堵塞导致电机保护短路器跳闸、电机过热导致热敏开关跳闸、液位开关无法设置调整或出现故障）均已排除，请联系代斯米或授权服务中心。
+causes:
+  - id: c1
+    cause: 水泵堵塞后导致电机保护短路器跳闸
+    prior: high
+    confirm: 断电挂牌后盘叶轮或打开吸水口，发现杂物堵塞、叶轮转不动
+    fix: 清洗水泵。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障4a"
+        quote: "a）水泵堵塞后导致电机保护短路器跳闸。"
+  - id: c2
+    cause: 电机过热导致热敏开关跳闸
+    prior: medium
+    confirm: 刚跳时电机很烫、连续频繁启停，或电机外壳被污泥覆盖散热差
+    fix: 让水泵冷却。清洗水泵。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障4b"
+        quote: "b）电机过热导致热敏开关跳闸。"
+  - id: c3
+    cause: 液位开关无法设置调整或出现故障
+    prior: medium
+    confirm: 看水池液位是否到达启动液位、浮球/液位计是否被杂物卡住或设置不对
+    fix: 清洗或设置液位开关，必要时将其更换。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障4c"
+        quote: "c）液位开关无法设置调整或出现故障。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

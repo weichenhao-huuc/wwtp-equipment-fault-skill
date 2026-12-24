@@ -1,0 +1,152 @@
+# 现象：水泵出现振动或噪音过大（故障 5）
+# 知识源：DESMI XP 系列操作维护说明书 第 7 节 故障诊断 表（references/manuals/desmi-xp.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-desmi-xp-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: DESMI（代斯米）
+  series: XP
+  models: ["XP 系列（铭牌 XP 开头，如 XP100-70-12/5.5/4）"]
+title: 水泵出现振动或噪音过大
+phenomenon:
+  - 水泵振动
+  - 振动大
+  - 振动
+  - 噪音大
+  - 噪音
+  - 噪声
+  - 声音大
+  - 异响
+  - 抖动
+triage:
+  - id: q1
+    ask: 先看转向和吸入口：启动瞬间转向对不对？水位够不够、吸入口有没有进气或气蚀声？
+    why: 故障 5 列了转向错误、水泵气蚀，这两条不用拆泵
+    options:
+      - key: a
+        text: 转向反了
+        conclude: [c2]
+      - key: b
+        text: 水位低/吸入口进气/有气蚀声
+        conclude: [c6]
+      - key: c
+        text: 转向对、水位正常
+        then: q2
+  - id: q2
+    ask: 看安装固定：泵有没有坐实在自动耦合器上？基座、自动耦合器、环架、导轨有没有松动或安装不到位？
+    why: 故障 5 列了未与自动耦合器连接到位、基座/耦合器/环架/导轨安装不到位
+    options:
+      - key: a
+        text: 水泵没坐到自动耦合器位（没落座、吊链松）
+        conclude: [c5]
+      - key: b
+        text: 基座/耦合器/环架/导轨松动或安装不到位
+        conclude: [c7]
+      - key: c
+        text: 安装看起来正常
+        then: q3
+  - id: q3
+    ask: 看运行工况：出口阀开度、流量、扬程、液位是不是偏离了泵规定的工作范围？
+    why: 故障 5 列了水泵运行与规定的工作范围不符，先看工况再决定要不要拆泵
+    options:
+      - key: a
+        text: 偏离了规定工作范围（阀门开度不对、工况偏离曲线）
+        conclude: [c3]
+      - key: b
+        text: 工况正常
+        then: q4
+  - id: q4
+    ask: 断电挂牌后打开检查：叶轮/吸水口有没有被杂质局部堵住？叶轮、轴承等有没有损坏？
+    why: 剩下要拆开看的：杂质导致局部堵塞、水泵出现故障
+    options:
+      - key: a
+        text: 杂质局部堵塞
+        conclude: [c1]
+      - key: b
+        text: 叶轮/轴承等有损坏
+        conclude: [c4]
+      - key: c
+        text: 都正常
+        other: 表 7 故障 5 列的 7 类原因（局部堵塞、转向错误、偏离工作范围、水泵故障、未与自动耦合器连接到位、气蚀、安装不到位）均已排除，请联系代斯米或授权服务中心。
+causes:
+  - id: c1
+    cause: 杂质导致水泵局部堵塞
+    prior: medium
+    confirm: 拆开吸水罩/叶轮检查，有杂物局部卡堵
+    fix: 清洗水泵。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5a"
+        quote: "a）杂质导致水泵局部堵塞。"
+  - id: c2
+    cause: 转向错误
+    prior: high
+    confirm: 启动瞬间从泵吸入口看，叶轮应逆时针（从驱动端看顺时针）；反了就是接错相
+    fix: 互换电机的两个相位。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5b"
+        quote: "b）转向错误。"
+      - type: manual
+        doc: desmi-xp
+        section: "6.3 检查旋转的方向"
+        quote: "从泵吸入口看，叶轮为逆时针方向旋转。"
+  - id: c3
+    cause: 水泵运行与规定的工作范围不符
+    prior: medium
+    confirm: 核对流量、扬程、出口阀开度、液位，明显偏离泵的规定工作范围
+    fix: 重新设置正确的运行条件。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5c"
+        quote: "c）水泵运行与规定的工作范围不符。"
+  - id: c4
+    cause: 水泵出现故障（叶轮/轴承等损坏）
+    prior: medium
+    confirm: 拆检叶轮、轴承、轴等有无磨损、松动或损坏
+    fix: 修理水泵或联系代斯米或者授权服务中心（若有必要）。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5d"
+        quote: "d）水泵出现故障。"
+  - id: c5
+    cause: 水泵未与自动耦合器连接到位
+    prior: high
+    confirm: 看水泵是否坐实在自动耦合器底座、吊链是否松弛到位
+    fix: 将水池内液体排空，将水泵提起，与自动耦合器重新连接。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5e"
+        quote: "e）水泵未与自动耦合器连接到位。"
+  - id: c6
+    cause: 水泵气蚀
+    prior: medium
+    confirm: 水位过低、吸水口进气或进水管堵塞，运行时有气蚀声
+    fix: 清理进水管道。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5f"
+        quote: "f）水泵气蚀。"
+  - id: c7
+    cause: 基座、自动耦合器、环架或导轨安装不到位
+    prior: medium
+    confirm: 检查基座、自动耦合器、环架、导轨螺栓是否松动、安装是否平整到位
+    fix: 正确安装零件。
+    sources:
+      - type: manual
+        doc: desmi-xp
+        section: "7 故障5g"
+        quote: "g）基座、自动耦合器，环架或导轨安装不到位。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 命中任意一条立即停机上报，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 起吊只走吊环

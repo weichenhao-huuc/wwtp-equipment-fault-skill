@@ -5,7 +5,7 @@
 - 对象是**设备本体故障**（泵、格栅、鼓风机……），不是工艺异常诊断（出水超标、污泥膨胀那类明确不接）。
 - **零大模型调用、零密钥**：仓库里只有知识条目 + 纯 Python 脚本，模型由宿主 Agent 自带。
 
-> 当前状态：**v2 试点** —— 先拿 **潜水排污泵 Sulzer（苏尔寿）J / JS / J LS 系列**（J4、J7、JS4、JS7、JS8、J4 LS、J7 LS）做实验：4 个现象（无法启动 / 启动即停 / 流量偏低 / 噪音振动）、19 条原因（含 1 条案例补充：机械密封/油室进水），全部逐字出自厂家说明书第 12 节 表 6 及第 5、10、11 节限值；另补了 **7 篇公开维修案例（L2）** 作为旁证，逐字摘录在 `references/cases/`；安全门引 CJJ 60-2011。另完成 DESMI XP、连成 WQX 两本手册的摘录与多源对照（`docs/multisource-comparison.md`，不合并条目）。整体框架已搭好：`references/catalog.yaml` 设备目录（8 大类 17 子类）+ `scripts/resolve.py` 未知设备定位 + `lookup.py` 按系列过滤，见 `docs/framework.md`。早期 CJJ 60 条文版 3 条已移到 `references/_archive_v1/`，只作对照。
+> 当前状态：**v2 试点（两个品牌）** —— 潜水排污泵两个系列：**Sulzer J / JS / J LS**（J4、J7、JS4、JS7、JS8、J4 LS、J7 LS）4 个现象 / 19 条原因，**DESMI XP**（铭牌 XP 开头，如 XP100-70-12/5.5/4）5 个现象 / 31 条原因，共 **9 条故障条目、50 条原因**，全部逐字出自各自厂家说明书（Sulzer 第 12 节表 6 及限值；DESMI 第 7 节故障诊断表）并带原文出处；另补 **7 篇公开维修案例（L2）** 作为旁证；安全门引 CJJ 60-2011。设备目录 `references/catalog.yaml`（8 大类 17 子类，其中泵类两个系列 active，DESMI 已收录，连成 WQX 及其他设备 planned）+ `scripts/resolve.py` 未知设备定位 + `lookup.py` 按系列过滤，见 `docs/framework.md`。早期 CJJ 60 条文版 3 条已移到 `references/_archive_v1/`，只作对照。
 >
 > 为什么换源：CJJ 60 是“应…”的义务条款，不是“坏成什么样、怎么查”的排故知识；排故知识在厂家型号手册的故障表和现场案例里。CJJ 60 现在只当安全门和阈值用。
 
@@ -16,7 +16,7 @@
 | 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**，并下钻到**型号**（`applies_to` 写明品牌/系列/型号） |
 | 形态 | 静态故障树 + Streamlit 应用，必须接 Ollama 或在线 API | **追问树**：一次只问一个问题，走 `then / conclude / see / other` 四种落点；Skill 包离线可跑，宿主自带模型 |
 | 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条原因 `quote` 逐字出自厂家说明书摘录，`validate.py` 去空白后子串比对，对不上 CI 就红；7 篇补充维修案例的 `quote` 同样逐字出自 `references/cases/` 摘录并带题录；安全条款逐字出自 CJJ 60 摘录 |
-| 质量保证 | 54 个零模型测试 | `validate.py` 结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（54 项），GitHub Actions 自动跑 |
+| 质量保证 | 99 个零模型测试 | `validate.py` 结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（99 项），GitHub Actions 自动跑 |
 
 ## 仓库结构
 
@@ -43,7 +43,12 @@
 │   │   ├── pump-sulzer-j-no-start.yaml   # 泵无法启动
 │   │   ├── pump-sulzer-j-trip.yaml       # 启动即停（电机保护器动作）
 │   │   ├── pump-sulzer-j-low-flow.yaml   # 扬程和泵送量偏低
-│   │   └── pump-sulzer-j-noise.yaml      # 噪音或振动
+│   │   ├── pump-sulzer-j-noise.yaml      # 噪音或振动
+│   │   ├── pump-desmi-xp-no-start.yaml   # DESMI XP 无法启动
+│   │   ├── pump-desmi-xp-trip.yaml       # DESMI XP 启动即停
+│   │   ├── pump-desmi-xp-low-flow.yaml   # DESMI XP 流量不足
+│   │   ├── pump-desmi-xp-noise.yaml      # DESMI XP 振动/噪音
+│   │   └── pump-desmi-xp-oil-seal.yaml   # DESMI XP 油室乳化/油位低
 │   └── _archive_v1/            # 早期 CJJ 60 条文版 3 条，不参与校验
 ├── scripts/
 │   ├── resolve.py              # 未知设备定位：型号/子类/大类/没认出，不猜
@@ -53,9 +58,9 @@
 │   ├── validate.py             # 结构 + 追问树完整性 + 引文逐字 + 目录一致性校验
 │   └── eval.py                 # 跑 tests/ 下三个种子集：检索分类 + 设备定位 + 追问路径
 ├── tests/
-│   ├── cases.jsonl             # 13 题：检索分类（9 diagnose + 3 超范围 + 1 模糊）
-│   ├── identify.jsonl          # 15 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义）
-│   └── triage_paths.jsonl      # 26 条：追问树有效路径
+│   ├── cases.jsonl             # 20 题：检索分类（9 diagnose + 6 歧义 + 4 超范围 + 1 模糊）
+│   ├── identify.jsonl          # 15 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义/多设备拆句）
+│   └── triage_paths.jsonl      # 64 条：追问树有效路径（Sulzer 26 + DESMI 38）
 ├── docs/
 │   ├── framework.md            # 整体框架：设备目录、未知设备定位、按系列检索防串条目
 │   ├── authoring-workflow.md   # 写条目的工作流 SOP（分层、triage 规则、案例、自检表、坑位）
@@ -82,7 +87,7 @@ python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 # 4. 按追问树走（q1 回答 b，q4 回答 a）
 python scripts/triage.py pump-sulzer-j-no-start --answers "q1=b,q4=a"
 
-# 5. 跑种子评测（检索分类 13 + 设备定位 15 + 追问路径 26 = 54 项）
+# 5. 跑种子评测（检索分类 20 + 设备定位 15 + 追问路径 64 = 99 项）
 python scripts/eval.py
 ```
 
@@ -99,8 +104,9 @@ python scripts/eval.py
 ## 路线图
 
 - [x] 整体框架：设备目录 `catalog.yaml` + 未知设备定位 `resolve.py` + lookups 按系列过滤 + 目录校验
+- [x] 潜水排污泵扩到第二本手册（DESMI XP）：5 条条目（故障 1~7 全覆盖）+ 多源对照 + 双品牌歧义检索用例
 - [x] 补 L2 期刊维修案例（`type: case`，7 篇，题录+摘录原句）
-- [x] 潜水排污泵扩到第二、三本手册（DESMI、连成 WQX）：已摘录并完成多源对照（`docs/multisource-comparison.md`），条目暂不合并，后续按型号系列单独收录
+- [ ] 连成 WQX：手册已摘录，条目待建
 - [x] 降噪/振动现象补公开维修案例（袁保国 2023，跨品牌旁证）
 - [ ] 其他设备：格栅、罗茨鼓风机（百事德 BKW、华东风机 HDSR）等
 - [ ] 覆盖设备扩到 9 类、30 题以上测试集后再写正式指标
