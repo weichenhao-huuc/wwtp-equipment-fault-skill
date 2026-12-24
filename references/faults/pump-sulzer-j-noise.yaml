@@ -74,6 +74,14 @@ causes:
         doc: sulzer-j-series
         section: "12 表6"
         quote: "如需更换轴承，请联系当地 Sulzer 代表。"
+      - type: case
+        case_id: yuan-bao-guo-2023
+        title: 排水泵站供电的优化安全运行管理
+        author: 袁保国
+        year: 2023
+        venue: 期刊网（原刊未标注）
+        note: 跨品牌案例：排水泵站潜污泵橡胶轴承磨损严重、叶片磨损；日常运维靠运行时检查噪音和振动发现轴承破损（原文轴承为橡胶轴承，结构不同于 Sulzer J 滚动轴承）
+        quote: "1)橡胶轴承磨损严重。2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。"
   - id: c2
     cause: 轴杆弯曲
     prior: low
