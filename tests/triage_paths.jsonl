@@ -22,5 +22,5 @@
 {"id":"t21","fault":"pump-sulzer-j-noise","answers":{"q1":"a"},"expect":"other"}
 {"id":"t22","fault":"pump-sulzer-j-noise","answers":{"q1":"b","q2":"a"},"expect":"see:pump-sulzer-j-no-start"}
 {"id":"t23","fault":"pump-sulzer-j-noise","answers":{"q1":"b","q2":"b","q3":"a"},"expect":"conclude:c1"}
-{"id":"t24","fault":"pump-sulzer-j-noise","answers":{"q1":"b","q2":"b","q3":"b"},"expect":"conclude:c2"}
-{"id":"t25","fault":"pump-sulzer-j-noise","answers":{"q1":"b","q2":"b","q3":"c"},"expect":"other"}
+{"id":"t24","fault":"pump-sulzer-j-noise","answers":{"q1":"b","q2":"b","q3":"b","q4":"a"},"expect":"conclude:c2"}
+{"id":"t25","fault":"pump-sulzer-j-noise","answers":{"q1":"b","q2":"b","q3":"b","q4":"b"},"expect":"other"}

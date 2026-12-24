@@ -80,9 +80,9 @@
 
 1. **先放手册**：把用到的说明书段落/故障表逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
 2. **再写条目**：`references/faults/<id>.yaml`，`applies_to` 写清型号范围，`triage` 按“先便宜后拆机”排问题，`causes` 的 confirm/fix 照手册原文来；
-2.5 **补案例**（可选，L2）：找到公开可查的期刊/案例库文章，把题录+原句抄进 `references/cases/<case_id>.md`（写清作者/标题/期刊/年份/链接/摘录日期），条目里用 `type: case` 引用；跨品牌/跨机型的要写 `note` 说明；案例里出现手册没列的现场原因，也可以加一条 cause 并写明“表 6 未列，案例补充”；
-3. **补测试**：`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
-4. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过才提交。
+3. **补案例**（可选，L2）：找到公开可查的期刊/案例库文章，把题录+原句抄进 `references/cases/<case_id>.md`（写清作者/标题/期刊/年份/链接/摘录日期），条目里用 `type: case` 引用；跨品牌/跨机型的要写 `note` 说明；案例里出现手册没列的现场原因，也可以加一条 cause 并写明“表 6 未列，案例补充”；
+4. **补测试**：`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
+5. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过才提交；顺便核对 README 里的数字。
 
 ## v1 条目说明
 
