@@ -15,7 +15,7 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
 ## 数据从哪来
 
 - 排故知识 = `references/manuals/sulzer-j-series.md`（厂家说明书逐字摘录，含第 12 节表 6 故障排除表和 C.W.L./绝缘电阻等阈值）；
-- 维修案例 = `references/cases/`（6 篇公开期刊/案例库摘录，L2 旁证；跨品牌/跨机型的在 `note` 里写明）；
+- 维修案例 = `references/cases/`（7 篇公开期刊/案例库摘录，L2 旁证；跨品牌/跨机型的在 `note` 里写明）；
 - 安全门 = `references/standards/cjj60-excerpts.txt`（CJJ 60-2011 条文，只管“必须立即停机”“严禁牵提电缆”这类红线）；
 - 条目 = `references/faults/pump-sulzer-j-*.yaml`，里面有写死的追问树 `triage`。
 
