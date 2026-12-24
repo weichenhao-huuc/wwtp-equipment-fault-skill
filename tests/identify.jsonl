@@ -17,3 +17,7 @@
 {"id":"i17","text":"回转式格栅除污机链条跑偏","expect":"line:lanjiang-rotary-screen"}
 {"id":"i18","text":"切割潜污泵不转","expect":"type:submersible-cutting-pump"}
 {"id":"i19","text":"上海连成 WQX 不能起动","expect":"line:liancheng-wqx"}
+{"id":"i20","text":"格兰富 SL1 潜污泵电机不启动","expect":"line:grundfos-sl"}
+{"id":"i21","text":"格兰富 SLV 泵功耗大","expect":"line:grundfos-sl"}
+{"id":"i22","text":"KSB Amarex N 潜污泵不转","expect":"line:ksb-amarex"}
+{"id":"i23","text":"Xylem Flygt N 系列潜污泵","expect":"line:flygt-n"}

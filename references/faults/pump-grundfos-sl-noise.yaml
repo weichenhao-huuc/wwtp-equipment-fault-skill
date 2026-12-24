@@ -1,0 +1,71 @@
+# 现象：SL1 运行过程中噪音和振动过度（故障 10.7）
+# 知识源：格兰富 SL1/SLV 安装和使用说明书 10.7（references/manuals/grundfos-sl1-slv.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-sl-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SL1 / SLV
+  models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+title: SL1 泵运行噪音和振动过度
+phenomenon:
+  - 噪音和振动过度
+  - 噪音大
+  - 振动大
+  - 噪声大
+  - 运行噪音大
+  - 过度振动
+  - 泵抖动厉害
+  - 声音不对
+triage:
+  - id: q1
+    ask: 启动瞬间看转向：是不是和电机外壳箭头方向一致（顺时针）？
+    why: 故障 10.7 第一条原因是泵转向错误
+    options:
+      - key: a
+        text: 转反了，和箭头方向不一致
+        conclude: [c1]
+      - key: b
+        text: 转向正确，和箭头一致
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮（或看进水口）：叶轮有没有被杂物缠住、堵塞？
+    why: 故障 10.7 另一条原因是叶轮被杂物堵塞
+    options:
+      - key: a
+        text: 是，叶轮被杂物缠住、堵塞或盘不动
+        conclude: [c2]
+      - key: b
+        text: 能盘动，叶轮没有杂物
+        other: 表 10.7 列的两类原因（泵转向错误、叶轮被杂物堵塞）均已排除，联系厂家或持证电工。
+causes:
+  - id: c1
+    cause: 泵转向错误。
+    prior: high
+    confirm: 启动瞬间转向与电机外壳箭头不一致（正确为顺时针）
+    fix: 检查转动方向，必要时互换输入电源电缆中的任意两根相线。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.7"
+        quote: "泵转向错误。"
+  - id: c2
+    cause: 叶轮被杂物堵塞。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动，或进水口可见杂物堵塞
+    fix: 清洁叶轮。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.7"
+        quote: "叶轮被杂物堵塞。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 出现异常声响或振动过度时立即停机，未查清原因前不要重启
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮时，只走吊环/吊链，不能拉电缆

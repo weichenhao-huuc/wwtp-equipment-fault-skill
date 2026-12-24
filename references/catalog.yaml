@@ -54,6 +54,34 @@ categories:
               - pump-desmi-xp-low-flow
               - pump-desmi-xp-noise
               - pump-desmi-xp-oil-seal
+          - id: grundfos-sl
+            brand: 格兰富（Grundfos）
+            series: SL1 / SLV
+            models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+            status: active
+            manual: grundfos-sl1-slv
+            aliases: [格兰富, grundfos, Grundfos, SL1, SLV, SL1/SLV]
+            entries:
+              - pump-grundfos-sl-no-start
+              - pump-grundfos-sl-trip
+              - pump-grundfos-sl-thermal-trip
+              - pump-grundfos-sl-low-performance
+              - pump-grundfos-sl-no-water
+              - pump-grundfos-sl-slv-high-power
+              - pump-grundfos-sl-noise
+              - pump-grundfos-sl-clog
+          - id: ksb-amarex
+            brand: KSB（凯士比）
+            series: Amarex N / Amarex
+            models: ["Amarex N / Amarex NS 系列（待补型号表）"]
+            status: planned
+            aliases: [KSB, 凯士比, Amarex, Amarex N, Amarex NS]
+          - id: flygt-n
+            brand: Xylem Flygt（飞力）
+            series: N 系列
+            models: ["N 系列（待补型号表）"]
+            status: planned
+            aliases: [Flygt, 飞力, Xylem, N 系列]
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: active

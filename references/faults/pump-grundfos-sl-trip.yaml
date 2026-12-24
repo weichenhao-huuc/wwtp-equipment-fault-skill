@@ -1,0 +1,134 @@
+# 现象：水泵运行但不久后电机保护断路器跳闸（故障 10.2）
+# 知识源：格兰富 SL1/SLV 安装和使用说明书 10.2（references/manuals/grundfos-sl1-slv.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-sl-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SL1 / SLV
+  models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+title: 水泵运行不久后电机保护断路器跳闸
+phenomenon:
+  - 运行后跳闸
+  - 运行一会儿就跳闸
+  - 运行不久跳闸
+  - 运行后电机保护断路器跳闸
+  - 运行后保护跳闸
+  - 工作一会儿跳闸
+  - 电机保护断路器跳闸
+  - 电流大跳闸
+triage:
+  - id: q1
+    ask: 启动瞬间看转向：转动方向是不是和电机外壳箭头标的方向一致（顺时针）？
+    why: 故障 10.2 列了泵转向错误，不用拆泵就能看
+    options:
+      - key: a
+        text: 转反了，和箭头方向不一致
+        conclude: [c5]
+      - key: b
+        text: 转向正确，和箭头一致
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮：叶轮有没有被杂物缠住、卡住？
+    why: 故障 10.2 列了叶轮被杂物堵塞
+    options:
+      - key: a
+        text: 是，叶轮缠住、卡住或盘不动
+        conclude: [c3]
+      - key: b
+        text: 能盘动，没有杂物
+        then: q3
+  - id: q3
+    ask: 看运行电流表：三个相位的电流是不是都比正常高（三相耗电量均增加）？
+    why: 故障 10.2 单独列了全部三个相位中的耗电量均增加
+    options:
+      - key: a
+        text: 是，三个相位电流都比正常高
+        conclude: [c4]
+      - key: b
+        text: 不是，电流没有三相同时升高
+        then: q4
+      - key: c
+        text: 没测或说不清
+        then: q4
+  - id: q4
+    ask: 看电机保护断路器热敏继电器的整定值：是不是按铭牌规格设得太低？
+    why: 故障 10.2 第一条原因是热敏继电器设置太低，直接看整定值就能判断
+    options:
+      - key: a
+        text: 是，按铭牌规格看设得太低
+        conclude: [c1]
+      - key: b
+        text: 不是，整定值符合铭牌
+        then: q5
+  - id: q5
+    ask: 请电工测电机两个相位之间的电压：电压降是不是太大（允许误差 -10% 至 +6%）？
+    why: 故障 10.2 列了电压降太大致使耗电量增加
+    options:
+      - key: a
+        text: 是，电压降超出 -10% 至 +6%
+        conclude: [c2]
+      - key: b
+        text: 不是，电压在允许范围内
+        other: 表 10.2 列的五类原因（热敏继电器设置太低、电压降太大、叶轮堵塞、三相耗电量均增加、泵转向错误）均已排除，联系厂家或持证电工。
+causes:
+  - id: c1
+    cause: 电机保护断路器热敏继电器的设置太低。
+    prior: high
+    confirm: 热敏继电器整定值低于铭牌规格
+    fix: 根据铭牌上的规格设置继电器。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.2"
+        quote: "电机保护断路器热敏继电器的设置太低。"
+  - id: c2
+    cause: 电压降太大致使耗电量增加。
+    prior: medium
+    confirm: 实测电机两相电压，电压降超出 -10% 至 +6% 允许范围
+    fix: 测量电机两个相位之间的电压。 允许误差： -10 %至 +6 %。 重新确定合适的供电电压。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.2"
+        quote: "电压降太大致使耗电量增加。"
+  - id: c3
+    cause: 叶轮被杂物堵塞。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动，或进水口可见杂物堵塞
+    fix: 清洁叶轮。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.2"
+        quote: "叶轮被杂物堵塞。"
+  - id: c4
+    cause: 全部三个相位中的耗电量均增加。
+    prior: medium
+    confirm: 运行电流表显示三个相位的电流都比正常高
+    fix: 清洁叶轮。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.2"
+        quote: "全部三个相位中的耗电量均增加。"
+  - id: c5
+    cause: 泵转向错误。
+    prior: high
+    confirm: 启动瞬间转向与电机外壳箭头不一致（正确为顺时针）
+    fix: 检查转动方向，必要时互换输入电源电缆中的任意两根相线。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.2"
+        quote: "泵转向错误。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 保护断路器跳闸后不得强行复位反复启动，先停机断电查原因
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流表读数超过额定值时及时停车检查

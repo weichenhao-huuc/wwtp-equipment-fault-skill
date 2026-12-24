@@ -27,3 +27,12 @@
 {"id":"c27","kind":"diagnose","text":"上海连成 WQX 切割泵不能起动，控制柜没反应","expect":"pump-liancheng-wqx-no-start"}
 {"id":"c28","kind":"diagnose","text":"连成 WQX 潜污泵定子烧坏，绕组烧了","expect":"pump-liancheng-wqx-stator-burn"}
 {"id":"c29","kind":"diagnose","text":"连成 WQX 泵电流过大，电流表读数偏高","expect":"pump-liancheng-wqx-overcurrent"}
+{"id":"c30","kind":"diagnose","text":"格兰富 SL1 潜污泵电机不启动，保险丝熔断","expect":"pump-grundfos-sl-no-start"}
+{"id":"c31","kind":"diagnose","text":"格兰富 SLV 潜污泵运行一会儿就跳闸，电机保护断路器跳了","expect":"pump-grundfos-sl-trip"}
+{"id":"c32","kind":"diagnose","text":"格兰富 SL1 潜污泵热保护动作，热敏开关不久后跳闸","expect":"pump-grundfos-sl-thermal-trip"}
+{"id":"c33","kind":"diagnose","text":"格兰富 SLV 潜污泵出水偏少，流量偏低，低于标准性能","expect":"pump-grundfos-sl-low-performance"}
+{"id":"c34","kind":"diagnose","text":"格兰富 SL1 潜污泵运转但不出水，不泵送液体","expect":"pump-grundfos-sl-no-water"}
+{"id":"c35","kind":"diagnose","text":"格兰富 SLV 潜污泵功耗大，电流偏大","expect":"pump-grundfos-sl-slv-high-power"}
+{"id":"c36","kind":"diagnose","text":"格兰富 SL1 潜污泵噪音大，振动大","expect":"pump-grundfos-sl-noise"}
+{"id":"c37","kind":"diagnose","text":"格兰富 SL1 潜污泵泵堵塞，液体含大颗粒","expect":"pump-grundfos-sl-clog"}
+{"id":"c38","kind":"out_of_scope","text":"KSB Amarex N 潜污泵不能启动","expect":null,"note":"KSB Amarex 已建目录、条目未收录，应答未收录，不能套用格兰富或 Sulzer 条目"}

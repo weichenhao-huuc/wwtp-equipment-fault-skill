@@ -1,12 +1,13 @@
-# 多源对照：Sulzer J / JS / J LS、DESMI XP、连成 WQX
+# 多源对照：Sulzer J / JS / J LS、DESMI XP、格兰富 SL1 / SLV、连成 WQX
 
-摘录日期：2026-12-24。三本手册都摘录在 `references/manuals/`：
+摘录日期：2026-12-24。四本手册都摘录在 `references/manuals/`：
 
 - `sulzer-j-series.md`：Sulzer J / JS / J LS（7 个型号，当前条目来源）
 - `desmi-xp.md`：DESMI T1743CN，A.0(10/25)，XP 系列潜水污水泵
+- `grundfos-sl1-slv.md`：格兰富 SL1 / SLV（1.1–11 kW，50/60 Hz DIN，文档 3379449）
 - `liancheng-wqx.md`：上海连成 WQX 系列切割型潜水排污泵（7.5 kW 以下，14 个型号，说明书未标版本）
 
-结论：**三者不能互相套用，也不合并条目**。同一现象下三本手册列的原因、数量和阈值都不同，WQX 故障表没有单列“噪音/振动”。要收录 DESMI 或 WQX，按 `docs/authoring-workflow.md` 各写各的 yaml，`applies_to` 分开写；本文档只做对照。
+结论：**四者不能互相套用，也不合并条目**。同一现象下各手册列的原因、数量和阈值都不同，WQX 故障表没有单列“噪音/振动”，格兰富 10.8 的处置是选型/加搅拌器而不是现场换件。要收录某家，按 `docs/authoring-workflow.md` 各写各的 yaml，`applies_to` 分开写；本文档只做对照。
 
 ## 1. 适用范围与结构差异
 
@@ -96,8 +97,18 @@
 - 干转/低水位会损坏泵：Sulzer“干运转会损坏水泵”；DESMI“严禁在未注液的情况下运行泵组”；连成“运行时泵不得低于最低液位”。
 - 缺相会烧电机：DESMI 故障 2/4；连成故障 2/3。
 
-## 5. 后续怎么用
+## 5. 格兰富 SL1 / SLV 对照要点
 
-- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；本文档只做对照。
+- 故障表结构：第 10 节 10.1–10.8 共 8 个现象、26 行原因；比 Sulzer/DESMI 多出“热敏开关跳闸”“低于标准性能和标准功率”“SLV 功耗大”“水泵堵塞”这几个单列现象。
+- 与 Sulzer/DESMI 最大的不同：10.1 含 IO 113 面板报警（定子外壳潮湿、WIO 未被机油浸没、定子绝缘阻抗过低），排查必须先看控制柜/IO 113 面板；10.2 单列“全部三个相位中的耗电量均增加”，处置仍是清洁叶轮。
+- 噪音/振动只列 2 条（转向错误、叶轮堵塞），没有 Sulzer 的轴承/轴杆项，也不能套 DESMI 的 7 条；SL1 的噪音条目只适用于 SL1，SLV 的功耗大条目只适用于 SLV。
+- 转向判据观察点：电机外壳上的箭头，正确转向为顺时针；启动/停止时观察泵的运动（冲击）方向，连接正确时叶轮顺时针、泵工作方向逆时针。与 Sulzer“上方俯视逆时针”、DESMI/连成“吸入口看逆时针”不同，不能互相套用。
+- 温度：正常运行液体温度 0–40℃；非防爆泵短时可到 +60℃、最长 3 分钟。
+- 电压口径：安装章节写允许 ±10%，10.2 故障表写测量两相电压允许误差 -10% 至 +6%；两处原文口径不同，条目按 10.2 故障表引用并保留原范围，不擅自合并成 ±10%。
+- 10.8 的两条处置（选通道较大的泵型、水箱中安装搅拌器）是选型/改造措施，不是现场换件；仍按手册原文保留。
+
+## 6. 后续怎么用
+
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；本文档只做对照。
 - **收录方法**：照 `docs/authoring-workflow.md` 走；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。

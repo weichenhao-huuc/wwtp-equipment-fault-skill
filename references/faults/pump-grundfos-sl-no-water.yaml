@@ -1,0 +1,87 @@
+# 现象：水泵运转但不泵送液体（故障 10.5）
+# 知识源：格兰富 SL1/SLV 安装和使用说明书 10.5（references/manuals/grundfos-sl1-slv.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-sl-no-water
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SL1 / SLV
+  models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+title: 水泵运转但不泵送液体
+phenomenon:
+  - 不泵送液体
+  - 不出水
+  - 泵不出水
+  - 运转不出水
+  - 水泵运转但不泵送液体
+  - 光转不出水
+  - 没水打出来
+triage:
+  - id: q1
+    ask: 看出口阀门：是不是关着，或阀芯/管路堵了？
+    why: 故障 10.5 第一条原因是出口阀门关闭或阻塞
+    options:
+      - key: a
+        text: 是，出口阀门关着或堵塞
+        conclude: [c1]
+      - key: b
+        text: 不是，出口阀门打开且通畅
+        then: q2
+  - id: q2
+    ask: 看止回阀：有没有堵塞或卡住（阀瓣打不开）？
+    why: 故障 10.5 第二条原因是止回阀堵塞
+    options:
+      - key: a
+        text: 是，止回阀堵塞或卡住
+        conclude: [c2]
+      - key: b
+        text: 不是，止回阀正常
+        then: q3
+  - id: q3
+    ask: 检查泵内有没有进气（启动时有气声、泵体气堵，或液位过低吸入空气）？
+    why: 故障 10.5 第三条原因是泵内进气
+    options:
+      - key: a
+        text: 是，泵内有进气或气堵
+        conclude: [c3]
+      - key: b
+        text: 不是，泵内没有进气
+        other: 表 10.5 列的三类原因（出口阀门关闭或阻塞、止回阀堵塞、泵内进气）均已排除，联系厂家或持证电工。
+causes:
+  - id: c1
+    cause: 出口阀门关闭或阻塞。
+    prior: high
+    confirm: 出口阀门处于关闭位，或阀芯/管路堵塞
+    fix: 检查出口阀门，必要时将其打开并/或清洗。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.5"
+        quote: "出口阀门关闭或阻塞。"
+  - id: c2
+    cause: 止回阀堵塞。
+    prior: medium
+    confirm: 止回阀堵塞或阀瓣卡住打不开
+    fix: 清洁单向阀。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.5"
+        quote: "止回阀堵塞。"
+  - id: c3
+    cause: 泵内进气。
+    prior: medium
+    confirm: 启动有气声、泵体气堵，或液位过低吸入空气
+    fix: 对泵除气。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.5"
+        quote: "泵内进气。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 流量计显示值过低或泵长时间空转时，立即停机检查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵排气或清堵时，只走吊环/吊链，不能拉电缆

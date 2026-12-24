@@ -1,0 +1,85 @@
+# 现象：泵的热敏开关不久后即跳闸（故障 10.3）
+# 知识源：格兰富 SL1/SLV 安装和使用说明书 10.3（references/manuals/grundfos-sl1-slv.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-sl-thermal-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SL1 / SLV
+  models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+title: 水泵运行不久后热敏开关跳闸
+phenomenon:
+  - 热敏开关跳闸
+  - 热保护跳闸
+  - 热保护动作
+  - 热敏开关动作
+  - 热敏开关不久后跳闸
+  - 运行一会儿热保护
+  - 温度高跳闸
+  - 电机过热跳闸
+triage:
+  - id: q1
+    ask: 测一下池内液体温度：是不是过高（超过说明书液体温度上限 40℃；非防爆泵短时最高到 60℃，最长 3 分钟）？
+    why: 故障 10.3 第一条原因是液体温度过高
+    options:
+      - key: a
+        text: 是，液体温度超过 40℃（或短时超过 60℃）
+        conclude: [c1]
+      - key: b
+        text: 不是，液体温度在 40℃ 以下
+        then: q2
+  - id: q2
+    ask: 看抽送的液体：是不是很稠、粘度太高（流动缓慢、挂壁明显）？
+    why: 故障 10.3 第二条原因是泵送液体的粘度太高
+    options:
+      - key: a
+        text: 是，液体很稠、粘度高
+        conclude: [c2]
+      - key: b
+        text: 不是，液体流动性正常
+        then: q3
+  - id: q3
+    ask: 请电工检查电气连接：接线、相序、接地等有没有接错或松动？
+    why: 故障 10.3 第三条原因是电气连接错误
+    options:
+      - key: a
+        text: 有，电气连接错误或松动
+        conclude: [c3]
+      - key: b
+        text: 没有，电气连接正常
+        other: 表 10.3 列的三类原因（液体温度过高、泵送液体粘度太高、电气连接错误）均已排除，联系厂家或持证电工。
+causes:
+  - id: c1
+    cause: 液体温度过高。
+    prior: high
+    confirm: 测得液体温度超过 40℃（非防爆泵短时允许最高 60℃，最长 3 分钟）
+    fix: 降低液体温度。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.3"
+        quote: "液体温度过高。"
+  - id: c2
+    cause: 泵送液体的粘度太高。
+    prior: medium
+    confirm: 抽送液体明显稠、流动缓慢、挂壁
+    fix: 稀释泵送液体。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.3"
+        quote: "泵送液体的粘度太高。"
+  - id: c3
+    cause: 电气连接错误。
+    prior: medium
+    confirm: 电工检查发现接线、相序或接地等电气连接错误
+    fix: 检查并纠正电气安装。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.3"
+        quote: "电气连接错误。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 热保护跳闸后不得反复复位强行启动，先停机断电降温排查

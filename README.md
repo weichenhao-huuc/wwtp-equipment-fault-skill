@@ -5,7 +5,7 @@
 - 对象是**设备本体故障**（泵、格栅、鼓风机……），不是工艺异常诊断（出水超标、污泥膨胀那类明确不接）。
 - **零大模型调用、零密钥**：仓库里只有知识条目 + 纯 Python 脚本，模型由宿主 Agent 自带。
 
-> 当前状态：**v2 试点（3 类设备、4 个系列）** —— 潜水排污泵：**Sulzer J / JS / J LS**（J4、J7、JS4、JS7、JS8、J4 LS、J7 LS）4 个现象 / 19 条原因，**DESMI XP**（铭牌 XP 开头，如 XP100-70-12/5.5/4）5 个现象 / 31 条原因；切割型潜水排污泵：**上海连成 WQX**（14 个型号，40WQX7-7-0.75 至 65WQX30-30-7.5）4 个现象 / 18 条原因；非泵类试点 **格栅机**：**南京兰江泵业 回转式格栅清污机** 4 个现象 / 10 条原因（厂商技术文章摘录，网页资料，不是正式 PDF 说明书；用于验证“未知设备定位 → 新大类 → 子类 → 条目”整条路径）。共 **17 条故障条目、78 条原因**，全部逐字出自对应厂商资料摘录并带原文出处；另补 **7 篇公开维修案例（L2）** 作为旁证；安全门引 CJJ 60-2011。设备目录 `references/catalog.yaml`（8 大类 17 子类，其中泵类 3 个系列、格栅 `bar-screen` 下一个系列 active，其他设备 planned）+ `scripts/resolve.py` 未知设备定位 + `lookup.py` 按系列过滤，见 `docs/framework.md`。早期 CJJ 60 条文版 3 条已移到 `references/_archive_v1/`，只作对照。
+> 当前状态：**v2 试点（3 类设备、5 个 active 系列 + 2 个 planned 系列）** —— 潜水排污泵：**Sulzer J / JS / J LS**（J4、J7、JS4、JS7、JS8、J4 LS、J7 LS）4 个现象 / 19 条原因，**DESMI XP**（铭牌 XP 开头，如 XP100-70-12/5.5/4）5 个现象 / 31 条原因，**格兰富 SL1 / SLV**（1.1–11 kW，50/60 Hz DIN，8 类故障表全覆盖）8 个现象 / 26 条原因；切割型潜水排污泵：**上海连成 WQX**（14 个型号，40WQX7-7-0.75 至 65WQX30-30-7.5）4 个现象 / 18 条原因；非泵类试点 **格栅机**：**南京兰江泵业 回转式格栅清污机** 4 个现象 / 10 条原因（厂商技术文章摘录，网页资料，不是正式 PDF 说明书；用于验证“未知设备定位 → 新大类 → 子类 → 条目”整条路径）。共 **25 条故障条目、104 条原因**，全部逐字出自对应厂商资料摘录并带原文出处；另补 **7 篇公开维修案例（L2）** 作为旁证；安全门引 CJJ 60-2011。设备目录 `references/catalog.yaml`（8 大类 17 子类，其中泵类 4 个 active 系列 + KSB Amarex、Flygt N 2 个 planned 系列、格栅 `bar-screen` 下一个系列 active，其他设备 planned）+ `scripts/resolve.py` 未知设备定位 + `lookup.py` 按系列过滤，见 `docs/framework.md`。早期 CJJ 60 条文版 3 条已移到 `references/_archive_v1/`，只作对照。
 >
 > 为什么换源：CJJ 60 是“应…”的义务条款，不是“坏成什么样、怎么查”的排故知识；排故知识在厂家型号手册的故障表和现场案例里。CJJ 60 现在只当安全门和阈值用。
 
@@ -16,7 +16,7 @@
 | 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**，并下钻到**型号**（`applies_to` 写明品牌/系列/型号） |
 | 形态 | 静态故障树 + Streamlit 应用，必须接 Ollama 或在线 API | **追问树**：一次只问一个问题，走 `then / conclude / see / other` 四种落点；Skill 包离线可跑，宿主自带模型 |
 | 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条原因 `quote` 逐字出自厂家说明书摘录，`validate.py` 去空白后子串比对，对不上 CI 就红；7 篇补充维修案例的 `quote` 同样逐字出自 `references/cases/` 摘录并带题录；安全条款逐字出自 CJJ 60 摘录 |
-| 质量保证 | 99 个零模型测试 | `validate.py` 结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（148 项），GitHub Actions 自动跑 |
+| 质量保证 | 99 个零模型测试 | `validate.py` 结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（195 项），GitHub Actions 自动跑 |
 
 ## 仓库结构
 
@@ -29,6 +29,7 @@
 │   │   ├── sulzer-j-series.md  # 厂家说明书摘录（表6故障排除表、表5 C.W.L.、绝缘电阻等）
 │   │   ├── desmi-xp.md         # DESMI XP 说明书摘录（第7节故障诊断表，多源对照用）
 │   │   ├── liancheng-wqx.md    # 连成 WQX 说明书摘录（4 类故障表，已建条目）
+│   │   ├── grundfos-sl1-slv.md # 格兰富 SL1/SLV 说明书摘录（第 10 节 8 类故障表，已建条目）
 │   │   └── lanjiang-rotary-screen.md  # 南京兰江泵业回转式格栅清污机厂商技术文章摘录（安装/维保/4条故障表）
 │   ├── standards/
 │   │   └── cjj60-excerpts.txt  # CJJ 60 条文摘录（现只用于 safety 安全门）
@@ -50,6 +51,14 @@
 │   │   ├── pump-desmi-xp-low-flow.yaml   # DESMI XP 流量不足
 │   │   ├── pump-desmi-xp-noise.yaml      # DESMI XP 振动/噪音
 │   │   ├── pump-desmi-xp-oil-seal.yaml   # DESMI XP 油室乳化/油位低
+│   │   ├── pump-grundfos-sl-no-start.yaml   # 格兰富 SL1/SLV 电机不启动
+│   │   ├── pump-grundfos-sl-trip.yaml       # 格兰富 SL1/SLV 运行不久保护断路器跳闸
+│   │   ├── pump-grundfos-sl-thermal-trip.yaml # 格兰富 SL1/SLV 热敏开关不久跳闸
+│   │   ├── pump-grundfos-sl-low-performance.yaml # 格兰富 SL1/SLV 低于标准性能/功率
+│   │   ├── pump-grundfos-sl-no-water.yaml   # 格兰富 SL1/SLV 运转但不泵送液体
+│   │   ├── pump-grundfos-sl-slv-high-power.yaml # 格兰富 SLV 功耗大
+│   │   ├── pump-grundfos-sl-noise.yaml      # 格兰富 SL1 噪音和振动过度
+│   │   ├── pump-grundfos-sl-clog.yaml       # 格兰富 SL1/SLV 水泵堵塞
 │   │   ├── pump-liancheng-wqx-low-flow.yaml  # 连成 WQX 流量不足或不出水
 │   │   ├── pump-liancheng-wqx-no-start.yaml  # 连成 WQX 不能起动
 │   │   ├── pump-liancheng-wqx-stator-burn.yaml # 连成 WQX 定子烧坏
@@ -67,9 +76,9 @@
 │   ├── validate.py             # 结构 + 追问树完整性 + 引文逐字 + 目录一致性校验
 │   └── eval.py                 # 跑 tests/ 下三个种子集：检索分类 + 设备定位 + 追问路径
 ├── tests/
-│   ├── cases.jsonl             # 29 题：检索分类（19 diagnose + 6 歧义 + 3 超范围 + 1 模糊）
-│   ├── identify.jsonl          # 19 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义/多设备拆句）
-│   └── triage_paths.jsonl      # 100 条：追问树有效路径（Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22）
+│   ├── cases.jsonl             # 38 题：检索分类（27 diagnose + 6 歧义 + 4 超范围 + 1 模糊）
+│   ├── identify.jsonl          # 23 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义/多设备拆句/新品牌系列）
+│   └── triage_paths.jsonl      # 134 条：追问树有效路径（Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22 + 格兰富 34）
 ├── docs/
 │   ├── framework.md            # 整体框架：设备目录、未知设备定位、按系列检索防串条目
 │   ├── authoring-workflow.md   # 写条目的工作流 SOP（分层、triage 规则、案例、自检表、坑位）
@@ -96,7 +105,7 @@ python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 # 4. 按追问树走（q1 回答 b，q4 回答 a）
 python scripts/triage.py pump-sulzer-j-no-start --answers "q1=b,q4=a"
 
-# 5. 跑种子评测（检索分类 29 + 设备定位 19 + 追问路径 100 = 148 项）
+# 5. 跑种子评测（检索分类 38 + 设备定位 23 + 追问路径 134 = 195 项）
 python scripts/eval.py
 ```
 
@@ -118,6 +127,7 @@ python scripts/eval.py
 - [x] 补 L2 期刊维修案例（`type: case`，7 篇，题录+摘录原句）
 - [x] 降噪/振动现象补公开维修案例（袁保国 2023，跨品牌旁证）
 - [x] 非泵类设备试点：格栅机（南京兰江泵业回转式格栅清污机，4 条条目 / 10 条原因，厂商技术文章摘录，验证未知设备定位 → 新大类 → 子类 → 条目整条路径）
+- [x] 潜水排污泵补强（格兰富 SL1 / SLV）：8 条条目 / 26 条原因（第 10 节 10.1–10.8 全覆盖）；KSB Amarex、Flygt N 先建 planned 目录，未拿到可溯源手册前不写条目
 - [ ] 其他设备：罗茨鼓风机（百事德 BKW、华东风机 HDSR）等
 - [ ] 覆盖设备扩到 9 类、30 题以上测试集后再写正式指标
 

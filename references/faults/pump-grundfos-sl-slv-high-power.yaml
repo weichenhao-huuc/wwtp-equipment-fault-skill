@@ -1,0 +1,71 @@
+# 现象：SLV 功耗大（故障 10.6）
+# 知识源：格兰富 SL1/SLV 安装和使用说明书 10.6（references/manuals/grundfos-sl1-slv.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-sl-slv-high-power
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SL1 / SLV
+  models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+title: SLV 泵功耗大
+phenomenon:
+  - 功耗大
+  - 功耗过大
+  - SLV 功耗大
+  - SLV耗电大
+  - 耗电大
+  - 用电多
+  - 功率消耗大
+  - 电流偏大
+triage:
+  - id: q1
+    ask: 启动瞬间看转向：是不是和电机外壳箭头方向一致（顺时针）？
+    why: 故障 10.6 第一条原因是泵转向错误，先做不拆机的转向检查
+    options:
+      - key: a
+        text: 转反了，和箭头方向不一致
+        conclude: [c1]
+      - key: b
+        text: 转向正确，和箭头一致
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮（或看进水口）：叶轮有没有被杂物缠住、堵塞？
+    why: 故障 10.6 另一条原因是叶轮被杂物堵塞
+    options:
+      - key: a
+        text: 是，叶轮被杂物缠住、堵塞或盘不动
+        conclude: [c2]
+      - key: b
+        text: 能盘动，叶轮没有杂物
+        other: 表 10.6 列的两类原因（泵转向错误、叶轮被杂物堵塞）均已排除，联系厂家或持证电工。
+causes:
+  - id: c1
+    cause: 泵转向错误。
+    prior: high
+    confirm: 启动瞬间转向与电机外壳箭头不一致（正确为顺时针）
+    fix: 检查转动方向，必要时互换输入电源电缆中的任意两根相线。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.6"
+        quote: "泵转向错误。"
+  - id: c2
+    cause: 叶轮被杂物堵塞。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动，或进水口可见杂物堵塞
+    fix: 清洁叶轮。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.6"
+        quote: "叶轮被杂物堵塞。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电流表读数超过电动机额定值时立即停机检查
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流读数超过额定值应及时停车检查

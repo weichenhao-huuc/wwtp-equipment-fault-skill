@@ -1,0 +1,158 @@
+# 现象：电机不启动、保险丝熔断或保护断路器立即跳闸（故障 10.1）
+# 知识源：格兰富 SL1/SLV 安装和使用说明书 10.1（references/manuals/grundfos-sl1-slv.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-sl-no-start
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SL1 / SLV
+  models: ["SL1 / SLV 系列（1.1–11 kW，50/60 Hz DIN；具体型号按铭牌）"]
+title: 电机不启动，保险丝熔断或电机保护断路器立即跳闸
+phenomenon:
+  - 电机不启动
+  - 电机不转
+  - 不能启动
+  - 启动不了
+  - 合不上闸
+  - 合闸就跳
+  - 一送电就跳
+  - 保险丝熔断
+  - 电动机不启动
+triage:
+  - id: q1
+    ask: 先看控制柜/IO 113 面板有没有报警：有没有显示“定子外壳潮湿”“WIO 未被机油浸没”或“定子绝缘阻抗过低”？
+    why: 手册要求带传感器的水泵先从 IO 113 前面板状态查起，这三类报警可直接定位
+    options:
+      - key: a
+        text: 有“定子外壳潮湿”报警
+        conclude: [c5]
+      - key: b
+        text: 有“WIO 未被机油浸没”报警
+        conclude: [c6]
+      - key: c
+        text: 有“定子绝缘阻抗过低”报警
+        conclude: [c7]
+      - key: d
+        text: 没有这些报警，或泵不带传感器
+        then: q2
+  - id: q2
+    ask: 看液位控制：池内液位是不是低于启动液位，或浮球/液位计/电极有卡住、失调、设置不对？
+    why: 故障 10.1 列了液位计、浮子开关或电极失调或故障
+    options:
+      - key: a
+        text: 是，液位偏低或浮球/液位计/电极异常
+        conclude: [c4]
+      - key: b
+        text: 不是，液位和液位控制都正常
+        then: q3
+      - key: c
+        text: 说不清，先按液位控制正常继续查
+        then: q3
+  - id: q3
+    ask: 断电挂牌后盘叶轮（或看进水口）：叶轮有没有被杂物缠住、卡住、盘不动？
+    why: 故障 10.1 第三条原因是叶轮被杂物堵塞
+    options:
+      - key: a
+        text: 是，叶轮被缠住、卡住或盘不动
+        conclude: [c3]
+      - key: b
+        text: 能盘动，叶轮没有杂物
+        then: q4
+  - id: q4
+    ask: 请电工检查进线电源和电缆：有没有供电故障、短路，或电缆/电机绕组接地漏电？
+    why: 故障 10.1 第一条原因是电源故障、短路或电缆或电机绕组接地漏电
+    options:
+      - key: a
+        text: 有，供电故障、短路或接地漏电
+        conclude: [c1]
+      - key: b
+        text: 没有，电源和电缆检查正常
+        then: q5
+  - id: q5
+    ask: 再核对保险丝：规格/类型是不是装错了（和说明书要求不一致）？
+    why: 故障 10.1 第二条原因是保险丝类型错误，放在电气检查之后确认
+    options:
+      - key: a
+        text: 是，保险丝规格或类型装错了
+        conclude: [c2]
+      - key: b
+        text: 不是，保险丝规格正确
+        other: 表 10.1 列的七类原因（电源故障/短路/接地漏电、保险丝类型错误、叶轮堵塞、液位计/浮子/电极故障、定子外壳潮湿、WIO 未被机油浸没、定子绝缘阻抗过低）均已排除，联系厂家或持证电工。
+causes:
+  - id: c1
+    cause: 电源故障；短路；电缆或电机绕组接地漏电故障。
+    prior: high
+    confirm: 请电工测进线电源并检查电缆、电机绕组，发现供电故障、短路或接地漏电
+    fix: 由合格的电工检查电缆和电机，并对其进行维修。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "电源故障；短路；电缆或电机绕组接地漏电故障。"
+  - id: c2
+    cause: 保险丝类型错误。
+    prior: medium
+    confirm: 核对保险丝规格/类型与说明书要求不一致
+    fix: 安装正确类型的保险丝。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "保险丝类型错误。"
+  - id: c3
+    cause: 叶轮被杂物堵塞。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动，或进水口可见杂物缠绕、堵塞
+    fix: 清洁叶轮。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "叶轮被杂物堵塞。"
+  - id: c4
+    cause: 液位计、浮子开关或电极失调或故障。
+    prior: medium
+    confirm: 液位低于启动液位，或浮子/液位计/电极卡住、失调、设置异常
+    fix: 重新调整或更换液位计、浮子开关或电极。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "液位计、浮子开关或电极失调或故障。"
+  - id: c5
+    cause: 定子外壳中潮湿(报警)。 IO 113 中断电源电压。
+    prior: medium
+    confirm: 控制柜/IO 113 前面板显示定子外壳潮湿报警（湿度开关动作）
+    fix: 更换O 形圈、轴封和湿度开关。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "定子外壳中潮湿(报警)。 IO 113 中断电源电压。"
+  - id: c6
+    cause: WIO 传感器未被机油浸没（报警）。 IO 113 中断电源电压。
+    prior: medium
+    confirm: 控制柜/IO 113 面板显示 WIO 未被机油浸没报警
+    fix: 检查并更换轴封，随后加油并重置 IO 113。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "WIO 传感器未被机油浸没（报警）。 IO 113 中断电源电压。"
+  - id: c7
+    cause: 定子绝缘阻抗过低。
+    prior: low
+    confirm: IO 113 面板显示定子绝缘阻抗过低报警
+    fix: 复位 IO 113 的报警，见 IO 113 的安装与操作指导。
+    sources:
+      - type: manual
+        doc: grundfos-sl1-slv
+        section: "10.1"
+        quote: "定子绝缘阻抗过低。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 合闸即跳、冒烟、焦糊或漏电时不得反复合闸，先停机断电排查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮时，只走吊环/吊链，不能拉电缆
