@@ -126,13 +126,27 @@ categories:
               - pump-flygt-3085-rapid-cycle
               - pump-flygt-3085-trip
               - pump-flygt-3085-low-flow
+          - id: flygt-3069
+            brand: Xylem Flygt（飞力）
+            series: 3069 系列
+            models: ["Flygt 3069 系列（手册 885842_25.0；覆盖 D/F/M/N 液压，具体型号按铭牌）"]
+            status: active
+            manual: flygt-3069
+            aliases: [Flygt 3069, 飞力 3069, Xylem 3069, N 3069, 3069]
+            note: 手册 885842_25.0（英文）覆盖 Flygt 3069 系列（含 3069.060/.0701/.0901/.160/.170/.180/.1901/.760/.7701/.8901；D/F/M/N 液压配置）；其他 Flygt 系列未在本条目覆盖
+            entries:
+              - pump-flygt-3069-no-start
+              - pump-flygt-3069-wont-stop
+              - pump-flygt-3069-rapid-cycle
+              - pump-flygt-3069-trip
+              - pump-flygt-3069-low-flow
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）
-            models: ["N 系列其他型号（3069 / 3171 / 3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
+            models: ["N 系列其他型号（3171 / 3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
             status: planned
-            aliases: [N 系列, N 3069, 3069, N 3171, 3171, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
-            note: 目前已收录 Flygt 3102 / 3127 / 3085（line flygt-3102 / flygt-3127 / flygt-3085）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
+            aliases: [N 系列, N 3171, 3171, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
+            note: 目前已收录 Flygt 3102 / 3127 / 3085 / 3069（line flygt-3102 / flygt-3127 / flygt-3085 / flygt-3069）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: active

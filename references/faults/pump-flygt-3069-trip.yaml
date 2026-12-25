@@ -1,0 +1,197 @@
+# 现象：泵运行但电机保护跳闸（7.5 The pump runs but the motor protection trips）
+# 知识源：Flygt 3069 Installation, Operation, and Maintenance Manual 885842_25.0 第 7.5 节（references/manuals/flygt-3069.md，英文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3069-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3069 系列
+  models: ["Flygt 3069 系列（手册 885842_25.0；覆盖 D/F/M/N 液压，具体型号按铭牌）"]
+title: 泵运行但电机保护跳闸
+phenomenon:
+  - Flygt 3069 运行后跳闸
+  - Flygt 3069 电机保护跳闸
+  - 飞力 3069 过载跳闸
+  - 3069 泵运行一会儿跳闸
+  - 潜污泵电机保护动作
+  - 泵跳闸
+  - 电机保护跳闸
+  - 运行后跳闸
+  - 运行一会儿跳闸
+  - 过载跳闸
+  - 运行后热保护跳
+  - 电流大跳闸
+triage:
+  - id: q1
+    ask: 先核对电机保护整定值：是不是按铭牌（如适用还有电缆表）设得太低？
+    why: 第 7.5 节第一条原因是电机保护整定值太低，看整定值就能判断
+    options:
+      - key: a
+        text: 是，整定值设得太低
+        conclude: [c1]
+      - key: b
+        text: 不是，按铭牌设置正确
+        then: q2
+      - key: c
+        text: 没核对过整定值
+        then: q2
+  - id: q2
+    ask: 断电挂牌后用手盘叶轮：叶轮能不能轻松转动？
+    why: 第 7.5 节列了用手盘叶轮很困难，盘车就能确认
+    options:
+      - key: a
+        text: 盘不动或很费力
+        conclude: [c2]
+      - key: b
+        text: 能轻松转动
+        then: q3
+  - id: q3
+    ask: 请电工查三相进线：驱动单元三相是不是都收到全电压（保险丝是否熔断、是否缺相）？
+    why: 第 7.5 节列了三相无法收到全电压
+    options:
+      - key: a
+        text: 缺相或三相电压不全，或保险丝熔断
+        conclude: [c3]
+      - key: b
+        text: 三相电压正常，保险丝完好
+        then: q4
+  - id: q4
+    ask: 看运行电流表：三相电流是不是不一致，或比正常高？
+    why: 第 7.5 节列了相电流变化或过高
+    options:
+      - key: a
+        text: 是，三相电流变化或过高
+        conclude: [c4]
+      - key: b
+        text: 不是，三相电流平衡且正常
+        then: q5
+      - key: c
+        text: 没测或说不清
+        then: q5
+  - id: q5
+    ask: 请电工用 1000 V DC 兆欧表测定子绝缘：相间及相对地绝缘是不是 > 5 MΩ？
+    why: 第 7.5 节列了定子相间/对地绝缘损坏，并给出 > 5 MΩ 的判据
+    options:
+      - key: a
+        text: 不是，绝缘不大于 5 MΩ
+        conclude: [c5]
+      - key: b
+        text: 是，绝缘大于 5 MΩ
+        then: q6
+      - key: c
+        text: 没测或说不清
+        then: q6
+  - id: q6
+    ask: 核对输送介质密度：是不是超过 1100 kg/m³？
+    why: 第 7.5 节列了输送液体密度过高，并给出最大密度 1100 kg/m³
+    options:
+      - key: a
+        text: 是，密度超过 1100 kg/m³
+        conclude: [c6]
+      - key: b
+        text: 不是，密度未超过 1100 kg/m³
+        then: q7
+  - id: q7
+    ask: 检查过载保护装置本身：有没有损坏或误动作？
+    why: 第 7.5 节列了过载保护装置本身故障
+    options:
+      - key: a
+        text: 有，过载保护装置故障
+        conclude: [c7]
+      - key: b
+        text: 没有，过载保护正常
+        other: 第 7.5 节列的七类原因（电机保护整定太低、叶轮难盘动、三相无法收到全电压、相电流变化或过高、定子绝缘损坏、液体密度过高、过载保护装置故障）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 电机保护整定值设得太低。
+    prior: high
+    confirm: 核对电机保护整定值，低于铭牌（或电缆表）要求
+    fix: 按铭牌（如适用，并按电缆表）设置电机保护。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "The motor protection is set too low."
+  - id: c2
+    cause: 用手盘叶轮很困难。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动或很费力，可能被杂物缠绕
+    fix: 清理叶轮，清理集水井，检查叶轮是否修整正确。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "The impeller is difficult to rotate by hand."
+  - id: c3
+    cause: 驱动单元三相无法收到全电压。
+    prior: high
+    confirm: 电工测三相进线，缺相或电压不全，或保险丝熔断
+    fix: 检查保险丝，更换已跳闸的保险丝；保险丝完好时通知持证电工。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "The drive unit cannot receive full voltage on all three phases."
+  - id: c4
+    cause: 相电流变化或过高。
+    prior: medium
+    confirm: 运行电流表显示三相电流不平衡，或相电流高于正常值
+    fix: 联系销售或授权服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "The phase currents change, or they are too high."
+  - id: c5
+    cause: 定子相间和对地绝缘损坏。
+    prior: medium
+    confirm: 用 1000 V DC 兆欧表测定子相间及相对地绝缘，结果不大于 5 MΩ
+    fix: 用 1000 V DC 兆欧表确认绝缘 > 5 MΩ；低于此值联系销售或授权服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "The insulation between the phases and ground in the stator is defective."
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "Use a 1000 VDC insulation and continuity tester to check that the insulation between the phases, and between any phase and ground, is > 5 megohms."
+      - type: case
+        case_id: "nanjing-flygt-2021"
+        title: "飞力Steady世代潜污泵维修小结"
+        author: "南京水泵维修"
+        year: 2021
+        venue: "南京水泵维修网"
+        note: "维修企业自述案例：中兴通讯南京研发中心负一层污水坑 Flygt 飞力 Steady 世代潜污泵（未写具体型号）；双机械密封磨损→油室/电机腔进水→电机绝缘下降；上轴承外圆磨损→转子扫膛→电机烧毁。只作 Flygt 潜污泵“定子绝缘损坏→保护跳闸”的同品牌跨型号旁证，不套用 3069/3085/3102/3127/3153 具体型号阈值。"
+        quote: "拆开后发现双机械密封磨损，导致油室和电机腔进水，电机绝缘下降，这是不合闸的原因。"
+  - id: c6
+    cause: 输送液体密度过高。
+    prior: medium
+    confirm: 核对介质密度，超过最大允许值 1100 kg/m³
+    fix: 确认最大密度为 1100 kg/m³；改用更适用的泵，或联系销售或授权服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "The density of the pumped fluid is too high."
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "Make sure that the maximum density is 1100 kg/m³ (9.2 lb/US gal)"
+  - id: c7
+    cause: 过载保护装置本身故障。
+    prior: low
+    confirm: 检查过载保护装置本身损坏或误动作
+    fix: 更换过载保护；问题仍存在时联系销售或授权服务代表并提供序列号。
+    sources:
+      - type: manual
+        doc: flygt-3069
+        section: "7.5"
+        quote: "There is a malfunction in the overload protection."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电机保护跳闸后不得反复强行复位启动，先停机断电查原因
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流表读数超过电动机额定值时及时停车检查

@@ -1,49 +1,49 @@
-{"id":"i01","text":"Sulzer J7 启动就跳","expect":"line:sulzer-j"}
-{"id":"i02","text":"DESMI XP 的泵流量小","expect":"line:desmi-xp"}
-{"id":"i03","text":"连成 WQX 切割泵不出水","expect":"line:liancheng-wqx"}
-{"id":"i04","text":"池子里的泵不转了，有嗡嗡声","expect":"category:pump"}
-{"id":"i05","text":"泵坏了","expect":"category:pump"}
-{"id":"i06","text":"进水渠上的齿耙卡住了","expect":"type:bar-screen"}
-{"id":"i07","text":"格栅机齿耙卡住了","expect":"type:bar-screen"}
-{"id":"i08","text":"鼓风机房的罗茨风机出口压力不够","expect":"type:roots-blower"}
-{"id":"i09","text":"二沉池上的刮泥机不走了","expect":"type:scraper"}
-{"id":"i10","text":"污泥脱水机压不出泥","expect":"category:dewatering"}
-{"id":"i11","text":"阀门关不严","expect":"type:gate-valve"}
-{"id":"i12","text":"不知道是什么东西，就在池子边嗡嗡响","expect":"unknown"}
-{"id":"i13","text":"加药间的隔膜泵不打药","expect":"type:dosing-pump"}
-{"id":"i14","text":"Sulzer 和 DESMI 哪个好","expect":"lines:desmi-xp,sulzer-j"}
-{"id":"i15","text":"格栅机卡了，泵也不转了","expect":"multi:category:pump,type:bar-screen"}
-{"id":"i16","text":"南京兰江泵业回转式格栅清污机过载报警","expect":"line:lanjiang-rotary-screen"}
-{"id":"i17","text":"回转式格栅除污机链条跑偏","expect":"line:lanjiang-rotary-screen"}
-{"id":"i18","text":"切割潜污泵不转","expect":"type:submersible-cutting-pump"}
-{"id":"i19","text":"上海连成 WQX 不能起动","expect":"line:liancheng-wqx"}
-{"id":"i20","text":"格兰富 SL1 潜污泵电机不启动","expect":"line:grundfos-sl"}
-{"id":"i21","text":"格兰富 SLV 泵功耗大","expect":"line:grundfos-sl"}
-{"id":"i22","text":"KSB Amarex N 潜污泵不转","expect":"line:ksb-amarex"}
-{"id":"i23","text":"Xylem Flygt N 系列潜污泵","expect":"line:flygt-n"}
-{"id":"i24","text":"Flygt 3102 潜污泵不启动","expect":"line:flygt-3102"}
-{"id":"i25","text":"飞力 N 3153 潜污泵不出水","expect":"line:flygt-3153"}
-{"id":"i26","text":"Flygt 3127 潜污泵不启动","expect":"line:flygt-3127"}
-{"id":"i27","text":"飞力 3127 电机保护跳闸","expect":"line:flygt-3127"}
-{"id":"i28","text":"Flygt 3085 潜污泵不启动","expect":"line:flygt-3085"}
-{"id":"i29","text":"飞力 3085 电机保护跳闸","expect":"line:flygt-3085"}
-{"id":"i30","text":"华东风机 HDSR 罗茨鼓风机不转","expect":"line:huadong-hdsr"}
-{"id":"i31","text":"HDSR-125 罗茨风机风量不足","expect":"line:huadong-hdsr"}
-{"id":"i32","text":"罗茨鼓风机不转","expect":"type:roots-blower"}
-{"id":"i33","text":"Flygt 3153 不启动","expect":"line:flygt-3153"}
-{"id":"i34","text":"飞力 3153 电机保护跳闸","expect":"line:flygt-3153"}
-{"id":"i35","text":"3153 切割泵流量不足","expect":"line:flygt-3153"}
-{"id":"i36","text":"3153 泵不转","expect":"line:flygt-3153"}
-{"id":"i37","text":"百事德 BKW 罗茨鼓风机不转","expect":"line:baishide-bkw"}
-{"id":"i38","text":"BKW 型三叶罗茨风机风量不足","expect":"line:baishide-bkw"}
-{"id":"i39","text":"百事德 BKW 风机振动大","expect":"line:baishide-bkw"}
-{"id":"i40","text":"BKW 罗茨鼓风机漏油","expect":"line:baishide-bkw"}
-{"id":"i41","text":"百事德 BK 型罗茨风机","expect":"line:baishide-bk"}
-{"id":"i42","text":"锦工 JGR 三叶罗茨鼓风机","expect":"line:jingong-jgr"}
-{"id":"i43","text":"JGR 罗茨鼓风机不转","expect":"line:jingong-jgr"}
-{"id":"i44","text":"章丘锦工罗茨风机风量小","expect":"line:jingong-jgr"}
-{"id":"i45","text":"山东锦工 JGR 电机过热","expect":"line:jingong-jgr"}
-{"id":"i46","text":"锦工风机超压","expect":"line:jingong-jgr"}
+{"id": "i01", "text": "Sulzer J7 启动就跳", "expect": "line:sulzer-j"}
+{"id": "i02", "text": "DESMI XP 的泵流量小", "expect": "line:desmi-xp"}
+{"id": "i03", "text": "连成 WQX 切割泵不出水", "expect": "line:liancheng-wqx"}
+{"id": "i04", "text": "池子里的泵不转了，有嗡嗡声", "expect": "category:pump"}
+{"id": "i05", "text": "泵坏了", "expect": "category:pump"}
+{"id": "i06", "text": "进水渠上的齿耙卡住了", "expect": "type:bar-screen"}
+{"id": "i07", "text": "格栅机齿耙卡住了", "expect": "type:bar-screen"}
+{"id": "i08", "text": "鼓风机房的罗茨风机出口压力不够", "expect": "type:roots-blower"}
+{"id": "i09", "text": "二沉池上的刮泥机不走了", "expect": "type:scraper"}
+{"id": "i10", "text": "污泥脱水机压不出泥", "expect": "category:dewatering"}
+{"id": "i11", "text": "阀门关不严", "expect": "type:gate-valve"}
+{"id": "i12", "text": "不知道是什么东西，就在池子边嗡嗡响", "expect": "unknown"}
+{"id": "i13", "text": "加药间的隔膜泵不打药", "expect": "type:dosing-pump"}
+{"id": "i14", "text": "Sulzer 和 DESMI 哪个好", "expect": "lines:desmi-xp,sulzer-j"}
+{"id": "i15", "text": "格栅机卡了，泵也不转了", "expect": "multi:category:pump,type:bar-screen"}
+{"id": "i16", "text": "南京兰江泵业回转式格栅清污机过载报警", "expect": "line:lanjiang-rotary-screen"}
+{"id": "i17", "text": "回转式格栅除污机链条跑偏", "expect": "line:lanjiang-rotary-screen"}
+{"id": "i18", "text": "切割潜污泵不转", "expect": "type:submersible-cutting-pump"}
+{"id": "i19", "text": "上海连成 WQX 不能起动", "expect": "line:liancheng-wqx"}
+{"id": "i20", "text": "格兰富 SL1 潜污泵电机不启动", "expect": "line:grundfos-sl"}
+{"id": "i21", "text": "格兰富 SLV 泵功耗大", "expect": "line:grundfos-sl"}
+{"id": "i22", "text": "KSB Amarex N 潜污泵不转", "expect": "line:ksb-amarex"}
+{"id": "i23", "text": "Xylem Flygt N 系列潜污泵", "expect": "line:flygt-n"}
+{"id": "i24", "text": "Flygt 3102 潜污泵不启动", "expect": "line:flygt-3102"}
+{"id": "i25", "text": "飞力 N 3153 潜污泵不出水", "expect": "line:flygt-3153"}
+{"id": "i26", "text": "Flygt 3127 潜污泵不启动", "expect": "line:flygt-3127"}
+{"id": "i27", "text": "飞力 3127 电机保护跳闸", "expect": "line:flygt-3127"}
+{"id": "i28", "text": "Flygt 3085 潜污泵不启动", "expect": "line:flygt-3085"}
+{"id": "i29", "text": "飞力 3085 电机保护跳闸", "expect": "line:flygt-3085"}
+{"id": "i30", "text": "华东风机 HDSR 罗茨鼓风机不转", "expect": "line:huadong-hdsr"}
+{"id": "i31", "text": "HDSR-125 罗茨风机风量不足", "expect": "line:huadong-hdsr"}
+{"id": "i32", "text": "罗茨鼓风机不转", "expect": "type:roots-blower"}
+{"id": "i33", "text": "Flygt 3153 不启动", "expect": "line:flygt-3153"}
+{"id": "i34", "text": "飞力 3153 电机保护跳闸", "expect": "line:flygt-3153"}
+{"id": "i35", "text": "3153 切割泵流量不足", "expect": "line:flygt-3153"}
+{"id": "i36", "text": "3153 泵不转", "expect": "line:flygt-3153"}
+{"id": "i37", "text": "百事德 BKW 罗茨鼓风机不转", "expect": "line:baishide-bkw"}
+{"id": "i38", "text": "BKW 型三叶罗茨风机风量不足", "expect": "line:baishide-bkw"}
+{"id": "i39", "text": "百事德 BKW 风机振动大", "expect": "line:baishide-bkw"}
+{"id": "i40", "text": "BKW 罗茨鼓风机漏油", "expect": "line:baishide-bkw"}
+{"id": "i41", "text": "百事德 BK 型罗茨风机", "expect": "line:baishide-bk"}
+{"id": "i42", "text": "锦工 JGR 三叶罗茨鼓风机", "expect": "line:jingong-jgr"}
+{"id": "i43", "text": "JGR 罗茨鼓风机不转", "expect": "line:jingong-jgr"}
+{"id": "i44", "text": "章丘锦工罗茨风机风量小", "expect": "line:jingong-jgr"}
+{"id": "i45", "text": "山东锦工 JGR 电机过热", "expect": "line:jingong-jgr"}
+{"id": "i46", "text": "锦工风机超压", "expect": "line:jingong-jgr"}
 {"id": "i47", "text": "章丘丰源罗茨鼓风机", "expect": "line:fengyuan-fsr"}
 {"id": "i48", "text": "丰源 FSR 罗茨风机", "expect": "line:fengyuan-fsr"}
 {"id": "i49", "text": "山东丰源罗茨风机", "expect": "line:fengyuan-fsr"}
@@ -54,3 +54,8 @@
 {"id": "i54", "text": "凯士比切割泵", "expect": "line:ksb-amarex-ns"}
 {"id": "i55", "text": "KSB 切割泵", "expect": "line:ksb-amarex-ns"}
 {"id": "i56", "text": "KSB Amarex N 潜污泵", "expect": "line:ksb-amarex"}
+{"id": "i57", "text": "Flygt 3069 潜污泵", "expect": "line:flygt-3069"}
+{"id": "i58", "text": "飞力 3069", "expect": "line:flygt-3069"}
+{"id": "i59", "text": "Xylem N 3069", "expect": "line:flygt-3069"}
+{"id": "i60", "text": "3069 潜污泵", "expect": "line:flygt-3069"}
+{"id": "i61", "text": "N 3069 系列潜污泵", "expect": "line:flygt-3069"}
