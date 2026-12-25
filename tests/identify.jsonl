@@ -64,7 +64,7 @@
 {"id": "i64", "text": "3171 泵跳闸", "expect": "line:flygt-3171"}
 {"id": "i65", "text": "N 3171 系列潜污泵", "expect": "line:flygt-3171"}
 {"id": "i66", "text": "3171.181 潜污泵", "expect": "line:flygt-3171"}
-{"id": "i67", "text": "Flygt N 系列 3306", "expect": "line:flygt-n"}
+{"id": "i67", "text": "Flygt N3306", "expect": "line:flygt-3306"}
 {"id": "i68", "text": "Flygt 3202 潜污泵", "expect": "line:flygt-3202"}
 {"id": "i69", "text": "飞力 N3202", "expect": "line:flygt-3202"}
 {"id": "i70", "text": "3202 泵跳闸", "expect": "line:flygt-3202"}
@@ -113,3 +113,9 @@
 {"id": "i113", "text": "N 3231 系列潜污泵", "expect": "line:flygt-3231"}
 {"id": "i114", "text": "3231 系列潜污泵", "expect": "line:flygt-3231"}
 {"id": "i115", "text": "Xylem NP3231 潜污泵", "expect": "line:flygt-3231"}
+{"id": "i116", "text": "Flygt 3306 潜污泵", "expect": "line:flygt-3306"}
+{"id": "i117", "text": "飞力 N3306", "expect": "line:flygt-3306"}
+{"id": "i118", "text": "3306 泵跳闸", "expect": "line:flygt-3306"}
+{"id": "i119", "text": "N 3306 系列潜污泵", "expect": "line:flygt-3306"}
+{"id": "i120", "text": "3306 系列潜污泵", "expect": "line:flygt-3306"}
+{"id": "i121", "text": "Xylem NP3306 潜污泵", "expect": "line:flygt-3306"}
