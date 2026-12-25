@@ -106,3 +106,10 @@
 {"id": "c105", "kind": "diagnose", "text": "Flygt 3069 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3069-rapid-cycle"}
 {"id": "c106", "kind": "diagnose", "text": "Flygt 3069 潜污泵电机保护跳闸", "expect": "pump-flygt-3069-trip"}
 {"id": "c107", "kind": "diagnose", "text": "Flygt 3069 潜污泵不出水", "expect": "pump-flygt-3069-low-flow"}
+
+{"id": "c108", "kind": "diagnose", "text": "Flygt 3171 潜污泵不能启动，控制柜有报警", "expect": "pump-flygt-3171-no-start"}
+{"id": "c109", "kind": "diagnose", "text": "Flygt 3171 潜污泵液位到了还不停机", "expect": "pump-flygt-3171-wont-stop"}
+{"id": "c110", "kind": "diagnose", "text": "Flygt 3171 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3171-rapid-cycle"}
+{"id": "c111", "kind": "diagnose", "text": "Flygt 3171 潜污泵电机保护跳闸", "expect": "pump-flygt-3171-trip"}
+{"id": "c112", "kind": "diagnose", "text": "Flygt 3171 潜污泵不出水", "expect": "pump-flygt-3171-low-flow"}
+{"id": "c113", "kind": "diagnose", "text": "飞力 N3171 电机保护跳闸", "expect": "pump-flygt-3171-trip"}

@@ -140,12 +140,26 @@ categories:
               - pump-flygt-3069-rapid-cycle
               - pump-flygt-3069-trip
               - pump-flygt-3069-low-flow
+          - id: flygt-3171
+            brand: Xylem Flygt（飞力）
+            series: 3171 系列
+            models: ["Flygt 3171 系列（手册 90049305_1.0；覆盖 3171.091/.095/.181/.185/.350/.360/.390/.660/.670/.800/.810/.820/.830/.840/.860，具体型号按铭牌）"]
+            status: active
+            manual: flygt-3171
+            aliases: [Flygt 3171, 飞力 3171, Xylem 3171, N 3171, 3171]
+            note: 手册 90049305_1.0（西班牙文）覆盖 Flygt 3171 共 15 个型号：3171.350/.390 为 Hidráulico F Desmenuzador（Hard-Iron，切碎式液压）、3171.360/.840 为 Hidráulico F Abono、其余 11 个为 Hidráulico N；手册原文未出现 “Chopper” 一词，未把 .350/.390 单列切割型，现场遇这两个型号按铭牌另行核对；其他 Flygt 系列未在本条目覆盖
+            entries:
+              - pump-flygt-3171-no-start
+              - pump-flygt-3171-wont-stop
+              - pump-flygt-3171-rapid-cycle
+              - pump-flygt-3171-trip
+              - pump-flygt-3171-low-flow
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）
-            models: ["N 系列其他型号（3171 / 3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
+            models: ["N 系列其他型号（3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
             status: planned
-            aliases: [N 系列, N 3171, 3171, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
+            aliases: [N 系列, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
             note: 目前已收录 Flygt 3102 / 3127 / 3085 / 3069（line flygt-3102 / flygt-3127 / flygt-3085 / flygt-3069）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵

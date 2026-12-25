@@ -59,3 +59,9 @@
 {"id": "i59", "text": "Xylem N 3069", "expect": "line:flygt-3069"}
 {"id": "i60", "text": "3069 潜污泵", "expect": "line:flygt-3069"}
 {"id": "i61", "text": "N 3069 系列潜污泵", "expect": "line:flygt-3069"}
+{"id": "i62", "text": "Flygt 3171 潜污泵", "expect": "line:flygt-3171"}
+{"id": "i63", "text": "飞力 N3171", "expect": "line:flygt-3171"}
+{"id": "i64", "text": "3171 泵跳闸", "expect": "line:flygt-3171"}
+{"id": "i65", "text": "N 3171 系列潜污泵", "expect": "line:flygt-3171"}
+{"id": "i66", "text": "3171.181 潜污泵", "expect": "line:flygt-3171"}
+{"id": "i67", "text": "Flygt N 系列 3202", "expect": "line:flygt-n"}
