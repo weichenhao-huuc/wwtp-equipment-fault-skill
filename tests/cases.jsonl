@@ -100,13 +100,11 @@
 {"id": "c100", "kind": "diagnose", "text": "凯士比 Amarex N S 32-160 电流过大", "expect": "pump-ksb-amarex-ns-overcurrent"}
 {"id": "c101", "kind": "diagnose", "text": "KSB 切割泵扬程偏低", "expect": "pump-ksb-amarex-ns-low-head"}
 {"id": "c102", "kind": "diagnose", "text": "Amarex N S 32-160 切割泵振动大", "expect": "pump-ksb-amarex-ns-vibration-noise"}
-
 {"id": "c103", "kind": "diagnose", "text": "Flygt 3069 潜污泵不能启动，控制柜有报警", "expect": "pump-flygt-3069-no-start"}
 {"id": "c104", "kind": "diagnose", "text": "Flygt 3069 潜污泵液位到了还不停机", "expect": "pump-flygt-3069-wont-stop"}
 {"id": "c105", "kind": "diagnose", "text": "Flygt 3069 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3069-rapid-cycle"}
 {"id": "c106", "kind": "diagnose", "text": "Flygt 3069 潜污泵电机保护跳闸", "expect": "pump-flygt-3069-trip"}
 {"id": "c107", "kind": "diagnose", "text": "Flygt 3069 潜污泵不出水", "expect": "pump-flygt-3069-low-flow"}
-
 {"id": "c108", "kind": "diagnose", "text": "Flygt 3171 潜污泵不能启动，控制柜有报警", "expect": "pump-flygt-3171-no-start"}
 {"id": "c109", "kind": "diagnose", "text": "Flygt 3171 潜污泵液位到了还不停机", "expect": "pump-flygt-3171-wont-stop"}
 {"id": "c110", "kind": "diagnose", "text": "Flygt 3171 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3171-rapid-cycle"}
@@ -224,3 +222,15 @@
 {"id": "c222", "kind": "diagnose", "text": "KRT 潜污泵扬程不够", "expect": "pump-ksb-amarex-krt-low-head"}
 {"id": "c223", "kind": "diagnose", "text": "KSB Amarex KRT 噪声大", "expect": "pump-ksb-amarex-krt-noise"}
 {"id": "c224", "kind": "diagnose", "text": "Amarex KRT 振动大运行不平稳", "expect": "pump-ksb-amarex-krt-noise"}
+{"id": "c225", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 水泵不启动", "expect": "pump-wilo-rexa-pro-s03-no-start"}
+{"id": "c226", "kind": "diagnose", "text": "威乐 S03 切割泵不启动", "expect": "pump-wilo-rexa-pro-s03-no-start"}
+{"id": "c227", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 启动后很快就触发电机保护", "expect": "pump-wilo-rexa-pro-s03-trip"}
+{"id": "c228", "kind": "diagnose", "text": "威乐 S03 启动跳闸", "expect": "pump-wilo-rexa-pro-s03-trip"}
+{"id": "c229", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 运行无流量", "expect": "pump-wilo-rexa-pro-s03-no-flow"}
+{"id": "c230", "kind": "diagnose", "text": "威乐 S03 不出水", "expect": "pump-wilo-rexa-pro-s03-no-flow"}
+{"id": "c231", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 达不到工况点", "expect": "pump-wilo-rexa-pro-s03-low-performance"}
+{"id": "c232", "kind": "diagnose", "text": "威乐 S03 流量不足", "expect": "pump-wilo-rexa-pro-s03-low-performance"}
+{"id": "c233", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 噪声大", "expect": "pump-wilo-rexa-pro-s03-noise"}
+{"id": "c234", "kind": "diagnose", "text": "威乐 Rexa PRO-S03 噪声大", "expect": "pump-wilo-rexa-pro-s03-noise"}
+{"id": "c235", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 密封室监控报警", "expect": "pump-wilo-rexa-pro-s03-seal-chamber"}
+{"id": "c236", "kind": "diagnose", "text": "威乐 Rexa PRO-S03 湿度电极报警", "expect": "pump-wilo-rexa-pro-s03-seal-chamber"}

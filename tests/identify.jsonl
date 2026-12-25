@@ -157,7 +157,7 @@
 {"id": "i157", "text": "Rexa PRO-S04", "expect": "line:wilo-rexa-pro-s04"}
 {"id": "i158", "text": "Wilo Rexa PRO-S04 切碎泵", "expect": "line:wilo-rexa-pro-s04"}
 {"id": "i159", "text": "威乐 S04", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i160", "text": "Wilo-Rexa PRO-S03", "expect": "unknown"}
+{"id": "i160", "text": "Wilo-Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}
 {"id": "i161", "text": "Wilo-Rexa PRO-S04 切割型潜水排污泵", "expect": "line:wilo-rexa-pro-s04"}
 {"id": "i162", "text": "格兰富 SE/SL 9-30 kW 潜污泵", "expect": "line:grundfos-se-sl"}
 {"id": "i163", "text": "SE and SL 9-30 kW", "expect": "line:grundfos-se-sl"}
@@ -179,3 +179,13 @@
 {"id": "i179", "text": "KSB KRTK", "expect": "line:ksb-amarex-krt"}
 {"id": "i180", "text": "Amarex KRT S 型切割叶轮", "expect": "line:ksb-amarex-krt"}
 {"id": "i181", "text": "凯士比 Amarex KRT 流量不足", "expect": "line:ksb-amarex-krt"}
+{"id": "i182", "text": "威乐 Rexa PRO-S03 潜水泵", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i183", "text": "Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i184", "text": "威乐 S03 切割泵", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i185", "text": "PRO-S03 潜污泵", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i186", "text": "Wilo S03 不出水", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i187", "text": "Wilo-Rexa PRO-S04 潜污泵", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i188", "text": "S03 切割泵", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i189", "text": "Rexa PRO S03", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i190", "text": "威乐 Rexa PRO-S03 密封室报警", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i191", "text": "Rexa PRO-S03 水泵不启动", "expect": "line:wilo-rexa-pro-s03"}

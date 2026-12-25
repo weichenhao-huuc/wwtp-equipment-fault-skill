@@ -1,0 +1,266 @@
+# 现象：水泵启动，但是达不到工况点（第 10 章第 4 组，原表 p27）
+# 知识源：WILO SE《Wilo-Rexa PRO-S03 安装及操作说明》中文版 6092606 Ed.02/2026-05（references/manuals/wilo-rexa-pro-s03.md，中文原文；仅收 Rexa PRO-S03 切割型，DN 32/40，1~ .../M 与 3~ .../T）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-wilo-rexa-pro-s03-low-performance
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: Wilo（威乐）
+  series: Rexa PRO-S03
+  models:
+  - Wilo-Rexa PRO-S03 系列（DN 32、DN 40 径向切刀完全潜水式切碎机潜水泵，5.1 型号段 1~ Rexa PRO-S03 .../M .../O、3~ Rexa PRO-S03 .../T .../O；具体型号、功率、电压、频率按铭牌；不含 Rexa PRO-S04、Rexa PRO-S02、Rexa FIT、Rexa MINI）
+title: 水泵启动但达不到工况点
+phenomenon:
+- Wilo-Rexa PRO-S03 达不到工况点
+- Wilo-Rexa PRO-S03 流量不足
+- Wilo-Rexa PRO-S03 流量低
+- Wilo-Rexa PRO-S03 扬程低
+- Wilo-Rexa PRO-S03 性能不足
+- 威乐 Rexa PRO-S03 达不到工况点
+- 威乐 Rexa PRO-S03 流量不足
+- 威乐 Rexa PRO-S03 扬程低
+- Rexa PRO-S03 达不到工况点
+- Rexa PRO-S03 流量不足
+- Rexa PRO-S03 流量低
+- Rexa PRO-S03 扬程低
+- S03 切割泵流量不足
+- 威乐 S03 流量不足
+triage:
+- id: q1
+  ask: 断电挂牌后检查泵入口：是不是被杂物堵塞？
+  why: 第 10 章第 4 组第 1 条（10-r16）列入口堵塞，排除方法为检查入口、清除堵塞
+  options:
+  - key: a
+    text: 是，入口堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 检查出口侧：滑阀是不是关闭着（或未完全打开）？
+  why: 第 10 章第 4 组第 2 条（10-r17）列出口侧滑阀关闭，排除方法为完全打开所有截止阀
+  options:
+  - key: a
+    text: 是，出口侧滑阀关闭
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 断电挂牌后检查水力部件（叶轮/切碎机）：是不是被杂物堵塞？
+  why: 第 10 章第 4 组第 3 条（10-r18）列水力部件堵塞，排除方法为清洁水力部件
+  options:
+  - key: a
+    text: 是，水力部件堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 请专业电工核对旋转方向：旋转磁场是不是错误（手册要求顺时针旋转磁场）？
+  why: 第 10 章第 4 组第 4 条（10-r19）列旋转方向错误，排除方法为安排专业电工修正接线
+  options:
+  - key: a
+    text: 是，旋转方向错误
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: 检查出口管道：管道系统中是不是形成了气垫（高点积气）？
+  why: 第 10 章第 4 组第 5 条（10-r20）列管道系统中形成气垫，排除方法为排气；频繁形成气垫时寻找进气口、必要时装排气装置
+  options:
+  - key: a
+    text: 是，管道形成气垫
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: 检查出口侧：水泵输送背压是不是过高（出口截止阀未完全打开/管路阻力过大）？
+  why: 第 10 章第 4 组第 6 条（10-r21）列水泵输送背压过高，排除方法为完全打开出口侧所有截止阀
+  options:
+  - key: a
+    text: 是，输送背压过高
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 未发现
+    then: q7
+- id: q7
+  ask: 断电挂牌后检查叶轮、吸水口、水泵壳体：水力部件是不是出现磨损迹象？
+  why: 第 10 章第 4 组第 7 条（10-r22）列水力部件出现磨损迹象，排除方法为检查部件并联系客户服务部更换
+  options:
+  - key: a
+    text: 是，水力部件有磨损迹象
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 未发现
+    then: q8
+- id: q8
+  ask: 检查出口侧：管道系统或压力软管是不是堵塞？
+  why: 第 10 章第 4 组第 8 条（10-r23）列出口侧管道系统或压力软管堵塞，排除方法为消除堵塞、必要时更换损坏部件
+  options:
+  - key: a
+    text: 是，出口管道/压力软管堵塞
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 未发现
+    then: q9
+- id: q9
+  ask: 观察输送介质：流体是不是生成大量气体（大量产气、起泡或吸气）？
+  why: 第 10 章第 4 组第 9 条（10-r24）列流体生成大量气体，排除方法为联系客户服务部
+  options:
+  - key: a
+    text: 是，流体生成大量气体
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 未发现
+    then: q10
+- id: q10
+  ask: 请专业电工查接线：接线是不是只有两相（缺相）？
+  why: 第 10 章第 4 组第 10 条（10-r25）列接线只有两相，排除方法为安排专业电工检查接线并修正
+  options:
+  - key: a
+    text: 是，接线只有两相
+    conclude:
+    - c10
+  - key: b
+    text: 否 / 未发现
+    then: q11
+- id: q11
+  ask: 观察运行中液位：液位是不是剧烈降低（泵吸空/供液不足）？
+  why: 第 10 章第 4 组第 11 条（10-r26）列运行期间液位剧烈降低，排除方法为检查系统供应/容量、检查并调整液位控制装置切换点
+  options:
+  - key: a
+    text: 是，运行期间液位剧烈降低
+    conclude:
+    - c11
+  - key: b
+    text: 否 / 未发现
+    other: 第 10 章第 4 组“水泵启动，但是达不到工况点”的 11 条原因（入口堵塞、出口侧滑阀关闭、水力部件堵塞、旋转方向错误、管道气垫、背压过高、水力部件磨损、出口管道/压力软管堵塞、流体生成大量气体、接线只有两相、运行中液位剧烈降低）均已排除，联系 Wilo 客户服务部。
+causes:
+- id: c1
+  cause: 入口堵塞。
+  prior: high
+  confirm: 断电挂牌后检查入口是否被杂物堵住、进水通道是否畅通
+  fix: 检查入口，清除堵塞。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第1条（10-r16）
+    quote: 入口堵塞。
+- id: c2
+  cause: 出口侧滑阀关闭。
+  prior: medium
+  confirm: 检查出口侧滑阀/截止阀是否处于关闭或未完全打开状态
+  fix: 完全打开所有截止阀。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第2条（10-r17）
+    quote: 出口侧滑阀关闭。
+- id: c3
+  cause: 水力部件堵塞。
+  prior: high
+  confirm: 断电挂牌后检查水力部件/叶轮/切碎机是否被杂物堵塞，盘动是否卡滞
+  fix: 清洁水力部件。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第3条（10-r18）
+    quote: 水力部件堵塞。
+- id: c4
+  cause: 旋转方向错误。
+  prior: high
+  confirm: 请专业电工核对电源连接处旋转磁场是否为顺时针；错误时按手册调换两根相线/绕组连接
+  fix: 安排专业电工修正接线。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第4条（10-r19）
+    quote: 旋转方向错误。
+- id: c5
+  cause: 管道系统中形成气垫。
+  prior: medium
+  confirm: 检查出口管道是否存在气垫（高点积气、排气后流量恢复）
+  fix: 为管道系统排气；频繁形成气垫：寻找进气口，避免进气，必要时在指定位置安装排气装置。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第5条（10-r20）
+    quote: 管道系统中形成气垫。
+- id: c6
+  cause: 水泵输送背压过高。
+  prior: medium
+  confirm: 检查出口侧全部截止阀是否完全打开，核对管路背压是否过高
+  fix: 完全打开出口侧的所有截止阀。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第6条（10-r21）
+    quote: 水泵输送背压过高。
+- id: c7
+  cause: 水力部件出现磨损迹象。
+  prior: medium
+  confirm: 断电挂牌后检查叶轮、吸水口、水泵壳体等水力部件是否有磨损迹象
+  fix: 检查部件（叶轮、吸水口、水泵壳体）并联系客户服务部进行更换。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第7条（10-r22）
+    quote: 水力部件出现磨损迹象。
+- id: c8
+  cause: 出口侧管道系统或压力软管堵塞。
+  prior: medium
+  confirm: 检查出口侧管道/压力软管是否堵塞（管路是否畅通、有无异物）
+  fix: 消除堵塞，必要时更换损坏的部件。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第8条（10-r23）
+    quote: 出口侧管道系统或压力软管堵塞。
+- id: c9
+  cause: 流体生成大量气体。
+  prior: low
+  confirm: 观察介质：是否大量产气、起泡或夹带气体（进水口吸气、曝气等）
+  fix: 联系客户服务部。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第9条（10-r24）
+    quote: 流体生成大量气体。
+- id: c10
+  cause: 接线只有两相（缺相）。
+  prior: medium
+  confirm: 请专业电工查接线和熔断器，确认三相是否缺一相
+  fix: 安排专业电工检查接线并进行修正。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第10条（10-r25）
+    quote: 接线只有两相。
+- id: c11
+  cause: 运行期间，液位剧烈降低。
+  prior: medium
+  confirm: 观察运行中集水池液位是否剧烈下降/泵吸空，核对系统供应量与液位控制切换点
+  fix: 检查系统供应/容量；检查液位控制装置的切换点，必要时进行调整。
+  sources:
+  - type: manual
+    doc: wilo-rexa-pro-s03
+    section: 10 故障、原因和排除方法 第4组第11条（10-r26）
+    quote: 运行期间，液位剧烈降低。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查入口、水力部件或切碎机时，只走吊环/吊链，不能拉电缆

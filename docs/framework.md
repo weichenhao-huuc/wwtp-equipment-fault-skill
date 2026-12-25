@@ -16,7 +16,7 @@
 references/catalog.yaml
   category（大类：泵类 / 格栅 / 鼓风曝气 / 排泥刮泥 / 污泥脱水 / 加药搅拌 / 输送 / 阀门闸门）
     └ type（子类：潜水排污泵 / 切割型潜污泵 / 罗茨鼓风机 / 板框压滤机 …）
-         └ line（品牌系列：Sulzer J / DESMI XP / 格兰富 SL1 / SLV / 格兰富 SE / SL 9–30 kW / KSB Amarex N / KSB Amarex KRT / KSB Amarex N S 32-160 / Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3312 / 3315 / 3356 / 3400 / 3531 / Xylem Flygt 3153 / 南京兰江泵业回转式格栅清污机 / 连成 WQX / 南方泵业 WQ / WQF / WQ(JY) / WQ-QG / 上海连成 WQ(II) / Wilo-Rexa PRO-S04（切割型）/ 山东华东风机 HDSR 罗茨鼓风机 / 百事德 BKW 罗茨鼓风机 …）
+         └ line（品牌系列：Sulzer J / DESMI XP / 格兰富 SL1 / SLV / 格兰富 SE / SL 9–30 kW / KSB Amarex N / KSB Amarex KRT / KSB Amarex N S 32-160 / Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3312 / 3315 / 3356 / 3400 / 3531 / Xylem Flygt 3153 / 南京兰江泵业回转式格栅清污机 / 连成 WQX / 南方泵业 WQ / WQF / WQ(JY) / WQ-QG / 上海连成 WQ(II) / Wilo-Rexa PRO-S04（切割型）/ Wilo-Rexa PRO-S03（切割型）/ 山东华东风机 HDSR 罗茨鼓风机 / 百事德 BKW 罗茨鼓风机 …）
               └ entries（故障条目：references/faults/<id>.yaml）
 ```
 
@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（181 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德/锦工/丰源/连成/Wilo 系列） |
-| `tests/cases.jsonl` | 检索分类测试（224 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/连成 WQX/兰江格栅/华东风机 HDSR/百事德 BKW/锦工 JGR/丰源 FSR 正例、6 条歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（1110 条：Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22 + 格兰富 SL1/SLV 34 + 格兰富 SE/SL 9–30 kW 37 + KSB Amarex N 40 + KSB Amarex N S 32-160 33 + KSB Amarex KRT 46 + Flygt 3102 28 + Flygt 3127 28 + Flygt 3085 28 + Flygt 3069 28 + Flygt 3171 34 + Flygt 3202 34 + Flygt 3301 34 + Flygt 3312 34 + Flygt 3315 34 + Flygt 3356 34 + Flygt 3400 34 + Flygt 3531 34 + Flygt 3231 34 + Flygt 3306 34 + ABS XFP PE1–PE3 16 + EBARA DKEU / DKEXU 34 + 南方泵业 WQ 30 + 上海连成 WQ(II) 22 + Wilo-Rexa PRO-S04 44 + Flygt 3153 28 + 华东风机 HDSR 57 + 百事德 BKW 33 + 锦工 JGR 56 + 丰源 FSR 42） |
+| `tests/identify.jsonl` | 设备定位测试（191 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德/锦工/丰源/连成/Wilo 系列） |
+| `tests/cases.jsonl` | 检索分类测试（236 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/Wilo-Rexa PRO-S03/连成 WQX/兰江格栅/华东风机 HDSR/百事德 BKW/锦工 JGR/丰源 FSR 正例、6 条歧义、超范围、模糊） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（1154 条：Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22 + 格兰富 SL1/SLV 34 + 格兰富 SE/SL 9–30 kW 37 + KSB Amarex N 40 + KSB Amarex N S 32-160 33 + KSB Amarex KRT 46 + Flygt 3102 28 + Flygt 3127 28 + Flygt 3085 28 + Flygt 3069 28 + Flygt 3171 34 + Flygt 3202 34 + Flygt 3301 34 + Flygt 3312 34 + Flygt 3315 34 + Flygt 3356 34 + Flygt 3400 34 + Flygt 3531 34 + Flygt 3231 34 + Flygt 3306 34 + ABS XFP PE1–PE3 16 + EBARA DKEU / DKEXU 34 + 南方泵业 WQ 30 + 上海连成 WQ(II) 22 + Wilo-Rexa PRO-S04 44 + Wilo-Rexa PRO-S03 44 + Flygt 3153 28 + 华东风机 HDSR 57 + 百事德 BKW 33 + 锦工 JGR 56 + 丰源 FSR 42） |
 
-`python scripts/eval.py` 现在跑三块：检索分类 224 + 设备定位 181 + 追问树 1110 = 1515 项。
+`python scripts/eval.py` 现在跑三块：检索分类 236 + 设备定位 191 + 追问树 1154 = 1581 项。
 
 ## 以后怎么加新设备/新案例
 
@@ -95,6 +95,6 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 ## 有意的取舍
 
 - **纯关键词、零模型**：resolve/lookup 都是 Python 规则，不需要密钥，宿主 Agent 只做“把结果转成自然语言”；误判时宁可回 unknown / ambiguous 让人补信息，不硬猜。
-- **planned 不占位条目**：其他品牌泵、离心鼓风机、转鼓格栅等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格兰富 SL1/SLV、格兰富 SE / SL 9–30 kW、KSB Amarex N、KSB Amarex KRT、KSB Amarex N S 32-160、Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531、ABS XFP PE1–PE3、EBARA DKEU / DKEXU、南方泵业 WQ / WQF / WQ(JY) / WQ-QG、上海连成 WQ(II)、Wilo-Rexa PRO-S04（切割型）、Flygt 3153、格栅 `bar-screen`、华东风机 HDSR、百事德 BKW、章丘锦工 JGR、丰源 FSR 已按这个流程从 planned 转为 active；Flygt N 其他未单列型号、百事德 BK 型目前仍是 planned）。
+- **planned 不占位条目**：其他品牌泵、离心鼓风机、转鼓格栅等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格兰富 SL1/SLV、格兰富 SE / SL 9–30 kW、KSB Amarex N、KSB Amarex KRT、KSB Amarex N S 32-160、Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531、ABS XFP PE1–PE3、EBARA DKEU / DKEXU、南方泵业 WQ / WQF / WQ(JY) / WQ-QG、上海连成 WQ(II)、Wilo-Rexa PRO-S04（切割型）、Wilo-Rexa PRO-S03（切割型）、Flygt 3153、格栅 `bar-screen`、华东风机 HDSR、百事德 BKW、章丘锦工 JGR、丰源 FSR 已按这个流程从 planned 转为 active；Flygt N 其他未单列型号、百事德 BK 型目前仍是 planned）。
 - **目录别称唯一**：同一个别称不能挂在两个子类下（validate 会报），避免定位时互相抢；真要兼容多叫法就都写进同一个子类的 aka。
 - **目录不是知识**：traits 只用于“认设备”，排故原因/处置/阈值一律只能来自对应 line 的手册摘录或案例。`resolve` 的输出不构成排故结论。

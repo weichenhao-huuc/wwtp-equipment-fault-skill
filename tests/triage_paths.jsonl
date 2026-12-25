@@ -1110,3 +1110,47 @@
 {"id": "t1108", "fault": "pump-ksb-amarex-krt-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c8"}
 {"id": "t1109", "fault": "pump-ksb-amarex-krt-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c4"}
 {"id": "t1110", "fault": "pump-ksb-amarex-krt-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1111", "fault": "pump-wilo-rexa-pro-s03-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1112", "fault": "pump-wilo-rexa-pro-s03-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1113", "fault": "pump-wilo-rexa-pro-s03-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1114", "fault": "pump-wilo-rexa-pro-s03-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1115", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1116", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1117", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1118", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1119", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1120", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1121", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1122", "fault": "pump-wilo-rexa-pro-s03-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1123", "fault": "pump-wilo-rexa-pro-s03-no-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1124", "fault": "pump-wilo-rexa-pro-s03-no-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1125", "fault": "pump-wilo-rexa-pro-s03-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1126", "fault": "pump-wilo-rexa-pro-s03-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1127", "fault": "pump-wilo-rexa-pro-s03-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1128", "fault": "pump-wilo-rexa-pro-s03-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1129", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1130", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1131", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1132", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1133", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1134", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1135", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1136", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1137", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1138", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1139", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t1140", "fault": "pump-wilo-rexa-pro-s03-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b"}, "expect": "other"}
+{"id": "t1141", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1142", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1143", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1144", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1145", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1146", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1147", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1148", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1149", "fault": "pump-wilo-rexa-pro-s03-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1150", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1151", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1152", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1153", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1154", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
