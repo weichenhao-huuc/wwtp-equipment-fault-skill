@@ -1,0 +1,204 @@
+# 现象：泵输送水量太小或不出水（第 7 章 The pump delivers too little or no water；手册未印节号，按第 7 章内顺序编为 7.5）
+# 知识源：Flygt 3202 Installation, Operation, and Maintenance Manual 894445_22.0 第 7.5 节（references/manuals/flygt-3202.md，英文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3202-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3202 系列
+  models: ["Flygt 3202 系列（手册 894445_22.0；覆盖 3202.090/.095/.180/.185/.350/.390/.660/.670/.800/.810/.820/.830/.840/.850/.860/.870，具体型号按铭牌）"]
+title: 泵输送水量太小或不出水
+phenomenon:
+  - Flygt 3202 出水量少
+  - Flygt 3202 不出水
+  - 飞力 3202 流量不足
+  - 3202 泵流量小
+  - N 3202 抽水量少
+  - 泵输送流量太小
+  - 泵不出水
+  - 泵抽水量少
+  - 潜污泵出水量少
+triage:
+  - id: q1
+    ask: 现场点动试泵看叶轮转向：叶轮是不是转反了（与正常转向相反）？
+    why: 第 7.5 节第一条原因是叶轮转向错误，点动观察转向即可判断
+    options:
+      - key: a
+        text: 转反了
+        conclude: [c1]
+      - key: b
+        text: 转向正常
+        then: q2
+      - key: c
+        text: 看不清转向
+        then: q2
+  - id: q2
+    ask: 看进出口阀门：有没有阀门位置不对、没打开或装反？
+    why: 第 7.5 节列了一个或多个阀门处于错误位置
+    options:
+      - key: a
+        text: 有，阀门位置不对、没开或装反
+        conclude: [c2]
+      - key: b
+        text: 没有，阀门位置和方向都正常
+        then: q3
+  - id: q3
+    ask: 断电挂牌后盘叶轮：叶轮能不能轻松转动？
+    why: 第 7.5 节列了用手转动叶轮很困难
+    options:
+      - key: a
+        text: 盘不动或很费力
+        conclude: [c3]
+      - key: b
+        text: 能轻松转动
+        then: q4
+  - id: q4
+    ask: 检查进/出水管路：有没有管道堵塞？
+    why: 第 7.5 节列了管道堵塞
+    options:
+      - key: a
+        text: 有，管道堵塞
+        conclude: [c4]
+      - key: b
+        text: 没有，管道通畅
+        then: q5
+  - id: q5
+    ask: 检查管道和接头：有没有漏液？
+    why: 第 7.5 节列了管道和接头漏液
+    options:
+      - key: a
+        text: 有，管道或接头漏液
+        conclude: [c5]
+      - key: b
+        text: 没有，管道和接头无漏液
+        then: q6
+  - id: q6
+    ask: 检查叶轮、泵体和泵壳：有没有磨损迹象？
+    why: 第 7.5 节列了叶轮、泵和泵壳出现磨损迹象
+    options:
+      - key: a
+        text: 有，叶轮、泵体或泵壳已磨损
+        conclude: [c6]
+      - key: b
+        text: 没有明显磨损
+        then: q7
+  - id: q7
+    ask: 看运行液位：液位是不是太低（低于最低液位或吸入空气）？
+    why: 第 7.5 节列了液位过低
+    options:
+      - key: a
+        text: 是，液位太低或吸入空气
+        conclude: [c7]
+      - key: b
+        text: 不是，运行液位正常
+        other: 第 7.5 节列的七类原因（叶轮转向错误、阀门处于错误位置、叶轮难盘动、管道堵塞、管道和接头漏液、叶轮/泵/泵壳磨损、液位过低）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 叶轮转向错误。
+    prior: high
+    confirm: 点动试泵观察叶轮转向，转向与正常相反
+    fix: 三相泵互换两根相线；单相泵联系当地销售或服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "The impeller rotates in the wrong direction."
+  - id: c2
+    cause: 一个或多个阀门处于错误位置。
+    prior: high
+    confirm: 现场检查阀门开度、安装方向和位置，有阀门未打开或装反
+    fix: 把位置错误的阀门复位，必要时更换阀门；按介质流向检查所有阀门是否安装正确，检查所有阀门是否都能正常开启。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "One or more of the valves are set in the wrong positions."
+  - id: c3
+    cause: 用手转动叶轮很困难。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动或很费力
+    fix: 清理叶轮，清理集水井，检查叶轮是否调整正确。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "The impeller is difficult to rotate by hand."
+      - type: case
+        case_id: "xian-ning-2020"
+        title: "王英水厂污泥池潜水排污泵故障维修"
+        author: "陈诗军"
+        year: 2020
+        venue: "咸宁联合水务有限公司网站"
+        note: "跨品牌现场旁证：咸宁王英水厂污泥池 4 台潜水排污泵（未写品牌型号）中，一台叶轮内部被异物局部堵塞导致抽送量减少；只作“叶轮被杂物局部堵塞→抽送量减少”的旁证，不套用 3202 型号。"
+        quote: "1#排泥池其中一台排污潜水排污泵，疑似叶轮内部局部空间被异物堵塞导致抽送量减少，另一台潜水排污泵疑似叶轮被异物卡死导致不能运转。"
+      - type: case
+        case_id: "huang-gang-2025"
+        title: "污水提升泵站维修简讯"
+        author: "黄明凯"
+        year: 2025
+        venue: "黄冈市自来水有限公司网站"
+        note: "跨品牌现场旁证：黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌型号）电机电流偏高、流量下降，下井检查叶轮堵塞严重、轴承破损；清理叶轮并更换轴承后恢复。只作“叶轮堵塞→流量下降”的旁证，不套用 3202 型号。"
+        quote: "2月27日，遗爱湖污水处理有限公司在对污水提升泵站进行全面巡检时，发现新桥街污水提升泵站1号潜污泵运行状态异常，电机电流偏高且流量明显下降。"
+  - id: c4
+    cause: 管道堵塞。
+    prior: high
+    confirm: 检查进/出水管路发现堵塞或过流不畅
+    fix: 清理管道，保证流量畅通。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "The pipes are obstructed."
+  - id: c5
+    cause: 管道和接头漏液。
+    prior: medium
+    confirm: 检查管道、法兰和接头，发现渗漏
+    fix: 查找泄漏并密封。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "The pipes and joints leak."
+  - id: c6
+    cause: 叶轮、泵和泵壳出现磨损迹象。
+    prior: medium
+    confirm: 拆检或外观检查发现叶轮、泵体、泵壳磨损
+    fix: 更换磨损部件。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "There are signs of wear on the impeller, pump, and casing."
+  - id: c7
+    cause: 液位过低。
+    prior: medium
+    confirm: 运行水位低于最低液位，或泵吸入空气/无法灌泵
+    fix: 检查液位传感器设定是否正确；按安装类型增加引水措施（如底阀）。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.5"
+        quote: "The liquid level is too low."
+      - type: case
+        case_id: "anqing-sludge-pump-2022"
+        title: "迎高温 战酷暑 协力抢修保生产"
+        author: "安庆市城市管理局（供稿人：张道胜）"
+        year: 2022
+        venue: "安庆市城市管理局官网（政府/水务企业新闻）"
+        note: "政府网站水务企业新闻（安庆首创二期项目，2022-07-16 事件，未写泵品牌/型号）；两台剩余污泥泵运行电流异常、出泥量小，排查为污泥泵房液位偏低、进水管夹气导致进水量不足，打开阀门排气后电流和出泥量恢复。原文设备是剩余污泥泵，不是 3202；只作“低液位/进水管夹气→进水量不足、流量低”的跨品牌旁证。"
+        quote: "终于发现污泥泵房液位偏低进水管夹气，导致进水量不足，运行电流达不到正常值。"
+      - type: case
+        case_id: "hu-kai-2025"
+        title: "污水提升装置干转故障及优化"
+        author: "胡凯, 于洋"
+        year: 2025
+        venue: "工业案例库（机械工业信息研究院）"
+        note: "旁证：污水提升装置出现干转故障报警；该案例的诱因是起停频繁、超出选型工况。设备是预制污水提升装置，不是 3202 潜污泵；只作“低液位/干转保护”的旁证，不套用型号。"
+        quote: "通过工程现场污水提升产品故障反馈，客户端的产品出现干转故障报警，经调查分析发现产品使用现场的工况超出当初设计规划，使用时偏离产品许用范围。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 流量明显过低或不出水时，若电流、电压异常或出现异常声响，立即停机检查
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮时，只走吊环/吊链，不能拉电缆

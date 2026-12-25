@@ -154,13 +154,27 @@ categories:
               - pump-flygt-3171-rapid-cycle
               - pump-flygt-3171-trip
               - pump-flygt-3171-low-flow
+          - id: flygt-3202
+            brand: Xylem Flygt（飞力）
+            series: 3202 系列
+            models: ["Flygt 3202 系列（手册 894445_22.0；覆盖 3202.090/.095/.180/.185/.350/.390/.660/.670/.800/.810/.820/.830/.840/.850/.860/.870，具体型号按铭牌）"]
+            status: active
+            manual: flygt-3202
+            aliases: [Flygt 3202, 飞力 3202, Xylem 3202, N 3202, 3202]
+            note: 手册 894445_22.0（英文）覆盖 Flygt 3202 共 16 个型号（IOM 第 46 页）：3202.350/.390 为 F-pump Hard-Iron™ Chopper 切割型（技术规格 883455_6.0），现场按切割型对待；.840/.850 在 IOM 第 46 页出现但技术规格未列，液压/材质未说明；其余为 N 液压。IOM 故障表 N/F 共用，当前未单列切割条目，遇 .350/.390 以铭牌核对为准；第 17 页防爆 8 型号，技术规格 883455_6.0 列 14 型号，差异见 docs/multisource-comparison.md 第 7D 节；其他 Flygt 系列未在本条目覆盖
+            entries:
+              - pump-flygt-3202-no-start
+              - pump-flygt-3202-wont-stop
+              - pump-flygt-3202-rapid-cycle
+              - pump-flygt-3202-trip
+              - pump-flygt-3202-low-flow
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）
-            models: ["N 系列其他型号（3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
+            models: ["N 系列其他型号（3301 / 3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
             status: planned
-            aliases: [N 系列, N 3202, 3202, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
-            note: 目前已收录 Flygt 3102 / 3127 / 3085 / 3069（line flygt-3102 / flygt-3127 / flygt-3085 / flygt-3069）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
+            aliases: [N 系列, N 3301, 3301, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
+            note: 目前已收录 Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202（line flygt-3102 / flygt-3127 / flygt-3085 / flygt-3069 / flygt-3171 / flygt-3202）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: active

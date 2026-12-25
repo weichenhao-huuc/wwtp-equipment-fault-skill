@@ -1,0 +1,82 @@
+# 现象：泵快速循环启停（第 7 章 The pump starts-stops-starts in rapid sequence；手册未印节号，按第 7 章内顺序编为 7.3）
+# 知识源：Flygt 3202 Installation, Operation, and Maintenance Manual 894445_22.0 第 7.3 节（references/manuals/flygt-3202.md，英文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3202-rapid-cycle
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3202 系列
+  models: ["Flygt 3202 系列（手册 894445_22.0；覆盖 3202.090/.095/.180/.185/.350/.390/.660/.670/.800/.810/.820/.830/.840/.850/.860/.870，具体型号按铭牌）"]
+title: 泵快速循环启停
+phenomenon:
+  - Flygt 3202 频繁启停
+  - Flygt 3202 反复启停
+  - 飞力 3202 频繁启动
+  - 3202 泵频繁启动
+  - N 3202 启停频繁
+  - 泵启停频繁
+  - 频繁启停
+  - 启停频繁
+  - 刚停又启动
+  - 反复启停
+  - 泵刚停又启动
+  - 泵抽水一会儿停一会儿开
+  - 泵快速循环启停
+  - 快速循环启停
+triage:
+  - id: q1
+    ask: 停泵后看集水井水位：是不是因为回流，水位很快又涨到启动液位？
+    why: 第 7.3 节第一条原因是回流把集水井重新灌到启动液位，泵因此再次启动
+    options:
+      - key: a
+        text: 是，停泵后水位很快回升到启动液位
+        conclude: [c1]
+      - key: b
+        text: 不是，水位没有明显回流
+        then: q2
+  - id: q2
+    ask: 请电工查接触器自保持回路：接触器接线、线圈电压、停止液位调节器或启动压降有没有导致自保持失灵？
+    why: 第 7.3 节第二条原因是接触器自保持功能失灵
+    options:
+      - key: a
+        text: 有，接触器自保持失灵
+        conclude: [c2]
+      - key: b
+        text: 没有，接触器自保持正常
+        other: 第 7.3 节列的两类原因（回流把集水井重新灌到启动液位、接触器自保持功能失灵）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 因回流把集水井重新灌到启动液位，泵再次启动。
+    prior: high
+    confirm: 停泵后水位很快回升到启动液位；检查启停液位差是否足够、止回阀是否正常、泵到第一个止回阀之间的排出管是否足够短
+    fix: 检查启动液位与停止液位之间的距离是否足够、止回阀是否工作正常、泵与第一个止回阀之间的排出管长度是否足够短。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.3"
+        quote: "The pump starts due to back-flow which fills the sump to the start level again."
+      - type: case
+        case_id: "yibin-check-valve-2015"
+        title: "不畏严寒与污浊 抢修设备保生产"
+        author: "宜宾市清源水务集团（污水泵站管理部/刘丽）"
+        year: 2015
+        venue: "宜宾市清源水务集团官网（水务企业新闻）"
+        note: "水务企业新闻（宜宾南岸 2 号泵站，2015-11-14 事件，未写泵品牌/型号）；2 号泵管道止回阀阀芯脱落、回水严重，1 号泵耦合同时断裂，两台泵均无法正常运行。原文没有直接写“频繁启停”，只作“止回阀失效→回水严重/回流”的跨品牌旁证，不套用 Flygt 型号。"
+        quote: "发现1号泵耦合断裂为三节，2号泵管道止回阀阀芯脱落，回水严重，均无法正常运行。"
+  - id: c2
+    cause: 接触器自保持功能失灵。
+    prior: medium
+    confirm: 接触器自保持回路异常；检查接触器接线、控制回路电压与线圈额定电压、启停液位调节器、启动冲击时的线路电压降
+    fix: 检查接触器接线、控制回路电压与线圈额定电压的关系、启停液位调节器的工作情况、启动冲击时线路电压降是否导致接触器自保持功能失灵。
+    sources:
+      - type: manual
+        doc: flygt-3202
+        section: "7.3"
+        quote: "The self-holding function of the contactor malfunctions."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 频繁启停会造成电流冲击和电机过热；电流、电压异常或异常声响时立即停机检查
+  - clause: "3.2.4"
+    quote: "水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。"
+    note: 频繁启停期间应观察仪表是否稳定、机组有无异常噪声或振动

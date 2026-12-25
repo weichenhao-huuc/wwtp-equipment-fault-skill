@@ -139,7 +139,7 @@
 - 故障表结构：第 7 章 Troubleshooting 分 7.2 泵不启动（4 条）、7.3 使用液位传感器时泵不停止（3 条）、7.4 快速循环启停（2 条）、7.5 运行但电机保护跳闸（7 条）、7.6 输送水量太小或不出水（7 条），共 23 条原因，拆成 5 条条目。
 - 与其他品牌最大的不同：单独列出“使用液位传感器时泵不停止”“快速循环启停”两个液位控制类现象；其他家多数只从泵本体现象切入。条目仍按原表照录，不把这两条硬套到其他品牌。
 - 阈值口径：热触点 125°C；定子绝缘 >5 MΩ（1000 V DC 兆欧表）；最大介质密度 1100 kg/m³；CLS 约 35% 水报警。与 KSB 的 ≥1 MΩ、Sulzer 的 ≥30 MΩ 不同，不能互套。
-- 覆盖范围：Flygt 3102 系列（手册同时覆盖 Adaptive N 与 D/F/M 液压配置，具体型号按铭牌）；Flygt 3153 为切割型，单独建在切割型潜水排污泵下（`flygt-3153`，手册 895519_13.0），不套用本系列；Flygt 3069 已单独收录（`flygt-3069`，手册 885842_25.0）；Flygt 3171 已单独收录（`flygt-3171`，手册 90049305_1.0，西班牙文）；其他 N 系列型号（3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531）未收录，目录保留 `flygt-n`（planned）。
+- 覆盖范围：Flygt 3102 系列（手册同时覆盖 Adaptive N 与 D/F/M 液压配置，具体型号按铭牌）；Flygt 3153 为切割型，单独建在切割型潜水排污泵下（`flygt-3153`，手册 895519_13.0），不套用本系列；Flygt 3069 已单独收录（`flygt-3069`，手册 885842_25.0）；Flygt 3171 已单独收录（`flygt-3171`，手册 90049305_1.0，西班牙文）；Flygt 3202 已单独收录（`flygt-3202`，手册 894445_22.0，英文，详见 7D）；其他 N 系列型号（3301 / 3312 / 3315 / 3356 / 3400 / 3531）未收录，目录保留 `flygt-n`（planned）。
 - 同系列交叉核对：Flygt 3127（90016101_2.0）与 3085（898548_10.0）第 7 章故障表与 3102 同为 5 个现象、23 条原因，逐条文字一致，仅章节号为 7.2–7.6（3127）和 7.1–7.5（3085）；三本手册的定子绝缘阈值同为 >5 MΩ（1000 V DC）、最大密度 1100 kg/m³，但仍按各自型号独立建条目，不互相套用。
 
 ## 7B. Flygt 3069 对照要点
@@ -157,7 +157,16 @@
 - 与 3069/3102 的措辞差异（按语义对照）：7.5 写 “La unidad del motor no recibe tensión plena en las tres fases.”（≈ 3102 的 “is not receiving”，不是 3069 的 “cannot receive”）；“Las corrientes de las fases varían…”（≈ “vary”，不是 3069 的 “change”）；密度过高的处置含 “Cambie el impulsor o”（换叶轮，3069 没有）；7.5/7.6 叶轮修整写 “correctamente ajustado”。3171 条目一律按西班牙文原文收录，不复制其他系列 quote。
 - 版式差异：本版 7.2–7.6 每节把 “Si el problema persiste, contacte con un representante de ventas o de servicio autorizado…” 统一排在表格下方单独一段；较早英文版与 3069/3102 把它写在最后一行原因的处置格里。7.2 第 1 行本版只有 3 条检查项，没有较早英文版 “If the problem still persists: Contact the local Xylem service shop.”。
 - 阈值/传感器口径：热触点 140 °C (285 °F) 断开（与 3069 的 125/140 °C、3102 的 125 °C 不同）；定子绝缘 >5 MΩ（1000 V DC）；最大介质密度 1100 kg/m³；FLS10 浮球开关装在 cámara de inspección（正常约 1200 Ω、报警约 430 Ω）；3.3 节传感器清单未列 CLS（仅 4.7 接线表出现一行），不把 3102 的 CLS 说明套到 3171；密封腔写作 refrigerante（冷却液，6.4 节为 70% 去离子/蒸馏水 + 30% 单丙二醇 DOWCAL 200E），追问不问“油室/油液乳化”。
-- 覆盖范围：Flygt 3171（15 个型号）；其他 N 系列（3202 / 3301 / 3312 / 3315 / 3356 / 3400 / 3531）仍为 `flygt-n` planned。
+- 覆盖范围：Flygt 3171（15 个型号）；其他 N 系列（3301 / 3312 / 3315 / 3356 / 3400 / 3531）仍为 `flygt-n` planned；Flygt 3202 已单独收录，见 7D。
+
+## 7D. Flygt 3202 对照要点
+
+- 来源与范围：Xylem 英文 IOM《Flygt 3202 Installation, Operation, and Maintenance Manual》（文档 `894445_22.0_en-US_2013-11_IOM.3202`，72 页），ManualsLib 托管的 Xylem 原版在线版（未取得可落盘 PDF 原件）；项目未找到官方中文版，摘录保留英文原文并附项目中文翻译。第 46 页冷却液用量列 16 个型号：3202.090/.095/.180/.185/.350/.390/.660/.670/.800/.810/.820/.830/.840/.850/.860/.870；第 17 页防爆批准列 8 个：.090/.095/.390/.670/.810/.830/.850/.870；技术规格书 883455_6.0 仅列 14 个、比 IOM 少 .840/.850，清单不一致，条目按 IOM 的 16 个型号登记并在 catalog note 说明。
+- 故障表结构：第 7 章 Troubleshooting 的 5 个现象小节在手册中未印节号，项目按出现顺序编号为 7.1 泵不启动（4 条）、7.2 使用液位传感器时泵不停止（3 条）、7.3 快速循环启停（2 条）、7.4 运行但电机保护跳闸（7 条）、7.5 输送水量太小或不出水（7 条），共 23 条原因、5 条条目。
+- N/F 共用故障表与切割型口径：IOM 是 N 泵 + F 泵合册，故障表全系列共用、未按 N/F 拆表；3202.350/.390 在技术规格书 883455_6.0 中为 F-pump Hard-Iron™ Chopper 切割型（项目按 3171 先例，在 catalog note 写明现场按切割型对待，但当前不单列切割条目）。零件清单把 .350/.390/.840/.850 合在 F 组，提示 .840/.850 可能也是 F 型，液压/材质未确认，遇这两个型号以铭牌核对为准。
+- 与 3171/3102 的措辞差异（按语义对照）：7.4 写 “The drive unit is not receiving full voltage on all three phases.”（≈ 3102 的 “is not receiving”，不是 3069/3171 的 “cannot receive”）；“The phase currents vary, or they are too high.”（≈ 3102 的 “vary”）；7.4 密度过高的处置列 “Change the impeller, or / Change to a more suitable pump.”（比 3069 多换叶轮选项，与 3102 接近）；7.5 叶轮修整写 “properly trimmed”。3202 条目一律按本手册英文原文收录，不复制其他系列 quote。
+- 阈值/传感器口径：热触点 140 °C (285 °F) 断开；定子绝缘 >5 MΩ（1000 V DC 兆欧表）；最大介质密度 1100 kg/m³；FLS10 浮球开关正常约 1200 Ω、报警约 430 Ω；VIS 10 为 4–20 mA 振动传感器；本手册密封腔用 coolant（70% 水 + 30% 单丙二醇），不是油，全手册无油室/油位/换油内容，追问不问“油室/油液乳化”，也不套 3171 的 CLS 说明。
+- 覆盖范围：Flygt 3202（IOM 16 个型号）；其他 N 系列（3301 / 3312 / 3315 / 3356 / 3400 / 3531）仍为 `flygt-n` planned。
 
 ## 7A. 泵类 / 格栅 L2 案例补充（2026-12 补）
 
@@ -256,8 +265,16 @@
 - 既有案例补挂 3171：`wwdmag-flygt-ottawa-2020`→`no-start` c1；`caledonia-flygt-2026`→`no-start` c3；`guo-lin-song-2022`→`no-start` c4；`tongliao-pump-station-2020`→`wont-stop` c1；`bestech-grease-level-2026`→`wont-stop` c2；`yibin-check-valve-2015`→`rapid-cycle` c1；`nanjing-flygt-2021`→`trip` c5；`wwdmag-flygt-james-island-2015`→`low-flow` c3（N3171 属 3171 系列，是型号级记录，但故障发生在原泵，N3171 为替换后新泵）。各 `note` 均写明来源性质与不套用说明。
 - 按 3171 全部 5 个现象、23 条原因计：5/5 条目、8/23 条原因有案例旁证；其余 15 条原因暂无公开写明 3171 的实例，不硬凑。
 
+## 11F. 2026-12-25 Flygt 3202 补案例（55 篇 / 175 次引用 / 零案例 3 条）
+
+本批新增 1 篇 L2 边界记录，并把 20 条既有跨品牌/跨型号案例补挂到 3202 的 5 条条目；未新增原因、未套用阈值。
+
+- 新增 `xylem-northumbrian-n3202`（Xylem 官方案例研究 PDF 847）：Northumbrian Water 7 座泵站，N3202 在其中一座泵站装用、年电费降 25%；无故障描述，不挂原因，只作型号级边界记录。
+- 既有案例补挂 3202：`no-start` c1←`caledonia-flygt-2026`，c2←`bestech-grease-level-2026`，c4←`xian-ning-2020`、`guo-lin-song-2022`；`wont-stop` c1←`tongliao-pump-station-2020`、`yibin-check-valve-2015`，c2←`bestech-grease-level-2026`；`rapid-cycle` c1←`yibin-check-valve-2015`；`trip` c2←`grundfos-townsville-2024`、`shijiazhuang-fiber-2021`、`huang-gang-2025`、`grundfos-kxg034-2024`，c4←`huang-gang-2025`，c5←`nanjing-flygt-2021`、`shi-yong-2021`、`xylem-swan-river-3171-2015`；`low-flow` c3←`xian-ning-2020`、`huang-gang-2025`，c7←`anqing-sludge-pump-2022`、`hu-kai-2025`。各 `note` 均写明来源性质与不套用说明。
+- 按 3202 全部 5 个现象、23 条原因计：5/5 条目、11/23 条原因有案例旁证；其余 12 条原因暂无公开写明 3202 的实例，不硬凑。
+
 ## 12. 后续怎么用
 
-- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3153 已分别独立收录 5 条（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3153 已分别独立收录 5 条（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
 - **收录方法**：照 `docs/authoring-workflow.md` 走；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。
