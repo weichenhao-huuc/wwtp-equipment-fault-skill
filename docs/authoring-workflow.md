@@ -84,7 +84,7 @@
    - 每个 cause 至少一条路径能 `conclude` 到它；
    - `see` / `other` / `need_answer` 各至少测一次；
    - 改过 triage 节点，必须同步改路径用例（上次改 q4→q5 就踩了这个）；
-3. 本地跑：`python scripts/validate.py`、`python scripts/eval.py`，全绿再提交。
+3. 本地跑：施工中只做增量自检 —— `python scripts/validate.py --series <line-id>`、`python scripts/eval.py --series <line-id>`；只改某大类时可用 `--category pump`。提交前再跑一次全量 `python scripts/validate.py`、`python scripts/eval.py`，全绿再提交（CI 负责全量兜底）。
 
 ## 8. 提交
 
@@ -104,7 +104,8 @@
 - [ ] 新增节点/分支，`triage_paths.jsonl` 同步了吗？
 - [ ] 新增设备，`identify.jsonl` 加定位用例了吗？
 - [ ] README 里的数字（原因数、案例数、eval 项数、追问路径数）同步了吗？
-- [ ] `validate.py` + `eval.py` 全绿、CI 绿？
+- [ ] 施工中按 `--series` / `--category` 做了增量自检，没有每步全库重跑？
+- [ ] 提交前跑过一次全量 `validate.py` + `eval.py`，全绿、CI 绿？
 
 ## 10. 已知坑位清单（会持续加）
 

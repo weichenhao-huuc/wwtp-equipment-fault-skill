@@ -151,6 +151,9 @@ pip install pyyaml
 
 # 1. 校验全部条目与目录（结构、追问树、引文逐字比对、catalog 一致性）
 python scripts/validate.py
+# 施工中只查刚改的系列/大类（快，不打印全库）：
+python scripts/validate.py --series flygt-3202
+python scripts/validate.py --category pump
 
 # 2. 不知道设备是什么：先定位
 python scripts/resolve.py "进水渠上的齿耙卡住了"
@@ -164,6 +167,9 @@ python scripts/triage.py pump-sulzer-j-no-start --answers "q1=b,q4=a"
 
 # 5. 跑种子评测（检索分类 119 + 设备定位 73 + 追问路径 609 = 801 项）
 python scripts/eval.py
+# 施工中只跑刚改的系列/大类相关用例：
+python scripts/eval.py --series flygt-3202
+python scripts/eval.py --category pump
 ```
 
 把 `SKILL.md` 交给能读本地文件的 Agent 宿主即可使用；脚本只是保证“不编”和“可复测”的护栏。
@@ -174,7 +180,7 @@ python scripts/eval.py
 2. 把用到的厂家说明书段落逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
 3. 新建 `references/faults/<id>.yaml`，按 `schema.md` 填 `applies_to`、`triage`、`causes`、`safety`，并把 id 登记到 catalog 对应系列的 `entries`；
 4. `tests/identify.jsonl` 加定位用例，`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
-5. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过再提交。
+5. 施工中先跑增量自检：`python scripts/validate.py --series <line-id>`、`python scripts/eval.py --series <line-id>`（只看本轮系列；大范围改动可用 `--category pump`）；**提交前再跑一次全量** `python scripts/validate.py` 和 `python scripts/eval.py`，全过再提交（CI 也会跑全量）。
 
 ## 路线图
 

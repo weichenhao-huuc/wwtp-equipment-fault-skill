@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -33,7 +34,9 @@ def norm(text: str) -> str:
     return re.sub(_PUNCT, "", str(text)).lower()
 
 
+@lru_cache(maxsize=1)
 def load_faults() -> list[dict]:
+    """加载全部条目；同一进程内缓存，eval 批量检索时不再逐题重读 YAML。"""
     items = []
     for p in sorted(FAULTS.glob("*.yaml")):
         items.append(yaml.safe_load(p.read_text(encoding="utf-8")))

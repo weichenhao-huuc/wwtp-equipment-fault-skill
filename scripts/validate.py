@@ -14,18 +14,22 @@
    - experience：必须写 url，quote 非空
 4. safety 每条引用 CJJ 60 条文：clause 在摘录中，quote 逐字出自该条（去空白后子串）。
 
-用法：python scripts/validate.py
+用法：
+  python scripts/validate.py                  # 全量校验（提交前 / CI）
+  python scripts/validate.py --series <id>    # 只校验某个 active 系列（施工中增量自检）
+  python scripts/validate.py --category <id>  # 只校验某个大类下已收录条目
 退出码 0 = 全部通过；1 = 有错误。
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
 
 import yaml
 
-from catalog import CATALOG, entry_index, iter_lines, iter_types, load_catalog
+from catalog import CATALOG, entry_index, find_line, iter_lines, iter_types, load_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
@@ -338,7 +342,39 @@ def check_catalog(loaded: dict[str, tuple[Path, dict]]) -> list[str]:
     return errs
 
 
+def select_entries(args) -> tuple[list[str] | None, str]:
+    """按 --series / --category 返回要校验的条目 id；无筛选返回 None。"""
+    if not args.series and not args.category:
+        return None, ""
+    cat = load_catalog()
+    if args.series:
+        hit = find_line(cat, args.series)
+        if not hit:
+            raise ValueError(f"catalog 找不到系列 {args.series}")
+        _, _, line = hit
+        entries = [str(x) for x in (line.get("entries") or [])]
+        if not entries:
+            raise ValueError(f"系列 {args.series} 没有 entries（status={line.get('status')}）")
+        return entries, f"series={args.series}"
+
+    cats = [c for c in (cat.get("categories") or []) if c.get("id") == args.category]
+    if not cats:
+        raise ValueError(f"catalog 找不到大类 {args.category}")
+    entries: list[str] = []
+    for t in cats[0].get("types") or []:
+        for line in t.get("lines") or []:
+            entries.extend(str(x) for x in (line.get("entries") or []))
+    if not entries:
+        raise ValueError(f"大类 {args.category} 下没有已收录条目")
+    return entries, f"category={args.category}"
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="校验 faults/*.yaml 与 catalog")
+    parser.add_argument("--series", help="只校验指定 line id 的条目（施工中增量自检用）")
+    parser.add_argument("--category", help="只校验指定大类 id 下已收录条目（施工中增量自检用）")
+    args = parser.parse_args()
+
     excerpts = load_excerpts()
     manuals = ManualCache()
     files = sorted(FAULTS.glob("*.yaml"))
@@ -357,8 +393,25 @@ def main() -> int:
             loaded[p.stem] = (p, data)
     all_ids = set(loaded)
 
+    try:
+        selected, label = select_entries(args)
+    except ValueError as e:
+        print(f"[FAIL] {e}")
+        return 1
+
+    if selected is None:
+        targets = list(loaded.items())
+        scope = ""
+    else:
+        missing = [e for e in selected if e not in loaded]
+        if missing:
+            print(f"[FAIL] 筛选 {label} 引用了不存在的条目: {missing}")
+            return 1
+        targets = [(e, loaded[e]) for e in selected]
+        scope = f"（筛选 {label}）"
+
     bad = 0
-    for stem, (p, data) in loaded.items():
+    for stem, (p, data) in targets:
         errs = check_fault(p, data, all_ids, excerpts, manuals)
         if errs:
             bad += 1
@@ -377,7 +430,7 @@ def main() -> int:
     else:
         print("[ OK ] references/catalog.yaml")
 
-    print(f"\n故障条目 {len(files)} 条：通过 {len(files) - fault_bad} 条，失败 {fault_bad} 条；目录校验：{'失败' if cat_errs else '通过'}")
+    print(f"\n故障条目 {len(targets)} 条{scope}：通过 {len(targets) - fault_bad} 条，失败 {fault_bad} 条；目录校验：{'失败' if cat_errs else '通过'}")
     return 1 if (bad or cat_errs) else 0
 
 

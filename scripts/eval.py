@@ -6,16 +6,23 @@
 2) tests/triage_paths.jsonl — 追问树：给定回答路径 → 期望落点
    expect 写法：conclude:c1、conclude:c1,c2、see:<fault_id>、other、need_answer
 
+用法：
+  python scripts/eval.py                  # 全量评测（提交前 / CI）
+  python scripts/eval.py --series <id>    # 只跑该系列相关用例（施工中增量自检）
+  python scripts/eval.py --category <id>  # 只跑该大类相关用例
+
 退出码 0 = 全部通过。说明：这是小样本种子集，用于防止改坏，不作为简历指标。
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog import find_line, iter_types, load_catalog  # noqa: E402
 from lookup import MIN_SCORE, lookup  # noqa: E402
 from resolve import identify_all  # noqa: E402
 from triage import load_faults, walk  # noqa: E402
@@ -65,12 +72,100 @@ def outcome_of(res: dict) -> str:
     return st
 
 
+def _line_tokens(line: dict) -> set[str]:
+    raw = [line.get("id"), line.get("series")]
+    raw.extend(line.get("aliases") or [])
+    raw.extend(line.get("models") or [])
+    out: set[str] = set()
+    for r in raw:
+        if not r:
+            continue
+        s = str(r).strip().lower()
+        if len(s) >= 2:
+            out.add(s)
+        for part in str(r).replace("/", " ").split():
+            p = part.strip().lower()
+            if len(p) >= 2:
+                out.add(p)
+    return out
+
+
+def build_scope(args):
+    """按 --series / --category 建筛选范围；无筛选返回 None（全量）。"""
+    if not args.series and not args.category:
+        return None
+    cat = load_catalog()
+    entries: set[str] = set()
+    line_ids: set[str] = set()
+    type_ids: set[str] = set()
+    category_ids: set[str] = set()
+    tokens: set[str] = set()
+    lines: list[dict] = []
+
+    if args.series:
+        hit = find_line(cat, args.series)
+        if not hit:
+            raise ValueError(f"catalog 找不到系列 {args.series}")
+        c, t, line = hit
+        lines = [line]
+        category_ids.add(str(c["id"]))
+        type_ids.add(str(t["id"]))
+        line_ids.add(str(line["id"]))
+        entries.update(str(x) for x in (line.get("entries") or []))
+        tokens |= _line_tokens(line)
+        label = f"series={args.series}"
+    else:
+        cats = [c for c in (cat.get("categories") or []) if c.get("id") == args.category]
+        if not cats:
+            raise ValueError(f"catalog 找不到大类 {args.category}")
+        category_ids.add(str(args.category))
+        for t in cats[0].get("types") or []:
+            type_ids.add(str(t["id"]))
+            for line in t.get("lines") or []:
+                lines.append(line)
+                line_ids.add(str(line["id"]))
+                entries.update(str(x) for x in (line.get("entries") or []))
+                tokens |= _line_tokens(line)
+        if not entries:
+            raise ValueError(f"大类 {args.category} 下没有已收录条目")
+        label = f"category={args.category}"
+
+    return {
+        "label": label,
+        "entries": entries,
+        "line_ids": line_ids,
+        "type_ids": type_ids,
+        "category_ids": category_ids,
+        "tokens": tokens,
+    }
+
+
+def _mentions_token(text: str, scope: dict) -> bool:
+    t = str(text or "").lower()
+    return any(tok in t for tok in scope["tokens"])
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="跑种子评测（可增量筛选）")
+    parser.add_argument("--series", help="只跑指定 line id 相关测试（施工中增量自检用）")
+    parser.add_argument("--category", help="只跑指定大类 id 相关测试（施工中增量自检用）")
+    args = parser.parse_args()
+
+    try:
+        scope = build_scope(args)
+    except ValueError as e:
+        print(f"[FAIL] {e}")
+        return 2
+
     bad = 0
     total = 0
+    if scope:
+        print(f"筛选：{scope['label']}（条目 {len(scope['entries'])} 个）")
 
     # 1) 检索分类
     rows = [json.loads(l) for l in CASES.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if scope:
+        rows = [r for r in rows if str(r.get("expect") or "") in scope["entries"] or _mentions_token(r.get("text"), scope)]
     by_kind = defaultdict(lambda: [0, 0])
     misses = []
     for r in rows:
@@ -92,6 +187,25 @@ def main() -> int:
     # 2) 设备定位
     if IDENTIFY.exists():
         irows = [json.loads(l) for l in IDENTIFY.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if scope:
+            def _ident_match(r):
+                exp = str(r.get("expect") or "")
+                if exp in {f"line:{x}" for x in scope["line_ids"]}:
+                    return True
+                if exp in {f"type:{x}" for x in scope["type_ids"]}:
+                    return True
+                if exp in {f"category:{x}" for x in scope["category_ids"]}:
+                    return True
+                if exp.startswith("lines:"):
+                    got = set(exp.split(":", 1)[1].split(","))
+                    if got & scope["line_ids"]:
+                        return True
+                if exp.startswith("multi:"):
+                    parts = set(exp.split(":", 1)[1].split(","))
+                    if any(p in {f"line:{x}" for x in scope["line_ids"]} for p in parts):
+                        return True
+                return _mentions_token(r.get("text"), scope)
+            irows = [r for r in irows if _ident_match(r)]
         iok, imiss = 0, []
         for r in irows:
             got = identify_outcome_all(r["text"])
@@ -116,6 +230,8 @@ def main() -> int:
     if PATHS.exists():
         faults = load_faults()
         prows = [json.loads(l) for l in PATHS.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if scope:
+            prows = [r for r in prows if str(r.get("fault") or "") in scope["entries"]]
         pok, pmiss = 0, []
         for r in prows:
             res = walk(r["fault"], r.get("answers") or {}, faults)

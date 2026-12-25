@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -19,7 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "references" / "catalog.yaml"
 
 
+@lru_cache(maxsize=1)
 def load_catalog() -> dict:
+    """加载目录；同一进程内缓存，避免 lookup/resolve/eval 反复读文件。"""
     return yaml.safe_load(CATALOG.read_text(encoding="utf-8"))
 
 
