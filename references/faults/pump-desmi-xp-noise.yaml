@@ -113,6 +113,14 @@ causes:
         doc: desmi-xp
         section: "7 故障5d"
         quote: "d）水泵出现故障。"
+      - type: case
+        case_id: "yuan-bao-guo-2023"
+        title: "排水泵站供电的优化安全运行管理"
+        author: "袁保国"
+        year: 2023
+        venue: "期刊网（chinaqikan.com）"
+        note: "跨品牌旁证：某中型排水泵站潜污泵（未写品牌型号）橡胶轴承磨损严重、叶片磨损不均、叶片外缘破损有毛刺，表现为运行噪音和振动；只作“轴承/叶轮磨损→振动噪音”的旁证，不套用 DESMI XP 型号，原文轴承为橡胶轴承，与 XP 滚动轴承结构不同。"
+        quote: "1)橡胶轴承磨损严重。2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。叶轮与外壳总隙约50mm。"
   - id: c5
     cause: 水泵未与自动耦合器连接到位
     prior: high

@@ -127,6 +127,14 @@ causes:
         doc: flygt-3153
         section: "7 Fehlerbehebung - Die Pumpe liefert zu wenig oder gar kein Wasser"
         quote: "Das Laufrad lässt sich mit der Hand nur schwer drehen."
+      - type: case
+        case_id: "wwdmag-flygt-james-island-2015"
+        title: "Pumps Help South Carolina District Go From Rags to Riches"
+        author: "Wastewater Digest（未署名）"
+        year: 2015
+        venue: "Wastewater Digest（行业媒体，Flygt/Xylem 产品导向）"
+        note: "行业媒体案例（Wastewater Digest，Flygt/Xylem 产品导向）：James Island 泵站原双潜污泵在夜间低转速/低流量时段反复缠绕（ragging），换 Flygt N3171 后未再因低流量或缠绕出勤。原泵不是 Flygt，N3171 也不是 3153；只作“叶轮/泵体缠绕→低流量、需清叶轮”的跨型号旁证，不把手册 c3“盘叶轮困难”改写成新原因。"
+        quote: "After commissioning, the JIPSD submersible pumps almost immediately began to rag up at night during low-speed, low-flow runtimes."
   - id: c4
     cause: 管道堵塞。
     prior: high

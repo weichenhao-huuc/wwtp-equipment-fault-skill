@@ -186,7 +186,17 @@
 - `zxhn-bk5006-2026`：中信环境孝南项目（湖北信环流域治理有限公司）6 个厂区 8 台百事德 BK5006 罗茨风机委外维修；公告只有维修清单和付款条件，没有故障现象、拆检结论和修后结果，不挂原因。同期湖北区域公告还列有百事德 BK5006/BK5009/BK5006-11KW/BK5003/BK6008、章鼓 ZW-406 等型号，同样没有故障描述。
 - `bo-tuo-bang-bk5006-2020`：污托邦社区论坛帖，帖子所附铭牌照片为百事德 B-TOHIN BK5006（口径 100B）；一用一备 15 kW 罗茨风机，2# 风机故障灯亮、复位后数小时复亮，热继电器 37A→39A 无效，最终楼主发现接触器一根线松动、运行发热导致故障，拧紧后解决。属论坛 UGC、电气控制回路故障，不是风机本体故障，不挂风机本体原因下，只作 BK5006 在 WWTP 的型号级边界案例。
 - `xi-feng-hang-2026`、`xauat-grb125-2024`、`zxhn-bk5006-2026`、`bo-tuo-bang-bk5006-2020` 只证明具体型号在 WWTP 场景中的大修/维修/边界事实，不挂到任何手册原因下。
-- 检索缺口：截至 2026-12-25，丰源 FSR 在污水厂场景下暂未找到新的写明型号且带故障现象或拆检结论的公开实例；华东风机 HDSR 只找到品牌级 125 口径过载案例（与 JGR-125 同一案例），仍缺写明 HDSR 型号的拆检实例；DESMI XP、格兰富 SL、兰江格栅的型号级故障实例仍偏少，均不硬补。
+- 检索缺口：截至 2026-12-25，丰源 FSR 在污水厂场景下暂未找到新的写明型号且带故障现象或拆检结论的公开实例；华东风机 HDSR 只找到品牌级 125 口径过载案例（与 JGR-125 同一案例），仍缺写明 HDSR 型号的拆检实例；DESMI XP、格兰富 SL、兰江格栅的型号级故障实例仍偏少，均不硬补。本轮补挂后仍为零案例的 16 条为：Flygt 4 系列 `rapid-cycle`/`wont-stop`（8）、格兰富 `no-water`/`thermal-trip`（2）、DESMI `trip`（1）、HDSR `motor-not-turn`/`oil-leak`（2）、丰源 `oil-leak`/`safety-valve`（2）、锦工 `oil-leak`（1）。
+
+## 11B. 2026-12-25 补案例批次（43 篇 / 115 次引用 / 零案例 16 条）
+
+本批新增 13 篇 L2 案例，并把一批既有案例补挂到零案例原因；所有新挂载均在 `note` 中写明品牌/型号、来源性质与机制差异，不新增原因、不套用阈值。
+
+- Flygt：`wwdmag-flygt-ottawa-2020`（CS-3400 不启动、高电流跳闸，实为 VFD 故障）挂 4 个系列 `no-start` c1；`caledonia-flygt-2026`（Flygt 泵坑接线盒进水、RCD 跳闸）挂 `no-start` c3；`guo-lin-song-2022`（潜水轴流泵叶轮缠绕抱死）挂 `no-start` c4；`wwdmag-flygt-james-island-2015`（原泵 ragging 低流量）挂 `low-flow` c3。均写明不是 3102/3085/3127/3153 本体故障，或原泵不是 Flygt。
+- 格兰富：`grundfos-townsville-2024`（轴/叶轮后缠绕→电机过载、软启动过载跳闸）与 `grundfos-kxg034-2024`（两品牌泵堵塞→振动、轴承/轴封损伤、频繁跳闸）挂 `trip` c3；前者另挂 `sl-slv-high-power` c2，后者挂 `noise` c2；`xian-ning-2020` 挂 `no-start` c3；`nanjing-flygt-2021` 挂 `no-start` c7；`huang-gang-2025` 挂 `sl-slv-high-power` c2。原泵多未写型号或不是格兰富，均按跨品牌旁证处理。
+- DESMI：`yuan-bao-guo-2023`（轴承/叶片磨损→振动噪音）挂 `noise` c4；`trip` 仍零案例。
+- 格栅：`yang-honghui-2021`（宝应站牵引链条脱轨：导轨磨损/链轮中心距偏小/齿耙变形）挂 `chain-deviation` c2；`qi-jie-2024`（链条易松、链轨磨损）与 `zhang-shuhong-2004`（背耙式两链负荷不同→刮耙偏斜）挂 c1；`liu-xiangbin-wwtp-grating`（湿垃圾粘耙齿；底部卡死断链/脱链）挂 `poor-discharge` c2 与 `overload` c1；`suolei-drum-screen-2025`（转鼓格栅轴承位磨损→振动异响）挂 `noise` c2。均注明不是兰江回转式或不是手册原原因。
+- 罗茨风机：新增 `jingong-baosi-2021`（叶轮积灰抱死）、`zhaner-shenyang`（介质杂质粘附叶轮→间隙变小卡死）、`sohu-blower-reverse-2019`（未检查转向→反转→齿轮/叶轮/轴承损坏）；既有 `tai-yuan-wwtp-2026` 挂 HDSR/BKW/JGR 的皮带打滑/滤棉堵塞类原因，`hua-dong-wwtp-2019` 挂 HDSR `motor-low-speed` c2 与 BKW `overheat` c2/c3，`han-chuan-2025` 挂 HDSR `noise` c4，`yu-ming-2012` 挂 HDSR `noise` c5，`li-lin-wwtp-2026`/`kaopu-wwtp-2026`/`jingong-baosi-2021`/`zhaner-shenyang` 挂 HDSR 与 BKW `not-turn` c2，`kang-ning-2016` 挂 HDSR `pressure-surge` c4，`jin-gong-jgr125-2021` 挂 JGR `motor-low-speed` c2 与 `pressure-surge` c4，`li-lin-wwtp-2026` 另挂 FSR `shaft-impeller` c1。
 
 ## 12. 后续怎么用
 

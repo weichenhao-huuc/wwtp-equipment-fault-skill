@@ -62,6 +62,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.7"
         quote: "叶轮被杂物堵塞。"
+      - type: case
+        case_id: "grundfos-kxg034-2024"
+        title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
+        author: "Grundfos（官方案例，未署名）"
+        year: 2024
+        venue: "Grundfos 官方案例（厂商案例）"
+        note: "格兰富官方案例（马来西亚 KXG 034 泵站）：两台不同品牌泵反复堵塞，堵塞引起振动（disruptive vibrations），并损伤轴承、轴封；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“叶轮堵塞→振动/轴承轴封损伤”的跨品牌旁证，不套用 SL1 型号。"
+        quote: "Plant KXG 034 utilizes two different pump brands for its operation. Unfortunately, these pumps have been experiencing recurring clogging issues, leading to disruptive vibrations that inflicted damage upon components such as bearings and shaft seals."
 safety:
   - clause: "3.2.5"
     quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"

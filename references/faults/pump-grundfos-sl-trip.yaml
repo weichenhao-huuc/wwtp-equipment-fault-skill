@@ -105,6 +105,22 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.2"
         quote: "叶轮被杂物堵塞。"
+      - type: case
+        case_id: "grundfos-townsville-2024"
+        title: "Open S-tube® impeller eliminates clogging at wastewater station"
+        author: "Grundfos（官方案例，未署名）"
+        year: 2024
+        venue: "Grundfos 官方案例（厂商案例）"
+        note: "格兰富官方案例（Howitt Street 泵站，Townsville）：潜污泵反复被抹布等缠绕在轴和叶轮后方，电机过载、软启动器偶发过载跳闸；换 Open S-tube 叶轮后解决。原泵品牌/型号未写，不是 SL1/SLV；只作“叶轮/轴缠绕堵塞→电机过载/过载跳闸”的旁证，不套用型号，不把软启动过载跳闸等同于热继电器整定过低。"
+        quote: "This meant that the council’s maintenance team were regularly called to the site to resolve issues such as removing rags and other materials which had been tangled around the shaft and behind the pump’s impeller, subsequently overworking the motor."
+      - type: case
+        case_id: "grundfos-kxg034-2024"
+        title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
+        author: "Grundfos（官方案例，未署名）"
+        year: 2024
+        venue: "Grundfos 官方案例（厂商案例）"
+        note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→频繁跳闸”的跨品牌旁证，不套用 SL1/SLV 型号。"
+        quote: "Facing costly repairs and frequent tripping due to clogging, IWK agreed to try the new solution."
   - id: c4
     cause: 全部三个相位中的耗电量均增加。
     prior: medium
