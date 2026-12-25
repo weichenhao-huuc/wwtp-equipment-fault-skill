@@ -1,0 +1,359 @@
+# 现象：水泵不启动或启动后立即停止（第 12 章 TROUBLESHOOTING 第1组，PDF 第 12 页英文 / 第 6 页意大利原文）
+# 知识源：EBARA Pumps Europe 官方 IOM《DL-DLW-C-DML-DMLV-DS-DVS instruction manual》Cod. 442170135 Rev. D - 02.2018（references/manuals/ebara-dlwc.md；英文官方译文原文 + 项目中文翻译；DL/DL W/C/DML/DMLV/DS/DVS 全家族共用故障表，DL W/C 适用；仅收 DL W/C 切割型，不含 DL 非切割与其他系列）
+# 说明：手册无印刷行号，cause_key 按 PDF 第 12 页全表连续编号 12-r1–12-r43；同系列组内保留独立 cause_key，不合并。
+id: pump-ebara-dlwc-no-start
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DL W/C
+  models:
+  - EBARA DL W/C 系列（65DLW/C、80DLW/C、100DLW/C、100DLB W/C 等，1.5–45 kW；具体型号、功率、电压、频率按铭牌；不含 DL 非切割、DML、DMLV、DS、DVS，不含 EBARA DKEU、DKEXU 与 EBARA DRS）
+title: 水泵不启动或启动后立即停止
+phenomenon:
+- EBARA DL W/C 不启动
+- EBARA DL W/C 启动不了
+- EBARA DL W/C 启动后立即停止
+- EBARA DL W/C 启动即停
+- EBARA DLWC 不启动
+- DL W/C 不启动
+- EBARA 切割泵不启动
+- DL W/C 切割泵不启动
+triage:
+- id: q1
+  ask: 检查浮球（仅带浮球开关的型号）：浮球是否被杂物卡住、运动受阻？
+  why: 第 12 章第 1组第1条（12-r1）列“An obstacle is preventing float movement”，排除方法“Remove the obstacle”
+  options:
+  - key: a
+    text: 是，浮球运动受阻（仅带浮球开关的型号）
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 检查电源：是否停电或供电中断？
+  why: 第 12 章第 1组第2条（12-r2）列“Power failure”，排除方法“Request electrical company intervention”
+  options:
+  - key: a
+    text: 是，电源断电
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 用电压表检查进线电压：是否波动过大？
+  why: 第 12 章第 1组第3条（12-r3）列“Large voltage fluctuation”，排除方法“Request electrical company intervention”
+  options:
+  - key: a
+    text: 是，电压波动大
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 带载测量进线电压：是否电压降过大（低于铭牌允许范围）？
+  why: 第 12 章第 1组第4条（12-r4）列“Large voltage drop”，排除方法“Request electrical company intervention”
+  options:
+  - key: a
+    text: 是，电压降大
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: 三相泵：检查接线与断路器，是否缺相？
+  why: 第 12 章第 1组第5条（12-r5）列“Loss of phase”，排除方法“Inspect connections and the circuit breaker”
+  options:
+  - key: a
+    text: 是，缺相
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: 检查动力回路接线：是否有接错、松动或虚接？
+  why: 第 12 章第 1组第6条（12-r6）列“Incorrect power circuit connection”，排除方法“Inspect the power circuit”
+  options:
+  - key: a
+    text: 是，动力回路接线错误
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 未发现
+    then: q7
+- id: q7
+  ask: 检查控制回路接线：是否有接错或未按图接线？
+  why: 第 12 章第 1组第7条（12-r7）列“Incorrect control circuit connection”，排除方法“Correct electrical connections”
+  options:
+  - key: a
+    text: 是，控制回路接线错误
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 未发现
+    then: q8
+- id: q8
+  ask: 检查熔断器：是否已熔断（烧断）？
+  why: 第 12 章第 1组第8条（12-r8）列“Burnt fuse”，排除方法“Replace with suitable fuse”
+  options:
+  - key: a
+    text: 是，熔断器烧断
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 未发现
+    then: q9
+- id: q9
+  ask: 检查磁力接触器：触点是否烧蚀、吸合是否正常？
+  why: 第 12 章第 1组第9条（12-r9）列“Defective magnetic contact”，排除方法“Replace with one in good working order”
+  options:
+  - key: a
+    text: 是，磁力接触器故障
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 未发现
+    then: q10
+- id: q10
+  ask: 检查浮球开关（仅带浮球开关的型号）：浮球开关是否动作失灵或损坏？
+  why: 第 12 章第 1组第10条（12-r10）列“Float switch malfunction or defect, etc.”，排除方法“Repair or replace the level switch, etc.”
+  options:
+  - key: a
+    text: 是，浮球开关故障或损坏等（仅带浮球开关的型号）
+    conclude:
+    - c10
+  - key: b
+    text: 否 / 未发现
+    then: q11
+- id: q11
+  ask: 检查接地故障/漏电保护：保护开关是否因接地故障动作？
+  why: 第 12 章第 1组第11条（12-r11）列“Protection switch triggered by earth fault”，排除方法“Repair the section where current is dispersed”
+  options:
+  - key: a
+    text: 是，接地故障触发保护开关
+    conclude:
+    - c11
+  - key: b
+    text: 否 / 未发现
+    then: q12
+- id: q12
+  ask: 拆检进水口：水泵是否吸入异物卡住？
+  why: 第 12 章第 1组第12条（12-r12）列“The pump has sucked in a foreign object”，排除方法“Remove the foreign object”
+  options:
+  - key: a
+    text: 是，水泵吸入异物
+    conclude:
+    - c12
+  - key: b
+    text: 否 / 未发现
+    then: q13
+- id: q13
+  ask: 测电机绕组绝缘/电阻：电机是否已烧毁？
+  why: 第 12 章第 1组第13条（12-r13）列“The motor has burnt out”，排除方法“Repair or replace the motor”
+  options:
+  - key: a
+    text: 是，电机烧毁
+    conclude:
+    - c13
+  - key: b
+    text: 否 / 未发现
+    then: q14
+- id: q14
+  ask: 检查电机轴承：是否损坏、卡涩或异响？
+  why: 第 12 章第 1组第14条（12-r14）列“A motor bearing is broken”，排除方法“Repair or replace the bearing”
+  options:
+  - key: a
+    text: 是，电机轴承损坏
+    conclude:
+    - c14
+  - key: b
+    text: 否 / 未发现
+    then: q15
+- id: q15
+  ask: 检查机械密封：是否卡死、抱轴？
+  why: 第 12 章第 1组第15条（12-r15）列“Mechanical seal is stuck”，排除方法“Repair or replace the mechanical seal”
+  options:
+  - key: a
+    text: 是，机械密封卡死
+    conclude:
+    - c15
+  - key: b
+    text: 否 / 未发现
+    other: 第 12 章“水泵不启动或启动后立即停止”对应的 15 条原因均已排除，按手册联系 EBARA 授权经销商或客户服务部。
+causes:
+- id: c1
+  cause: 浮球运动受阻（仅带浮球开关的型号）。
+  prior: medium
+  confirm: 检查确认浮球（仅带浮球开关的型号）：浮球是否被杂物卡住、运动受阻
+  fix: 清除障碍物。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第1条（12-r1）
+    quote: An obstacle is preventing float movement
+    note: 全家族共用故障表，DL W/C 适用；仅限带浮球开关型号
+- id: c2
+  cause: 电源断电。
+  prior: high
+  confirm: 检查确认电源：是否停电或供电中断
+  fix: 联系供电部门处理。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第2条（12-r2）
+    quote: Power failure
+    note: 全家族共用故障表，DL W/C 适用
+- id: c3
+  cause: 电压波动大。
+  prior: medium
+  confirm: 用电压表检查确认进线电压：是否波动过大
+  fix: 联系供电部门处理。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第3条（12-r3）
+    quote: Large voltage fluctuation
+    note: 全家族共用故障表，DL W/C 适用
+- id: c4
+  cause: 电压降大。
+  prior: high
+  confirm: 带载测量进线电压：是否电压降过大（低于铭牌允许范围）
+  fix: 联系供电部门处理。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第4条（12-r4）
+    quote: Large voltage drop
+    note: 全家族共用故障表，DL W/C 适用
+- id: c5
+  cause: 缺相。
+  prior: high
+  confirm: 三相泵：检查确认接线与断路器，是否缺相
+  fix: 检查接线和断路器。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第5条（12-r5）
+    quote: Loss of phase
+    note: 全家族共用故障表，DL W/C 适用
+- id: c6
+  cause: 动力回路接线错误。
+  prior: medium
+  confirm: 检查确认动力回路接线：是否有接错、松动或虚接
+  fix: 检查动力回路。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第6条（12-r6）
+    quote: Incorrect power circuit connection
+    note: 全家族共用故障表，DL W/C 适用
+- id: c7
+  cause: 控制回路接线错误。
+  prior: medium
+  confirm: 检查确认控制回路接线：是否有接错或未按图接线
+  fix: 纠正电气接线。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第7条（12-r7）
+    quote: Incorrect control circuit connection
+    note: 全家族共用故障表，DL W/C 适用
+- id: c8
+  cause: 熔断器烧断。
+  prior: medium
+  confirm: 检查确认熔断器：是否已熔断（烧断）
+  fix: 更换为规格合适的熔断器。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第8条（12-r8）
+    quote: Burnt fuse
+    note: 全家族共用故障表，DL W/C 适用
+- id: c9
+  cause: 磁力接触器故障。
+  prior: medium
+  confirm: 检查确认磁力接触器：触点是否烧蚀、吸合是否正常
+  fix: 更换为工作正常的接触器。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第9条（12-r9）
+    quote: Defective magnetic contact
+    note: 全家族共用故障表，DL W/C 适用
+- id: c10
+  cause: 浮球开关故障或损坏等（仅带浮球开关的型号）。
+  prior: medium
+  confirm: 检查确认浮球开关（仅带浮球开关的型号）：浮球开关是否动作失灵或损坏
+  fix: 修理或更换液位开关等。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第10条（12-r10）
+    quote: Float switch malfunction or defect, etc.
+    note: 全家族共用故障表，DL W/C 适用；仅限带浮球开关型号
+- id: c11
+  cause: 接地故障触发保护开关。
+  prior: high
+  confirm: 检查确认接地故障/漏电保护：保护开关是否因接地故障动作
+  fix: 修复漏电部位。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第11条（12-r11）
+    quote: Protection switch triggered by earth fault
+    note: 全家族共用故障表，DL W/C 适用
+- id: c12
+  cause: 水泵吸入异物。
+  prior: medium
+  confirm: 拆检进水口：水泵是否吸入异物卡住
+  fix: 清除异物。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第12条（12-r12）
+    quote: The pump has sucked in a foreign object
+    note: 全家族共用故障表，DL W/C 适用
+- id: c13
+  cause: 电机烧毁。
+  prior: high
+  confirm: 测电机绕组绝缘/电阻：电机是否已烧毁
+  fix: 修理或更换电机。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第13条（12-r13）
+    quote: The motor has burnt out
+    note: 全家族共用故障表，DL W/C 适用
+- id: c14
+  cause: 电机轴承损坏。
+  prior: medium
+  confirm: 检查确认电机轴承：是否损坏、卡涩或异响
+  fix: 修理或更换轴承。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第14条（12-r14）
+    quote: A motor bearing is broken
+    note: 全家族共用故障表，DL W/C 适用
+- id: c15
+  cause: 机械密封卡死。
+  prior: medium
+  confirm: 检查确认机械密封：是否卡死、抱轴
+  fix: 修理或更换机械密封。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第1组第15条（12-r15）
+    quote: Mechanical seal is stuck
+    note: 全家族共用故障表，DL W/C 适用
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查入口、水力部件或切碎机时，只走吊环/吊链，不能拉电缆

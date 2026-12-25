@@ -1,0 +1,93 @@
+# 现象：过载保护跳闸（第 12 章 TROUBLESHOOTING 第3组，PDF 第 12 页英文 / 第 6 页意大利原文）
+# 知识源：EBARA Pumps Europe 官方 IOM《DL-DLW-C-DML-DMLV-DS-DVS instruction manual》Cod. 442170135 Rev. D - 02.2018（references/manuals/ebara-dlwc.md；英文官方译文原文 + 项目中文翻译；DL/DL W/C/DML/DMLV/DS/DVS 全家族共用故障表，DL W/C 适用；仅收 DL W/C 切割型，不含 DL 非切割与其他系列）
+# 说明：手册无印刷行号，cause_key 按 PDF 第 12 页全表连续编号 12-r1–12-r43；同系列组内保留独立 cause_key，不合并。
+id: pump-ebara-dlwc-overload-trip
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DL W/C
+  models:
+  - EBARA DL W/C 系列（65DLW/C、80DLW/C、100DLW/C、100DLB W/C 等，1.5–45 kW；具体型号、功率、电压、频率按铭牌；不含 DL 非切割、DML、DMLV、DS、DVS，不含 EBARA DKEU、DKEXU 与 EBARA DRS）
+title: 过载保护跳闸
+phenomenon:
+- EBARA DL W/C 过载保护跳闸
+- EBARA DL W/C 热保护跳闸
+- EBARA DL W/C 电机保护动作
+- EBARA DLWC 过载跳闸
+- DL W/C 过载保护跳闸
+- EBARA 切割泵过载保护跳闸
+triage:
+- id: q1
+  ask: 测量液体温度：是否超过 40 ℃ 或明显过高？
+  why: 第 12 章第 3组第1条（12-r18）列“High liquid temperature”，排除方法“Lower water temperature”
+  options:
+  - key: a
+    text: 是，液体温度过高
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 核对最低运行液位与运行记录：是否长时间干转？
+  why: 第 12 章第 3组第2条（12-r19）列“Prolonged dry operations”，排除方法“Increase the minimum water level”
+  options:
+  - key: a
+    text: 是，长时间干转
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 测量运行电流：是否超过铭牌额定电流（过电流）？
+  why: 第 12 章第 3组第3条（12-r20）列“Over current”，排除方法“Refer to the section of over current”
+  options:
+  - key: a
+    text: 是，过电流
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    other: 第 12 章“过载保护跳闸”对应的 3 条原因均已排除，按手册联系 EBARA 授权经销商或客户服务部。
+causes:
+- id: c1
+  cause: 液体温度过高。
+  prior: medium
+  confirm: 测量液体温度：是否超过 40 ℃ 或明显过高
+  fix: 降低水温。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第3组第1条（12-r18）
+    quote: High liquid temperature
+    note: 全家族共用故障表，DL W/C 适用
+- id: c2
+  cause: 长时间干转。
+  prior: high
+  confirm: 核对最低运行液位与运行记录：是否长时间干转
+  fix: 提高最低水位。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第3组第2条（12-r19）
+    quote: Prolonged dry operations
+    note: 全家族共用故障表，DL W/C 适用
+- id: c3
+  cause: 过电流。
+  prior: medium
+  confirm: 测量运行电流：是否超过铭牌额定电流（过电流）
+  fix: 参见“过电流”部分。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第3组第3条（12-r20）
+    quote: Over current
+    note: 全家族共用故障表，DL W/C 适用
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查入口、水力部件或切碎机时，只走吊环/吊链，不能拉电缆

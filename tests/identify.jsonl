@@ -189,3 +189,15 @@
 {"id": "i189", "text": "Rexa PRO S03", "expect": "line:wilo-rexa-pro-s03"}
 {"id": "i190", "text": "威乐 Rexa PRO-S03 密封室报警", "expect": "line:wilo-rexa-pro-s03"}
 {"id": "i191", "text": "Rexa PRO-S03 水泵不启动", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i192", "text": "EBARA DL W/C", "expect": "line:ebara-dlwc"}
+{"id": "i193", "text": "EBARA DLWC 切割泵", "expect": "line:ebara-dlwc"}
+{"id": "i194", "text": "65DLW/C", "expect": "line:ebara-dlwc"}
+{"id": "i195", "text": "100DLB W/C 切割泵", "expect": "line:ebara-dlwc"}
+{"id": "i196", "text": "荏原 DL W/C 潜污泵", "expect": "line:ebara-dlwc"}
+{"id": "i197", "text": "DL W/C 切割泵", "expect": "line:ebara-dlwc"}
+{"id": "i198", "text": "EBARA DL W/C 不启动", "expect": "line:ebara-dlwc"}
+{"id": "i199", "text": "EBARA DL W/C 过电流", "expect": "line:ebara-dlwc"}
+{"id": "i200", "text": "EBARA DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i201", "text": "80DLW/C", "expect": "line:ebara-dlwc"}
+{"id": "i202", "text": "EBARA DL W/C 流量不足", "expect": "line:ebara-dlwc"}
+{"id": "i203", "text": "EBARA DRS 40", "expect": "unknown"}

@@ -1,0 +1,291 @@
+# 现象：流量不足（第 12 章 TROUBLESHOOTING 第4组，PDF 第 12 页英文 / 第 6 页意大利原文）
+# 知识源：EBARA Pumps Europe 官方 IOM《DL-DLW-C-DML-DMLV-DS-DVS instruction manual》Cod. 442170135 Rev. D - 02.2018（references/manuals/ebara-dlwc.md；英文官方译文原文 + 项目中文翻译；DL/DL W/C/DML/DMLV/DS/DVS 全家族共用故障表，DL W/C 适用；仅收 DL W/C 切割型，不含 DL 非切割与其他系列）
+# 说明：手册无印刷行号，cause_key 按 PDF 第 12 页全表连续编号 12-r1–12-r43；同系列组内保留独立 cause_key，不合并。
+id: pump-ebara-dlwc-low-flow
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DL W/C
+  models:
+  - EBARA DL W/C 系列（65DLW/C、80DLW/C、100DLW/C、100DLB W/C 等，1.5–45 kW；具体型号、功率、电压、频率按铭牌；不含 DL 非切割、DML、DMLV、DS、DVS，不含 EBARA DKEU、DKEXU 与 EBARA DRS）
+title: 流量不足
+phenomenon:
+- EBARA DL W/C 流量不足
+- EBARA DL W/C 出水量小
+- EBARA DL W/C 流量低
+- EBARA DLWC 流量不足
+- DL W/C 流量不足
+- EBARA 切割泵流量不足
+triage:
+- id: q1
+  ask: 三相泵：检查转向是否与泵要求相反？
+  why: 第 12 章第 4组第1条（12-r21）列“Opposite rotation”，排除方法“Reverse the two phases”
+  options:
+  - key: a
+    text: 是，旋转方向相反
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 检查出口闸阀：是否损坏或未全开？
+  why: 第 12 章第 4组第2条（12-r22）列“Gate valve broken”，排除方法“Repair or replace the gate valve”
+  options:
+  - key: a
+    text: 是，闸阀损坏
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 带载测量进线电压：是否电压降过大？
+  why: 第 12 章第 4组第3条（12-r23）列“Large voltage drop”，排除方法“Request electrical company intervention”
+  options:
+  - key: a
+    text: 是，电压降大
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 核对铭牌与现场电网：是否把 60 Hz 铭牌泵接到 50 Hz 电网？
+  why: 第 12 章第 4组第4条（12-r24）列“Pump operations from 60 Hz to 50 Hz”，排除方法“Check nameplate”
+  options:
+  - key: a
+    text: 是，水泵由 60 Hz 电网用于 50 Hz 工况
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: 核对系统所需扬程与泵铭牌扬程：是否系统扬程过高？
+  why: 第 12 章第 4组第5条（12-r25）列“High head”，排除方法“Review system layout”
+  options:
+  - key: a
+    text: 是，扬程过高
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: 检查排出管路：是否有明显泄漏？
+  why: 第 12 章第 4组第6条（12-r26）列“Significant leaks in the pipes”，排除方法“Review system layout”
+  options:
+  - key: a
+    text: 是，管路明显泄漏
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 未发现
+    then: q7
+- id: q7
+  ask: 观察进水液位与出流：是否液位过低导致吸入空气？
+  why: 第 12 章第 4组第7条（12-r27）列“Low water level that causes air to be sucked in”，排除方法“Increase the water level or lower the pump position”
+  options:
+  - key: a
+    text: 是，液位过低导致吸入空气
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 未发现
+    then: q8
+- id: q8
+  ask: 检查排出管：是否漏液？
+  why: 第 12 章第 4组第8条（12-r28）列“Liquid leaks from the delivery pipe”，排除方法“Inspect and repair the delivery pipe”
+  options:
+  - key: a
+    text: 是，排出管泄漏液体
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 未发现
+    then: q9
+- id: q9
+  ask: 检查排出管：是否堵塞？
+  why: 第 12 章第 4组第9条（12-r29）列“Delivery pipe clogged”，排除方法“Remove the foreign object”
+  options:
+  - key: a
+    text: 是，排出管堵塞
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 未发现
+    then: q10
+- id: q10
+  ask: 检查进水口/吸水口：是否有异物堵塞？
+  why: 第 12 章第 4组第10条（12-r30）列“Foreign object obstructing the suction port”，排除方法“Remove the foreign object”
+  options:
+  - key: a
+    text: 是，异物堵塞吸水口
+    conclude:
+    - c10
+  - key: b
+    text: 否 / 未发现
+    then: q11
+- id: q11
+  ask: 拆检泵内：是否有异物堵塞叶轮/泵腔？
+  why: 第 12 章第 4组第11条（12-r31）列“A foreign object is clogging the pump”，排除方法“Remove the foreign object”
+  options:
+  - key: a
+    text: 是，异物堵塞水泵
+    conclude:
+    - c11
+  - key: b
+    text: 否 / 未发现
+    then: q12
+- id: q12
+  ask: 检查转子/叶轮：是否损坏？
+  why: 第 12 章第 4组第12条（12-r32）列“Rotor damaged”，排除方法“Replace the rotor”
+  options:
+  - key: a
+    text: 是，转子/叶轮损坏
+    conclude:
+    - c12
+  - key: b
+    text: 否 / 未发现
+    other: 第 12 章“流量不足”对应的 12 条原因均已排除，按手册联系 EBARA 授权经销商或客户服务部。
+causes:
+- id: c1
+  cause: 旋转方向相反。
+  prior: high
+  confirm: 三相泵：检查确认转向是否与泵要求相反
+  fix: 互换两相。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第1条（12-r21）
+    quote: Opposite rotation
+    note: 全家族共用故障表，DL W/C 适用
+- id: c2
+  cause: 闸阀损坏。
+  prior: medium
+  confirm: 检查确认出口闸阀：是否损坏或未全开
+  fix: 修理或更换闸阀。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第2条（12-r22）
+    quote: Gate valve broken
+    note: 全家族共用故障表，DL W/C 适用
+- id: c3
+  cause: 电压降大。
+  prior: medium
+  confirm: 带载测量进线电压：是否电压降过大
+  fix: 联系供电部门处理。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第3条（12-r23）
+    quote: Large voltage drop
+    note: 全家族共用故障表，DL W/C 适用
+- id: c4
+  cause: 水泵由 60 Hz 电网用于 50 Hz 工况。
+  prior: medium
+  confirm: 核对铭牌与现场电网：是否把 60 Hz 铭牌泵接到 50 Hz 电网
+  fix: 核对铭牌。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第4条（12-r24）
+    quote: Pump operations from 60 Hz to 50 Hz
+    note: 全家族共用故障表，DL W/C 适用
+- id: c5
+  cause: 扬程过高。
+  prior: high
+  confirm: 核对系统所需扬程与泵铭牌扬程：是否系统扬程过高
+  fix: 复核系统布置。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第5条（12-r25）
+    quote: High head
+    note: 全家族共用故障表，DL W/C 适用
+- id: c6
+  cause: 管路明显泄漏。
+  prior: medium
+  confirm: 检查确认排出管路：是否有明显泄漏
+  fix: 复核系统布置。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第6条（12-r26）
+    quote: Significant leaks in the pipes
+    note: 全家族共用故障表，DL W/C 适用
+- id: c7
+  cause: 液位过低导致吸入空气。
+  prior: high
+  confirm: 观察进水液位与出流：是否液位过低导致吸入空气
+  fix: 提高水位或降低水泵安装位置。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第7条（12-r27）
+    quote: Low water level that causes air to be sucked in
+    note: 全家族共用故障表，DL W/C 适用
+- id: c8
+  cause: 排出管泄漏液体。
+  prior: medium
+  confirm: 检查确认排出管：是否漏液
+  fix: 检查并修理排出管。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第8条（12-r28）
+    quote: Liquid leaks from the delivery pipe
+    note: 全家族共用故障表，DL W/C 适用
+- id: c9
+  cause: 排出管堵塞。
+  prior: high
+  confirm: 检查确认排出管：是否堵塞
+  fix: 清除异物。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第9条（12-r29）
+    quote: Delivery pipe clogged
+    note: 全家族共用故障表，DL W/C 适用
+- id: c10
+  cause: 异物堵塞吸水口。
+  prior: high
+  confirm: 检查确认进水口/吸水口：是否有异物堵塞
+  fix: 清除异物。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第10条（12-r30）
+    quote: Foreign object obstructing the suction port
+    note: 全家族共用故障表，DL W/C 适用
+- id: c11
+  cause: 异物堵塞水泵。
+  prior: high
+  confirm: 拆检泵内：是否有异物堵塞叶轮/泵腔
+  fix: 清除异物。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第11条（12-r31）
+    quote: A foreign object is clogging the pump
+    note: 全家族共用故障表，DL W/C 适用
+- id: c12
+  cause: 转子/叶轮损坏。
+  prior: medium
+  confirm: 检查确认转子/叶轮：是否损坏
+  fix: 更换转子。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第4组第12条（12-r32）
+    quote: Rotor damaged
+    note: 全家族共用故障表，DL W/C 适用
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查入口、水力部件或切碎机时，只走吊环/吊链，不能拉电缆

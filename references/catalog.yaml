@@ -450,6 +450,21 @@ categories:
               - pump-wilo-rexa-pro-s03-low-performance
               - pump-wilo-rexa-pro-s03-noise
               - pump-wilo-rexa-pro-s03-seal-chamber
+          - id: ebara-dlwc
+            brand: EBARA（荏原）
+            series: DL W/C
+            models: ["EBARA DL W/C 系列（65DLW/C、80DLW/C、100DLW/C、100DLB W/C 等，1.5–45 kW；具体型号、功率、电压、频率按铭牌；不含 DL 非切割、DML、DMLV、DS、DVS，不含 EBARA DKEU、DKEXU 与 EBARA DRS）"]
+            status: active
+            manual: ebara-dlwc
+            aliases: [EBARA DL W/C, EBARA DLWC, DL W/C, DLWC, EBARA DL W/C 切割泵, DL W/C 切割泵, 65DLW/C, 80DLW/C, 100DLW/C, 100DLB W/C, 荏原 DL W/C, 荏原切割泵 DL W/C]
+            note: 主源为 EBARA Pumps Europe 官方 IOM《DL-DLW-C-DML-DMLV-DS-DVS instruction manual》（Cod. 442170135 Rev. D - 02.2018，PDF 144 页，多语言，英文为官方译文；英文件 PDF 第 12 页、意文原文第 6 页），quote 用英文官方译文原文（references/manuals/ebara-dlwc.md 已译中文）。本手册为 DL、DL W/C、DML、DMLV、DS、DVS 全家族共用，第 12 章故障表 6 组 43 条（第 1 组“水泵不启动 / 启动后立即停止”共用 15 条、第 2 组“启动后短时间停止”2 条、第 3 组“过载保护跳闸”3 条、第 4 组“流量不足”12 条、第 5 组“过电流”8 条、第 6 组“振动并发出大噪声”3 条），无印刷行号，cause_key 按全表连续编号 12-r1–12-r43；43 行均适用 DL W/C，其中 12-r1、12-r10 仅限带浮球开关的型号；表中没有切刀/切割头磨损、卡阻或长纤维缠绕专属行，不得从 Wilo S03/S04、Flygt 3153、KSB Amarex N S 或其他手册借行。切割结构（开式单流道 cutter 叶轮 + 半开式防堵叶轮）来自 EBARA 官方产品页/2020 样本，不是本 IOM 条文；按产品页/样本归入 submersible-cutting-pump，与 DL（非切割）区分，不并入 DL、DML、DMLV、DS、DVS。IOM 无完整型号代码/逐型号功率表（See Nameplate），产品页列 65DLW/C、80DLW/C、100DLW/C、100DLB W/C 示例，1.5–45 kW（14.4.2 油量表 DL/DL W/C 分档），不得把 IOM 7.1 合并表中 Ø150–Ø300 行自动归给 DL W/C；产品页确认 65DLW/C 最大固体 35 mm/纤维 195 mm、80DLW/C 50/240 mm、100DLW/C 60/300 mm、100DLB W/C 60 mm（纤维未单列）。IOM 数据：pH 5–9，液体温度 0–40 ℃（表下注 without float），游离氯 ≤10 mg/l、氯离子 ≤200 mg/l，最大浸没 7 m；禁止变频器驱动；电压/频率偏差合计 ≤10%（电压最大 ±10%、频率 ±1%），DL/DL W/C 电压公差 ±10%；启动次数 ≤7.5 kW 10 次/h、>7.5 kW 6 次/h；过热保护 ≤7.5 kW 为 Motor protection、>7.5 kW 为 Heat probe（第 11 章又写 overload protection / thermal protector，术语不一致，无 PTC/双金属型式与动作温度数值，不得套其他品牌）；带电机热保护型号冷却后可能无预告自动重启；预检绝缘 <20 MΩ 应检查、运行降至 ≤1 MΩ 立即断电（测试电压未写，不写 500/1000 V）；无油中含水/泄漏电极与阈值；油品 ISO VG32 或 CAS 8042-47-5（不得混用），油量表 1.5 kW 920 ml、2.2–3.7 kW 1380 ml、5.5–7.5 kW 2500 ml、11 kW 3500 ml、15–22 kW 6200 ml（30/37–45 kW 行带 150/200DL、250/300DL 括号，不当作 W/C 专属），机械密封每年或 6000 h、轴承每 6000 h、润滑脂每 6 个月、2–5 年大修；安装仅立式（IOM 8.3 立式置于坚固支撑点、导杆/下放装置、外置自动液位控制），无干井/干式/卧式步骤；手动型无内置浮球；禁止干转，液位接近最低运行水位时不得超过 10 min；不得用于含酸碱/腐蚀性液体、海水、易燃易爆/危险液体；IOM 无 ATEX/IECEx/Ex 标识或防爆型式（CE 仅机械/EMC 指令）；绝缘等级、IP、极数、额定电压在 IOM 均为 See Nameplate（产品页为 F 级、IP68、4 极、3~380–415 V ±10%（1.5–7.5 kW），来源性质不同）；材质仅产品页/样本给泵体/叶轮铸铁、轴 AISI 403（EN 1.4006）、叶轮侧 SiC/SiC/NBR、电机侧 碳/陶瓷/NBR，切割副材质未给；与 ebara-dkeu-dkexu、ebara-drs 及同手册其他系列型号/阈值/故障表/案例均不得互套。43 个 cause_key 暂无公开可溯源案例（C 区零结果，无案例文件）。
+            entries:
+              - pump-ebara-dlwc-no-start
+              - pump-ebara-dlwc-short-stop
+              - pump-ebara-dlwc-overload-trip
+              - pump-ebara-dlwc-low-flow
+              - pump-ebara-dlwc-overcurrent
+              - pump-ebara-dlwc-vibration-noise
       - id: screw-pump
         name: 螺杆泵（污泥/加药输送）
         status: planned

@@ -1,0 +1,93 @@
+# 现象：水泵振动并发出大噪声（第 12 章 TROUBLESHOOTING 第6组，PDF 第 12 页英文 / 第 6 页意大利原文）
+# 知识源：EBARA Pumps Europe 官方 IOM《DL-DLW-C-DML-DMLV-DS-DVS instruction manual》Cod. 442170135 Rev. D - 02.2018（references/manuals/ebara-dlwc.md；英文官方译文原文 + 项目中文翻译；DL/DL W/C/DML/DMLV/DS/DVS 全家族共用故障表，DL W/C 适用；仅收 DL W/C 切割型，不含 DL 非切割与其他系列）
+# 说明：手册无印刷行号，cause_key 按 PDF 第 12 页全表连续编号 12-r1–12-r43；同系列组内保留独立 cause_key，不合并。
+id: pump-ebara-dlwc-vibration-noise
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DL W/C
+  models:
+  - EBARA DL W/C 系列（65DLW/C、80DLW/C、100DLW/C、100DLB W/C 等，1.5–45 kW；具体型号、功率、电压、频率按铭牌；不含 DL 非切割、DML、DMLV、DS、DVS，不含 EBARA DKEU、DKEXU 与 EBARA DRS）
+title: 水泵振动并发出大噪声
+phenomenon:
+- EBARA DL W/C 振动大
+- EBARA DL W/C 噪声大
+- EBARA DL W/C 异响
+- EBARA DLWC 振动噪声
+- DL W/C 振动大
+- EBARA 切割泵噪声大
+triage:
+- id: q1
+  ask: 检查转向：水泵是否反向旋转？
+  why: 第 12 章第 6组第1条（12-r41）列“Pump operations with opposite rotation direction”，排除方法“Check rotation direction (see chapter 9)”
+  options:
+  - key: a
+    text: 是，水泵反向旋转运行
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 拆检进水口：水泵是否吸入异物导致异响/振动？
+  why: 第 12 章第 6组第2条（12-r42）列“The pump sucked in a foreign object”，排除方法“Remove the foreign object”
+  options:
+  - key: a
+    text: 是，水泵吸入异物
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 检查排出管：是否有明显共振（振动随管路传出）？
+  why: 第 12 章第 6组第3条（12-r43）列“Resonance on delivery pipes”，排除方法“Adjust the pipe”
+  options:
+  - key: a
+    text: 是，排出管共振
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    other: 第 12 章“水泵振动并发出大噪声”对应的 3 条原因均已排除，按手册联系 EBARA 授权经销商或客户服务部。
+causes:
+- id: c1
+  cause: 水泵反向旋转运行。
+  prior: high
+  confirm: 检查确认转向：水泵是否反向旋转
+  fix: 检查旋转方向（见第 9 章）。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第6组第1条（12-r41）
+    quote: Pump operations with opposite rotation direction
+    note: 全家族共用故障表，DL W/C 适用
+- id: c2
+  cause: 水泵吸入异物。
+  prior: high
+  confirm: 拆检进水口：水泵是否吸入异物导致异响/振动
+  fix: 清除异物。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第6组第2条（12-r42）
+    quote: The pump sucked in a foreign object
+    note: 全家族共用故障表，DL W/C 适用
+- id: c3
+  cause: 排出管共振。
+  prior: medium
+  confirm: 检查确认排出管：是否有明显共振（振动随管路传出）
+  fix: 调整管路。
+  sources:
+  - type: manual
+    doc: ebara-dlwc
+    section: 12 TROUBLESHOOTING 第6组第3条（12-r43）
+    quote: Resonance on delivery pipes
+    note: 全家族共用故障表，DL W/C 适用
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查入口、水力部件或切碎机时，只走吊环/吊链，不能拉电缆

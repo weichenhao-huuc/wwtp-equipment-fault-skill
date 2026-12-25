@@ -234,3 +234,15 @@
 {"id": "c234", "kind": "diagnose", "text": "威乐 Rexa PRO-S03 噪声大", "expect": "pump-wilo-rexa-pro-s03-noise"}
 {"id": "c235", "kind": "diagnose", "text": "Wilo-Rexa PRO-S03 密封室监控报警", "expect": "pump-wilo-rexa-pro-s03-seal-chamber"}
 {"id": "c236", "kind": "diagnose", "text": "威乐 Rexa PRO-S03 湿度电极报警", "expect": "pump-wilo-rexa-pro-s03-seal-chamber"}
+{"id": "c237", "kind": "diagnose", "text": "EBARA DL W/C 不启动", "expect": "pump-ebara-dlwc-no-start"}
+{"id": "c238", "kind": "diagnose", "text": "EBARA DL W/C 启动后立即停止", "expect": "pump-ebara-dlwc-no-start"}
+{"id": "c239", "kind": "diagnose", "text": "EBARA DL W/C 启动后短时间停止", "expect": "pump-ebara-dlwc-short-stop"}
+{"id": "c240", "kind": "diagnose", "text": "EBARA DL W/C 运行一会就停", "expect": "pump-ebara-dlwc-short-stop"}
+{"id": "c241", "kind": "diagnose", "text": "EBARA DL W/C 过载保护跳闸", "expect": "pump-ebara-dlwc-overload-trip"}
+{"id": "c242", "kind": "diagnose", "text": "EBARA DL W/C 热保护跳闸", "expect": "pump-ebara-dlwc-overload-trip"}
+{"id": "c243", "kind": "diagnose", "text": "EBARA DL W/C 流量不足", "expect": "pump-ebara-dlwc-low-flow"}
+{"id": "c244", "kind": "diagnose", "text": "EBARA DL W/C 出水量小", "expect": "pump-ebara-dlwc-low-flow"}
+{"id": "c245", "kind": "diagnose", "text": "EBARA DL W/C 过电流", "expect": "pump-ebara-dlwc-overcurrent"}
+{"id": "c246", "kind": "diagnose", "text": "EBARA DL W/C 电流过大", "expect": "pump-ebara-dlwc-overcurrent"}
+{"id": "c247", "kind": "diagnose", "text": "EBARA DL W/C 振动大", "expect": "pump-ebara-dlwc-vibration-noise"}
+{"id": "c248", "kind": "diagnose", "text": "EBARA DL W/C 噪声大", "expect": "pump-ebara-dlwc-vibration-noise"}

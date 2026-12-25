@@ -1154,3 +1154,52 @@
 {"id": "t1152", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t1153", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t1154", "fault": "pump-wilo-rexa-pro-s03-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1155", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1156", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1157", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1158", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1159", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1160", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1161", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1162", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1163", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1164", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1165", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t1166", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t1167", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13"}
+{"id": "t1168", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "a"}, "expect": "conclude:c14"}
+{"id": "t1169", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "a"}, "expect": "conclude:c15"}
+{"id": "t1170", "fault": "pump-ebara-dlwc-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b"}, "expect": "other"}
+{"id": "t1171", "fault": "pump-ebara-dlwc-short-stop", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1172", "fault": "pump-ebara-dlwc-short-stop", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1173", "fault": "pump-ebara-dlwc-short-stop", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1174", "fault": "pump-ebara-dlwc-overload-trip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1175", "fault": "pump-ebara-dlwc-overload-trip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1176", "fault": "pump-ebara-dlwc-overload-trip", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1177", "fault": "pump-ebara-dlwc-overload-trip", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1178", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1179", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1180", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1181", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1182", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1183", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1184", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1185", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1186", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1187", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1188", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t1189", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t1190", "fault": "pump-ebara-dlwc-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b"}, "expect": "other"}
+{"id": "t1191", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1192", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1193", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1194", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1195", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1196", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1197", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1198", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1199", "fault": "pump-ebara-dlwc-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1200", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1201", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1202", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1203", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
