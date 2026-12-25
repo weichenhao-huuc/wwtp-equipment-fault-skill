@@ -61,6 +61,14 @@ causes:
         doc: flygt-3127
         section: "7.3"
         quote: "The pump is unable to empty the sump to the stop level."
+      - type: case
+        case_id: "tongliao-pump-station-2020"
+        title: "霍林郭勒市众兴排水运行维修有限公司“9.13”中毒窒息较大生产安全事故调查报告"
+        author: "通辽市应急管理局"
+        year: 2020
+        venue: "通辽市应急管理局官网（政府事故调查报告）"
+        note: "政府事故调查报告（霍林郭勒市 5 号污水提升泵站，未写泵品牌/型号、未写 Flygt）；泵池水位一直在 7 至 8 米、水位一直不下，检查发现 1#、4# 逆止阀故障，当天维修逆止阀时发生中毒窒息 3 人死亡。原文不是“泵不停机”维修记录，只作“止回阀故障→水位降不到停泵液位”的跨品牌旁证，不套用 Flygt 型号，也不把水位数值当阈值。"
+        quote: "因泵池水位一直在7 至8 米，水位一直不下，经过检查发现 1#、4#逆止阀出现故障。"
   - id: c2
     cause: 液位检测设备故障。
     prior: high
@@ -71,6 +79,14 @@ causes:
         doc: flygt-3127
         section: "7.3"
         quote: "There is a malfunction in the level-sensing equipment."
+      - type: case
+        case_id: "bestech-grease-level-2026"
+        title: "Non-fouling level measurement in a lift station with high grease loading"
+        author: "Bestech Australia（网站未署名）"
+        year: 2026
+        venue: "Bestech Australia 官网（仪表厂商案例）"
+        note: "仪表厂商案例（美国某商业区市政提升泵站，未写泵品牌/型号、未写具体日期）；油脂糊住投入式液位变送器并卡死备用机械浮球，两路液位信号失效后泵持续运行或完全不运行。原文未写 Flygt，只作“液位检测设备脏污/卡死/故障→泵持续运行”的跨品牌旁证，不套用 Flygt 型号。"
+        quote: "The submersible transmitter that gave the pump controller its level stopped transmitting a usable reading, and the mechanical float switches installed as its backup seized. With no level signal from either source, the pumps ran either constantly or not at all, and the technicians had to intervene quickly to keep the wider sewer system running."
   - id: c3
     cause: 停止液位设得太低。
     prior: medium

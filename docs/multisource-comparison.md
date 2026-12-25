@@ -186,7 +186,7 @@
 - `zxhn-bk5006-2026`：中信环境孝南项目（湖北信环流域治理有限公司）6 个厂区 8 台百事德 BK5006 罗茨风机委外维修；公告只有维修清单和付款条件，没有故障现象、拆检结论和修后结果，不挂原因。同期湖北区域公告还列有百事德 BK5006/BK5009/BK5006-11KW/BK5003/BK6008、章鼓 ZW-406 等型号，同样没有故障描述。
 - `bo-tuo-bang-bk5006-2020`：污托邦社区论坛帖，帖子所附铭牌照片为百事德 B-TOHIN BK5006（口径 100B）；一用一备 15 kW 罗茨风机，2# 风机故障灯亮、复位后数小时复亮，热继电器 37A→39A 无效，最终楼主发现接触器一根线松动、运行发热导致故障，拧紧后解决。属论坛 UGC、电气控制回路故障，不是风机本体故障，不挂风机本体原因下，只作 BK5006 在 WWTP 的型号级边界案例。
 - `xi-feng-hang-2026`、`xauat-grb125-2024`、`zxhn-bk5006-2026`、`bo-tuo-bang-bk5006-2020` 只证明具体型号在 WWTP 场景中的大修/维修/边界事实，不挂到任何手册原因下。
-- 检索缺口：截至 2026-12-25，丰源 FSR 在污水厂场景下暂未找到新的写明型号且带故障现象或拆检结论的公开实例；华东风机 HDSR 只找到品牌级 125 口径过载案例（与 JGR-125 同一案例），仍缺写明 HDSR 型号的拆检实例；DESMI XP、格兰富 SL、兰江格栅的型号级故障实例仍偏少，均不硬补。本轮补挂后仍为零案例的 16 条为：Flygt 4 系列 `rapid-cycle`/`wont-stop`（8）、格兰富 `no-water`/`thermal-trip`（2）、DESMI `trip`（1）、HDSR `motor-not-turn`/`oil-leak`（2）、丰源 `oil-leak`/`safety-valve`（2）、锦工 `oil-leak`（1）。
+- 检索缺口：截至 2026-12-25，丰源 FSR 在污水厂场景下暂未找到新的写明型号且带故障现象或拆检结论的公开实例；华东风机 HDSR 只找到品牌级 125 口径过载案例（与 JGR-125 同一案例），仍缺写明 HDSR 型号的拆检实例；DESMI XP、格兰富 SL、兰江格栅的型号级故障实例仍偏少，均不硬补。本轮补挂后仍为零案例的 4 条为：丰源 `oil-leak`、HDSR `motor-not-turn`、HDSR `oil-leak`、锦工 `oil-leak`。
 
 ## 11B. 2026-12-25 补案例批次（43 篇 / 115 次引用 / 零案例 16 条）
 
@@ -197,6 +197,19 @@
 - DESMI：`yuan-bao-guo-2023`（轴承/叶片磨损→振动噪音）挂 `noise` c4；`trip` 仍零案例。
 - 格栅：`yang-honghui-2021`（宝应站牵引链条脱轨：导轨磨损/链轮中心距偏小/齿耙变形）挂 `chain-deviation` c2；`qi-jie-2024`（链条易松、链轨磨损）与 `zhang-shuhong-2004`（背耙式两链负荷不同→刮耙偏斜）挂 c1；`liu-xiangbin-wwtp-grating`（湿垃圾粘耙齿；底部卡死断链/脱链）挂 `poor-discharge` c2 与 `overload` c1；`suolei-drum-screen-2025`（转鼓格栅轴承位磨损→振动异响）挂 `noise` c2。均注明不是兰江回转式或不是手册原原因。
 - 罗茨风机：新增 `jingong-baosi-2021`（叶轮积灰抱死）、`zhaner-shenyang`（介质杂质粘附叶轮→间隙变小卡死）、`sohu-blower-reverse-2019`（未检查转向→反转→齿轮/叶轮/轴承损坏）；既有 `tai-yuan-wwtp-2026` 挂 HDSR/BKW/JGR 的皮带打滑/滤棉堵塞类原因，`hua-dong-wwtp-2019` 挂 HDSR `motor-low-speed` c2 与 BKW `overheat` c2/c3，`han-chuan-2025` 挂 HDSR `noise` c4，`yu-ming-2012` 挂 HDSR `noise` c5，`li-lin-wwtp-2026`/`kaopu-wwtp-2026`/`jingong-baosi-2021`/`zhaner-shenyang` 挂 HDSR 与 BKW `not-turn` c2，`kang-ning-2016` 挂 HDSR `pressure-surge` c4，`jin-gong-jgr125-2021` 挂 JGR `motor-low-speed` c2 与 `pressure-surge` c4，`li-lin-wwtp-2026` 另挂 FSR `shaft-impeller` c1。
+
+## 11C. 2026-12-25 第二批补案例（50 篇 / 131 次引用 / 零案例 4 条）
+
+本批新增 7 篇 L2 案例，全部为跨品牌旁证，未新增原因、未套用型号阈值；每篇 `note` 均写明原文品牌/型号缺失、来源性质与机制差异。
+
+- Flygt `rapid-cycle` c1（4 系列）：`yibin-check-valve-2015`（宜宾南岸 2 号泵站，2 号泵管道止回阀阀芯脱落、回水严重，两台泵无法正常运行）；原文未直接写频繁启停，只作止回阀失效→回水/回流旁证。
+- Flygt `wont-stop` c1（4 系列）：`tongliao-pump-station-2020`（霍林郭勒 5 号污水提升泵站，泵池水位 7–8 米一直不下，1#/4# 逆止阀故障；政府事故调查报告，非维修记录）。
+- Flygt `wont-stop` c2（4 系列）：`bestech-grease-level-2026`（美国某市政提升泵站，油脂糊住投入式液位变送器、卡死备用浮球，泵持续运行或完全不运行；仪表厂商案例）。
+- 格兰富 `no-water` c3：`anqing-sludge-pump-2022`（安庆首创二期剩余污泥泵电流异常、出泥量小，排查为液位偏低进水管夹气，排气后恢复；原文为剩余污泥泵，不是 SL1/SLV）。
+- 格兰富 `thermal-trip` c1：`safehoo-dingpai-pump-2019`（动力分厂 7 号炉定排潜水泵，定排水池水温约 60℃，三台电机过热烧坏；非污水厂、非格兰富）。
+- DESMI `trip` c1：`shijiazhuang-fiber-2021`（石家庄高新区污水处理厂二级提升泵，纤维缠绕叶轮→负载升高→动力电缆过热熔断；原文保护动作为电缆熔断，不是 XP 的电机保护短路器跳闸）。
+- 丰源 FSR `safety-valve` c1：`sdblower-safety-valve-2021`（锦工转述引持环保客户反馈，安全阀老顶开，分析为曝气头堵/水位高或安全阀设定压力过低；厂商技术文章，未写型号和修后验证）。
+- 仍为零案例的 4 条：`blower-fengyuan-oil-leak`、`blower-hdsr-motor-not-turn`、`blower-hdsr-oil-leak`、`blower-jingong-oil-leak`。公开检索到的主要是厂家/维修站通用经验页（油位过高、油封磨损、电机缺相等），没有写明具体项目、带故障现象与处理结果的实例，继续空缺不硬编。
 
 ## 12. 后续怎么用
 
