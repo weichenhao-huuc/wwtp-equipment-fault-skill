@@ -1,0 +1,254 @@
+# 现象：泵运行但电机保护跳闸（第 7.5 节 La bomba funciona pero el guardamotor salta）
+# 知识源：Flygt 3301 Manual de instalación, funcionamiento y mantenimiento 90049605_1.0 第 7.5 节（references/manuals/flygt-3301.md，西班牙文原文+项目中文翻译）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3301-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3301 系列
+  models: ["Flygt 3301 系列（手册 90049605_1.0；覆盖 3301.090/.095/.180/.185/.660/.670/.800/.810/.820/.830 共 10 个型号，具体型号按铭牌）"]
+title: 泵运行但电机保护跳闸
+phenomenon:
+  - Flygt 3301 运行后跳闸
+  - Flygt 3301 电机保护跳闸
+  - 飞力 3301 过载跳闸
+  - 3301 泵运行一会儿跳闸
+  - N 3301 热过载继电器跳闸
+  - 潜污泵电机保护动作
+  - 泵跳闸
+  - 电机保护跳闸
+  - 运行后跳闸
+  - 运行一会儿跳闸
+  - 过载跳闸
+  - 运行后热保护跳
+  - 电流大跳闸
+triage:
+  - id: q1
+    ask: 先核对电机保护整定值：是不是按铭牌（如适用还有电缆接线图）设得过低？
+    why: 第 7.5 节第一条原因是电机保护整定值设得过低，看整定值就能判断
+    options:
+      - key: a
+        text: 是，整定值设得过低
+        conclude: [c1]
+      - key: b
+        text: 不是，按铭牌设置正确
+        then: q2
+      - key: c
+        text: 没核对过整定值
+        then: q2
+  - id: q2
+    ask: 断电挂牌后用手盘叶轮：叶轮能不能轻松转动？
+    why: 第 7.5 节列了用手转动叶轮很困难，盘车就能确认
+    options:
+      - key: a
+        text: 盘不动或很费力
+        conclude: [c2]
+      - key: b
+        text: 能轻松转动
+        then: q3
+  - id: q3
+    ask: 请电工查三相进线：电机单元三相是不是都收到满电压（熔断器是否熔断、是否缺相）？
+    why: 第 7.5 节列了电机单元三相未获得满电压
+    options:
+      - key: a
+        text: 缺相或三相电压不全，或熔断器熔断
+        conclude: [c3]
+      - key: b
+        text: 三相电压正常，熔断器完好
+        then: q4
+  - id: q4
+    ask: 看运行电流表：三相电流是不是波动（不平衡），或比正常高？
+    why: 第 7.5 节列了各相电流波动或过高
+    options:
+      - key: a
+        text: 是，三相电流波动或过高
+        conclude: [c4]
+      - key: b
+        text: 不是，三相电流平衡且正常
+        then: q5
+      - key: c
+        text: 没测或说不清
+        then: q5
+  - id: q5
+    ask: 请电工用 1000 V DC 绝缘与导通测试仪测定子：相间及任一相对地绝缘是不是 > 5 MΩ？
+    why: 第 7.5 节列了定子相间及对地绝缘损坏，并给出 1000 V DC、> 5 MΩ 的判据
+    options:
+      - key: a
+        text: 不是，绝缘不大于 5 MΩ
+        conclude: [c5]
+      - key: b
+        text: 是，绝缘大于 5 MΩ
+        then: q6
+      - key: c
+        text: 没测或说不清
+        then: q6
+  - id: q6
+    ask: 核对输送介质密度：是不是超过最大允许密度 1100 kg/m³？
+    why: 第 7.5 节列了输送的液体密度过高，并给出最大密度 1100 kg/m³
+    options:
+      - key: a
+        text: 是，密度超过 1100 kg/m³
+        conclude: [c6]
+      - key: b
+        text: 不是，密度未超过 1100 kg/m³
+        then: q7
+  - id: q7
+    ask: 检查过载保护装置本身：有没有损坏或误动作？
+    why: 第 7.5 节列了过载保护装置本身故障
+    options:
+      - key: a
+        text: 有，过载保护装置故障
+        conclude: [c7]
+      - key: b
+        text: 没有，过载保护正常
+        other: 第 7.5 节列的七类原因（电机保护整定值过低、叶轮难盘动、三相未获得满电压、相电流波动或过高、定子绝缘损坏、液体密度过高、过载保护装置故障）均已排除，联系 Flygt/Xylem 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 电机保护整定值设得过低。
+    prior: high
+    confirm: 核对电机保护整定值，低于铭牌（如适用，也低于电缆接线图）要求
+    fix: 按铭牌（如适用，并按电缆接线图）设置电机保护。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "La protección del motor está establecida a un nivel demasiado bajo."
+  - id: c2
+    cause: 用手转动叶轮很困难。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动或很费力，可能被杂物缠绕
+    fix: 清理叶轮，清理集水井，检查叶轮是否调整正确。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "Es difícil girar el impulsor a mano."
+      - type: case
+        case_id: "grundfos-townsville-2024"
+        title: "Open S-tube® impeller eliminates clogging at wastewater station"
+        author: "Grundfos（官方案例，未署名）"
+        year: 2024
+        venue: "Grundfos 官方案例（厂商案例）"
+        note: "格兰富官方案例（Howitt Street 泵站，Townsville）：潜污泵反复被抹布等缠绕在轴和叶轮后方，造成电机过载（overworking the motor），软启动器偶发过载跳闸；换 Open S-tube 叶轮后解决。原泵品牌/型号未写，不是 3301；只作“叶轮缠绕→电机过载/跳闸”的旁证，不套用型号。"
+        quote: "This meant that the council’s maintenance team were regularly called to the site to resolve issues such as removing rags and other materials which had been tangled around the shaft and behind the pump’s impeller, subsequently overworking the motor."
+      - type: case
+        case_id: "shijiazhuang-fiber-2021"
+        title: "当水泵机组报警后……"
+        author: "石家庄高新区供水排水公司（网站未署名）"
+        year: 2021
+        venue: "石家庄高新区供水排水公司官网（水务企业新闻）"
+        note: "水务企业新闻（石家庄高新区污水处理厂二级提升泵，2021-07-20 事件，未写泵品牌/型号）；纤维状异物缠绕叶轮→负载升高、电流增大→动力电缆过热熔断；清理叶轮后 1 小时复发，清空二次提升水池沉积物后恢复。原文保护动作为电缆熔断，不是 3301“电机保护跳闸”；只作“叶轮缠绕堵塞→负载升高→电气保护动作”的跨品牌旁证。"
+        quote: "7月20日上午，污水处理厂二级提升泵出现异常，水泵提升水量持续减少，但水泵负载却不断加大，动力电缆过热出现熔断现象。"
+      - type: case
+        case_id: "huang-gang-2025"
+        title: "污水提升泵站维修简讯"
+        author: "黄明凯"
+        year: 2025
+        venue: "黄冈市自来水有限公司网站"
+        note: "跨品牌现场旁证：黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌型号）电机电流偏高、流量下降；下井检查叶轮堵塞严重、轴承破损，清理叶轮并更换轴承后恢复。只作“叶轮堵塞→电流升高/流量下降”的旁证，不套用 3301 型号，也不把轴承破损写成手册原因。"
+        quote: "2月27日，遗爱湖污水处理有限公司在对污水提升泵站进行全面巡检时，发现新桥街污水提升泵站1号潜污泵运行状态异常，电机电流偏高且流量明显下降。"
+      - type: case
+        case_id: "grundfos-kxg034-2024"
+        title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
+        author: "Grundfos（官方案例，未署名）"
+        year: 2024
+        venue: "Grundfos 官方案例（厂商案例）"
+        note: "格兰富官方案例（马来西亚 KXG 034 泵站）：两台不同品牌泵反复堵塞，堵塞引起振动并损伤轴承、轴封，频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→频繁跳闸”的跨品牌旁证，不套用 3301 型号。"
+        quote: "Facing costly repairs and frequent tripping due to clogging, IWK agreed to try the new solution."
+  - id: c3
+    cause: 电机单元三相未获得满电压。
+    prior: high
+    confirm: 电工测三相进线，缺相或三相电压不全，或熔断器熔断
+    fix: 检查熔断器，更换已动作的熔断器；熔断器完好时通知持证电工。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "La unidad del motor no recibe tensión plena en las tres fases."
+  - id: c4
+    cause: 各相电流波动或过高。
+    prior: medium
+    confirm: 运行电流表显示三相电流波动（不平衡），或相电流高于正常值
+    fix: 联系当地销售或服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "Las corrientes de las fases varían o son demasiado altas."
+      - type: case
+        case_id: "huang-gang-2025"
+        title: "污水提升泵站维修简讯"
+        author: "黄明凯"
+        year: 2025
+        venue: "黄冈市自来水有限公司网站"
+        note: "跨品牌现场旁证：黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌型号）电机电流偏高、流量下降，下井检查叶轮堵塞严重、轴承破损。原文未写三相电流不平衡或具体电流值，只作“叶轮堵塞→电流偏高”的旁证，不套用 3301 型号。"
+        quote: "2月27日，遗爱湖污水处理有限公司在对污水提升泵站进行全面巡检时，发现新桥街污水提升泵站1号潜污泵运行状态异常，电机电流偏高且流量明显下降。"
+  - id: c5
+    cause: 定子相间及对地绝缘损坏。
+    prior: medium
+    confirm: 用 1000 V DC 绝缘与导通测试仪测定子，相间及任一相对地绝缘不大于 5 MΩ
+    fix: 用 1000 V DC 绝缘与导通测试仪确认相间及任一相对地绝缘 > 5 MΩ；低于该值联系当地销售或服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "El aislamiento entre las fases y la conexión a tierra en el estátor es defectuoso."
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "Compruebe que el aislamiento entre las fases, y entre cualquier fase y la puesta a tierra, sea > 5 megaohmios con ayuda de un medidor de aislamiento y continuidad de 1.000 V CC."
+      - type: case
+        case_id: "nanjing-flygt-2021"
+        title: "飞力Steady世代潜污泵维修小结"
+        author: "南京水泵维修"
+        year: 2021
+        venue: "南京水泵维修网"
+        note: "维修企业自述案例：中兴通讯南京研发中心负一层污水坑 Flygt 飞力 Steady 世代潜污泵（未写具体型号）；双机械密封磨损→油室/电机腔进水→电机绝缘下降；上轴承外圆磨损→转子扫膛→电机烧毁。只作 Flygt 潜污泵“定子绝缘损坏→保护跳闸”的同品牌跨型号旁证，不套用 3301 具体型号阈值；3301 手册工作介质为 refrigerante（冷却液）不是油，不能把“油室”套到 3301。"
+        quote: "拆开后发现双机械密封磨损，导致油室和电机腔进水，电机绝缘下降，这是不合闸的原因。"
+      - type: case
+        case_id: "shi-yong-2021"
+        title: "4#ABS进水潜污泵故障维修探讨"
+        author: "施勇"
+        year: 2021
+        venue: "期刊网（原刊未标注）"
+        note: "跨品牌案例：ABS 进水潜污泵机械密封损坏、油室进水导致保护停机；泵不是 Flygt 3301，原文未写绝缘数值。只作“密封损坏→进水→绝缘/保护动作”的机理旁证，不套用 3301 阈值。"
+        quote: "由此可判断是由于水泵机械密封损坏、油室进水故障所致。"
+      - type: case
+        case_id: "xylem-swan-river-3171-2015"
+        title: "Flygt Horizontal Dry Pit Submersible N-impeller Pumps in Swan River, MB"
+        author: "Xylem（官方案例研究，未署名）"
+        year: 2015
+        venue: "Xylem 官网案例研究（厂商宣传案例）"
+        note: "厂商案例（Xylem 官网，加拿大 Swan River Ross Street 主提升泵站，页面时间线 2015）：2012 年暴雨后干侧一台电机受潮短路，旧泵备件停产，镇方改选三台 Flygt NZ-3171 卧式干式安装防淹潜污泵替换。故障发生在旧泵（品牌未写），NZ-3171 是更换后的新泵，不是故障泵；也不是 3301。只作“受潮→电机短路/绝缘损坏”的机理旁证，不套用 3301 手册阈值，也不据此新增原因。"
+        quote: "The town soon discovered that a motor on the dry side of Ross Street Station had shorted out due to excessive moisture."
+  - id: c6
+    cause: 输送的液体密度过高。
+    prior: medium
+    confirm: 核对介质密度，超过最大允许值 1100 kg/m³
+    fix: 确认最大密度为 1100 kg/m³；更换叶轮、改用更合适的泵，或联系当地销售或服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "El líquido bombeado es demasiado denso."
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "Compruebe que la densidad máxima es de 1.100 kg/m3 (9,2 lib./gal. EE. UU.)"
+  - id: c7
+    cause: 过载保护装置本身故障。
+    prior: low
+    confirm: 检查过载保护装置本身损坏或误动作
+    fix: 更换过载保护；问题仍存在时联系当地销售或服务代表并提供序列号。
+    sources:
+      - type: manual
+        doc: flygt-3301
+        section: "7.5"
+        quote: "El funcionamiento de la protección contra sobrecarga es defectuoso."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电机保护跳闸后不得反复强行复位启动，先停机断电查原因
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流表读数超过电动机额定值时及时停车检查
