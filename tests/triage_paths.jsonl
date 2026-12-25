@@ -711,3 +711,37 @@
 {"id": "t709", "fault": "pump-flygt-3315-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
 {"id": "t710", "fault": "pump-flygt-3315-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
 {"id": "t711", "fault": "pump-flygt-3315-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t712", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t713", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t714", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t715", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t716", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t717", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t718", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "c", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t719", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t720", "fault": "pump-flygt-3356-no-start", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t721", "fault": "pump-flygt-3356-wont-stop", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t722", "fault": "pump-flygt-3356-wont-stop", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c3"}
+{"id": "t723", "fault": "pump-flygt-3356-wont-stop", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t724", "fault": "pump-flygt-3356-wont-stop", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t725", "fault": "pump-flygt-3356-rapid-cycle", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t726", "fault": "pump-flygt-3356-rapid-cycle", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t727", "fault": "pump-flygt-3356-rapid-cycle", "answers": {"q1": "a", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t728", "fault": "pump-flygt-3356-rapid-cycle", "answers": {"q1": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t729", "fault": "pump-flygt-3356-rapid-cycle", "answers": {"q1": "b", "q3": "b"}, "expect": "other"}
+{"id": "t730", "fault": "pump-flygt-3356-trip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t731", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t732", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t733", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t734", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t735", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t736", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t737", "fault": "pump-flygt-3356-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t738", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t739", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t740", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t741", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t742", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t743", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t744", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t745", "fault": "pump-flygt-3356-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
