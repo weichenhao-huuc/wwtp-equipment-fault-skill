@@ -54,6 +54,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.4"
         quote: "叶轮被杂物堵塞。"
+      - type: case
+        case_id: "wwdmag-grundfos-2015"
+        title: "Solving clogging issues in wastewater pumps"
+        author: "Wastewater Digest"
+        year: 2015
+        venue: "Wastewater Digest（行业媒体）"
+        note: "行业媒体案例（含 Grundfos 及经销商参与）：美国 Destin E-03 与 Oakdale 提升泵站，常规双叶片泵被油脂球、抹布、施工垃圾堵塞，运行时间拉长/压力下降；换用 Grundfos SL1 S-tube / SLV SuperVortex 后运行时间缩短、未再堵塞。只作 SL 系列“大颗粒/叶轮堵塞”“性能下降”旁证，不把案例数值当型号阈值。"
+        quote: "At the Oakdale lift station, the original two-vane, 4 hp pumps had difficulty overcoming 16 feet of static head and clogged with grease balls, causing reduced pressure and frequent cleanouts."
   - id: c2
     cause: 泵转向错误。
     prior: high

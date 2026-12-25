@@ -125,6 +125,14 @@ causes:
         doc: ksb-amarex-n
         section: "8 表27 E"
         quote: "内部部件磨损"
+      - type: case
+        case_id: "yuan-bao-guo-2023"
+        title: "排水泵站供电的优化安全运行管理"
+        author: "袁保国"
+        year: 2023
+        venue: "期刊网（原刊未标注）"
+        note: "跨品牌案例：排水泵站潜污泵橡胶轴承磨损严重、叶片磨损；只作“内部部件磨损→运行噪音/振动”的旁证（原文为橡胶轴承，结构不同于 KSB 滚动轴承），不套用 KSB 型号。"
+        quote: "1)橡胶轴承磨损严重。2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。"
   - id: c4
     cause: 输送介质混有不允许的空气或气体。
     prior: medium

@@ -76,6 +76,14 @@ causes:
     doc: huadong-hdsr
     section: 九 故障表
     quote: 见*注释
+  - type: case
+    case_id: "hua-dong-wwtp-2019"
+    title: "案例分析：污水曝气罗茨风机电机超载问题和解决办法"
+    author: "山东华东风机"
+    year: 2019
+    venue: "搜狐号“山东华东风机”"
+    note: "厂商自媒体案例：某污水厂曝气罗茨风机 125 口径、1050 r/min、40 kPa、22 kW（未写 HDSR 型号）；出口压力 55 kPa 超额定 40 kPa，地下池缺排气口/排气不畅、选型偏大；风机室 42℃、电机端盖 83℃。与已收录 jin-gong-jgr125-2021 为同一案例（锦工 2021 文为转载/改写），不是独立第二来源；只作 HDSR 品牌级旁证，不确认具体型号。"
+    quote: "检修人员对罗茨风机出口压力为55kPa，大于风机设计的额定压力40kPa，确定为主要原因。"
 - id: c2
   cause: 机房内温度超过 40℃
   prior: high
@@ -90,6 +98,14 @@ causes:
     doc: huadong-hdsr
     section: 九 故障表
     quote: 增加通风量
+  - type: case
+    case_id: "hua-dong-wwtp-2019"
+    title: "案例分析：污水曝气罗茨风机电机超载问题和解决办法"
+    author: "山东华东风机"
+    year: 2019
+    venue: "搜狐号“山东华东风机”"
+    note: "厂商自媒体案例：某污水厂曝气罗茨风机 125 口径、1050 r/min、40 kPa、22 kW（未写 HDSR 型号）；出口压力 55 kPa 超额定 40 kPa，地下池缺排气口/排气不畅、选型偏大；风机室 42℃、电机端盖 83℃。与已收录 jin-gong-jgr125-2021 为同一案例（锦工 2021 文为转载/改写），不是独立第二来源；只作 HDSR 品牌级旁证，不确认具体型号。"
+    quote: "另外，检修人员在检查的过程中，还发现地下曝气风机室温度高达42℃，电动机端盖温度达83℃，环境温度和电动机端盖温度均不符合要求。"
 - id: c3
   cause: 吸入吸音器阻塞
   prior: medium

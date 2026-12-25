@@ -50,6 +50,14 @@ causes:
         doc: desmi-xp
         section: "8.2 保养与维护"
         quote: "如果换油后运行很短时间漏水检测探头立即报警，可能泵侧机械密封已经损坏，应更换机械密封。"
+      - type: case
+        case_id: "shi-yong-2021"
+        title: "4#ABS进水潜污泵故障维修探讨"
+        author: "施勇"
+        year: 2021
+        venue: "期刊网（原刊未标注）"
+        note: "跨品牌案例：ABS 进水潜污泵油室机械密封动环磨损→油室进水→油室探头报警停机；本次作 DESMI XP 油室机油乳化/含水条目的跨品牌旁证，不套用 DESMI 型号。"
+        quote: "由此可判断是由于水泵机械密封损坏、油室进水故障所致。"
   - id: c2
     cause: 低油位（上端机械密封渗漏）
     prior: medium

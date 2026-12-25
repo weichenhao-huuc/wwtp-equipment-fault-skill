@@ -49,6 +49,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.8"
         quote: "液体中含有大颗粒。"
+      - type: case
+        case_id: "wwdmag-grundfos-2015"
+        title: "Solving clogging issues in wastewater pumps"
+        author: "Wastewater Digest"
+        year: 2015
+        venue: "Wastewater Digest（行业媒体）"
+        note: "行业媒体案例（含 Grundfos 及经销商参与）：美国 Destin E-03 与 Oakdale 提升泵站，常规双叶片泵被油脂球、抹布、施工垃圾堵塞，运行时间拉长/压力下降；换用 Grundfos SL1 S-tube / SLV SuperVortex 后运行时间缩短、未再堵塞。只作 SL 系列“大颗粒/叶轮堵塞”“性能下降”旁证，不把案例数值当型号阈值。"
+        quote: "At the Destin E-03 duplex lift station, 5 hp pumps were clogging with rags and debris from area construction."
   - id: c2
     cause: 液体表面形成悬浮层。
     prior: medium

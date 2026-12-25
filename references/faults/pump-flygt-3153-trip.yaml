@@ -161,6 +161,14 @@ causes:
         doc: flygt-3153
         section: "7 Fehlerbehebung - Die Pumpe läuft, aber der Motorschutz löst aus"
         quote: "Überprüfen Sie mit einem Isolationsmessgerät mit 1000 VDC, ob der Widerstand zwischen den Phasen und zwischen einer beliebigen Phase und der Masse > 5 MΩ ist."
+      - type: case
+        case_id: "nanjing-flygt-2021"
+        title: "飞力Steady世代潜污泵维修小结"
+        author: "南京水泵维修"
+        year: 2021
+        venue: "南京水泵维修网"
+        note: "维修企业自述案例：中兴通讯南京研发中心负一层污水坑 Flygt 飞力 Steady 世代潜污泵（未写具体型号）；双机械密封磨损→油室/电机腔进水→电机绝缘下降；上轴承外圆磨损→转子扫膛→电机烧毁。只作 Flygt 潜污泵“定子绝缘损坏→保护跳闸”的同品牌跨型号旁证，不套用 3102/3085/3127/3153 具体型号阈值。"
+        quote: "拆开后发现双机械密封磨损，导致油室和电机腔进水，电机绝缘下降，这是不合闸的原因。"
   - id: c6
     cause: 输送介质密度过高。
     prior: medium
