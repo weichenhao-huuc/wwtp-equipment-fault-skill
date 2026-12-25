@@ -1,0 +1,204 @@
+# 现象：泵无法启动或者停机。控制面板显示电机保护断路器或保护装置跳闸（第 9 章第 2 组，p27）
+# 知识源：Grundfos《SE and SL, 9-30 kW》安装和操作说明书中文版 98142266 / ECM 1463063 / 09.2026（references/manuals/grundfos-se-sl.md，中文原文；仅收 9–30 kW，不含旧 SL1 / SLV 1.1–11 kW）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-se-sl-trip
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SE 与 SL 9–30 kW
+  models:
+  - 格兰富 SE 与 SL 9–30 kW 系列（50 Hz 与 60 Hz，DIN，Generation A；SE 带冷却套管、SL 不带；S-tube 与 SuperVortex 叶轮；具体型号、功率、电压、频率按铭牌）
+title: 泵无法启动或者停机，控制面板显示电机保护断路器或保护装置跳闸
+phenomenon:
+- 格兰富 SE/SL 9-30 kW 电机保护断路器跳闸
+- 格兰富 SE/SL 9-30 kW 保护装置跳闸
+- 格兰富 SE/SL 9-30 kW 无法启动 跳闸
+- 格兰富 SE/SL 9-30 kW 停机 跳闸
+- 格兰富 SE/SL 9–30 kW 电机保护跳闸
+- SE/SL 9-30 kW 电机保护断路器跳闸
+- SE/SL 9-30 kW 保护装置跳闸
+- SE/SL 9-30 kW 无法启动 停机 跳闸
+- SE/SL 9–30 kW 保护跳闸
+- SE and SL 9-30 kW 电机保护跳闸
+- SE/SL 9-30 kW 缺相
+- SE/SL 9-30 kW 热敏开关跳闸
+- SE/SL 9-30 kW 湿敏开关跳闸
+- SE/SL 9-30 kW 电源电缆损坏
+- SE/SL 9-30 kW 电压波动
+triage:
+- id: q1
+  ask: 请专业电工查三相供电：是不是缺失相位（缺相）？
+  why: 第 9 章第 2 组第 1 条（9-r2）列缺失相位，处理方法为重新建立所有相位
+  options:
+  - key: a
+    text: 是，缺失相位
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 查运行电流和负载：泵是不是过载？
+  why: 第 9 章第 2 组第 2 条（9-r3）列泵过载，处理方法为若故障无法自动消除则寻找原因并解决
+  options:
+  - key: a
+    text: 是，泵过载
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 断电挂牌后检查叶轮：是不是被杂质堵塞？
+  why: 第 9 章第 2 组第 3 条（9-r4）列叶轮被杂质堵塞，处理方法为清洁叶轮
+  options:
+  - key: a
+    text: 是，叶轮被杂质堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 请专业电工核对电机保护断路器整定：是不是设置不正确（未按额定电流设置）？
+  why: 第 9 章第 2 组第 4 条（9-r5）列电机保护断路器设置不正确，处理方法为根据额定电流设置
+  options:
+  - key: a
+    text: 是，设置不正确
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: 查控制面板/报警与冷却系统：是不是热敏开关跳闸、电机冷却不足？
+  why: 第 9 章第 2 组第 5 条（9-r6）列热敏开关跳闸、电机冷却不足，处理方法为重新建立电机冷却系统
+  options:
+  - key: a
+    text: 是，热敏开关跳闸且电机冷却不足
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: 查控制面板/报警：电机湿敏开关是不是跳闸了？
+  why: 第 9 章第 2 组第 6 条（9-r7）列电机湿敏开关跳闸，处理方法为与授权维修工厂联系；5.3.2 写湿敏开关不可逆、松开后必须更换
+  options:
+  - key: a
+    text: 是，湿敏开关跳闸
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 未发现
+    then: q7
+- id: q7
+  ask: 请专业电工检查电源电缆：是不是损坏（破损、绝缘异常或断线）？
+  why: 第 9 章第 2 组第 7 条（9-r8）列电源电缆损坏，处理方法为与授权维修工厂联系
+  options:
+  - key: a
+    text: 是，电源电缆损坏
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 未发现
+    then: q8
+- id: q8
+  ask: 请专业电工测量供电电压：是不是上下波动（偏差超过 ±10%）？
+  why: 第 9 章第 2 组第 8 条（9-r9）列电压上下波动，处理方法为重新确定合适供电电压、允许偏差 ±10%
+  options:
+  - key: a
+    text: 是，电压上下波动
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 未发现
+    other: 第 9 章第 2 组“泵无法启动或者停机，控制面板显示电机保护断路器或保护装置跳闸”的 8 条原因（缺失相位、泵过载、叶轮被杂质堵塞、电机保护断路器设置不正确、热敏开关跳闸且电机冷却不足、电机湿敏开关跳闸、电源电缆损坏、电压上下波动）均已排除；请联系格兰富或授权维修工厂。
+causes:
+- id: c1
+  cause: 缺失相位。
+  prior: high
+  confirm: 请专业电工查三相电源、熔断器与接线端子，确认是否缺相
+  fix: 重新建立所有相位。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第1条（9-r2）
+    quote: 缺失相位。
+- id: c2
+  cause: 泵过载。
+  prior: high
+  confirm: 查运行电流是否超过额定、泵是否过载（如卡阻、介质过重等），按手册过载处理
+  fix: 若该故障无法自动消除，则寻找故障原因并将其解决。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第2条（9-r3）
+    quote: 泵过载。
+- id: c3
+  cause: 叶轮被杂质堵塞。
+  prior: high
+  confirm: 断电挂牌后检查叶轮/流道是否被杂质堵塞，盘动是否卡滞
+  fix: 清洁叶轮。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第3条（9-r4）
+    quote: 叶轮被杂质堵塞。
+- id: c4
+  cause: 电机保护断路器设置不正确。
+  prior: high
+  confirm: 请专业电工核对电机保护断路器整定值，是否按额定电流设置（手册第 5 章写按额定电流 +15% 服务系数整定）
+  fix: 根据额定电流设置电机保护断路器。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第4条（9-r5）
+    quote: 电机保护断路器设置不正确。
+- id: c5
+  cause: 热敏开关跳闸，电机冷却不足。
+  prior: medium
+  confirm: 查热敏开关是否跳闸，并检查电机冷却系统（冷却套管/冷却液、流道是否堵塞、冷却是否不足）
+  fix: 重新建立电机冷却系统。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第5条（9-r6）
+    quote: 热敏开关跳闸。电机冷却不足。
+- id: c6
+  cause: 电机湿敏开关跳闸。
+  prior: medium
+  confirm: 查控制面板/报警是否显示电机湿敏开关跳闸（湿敏开关不可逆，松开后须更换）
+  fix: 与授权维修工厂联系。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第6条（9-r7）
+    quote: 电机湿敏开关跳闸。
+- id: c7
+  cause: 电源电缆损坏。
+  prior: medium
+  confirm: 请专业电工检查电源电缆外观、绝缘及通断，确认是否损坏
+  fix: 与授权维修工厂联系。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第7条（9-r8）
+    quote: 电源电缆损坏。
+- id: c8
+  cause: 电压上下波动。
+  prior: medium
+  confirm: 请专业电工测量供电电压是否上下波动，偏差是否超过 ±10%（手册第 5 章）
+  fix: 重新确定合适的供电电压。允许偏差为±10%。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p27 第2组第8条（9-r9）
+    quote: 电压上下波动。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查叶轮、耦合器或进水管时，只走吊环/吊链，不能拉电缆

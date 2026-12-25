@@ -202,3 +202,15 @@
 {"id": "c200", "kind": "diagnose", "text": "威乐 Rexa PRO-S04 噪音大", "expect": "pump-wilo-rexa-pro-s04-noise"}
 {"id": "c201", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 密封室监控报警", "expect": "pump-wilo-rexa-pro-s04-seal-chamber"}
 {"id": "c202", "kind": "diagnose", "text": "Rexa PRO-S04 密封室监控设备关闭水泵", "expect": "pump-wilo-rexa-pro-s04-seal-chamber"}
+{"id": "c203", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 无法启动", "expect": "pump-grundfos-se-sl-no-start"}
+{"id": "c204", "kind": "diagnose", "text": "SE and SL 9-30 kW 自行停机", "expect": "pump-grundfos-se-sl-no-start"}
+{"id": "c205", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 电机保护断路器跳闸", "expect": "pump-grundfos-se-sl-trip"}
+{"id": "c206", "kind": "diagnose", "text": "SE/SL 9-30 kW 缺相", "expect": "pump-grundfos-se-sl-trip"}
+{"id": "c207", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 流量不足", "expect": "pump-grundfos-se-sl-low-flow"}
+{"id": "c208", "kind": "diagnose", "text": "SE/SL 9-30 kW 达不到额定流量", "expect": "pump-grundfos-se-sl-low-flow"}
+{"id": "c209", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 启动后立即停止", "expect": "pump-grundfos-se-sl-immediate-stop"}
+{"id": "c210", "kind": "diagnose", "text": "SE/SL 9-30 kW 启动即停", "expect": "pump-grundfos-se-sl-immediate-stop"}
+{"id": "c211", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 振动大", "expect": "pump-grundfos-se-sl-noise"}
+{"id": "c212", "kind": "diagnose", "text": "SE/SL 9-30 kW 噪音大", "expect": "pump-grundfos-se-sl-noise"}
+{"id": "c213", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 电机液体液位过低", "expect": "pump-grundfos-se-sl-motor-liquid-low"}
+{"id": "c214", "kind": "diagnose", "text": "SE/SL 9-30 kW 上端机械密封渗漏", "expect": "pump-grundfos-se-sl-motor-liquid-low"}

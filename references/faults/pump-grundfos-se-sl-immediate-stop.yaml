@@ -1,0 +1,97 @@
+# 现象：泵能启动，但立即停止（第 9 章第 4 组，p28）
+# 知识源：Grundfos《SE and SL, 9-30 kW》安装和操作说明书中文版 98142266 / ECM 1463063 / 09.2026（references/manuals/grundfos-se-sl.md，中文原文；仅收 9–30 kW，不含旧 SL1 / SLV 1.1–11 kW）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-se-sl-immediate-stop
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SE 与 SL 9–30 kW
+  models:
+  - 格兰富 SE 与 SL 9–30 kW 系列（50 Hz 与 60 Hz，DIN，Generation A；SE 带冷却套管、SL 不带；S-tube 与 SuperVortex 叶轮；具体型号、功率、电压、频率按铭牌）
+title: 泵能启动，但立即停止
+phenomenon:
+- 格兰富 SE/SL 9-30 kW 启动后立即停止
+- 格兰富 SE/SL 9-30 kW 启动即停
+- 格兰富 SE/SL 9-30 kW 启动后马上停机
+- 格兰富 SE/SL 9-30 kW 立即停止
+- 格兰富 SE/SL 9-30 kW 一启动就停
+- 格兰富 SE/SL 9–30 kW 启动即停
+- SE/SL 9-30 kW 启动后立即停止
+- SE/SL 9-30 kW 启动即停
+- SE/SL 9-30 kW 启动后马上停机
+- SE/SL 9-30 kW 立即停止
+- SE/SL 9–30 kW 启动即停
+- SE and SL 9-30 kW 启动即停
+- SE and SL 9-30 kW 启动后立即停止
+triage:
+- id: q1
+  ask: 查泵和断路器：泵是不是被堵塞并导致电机保护断路器跳闸？
+  why: 第 9 章第 4 组第 1 条（9-r20）列泵堵塞导致电机保护断路器跳闸，处理方法为清洁泵
+  options:
+  - key: a
+    text: 是，泵堵塞且断路器跳闸
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 查电机和热敏开关：是不是电机过热导致热敏开关跳闸？
+  why: 第 9 章第 4 组第 2 条（9-r21）列电机过热导致热敏开关跳闸，处理方法为让泵冷却、清洁水泵；5.3.1 写标准泵 3 只双金属热敏开关 150 ℃ 断开
+  options:
+  - key: a
+    text: 是，电机过热导致热敏开关跳闸
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 检查液位开关和冷却液：液位开关是不是无法调整/故障，或冷却液泄漏？
+  why: 第 9 章第 4 组第 3 条（9-r22）列液位开关无法调整或故障、或冷却液泄漏，处理方法为检查乙二醇含量并联系授权维修工厂；8.1 用“丙二醇标尺”，原文术语不一致
+  options:
+  - key: a
+    text: 是，液位开关异常或冷却液泄漏
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    other: 第 9 章第 4 组“泵能启动，但立即停止”的 3 条原因（泵堵塞导致电机保护断路器跳闸、电机过热导致热敏开关跳闸、液位开关无法调整或故障或冷却液泄漏）均已排除；请联系格兰富或授权维修工厂。
+causes:
+- id: c1
+  cause: 泵堵塞，导致电机保护断路器跳闸。
+  prior: high
+  confirm: 查泵是否被杂物堵塞，并核对电机保护断路器是否跳闸
+  fix: 清洁泵。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第4组第1条（9-r20）
+    quote: 泵堵塞，导致电机保护断路器跳闸。
+- id: c2
+  cause: 电机过热导致热敏开关跳闸。
+  prior: high
+  confirm: 查电机是否过热、热敏开关是否跳闸（标准泵为 3 只双金属热敏开关，150 ℃ 断开）
+  fix: 让泵冷却。清洁水泵。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第4组第2条（9-r21）
+    quote: 电机过热导致热敏开关跳闸。
+- id: c3
+  cause: 液位开关无法调整或出现故障，又或者冷却液泄漏。
+  prior: medium
+  confirm: 检查液位开关能否正常调整/动作、是否故障；检查冷却液是否泄漏、含量是否异常（9-r22 原文写“乙二醇”，8.1 折射计写“丙二醇标尺”，术语以原文为准）
+  fix: 检查乙二醇的含量，然后联系授权的维修工厂。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第4组第3条（9-r22）
+    quote: 液位开关无法调整或出现故障，又或者冷却液泄漏。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查叶轮、耦合器或进水管时，只走吊环/吊链，不能拉电缆

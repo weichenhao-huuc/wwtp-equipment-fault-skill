@@ -1027,3 +1027,40 @@
 {"id": "t1025", "fault": "pump-wilo-rexa-pro-s04-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t1026", "fault": "pump-wilo-rexa-pro-s04-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t1027", "fault": "pump-wilo-rexa-pro-s04-seal-chamber", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1028", "fault": "pump-grundfos-se-sl-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1029", "fault": "pump-grundfos-se-sl-no-start", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1030", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1031", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1032", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1033", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1034", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1035", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1036", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1037", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1038", "fault": "pump-grundfos-se-sl-trip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1039", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1040", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1041", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1042", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1043", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1044", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1045", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1046", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1047", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1048", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1049", "fault": "pump-grundfos-se-sl-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b"}, "expect": "other"}
+{"id": "t1050", "fault": "pump-grundfos-se-sl-immediate-stop", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1051", "fault": "pump-grundfos-se-sl-immediate-stop", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1052", "fault": "pump-grundfos-se-sl-immediate-stop", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1053", "fault": "pump-grundfos-se-sl-immediate-stop", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1054", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1055", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1056", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1057", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1058", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1059", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1060", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1061", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1062", "fault": "pump-grundfos-se-sl-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1063", "fault": "pump-grundfos-se-sl-motor-liquid-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1064", "fault": "pump-grundfos-se-sl-motor-liquid-low", "answers": {"q1": "b"}, "expect": "other"}

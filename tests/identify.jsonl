@@ -159,3 +159,13 @@
 {"id": "i159", "text": "威乐 S04", "expect": "line:wilo-rexa-pro-s04"}
 {"id": "i160", "text": "Wilo-Rexa PRO-S03", "expect": "unknown"}
 {"id": "i161", "text": "Wilo-Rexa PRO-S04 切割型潜水排污泵", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i162", "text": "格兰富 SE/SL 9-30 kW 潜污泵", "expect": "line:grundfos-se-sl"}
+{"id": "i163", "text": "SE and SL 9-30 kW", "expect": "line:grundfos-se-sl"}
+{"id": "i164", "text": "格兰富 SE SL 9-30 kW", "expect": "line:grundfos-se-sl"}
+{"id": "i165", "text": "Grundfos SE/SL 9-30 kW", "expect": "line:grundfos-se-sl"}
+{"id": "i166", "text": "SE/SL 9-30 kW Generation A", "expect": "line:grundfos-se-sl"}
+{"id": "i167", "text": "SL1.110.200.220.4.52M.EX.51D 不出水", "expect": "line:grundfos-sl"}
+{"id": "i168", "text": "格兰富 SL1 不出水", "expect": "line:grundfos-sl"}
+{"id": "i169", "text": "SLV 振动大", "expect": "line:grundfos-sl"}
+{"id": "i170", "text": "SE/SL frame size 56", "expect": "unknown"}
+{"id": "i171", "text": "格兰富 SE and SL 9-30 kW 潜水排污泵", "expect": "line:grundfos-se-sl"}

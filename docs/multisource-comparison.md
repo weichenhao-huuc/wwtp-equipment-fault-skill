@@ -16,6 +16,7 @@
 - `cnp-wq.md`：南方泵业 WQ / WQF / WQ(JY) / WQ-QG（杭州南泵流体机械有限公司产品综合样本/使用说明书，编号 20250810，样本 p44 故障表 5 组 25 条；2026 版仅交叉核对）
 - `liancheng-wq2.md`：上海连成 WQ(II) 系列小型潜水排污泵（产品样本/使用说明书，2018 第一版第一次印刷，样本 p12 故障表 4 组 18 条；非切割型，与 WQX 不同系列）
 - `wilo-rexa-pro-s04.md`：Wilo-Rexa PRO-S04 安装及操作说明（WILO SE 官方中文，文档号 6094311，Ed.02/2026-05，PDF 32 页；切割型，第 10 章 p24–25 故障表 6 组 38 条；只收 S04，不含 S03/S02）
+- `grundfos-se-sl.md`：格兰富 SE / SL 9–30 kW 安装和操作说明书（Grundfos 官方中文，文档 98142266 / ECM 1463063 / 09.2026，PDF 44 页；非切割型，第 9 章 p27–28 故障表 6 组 31 条；只收 9–30 kW，不含旧 SL1/SLV 1.1–11 kW 与 SEV/SEG/SL Range 40）
 - `huadong-hdsr.md`：山东华东风机 HDSR 系列三叶罗茨鼓风机使用说明书（第九章故障表，中文）
 - `baishide-bkw.md`：百事德 BKW 型三叶罗茨鼓风机使用说明书（第七章故障表，中文；第三方文档站托管 PDF 全文，来源性质已标注）
 
@@ -313,6 +314,18 @@
 - 与其他系列对照：与 `grundfos-sl`（SL1/SLV，1.1–11 kW，8 组 26 条）不同：Wilo 为 6 组 38 条、切割型、双金属双温度回路（动作值未给）+ 外部铅芯湿度电极 30 kOhm + 1800 ml 油室，不可套格兰富的 150 ℃/PTC/Pt1000 或冷却液；与 Flygt 3153（Hard-Iron Chopper，5 组 23 条）不同；与 CNP WQ、上海连成 WQ(II) 等非切割泵在结构、材质、故障表均不同。
 - 案例：C 区零结果，38 个 cause_key 均未找到明确写 Wilo-Rexa PRO-S04（含具体型号）的公开故障、报警、拆检或维修记录，`references/cases/` 无本系列案例文件；官方产品页、经销商页、控制装置故障代码页、旧版 Rexa PRO 文档等仅边界/排除项。
 
+## 7R. 格兰富 SE / SL 9–30 kW 对照要点
+
+- 来源与范围：Grundfos 官方中文《SE and SL, 9-30 kW 安装和操作说明书》（文档 98142266，ECM 1463063，09.2026，PDF 44 页，中文正文 p4–29），quote 用中文原文，独立成册 IOM。只收 SE/SL 9–30 kW、50/60 Hz、DIN、Generation A；SE 带冷却套管、SL 不带；叶轮为 S-tube（开放式/封闭式单/双通道）与 SuperVortex，无切割刀盘、非切割型，归 `submersible-sewage-pump`。不含 SEV、SEG、SL Range 40、其他功率段与产品中心 frame size 56 的 63/68 kW 型号（如 `SL.56H.630.4.EX.51D.150.2`）；手册无逐型号功率/流量/扬程表，只有型号代码规则，具体按铭牌。
+- 与 `grundfos-sl`（旧 SL1/SLV，1.1–11 kW，文档 3379449）关系：两本不同手册、不同功率段、不同故障表；本 IOM 铭牌示例也出现 SL1 字样（`SL1.110.200.220.4.52M.EX.51D`），故 `grundfos-se-sl` 不用裸 SL1/SLV 作别名，须按完整 Type 码与功率段区分，旧 SL1/SLV 的故障表、阈值与 3 篇案例（`wwdmag-grundfos-2015`、`grundfos-townsville-2024`、`grundfos-kxg034-2024`）不挂本系列。
+- 使用条件与安装：pH 6–14（波动时 4–14）、密度 1000 kg/m³ 与运动粘度 1 cSt 为参数基准（不是上限）、液体 0–40 ℃（防爆短时 60 ℃/3 min）、防爆环境 -20～+40 ℃、连续 S1、最大启动 20 次/h、最大潜水 20 m、IP68、固体颗粒 35–125 mm、电压偏差 ±10%。仅立式潜水（自动耦合）+ 立式/卧式干式（干式必须带冷却套管），无移动湿式、无无套管干式；潜水不得干转并须附加液位开关；防爆 SL 须完全浸没至电机顶部，防爆 SE 泵壳须始终被液体覆盖。
+- 材质与绝缘：材质按 2.4.2 只到类别——默认铸铁壳/铸铁叶轮/铸铁吸入口盖/铸铁电机外壳，Q 为不锈钢叶轮，W 为白口铸铁叶轮和吸入盖；无具体牌号与轴/密封副材质。电机绝缘 H 级 180 ℃（旧 `grundfos-sl` 的 F 级与 130 ℃/140 ℃ 口径不套用）。
+- 监测与保护：标准泵 3 只双金属热敏开关 150 ℃ 断开（12–24 V DC、回路 ≤3 Ω）；PTC 为 FPV/选配（2.5–7.5 V、三重热电阻 <500 Ω），不得写成标配或把 150 ℃ 当 PTC 阈值；湿敏开关（不可逆）+ 泄漏室液位开关；选配 Pt1000（轴承 90 ℃ 警告、130 ℃ 停泵，定子 150 ℃ 停泵）、PVS 3、SM 113、IO 113（绝缘 >10 MΩ 正常、10–1 MΩ 警告、<1 MΩ 报警）；电机液体 SML3，SE 12.5/13.8 L、SL 4.1/5.1 L（60 Hz 表部分 SE 栏空白，不补 0），每年或 2000 h 更换，手册未给配比。
+- 防爆与原文疑点：Ex 与非 Ex 版本均有（型号代码 N/EX），证书 FM14ATEX0002X、IECEx FMG 14.0003X、SGS26UKEX0014X；铭牌标志写 `Ex db h ib`，但特殊条件 14 明确 ATEX/UKEX 证书仅覆盖 `II 2G Ex db IIB T4/T3, Gb`，不含概念 h（h 为制造商自发声明，未经 FM 审查认可）。变频器驱动 T3、不得泵送易爆/可燃/易燃液体；10.4 非防爆环境温度句自相矛盾不引用；2.4.2 频率表“5 60 Hz”疑为 50 Hz 排印错误、p25 两张叶轮间隙表标题都印“开放式 S-tube”而第一表实含封闭式单/双通道项、8.1“丙二醇标尺”与 9-r22“乙二醇”不一致，均保留原文并注疑点。
+- 故障表：第 9 章“故障排除”p27–28，6 组 31 条——无明显原因无法启动或自行停机 1、无法启动或停机且控制面板显示电机保护断路器或保护装置跳闸 8、能运转但无法达到额定流量 10、能启动但立即停止 3、振动或噪音过大 8、电机液体液位过低 1；cause_key 记 9-r1–9-r31。第 3/5 组“转动方向错误”各保留；第 3 组“泵未与自动耦合器正确连接”与第 5 组“泵未与自动耦合器连接到位”措辞不同分别保留；9-r22 属第 4 组，9-r25“规定扬程”照原文不改“额定扬程”；9-r31 为单独第 6 组；不新增 Flygt/ABS/Wilo 等系列的“频繁启停/轴承发热/压力波动”等行。
+- 与其他系列对照：与旧 `grundfos-sl`（SL1/SLV，1.1–11 kW，8 组 26 条）不同；与 Wilo-Rexa PRO-S04（切割型，6 组 38 条）结构、功率段、故障表均不同；与 CNP WQ、上海连成 WQ(II) 等非切割泵阈值（pH、密度、温度、绝缘）均不同，不可互套。
+- 案例：C 区零结果，31 个 cause_key 均未找到明确写 SE/SL 9–30 kW 的公开故障、报警、拆检或维修记录，`references/cases/` 无本系列案例文件；官方安全指示、产品分类页、经销商 SE1 页、旧 SL1/SLV 案例等仅边界/排除项。
+
 ## 7A. 泵类 / 格栅 L2 案例补充（2026-12 补）
 
 - `nanjing-flygt-2021`（南京水泵维修网，维修企业自述）：中兴通讯南京研发中心负一层污水坑 Flygt 飞力 Steady 世代潜污泵（未写具体型号）；双机械密封磨损→油室/电机腔进水→电机绝缘下降；上轴承外圆磨损→转子扫膛→电机烧毁。挂 Flygt 3102 / 3085 / 3127 / 3153 的 `trip` c5“定子相间和对地绝缘损坏”，只作同品牌跨型号旁证，不套用具体型号阈值。
@@ -536,8 +549,16 @@
 - 按 Wilo-Rexa PRO-S04 全部 6 个现象、38 条原因计：0/6 条目、0/38 条原因有案例旁证；6 条条目均为零案例。全库零案例条目由 53 条增至 59 条（3312 的 5 条 + 3315 的 4 条 + 3356 的 4 条 + 3400 的 4 条 + 3531 的 5 条 + 3231 的 5 条 + 3306 的 5 条 + ABS XFP PE1–PE3 的 4 条 + EBARA DKEU / DKEXU 的 5 条 + 南方泵业 WQ 的 5 条 + 上海连成 WQ(II) 的 4 条 + Wilo-Rexa PRO-S04 的 6 条 + HDSR 电机不转、HDSR 漏油、锦工漏油）。
 - 案例文件 74 篇、被引用 52 篇、引用 198 次；条目 168 条、原因 780 条，109/168 条目、163/780 原因有案例旁证；22 篇未挂原因的边界记录。
 
+## 11T. 2026-12-25 格兰富 SE / SL 9–30 kW 零案例（74 篇 / 198 次引用 / 零案例 65 条）
+
+- 正式案例 0 篇：按 A 区实际 31 个 cause_key（9-r1–9-r31，6 个故障组）逐项检索，未找到明确写格兰富 SE/SL 9–30 kW（含具体型号或完整 Type 码）的公开故障、报警、拆检或维修记录；`references/cases/` 未新增本系列案例文件。
+- 边界记录（未落盘为案例文件，均不挂 cause_key）：格兰富官方安全指示与产品中心 SE/SL 分类页、经销商 SE1 产品页、旧 `grundfos-sl`（SL1/SLV 1.1–11 kW）手册与已有案例。
+- 排除项：旧 `grundfos-sl` 的 3 篇案例（`wwdmag-grundfos-2015`、`grundfos-townsville-2024`、`grundfos-kxg034-2024`）、其他格兰富系列（SEV、SEG、SL Range 40、frame size 56 63/68 kW）资料及其他品牌泵资料，均不当作 SE/SL 9–30 kW 案例。
+- 按格兰富 SE/SL 9–30 kW 全部 6 个现象、31 条原因计：0/6 条目、0/31 条原因有案例旁证；6 条条目均为零案例。全库零案例条目由 59 条增至 65 条（3312 的 5 条 + 3315 的 4 条 + 3356 的 4 条 + 3400 的 4 条 + 3531 的 5 条 + 3231 的 5 条 + 3306 的 5 条 + ABS XFP PE1–PE3 的 4 条 + EBARA DKEU / DKEXU 的 5 条 + 南方泵业 WQ 的 5 条 + 上海连成 WQ(II) 的 4 条 + Wilo-Rexa PRO-S04 的 6 条 + 格兰富 SE/SL 9–30 kW 的 6 条 + HDSR 电机不转、HDSR 漏油、锦工漏油）。
+- 案例文件 74 篇、被引用 52 篇、引用 198 次；条目 174 条、原因 811 条，109/174 条目、163/811 原因有案例旁证；22 篇未挂原因的边界记录。
+
 ## 12. 后续怎么用
 
-- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3306 / 3312 / 3315 / 3356 / 3400 / 3531 / 3153 已分别独立收录 5 条；Sulzer ABS XFP PE1–PE3 独立收录 4 条（`pump-abs-xfp-pe1-pe3-no-run/cycling/low-flow/noise`，覆盖第 15 章 Table 16）；EBARA DKEU / DKEXU 独立收录 5 条（`pump-ebara-dkeu-dkexu-no-start/no-function/low-flow/overcurrent/noise`，覆盖 §7 Troubleshooting 5 组 29 行）；南方泵业 WQ / WQF / WQ(JY) / WQ-QG 独立收录 5 条（`pump-cnp-wq-low-flow/no-start/pressure-fluctuation/overcurrent/bearing-heat`，覆盖样本第 44 页 5 组 25 行；WQ-QG 切割型暂留本 line）；上海连成 WQ(II) 独立收录 4 条（`pump-liancheng-wq2-low-flow/no-start/stator-burn/overcurrent`，覆盖样本第 12 页 4 组 18 行；非切割型，与 WQX 不同系列）；Wilo-Rexa PRO-S04 独立收录 6 条（`pump-wilo-rexa-pro-s04-no-start/trip/no-flow/low-performance/noise/seal-chamber`，覆盖第 10 章 p24–25 共 6 组 38 行；切割型，单独挂 `submersible-cutting-pump`，不并入 WQX/3153/Amarex N S）（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3306 / 3312 / 3315 / 3356 / 3400 / 3531 / 3153 已分别独立收录 5 条；Sulzer ABS XFP PE1–PE3 独立收录 4 条（`pump-abs-xfp-pe1-pe3-no-run/cycling/low-flow/noise`，覆盖第 15 章 Table 16）；EBARA DKEU / DKEXU 独立收录 5 条（`pump-ebara-dkeu-dkexu-no-start/no-function/low-flow/overcurrent/noise`，覆盖 §7 Troubleshooting 5 组 29 行）；南方泵业 WQ / WQF / WQ(JY) / WQ-QG 独立收录 5 条（`pump-cnp-wq-low-flow/no-start/pressure-fluctuation/overcurrent/bearing-heat`，覆盖样本第 44 页 5 组 25 行；WQ-QG 切割型暂留本 line）；上海连成 WQ(II) 独立收录 4 条（`pump-liancheng-wq2-low-flow/no-start/stator-burn/overcurrent`，覆盖样本第 12 页 4 组 18 行；非切割型，与 WQX 不同系列）；Wilo-Rexa PRO-S04 独立收录 6 条（`pump-wilo-rexa-pro-s04-no-start/trip/no-flow/low-performance/noise/seal-chamber`，覆盖第 10 章 p24–25 共 6 组 38 行；切割型，单独挂 `submersible-cutting-pump`，不并入 WQX/3153/Amarex N S）；格兰富 SE/SL 9–30 kW 独立收录 6 条（`pump-grundfos-se-sl-no-start/trip/low-flow/immediate-stop/noise/motor-liquid-low`，覆盖第 9 章 p27–28 共 6 组 31 行；非切割型，归 `submersible-sewage-pump`，不并入旧 `grundfos-sl`）（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
 - **收录方法**：照 `docs/authoring-workflow.md` 走；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。

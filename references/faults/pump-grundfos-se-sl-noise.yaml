@@ -1,0 +1,202 @@
+# 现象：泵出现振动或噪音过大（第 9 章第 5 组，p28）
+# 知识源：Grundfos《SE and SL, 9-30 kW》安装和操作说明书中文版 98142266 / ECM 1463063 / 09.2026（references/manuals/grundfos-se-sl.md，中文原文；仅收 9–30 kW，不含旧 SL1 / SLV 1.1–11 kW）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-grundfos-se-sl-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: 格兰富（Grundfos）
+  series: SE 与 SL 9–30 kW
+  models:
+  - 格兰富 SE 与 SL 9–30 kW 系列（50 Hz 与 60 Hz，DIN，Generation A；SE 带冷却套管、SL 不带；S-tube 与 SuperVortex 叶轮；具体型号、功率、电压、频率按铭牌）
+title: 泵出现振动或噪音过大
+phenomenon:
+- 格兰富 SE/SL 9-30 kW 振动
+- 格兰富 SE/SL 9-30 kW 噪音大
+- 格兰富 SE/SL 9-30 kW 噪声大
+- 格兰富 SE/SL 9-30 kW 振动噪音
+- 格兰富 SE/SL 9–30 kW 噪音大
+- SE/SL 9-30 kW 振动
+- SE/SL 9-30 kW 噪音
+- SE/SL 9-30 kW 噪声
+- SE/SL 9-30 kW 振动大
+- SE/SL 9-30 kW 异响
+- SE/SL 9–30 kW 振动噪音
+- SE and SL 9-30 kW 噪音大
+- SE and SL 9-30 kW 振动
+triage:
+- id: q1
+  ask: 断电挂牌后检查泵：是不是部分被杂质堵塞？
+  why: 第 9 章第 5 组第 1 条（9-r23）列泵部分被杂质堵塞，处理方法为清洁泵
+  options:
+  - key: a
+    text: 是，泵部分堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 请专业电工核对电机转向：转动方向是不是错误？
+  why: 第 9 章第 5 组第 2 条（9-r24）列转动方向错误，处理方法为互换电机的两个相位
+  options:
+  - key: a
+    text: 是，转动方向错误
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 查运行工况：泵是不是在规定扬程以外运行？
+  why: 第 9 章第 5 组第 3 条（9-r25）列泵在规定扬程以外运行，处理方法为重新设置正确的运行条件
+  options:
+  - key: a
+    text: 是，在规定扬程以外运行
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 检查泵本体：是否存在非上述原因引起的泵本体故障？
+  why: 第 9 章第 5 组第 4 条（9-r26）列泵有问题，处理方法为修理泵或联系授权维修工厂
+  options:
+  - key: a
+    text: 是，泵本体有问题
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: 检查自动耦合器：泵是不是没有连接到位？
+  why: 第 9 章第 5 组第 5 条（9-r27）列泵未与自动耦合器连接到位，处理方法为排空泵坑、提起泵后重新置于自动耦合装置上
+  options:
+  - key: a
+    text: 是，未连接到位
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: 检查进水管和吸入状态：泵是不是正在发生汽蚀？
+  why: 第 9 章第 5 组第 6 条（9-r28）列泵正发生汽蚀，处理方法为清洁进水管
+  options:
+  - key: a
+    text: 是，泵发生汽蚀
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 未发现
+    then: q7
+- id: q7
+  ask: 检查叶轮：是不是不平衡？
+  why: 第 9 章第 5 组第 7 条（9-r29）列叶轮不平衡，处理方法为与授权维修工厂联系
+  options:
+  - key: a
+    text: 是，叶轮不平衡
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 未发现
+    then: q8
+- id: q8
+  ask: 检查安装：基座支架、自动耦合装置、环形支架或导轨是不是安装有误？
+  why: 第 9 章第 5 组第 8 条（9-r30）列基座支架、自动耦合装置、环形支架或导轨安装有误，处理方法为正确安装零件
+  options:
+  - key: a
+    text: 是，安装有误
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 未发现
+    other: 第 9 章第 5 组“泵出现振动或噪音过大”的 8 条原因（泵部分被杂质堵塞、转动方向错误、泵在规定扬程以外运行、泵有问题、泵未与自动耦合器连接到位、泵正发生汽蚀、叶轮不平衡、基座支架/自动耦合装置/环形支架/导轨安装有误）均已排除；请联系格兰富或授权维修工厂。
+causes:
+- id: c1
+  cause: 泵部分被杂质堵塞。
+  prior: high
+  confirm: 断电挂牌后检查泵/叶轮/流道是否部分被杂质堵塞
+  fix: 清洁泵。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第1条（9-r23）
+    quote: 泵部分被杂质堵塞。
+- id: c2
+  cause: 转动方向错误。
+  prior: high
+  confirm: 请专业电工核对电机转向/相序，确认转动方向是否正确
+  fix: 互换电机的两个相位。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第2条（9-r24）
+    quote: 转动方向错误。
+- id: c3
+  cause: 泵在规定扬程以外运行。
+  prior: medium
+  confirm: 查运行流量/扬程是否超出规定扬程范围（原文“规定扬程”，不改“额定扬程”）
+  fix: 重新设置正确的运行条件。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第3条（9-r25）
+    quote: 泵在规定扬程以外运行。
+- id: c4
+  cause: 泵有问题。
+  prior: low
+  confirm: 排除堵塞、转向、工况、汽蚀、叶轮及安装因素后，检查泵本体是否有异常（必要时联系授权维修工厂确认）
+  fix: 修理泵或联系授权维修工厂（若有需要）。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第4条（9-r26）
+    quote: 泵有问题。
+- id: c5
+  cause: 泵未与自动耦合器连接到位。
+  prior: medium
+  confirm: 排空泵坑后检查泵与自动耦合器是否完全到位、贴合
+  fix: 将泵坑内的液体排空。将泵提起，然后将泵置于自动耦合装置上。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第5条（9-r27）
+    quote: 泵未与自动耦合器连接到位。
+- id: c6
+  cause: 泵正发生汽蚀。
+  prior: medium
+  confirm: 检查进水条件是否引起汽蚀（进水管堵塞、吸入不足等），清洁进水管后是否改善
+  fix: 清洁进水管。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第6条（9-r28）
+    quote: 泵正发生汽蚀。
+- id: c7
+  cause: 叶轮不平衡。
+  prior: low
+  confirm: 查叶轮是否不平衡（振动/磨损/附着物等），必要时联系授权维修工厂检查
+  fix: 与授权维修工厂联系。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第7条（9-r29）
+    quote: 叶轮不平衡。
+- id: c8
+  cause: 基座支架、自动耦合装置、环形支架或导轨安装有误。
+  prior: medium
+  confirm: 检查基座支架、自动耦合装置、环形支架、导轨安装是否正确（固定、对中、连接）
+  fix: 正确安装零件。
+  sources:
+  - type: manual
+    doc: grundfos-se-sl
+    section: 9 故障排除 p28 第5组第8条（9-r30）
+    quote: 基座支架、自动耦合装置、环形支架或导轨安装有误。
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 机组不得有异常噪声或振动；轴承温升不得超过环境温度 35℃或设定温度
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
