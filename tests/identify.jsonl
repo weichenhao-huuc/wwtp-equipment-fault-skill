@@ -143,3 +143,11 @@
 {"id": "i143", "text": "WQ-QG 潜污泵", "expect": "line:cnp-wq"}
 {"id": "i144", "text": "40WQ5-7-0.37", "expect": "line:cnp-wq"}
 {"id": "i145", "text": "WQ(JY) 搅匀型潜污泵", "expect": "line:cnp-wq"}
+{"id": "i146", "text": "上海连成 WQ(II) 潜污泵", "expect": "line:liancheng-wq2"}
+{"id": "i147", "text": "上海连成 小型潜污泵", "expect": "line:liancheng-wq2"}
+{"id": "i148", "text": "连成 WQ2", "expect": "line:liancheng-wq2"}
+{"id": "i149", "text": "WQ(II) 潜污泵", "expect": "line:liancheng-wq2"}
+{"id": "i150", "text": "50WQ(II)15-8-0.75", "expect": "line:liancheng-wq2"}
+{"id": "i151", "text": "150WQ(II)150-10-7.5", "expect": "line:liancheng-wq2"}
+{"id": "i152", "text": "上海连成 小型潜水排污泵", "expect": "line:liancheng-wq2"}
+{"id": "i153", "text": "上海连成 WQX 不出水", "expect": "line:liancheng-wqx"}

@@ -185,3 +185,8 @@
 {"id": "c183", "kind": "diagnose", "text": "南泵 WQ 电流过大", "expect": "pump-cnp-wq-overcurrent"}
 {"id": "c184", "kind": "diagnose", "text": "WQF 潜污泵轴承发热", "expect": "pump-cnp-wq-bearing-heat"}
 {"id": "c185", "kind": "diagnose", "text": "南方泵业 WQ-QG 流量不足", "expect": "pump-cnp-wq-low-flow"}
+{"id": "c186", "kind": "diagnose", "text": "上海连成 WQ(II) 潜污泵流量不足", "expect": "pump-liancheng-wq2-low-flow"}
+{"id": "c187", "kind": "diagnose", "text": "连成 WQ(II) 不能起动", "expect": "pump-liancheng-wq2-no-start"}
+{"id": "c188", "kind": "diagnose", "text": "WQ(II) 潜污泵定子烧坏", "expect": "pump-liancheng-wq2-stator-burn"}
+{"id": "c189", "kind": "diagnose", "text": "上海连成 WQ2 电流过大", "expect": "pump-liancheng-wq2-overcurrent"}
+{"id": "c190", "kind": "diagnose", "text": "50WQ(II)15-8-0.75 不出水", "expect": "pump-liancheng-wq2-low-flow"}
