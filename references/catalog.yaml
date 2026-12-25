@@ -182,13 +182,27 @@ categories:
               - pump-flygt-3301-rapid-cycle
               - pump-flygt-3301-trip
               - pump-flygt-3301-low-flow
+          - id: flygt-3312
+            brand: Xylem Flygt（飞力）
+            series: 3312 系列（N3312）
+            models: ["Flygt N3312（N 液压；手册 887315_5.0 第 3.2 节列驱动单元 705/715/735/745/765/775、706/716/736/746/766/776、835/845/865/875、836/846/866/876、862/872/882/892、863/873/883/893，具体型号与驱动单元按铭牌）"]
+            status: active
+            manual: flygt-3312
+            aliases: [Flygt N3312, Flygt 3312, 飞力 3312, Xylem 3312, N 3312, 3312]
+            note: 手册 887315_5.0（俄文，164 页，2019-02）为 N3231/N3306/N3312/N3356/N3400 五个 N 液压型号共用，本 line 只收 N3312；与 C3312（C 系列通道叶轮泵，另有 172 页 IOM）同名不同系列，不得误引。IOM 正文无 N3312 独立材质表，本条目未引用样本材质。第 7 章 7.1–7.5 共 5 现象 / 23 原因，原文为俄文，quote 用俄文。§5.3 绝缘检查原文“не должно превышать 5 мегом”（字面“不得超过 5 兆欧”）与 §6.4（≤1 kV >5 MΩ）、§6.5（1.2–6.6 kV 最低 5 MΩ/kV，25 °C）相反，条目按 §6.4/§6.5 判定并保留说明。驱动单元分 ≤1 kV 与 1.2–6.6 kV，冷却与密封润滑按驱动单元分水+油或水乙二醇（§6.8），不能笼统按单一冷却液/油室处理；其他 Flygt 系列未在本条目覆盖
+            entries:
+              - pump-flygt-3312-no-start
+              - pump-flygt-3312-wont-stop
+              - pump-flygt-3312-rapid-cycle
+              - pump-flygt-3312-trip
+              - pump-flygt-3312-low-flow
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）
-            models: ["N 系列其他型号（3312 / 3315 / 3356 / 3400 / 3531 等待补型号表）"]
+            models: ["N 系列其他型号（3315 / 3356 / 3400 / 3531 等待补型号表；手册 887315_5.0 另涉及 N3231/N3306，尚未列入本轮路线）"]
             status: planned
-            aliases: [N 系列, N 3312, 3312, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
-            note: 目前已收录 Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301（line flygt-3102 / flygt-3127 / flygt-3085 / flygt-3069 / flygt-3171 / flygt-3202 / flygt-3301）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
+            aliases: [N 系列, N 3315, 3315, N 3356, 3356, N 3400, 3400, N 3531, 3531]
+            note: 目前已收录 Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3312（line flygt-3102 / flygt-3127 / flygt-3085 / flygt-3069 / flygt-3171 / flygt-3202 / flygt-3301 / flygt-3312）；3153 为切割型，收录在切割型潜水排污泵下（line flygt-3153）；这些型号请按具体系列查，其他 N 系列型号未收录
       - id: submersible-cutting-pump
         name: 切割型潜水排污泵
         status: active
