@@ -1,0 +1,114 @@
+# 现象：泵不启动（第 7.2 节 La bomba no arranca）
+# 知识源：Flygt 3315 西班牙文 IOM 899123_26.0 第 7.2 节（references/manuals/flygt-3315.md，西班牙文原文+项目中文翻译；6 个 3315 型号均 N 液压）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-flygt-3315-no-start
+equipment: 潜水排污泵
+applies_to:
+  brand: Xylem Flygt（飞力）
+  series: 3315 系列
+  models: ["Flygt 3315 系列（手册 899123_26.0；N 液压 6 型号：3315.090/.095/.180/.185/.660/.670；.090/.095/.670 防爆；具体型号按铭牌）"]
+title: 泵不启动
+phenomenon:
+  - Flygt 3315 不能启动
+  - Flygt 3315 不启动
+  - Flygt N3315 不启动
+  - N3315 不转
+  - 飞力 3315 不转
+  - 3315 泵不启动
+  - 泵不启动
+  - 泵启动不了
+  - 不能启动
+  - 自动不启动手动能启动
+  - 控制柜报警泵不启动
+triage:
+  - id: q1
+    ask: 先看控制柜面板：有没有报警信号？
+    why: 第 7.2 节第一条原因是控制面板报警已触发，面板状态可直接观察
+    options:
+      - key: a
+        text: 有报警信号
+        conclude: [c1]
+      - key: b
+        text: 没有报警信号
+        then: q2
+      - key: c
+        text: 看不出或没有控制面板
+        then: q2
+  - id: q2
+    ask: 现场试一下：泵能不能手动启动，只是自动模式不启动？
+    why: 第 7.2 节单列了“不能自动启动但可手动启动”，用来区分控制回路和主回路问题
+    options:
+      - key: a
+        text: 手动能启动，自动不启动
+        conclude: [c2]
+      - key: b
+        text: 手动也启动不了，或完全不动作
+        then: q3
+  - id: q3
+    ask: 请电工查进线电源：主开关、控制电压、熔断器和三相电压是不是正常？
+    why: 第 7.2 节列了设备没有电压，包含主开关未合、无控制电压、熔断器断、三相缺相等
+    options:
+      - key: a
+        text: 不正常，主开关没合、熔断器断、没控制电压或缺相
+        conclude: [c3]
+      - key: b
+        text: 供电正常，主开关、熔断器、三相电压都正常
+        then: q4
+  - id: q4
+    ask: 断电挂牌后盘叶轮：叶轮能不能自由转动，有没有卡死？
+    why: 第 7.2 节列了叶轮卡死，盘车即可确认
+    options:
+      - key: a
+        text: 盘不动或卡住
+        conclude: [c4]
+      - key: b
+        text: 能自由转动
+        other: 第 7.2 节列的四类原因（控制面板报警、不能自动但可手动启动、设备没有电压、叶轮卡死）均已排除，联系 Xylem Flygt 销售或授权服务代表并提供铭牌序列号。
+causes:
+  - id: c1
+    cause: 控制面板报警已触发。
+    prior: high
+    confirm: 控制面板有报警信号；按手册处置确认叶轮转动顺畅、传感器未报警、过载保护未动作
+    fix: 确认叶轮转动顺畅、传感器指示未报警、过载保护未动作；问题持续时联系销售或授权服务代表。
+    sources:
+      - type: manual
+        doc: flygt-3315
+        section: "7.2"
+        quote: "Se ha disparado una alarma en el panel de control."
+  - id: c2
+    cause: 泵不能自动启动，但可以手动启动。
+    prior: high
+    confirm: 手动启动正常、自动模式不启动；启动液位调节器、接线、继电器和接触器线圈或手动/自动控制开关异常
+    fix: 确认启动液位调节器正常（必要时清洁或更换）、所有接线完好、继电器和接触器线圈完好、控制开关（手动/自动）两位置都接通，并检查控制回路及功能。
+    sources:
+      - type: manual
+        doc: flygt-3315
+        section: "7.2"
+        quote: "La bomba no arranca automáticamente, pero es posible arrancarla manualmente."
+  - id: c3
+    cause: 设备没有电压。
+    prior: high
+    confirm: 主开关未合上、启动设备无控制电压、熔断器断或未固定、供电三相缺相、过载保护动作或电机电缆损坏
+    fix: 确认主开关已合上、启动设备有控制电压、熔断器完好、供电线路三相都有电压、全部熔断器容量正确并固定、过载保护未动作、电机电缆未损坏。
+    sources:
+      - type: manual
+        doc: flygt-3315
+        section: "7.2"
+        quote: "La instalación no recibe tensión."
+  - id: c4
+    cause: 叶轮卡死。
+    prior: high
+    confirm: 断电挂牌后盘叶轮盘不动或卡死，叶轮被杂物缠绕
+    fix: 清理叶轮和泵坑（集水井），防止叶轮再次堵塞。
+    sources:
+      - type: manual
+        doc: flygt-3315
+        section: "7.2"
+        quote: "El impulsor está atascado."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电机严重故障、保护反复跳闸或缺相时，立即停机断电排查，不得反复强行启动
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮时，只走吊环/吊链，不能拉电缆

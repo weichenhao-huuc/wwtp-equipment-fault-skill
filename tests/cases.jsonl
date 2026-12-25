@@ -131,3 +131,9 @@
 {"id": "c129", "kind": "diagnose", "text": "Flygt 3312 潜污泵电机保护跳闸", "expect": "pump-flygt-3312-trip"}
 {"id": "c130", "kind": "diagnose", "text": "Flygt 3312 潜污泵不出水", "expect": "pump-flygt-3312-low-flow"}
 {"id": "c131", "kind": "diagnose", "text": "飞力 N3312 不出水", "expect": "pump-flygt-3312-low-flow"}
+{"id": "c132", "kind": "diagnose", "text": "Flygt 3315 潜污泵不能启动", "expect": "pump-flygt-3315-no-start"}
+{"id": "c133", "kind": "diagnose", "text": "Flygt 3315 潜污泵液位到了还不停机", "expect": "pump-flygt-3315-wont-stop"}
+{"id": "c134", "kind": "diagnose", "text": "Flygt 3315 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3315-rapid-cycle"}
+{"id": "c135", "kind": "diagnose", "text": "Flygt 3315 潜污泵电机保护跳闸", "expect": "pump-flygt-3315-trip"}
+{"id": "c136", "kind": "diagnose", "text": "Flygt 3315 潜污泵不出水", "expect": "pump-flygt-3315-low-flow"}
+{"id": "c137", "kind": "diagnose", "text": "飞力 N3315 不出水", "expect": "pump-flygt-3315-low-flow"}
