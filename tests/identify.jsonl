@@ -119,3 +119,11 @@
 {"id": "i119", "text": "N 3306 系列潜污泵", "expect": "line:flygt-3306"}
 {"id": "i120", "text": "3306 系列潜污泵", "expect": "line:flygt-3306"}
 {"id": "i121", "text": "Xylem NP3306 潜污泵", "expect": "line:flygt-3306"}
+{"id": "i122", "text": "ABS XFP 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i123", "text": "Sulzer ABS XFP 100E 不启动", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i124", "text": "XFP 100E-CB1", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i125", "text": "ABS XFP PE3 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i126", "text": "XFP 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i127", "text": "Sulzer ABS 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i128", "text": "ABS XFP 100G-CB1 频繁启停", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i129", "text": "苏尔寿 ABS XFP PE3", "expect": "line:abs-xfp-pe1-pe3"}

@@ -167,3 +167,9 @@
 {"id": "c165", "kind": "diagnose", "text": "Flygt 3306 潜污泵电机保护跳闸", "expect": "pump-flygt-3306-trip"}
 {"id": "c166", "kind": "diagnose", "text": "Flygt 3306 潜污泵不出水", "expect": "pump-flygt-3306-low-flow"}
 {"id": "c167", "kind": "diagnose", "text": "飞力 N3306 不出水", "expect": "pump-flygt-3306-low-flow"}
+{"id": "c168", "kind": "diagnose", "text": "ABS XFP 潜污泵不启动", "expect": "pump-abs-xfp-pe1-pe3-no-run"}
+{"id": "c169", "kind": "diagnose", "text": "ABS XFP 100E-CB1 电机热保护动作，冷却后重启", "expect": "pump-abs-xfp-pe1-pe3-cycling"}
+{"id": "c170", "kind": "diagnose", "text": "ABS XFP PE2 扬程流量低", "expect": "pump-abs-xfp-pe1-pe3-low-flow"}
+{"id": "c171", "kind": "diagnose", "text": "Sulzer ABS XFP 潜污泵振动大", "expect": "pump-abs-xfp-pe1-pe3-noise"}
+{"id": "c172", "kind": "diagnose", "text": "XFP 泄漏传感器动作停泵", "expect": "pump-abs-xfp-pe1-pe3-no-run"}
+{"id": "c173", "kind": "diagnose", "text": "ABS XFP 100G-CB1 频繁启停", "expect": "pump-abs-xfp-pe1-pe3-cycling"}

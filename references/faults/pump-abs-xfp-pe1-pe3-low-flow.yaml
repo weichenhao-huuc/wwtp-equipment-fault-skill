@@ -1,0 +1,100 @@
+# 现象：扬程/流量低（第 15 章 Troubleshooting guide，Table 16，Low head or flow）
+# 知识源：Sulzer ABS XFP PE1–PE3 英文 Original Instructions 6005675en 07 01.2026 第 15 章（references/manuals/abs-xfp-pe1-pe3.md，英文原文+项目中文翻译；与 Sulzer J、Flygt 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-abs-xfp-pe1-pe3-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer ABS（苏尔寿 ABS）
+  series: XFP PE1–PE3
+  models: ["ABS XFP PE1–PE3（手册 6005675en 07 01.2026 第 3.1 节 Table 1：PE1 50 Hz 8 个/60 Hz 6 个，PE2 50 Hz 10 个/60 Hz 10 个，PE3 50 Hz 18 个/60 Hz 14 个，覆盖 80C–305J 的 CB/VX 型号及 Chopper 型号 100E-CP、150G-CP；XFP-CP 与 3 个 60 Hz 型号不适用干装；不含 PE4–PE6、PE7、AFLX、VUPX；具体型号/电压/频率以铭牌为准）"]
+title: 扬程或流量低
+phenomenon:
+  - ABS XFP 扬程低
+  - ABS XFP 流量低
+  - ABS XFP 扬程流量低
+  - ABS XFP 不出水
+  - ABS XFP 出水少
+  - ABS XFP 流量不足
+  - XFP 扬程低
+  - XFP 流量低
+  - XFP 不出水
+  - XFP 出水少
+  - XFP 扬程流量低
+  - 100E-CB1 流量低
+  - 100G-CB1 扬程低
+  - 150G-CB1 流量低
+  - 扬程流量低
+  - 扬程低
+  - 流量低
+  - 流量不足
+  - 不出水
+  - 出水少
+triage:
+  - id: q1
+    ask: 检查转向：从泵上方看叶轮是不是顺时针转（反转时出水量明显偏少，可在控制柜交换两相后复检）？
+    why: 第 15 章 Table 16 中 Low head or flow 第一条原因是转向错误（Wrong direction of rotation.）；§13.2 写明从上方看叶轮顺时针为正确方向
+    options:
+      - key: a
+        text: 转向相反（反转）
+        conclude: [c1]
+      - key: b
+        text: 转向正确（从上方看顺时针）
+        then: q2
+  - id: q2
+    ask: 检查叶轮与底板间隙：是否过大（手册给的叶轮/底板最佳间隙为最大 0.2 mm）？
+    why: 第 15 章列了叶轮与底板间隙过大（Gap too wide between impeller and bottom plate），处理为减小间隙
+    options:
+      - key: a
+        text: 间隙过大
+        conclude: [c2]
+      - key: b
+        text: 间隙正常或无法判断
+        then: q3
+  - id: q3
+    ask: 检查出口闸阀：是不是没有全开（处在半开位置）？
+    why: 第 15 章列了闸阀半开（Gate valve partially open.），处理为全开阀门
+    options:
+      - key: a
+        text: 闸阀处于半开
+        conclude: [c3]
+      - key: b
+        text: 闸阀已全开
+        other: 第 15 章 Table 16 中 Low head or flow 的三类原因（转向错误、叶轮与底板间隙过大、闸阀半开）均已排除，联系 Sulzer 服务中心。
+causes:
+  - id: c1
+    cause: 转向错误（反转）。
+    prior: high
+    confirm: 从泵上方看叶轮逆时针转，或交换两相后流量恢复
+    fix: 在电源控制柜交换两相电源线改变转向，然后复检转向。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Wrong direction of rotation."
+  - id: c2
+    cause: 叶轮与底板间隙过大。
+    prior: medium
+    confirm: 实测叶轮/底板间隙大于手册最佳值（max 0.2 mm），或拆检见明显偏大
+    fix: 减小间隙：松开 3 个底板固定螺钉，旋转底板 45°至第二对准位，均匀拧紧固定螺钉直至手转叶轮轻擦底板，再锁紧调整螺钉（max 33 N·m）；最佳间隙 max 0.2 mm。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Gap too wide between impeller and bottom plate"
+  - id: c3
+    cause: 出口闸阀半开。
+    prior: high
+    confirm: 出口闸阀处于半开位置
+    fix: 将闸阀全开。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Gate valve partially open."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 流量或电流明显偏低属运行异常，应立即停机排查，不得带病运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮与底板间隙时，只走吊环/吊链，不能拉电缆

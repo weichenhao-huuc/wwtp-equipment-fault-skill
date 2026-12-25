@@ -1,0 +1,57 @@
+# 现象：泵间歇启停（第 15 章 Troubleshooting guide，Table 16，Pump switching on/off intermittently）
+# 知识源：Sulzer ABS XFP PE1–PE3 英文 Original Instructions 6005675en 07 01.2026 第 15 章（references/manuals/abs-xfp-pe1-pe3.md，英文原文+项目中文翻译；与 Sulzer J、Flygt 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-abs-xfp-pe1-pe3-cycling
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer ABS（苏尔寿 ABS）
+  series: XFP PE1–PE3
+  models: ["ABS XFP PE1–PE3（手册 6005675en 07 01.2026 第 3.1 节 Table 1：PE1 50 Hz 8 个/60 Hz 6 个，PE2 50 Hz 10 个/60 Hz 10 个，PE3 50 Hz 18 个/60 Hz 14 个，覆盖 80C–305J 的 CB/VX 型号及 Chopper 型号 100E-CP、150G-CP；XFP-CP 与 3 个 60 Hz 型号不适用干装；不含 PE4–PE6、PE7、AFLX、VUPX；具体型号/电压/频率以铭牌为准）"]
+title: 泵间歇启停（温度传感器动作）
+phenomenon:
+  - ABS XFP 频繁启停
+  - ABS XFP 间歇启停
+  - ABS XFP 泵启停频繁
+  - ABS XFP 反复启停
+  - ABS XFP 温度传感器动作
+  - ABS XFP 热保护动作
+  - ABS XFP 热保护跳闸
+  - ABS XFP 跳闸后冷却重启
+  - XFP 频繁启停
+  - XFP 间歇启停
+  - XFP 热保护跳闸
+  - XFP 温度传感器动作
+  - XFP 反复启停
+  - 频繁启停
+  - 间歇启停
+  - 反复启停
+  - 热保护动作
+  - 热保护跳闸
+  - 温度传感器动作
+  - 跳闸后冷却重启
+triage:
+  - id: q1
+    ask: 温度传感器/热保护动作停机后，泵冷却下来会不会自动重新启动？
+    why: 第 15 章 Table 16 中 Pump switching on/off intermittently 的唯一原因是温度传感器动作（Temperature sensor shutdown.）；手册写明冷却后电机会自动重启
+    options:
+      - key: a
+        text: 会，冷却后自动重启（间歇启停）
+        conclude: [c1]
+      - key: b
+        text: 冷却后也不重启
+        other: 第 15 章 Table 16 的 Pump switching on/off intermittently 组唯一原因（温度传感器动作）不符合；按其他现象条目继续排查，或联系 Sulzer 服务中心。
+causes:
+  - id: c1
+    cause: 温度传感器（双金属/热保护）动作停机，电机冷却后自动重启。
+    prior: high
+    confirm: 控制柜显示温度传感器/热保护动作，电机冷却后自动恢复运行
+    fix: 电机冷却后会自动重启；检查控制柜热继电器整定值；检查叶轮是否堵塞；以上均无则需检修。1) 需送授权车间处理。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Temperature sensor shutdown."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 反复热保护动作说明电机或水泵存在异常，应停机检查叶轮堵塞与热继电器整定，不得反复强行启动

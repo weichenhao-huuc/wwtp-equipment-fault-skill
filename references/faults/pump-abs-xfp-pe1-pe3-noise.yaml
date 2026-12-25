@@ -1,0 +1,99 @@
+# 现象：噪声/振动过大（第 15 章 Troubleshooting guide，Table 16，Excessive noise or vibration）
+# 知识源：Sulzer ABS XFP PE1–PE3 英文 Original Instructions 6005675en 07 01.2026 第 15 章（references/manuals/abs-xfp-pe1-pe3.md，英文原文+项目中文翻译；与 Sulzer J、Flygt 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-abs-xfp-pe1-pe3-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer ABS（苏尔寿 ABS）
+  series: XFP PE1–PE3
+  models: ["ABS XFP PE1–PE3（手册 6005675en 07 01.2026 第 3.1 节 Table 1：PE1 50 Hz 8 个/60 Hz 6 个，PE2 50 Hz 10 个/60 Hz 10 个，PE3 50 Hz 18 个/60 Hz 14 个，覆盖 80C–305J 的 CB/VX 型号及 Chopper 型号 100E-CP、150G-CP；XFP-CP 与 3 个 60 Hz 型号不适用干装；不含 PE4–PE6、PE7、AFLX、VUPX；具体型号/电压/频率以铭牌为准）"]
+title: 噪声或振动过大
+phenomenon:
+  - ABS XFP 噪声大
+  - ABS XFP 振动大
+  - ABS XFP 噪声振动过大
+  - ABS XFP 异响
+  - ABS XFP 声音大
+  - ABS XFP 有杂音
+  - XFP 噪声大
+  - XFP 振动大
+  - XFP 异响
+  - XFP 有杂音
+  - 100E-CB1 振动大
+  - 100G-CB1 噪声大
+  - 150G-CB1 振动大
+  - 噪声振动过大
+  - 噪声大
+  - 振动大
+  - 异响
+  - 有杂音
+  - 声音大
+triage:
+  - id: q1
+    ask: 先查转向：从泵上方看叶轮是不是顺时针转，电源相序是否正确？
+    why: 第 15 章 Table 16 中 Excessive noise or vibration 组列了转向错误（Wrong direction of rotation.），且手册 §13.2 写明从上方看叶轮顺时针为正确方向
+    options:
+      - key: a
+        text: 转向相反（反转）
+        conclude: [c3]
+      - key: b
+        text: 转向正确（从上方看顺时针）
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮/检查叶轮：有没有杂物堵塞、缠绕？
+    why: 第 15 章列了叶轮堵塞（Clogged impeller.），处理为清除堵塞并清理水力部件
+    options:
+      - key: a
+        text: 叶轮堵塞或被杂物缠绕
+        conclude: [c2]
+      - key: b
+        text: 叶轮干净、转动自由
+        then: q3
+  - id: q3
+    ask: 排除转向和堵塞后，噪声是否来自轴承（运转时有金属/摩擦异响，或有资质维修人员判断轴承损坏）？
+    why: 第 15 章列了轴承损坏（Defective bearing.），处理为更换轴承并送授权车间
+    options:
+      - key: a
+        text: 是，判断为轴承损坏
+        conclude: [c1]
+      - key: b
+        text: 不像轴承问题或无法判断
+        other: 第 15 章 Table 16 中 Excessive noise or vibration 的三类原因（转向错误、叶轮堵塞、轴承损坏）均已排除，联系 Sulzer 服务中心。
+causes:
+  - id: c1
+    cause: 轴承损坏。
+    prior: medium
+    confirm: 排除转向错误和叶轮堵塞后，运行仍有异常轴承噪声，维修人员判定轴承损坏
+    fix: 更换轴承。1) 需送授权车间处理；手册说明拆卸后轴承/密封不得复用，须用 Sulzer 原厂件。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Defective bearing."
+  - id: c2
+    cause: 叶轮堵塞。
+    prior: high
+    confirm: 断电挂牌后盘车或拆检发现叶轮被杂物堵塞/缠绕
+    fix: 清除泵内堵塞物，清理水力部件。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Clogged impeller."
+  - id: c3
+    cause: 转向错误（反转）。
+    prior: high
+    confirm: 从泵上方看叶轮逆时针转，交换两相后噪声/振动减轻或消失
+    fix: 在电源控制柜交换两相电源线改变转向，然后复检转向。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Wrong direction of rotation."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 突然出现异常声响或振动时必须立即停机，不得继续运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵检查叶轮或更换轴承时，只走吊环/吊链，不能拉电缆

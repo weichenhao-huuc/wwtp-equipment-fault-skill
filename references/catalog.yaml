@@ -280,6 +280,19 @@ categories:
               - pump-flygt-3306-rapid-cycle
               - pump-flygt-3306-trip
               - pump-flygt-3306-low-flow
+          - id: abs-xfp-pe1-pe3
+            brand: Sulzer ABS（苏尔寿 ABS）
+            series: XFP PE1–PE3
+            models: ["ABS XFP PE1–PE3（手册 6005675en 07 01.2026 第 3.1 节 Table 1：PE1 50 Hz 8 个/60 Hz 6 个，PE2 50 Hz 10 个/60 Hz 10 个，PE3 50 Hz 18 个/60 Hz 14 个，覆盖 80C–305J 的 CB/VX 型号及 Chopper 型号 100E-CP、150G-CP；XFP-CP 与 3 个 60 Hz 型号不适用干装；不含 PE4–PE6、PE7、AFLX、VUPX；具体型号/电压/频率以铭牌为准）"]
+            status: active
+            manual: abs-xfp-pe1-pe3
+            aliases: [ABS XFP, ABS XFP PE1-PE3, Sulzer ABS, Sulzer ABS XFP, Sulzer XFP, 苏尔寿 ABS, 苏尔寿 ABS XFP, 苏尔寿 XFP, XFP, XFP PE1, XFP PE2, XFP PE3, XFP80C, XFP100E, XFP100G, XFP150E, XFP150G, 100E-CB1, 100G-CB1, 150G-CB1, 100E-CP, 150G-CP, ABS潜污泵]
+            note: 手册为 Sulzer 官网英文 Original Instructions 6005675en 07 01.2026（54 页，2026-01，同时有官网中文版翻译；quote 用英文原文），只收 ABS XFP PE1–PE3（Table 1 含 PE1/PE2/PE3 的 50 Hz 与 60 Hz 型号，共 PE1 8/6、PE2 10/10、PE3 18/14 列），不含 PE4–PE6、PE7、AFLX、VUPX；与 Sulzer J/JS/J LS 为不同系列，不得互套条目或参数。液压代码 CB=Contrablock、VX=Vortex、CP=Chopper；100E-CP、150G-CP 属 Chopper 液压且仅湿井安装，但本手册故障表未按液压拆分（15 章 Table 16 四组 12 行共用），按 Flygt 3202 先例保留单条 line，现场按切割型对待、当前不单列切割条目。安装型式：湿井立式（固定底座/导杆）、移动式（pump stand）、干装卧式、干装立式；例外：XFP 80E-CB1-PE125/2-60 Hz、XFP 81E-VX-PE125/2-60 Hz、XFP 81E-VX-PE80/2-60 Hz 与全部 XFP-CP 不适用干装；100G–305J 干装必须带冷却套，80C–151E 干装必须用油冷版本。防爆：标配 ATEX 2014/34/EU Ex II 2G Ex h db IIB T4 Gb（60 Hz 美国另有 FM/CSA），PE1/PE2 50 Hz 铭牌 PTB 10 ATEX 1032 X、PE3 50 Hz 铭牌 PTB 10 ATEX 1062 X；§6.4 不得高于铭牌 50/60 Hz 运行，§6.5 湿井防爆泵启动/运行须全浸没；本 IOM 未给 T4 环境温度限制。监测：泄漏传感器 DI 标配（PE1/PE2 监测电机+密封腔，PE3 50 Hz 监测电机，PE3 60 Hz 监测电机+检查腔），DI 动作须立即停泵并联系 Sulzer，配 CA 461 泄漏控制器；定子温度标配三只双金属热传感器（每相一只）或选配三只 PTC（每相一只串联，符合 DIN 44082，1×PTC <250 Ω/2.5 Vdc、3×PTC 串联 <750 Ω/7.5 Vdc）；本 IOM 未给双金属动作温度数值，不套 Flygt 的 140 °C，也未提 Pt100。冷却/润滑（§14.6 Table 15）：PE1 无冷却套、密封油 0.43 L；PE2 无冷却套、密封油 0.68 L（均为白矿物油 VG8–VG10）；PE3 无冷却套时密封腔 8.0 L（PE250/6 为 4.0 L）、检查腔 0.40/0.42 L，带冷却套时检查腔油 0.40/0.42 L、冷却腔 70% 水/30% 丙二醇 16.5 L（小组）/18.0 L（大组），PE3 润滑油为液压油 VG32 HLP-D；容积比 86% 液体/14% 空气；低于 −15 °C 须排空冷却液。限值/维护：最大启动 15 次/时（间隔 4 min），连续 S1，最大介质温度 40 °C；泄漏传感器电阻必须 >100 kΩ；定子绝缘相对相/地不应低于 5 MΩ（测试仪 max 1000 V）；叶轮/底板最佳间隙 max 0.2 mm；从上方看叶轮顺时针为正确转向。本 IOM 未给叶轮/泵壳材质表和逐型号性能表，不从 J 或 Flygt 推算。第 15 章 Table 16 共 4 组 12 条原因（Pump does not run 5、Pump switching on/off intermittently 1、Low head or flow 3、Excessive noise or vibration 3），quote 用英文；本系列 12 个 cause_key 暂无正式挂载案例，另 2 篇厂商零堵塞部署边界记录（sulzer-kaimai-xfp100e-2013、sulzer-winslow-xfp100g-xfp150e-2014）不挂原因。
+            entries:
+              - pump-abs-xfp-pe1-pe3-no-run
+              - pump-abs-xfp-pe1-pe3-cycling
+              - pump-abs-xfp-pe1-pe3-low-flow
+              - pump-abs-xfp-pe1-pe3-noise
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）

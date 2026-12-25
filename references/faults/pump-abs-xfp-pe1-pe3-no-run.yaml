@@ -1,0 +1,145 @@
+# 现象：泵不启动（第 15 章 Troubleshooting guide，Table 16，Pump does not run）
+# 知识源：Sulzer ABS XFP PE1–PE3 英文 Original Instructions 6005675en 07 01.2026 第 15 章（references/manuals/abs-xfp-pe1-pe3.md，英文原文+项目中文翻译；与 Sulzer J、Flygt 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-abs-xfp-pe1-pe3-no-run
+equipment: 潜水排污泵
+applies_to:
+  brand: Sulzer ABS（苏尔寿 ABS）
+  series: XFP PE1–PE3
+  models: ["ABS XFP PE1–PE3（手册 6005675en 07 01.2026 第 3.1 节 Table 1：PE1 50 Hz 8 个/60 Hz 6 个，PE2 50 Hz 10 个/60 Hz 10 个，PE3 50 Hz 18 个/60 Hz 14 个，覆盖 80C–305J 的 CB/VX 型号及 Chopper 型号 100E-CP、150G-CP；XFP-CP 与 3 个 60 Hz 型号不适用干装；不含 PE4–PE6、PE7、AFLX、VUPX；具体型号/电压/频率以铭牌为准）"]
+title: 泵不启动
+phenomenon:
+  - ABS XFP 不启动
+  - ABS XFP 泵不启动
+  - ABS XFP 潜污泵不启动
+  - ABS XFP 泵启动不了
+  - XFP PE1 不启动
+  - XFP PE2 不启动
+  - XFP PE3 不启动
+  - ABS XFP 不转
+  - XFP 不转
+  - XFP 潜污泵不启动
+  - 100E-CB1 不启动
+  - 100G-CB1 不启动
+  - 150G-CB1 不启动
+  - ABS XFP 泄漏传感器动作
+  - ABS XFP 叶轮卡死
+  - 泵不启动
+  - 泵启动不了
+  - 泄漏传感器动作停泵
+  - 泄漏传感器动作
+  - 叶轮卡死
+  - 蜗壳气锁
+  - 气锁不出水
+triage:
+  - id: q1
+    ask: 先看控制柜或泄漏控制器（CA 461）：有没有泄漏报警（泄漏传感器 DI 动作）？
+    why: 第 15 章 Table 16 第一条原因是泄漏传感器动作（Leakage sensor shutdown），面板/控制器报警可直接观察
+    options:
+      - key: a
+        text: 有泄漏报警（DI 动作）
+        conclude: [c1]
+      - key: b
+        text: 没有泄漏报警
+        then: q2
+      - key: c
+        text: 没有装泄漏控制器或看不出
+        then: q2
+  - id: q2
+    ask: 检查集水坑/泵坑液位与浮球开关：浮球有没有损坏、缠绕，或被卡在停泵（OFF）位置？
+    why: 第 15 章列了液位控制强制停泵（Level control override），浮球状态现场可直接查看
+    options:
+      - key: a
+        text: 浮球损坏、缠绕或被卡在 OFF 位
+        conclude: [c3]
+      - key: b
+        text: 浮球活动正常，液位已到启动位
+        then: q3
+  - id: q3
+    ask: 检查出水管路：出口闸阀是不是关着，止回阀有没有堵塞？
+    why: 第 15 章列了闸阀关闭、止回阀堵塞（Gate valve closed, non-return valve blocked）
+    options:
+      - key: a
+        text: 闸阀关着或止回阀堵塞
+        conclude: [c5]
+      - key: b
+        text: 闸阀全开、止回阀通畅
+        then: q4
+  - id: q4
+    ask: 现场试排气：反复摇晃或上下提放泵后，液面有没有气泡冒出、泵能否恢复出水？
+    why: 第 15 章列了蜗壳气锁（Air lock in volute），处理方法是反复摇晃或升降泵排气
+    options:
+      - key: a
+        text: 排气后气泡不再冒出，泵恢复出水
+        conclude: [c2]
+      - key: b
+        text: 反复排气仍无气泡、也不出水
+        then: q5
+  - id: q5
+    ask: 断电挂牌后盘叶轮：叶轮能不能自由转动，有没有被杂物卡死？
+    why: 第 15 章列了叶轮卡死（Impeller jammed.），盘车即可确认
+    options:
+      - key: a
+        text: 盘不动或被卡住
+        conclude: [c4]
+      - key: b
+        text: 能自由转动
+        other: 第 15 章 Table 16 中 Pump does not run 的五类原因（泄漏传感器动作、蜗壳气锁、液位控制浮球故障/卡死、叶轮卡死、出口闸阀关闭或止回阀堵塞）均已排除，联系 Sulzer 服务中心。
+causes:
+  - id: c1
+    cause: 泄漏传感器（DI）动作使泵停机。
+    prior: high
+    confirm: 控制柜或 CA 461 泄漏控制器报泄漏（DI 动作）；手册要求 DI 动作时立即停泵并联系 Sulzer 服务中心
+    fix: 检查油塞是否松动或损坏，查找并更换失效的机械密封或损坏的 O 形圈，换油。1) 需送授权车间处理。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Leakage sensor shutdown"
+  - id: c2
+    cause: 蜗壳气锁（Air lock in volute）。
+    prior: medium
+    confirm: 反复摇晃或上下提放泵后液面冒出气泡，排气后恢复出水
+    fix: 反复摇晃或上下提放泵，直到液面不再出现气泡。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Air lock in volute"
+  - id: c3
+    cause: 液位控制强制停泵（浮球开关故障、缠绕或被卡在停泵位）。
+    prior: high
+    confirm: 浮球开关损坏、缠绕或被卡在 OFF（停泵）位置
+    fix: 检查浮球开关是否损坏、缠绕或被卡在 OFF 位并处理。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Level control override"
+  - id: c4
+    cause: 叶轮卡死。
+    prior: high
+    confirm: 断电挂牌后盘车，叶轮盘不动或有卡阻物
+    fix: 检查并清除卡阻物；检查叶轮与底板间隙，必要时调整。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Impeller jammed."
+  - id: c5
+    cause: 出口闸阀关闭或止回阀堵塞。
+    prior: high
+    confirm: 出口闸阀处于关闭状态，或止回阀堵塞
+    fix: 打开闸阀，清除止回阀堵塞。
+    sources:
+      - type: manual
+        doc: abs-xfp-pe1-pe3
+        section: "15"
+        quote: "Gate valve closed, non-return valve blocked."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 泄漏传感器动作、电机严重故障或保护动作时立即停机断电排查，不得反复强行启动
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊出泵盘车、排气或检查叶轮时，只走吊环/吊链，不能拉电缆
