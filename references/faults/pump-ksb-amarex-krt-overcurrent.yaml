@@ -1,0 +1,185 @@
+# 现象：电流消耗/功率消耗过大（表 30 C 列，8-r3/7/8/12/13/15/16）
+# 知识源：KSB Amarex KRT 安装运行维护说明书（俄文原版 01228612，26.06.2013，88 页；references/manuals/ksb-amarex-krt.md，俄文原文 quote）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ksb-amarex-krt-overcurrent
+equipment: 潜水排污泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Amarex KRT
+  models:
+  - KSB Amarex KRT 系列（DN 40–300，2/4/6/8 极，50 Hz；叶轮 F/E/K/D/S，其中 S 型切割叶轮仅 40-250/G 可选；具体型号、功率、电压按铭牌；不含 Amarex N 与 Amarex N S 32-160）
+title: 电流消耗或功率消耗过大
+phenomenon:
+- KSB Amarex KRT 电流过大
+- KSB KRT 过电流
+- Amarex KRT 功率消耗过大
+- Amarex KRT 电流高
+- KRT 功率消耗过大
+- KSB Amarex KRT 过载
+- Amarex KRT 运行电流偏大
+- KRT 潜污泵电流过大
+triage:
+- id: q1
+  ask: 先请电工测供电电压：三相电压是否明显偏离铭牌值（普通型超过 ±10%、防爆型超过 ±5%），或相间压差超过 1%？
+  why: 表 30 的 C 列第 13 行（8-r13）列供电电压不正确，测量电压即可判断
+  options:
+  - key: a
+    text: 是，供电电压不正确
+    conclude:
+    - c5
+  - key: b
+    text: 否，供电电压在允许范围
+    then: q2
+- id: q2
+  ask: 核对转向：从泵口看叶轮是否按逆时针旋转？
+  why: 表 30 的 C 列第 12 行（8-r12）列旋转方向错误，会影响电流/功率
+  options:
+  - key: a
+    text: 转向错误
+    conclude:
+    - c4
+  - key: b
+    text: 转向正确
+    then: q3
+- id: q3
+  ask: 断电挂牌后检查叶轮：叶轮区域是否有污物或纤维、转动是否困难？
+  why: 表 30 的 C 列第 7 行（8-r7）列叶轮区域污物/纤维、转动困难
+  options:
+  - key: a
+    text: 是，叶轮区域有污物/纤维且转动困难
+    conclude:
+    - c2
+  - key: b
+    text: 否，叶轮转动轻便
+    then: q4
+- id: q4
+  ask: 核对运行工况：泵是否在部分负荷或过载等不允许的工况范围运行？
+  why: 表 30 的 C 列第 3 行（8-r3）列不允许的工况范围（部分负荷/过载）
+  options:
+  - key: a
+    text: 是，处于部分负荷或过载等不允许工况
+    conclude:
+    - c1
+  - key: b
+    text: 否，运行工况在允许范围
+    then: q5
+- id: q5
+  ask: 检查轴承：是否有轴承异响、卡滞，或拆检发现滚动轴承损坏？
+  why: 表 30 的 C 列第 16 行（8-r16）列滚动轴承损坏
+  options:
+  - key: a
+    text: 是，滚动轴承损坏
+    conclude:
+    - c7
+  - key: b
+    text: 否，轴承正常
+    then: q6
+- id: q6
+  ask: 请电工测绕组和动力电缆：绝缘电阻是否低于 1 MΩ，或发现绕组/电缆损坏？
+  why: 表 30 的 C 列第 15 行（8-r15）列电机绕组或动力电缆损坏；7.2.1.3 写绝缘不得低于 1 MΩ
+  options:
+  - key: a
+    text: 是，绕组或动力电缆损坏（绝缘 <1 MΩ）
+    conclude:
+    - c6
+  - key: b
+    text: 否，绕组和电缆正常
+    then: q7
+- id: q7
+  ask: 拆检内部零件：叶轮、泵壳等内部零件是否有磨损？
+  why: 表 30 的 C 列第 8 行（8-r8）列内部零件磨损
+  options:
+  - key: a
+    text: 是，内部零件磨损
+    conclude:
+    - c3
+  - key: b
+    text: 否，内部零件未见磨损
+    other: 表 30 中 C 列的七类原因（不允许工况、叶轮区域污物/纤维、内部零件磨损、转向错误、供电电压不正确、绕组或动力电缆损坏、滚动轴承损坏）均已排除，联系 KSB。
+causes:
+- id: c1
+  cause: 泵在不允许的工况范围（部分负荷/过载）运行。
+  prior: medium
+  confirm: 核对运行流量/扬程与泵特性，确认处于部分负荷或过载等不允许工况范围
+  fix: 检查泵的运行参数
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r3）
+    quote: Насос работает в недопустимом рабочем диапазоне (частичная нагрузка/перегрузка)
+- id: c2
+  cause: 叶轮区域有污物/纤维，转动困难。
+  prior: high
+  confirm: 断电挂牌后检查叶轮区域，可见污物或长纤维缠绕、转动发涩卡滞
+  fix: 检查叶轮转动是否轻便，必要时清理叶轮
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r7）
+    quote: Загрязнения/волокна в области рабочего колеса, затрудненный ход
+  - type: case
+    case_id: ksb-pukekohe-krt-2025
+    title: In New Zealand, KSB gets clogged pumps under control
+    author: KSB（官网未署个人作者）
+    year: 2025
+    venue: KSB 官网 Know-how > Magazine > News on Applications（厂商应用案例）
+    note: 型号级厂商案例旁证：新西兰 Pukekohe 92 号污水泵站 4 台 Amarex KRT（Products used 列 K 200-400/1554UNG-D），长纤维比例异常高导致 K 叶轮反复堵塞/运行故障；原文未明确写超电流、噪声或报警，只旁证 8-r7“叶轮区域污物/纤维、转动困难”，不确认 C/E 具体现象列，不套用其他 KRT 规格/叶轮或 Amarex N/N S，不把改造后零堵塞当统计值。
+    quote: The K impellers could not cope with these substances, so the pumps became increasingly clogged.
+- id: c3
+  cause: 内部零件磨损。
+  prior: medium
+  confirm: 拆检发现叶轮、泵壳或内部零件磨损超限
+  fix: 更换磨损零件
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r8）
+    quote: Износ внутренних деталей
+- id: c4
+  cause: 旋转方向错误。
+  prior: high
+  confirm: 点动查转向，从泵口看叶轮未按逆时针旋转；调换相序后电流恢复
+  fix: 检查电机电气连接，必要时检查配电/控制装置
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r12）
+    quote: Неправильное направление вращения
+- id: c5
+  cause: 供电电压不正确。
+  prior: high
+  confirm: 电工测三相供电电压，偏离铭牌额定值（普通型超过 ±10%，防爆型超过 ±5%）或相间压差 >1%
+  fix: 检查供电线路，检查电缆连接
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r13）
+    quote: Неправильное напряжение питания
+- id: c6
+  cause: 电机绕组或动力电缆损坏。
+  prior: medium
+  confirm: 电工测绕组/动力电缆；绝缘电阻低于 1 MΩ 或发现绕组、电缆损坏
+  fix: 用 KSB 原厂备件更换，或咨询
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r15）
+    quote: Неисправна обмотка двигателя или силовой кабель
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 7.2.1.3
+    quote: Сопротивление изоляции концов жил относительно массы не должно быть ниже 1 МОм.
+- id: c7
+  cause: 滚动轴承损坏。
+  prior: medium
+  confirm: 听诊/检查轴承，有异响、卡滞或拆检发现滚动轴承损坏
+  fix: 须咨询
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 C（8-r16）
+    quote: Неисправен подшипник качения
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机

@@ -169,3 +169,13 @@
 {"id": "i169", "text": "SLV 振动大", "expect": "line:grundfos-sl"}
 {"id": "i170", "text": "SE/SL frame size 56", "expect": "unknown"}
 {"id": "i171", "text": "格兰富 SE and SL 9-30 kW 潜水排污泵", "expect": "line:grundfos-se-sl"}
+{"id": "i172", "text": "KSB Amarex KRT 潜污泵", "expect": "line:ksb-amarex-krt"}
+{"id": "i173", "text": "Amarex KRT", "expect": "line:ksb-amarex-krt"}
+{"id": "i174", "text": "KSB KRT 不出水", "expect": "line:ksb-amarex-krt"}
+{"id": "i175", "text": "KRT 潜污泵", "expect": "line:ksb-amarex-krt"}
+{"id": "i176", "text": "Amarex KRT K 200-400", "expect": "line:ksb-amarex-krt"}
+{"id": "i177", "text": "KSB Amarex N 不出水", "expect": "line:ksb-amarex"}
+{"id": "i178", "text": "Amarex N S 32-160 切割泵", "expect": "line:ksb-amarex-ns"}
+{"id": "i179", "text": "KSB KRTK", "expect": "line:ksb-amarex-krt"}
+{"id": "i180", "text": "Amarex KRT S 型切割叶轮", "expect": "line:ksb-amarex-krt"}
+{"id": "i181", "text": "凯士比 Amarex KRT 流量不足", "expect": "line:ksb-amarex-krt"}

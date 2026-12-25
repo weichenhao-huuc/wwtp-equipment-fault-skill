@@ -1,0 +1,204 @@
+# 现象：泵流量过低（表 30 B 列，8-r1/2/6/8/9/10/12/17/18）
+# 知识源：KSB Amarex KRT 安装运行维护说明书（俄文原版 01228612，26.06.2013，88 页；references/manuals/ksb-amarex-krt.md，俄文原文 quote）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ksb-amarex-krt-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Amarex KRT
+  models:
+  - KSB Amarex KRT 系列（DN 40–300，2/4/6/8 极，50 Hz；叶轮 F/E/K/D/S，其中 S 型切割叶轮仅 40-250/G 可选；具体型号、功率、电压按铭牌；不含 Amarex N 与 Amarex N S 32-160）
+title: 泵流量过低
+phenomenon:
+- KSB Amarex KRT 流量过低
+- KSB KRT 流量不足
+- Amarex KRT 流量不足
+- Amarex KRT 流量小
+- KRT 出水量不足
+- KSB Amarex KRT 抽水少
+- Amarex KRT 流量下降
+- KRT 潜污泵流量低
+triage:
+- id: q1
+  ask: 先查排出侧：闸阀是否完全打开？泵是否在过高的排出压力下运行？
+  why: 表 30 的 B 列第 1、2 行分别是排出压力过高（8-r1）和排出闸阀未完全打开（8-r2），现场先看这两项最快
+  options:
+  - key: a
+    text: 闸阀没有完全打开
+    conclude:
+    - c2
+  - key: b
+    text: 闸阀已全开，但泵在过高的排出压力下运行
+    conclude:
+    - c1
+  - key: c
+    text: 闸阀全开，排出压力也不高，或看不出
+    then: q2
+- id: q2
+  ask: 核对转向和启动方式：转向是否错误？星三角启动时是否只在星形阶段运行？
+  why: 表 30 的 B 列第 12、17 行分别为转向错误（8-r12）和星三角只在星形阶段运行（8-r17）
+  options:
+  - key: a
+    text: 转向错误（从泵口看不是逆时针）
+    conclude:
+    - c7
+  - key: b
+    text: 转向正确，但星三角启动只在星形阶段运行
+    conclude:
+    - c8
+  - key: c
+    text: 转向正确，也不是星三角只在星形阶段
+    then: q3
+- id: q3
+  ask: 观察运行液位：运行中液位是否下降过大？
+  why: 表 30 的 B 列第 18 行（8-r18）列运行中液位下降过大，处置为检查液位控制系统
+  options:
+  - key: a
+    text: 是，运行中液位下降过大
+    conclude:
+    - c9
+  - key: b
+    text: 否，液位控制正常
+    then: q4
+- id: q4
+  ask: 检查介质：是否含有不允许量的空气或气体？
+  why: 表 30 的 B 列第 10 行（8-r10）列介质中空气或气体含量不允许
+  options:
+  - key: a
+    text: 是，介质中空气或气体含量明显偏高
+    conclude:
+    - c6
+  - key: b
+    text: 否，介质含气正常
+    then: q5
+- id: q5
+  ask: 断电挂牌后检查进水管道和叶轮：是否被沉积物堵塞？
+  why: 表 30 的 B 列第 6 行（8-r6）列进水管道或叶轮堵塞
+  options:
+  - key: a
+    text: 是，进水管道或叶轮堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 否，进水管道和叶轮通畅
+    then: q6
+- id: q6
+  ask: 检查排出管路（管和密封）：是否有破损或泄漏？
+  why: 表 30 的 B 列第 9 行（8-r9）列排出管路损坏（管和密封）
+  options:
+  - key: a
+    text: 是，排出管路或密封损坏
+    conclude:
+    - c5
+  - key: b
+    text: 否，排出管路和密封完好
+    then: q7
+- id: q7
+  ask: 拆检内部零件：叶轮、泵壳等内部零件是否有磨损？
+  why: 表 30 的 B 列第 8 行（8-r8）列内部零件磨损
+  options:
+  - key: a
+    text: 是，内部零件磨损
+    conclude:
+    - c4
+  - key: b
+    text: 否，内部零件未见磨损
+    other: 表 30 中 B 列的九类原因（排出压力过高、排出闸阀未全开、进水管道或叶轮堵塞、内部零件磨损、排出管路损坏、介质含气、转向错误、星三角只在星形运行、运行液位下降过大）均已排除，联系 KSB。
+causes:
+- id: c1
+  cause: 泵在过高的压力下泵送（排出压力过高）。
+  prior: medium
+  confirm: 查看排出压力/运行工况，实际工况压力高于设计、泵在过高压力下运行
+  fix: 重新调整运行工况
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r1）
+    quote: Насос качает против слишком высокого давления
+- id: c2
+  cause: 排出管路中的闸阀未完全打开。
+  prior: high
+  confirm: 检查排出管路闸阀，开度未到位或未完全打开
+  fix: 完全打开闸阀
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r2）
+    quote: Задвижка в напорном трубопроводе открыта не полностью
+- id: c3
+  cause: 进水管道或叶轮堵塞。
+  prior: high
+  confirm: 断电挂牌后检查进水管道和叶轮，可见沉积物堵塞；清理后流量恢复
+  fix: 清除泵和/或管道中的沉积物
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r6）
+    quote: Закупорка подводящего трубопровода или рабочего колеса
+- id: c4
+  cause: 内部零件磨损。
+  prior: medium
+  confirm: 拆检发现叶轮、泵壳或内部零件磨损超限，流量随运行时间下降
+  fix: 更换磨损零件
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r8）
+    quote: Износ внутренних деталей
+- id: c5
+  cause: 排出管路损坏（管和密封）。
+  prior: medium
+  confirm: 检查排出管路、管接头和密封，有破损、泄漏或密封损坏
+  fix: 更换损坏的排出管路，更换密封件
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r9）
+    quote: Поврежденный нагнетательный трубопровод (труба и уплотнение)
+- id: c6
+  cause: 输送介质中空气或气体含量不允许。
+  prior: medium
+  confirm: 观察介质含气/气泡、进气或产气，流量随含气量波动
+  fix: 须咨询
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r10）
+    quote: Недопустимое содержание воздуха или газа в перекачиваемой жидкости
+- id: c7
+  cause: 旋转方向错误。
+  prior: high
+  confirm: 点动查转向，从泵口看叶轮未按逆时针旋转；调换相序后流量恢复
+  fix: 检查电机电气连接，必要时检查配电/控制装置
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r12）
+    quote: Неправильное направление вращения
+- id: c8
+  cause: 星三角启动时电机只在星形阶段运行。
+  prior: medium
+  confirm: 检查星三角启动柜和接触器，运行中未切到三角形或仅在星形阶段运行
+  fix: 检查星三角接触器
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r17）
+    quote: При включении по схеме звезда-треугольник двигатель работает только в фазе звезды
+- id: c9
+  cause: 运行中液位下降过大。
+  prior: medium
+  confirm: 观察运行液位与控制，运行中液位下降过大，泵可能吸入空气或露出
+  fix: 检查液位控制系统
+  sources:
+  - type: manual
+    doc: ksb-amarex-krt
+    section: 8 表30 B（8-r18）
+    quote: Слишком сильное падение уровня воды во время работы
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查叶轮、进水管或机械密封时，只走吊环/吊链，不能拉电缆

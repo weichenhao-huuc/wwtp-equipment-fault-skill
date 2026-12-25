@@ -214,3 +214,13 @@
 {"id": "c212", "kind": "diagnose", "text": "SE/SL 9-30 kW 噪音大", "expect": "pump-grundfos-se-sl-noise"}
 {"id": "c213", "kind": "diagnose", "text": "格兰富 SE/SL 9-30 kW 电机液体液位过低", "expect": "pump-grundfos-se-sl-motor-liquid-low"}
 {"id": "c214", "kind": "diagnose", "text": "SE/SL 9-30 kW 上端机械密封渗漏", "expect": "pump-grundfos-se-sl-motor-liquid-low"}
+{"id": "c215", "kind": "diagnose", "text": "KSB Amarex KRT 不出水", "expect": "pump-ksb-amarex-krt-no-liquid"}
+{"id": "c216", "kind": "diagnose", "text": "KSB KRT 不输送液体", "expect": "pump-ksb-amarex-krt-no-liquid"}
+{"id": "c217", "kind": "diagnose", "text": "KSB Amarex KRT 流量过低", "expect": "pump-ksb-amarex-krt-low-flow"}
+{"id": "c218", "kind": "diagnose", "text": "Amarex KRT 流量不足", "expect": "pump-ksb-amarex-krt-low-flow"}
+{"id": "c219", "kind": "diagnose", "text": "KSB Amarex KRT 电流过大", "expect": "pump-ksb-amarex-krt-overcurrent"}
+{"id": "c220", "kind": "diagnose", "text": "Amarex KRT 功率消耗过大", "expect": "pump-ksb-amarex-krt-overcurrent"}
+{"id": "c221", "kind": "diagnose", "text": "KSB Amarex KRT 扬程过低", "expect": "pump-ksb-amarex-krt-low-head"}
+{"id": "c222", "kind": "diagnose", "text": "KRT 潜污泵扬程不够", "expect": "pump-ksb-amarex-krt-low-head"}
+{"id": "c223", "kind": "diagnose", "text": "KSB Amarex KRT 噪声大", "expect": "pump-ksb-amarex-krt-noise"}
+{"id": "c224", "kind": "diagnose", "text": "Amarex KRT 振动大运行不平稳", "expect": "pump-ksb-amarex-krt-noise"}

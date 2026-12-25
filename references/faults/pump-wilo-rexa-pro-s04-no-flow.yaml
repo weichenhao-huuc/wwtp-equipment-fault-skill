@@ -7,7 +7,7 @@ applies_to:
   brand: Wilo（威乐）
   series: Rexa PRO-S04
   models:
-  - Wilo-Rexa PRO-S04 系列（DN 40/50 径向切刀双级切碎机潜水泵，5.1 型号段 Rexa PRO-S04 .../T .../O；具体型号/功率/电压/频率按铭牌；不含 Rexa PRO-S03/S02、Rexa FIT、Rexa MINI）
+  - Wilo-Rexa PRO-S04 系列（DN 40/50 径向切刀双级切碎机潜水泵，5.1 型号段 Rexa PRO-S04 .../T .../O；具体型号、功率、电压、频率按铭牌；不含 Rexa PRO-S03/S02、Rexa FIT、Rexa MINI）
 title: 水泵运行但无流量
 phenomenon:
 - Wilo-Rexa PRO-S04 无流量

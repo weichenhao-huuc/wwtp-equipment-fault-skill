@@ -99,6 +99,20 @@ categories:
               - pump-ksb-amarex-overcurrent
               - pump-ksb-amarex-low-head
               - pump-ksb-amarex-vibration-noise
+          - id: ksb-amarex-krt
+            brand: KSB（凯士比）
+            series: Amarex KRT
+            models: ["KSB Amarex KRT 系列（DN 40–300，2/4/6/8 极，50 Hz；叶轮 F/E/K/D/S，其中 S 型切割叶轮仅 40-250/G 可选；具体型号、功率、电压按铭牌；不含 Amarex N 与 Amarex N S 32-160）"]
+            status: active
+            manual: ksb-amarex-krt
+            aliases: [KSB Amarex KRT, 凯士比 Amarex KRT, Amarex KRT, KRT, KRT 系列, KSB KRT, 凯士比 KRT, Amarex KRTK, KRTK]
+            note: 主源为 KSB 原版俄文 IOM《Погружной электронасосный агрегат Amarex KRT》（材料号 01228612，26.06.2013，88 页，DN 40–300，2/4/6/8 极，50 Hz；第三方 InterPumps 托管的 KSB 原版副本，quote 用俄文原文并附项目中文翻译），只收本手册覆盖的 Amarex KRT，与同品牌 ksb-amarex（Amarex N，手册 2563.81）、ksb-amarex-ns（Amarex N S 32-160，手册 2563.86）为不同系列，型号/故障表/阈值/材质/案例不互套。KRT 非全系切割型：表 1/2.3 列叶轮 F/E/K/D，另有 S 型带切割机构叶轮仅出现在 40-250 规格灰铸铁 G 栏（F,K,S），现场遇 KRT S 型按切割型对待，暂不单列切割条目，仍归普通潜水排污泵；不将 KRT S 与 Amarex N S 32-160 混同。本 IOM 安装仅 K/S 固定湿式与 P 移动湿式（K 可长期电机露出液面靠空气对流冷却，P/S 电机须浸没、短时可露出），无干式安装与冷却夹套；不引入 KSB 现代官网或其他 KRT 版本的干装/冷却夹套/60 Hz 数据。故障表第 8 章表 30 p62–63 为单一矩阵表，横向 5 个现象列 A–E（A 泵不输送液体、B 流量过低、C 电流/功率消耗过大、D 扬程过低、E 运行不平稳/有噪声），纵向 23 行原因 8-r1–8-r23；一行可同时勾选多列，故 5 条条目共 40 条原因（A 10、B 9、C 7、D 6、E 8），按 A–E 列拆分收录，cause_key 仍记 8-r1–8-r23；8-r19 普通绕组温度传感器动作冷却后自动重启、8-r20 防爆带再起动延时 PTC 脱扣须专业人员处理、8-r21 电机泄漏电极、8-r22 机械密封泄漏浮子（仅加强型轴承泵组）、8-r23 可选下部轴承 Pt100，均不合并。运行限值：最高介质/环境温度与密度按铭牌/技术护照（示例铭牌 40 ℃、30 m、IP68、F 级、S1），pH、含固率、颗粒直径、粘度数值本 IOM 未给；启动次数 ≤7.5 kW 30 次/h、>7.5 kW 10 次/h（变频不受限）；电压普通 ±10%、防爆 ±5%，相间压差 ≤1%；变频 25–50 Hz、P2 按 95%、启动 ≤5 s、2 min 后才调速；绝缘 ≥1 MΩ（500 V 推荐，最高 1000 V）；未浸没运行 ≤60 s；防爆型式示例铭牌同时出现 II2G Ex dc IIB T3 与 II2G Ex d IIB T3 PTB 10 Atex 1027X，4.4 写 Ex d IIB，照录并以铭牌为准；电机双金属/PTC 动作温度未给数值，仅可选轴承 Pt100 110 ℃ 报警/130 ℃ 停机。材质只有 G/G1/G2/GH/H/C1/C2 代号与 G=全灰铸铁说明，无逐零件牌号，不推算。润滑液 10,000 h 且至少 3 年更换，用量 2.1/4.6/7/4.5/6.5 L（加强型轴承 2.1 L）按表 23 规格/电机组合查表。本系列 23 个 cause_key 中仅 8-r7 有 1 篇 KSB 官网厂商案例（ksb-pukekohe-krt-2025，Amarex KRT K 200-400/1554UNG-D 长纤维堵塞，型号级旁证，不确认超电流或噪声，挂 overcurrent 与 noise 两条目的 8-r7 原因，仅作旁证）；其余零结果。
+            entries:
+              - pump-ksb-amarex-krt-no-liquid
+              - pump-ksb-amarex-krt-low-flow
+              - pump-ksb-amarex-krt-overcurrent
+              - pump-ksb-amarex-krt-low-head
+              - pump-ksb-amarex-krt-noise
           - id: flygt-3102
             brand: Xylem Flygt（飞力）
             series: 3102 系列
@@ -409,7 +423,7 @@ categories:
           - id: wilo-rexa-pro-s04
             brand: Wilo（威乐）
             series: Rexa PRO-S04
-            models: ["Wilo-Rexa PRO-S04 系列（DN 40/50 径向切刀双级切碎机潜水泵，5.1 型号段 Rexa PRO-S04 .../T .../O；具体型号/功率/电压/频率按铭牌；不含 Rexa PRO-S03/S02、Rexa FIT、Rexa MINI）"]
+            models: ["Wilo-Rexa PRO-S04 系列（DN 40/50 径向切刀双级切碎机潜水泵，5.1 型号段 Rexa PRO-S04 .../T .../O；具体型号、功率、电压、频率按铭牌；不含 Rexa PRO-S03/S02、Rexa FIT、Rexa MINI）"]
             status: active
             manual: wilo-rexa-pro-s04
             aliases: [Wilo-Rexa PRO-S04, Wilo Rexa PRO-S04, 威乐 Rexa PRO-S04, 威乐 Wilo-Rexa PRO-S04, Rexa PRO-S04, Rexa PRO S04, PRO-S04, S04, 威乐 S04, Wilo S04]
