@@ -77,7 +77,7 @@ categories:
             status: active
             manual: ksb-amarex-n
             aliases: [KSB, 凯士比, Amarex N]
-            note: 仅收录无 ATEX 的 Amarex N（手册 2563.81）；Amarex NS（切割型，手册 2563.86）和防爆型未收录，不要套用本系列条目
+            note: 仅收录无 ATEX 的 Amarex N（手册 2563.81）；Amarex N S 32-160 切割型已单独收录为 ksb-amarex-ns（手册 2563.86），不要套用本系列条目；防爆型未收录
             entries:
               - pump-ksb-amarex-no-liquid
               - pump-ksb-amarex-low-flow
@@ -157,6 +157,20 @@ categories:
               - pump-flygt-3153-rapid-cycle
               - pump-flygt-3153-trip
               - pump-flygt-3153-low-flow
+          - id: ksb-amarex-ns
+            brand: KSB（凯士比）
+            series: Amarex N S 32-160
+            models: ["Amarex N S 32-160 系列（手册 2563.86/06-ZH-CHS；结构尺寸 32-160、叶轮 S（带切割装置）、材料 G、无 ATEX；具体型号按铭牌）"]
+            status: active
+            manual: ksb-amarex-ns
+            aliases: [Amarex NS, Amarex N S 32-160, N S 32-160, 32-160 切割泵, KSB 切割泵, 凯士比切割泵]
+            note: 手册 2563.86/06-ZH-CHS 仅覆盖 Amarex N S 32-160（结构尺寸 32-160、叶轮 S 带切割装置、材料 G、无 ATEX）；与 Amarex N（2563.81）分开，不能互套；其他规格/ATEX 型号未收录
+            entries:
+              - pump-ksb-amarex-ns-no-liquid
+              - pump-ksb-amarex-ns-low-flow
+              - pump-ksb-amarex-ns-overcurrent
+              - pump-ksb-amarex-ns-low-head
+              - pump-ksb-amarex-ns-vibration-noise
           - id: liancheng-wqx
             brand: 上海连成
             series: WQX

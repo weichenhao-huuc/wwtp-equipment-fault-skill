@@ -1,21 +1,22 @@
 ---
 name: wwtp-equipment-fault
-description: 污水厂设备本体故障排故（逐句追问式）。当用户描述潜水排污泵（当前收录 Sulzer J / JS / J LS 系列、DESMI XP 系列、格兰富 SL1 / SLV 系列、KSB Amarex N 系列、Xylem Flygt 3102 / 3127 / 3085 系列）、切割型潜水排污泵（Xylem Flygt 3153 系列、上海连成 WQX 系列）出现不转、启动即停、热保护跳闸、出水量少、运转不出水、扬程偏低、噪音振动、功耗大、电流过大、水泵堵塞、油室乳化/油位低、定子烧坏等现场现象，或描述回转式格栅清污机（南京兰江泵业）过载停机、链条跑偏、卸渣不净、运行异响振动，或描述罗茨鼓风机（山东华东风机 HDSR 系列、百事德 BKW 型、章丘锦工 JGR 系列、山东章丘丰源 FSR 系列）不转、异常声或振动、撞击声、过热、风量不足、漏油、电机超载电流过大、安全阀失灵、排气压力突然上升、电机不转、电机反转、电机过热、电机转速过低等，需要一步步追问定位原因时使用。按 references/faults/*.yaml 里写死的 triage 追问树作答，每条原因带厂商资料原文出处，安全条款引用 CJJ 60-2011 原文。不用于出水水质超标、污泥膨胀等工艺异常诊断，也不覆盖尚未收录的型号与设备。
+description: 污水厂设备本体故障排故（逐句追问式）。当用户描述潜水排污泵（当前收录 Sulzer J / JS / J LS 系列、DESMI XP 系列、格兰富 SL1 / SLV 系列、KSB Amarex N 系列、Xylem Flygt 3102 / 3127 / 3085 系列）、切割型潜水排污泵（Xylem Flygt 3153 系列、KSB Amarex N S 32-160 系列、上海连成 WQX 系列）出现不转、启动即停、热保护跳闸、出水量少、运转不出水、扬程偏低、噪音振动、功耗大、电流过大、水泵堵塞、油室乳化/油位低、定子烧坏等现场现象，或描述回转式格栅清污机（南京兰江泵业）过载停机、链条跑偏、卸渣不净、运行异响振动，或描述罗茨鼓风机（山东华东风机 HDSR 系列、百事德 BKW 型、章丘锦工 JGR 系列、山东章丘丰源 FSR 系列）不转、异常声或振动、撞击声、过热、风量不足、漏油、电机超载电流过大、安全阀失灵、排气压力突然上升、电机不转、电机反转、电机过热、电机转速过低等，需要一步步追问定位原因时使用。按 references/faults/*.yaml 里写死的 triage 追问树作答，每条原因带厂商资料原文出处，安全条款引用 CJJ 60-2011 原文。不用于出水水质超标、污泥膨胀等工艺异常诊断，也不覆盖尚未收录的型号与设备。
 ---
 
 # 污水厂设备故障排故（v2：追问树版）
 
 ## 适用范围
 
-- 覆盖：**4 类设备、14 个 active 系列，共 84 条故障条目**：
+- 覆盖：**4 类设备、15 个 active 系列，共 89 条故障条目**：
   - **Sulzer J / JS / J LS**（J4、J7、JS4、JS7、JS8、J4 LS、J7 LS）：4 个现象（无法启动 / 启动即停 / 扬程流量偏低 / 噪音振动），19 条原因；“机械密封损坏、油室进水”是**案例补充**（厂家表 6 未列），引用时要说清出处是案例（施勇 2021）而不是说明书。
   - **DESMI XP**（铭牌 XP 开头，如 XP100-70-12/5.5/4）：5 个现象（无法启动 / 启动即停 / 流量不足 / 噪音振动 / 油室乳化或油位低），31 条原因，全部出自其第 7 节故障诊断表。
   - **格兰富 SL1 / SLV**（1.1–11 kW，50/60 Hz DIN，具体型号按铭牌）：8 个现象（电机不启动 / 运行不久保护断路器跳闸 / 热敏开关不久跳闸 / 低于标准性能和功率 / 运转但不泵送液体 / SLV 功耗大 / SL1 噪音振动过度 / 水泵堵塞），26 条原因，全部出自其第 10 节故障查找表 10.1–10.8。
-  - **KSB Amarex N**（无 ATEX，DN 50–100，2 极 002–042 / 4 极 004–044，具体型号按铭牌）：5 个现象（运行但不输送液体 / 输送流量太小 / 电流或功率消耗过大 / 扬程偏低 / 振动和噪声），34 条原因，全部出自其第 8 章表 27 的 A–E 五类故障；Amarex NS（切割型）和防爆型未收录。
+  - **KSB Amarex N**（无 ATEX，DN 50–100，2 极 002–042 / 4 极 004–044，具体型号按铭牌）：5 个现象（运行但不输送液体 / 输送流量太小 / 电流或功率消耗过大 / 扬程偏低 / 振动和噪声），34 条原因，全部出自其第 8 章表 27 的 A–E 五类故障；Amarex N S 32-160 切割型另见下。
   - **Xylem Flygt 3102**（3102 系列，手册 90016001_2.0，含 Adaptive N™ 液压，具体型号按铭牌）：5 个现象（泵不启动 / 使用液位传感器时泵不停止 / 快速循环启停 / 运行但电机保护跳闸 / 输送水量太小或不出水），23 条原因，出自英文 IOM 第 7.2–7.6 节（英文原文 + 项目中文翻译，无官方中文版）。
   - **Xylem Flygt 3127**（3127 系列，手册 90016101_2.0）：同上 5 个现象 / 23 条原因，出自英文 IOM 第 7.2–7.6 节（英文原文 + 项目中文翻译）。
   - **Xylem Flygt 3085**（3085 系列，手册 898548_10.0）：同上 5 个现象 / 23 条原因，出自英文 IOM 第 7.1–7.5 节（英文原文 + 项目中文翻译）。
   - **Xylem Flygt 3153**（切割型，3153 系列，手册 895519_13.0，3153.350/.390 为 Hard-Iron™ Chopper）：同上 5 个现象 / 23 条原因，出自德文 IOM 第 7 章 Fehlerbehebung（德文原文 + 项目中文翻译）；Flygt N 其他型号（3069 等）仍为 planned。
+  - **KSB Amarex N S 32-160**（切割型，手册 2563.86/06-ZH-CHS，无 ATEX，结构尺寸 32-160、叶轮 S、材料 G）：5 个现象 / 33 条原因，出自第 8 章表 22（19 行，比 Amarex N 表 27 少“泄漏监控装置”一行）；其他规格/ATEX 未收。
   - **上海连成 WQX**（切割型潜水排污泵，14 个型号：40WQX7-7-0.75 至 65WQX30-30-7.5）：4 个现象（流量不足或不出水 / 不能起动 / 定子烧坏 / 电流过大），18 条原因，全部出自其“故障原因及排除方法”表。
   - **南京兰江泵业 回转式格栅清污机**（铭牌/机身写南京兰江泵业，或描述为回转式格栅清污机/除污机）：4 个现象（过载报警停机 / 链条跑偏单边磨损 / 卸渣不净粘连耙齿 / 运行异响振动大），10 条原因，出自厂商技术文章《回转式格栅清污机安装、调试、运行及维保细则》（网页资料，不是正式 PDF 说明书）。
   - **山东华东风机 HDSR 系列三叶罗茨鼓风机**（HDSR-50 至 HDSR-300，具体型号按铭牌）：10 个现象（风机不转 / 异常声或振动 / 过热 / 气流不足 / 排气压力突然上升 / 漏油 / 电机不转 / 电机反转 / 电机过热 / 电机转速过低），42 条原因，出自厂家使用说明书第九章“风机常见故障、原因、排除措施”表（风机侧 + 电机侧全表覆盖；原表“排气压力突然上升”的处置写“见*注释”，手册未给出注释内容，条目照录并注明）。
@@ -23,13 +24,13 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
   - **章丘市锦工机械 JGR 系列三叶罗茨鼓风机**（JGR-50(H)、JGR-65(H)、JGR-80(H)、JGR-100(H)、JGR-125、JGR-125HB、JGR-150、JGR-150HB、JGR-175、JGR-200、JGR-200HB、JGR-250HB）：10 个现象（风机不转 / 异常声或振动 / 过热 / 空气量不足 / 漏油 / 电机不转 / 电机反转 / 电机过热 / 电机转速过低 / 排气压力突然上升），42 条原因，出自厂家 16 页正式 PDF 使用说明书第九章故障表（含鼓风机侧 + 电机侧，以及“*排气压力突然上升”脚注子表）。
   - **山东章丘丰源机械 FSR 系列罗茨鼓风机**（普通/高压系列，型号示例 FSR40/50/65/80/100，具体型号按铭牌，覆盖口径 Φ40–Φ650）：9 个现象（风量不足 / 电机超载电流过大 / 风机过热 / 撞击声 / 轴承齿轮损坏 / 轴叶轮损坏 / 漏油 / 振动增大 / 安全阀失灵），32 条原因，出自 28 页正式 PDF 使用说明书第八章故障表（第三方环保公司网站托管，来源性质已在手册摘录中标注）。
 - 不同品牌/系列（以及泵和格栅不同设备）的条目**不能互相套用**（原因和阈值不同），用户没给品牌/系列时先问品牌/型号或核对铭牌。
-- 不覆盖：Flygt N 其他型号（3069 等）只建了 planned 目录、还没有条目；KSB 仅收 Amarex N（无 ATEX），Amarex NS（切割型）和防爆型未收；罗茨鼓风机收录山东华东风机 HDSR 系列、百事德 BKW 型、章丘锦工 JGR 系列、山东章丘丰源 FSR 系列，百事德 BK 等其他系列/品牌未收；其他品牌/系列泵、其他格栅机型（如转鼓格栅、阶梯格栅）、离心鼓风机、脱水机……用户问到就说“这个设备/型号还没收录”，并建议查厂家手册。
+- 不覆盖：Flygt N 其他型号（3069 等）只建了 planned 目录、还没有条目；KSB 收录无 ATEX 的 Amarex N（手册 2563.81）和 Amarex N S 32-160 切割型（手册 2563.86），其他 Amarex 规格和防爆型未收；罗茨鼓风机收录山东华东风机 HDSR 系列、百事德 BKW 型、章丘锦工 JGR 系列、山东章丘丰源 FSR 系列，百事德 BK 等其他系列/品牌未收；其他品牌/系列泵、其他格栅机型（如转鼓格栅、阶梯格栅）、离心鼓风机、脱水机……用户问到就说“这个设备/型号还没收录”，并建议查厂家手册。
 - 不接：出水氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫等**工艺异常**——直接说明不在范围。
 
 ## 数据从哪来
 
 - 设备目录 = `references/catalog.yaml`（大类 → 子类 → 品牌系列 → 条目；含常见位置、外观特征、别称，是定位与防串条目的总入口）；
-- 排故知识 = `references/manuals/sulzer-j-series.md`、`references/manuals/desmi-xp.md`、`references/manuals/grundfos-sl1-slv.md`、`references/manuals/ksb-amarex-n.md`、`references/manuals/flygt-3102.md`、`references/manuals/flygt-3127.md`、`references/manuals/flygt-3085.md`、`references/manuals/flygt-3153.md`、`references/manuals/huadong-hdsr.md`、`references/manuals/baishide-bkw.md`、`references/manuals/jingong-jgr.md`、`references/manuals/fengyuan-fsr.md`、`references/manuals/liancheng-wqx.md`、`references/manuals/lanjiang-rotary-screen.md`（厂商资料逐字摘录，含故障排除表、阈值等；四份 flygt 为 3102/3127/3085 英文、3153 德文原文 + 项目中文翻译，百事德 BKW、丰源 FSR 为第三方网站托管的厂家 PDF 全文摘录，兰江为厂商技术文章，文中已如实标注）；
+- 排故知识 = `references/manuals/sulzer-j-series.md`、`references/manuals/desmi-xp.md`、`references/manuals/grundfos-sl1-slv.md`、`references/manuals/ksb-amarex-n.md`、`references/manuals/ksb-amarex-ns.md`、`references/manuals/flygt-3102.md`、`references/manuals/flygt-3127.md`、`references/manuals/flygt-3085.md`、`references/manuals/flygt-3153.md`、`references/manuals/huadong-hdsr.md`、`references/manuals/baishide-bkw.md`、`references/manuals/jingong-jgr.md`、`references/manuals/fengyuan-fsr.md`、`references/manuals/liancheng-wqx.md`、`references/manuals/lanjiang-rotary-screen.md`（厂商资料逐字摘录，含故障排除表、阈值等；四份 flygt 为 3102/3127/3085 英文、3153 德文原文 + 项目中文翻译，百事德 BKW、丰源 FSR 为第三方网站托管的厂家 PDF 全文摘录，兰江为厂商技术文章，文中已如实标注）；
 - 维修案例 = `references/cases/`（52 篇公开期刊/案例库/水务企业/厂商维修/维修企业案例摘录，L2 旁证；水泵 22、罗茨风机 24、格栅 6；已引用 48 篇；跨品牌/跨机型的在 `note` 里写明；厂商服务案例、维修企业宣传页/经验复盘、预防性维保新闻、论坛 UGC 均已按来源性质标注；其中 `xi-feng-hang-2026`、`xauat-grb125-2024`、`zxhn-bk5006-2026`、`bo-tuo-bang-bk5006-2020` 为写明具体型号的 WWTP 公开采购/维修/论坛边界记录，未挂到原因下）；
 - 安全门 = `references/standards/cjj60-excerpts.txt`（CJJ 60-2011 条文，只管“必须立即停机”“严禁牵提电缆”这类红线）；
 - 条目 = `references/faults/pump-sulzer-j-*.yaml`、`references/faults/pump-desmi-xp-*.yaml`、`references/faults/pump-grundfos-sl-*.yaml`、`references/faults/pump-ksb-amarex-*.yaml`、`references/faults/pump-flygt-3102-*.yaml`、`references/faults/pump-flygt-3127-*.yaml`、`references/faults/pump-flygt-3085-*.yaml`、`references/faults/pump-flygt-3153-*.yaml`、`references/faults/pump-liancheng-wqx-*.yaml`、`references/faults/screen-lanjiang-*.yaml`、`references/faults/blower-hdsr-*.yaml`、`references/faults/blower-bkw-*.yaml`、`references/faults/blower-jingong-*.yaml`、`references/faults/blower-fengyuan-*.yaml`，里面有写死的追问树 `triage`。
@@ -42,7 +43,7 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
    - 返回“大类”或“没认出设备” → **不要猜**，只问现场两个问题：装在厂里哪个位置？长什么样、干什么用？（把返回里的常见位置/特征念给用户选），拿到回答再跑一次 resolve；
    - 返回“目录已建、条目未收录”（planned）→ 直接说这类设备还没收录条目，不套用其他品牌/设备的条目。
    也可以用 `python scripts/catalog.py list` 看全库目录。
-1. **再认设备型号**。用户没说品牌/型号就先问这一句：是 Sulzer J / JS / J LS 系列，DESMI XP 系列，格兰富 SL1 / SLV 系列，KSB Amarex N 系列（无 ATEX，DN 50–100），Xylem Flygt 3102 / 3127 / 3085 系列，Xylem Flygt 3153 系列（切割型），上海连成 WQX 系列（切割型潜水排污泵），南京兰江泵业的回转式格栅清污机，山东华东风机 HDSR 系列罗茨鼓风机（HDSR-50 至 HDSR-300），百事德 BKW 型罗茨鼓风机，章丘锦工 JGR 系列罗茨鼓风机，还是山东章丘丰源 FSR 系列罗茨鼓风机？对不上就直接答“这个型号还没收录”；不是对应系列也不能套它们的条目。Flygt N 其他型号（3069 等）只在目录里占位（planned），KSB 只有无 ATEX 的 Amarex N，罗茨鼓风机已收 HDSR、BKW、锦工 JGR、丰源 FSR，遇到这些之外的系列（如 KSB Amarex NS / 防爆型、百事德 BK）直接答未收录。
+1. **再认设备型号**。用户没说品牌/型号就先问这一句：是 Sulzer J / JS / J LS 系列，DESMI XP 系列，格兰富 SL1 / SLV 系列，KSB Amarex N 系列（无 ATEX，DN 50–100），Xylem Flygt 3102 / 3127 / 3085 系列，Xylem Flygt 3153 系列（切割型），KSB Amarex N S 32-160 系列（切割型，无 ATEX，32-160），上海连成 WQX 系列（切割型潜水排污泵），南京兰江泵业的回转式格栅清污机，山东华东风机 HDSR 系列罗茨鼓风机（HDSR-50 至 HDSR-300），百事德 BKW 型罗茨鼓风机，章丘锦工 JGR 系列罗茨鼓风机，还是山东章丘丰源 FSR 系列罗茨鼓风机？对不上就直接答“这个型号还没收录”；不是对应系列也不能套它们的条目。Flygt N 其他型号（3069 等）只在目录里占位（planned），KSB 只收无 ATEX 的 Amarex N 和 Amarex N S 32-160 切割型，罗茨鼓风机已收 HDSR、BKW、锦工 JGR、丰源 FSR，遇到这些之外的系列（如 KSB 其他 Amarex 规格/防爆型、百事德 BK）直接答未收录。
 2. **查库**：运行 `python scripts/lookup.py "<用户原话>"`。脚本会先按提到的品牌/型号锁定系列，只在该系列条目里检索；没提型号时若命中多个系列会返回歧义让你追问。脚本说 `need_more_info / out_of_scope` 就按提示继续追问（最多 3 个问题），或者答未收录。
 3. **按追问树走：一次只问一个问题**。读命中条目 yaml 的 `triage`，从第一问 `id` 开始，把 `ask` 念出来，把 `options` 列给用户选。按用户回答对到对应 `key`，看它落到哪一种：
    - `then` → 进入下一个节点，继续问；

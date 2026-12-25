@@ -1,0 +1,177 @@
+# 现象：电流消耗/功率消耗过大（故障 C）
+# 知识源：KSB Amarex N S 32-160 安装维护手册 2563.86/06-ZH-CHS 第 8 章表 22（references/manuals/ksb-amarex-ns.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ksb-amarex-ns-overcurrent
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Amarex N S 32-160
+  models: ["Amarex N S 32-160 系列（手册 2563.86/06-ZH-CHS；结构尺寸 32-160、叶轮 S（带切割装置）、材料 G、无 ATEX；具体型号按铭牌）"]
+title: 电流消耗/功率消耗过大
+phenomenon:
+  - KSB 电流过大
+  - Amarex N S 32-160 电流过大
+  - 电流消耗过大
+  - 功率消耗过大
+  - 运行电流偏高
+  - 电机过载
+  - 电流表读数过高
+  - 泵过载
+triage:
+  - id: q1
+    ask: 请电工测进线电压：是不是超出额定电压 ±10%，或两相电压差超过 1%？
+    why: 表 22 的 C 列列了错误的工作电压，手册 6.2.2 给出 ±10% 和两相差 1% 的阈值
+    options:
+      - key: a
+        text: 是，电压超出 ±10% 或两相电压差超过 1%
+        conclude: [c5]
+      - key: b
+        text: 不是，电压在允许范围内
+        then: q2
+      - key: c
+        text: 没测或说不清
+        then: q2
+  - id: q2
+    ask: 启动瞬间看旋转方向：叶轮是不是按泵壳箭头方向逆时针转，有没有转反？
+    why: 表 22 的 C 列列了旋转方向错误，过流时先排除转向
+    options:
+      - key: a
+        text: 转反了，和泵壳箭头方向不一致
+        conclude: [c4]
+      - key: b
+        text: 转向正确，叶轮为逆时针
+        then: q3
+      - key: c
+        text: 看不清转向
+        then: q3
+  - id: q3
+    ask: 断电挂牌后盘叶轮并看叶轮侧面：有没有灰尘或纤维缠绕，叶轮能不能轻松转动？
+    why: 表 22 的 C 列列了叶轮侧面的灰尘/纤维，转子转动受阻
+    options:
+      - key: a
+        text: 有，叶轮缠住灰尘/纤维或盘不动
+        conclude: [c2]
+      - key: b
+        text: 能轻松盘动，叶轮没有缠杂物
+        then: q4
+  - id: q4
+    ask: 对照数据表看运行工况：流量/扬程是不是落在非允许工作区域（部分负载/过载）？
+    why: 表 22 的 C 列列了泵在非允许的工作区域内运行（部分负载/过载）
+    options:
+      - key: a
+        text: 是，运行点偏离允许工作区域
+        conclude: [c1]
+      - key: b
+        text: 不是，运行点在允许范围内
+        then: q5
+      - key: c
+        text: 说不清或没有运行数据
+        then: q5
+  - id: q5
+    ask: 请电工检查电机线圈和电缆：有没有绝缘电阻低于 1 MΩ、断线或烧损？
+    why: 表 22 的 C 列列了电机线圈或电缆损坏，手册 7.2.1.3 给出 1 MΩ 阈值
+    options:
+      - key: a
+        text: 有，线圈或电缆已损坏
+        conclude: [c6]
+      - key: b
+        text: 没有，线圈和电缆检查正常
+        then: q6
+  - id: q6
+    ask: 查检修记录或拆检：内部部件（叶轮、密封、轴承）有没有磨损？
+    why: 表 22 的 C 列列了内部部件磨损，只能靠检修记录或拆检确认
+    options:
+      - key: a
+        text: 有，内部部件磨损
+        conclude: [c3]
+      - key: b
+        text: 没有磨损记录，或不清楚
+        other: 表 22 中 C 症状列的六类原因（非允许工作区域运行、叶轮侧面灰尘/纤维转子转动受阻、内部部件磨损、旋转方向错误、错误的工作电压、电机线圈或电缆损坏）均已排除，联系 KSB。
+causes:
+  - id: c1
+    cause: 泵在非允许的工作区域内运行（部分负载/过载）。
+    prior: medium
+    confirm: 对照数据表核对流量和扬程，运行点偏离允许工作区域（部分负载或过载）
+    fix: 检查泵的运行数据
+    sources:
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "8 表22 C"
+        quote: "泵在非允许的工作区域内运行（部分负载/过载）"
+  - id: c2
+    cause: 叶轮侧面的灰尘/纤维，转子转动受阻。
+    prior: high
+    confirm: 断电挂牌后盘叶轮不灵活，或看叶轮侧面有灰尘/纤维缠绕
+    fix: 检查叶轮是否可轻松转动，必要时清洁叶轮
+    sources:
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "8 表22 C"
+        quote: "叶轮侧面的灰尘/纤维，转子转动受阻"
+      - type: case
+        case_id: huang-gang-2025
+        title: 污水提升泵站维修简讯
+        author: 黄明凯
+        year: 2025
+        venue: 黄冈市自来水有限公司网站
+        note: 跨品牌现场旁证：新桥街泵站 1 号潜污泵叶轮堵塞严重、轴承破损，表现为电机电流偏高且流量明显下降；泵品牌型号未写，只作“叶轮堵塞→电流高”的旁证，不套用 KSB Amarex N S 32-160 型号或把轴承破损写成手册原因
+        quote: "经检查发现，1号潜污泵的叶轮堵塞严重、轴承破损，这是导致电机电流升高、流量下降的主要原因。"
+  - id: c3
+    cause: 内部部件磨损。
+    prior: low
+    confirm: 拆检或查检修记录发现叶轮、密封或轴承等内部部件磨损
+    fix: 更换磨损的零件
+    sources:
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "8 表22 C"
+        quote: "内部部件磨损"
+  - id: c4
+    cause: 旋转方向错误。
+    prior: high
+    confirm: 启动瞬间看叶轮转向与泵壳箭头不一致（Amarex N S 32-160 正确为逆时针）
+    fix: 检查电机的电气连接和（如有必要）控制系统。
+    sources:
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "8 表22 C"
+        quote: "旋转方向错误"
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "5.2.2"
+        quote: "通过泵的开口查看，叶轮的旋转方向必须为逆时针（泵壳上有带旋转方向的箭头标记）。"
+  - id: c5
+    cause: 错误的工作电压。
+    prior: high
+    confirm: 请电工测进线电压，超出额定电压 ±10%，或两相电压差超过 1%
+    fix: 检查电源供给线、导线连接
+    sources:
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "8 表22 C"
+        quote: "错误的工作电压"
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "6.2.2"
+        quote: "电压的最大允许偏差为额定电压的 ±10 ％。 两相之间的电压差最大只能为 1％。"
+  - id: c6
+    cause: 电机线圈或电缆损坏。
+    prior: medium
+    confirm: 电工测绕组/电缆绝缘电阻低于 1 MΩ，或发现线圈、电缆断线烧损
+    fix: 更换新的 KSB 原装部件，或者咨询
+    sources:
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "8 表22 C"
+        quote: "电机线圈或电缆损坏"
+      - type: manual
+        doc: ksb-amarex-ns
+        section: "7.2.1.3"
+        quote: "如果某一电气连接线的绝缘电阻小于 1 MΩ，则其已损坏，必须更换。"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电流表读数明显过高或电机严重故障时，立即停机断电检查
+  - clause: "3.2.5-条文说明"
+    quote: "巡视中发现如下问题应立即停机：4 轴承温升最高不超过75℃。5 应注意电压表、电流表上读数是否超过电动机的额定值，过大或过小都应及时停车检查。"
+    note: 电流表读数超过电动机额定值时应及时停车检查

@@ -58,8 +58,15 @@ def scope(text: str) -> dict:
     hits = []
     for c, t, line in iter_lines(cat):
         toks = _tokens(line.get("aliases"), line.get("models"), [line.get("series", "")])
-        if any(norm(tok) in nt for tok in toks):
-            hits.append((c, t, line))
+        matched = [norm(tok) for tok in toks if norm(tok) in nt]
+        if matched:
+            hits.append((max(matched, key=len), c, t, line))
+    if hits:
+        longest = max((m for m, _, _, _ in hits), key=len)
+        top = [x for x in hits if x[0] == longest]
+        if len(top) == 1 and all(m in longest for m, _, _, _ in hits):
+            hits = top
+        hits = [(c, t, line) for _, c, t, line in hits]
     if hits:
         active = [x for x in hits if x[2].get("status") == "active" and x[2].get("entries")]
         if active:

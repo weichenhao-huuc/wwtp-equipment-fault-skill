@@ -1,4 +1,4 @@
-# 多源对照：Sulzer J / JS / J LS、DESMI XP、格兰富 SL1 / SLV、KSB Amarex N、Flygt 3102/3127/3085/3153、连成 WQX、华东风机 HDSR、百事德 BKW、章丘锦工 JGR、山东章丘丰源 FSR
+# 多源对照：Sulzer J / JS / J LS、DESMI XP、格兰富 SL1 / SLV、KSB Amarex N、KSB Amarex N S 32-160（切割型）、Flygt 3102/3127/3085/3153、连成 WQX、华东风机 HDSR、百事德 BKW、章丘锦工 JGR、山东章丘丰源 FSR
 
 摘录日期：2026-12-24。手册摘录都在 `references/manuals/`：
 
@@ -6,6 +6,7 @@
 - `desmi-xp.md`：DESMI T1743CN，A.0(10/25)，XP 系列潜水污水泵
 - `grundfos-sl1-slv.md`：格兰富 SL1 / SLV（1.1–11 kW，50/60 Hz DIN，文档 3379449）
 - `ksb-amarex-n.md`：KSB Amarex N（无 ATEX，DN 50–100，文档 2563.81/18-ZH-CHS）
+- `ksb-amarex-ns.md`：KSB Amarex N S 32-160（切割型，无 ATEX，文档 2563.86/06-ZH-CHS）
 - `flygt-3102.md`：Xylem Flygt 3102（英文 IOM，文档 90016001_2.0，英文原文 + 项目中文翻译）
 - `flygt-3127.md`：Xylem Flygt 3127（英文 IOM，文档 90016101_2.0，英文原文 + 项目中文翻译）
 - `flygt-3085.md`：Xylem Flygt 3085（英文 IOM，文档 898548_10.0，英文原文 + 项目中文翻译）
@@ -14,7 +15,7 @@
 - `huadong-hdsr.md`：山东华东风机 HDSR 系列三叶罗茨鼓风机使用说明书（第九章故障表，中文）
 - `baishide-bkw.md`：百事德 BKW 型三叶罗茨鼓风机使用说明书（第七章故障表，中文；第三方文档站托管 PDF 全文，来源性质已标注）
 
-结论：**不同品牌/系列不能互相套用，也不合并条目**。同一现象下各手册列的原因、数量和阈值都不同，WQX 故障表没有单列“噪音/振动”，格兰富 10.8 的处置是选型/加搅拌器而不是现场换件，KSB 表 27 的 A 列还把无电压、保护动作等电气/保护原因与“不出水”勾在一起（照原表收录，不自行改表）。要收录某家，按 `docs/authoring-workflow.md` 各写各的 yaml，`applies_to` 分开写；本文档只做对照。
+结论：**不同品牌/系列不能互相套用，也不合并条目**。同一现象下各手册列的原因、数量和阈值都不同，WQX 故障表没有单列“噪音/振动”，格兰富 10.8 的处置是选型/加搅拌器而不是现场换件，KSB 表 27 的 A 列还把无电压、保护动作等电气/保护原因与“不出水”勾在一起（照原表收录，不自行改表）；Amarex N S 32-160 的表 22 又比表 27 少“电机的泄漏监控装置已脱扣”一行，两份手册不能互套。要收录某家，按 `docs/authoring-workflow.md` 各写各的 yaml，`applies_to` 分开写；本文档只做对照。
 
 ## 1. 适用范围与结构差异
 
@@ -123,6 +124,14 @@
 - 传感器：双金属开关 20–21 / 21–22 电阻应 <1 Ω；泄漏传感器 9 与 PE 应 >60 kΩ，值越小越可能进水。条目只把面板保护动作当分支，不拿“有没有传感器”当配置问题。
 - 表 27 没有单独列“机械密封损坏/油室进水”；7.2.2.1.4 只说明“冷却液被输送介质严重污染时，表示机械密封损坏”。本次没有把油室案例硬塞进 KSB 条目，避免跨品牌套用。
 
+## 6A. KSB Amarex N S 32-160 切割型对照要点
+
+- 来源与范围：KSB Amarex N S 32-160 中文安装维护手册 2563.86/06-ZH-CHS（版本 06，封面标“无 ATEX”，尺寸 DN 32，2 极 02）；表 1 仅覆盖结构尺寸 32-160、叶轮 S、材料 G。与 Amarex N 的 2563.81 是两份不同手册，条目分开（`pump-ksb-amarex-ns-*`），不互套。
+- 故障表结构：第 8 章表 22 同样用 A–E 五列，共 19 行不重复原因；按列拆分后落到 5 条条目、33 个原因实例（A 7、B 8、C 6、D 5、E 7）。
+- 与 Amarex N 表 27 的关键差异：表 22 没有“电机的泄漏监控装置已脱扣”一行，因此 A 列只有 7 类原因，第一问不再追问泄漏监控；其余 A/B/C/D/E 原因与表 27 基本一致，但措辞有差异（表 22 为“排出管中的闸阀没有完全打开”“叶轮侧面的灰尘/纤维，转子转动受阻”），按表 22 原文收录。
+- 切割叶轮定位：2.2 节写明“带切割装置的叶轮（叶轮形状 S）用于带长纤维成分的粪便、生活污水和废水”，4.3 节名称中 S 即“叶轮带切割装置”；目录挂在“切割型潜水排污泵”下，不要挂到普通潜水排污泵。
+- 转向/电压/绝缘口径与 Amarex N 相同：叶轮逆时针（5.2.2）、电压 ±10% 且两相差 ≤1%（6.2.2）、绝缘接地 ≥1 MΩ（7.2.1.3）；但仍以本手册原文为准。
+
 ## 7. Flygt 3102 对照要点
 
 - 来源性质：Xylem 英文 IOM《Flygt 3102 Installation, Operation, and Maintenance Manual》（文档 90016001_2.0，76 页）；项目没有找到官方中文 IOM，摘录保留英文原文，并附项目中文翻译，安全与电气以英文原文为准。
@@ -221,6 +230,6 @@
 
 ## 12. 后续怎么用
 
-- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E）；Flygt 3102 / 3127 / 3085 / 3153 已分别独立收录 5 条（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3153 已分别独立收录 5 条（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
 - **收录方法**：照 `docs/authoring-workflow.md` 走；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。

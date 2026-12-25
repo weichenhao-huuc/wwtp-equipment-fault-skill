@@ -95,3 +95,8 @@
 {"id": "c95", "kind": "diagnose", "text": "丰源罗茨鼓风机漏油", "expect": "blower-fengyuan-oil-leak"}
 {"id": "c96", "kind": "diagnose", "text": "丰源罗茨风机振动大", "expect": "blower-fengyuan-vibration"}
 {"id": "c97", "kind": "diagnose", "text": "丰源罗茨鼓风机安全阀失灵", "expect": "blower-fengyuan-safety-valve"}
+{"id": "c98", "kind": "diagnose", "text": "KSB Amarex N S 32-160 切割泵运行但不出水", "expect": "pump-ksb-amarex-ns-no-liquid"}
+{"id": "c99", "kind": "diagnose", "text": "KSB Amarex NS 切割泵出水量小", "expect": "pump-ksb-amarex-ns-low-flow"}
+{"id": "c100", "kind": "diagnose", "text": "凯士比 Amarex N S 32-160 电流过大", "expect": "pump-ksb-amarex-ns-overcurrent"}
+{"id": "c101", "kind": "diagnose", "text": "KSB 切割泵扬程偏低", "expect": "pump-ksb-amarex-ns-low-head"}
+{"id": "c102", "kind": "diagnose", "text": "Amarex N S 32-160 切割泵振动大", "expect": "pump-ksb-amarex-ns-vibration-noise"}

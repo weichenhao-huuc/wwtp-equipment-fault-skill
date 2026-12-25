@@ -472,3 +472,42 @@
 {"id": "t472", "fault": "blower-fengyuan-safety-valve", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t473", "fault": "blower-fengyuan-safety-valve", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
 {"id": "t474", "fault": "blower-fengyuan-safety-valve", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t475", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "a"}, "expect": "conclude:c6"}
+{"id": "t476", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "b"}, "expect": "conclude:c7"}
+{"id": "t477", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c4"}
+{"id": "t478", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "c"}, "expect": "conclude:c5"}
+{"id": "t479", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "d"}, "expect": "other"}
+{"id": "t480", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "a", "q3": "a"}, "expect": "conclude:c1"}
+{"id": "t481", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "a", "q3": "b", "q4": "a"}, "expect": "conclude:c2"}
+{"id": "t482", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "a", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c3"}
+{"id": "t483", "fault": "pump-ksb-amarex-ns-no-liquid", "answers": {"q1": "c", "q2": "a", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t484", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c2"}
+{"id": "t485", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c7"}
+{"id": "t486", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c8"}
+{"id": "t487", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t488", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c1"}
+{"id": "t489", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t490", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c5"}
+{"id": "t491", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c4"}
+{"id": "t492", "fault": "pump-ksb-amarex-ns-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t493", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "a"}, "expect": "conclude:c5"}
+{"id": "t494", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c4"}
+{"id": "t495", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t496", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c1"}
+{"id": "t497", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c6"}
+{"id": "t498", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c3"}
+{"id": "t499", "fault": "pump-ksb-amarex-ns-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t500", "fault": "pump-ksb-amarex-ns-low-head", "answers": {"q1": "a"}, "expect": "conclude:c5"}
+{"id": "t501", "fault": "pump-ksb-amarex-ns-low-head", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t502", "fault": "pump-ksb-amarex-ns-low-head", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t503", "fault": "pump-ksb-amarex-ns-low-head", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t504", "fault": "pump-ksb-amarex-ns-low-head", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c2"}
+{"id": "t505", "fault": "pump-ksb-amarex-ns-low-head", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t506", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "a"}, "expect": "conclude:c6"}
+{"id": "t507", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t508", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c1"}
+{"id": "t509", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t510", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c7"}
+{"id": "t511", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c3"}
+{"id": "t512", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c5"}
+{"id": "t513", "fault": "pump-ksb-amarex-ns-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
