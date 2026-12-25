@@ -1,0 +1,95 @@
+# 现象：电流过大（第 7 章 Troubleshooting，PDF 第 25 页，Excessive current）
+# 知识源：EBARA Pumps Americas 英文 IOM rev. A0106-02（references/manuals/ebara-dkeu-dkexu.md，英文原文+项目中文翻译；与 EBARA DVU、干井型 DDKEU/DDKEXU 及 Flygt/Sulzer/ABS 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ebara-dkeu-dkexu-overcurrent
+equipment: 潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DKEU / DKEXU
+  models: ["EBARA DKEU / DKEXU（EBARA Pumps Americas 英文 IOM rev. A0106-02，28 页，2018；§3.1.1 Table 1 覆盖 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体），DKE(X)U 表示 DKEU 或 DKEXU：DKEU 为非 FM/FMc 机型、DKEXU 为 FM/FMc 机型（据 EBARA 官方 QDC Data p3）；只收湿井安装（池底直立或 QDC 导杆自动耦合），无干装/移动式；冷却液 50/50 丙二醇/水 9.5–40 L，1.5–3.7 kW 标准油冷 1.1–1.4 L；不含干井型 DDKEU/DDKEXU 与 DVU 等其他系列；北美 208/230/460/575 V，具体型号/电压/频率以铭牌为准）"]
+title: 电流过大
+phenomenon:
+  - EBARA 电流过大
+  - EBARA 过流
+  - EBARA 潜污泵跳闸
+  - EBARA 电流偏高
+  - 荏原 电流过大
+  - 荏原 过流
+  - 荏原 潜污泵电流大
+  - DKEU 电流过大
+  - DKEXU 电流过大
+  - DKEU 过流
+  - DKEXU 过流
+  - 潜污泵电流过大
+  - 电流过大
+  - 电流偏高
+  - 过流跳闸
+triage:
+  - id: q1
+    ask: 先核输送介质：液体比重（密度）是不是大于选型时规定的值？
+    why: 第 7 章 Excessive current 第一条是输送液体比重超过规定（Gravity of pumped liquid greater than that specified.），处理为更换泵
+    options:
+      - key: a
+        text: 液体比重大于规定
+        conclude: [c1]
+      - key: b
+        text: 比重符合规定
+        then: q2
+  - id: q2
+    ask: 池底有没有积砂、来水里是否混砂（手册把水中混砂列为过流原因）？
+    why: 第 7 章列了水中混砂（Sand mixed with water.），处理为吊泵大修、清除池内砂
+    options:
+      - key: a
+        text: 水中混砂或池底积砂
+        conclude: [c2]
+      - key: b
+        text: 无明显混砂
+        then: q3
+  - id: q3
+    ask: 电流过大是否同时伴随启动困难、启动不了或机械卡阻（手册把这类归到“泵不启动”组）？
+    why: 第 7 章该行原文为 Refer to “Pump fails to start”，即回到第 1 组五类原因排查
+    options:
+      - key: a
+        text: 是，伴随启动困难/启动不了/卡阻
+        conclude: [c3]
+      - key: b
+        text: 启动正常，过流与启动无关
+        other: 第 7 章 Excessive current 的三条原因（液体比重大于规定、水中混砂、参见“泵不启动”组）均已排除，联系 EBARA 服务。
+causes:
+  - id: c1
+    cause: 输送液体比重大于规定值。
+    prior: medium
+    confirm: 介质密度/比重明显高于选型规定（如含泥砂、浓缩污泥等）
+    fix: 更换适合该介质的泵。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Gravity of pumped liquid greater than that specified."
+  - id: c2
+    cause: 水中混砂。
+    prior: high
+    confirm: 池底积砂、来水混砂，电流持续偏高
+    fix: 吊泵大修，清除池内积砂。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Sand mixed with water."
+  - id: c3
+    cause: 过流同时伴随启动困难——按“泵不启动（Pump fails to start）”组回查。
+    prior: medium
+    confirm: 电流过大且伴随启动困难、启动不了或机械卡阻
+    fix: 转按本系列 `pump-ebara-dkeu-dkexu-no-start` 的 c1–c5（电缆或电机故障、控制柜内部故障、电源故障、机械卡死、保护器故障）逐项排查。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Refer to “Pump fails to start”"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电流表显示值过高或电机严重故障时必须立即停机断电检查，不得反复强行启动
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵大修或清除池砂时，只走吊环/链条，不能拉电缆

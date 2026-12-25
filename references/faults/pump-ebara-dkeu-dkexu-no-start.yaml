@@ -1,0 +1,136 @@
+# 现象：泵不启动（第 7 章 Troubleshooting，PDF 第 25 页，Pump fails to start）
+# 知识源：EBARA Pumps Americas 英文 IOM rev. A0106-02（references/manuals/ebara-dkeu-dkexu.md，英文原文+项目中文翻译；与 EBARA DVU、干井型 DDKEU/DDKEXU 及 Flygt/Sulzer/ABS 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ebara-dkeu-dkexu-no-start
+equipment: 潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DKEU / DKEXU
+  models: ["EBARA DKEU / DKEXU（EBARA Pumps Americas 英文 IOM rev. A0106-02，28 页，2018；§3.1.1 Table 1 覆盖 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体），DKE(X)U 表示 DKEU 或 DKEXU：DKEU 为非 FM/FMc 机型、DKEXU 为 FM/FMc 机型（据 EBARA 官方 QDC Data p3）；只收湿井安装（池底直立或 QDC 导杆自动耦合），无干装/移动式；冷却液 50/50 丙二醇/水 9.5–40 L，1.5–3.7 kW 标准油冷 1.1–1.4 L；不含干井型 DDKEU/DDKEXU 与 DVU 等其他系列；北美 208/230/460/575 V，具体型号/电压/频率以铭牌为准）"]
+title: 泵不启动
+phenomenon:
+  - EBARA DKEU 不启动
+  - EBARA DKEXU 不启动
+  - EBARA 潜污泵不启动
+  - EBARA 泵不启动
+  - 荏原 潜污泵不启动
+  - 荏原泵不启动
+  - 荏原 DKEU 不启动
+  - 荏原 DKEXU 不启动
+  - DKEU 不启动
+  - DKEXU 不启动
+  - DKEU 启动不了
+  - DKEXU 启动不了
+  - 泵不启动
+  - 泵启动不了
+  - 不启动
+  - 启动失败
+triage:
+  - id: q1
+    ask: 先查电源：控制柜进线电压是否在铭牌 ±10%、频率是否在铭牌 ±5% 以内，有没有缺相或逆相？
+    why: 第 7 章 Pump fails to start 第 3 行是电源故障（Power source trouble.），§5.1 给电压 ±10%、频率 ±5% 允差，现场看表即可判断
+    options:
+      - key: a
+        text: 电压超出 ±10%、频率超出 ±5% 或有缺相/逆相
+        conclude: [c3]
+      - key: b
+        text: 电源正常
+        then: q2
+  - id: q2
+    ask: 由合格电工检查控制柜：内部控制回路、接触器、继电器、接线有没有故障或动作异常？
+    why: 第 7 章列了控制柜内部故障（Malfunction inside control panel.），处理为由合格电工检查
+    options:
+      - key: a
+        text: 控制柜内部有故障（接触器不吸、继电器/接线异常等）
+        conclude: [c2]
+      - key: b
+        text: 控制柜正常
+        then: q3
+  - id: q3
+    ask: 检查保护回路：热探测器（端子 P1–P2）与漏水探测器（端子 P3–P4）及保护继电器是否损坏或误动作？
+    why: 第 7 章列了保护器故障（Defective protector.），§4.3 写明 P1–P2 接热探测器、P3–P4 接漏水探测器，且两者均为常闭（B-contact NC）
+    options:
+      - key: a
+        text: 保护器或保护回路损坏、误动作
+        conclude: [c5]
+      - key: b
+        text: 保护器正常
+        then: q4
+  - id: q4
+    ask: 检查电缆和电机：电缆有没有破损断线，用 DC 500 V 兆欧表测绝缘是不是低于 1 MΩ，绕组有没有烧损？
+    why: 第 7 章列了电缆或电机故障（Defective cable or motor.），§3.1.2/§6.2 给绝缘最低 1 MΩ 判据（兆欧表不能接 P1–P2 或 P3–P4）
+    options:
+      - key: a
+        text: 电缆破损断线，或绝缘低于 1 MΩ，或电机绕组烧损
+        conclude: [c1]
+      - key: b
+        text: 电缆和电机检查正常
+        then: q5
+  - id: q5
+    ask: 断电挂牌后盘叶轮：能不能转动，泵是不是机械卡死？
+    why: 第 7 章列了泵机械卡死（Pump is mechanically locked），处理为吊泵检查/大修；§6.3 手转叶轮平滑为正常
+    options:
+      - key: a
+        text: 盘不动或明显机械卡死
+        conclude: [c4]
+      - key: b
+        text: 能自由盘动
+        other: 第 7 章 Pump fails to start 的五类原因（电缆或电机故障、控制柜内部故障、电源故障、保护器故障、泵机械卡死）均已排除，联系 EBARA 服务。
+causes:
+  - id: c1
+    cause: 电缆或电机故障。
+    prior: medium
+    confirm: 电缆破损断线，或 DC 500 V 兆欧表测绝缘低于 1 MΩ，或电机绕组烧损
+    fix: 吊泵，更换电缆或电机（送 EBARA 服务/授权维修）。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Defective cable or motor."
+  - id: c2
+    cause: 控制柜内部故障。
+    prior: high
+    confirm: 合格电工检查控制柜内部发现控制回路、接触器、继电器或接线故障
+    fix: 由合格电工检查并修复控制柜。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Malfunction inside control panel."
+  - id: c3
+    cause: 电源故障。
+    prior: high
+    confirm: 进线电压超出铭牌 ±10%、频率超出 ±5%，或存在缺相、逆相
+    fix: 由合格电工检查电源。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Power source trouble."
+  - id: c4
+    cause: 泵机械卡死。
+    prior: high
+    confirm: 断电挂牌后手转叶轮阻卡或盘不动
+    fix: 吊泵检查，视情况大修。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Pump is mechanically locked"
+  - id: c5
+    cause: 保护器故障。
+    prior: medium
+    confirm: 热探测器 9700K 06-215（P1–P2）或漏水探测器 LS11R-1A / OLV-5（P3–P4）及保护继电器损坏、误动作或接线异常
+    fix: 更换保护器。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Defective protector."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电机严重故障或保护器动作时立即停机断电排查，不得反复强行启动
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵检查叶轮、更换电缆或电机时，只走吊环/链条，不能拉电缆

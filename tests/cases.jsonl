@@ -173,3 +173,9 @@
 {"id": "c171", "kind": "diagnose", "text": "Sulzer ABS XFP 潜污泵振动大", "expect": "pump-abs-xfp-pe1-pe3-noise"}
 {"id": "c172", "kind": "diagnose", "text": "XFP 泄漏传感器动作停泵", "expect": "pump-abs-xfp-pe1-pe3-no-run"}
 {"id": "c173", "kind": "diagnose", "text": "ABS XFP 100G-CB1 频繁启停", "expect": "pump-abs-xfp-pe1-pe3-cycling"}
+{"id": "c174", "kind": "diagnose", "text": "EBARA DKEU 潜污泵不启动", "expect": "pump-ebara-dkeu-dkexu-no-start"}
+{"id": "c175", "kind": "diagnose", "text": "EBARA DKEXU 100DKEXU 电源故障不启动", "expect": "pump-ebara-dkeu-dkexu-no-start"}
+{"id": "c176", "kind": "diagnose", "text": "EBARA DKEU 电机转但不出水", "expect": "pump-ebara-dkeu-dkexu-no-function"}
+{"id": "c177", "kind": "diagnose", "text": "EBARA DKEU 潜污泵流量不足", "expect": "pump-ebara-dkeu-dkexu-low-flow"}
+{"id": "c178", "kind": "diagnose", "text": "EBARA DKEXU 电流过大", "expect": "pump-ebara-dkeu-dkexu-overcurrent"}
+{"id": "c179", "kind": "diagnose", "text": "EBARA DKEU 潜污泵振动大", "expect": "pump-ebara-dkeu-dkexu-noise"}

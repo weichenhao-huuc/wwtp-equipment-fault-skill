@@ -127,3 +127,11 @@
 {"id": "i127", "text": "Sulzer ABS 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
 {"id": "i128", "text": "ABS XFP 100G-CB1 频繁启停", "expect": "line:abs-xfp-pe1-pe3"}
 {"id": "i129", "text": "苏尔寿 ABS XFP PE3", "expect": "line:abs-xfp-pe1-pe3"}
+{"id": "i130", "text": "EBARA DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i131", "text": "EBARA DKEXU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i132", "text": "DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i133", "text": "DKEXU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i134", "text": "荏原 DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i135", "text": "荏原 DKEXU 100DKEU", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i136", "text": "EBARA 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i137", "text": "50DKEU461.5", "expect": "line:ebara-dkeu-dkexu"}

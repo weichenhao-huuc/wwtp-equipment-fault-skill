@@ -1,0 +1,159 @@
+# 现象：振动和/或噪声（第 7 章 Troubleshooting，PDF 第 25 页，Vibration and/or noise）
+# 知识源：EBARA Pumps Americas 英文 IOM rev. A0106-02（references/manuals/ebara-dkeu-dkexu.md，英文原文+项目中文翻译；与 EBARA DVU、干井型 DDKEU/DDKEXU 及 Flygt/Sulzer/ABS 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ebara-dkeu-dkexu-noise
+equipment: 潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DKEU / DKEXU
+  models: ["EBARA DKEU / DKEXU（EBARA Pumps Americas 英文 IOM rev. A0106-02，28 页，2018；§3.1.1 Table 1 覆盖 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体），DKE(X)U 表示 DKEU 或 DKEXU：DKEU 为非 FM/FMc 机型、DKEXU 为 FM/FMc 机型（据 EBARA 官方 QDC Data p3）；只收湿井安装（池底直立或 QDC 导杆自动耦合），无干装/移动式；冷却液 50/50 丙二醇/水 9.5–40 L，1.5–3.7 kW 标准油冷 1.1–1.4 L；不含干井型 DDKEU/DDKEXU 与 DVU 等其他系列；北美 208/230/460/575 V，具体型号/电压/频率以铭牌为准）"]
+title: 振动和/或噪声
+phenomenon:
+  - EBARA 振动大
+  - EBARA 噪声大
+  - EBARA 异响
+  - EBARA 振动噪声
+  - EBARA 有杂音
+  - 荏原 振动大
+  - 荏原 噪声大
+  - 荏原 异响
+  - DKEU 振动大
+  - DKEXU 振动大
+  - DKEU 噪声大
+  - DKEXU 噪声大
+  - DKEU 异响
+  - DKEXU 异响
+  - 振动和噪声
+  - 振动大
+  - 噪声大
+  - 异响
+  - 有杂音
+triage:
+  - id: q1
+    ask: 先看吸入水位：是否过低、出现汽蚀或涡流（噪声伴随流量下降、水位接近最低运行液位）？
+    why: 第 7 章 Vibration and/or noise 列了汽蚀或涡流（Cavitation or vortex.），处理为提高吸入水位并在适当流量运行
+    options:
+      - key: a
+        text: 吸入水位过低或出现汽蚀/涡流
+        conclude: [c3]
+      - key: b
+        text: 吸入水位正常
+        then: q2
+  - id: q2
+    ask: 断电挂牌后盘叶轮/拆检：泵是不是被杂物堵塞？
+    why: 第 7 章列了泵堵塞（Clogged pump.），处理为清理泵
+    options:
+      - key: a
+        text: 泵被杂物堵塞
+        conclude: [c2]
+      - key: b
+        text: 泵内无堵塞
+        then: q3
+  - id: q3
+    ask: 盘车或拆检：转动部件是不是和固定部件碰擦（叶轮擦泵壳/密封，有摩擦感或碰擦痕迹）？
+    why: 第 7 章列了转动部件与固定部件接触（Rotating component in contact with fixed component.），处理为内部检查、修理/更换
+    options:
+      - key: a
+        text: 有转动件与固定件碰擦
+        conclude: [c5]
+      - key: b
+        text: 无碰擦
+        then: q4
+  - id: q4
+    ask: 拆检叶轮：是不是损坏（裂纹、变形、缺损、严重磨损）？
+    why: 第 7 章列了叶轮损坏（Damaged impeller.），处理为修理/更换
+    options:
+      - key: a
+        text: 叶轮损坏
+        conclude: [c6]
+      - key: b
+        text: 叶轮完好
+        then: q5
+  - id: q5
+    ask: 振动是否与管路或基础共振有关（改变管路支撑/基础或隔离后振动特性明显改变）？
+    why: 第 7 章列了管线或基础共振（Resonance in pipe line or foundation.），处理为修正以改变振动特性
+    options:
+      - key: a
+        text: 与管路或基础共振有关
+        conclude: [c4]
+      - key: b
+        text: 与管路/基础共振无关或无法判断
+        then: q6
+  - id: q6
+    ask: 继续拆检泵内部：叶轮、泵壳、密封间隙是否磨损（性能长期下降、拆检见磨损）？
+    why: 第 7 章列了泵内部磨损（Internal pump wear.），处理为修理/更换
+    options:
+      - key: a
+        text: 泵内部有磨损
+        conclude: [c1]
+      - key: b
+        text: 未见内部磨损
+        other: 第 7 章 Vibration and/or noise 的六类原因（泵内部磨损、泵堵塞、汽蚀或涡流、管线或基础共振、转动件碰固定件、叶轮损坏）均已排除，联系 EBARA 服务。
+causes:
+  - id: c1
+    cause: 泵内部磨损。
+    prior: medium
+    confirm: 叶轮、泵壳或密封间隙磨损，性能长期下降，拆检见磨损
+    fix: 修理或更换磨损部件。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Internal pump wear."
+  - id: c2
+    cause: 泵堵塞。
+    prior: high
+    confirm: 断电挂牌后盘车或拆检发现泵被杂物堵塞
+    fix: 清理泵内堵塞物。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Clogged pump."
+  - id: c3
+    cause: 汽蚀或涡流。
+    prior: high
+    confirm: 吸入水位过低，噪声伴随流量下降、出现汽蚀/涡流
+    fix: 提高吸入水位，并在适当流量下运行。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Cavitation or vortex."
+  - id: c4
+    cause: 管线或基础共振。
+    prior: low
+    confirm: 改变管路支撑/基础或隔离后振动特性明显改变，振动与转速/管路固有频率重合
+    fix: 修正管路或基础以改变振动特性。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Resonance in pipe line or foundation."
+  - id: c5
+    cause: 转动部件与固定部件接触。
+    prior: high
+    confirm: 盘车有摩擦感或拆检见叶轮与泵壳/密封等固定件碰擦痕迹
+    fix: 泵内部检查，修理或更换碰擦/损坏部件。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Rotating component in contact with fixed component."
+  - id: c6
+    cause: 叶轮损坏。
+    prior: medium
+    confirm: 拆检发现叶轮裂纹、变形、缺损或严重磨损
+    fix: 修理或更换叶轮。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Damaged impeller."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 突然出现异常声响或振动时必须立即停机，不得继续运行（§5.5 亦要求注意异常噪声/振动并查因）
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵检查叶轮、碰擦或更换部件时，只走吊环/链条，不能拉电缆

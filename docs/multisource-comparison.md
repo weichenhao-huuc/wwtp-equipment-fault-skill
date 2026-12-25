@@ -139,7 +139,7 @@
 - 故障表结构：第 7 章 Troubleshooting 分 7.2 泵不启动（4 条）、7.3 使用液位传感器时泵不停止（3 条）、7.4 快速循环启停（2 条）、7.5 运行但电机保护跳闸（7 条）、7.6 输送水量太小或不出水（7 条），共 23 条原因，拆成 5 条条目。
 - 与其他品牌最大的不同：单独列出“使用液位传感器时泵不停止”“快速循环启停”两个液位控制类现象；其他家多数只从泵本体现象切入。条目仍按原表照录，不把这两条硬套到其他品牌。
 - 阈值口径：热触点 125°C；定子绝缘 >5 MΩ（1000 V DC 兆欧表）；最大介质密度 1100 kg/m³；CLS 约 35% 水报警。与 KSB 的 ≥1 MΩ、Sulzer 的 ≥30 MΩ 不同，不能互套。
-- 覆盖范围：Flygt 3102 系列（手册同时覆盖 Adaptive N 与 D/F/M 液压配置，具体型号按铭牌）；Flygt 3153 为切割型，单独建在切割型潜水排污泵下（`flygt-3153`，手册 895519_13.0），不套用本系列；Flygt 3069 已单独收录（`flygt-3069`，手册 885842_25.0）；Flygt 3171 已单独收录（`flygt-3171`，手册 90049305_1.0，西班牙文）；Flygt 3202 已单独收录（`flygt-3202`，手册 894445_22.0，英文，详见 7D）；Flygt 3301 已单独收录（`flygt-3301`，手册 90049605_1.0，西班牙文，详见 7E）；Flygt 3312 已单独收录（`flygt-3312`，俄文共用手册 887315_5.0，详见 7F）；Flygt 3315 已单独收录（`flygt-3315`，西班牙文 IOM 899123_26.0，详见 7G）；Flygt 3356 已单独收录（`flygt-3356`，同一俄文共用手册 887315_5.0，详见 7H）；Flygt 3400 已单独收录（`flygt-3400`，同一俄文共用手册 887315_5.0，详见 7I）；Flygt 3531 已单独收录（`flygt-3531`，N3531 单型号俄文 IOM 885392_3.0，详见 7J）；Flygt 3231 已单独收录（`flygt-3231`，同一俄文共用手册 887315_5.0，详见 7K）；Flygt 3306 已单独收录（`flygt-3306`，同一俄文共用手册 887315_5.0，详见 7L）；其他未单列 N 系列型号仍在 `flygt-n`（planned）占位。Sulzer ABS XFP PE1–PE3 为另一品牌线（中文/英文官网 IOM 6005675en 07 01.2026），详见 7M。
+- 覆盖范围：Flygt 3102 系列（手册同时覆盖 Adaptive N 与 D/F/M 液压配置，具体型号按铭牌）；Flygt 3153 为切割型，单独建在切割型潜水排污泵下（`flygt-3153`，手册 895519_13.0），不套用本系列；Flygt 3069 已单独收录（`flygt-3069`，手册 885842_25.0）；Flygt 3171 已单独收录（`flygt-3171`，手册 90049305_1.0，西班牙文）；Flygt 3202 已单独收录（`flygt-3202`，手册 894445_22.0，英文，详见 7D）；Flygt 3301 已单独收录（`flygt-3301`，手册 90049605_1.0，西班牙文，详见 7E）；Flygt 3312 已单独收录（`flygt-3312`，俄文共用手册 887315_5.0，详见 7F）；Flygt 3315 已单独收录（`flygt-3315`，西班牙文 IOM 899123_26.0，详见 7G）；Flygt 3356 已单独收录（`flygt-3356`，同一俄文共用手册 887315_5.0，详见 7H）；Flygt 3400 已单独收录（`flygt-3400`，同一俄文共用手册 887315_5.0，详见 7I）；Flygt 3531 已单独收录（`flygt-3531`，N3531 单型号俄文 IOM 885392_3.0，详见 7J）；Flygt 3231 已单独收录（`flygt-3231`，同一俄文共用手册 887315_5.0，详见 7K）；Flygt 3306 已单独收录（`flygt-3306`，同一俄文共用手册 887315_5.0，详见 7L）；其他未单列 N 系列型号仍在 `flygt-n`（planned）占位。Sulzer ABS XFP PE1–PE3 为另一品牌线（中文/英文官网 IOM 6005675en 07 01.2026），详见 7M；EBARA DKEU / DKEXU 为 EBARA Pumps Americas 英文 IOM（rev. A0106-02），详见 7N。
 - 同系列交叉核对：Flygt 3127（90016101_2.0）与 3085（898548_10.0）第 7 章故障表与 3102 同为 5 个现象、23 条原因，逐条文字一致，仅章节号为 7.2–7.6（3127）和 7.1–7.5（3085）；三本手册的定子绝缘阈值同为 >5 MΩ（1000 V DC）、最大密度 1100 kg/m³，但仍按各自型号独立建条目，不互相套用。
 
 ## 7B. Flygt 3069 对照要点
@@ -261,6 +261,19 @@
 - 冷却/润滑（§14.6 Table 15）：PE1 无冷却套、密封油 0.43 L；PE2 无冷却套、密封油 0.68 L（均白矿物油 VG8–VG10）；PE3 无冷却套时密封腔 8.0 L（PE250/6 为 4.0 L）、检查腔 0.40/0.42 L，带冷却套时检查腔油 0.40/0.42 L、冷却腔 70% 水/30% 丙二醇 16.5 L（小组）/18.0 L（大组），PE3 润滑油为液压油 VG32 HLP-D；容积比 86% 液体/14% 空气；低于 −15 °C 须排空冷却液。
 - 故障表：第 15 章 Troubleshooting guide Table 16 共 4 组 12 条——Pump does not run 5、Pump switching on/off intermittently 1、Low head or flow 3、Excessive noise or vibration 3；英文原文，quote 用英文。
 - 无材质/性能表：本 IOM 未给叶轮/泵壳材质表和逐型号性能、功率、叶轮直径；不从 Sulzer J 或 Flygt 推算。
+
+## 7N. EBARA DKEU / DKEXU 对照要点
+
+- 来源与范围：EBARA Pumps Americas 官网英文 IOM `DKEU-DKEXU_iom.pdf`（28 页，页脚 rev. A0106-02，末页另印 A0106-00，©2018），quote 用英文原文；§7 Troubleshooting（PDF 25，目录为 7、页眉误印 6.）5 个症状组 29 条原因。只收 DKEU / DKEXU；不含 EBARA DVU、DLKFU、DWU、3W 等其他系列，也不含干井型 DDKEU/DDKEXU（另有 DDKEU-DDKEXU IOM）。
+- 型号范围：§3.1.1 Table 1 覆盖 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体；`DKE(X)U` 表示 DKEU 或 DKEXU；1.5–3.7 kW 部分机型有 `-ICS*` 冷却液选配）。任务预填只列 12 个 50–100 口径型号，实际以本 IOM 为准。
+- DKEU 与 DKEXU：本 IOM 未解释 X/B 含义；EBARA 官方 QDC Data p3 把 `FM / FMc models` 列在 DKEXU 型号下、`Non FM / FMc models` 列在 DKEU 型号下，据此确认 DKEXU 为 FM/FMc 机型、DKEU 为非 FM/FMc 机型；DKEB(X)U 的 B 含义仍未解释。
+- 防爆：本 IOM 无 ATEX/IECEx/FM 证书号或 Ex 等级，仅 §4.1 警告 FM 防爆产品 208/230 V→460 V 内部改线须在 FM 认证车间进行；官方 Brochure p3 列 DKEXU 的 FM/FMC 等级 `Class 1 Div. 1 Grp C & D`、`Temp Class T3C`、`IP68`、`IE3 60Hz`（Brochure 非 IOM，不写入 quote）。
+- 电压/频率：北美版 IOM 列 208/230/460/575 V（HP 体系；40–60 hp 仅 460/575 V），未明写 50/60 Hz，无 380 V/50 Hz 数据；大陆项目须查本地铭牌/EBARA 中国样本，不得把北美电压当通用电压，也不得把“美洲版”写成 60 Hz 定论。
+- 安装：仅湿井两种——池底直立（不得卧装）与 QDC 导杆自动耦合；无干装/移动式；DKEU 系列无内置浮球自动运行；最低运行水位按技术文件，无 ICS 的泵不得长时间接近最低水位运行（电机会触发电机自动切断开关）。
+- 保护与绝缘：Thermal detector 9700K 06-215（ZXDL 2–60 hp，B 接点常闭，AC 115/230 V × 18/12 A max，P1–P2）；Leakage detector LS11R-1A（ZXDL 2–30 hp）或 OLV-5（ZXDL 40–60 hp），均 B 接点常闭，AC 300 V × 0.5 A max，P3–P4；须接 P1–P4，配漏电断路器和“3E”继电器（过流/缺相/逆相）。绝缘用 DC 500 V 兆欧表最低 1 MΩ（月度检查 >1 MΩ，骤降须查电缆/大修；兆欧表不得接 P1–P2/P3–P4）。接地 Table 3（10 Ω、φ1.6 mm）为日本标准示例，不是中国现场整定值。本 IOM 未给热保护动作温度，未提 PTC/Pt100/CLS/FLS，不套 Flygt 或 ABS XFP 口径。
+- 冷却/润滑与限值：冷却液 50% 丙二醇 + 50% 水（9.5–40 L，按型号）；1.5–3.7 kW 标准油冷配置 1.1–1.4 L（IOM 仅列 DKEXU 六型号）；双机械密封。液体温度 max 40 °C/105 °F，不得用于海水、腐蚀性化学品或可燃液体；电压 ±10%、频率 ±5%、合计 10%；长期关阀会过热并振动，启动后 1 min 内须开阀；转向从电机顶部看顺时针；每周/每月/每年检查与上机械密封泄漏 >1 L 须更换、下机械密封排放液浑浊须更换（§6）。
+- 材质与性能：本 IOM 无材质表、无性能曲线、无逐型号流量/扬程/功率/叶轮直径表；官方 Brochure/Parts Reference/Technical Information 另给材质与叶轮型式（半开径向叶轮，2–7.5 hp 单叶片、10–60 hp 双叶片；20 starts/h；SS 冷却套 7.5–60 hp 标配/2–5 hp 选配），来源不同、非 IOM 引文，不写入 quote。
+- 故障表：5 组 29 行——Pump fails to start 5、Pump fails to function despite motor operation 6、Insufficient capacity 9、Excessive current 3、Vibration and/or noise 6；原表没有 Flygt/ABS 的“保护动作/泵不停/频繁启停/泄漏传感器动作/气锁/温度传感器动作/底板间隙/闸阀半开”等行，不补入。
 
 ## 7A. 泵类 / 格栅 L2 案例补充（2026-12 补）
 
@@ -453,8 +466,16 @@
 - 按 ABS XFP PE1–PE3 全部 4 个现象、12 条原因计：0/4 条目、0/12 条原因有案例旁证；4 条条目均为零案例。全库零案例条目由 35 条增至 39 条（3312 的 5 条 + 3315 的 4 条 + 3356 的 4 条 + 3400 的 4 条 + 3531 的 5 条 + 3231 的 5 条 + 3306 的 5 条 + ABS XFP PE1–PE3 的 4 条 + HDSR 电机不转、HDSR 漏油、锦工漏油）。
 - 案例文件 74 篇、被引用 52 篇、引用 198 次；条目 148 条、原因 670 条，109/148 条目、163/670 原因有案例旁证；22 篇未挂原因的边界记录。
 
+## 11P. 2026-12-25 EBARA DKEU / DKEXU 零案例（74 篇 / 198 次引用 / 零案例 44 条）
+
+- 正式案例 0 篇：按 §7 实际 29 个 cause_key（7-r1–7-r29，5 个症状组）逐项检索，未找到明确写 EBARA DKEU / DKEXU（含具体型号如 50DKEU461.5、80DKEXU462.2、100DKEXU4630 等）的公开故障、报警、拆检或维修记录；`references/cases/` 未新增 EBARA 案例文件。
+- 边界记录（未落盘为案例文件，均不挂 cause_key）：EBARA 官方 DKEU/DKEXU 产品页与 Brochure（参数/样本）、Municipal Sewer & Water 2023 新品简讯（`New Technology Slated for Chicago 2023`，仅产品发布与半开上掠式叶轮/冷却/IE3 规格，无部署/故障）、EBARA Service Parts / Parts Reference / QDC Data（备件/安装/技术资料）。
+- 排除项：C3306（C 系列）、Flygt 3231/3312/3356/3400/3531、EBARA DDKEU/DDKEXU 干井型、EBARA DVU/DLKFU/DWU 等其他系列、招标/供货/B2B 页面，均不当作 DKEU/DKEXU 案例。
+- 按 EBARA DKEU / DKEXU 全部 5 个现象、29 条原因计：0/5 条目、0/29 条原因有案例旁证；5 条条目均为零案例。全库零案例条目由 39 条增至 44 条（3312 的 5 条 + 3315 的 4 条 + 3356 的 4 条 + 3400 的 4 条 + 3531 的 5 条 + 3231 的 5 条 + 3306 的 5 条 + ABS XFP PE1–PE3 的 4 条 + EBARA DKEU / DKEXU 的 5 条 + HDSR 电机不转、HDSR 漏油、锦工漏油）。
+- 案例文件 74 篇、被引用 52 篇、引用 198 次；条目 153 条、原因 699 条，109/153 条目、163/699 原因有案例旁证；22 篇未挂原因的边界记录。
+
 ## 12. 后续怎么用
 
-- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3306 / 3312 / 3315 / 3356 / 3400 / 3531 / 3153 已分别独立收录 5 条；Sulzer ABS XFP PE1–PE3 独立收录 4 条（`pump-abs-xfp-pe1-pe3-no-run/cycling/low-flow/noise`，覆盖第 15 章 Table 16）（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
+- **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E），KSB Amarex N S 32-160 切割型已独立收录 5 条（`pump-ksb-amarex-ns-*`，覆盖表 22 的 A–E）；Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3306 / 3312 / 3315 / 3356 / 3400 / 3531 / 3153 已分别独立收录 5 条；Sulzer ABS XFP PE1–PE3 独立收录 4 条（`pump-abs-xfp-pe1-pe3-no-run/cycling/low-flow/noise`，覆盖第 15 章 Table 16）；EBARA DKEU / DKEXU 独立收录 5 条（`pump-ebara-dkeu-dkexu-no-start/no-function/low-flow/overcurrent/noise`，覆盖 §7 Troubleshooting 5 组 29 行）（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。
 - **收录方法**：照 `docs/authoring-workflow.md` 走；WQX 没有噪音/振动条目，不要硬写。
 - **潜在补充**（如 Sulzer noise 是否漏了气蚀/堵塞）：不能凭 DESMI 表 6 直接加，找不到 Sulzer 手册或 L2 案例原文就不加。

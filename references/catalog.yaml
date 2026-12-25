@@ -293,6 +293,20 @@ categories:
               - pump-abs-xfp-pe1-pe3-cycling
               - pump-abs-xfp-pe1-pe3-low-flow
               - pump-abs-xfp-pe1-pe3-noise
+          - id: ebara-dkeu-dkexu
+            brand: EBARA（荏原）
+            series: DKEU / DKEXU
+            models: ["EBARA DKEU / DKEXU（EBARA Pumps Americas 英文 IOM rev. A0106-02，28 页，2018；§3.1.1 Table 1 覆盖 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体），DKE(X)U 表示 DKEU 或 DKEXU：DKEU 为非 FM/FMc 机型、DKEXU 为 FM/FMc 机型（据 EBARA 官方 QDC Data p3）；只收湿井安装（池底直立或 QDC 导杆自动耦合），无干装/移动式；冷却液 50/50 丙二醇/水 9.5–40 L，1.5–3.7 kW 标准油冷 1.1–1.4 L；不含干井型 DDKEU/DDKEXU 与 DVU 等其他系列；北美 208/230/460/575 V，具体型号/电压/频率以铭牌为准）"]
+            status: active
+            manual: ebara-dkeu-dkexu
+            aliases: [EBARA DKEU, EBARA DKEXU, EBARA DKEU DKEXU, EBARA 潜污泵, 荏原 DKEU, 荏原 DKEXU, 荏原 潜污泵, 荏原潜污泵, DKEU, DKEXU, DKE(X)U, DKEBU, DKEBXU, 50DKEU, 50DKEXU, 80DKEU, 80DKEXU, 100DKEU, 100DKEXU, 150DKEU, 150DKEXU, 200DKEU, 200DKEXU, 250DKEU, 250DKEXU]
+            note: 手册为 EBARA Pumps Americas 官网英文 IOM `DKEU-DKEXU_iom.pdf`（28 页，rev. A0106-02，版权页 ©2018；末页另印 rev. A0106-00，版本标识不一致；quote 用英文原文），§7 Troubleshooting（PDF 25，正文页眉误印 6）。覆盖 §3.1.1 Table 1 的 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体；型号行写作 DKE(X)U = DKEU 或 DKEXU；含 -ICS* 冷却液选配的 1.5–3.7 kW 机型）；不含 EBARA DVU、DLKFU、DWU、3W 等其他系列，也不含干井型 DDKEU/DDKEXU（另有 DDKEU-DDKEXU IOM，属其他系列）。DKEU 与 DKEXU 的差别本 IOM 未解释，据 EBARA 官方 QDC Data p3 列 `FM / FMc models` 为 DKEXU、`Non FM / FMc models` 为 DKEU；DKEB(X)U 的 B 含义未解释。防爆：本 IOM 无 ATEX/IECEx/FM 证书号或 Ex 等级，仅 §4.1 警告 FM 防爆产品 208/230 V→460 V 内部改线须在 FM 认证车间做；官方 Brochure p3 列 DKEXU 的 FM/FMC 等级 `Class 1 Div. 1 Grp C & D，Temp Class T3C`（Brochure 不是 IOM 原文，不写入 quote）。电压/频率：北美版 IOM 列 208/230/460/575 V（HP 体系；40–60 hp 仅 460/575 V），未明写 50/60 Hz，无 380 V/50 Hz 数据；跨地区使用须查本地铭牌与 EBARA 中国样本，不得把 208/230/460/575 V 当通用电压。安装：仅湿井两种（池底直立，不得卧装；QDC 导杆自动耦合），无干装/移动式；DKEU 系列无内置浮球自动运行；最低运行水位按技术文件；无 ICS 的泵不得长时间接近最低水位运行。冷却/润滑：冷却液 50% 丙二醇 + 50% 水（9.5–40 L，按型号）；1.5–3.7 kW 标准油冷配置 1.1–1.4 L（IOM 仅列 DKEXU 六型号）；双机械密封。监测/保护：Thermal detector 9700K 06-215（ZXDL 2–60 hp，B 接点常闭 NC，AC 115/230 V × 18/12 A max，端子 P1–P2）；Leakage detector LS11R-1A（ZXDL 2–30 hp）或 OLV-5（ZXDL 40–60 hp），均 B 接点常闭 NC，AC 300 V × 0.5 A max，端子 P3–P4；均须接 P1–P4，配漏电断路器与“3E”继电器（过流/缺相/逆相）；本 IOM 未给热保护动作温度，未提 PTC/Pt100/CLS/FLS，不套 Flygt 或 ABS XFP 口径。绝缘：DC 500 V Megger 最低 1 MΩ（不低于 1 MΩ 合格；最低 1 MΩ 为合格限，月度检查 >1 MΩ，骤降须查电缆/大修；兆欧表不得接 P1–P2 或 P3–P4）；接地 Table 3（10 Ω、φ1.6 mm）为日本标准示例，不是中国现场整定值。运行限值：液体温度 max 40 °C/105 °F，不得用于海水、腐蚀性化学品或可燃液体；电压 ±10%、频率 ±5%、电压+频率合计 10%；长期关阀会过热并产生振动（§5.3），启动后 1 min 内须开阀（§5.4）。转向：从电机顶部看顺时针为正确。材质：本 IOM 无泵壳/叶轮/轴/密封材质表（只给 QDC 附件材质与双机械密封结构）；EBARA 官方 Brochure / Parts Reference / Technical Information 另列材料与叶轮型式（半开径向叶轮，2–7.5 hp 单叶片、10–60 hp 双叶片；机壳/叶轮铸铁或球铁、轴 SUS403/403 SS、上下机械密封组合、SS 冷却套 7.5–60 hp 标配/2–5 hp 选配、20 starts/h、IP68、IE3 60 Hz），来源不同、非本 IOM，不写入 quote；本 IOM 无性能曲线或逐型号流量/扬程/功率/叶轮直径表。维护：每周电流/电压/振动/保护指示，每月压力流量与绝缘，每年至少吊出检查一次（上机械密封泄漏检查孔一年运行后漏液 >1 L 必须更换；下机械密封排放液浑浊含输送液体须更换；并回注规定冷却液/油）。第 7 章 Table 5 组 29 条原因（Pump fails to start 5、Pump fails to function despite motor operation 6、Insufficient capacity 9、Excessive current 3、Vibration and/or noise 6），quote 用英文；原表无 Flygt/ABS 的“保护动作/泵不停/频繁启停/泄漏传感器动作/气锁/温度传感器动作/底板间隙/闸阀半开”等行，不得补入。本系列 29 个 cause_key 暂无公开可溯源案例（C 区零结果，仅官方 Brochure、MSW Mag 2023 新品简讯、Service Parts 等边界记录，无案例文件）。
+            entries:
+              - pump-ebara-dkeu-dkexu-no-start
+              - pump-ebara-dkeu-dkexu-no-function
+              - pump-ebara-dkeu-dkexu-low-flow
+              - pump-ebara-dkeu-dkexu-overcurrent
+              - pump-ebara-dkeu-dkexu-noise
           - id: flygt-n
             brand: Xylem Flygt（飞力）
             series: N 系列（其他型号）

@@ -1,0 +1,159 @@
+# 现象：电机转但泵不出力（第 7 章 Troubleshooting，PDF 第 25 页，Pump fails to function despite motor operation）
+# 知识源：EBARA Pumps Americas 英文 IOM rev. A0106-02（references/manuals/ebara-dkeu-dkexu.md，英文原文+项目中文翻译；与 EBARA DVU、干井型 DDKEU/DDKEXU 及 Flygt/Sulzer/ABS 系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-ebara-dkeu-dkexu-no-function
+equipment: 潜水排污泵
+applies_to:
+  brand: EBARA（荏原）
+  series: DKEU / DKEXU
+  models: ["EBARA DKEU / DKEXU（EBARA Pumps Americas 英文 IOM rev. A0106-02，28 页，2018；§3.1.1 Table 1 覆盖 50–250 口径、1.5–45 kW（2–60 hp）共 47 个型号行（含 DKEB(X)U 变体），DKE(X)U 表示 DKEU 或 DKEXU：DKEU 为非 FM/FMc 机型、DKEXU 为 FM/FMc 机型（据 EBARA 官方 QDC Data p3）；只收湿井安装（池底直立或 QDC 导杆自动耦合），无干装/移动式；冷却液 50/50 丙二醇/水 9.5–40 L，1.5–3.7 kW 标准油冷 1.1–1.4 L；不含干井型 DDKEU/DDKEXU 与 DVU 等其他系列；北美 208/230/460/575 V，具体型号/电压/频率以铭牌为准）"]
+title: 电机转但泵不出力
+phenomenon:
+  - EBARA 电机转但不出水
+  - EBARA 泵转不出水
+  - EBARA 潜污泵不出力
+  - EBARA 光转不抽水
+  - EBARA 泵运转但不出水
+  - 荏原 电机转但不出水
+  - 荏原 泵转不出水
+  - 荏原 潜污泵不出力
+  - DKEU 不出力
+  - DKEXU 不出力
+  - DKEU 电机转不出水
+  - DKEXU 电机转不出水
+  - DKEU 光转不出水
+  - DKEXU 光转不出水
+  - 泵转不出水
+  - 电机转但不出水
+  - 电机转但不出力
+  - 光转不出水
+  - 泵运转但不出水
+triage:
+  - id: q1
+    ask: 先看出口阀门：是不是处于关闭状态（阀门开度没打开或阀门动作异常）？
+    why: 第 7 章第二组列了阀门关闭（Valve is closed.），第 7–11 行；现场可直接看阀门位置
+    options:
+      - key: a
+        text: 出口阀门关闭或动作异常
+        conclude: [c6]
+      - key: b
+        text: 出口阀门已全开、动作正常
+        then: q2
+  - id: q2
+    ask: 出口压力表读数是不是偏高（明显高于正常/设计压力）？
+    why: 第 7 章列了排出管堵塞（Clogged discharge pipe (Pressure too high).），压力偏高是排堵的特征
+    options:
+      - key: a
+        text: 出口压力明显偏高
+        conclude: [c2]
+      - key: b
+        text: 压力不过高或没有压力表
+        then: q3
+  - id: q3
+    ask: 出口压力表读数是不是偏低（明显低于正常/设计压力）？
+    why: 第 7 章列了泵或滤网堵塞（Clogged pump or strainer (Pressure too low).），压力偏低是吸入/泵内堵塞的特征
+    options:
+      - key: a
+        text: 出口压力明显偏低
+        conclude: [c3]
+      - key: b
+        text: 压力正常或没有压力表
+        then: q4
+  - id: q4
+    ask: 查转向：从电机顶部看叶轮是不是顺时针转（反转时可在控制柜交换三相中的两相）？
+    why: 第 7 章列了转向错误（Wrong direction rotation.），§3.2/§5.2 写明从电机顶部看顺时针为正确
+    options:
+      - key: a
+        text: 转向相反（反转）
+        conclude: [c4]
+      - key: b
+        text: 转向正确（从电机顶部看顺时针）
+        then: q5
+  - id: q5
+    ask: 复核系统扬程：池水位、出水静扬程、管路损失是否明显高于选型时的设计扬程？
+    why: 第 7 章列了系统扬程过高（System head too high.），处理为复核需求
+    options:
+      - key: a
+        text: 系统扬程高于设计
+        conclude: [c1]
+      - key: b
+        text: 系统扬程与设计相符
+        then: q6
+  - id: q6
+    ask: 拆检泵内部：叶轮、泵壳、密封间隙是否磨损（运行多年后性能逐渐下降、拆检确认磨损）？
+    why: 第 7 章列了泵内部磨损（Internal pump wear.），处理为修理/更换
+    options:
+      - key: a
+        text: 泵内部有磨损
+        conclude: [c5]
+      - key: b
+        text: 未见内部磨损
+        other: 第 7 章 Pump fails to function despite motor operation 的六类原因（系统扬程过高、排出管堵塞、泵或滤网堵塞、转向错误、泵内部磨损、阀门关闭）均已排除，联系 EBARA 服务。
+causes:
+  - id: c1
+    cause: 系统扬程过高。
+    prior: low
+    confirm: 池水位、出水静扬程或管路损失明显高于选型设计扬程
+    fix: 复核系统需求（管路、水位、阀门与泵选型是否匹配）。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "System head too high."
+  - id: c2
+    cause: 排出管堵塞（压力过高）。
+    prior: high
+    confirm: 出口压力明显偏高，清理排出管后流量恢复
+    fix: 清理排出管。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Clogged discharge pipe (Pressure too high)."
+  - id: c3
+    cause: 泵或滤网堵塞（压力过低）。
+    prior: high
+    confirm: 出口压力明显偏低，清理滤网、叶轮与泵壳后恢复
+    fix: 清理滤网或叶轮与泵壳。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Clogged pump or strainer (Pressure too low)."
+  - id: c4
+    cause: 转向错误（反转）。
+    prior: high
+    confirm: 从电机顶部看叶轮逆时针转，交换两相后恢复出水
+    fix: 检查并改变转向：在控制柜交换三相中的两相接线。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Wrong direction rotation."
+  - id: c5
+    cause: 泵内部磨损。
+    prior: medium
+    confirm: 拆检发现叶轮、泵壳或密封间隙磨损，性能随运行时间逐渐下降
+    fix: 修理或更换磨损部件。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Internal pump wear."
+  - id: c6
+    cause: 阀门关闭。
+    prior: high
+    confirm: 出口阀门处于关闭状态或动作异常
+    fix: 检查阀门动作，打开出口阀门。
+    sources:
+      - type: manual
+        doc: ebara-dkeu-dkexu
+        section: "7"
+        quote: "Valve is closed."
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 出口压力或电流异常、出水突然中断时立即停机检查，不得长时间关阀运行（§5.3 长期关阀会过热并产生振动）
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵清理泵内/滤网或拆检磨损时，只走吊环/链条，不能拉电缆
