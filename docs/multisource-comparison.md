@@ -211,6 +211,14 @@
 - 丰源 FSR `safety-valve` c1：`sdblower-safety-valve-2021`（锦工转述引持环保客户反馈，安全阀老顶开，分析为曝气头堵/水位高或安全阀设定压力过低；厂商技术文章，未写型号和修后验证）。
 - 仍为零案例的 4 条：`blower-fengyuan-oil-leak`、`blower-hdsr-motor-not-turn`、`blower-hdsr-oil-leak`、`blower-jingong-oil-leak`。公开检索到的主要是厂家/维修站通用经验页（油位过高、油封磨损、电机缺相等），没有写明具体项目、带故障现象与处理结果的实例，继续空缺不硬编。
 
+## 11D. 2026-12-25 第三批补案例（52 篇 / 133 次引用 / 零案例 3 条）
+
+本批新增 2 篇 L2 案例，均为 L2 旁证，未新增原因、未套用型号阈值；`note` 写明原文品牌/型号缺失、来源性质与机制差异。
+
+- HDSR `not-turn` c1：`huadong-motor-burn-2019`（华东风机搜狐号 2019-10-25 厂商客户咨询：客户未开阀门启动后风机没起来，再重启无法启动；文章解释为阀门不打开直接启动会烧坏电机。未写型号、手盘/绝缘测试和修后结果，只作“未开阀启动→电机烧坏→无法启动”的品牌级旁证；原文没有写断电手盘是否转动，不代替 HDSR 手册“用手能正反转→电机损坏”的确认步骤）。
+- 丰源 FSR `oil-leak` c2：`fushilan-gearbox-joint-2022`（福世蓝搜狐号 2022-08-01 材料厂商宣传案例：某水泥厂包装发运车间及烧成车间多台罗茨风机齿轮箱结合面渗漏，治理步骤含端盖螺栓依次紧固+表面涂覆。未写厂名/品牌/型号/日期，未明确“墙板油箱结合面”或“连接松动”，只作跨品牌旁证）。
+- 仍为零案例的 3 条：`blower-hdsr-motor-not-turn`、`blower-hdsr-oil-leak`、`blower-jingong-oil-leak`。其中 HDSR 电机不转的“电机坏”分支要求断电手盘盘不动，华东风机客户咨询只写“重启无法启动、电机烧坏”，没有写手盘结果，所以挂到 HDSR `not-turn` 的“电机损坏”分支；HDSR/锦工漏油的“齿轮油过多”仍只有厂家/维修站通用经验页（油位过高、油加多、油封磨损等），没有写明具体项目、带故障现象与处理结果的实例，继续空缺不硬编。
+
 ## 12. 后续怎么用
 
 - **不合并**：DESMI XP 已按各自手册独立收录 5 条（`pump-desmi-xp-no-start/trip/low-flow/noise/oil-seal`，覆盖故障 1~7），与 Sulzer 4 条并存、`applies_to` 分开；格兰富 SL1/SLV 已独立收录 8 条（`pump-grundfos-sl-*`，覆盖第 10 节 10.1–10.8）；KSB Amarex N 已独立收录 5 条（`pump-ksb-amarex-*`，覆盖表 27 的 A–E）；Flygt 3102 / 3127 / 3085 / 3153 已分别独立收录 5 条（`pump-flygt-<型号>-no-start/wont-stop/rapid-cycle/trip/low-flow`，各覆盖第 7 章故障表）；连成 WQX 已独立收录 4 条（`pump-liancheng-wqx-low-flow/no-start/stator-burn/overcurrent`，覆盖故障 1~4）；华东风机 HDSR 已独立收录 10 条（`blower-hdsr-*`，覆盖第九章故障表）；百事德 BKW 已独立收录 5 条（`blower-bkw-*`，覆盖第七章故障表）；章丘锦工 JGR 已独立收录 10 条（`blower-jingong-*`，覆盖第九章故障表及脚注子表）；山东章丘丰源 FSR 已独立收录 9 条（`blower-fengyuan-*`，覆盖第八章故障表）；本文档只做对照。

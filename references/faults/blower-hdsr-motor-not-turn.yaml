@@ -133,7 +133,7 @@ causes:
 - id: c4
   cause: 电机坏
   prior: medium
-  confirm: 断电手盘能转动，但电工检查电机本体损坏（绕组/绝缘等）
+  confirm: 断电手盘盘不动，拆检见电机本体损坏
   fix: 修理或更换电机。
   sources:
   - type: manual
