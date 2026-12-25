@@ -201,3 +201,13 @@
 {"id": "i201", "text": "80DLW/C", "expect": "line:ebara-dlwc"}
 {"id": "i202", "text": "EBARA DL W/C 流量不足", "expect": "line:ebara-dlwc"}
 {"id": "i203", "text": "EBARA DRS 40", "expect": "unknown"}
+{"id": "i204", "text": "Wilo-Rexa MINI3-S", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i205", "text": "威乐 Rexa MINI3-S 潜污泵", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i206", "text": "Rexa MINI3-S03/M008-523/P", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i207", "text": "MINI3-S 切割泵", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i208", "text": "Rexa MINI3-S", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i209", "text": "Wilo-Rexa MINI3-S 不启动", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i210", "text": "MINI3-S 流量不足", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i211", "text": "Wilo-Rexa MINI3-S 不出水", "expect": "line:wilo-rexa-mini3-s"}
+{"id": "i212", "text": "Rexa MINI3", "expect": "unknown"}
+{"id": "i213", "text": "Wilo-Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}

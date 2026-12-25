@@ -1203,3 +1203,19 @@
 {"id": "t1201", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
 {"id": "t1202", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t1203", "fault": "pump-ebara-dlwc-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1204", "fault": "pump-wilo-rexa-mini3-s-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1205", "fault": "pump-wilo-rexa-mini3-s-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1206", "fault": "pump-wilo-rexa-mini3-s-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1207", "fault": "pump-wilo-rexa-mini3-s-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1208", "fault": "pump-wilo-rexa-mini3-s-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1209", "fault": "pump-wilo-rexa-mini3-s-no-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1210", "fault": "pump-wilo-rexa-mini3-s-no-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1211", "fault": "pump-wilo-rexa-mini3-s-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1212", "fault": "pump-wilo-rexa-mini3-s-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1213", "fault": "pump-wilo-rexa-mini3-s-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1214", "fault": "pump-wilo-rexa-mini3-s-no-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1215", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1216", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1217", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1218", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1219", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}

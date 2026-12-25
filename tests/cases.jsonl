@@ -246,3 +246,15 @@
 {"id": "c246", "kind": "diagnose", "text": "EBARA DL W/C 电流过大", "expect": "pump-ebara-dlwc-overcurrent"}
 {"id": "c247", "kind": "diagnose", "text": "EBARA DL W/C 振动大", "expect": "pump-ebara-dlwc-vibration-noise"}
 {"id": "c248", "kind": "diagnose", "text": "EBARA DL W/C 噪声大", "expect": "pump-ebara-dlwc-vibration-noise"}
+{"id": "c249", "kind": "diagnose", "text": "Wilo-Rexa MINI3-S 不启动", "expect": "pump-wilo-rexa-mini3-s-no-start"}
+{"id": "c250", "kind": "diagnose", "text": "MINI3-S 启动后短时间关闭", "expect": "pump-wilo-rexa-mini3-s-no-start"}
+{"id": "c251", "kind": "diagnose", "text": "威乐 MINI3-S 短时间后关闭", "expect": "pump-wilo-rexa-mini3-s-no-start"}
+{"id": "c252", "kind": "diagnose", "text": "MINI3-S 电机过热保护脱扣", "expect": "pump-wilo-rexa-mini3-s-no-start"}
+{"id": "c253", "kind": "diagnose", "text": "Wilo-Rexa MINI3-S 不输水", "expect": "pump-wilo-rexa-mini3-s-no-flow"}
+{"id": "c254", "kind": "diagnose", "text": "MINI3-S 不出水", "expect": "pump-wilo-rexa-mini3-s-no-flow"}
+{"id": "c255", "kind": "diagnose", "text": "威乐 MINI3-S 打不上水", "expect": "pump-wilo-rexa-mini3-s-no-flow"}
+{"id": "c256", "kind": "diagnose", "text": "MINI3-S 运转但不输水", "expect": "pump-wilo-rexa-mini3-s-no-flow"}
+{"id": "c257", "kind": "diagnose", "text": "Wilo-Rexa MINI3-S 流量不足", "expect": "pump-wilo-rexa-mini3-s-low-performance"}
+{"id": "c258", "kind": "diagnose", "text": "MINI3-S 输出量降低", "expect": "pump-wilo-rexa-mini3-s-low-performance"}
+{"id": "c259", "kind": "diagnose", "text": "威乐 MINI3-S 出水量小", "expect": "pump-wilo-rexa-mini3-s-low-performance"}
+{"id": "c260", "kind": "diagnose", "text": "MINI3-S 扬程不足", "expect": "pump-wilo-rexa-mini3-s-low-performance"}

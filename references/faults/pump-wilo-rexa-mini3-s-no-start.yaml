@@ -1,0 +1,130 @@
+# 知识源：WILO SE《Wilo-Rexa MINI3-S 安装及操作说明》中文版 6092615 Ed.03/2025-06（references/manuals/wilo-rexa-mini3-s.md，中文原文；仅收 Rexa MINI3-S 切割型，DN 32、DN 40，PN 10，非防爆）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-wilo-rexa-mini3-s-no-start
+equipment: 切割型潜水排污泵
+applies_to:
+  brand: Wilo（威乐）
+  series: Rexa MINI3-S
+  models:
+  - Wilo-Rexa MINI3-S 系列（DN 32、DN 40，PN 10，完全潜水式切碎机潜水泵；2.1 三种结构：1~ 带电容箱和插头 ...M...P、1~ 带电容箱和浮子开关和插头 ...M...A、3~ 带裸露电缆端部 ...T...O；具体型号、功率、电压、频率、扬程、流量按铭牌；不含 Rexa MINI（无 S）、Rexa FIT、Rexa PRO-S02、Rexa PRO-S03、Rexa PRO-S04）
+title: 水泵不启动或者短时间后关闭
+phenomenon:
+- Wilo-Rexa MINI3-S 不启动
+- Wilo-Rexa MINI3-S 水泵不启动
+- Wilo-Rexa MINI3-S 启动后短时间关闭
+- Wilo-Rexa MINI3-S 短时间后关闭
+- 威乐 MINI3-S 不启动
+- 威乐 MINI3-S 启动后短时间关闭
+- Rexa MINI3-S 不启动
+- Rexa MINI3-S 水泵不启动
+- MINI3-S 不启动
+- MINI3-S 无法启动
+- MINI3-S 启动不了
+- MINI3-S 启动后短时间关闭
+- MINI3-S 短时间后关闭
+- MINI3-S 启动后很快停机
+- MINI3-S 运行一会就停
+- MINI3-S 电机过热保护脱扣
+- MINI3-S 电机过热保护动作
+- MINI3-S 浮子开关无法正常工作
+triage:
+- id: q1
+  ask: 断电挂牌后检查供电：进线是否停电/断线、保险丝是否熔断、漏电断路器（RCD）是否跳闸？
+  why: 第 11 章第 1 组第 1 条（11-r1）列供电中断，排除方法为检查水泵的电气连接，由专业电工检查保险丝/漏电断路器
+  options:
+  - key: a
+    text: 是，供电中断、保险丝熔断或漏电断路器跳闸
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 泵是不是运行一段时间后停、电机过热保护已动作（冷却后热保护复位）？
+  why: 第 11 章第 1 组第 2 条（11-r2）列电机过热保护脱扣，排除方法包括待水泵冷却、检查浮子开关开关循环、检查介质温度；2.5.1 写电机冷却后水泵自动重启
+  options:
+  - key: a
+    text: 是，电机过热保护脱扣
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 断电挂牌后检查进水口、滤网和叶轮：有没有杂物/纤维瘀塞、结垢或叶轮卡住？
+  why: 第 11 章第 1 组第 3 条（11-r3）列进水口/滤网/叶轮瘀塞/堵塞，排除方法为停止水泵运行、拆卸并清洁；1.7 另提示结垢可能导致叶轮卡塞
+  options:
+  - key: a
+    text: 是，进水口/滤网/叶轮瘀塞或堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 查看现场浮子开关（仅带浮子开关的型号）：浮子能否任意活动、通断是否正常？
+  why: 第 11 章第 1 组第 4 条（11-r4）列浮子开关无法正常工作，排除方法为浮子开关必须能够任意活动；2.5.2 写浮子在上部接通、下部关闭
+  options:
+  - key: a
+    text: 是，浮子开关无法正常工作（卡滞或不能任意活动）
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 浮子活动正常 / 本泵没有浮子开关
+    other: 第 11 章第 1 组“水泵不启动或者短时间后关闭”的 4 条原因（供电中断、电机过热保护脱扣、进水口/滤网/叶轮瘀塞/堵塞、浮子开关无法正常工作）均已排除；本组第 4 条仅适用带浮子开关的 -A 型。联系 Wilo 客户服务部。
+causes:
+- id: c1
+  cause: 供电中断。
+  prior: high
+  confirm: 断电挂牌后由专业电工检查进线、水泵电气连接、保险丝和漏电断路器（RCD），确认是否停电、断线、熔断或跳闸
+  fix: 检查水泵的电气连接；由专业电工检查保险丝/漏电断路器。
+  sources:
+  - type: manual
+    doc: wilo-rexa-mini3-s
+    section: 11 故障、原因和排除方法 第1组第1条（11-r1）
+    quote: 供电中断
+- id: c2
+  cause: 电机过热保护脱扣。
+  prior: high
+  confirm: 确认电机是否过热、过热保护是否动作：核对开/关切换是否过于频繁、浮子开关开关循环是否正常（带浮子型号）、泵送流体温度是否过高（手册介质温度上限 40 °C）；1~ 为自切换式过热保护，3~ 外接热敏继电器/电机保护开关要求重启锁定，3~ 是否自动重启手册未明确，按现场保护装置状态判断
+  fix: 待水泵冷却（手册 2.5.1 写冷却后水泵自动重启；3~ 带重启锁定保护时按现场保护装置复位）；检查开/关状态是否切换过于频繁，检查浮子开关的开关循环；检查泵送流体温度，温度太高时检查温度、必要时使用其他水泵。
+  sources:
+  - type: manual
+    doc: wilo-rexa-mini3-s
+    section: 11 故障、原因和排除方法 第1组第2条（11-r2）
+    quote: 电机过热保护脱扣
+  - type: manual
+    doc: wilo-rexa-mini3-s
+    section: 2.5.1 电机过热保护
+    quote: 电机冷却后，水泵自动重启。
+- id: c3
+  cause: 进水口/滤网/叶轮瘀塞/堵塞。
+  prior: high
+  confirm: 断电挂牌后检查进水口、滤网和叶轮，确认是否被杂物、纤维瘀塞或结垢卡住；不得带电伸手接触进水口和切碎机叶片
+  fix: 停止水泵运行，拆卸并清洁。
+  sources:
+  - type: manual
+    doc: wilo-rexa-mini3-s
+    section: 11 故障、原因和排除方法 第1组第3条（11-r3）
+    quote: 进水口/滤网/叶轮瘀塞/堵塞
+- id: c4
+  cause: 浮子开关无法正常工作（仅带浮子开关的 -A 型）。
+  prior: medium
+  confirm: 查看现场是否带浮子开关；若带，检查浮子能否任意活动、是否卡滞，以及浮子在上部接通/下部关闭是否正常
+  fix: 浮子开关必须能够任意活动。
+  sources:
+  - type: manual
+    doc: wilo-rexa-mini3-s
+    section: 11 故障、原因和排除方法 第1组第4条（11-r4）
+    quote: 浮子开关无法正常工作
+  - type: manual
+    doc: wilo-rexa-mini3-s
+    section: 2.5.2 浮子开关
+    quote: 浮子在上部：水泵接通
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电流/电压显示异常等情况时，必须立即停机
+- clause: 3.2.6-3
+  quote: 起吊和吊放潜水泵时，严禁直接牵提泵的电缆。
+  note: 需要吊出泵检查进水口、滤网或叶轮时，只走吊链/把手，不能拉电缆
