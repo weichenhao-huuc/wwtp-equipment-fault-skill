@@ -147,7 +147,7 @@ categories:
             status: active
             manual: flygt-3171
             aliases: [Flygt 3171, 飞力 3171, Xylem 3171, N 3171, 3171]
-            note: 手册 90049305_1.0（西班牙文）覆盖 Flygt 3171 共 15 个型号：3171.350/.390 为 Hidráulico F Desmenuzador（Hard-Iron，切碎式液压）、3171.360/.840 为 Hidráulico F Abono、其余 11 个为 Hidráulico N；手册原文未出现 “Chopper” 一词，未把 .350/.390 单列切割型，现场遇这两个型号按铭牌另行核对；其他 Flygt 系列未在本条目覆盖
+            note: 手册 90049305_1.0（西班牙文）覆盖 Flygt 3171 共 15 个型号：3171.350/.390 为 Hidráulico F Desmenuzador（Hard-Iron，切碎式液压；Xylem 官方 F 3171 产品页列为 Chopper Pump，现场按切割型对待）、3171.360/.840 为 Hidráulico F Abono、其余 11 个为 Hidráulico N；15 个型号共用同一张故障表，当前未单列切割条目，现场遇 .350/.390 以铭牌核对为准；其他 Flygt 系列未在本条目覆盖
             entries:
               - pump-flygt-3171-no-start
               - pump-flygt-3171-wont-stop
