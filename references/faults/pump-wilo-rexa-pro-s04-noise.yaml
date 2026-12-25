@@ -137,6 +137,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第5组第2条（10-r28）
     quote: 水力部件堵塞。
+  - type: case
+    case_id: "grundfos-kxg034-2024"
+    title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
+    author: "Grundfos（官方案例，未署名）"
+    year: 2024
+    venue: "Grundfos 官方案例（厂商案例）"
+    note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→振动/轴承轴封损伤、频繁跳闸”的跨品牌旁证，不套用型号。 原文原泵不是格兰富、未写型号；仅支持“堵塞→振动/轴承轴封损伤”的跨品牌机理方向。"
+    quote: "Unfortunately, these pumps have been experiencing recurring clogging issues, leading to disruptive vibrations that inflicted damage upon components such as bearings and shaft seals."
 - id: c3
   cause: 流体生成大量气体。
   prior: medium

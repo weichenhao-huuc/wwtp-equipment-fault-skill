@@ -135,6 +135,30 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p27 第2组第2条（9-r3）
     quote: 泵过载。
+  - type: case
+    case_id: "huang-gang-2025"
+    title: "污水提升泵站维修简讯"
+    author: "黄明凯（遗爱湖污水处理有限责任公司）"
+    year: 2025
+    venue: "黄冈市自来水有限公司网站（水务企业新闻）"
+    note: "黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌/型号，非本系列）：叶轮堵塞严重 + 轴承破损，电机电流偏高、流量明显下降，清理叶轮并更换轴承后恢复；跨品牌 L2 旁证，不套用型号或参数。"
+    quote: "经检查发现，1号潜污泵的叶轮堵塞严重、轴承破损，这是导致电机电流升高、流量下降的主要原因。"
+  - type: case
+    case_id: "shijiazhuang-fiber-2021"
+    title: "当水泵机组报警后……"
+    author: "石家庄高新区供水排水公司（网站未署名）"
+    year: 2021
+    venue: "石家庄高新区供水排水公司官网（水务企业新闻）"
+    note: "石家庄高新区污水处理厂二级提升泵（未写品牌/型号，非本系列）：纤维状异物缠绕叶轮，提升水量持续减少、负载不断加大、动力电缆过热熔断；原文保护动作为电缆过热熔断，不是电机保护断路器跳闸；只作“叶轮缠绕→流量下降/负载升高/动力电缆熔断”的跨品牌旁证，不套用型号。"
+    quote: "7月20日上午，污水处理厂二级提升泵出现异常，水泵提升水量持续减少，但水泵负载却不断加大，动力电缆过热出现熔断现象。"
+  - type: case
+    case_id: "zhang-hui-2024"
+    title: "QW型潜污泵电机烧毁故障原因分析与处理"
+    author: "张慧、季国宾、郭骏、梁强、魏晓丰（中海油田能源发展装备技术有限公司）"
+    year: 2024
+    venue: "《电器工业》2024 年第 4 期，43-46 页"
+    note: "渤海地区某油气终端处理厂 50BWQB15-28-3 型潜污泵（QW 型，3 kW/380 V/3 相，非本系列同型号）：进水口被浓稠污泥堵死→叶轮堵转；另解剖见两相线圈烧毁、一相完好、保护未动作→缺相运行过载烧毁；只作“污泥堵塞/叶轮堵转→过载烧毁”和“缺相→绕组烧毁”的跨品牌旁证，不套用 3 kW 参数或修复方案。 原文为 QW 泵，非 SE/SL；仅支持污泥堵塞/堵转→过载方向。"
+    quote: "一台电机跳闸后合不上闸，拆除检查发现定子部分被烧毁。"
 - id: c3
   cause: 叶轮被杂质堵塞。
   prior: high
@@ -145,6 +169,54 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p27 第2组第3条（9-r4）
     quote: 叶轮被杂质堵塞。
+  - type: case
+    case_id: "huang-gang-2025"
+    title: "污水提升泵站维修简讯"
+    author: "黄明凯（遗爱湖污水处理有限责任公司）"
+    year: 2025
+    venue: "黄冈市自来水有限公司网站（水务企业新闻）"
+    note: "黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌/型号，非本系列）：叶轮堵塞严重 + 轴承破损，电机电流偏高、流量明显下降，清理叶轮并更换轴承后恢复；跨品牌 L2 旁证，不套用型号或参数。"
+    quote: "经检查发现，1号潜污泵的叶轮堵塞严重、轴承破损，这是导致电机电流升高、流量下降的主要原因。"
+  - type: case
+    case_id: "shijiazhuang-fiber-2021"
+    title: "当水泵机组报警后……"
+    author: "石家庄高新区供水排水公司（网站未署名）"
+    year: 2021
+    venue: "石家庄高新区供水排水公司官网（水务企业新闻）"
+    note: "石家庄高新区污水处理厂二级提升泵（未写品牌/型号，非本系列）：纤维状异物缠绕叶轮，提升水量持续减少、负载不断加大、动力电缆过热熔断；原文保护动作为电缆过热熔断，不是电机保护断路器跳闸；只作“叶轮缠绕→流量下降/负载升高/动力电缆熔断”的跨品牌旁证，不套用型号。"
+    quote: "7月20日上午，污水处理厂二级提升泵出现异常，水泵提升水量持续减少，但水泵负载却不断加大，动力电缆过热出现熔断现象。"
+  - type: case
+    case_id: "zhang-hui-2024"
+    title: "QW型潜污泵电机烧毁故障原因分析与处理"
+    author: "张慧、季国宾、郭骏、梁强、魏晓丰（中海油田能源发展装备技术有限公司）"
+    year: 2024
+    venue: "《电器工业》2024 年第 4 期，43-46 页"
+    note: "渤海地区某油气终端处理厂 50BWQB15-28-3 型潜污泵（QW 型，3 kW/380 V/3 相，非本系列同型号）：进水口被浓稠污泥堵死→叶轮堵转；另解剖见两相线圈烧毁、一相完好、保护未动作→缺相运行过载烧毁；只作“污泥堵塞/叶轮堵转→过载烧毁”和“缺相→绕组烧毁”的跨品牌旁证，不套用 3 kW 参数或修复方案。 原文为 QW 泵，非 SE/SL；仅支持污泥堵塞/堵转→过载方向。"
+    quote: "经检查发现，潜污泵所排污水的液体过于浓稠，导致进水口被堵，由此造成叶轮的堵转。"
+  - type: case
+    case_id: "grundfos-townsville-2024"
+    title: "Open S-tube® impeller eliminates clogging at wastewater station"
+    author: "Grundfos（官方案例，未署名）"
+    year: 2024
+    venue: "Grundfos 官方案例（厂商案例）"
+    note: "格兰富官方案例（澳大利亚 Townsville Howitt Street 泵站）：潜污泵反复被抹布等缠绕在轴和叶轮后方，电机过载、软启动器偶发过载跳闸；换 Open S-tube 叶轮后解决。原泵品牌/型号未写，不是 SE/SL；只作“叶轮/轴缠绕堵塞→电机过载/过载跳闸”的旁证，不套用型号，不把软启动过载跳闸等同于热继电器整定过低。"
+    quote: "This meant that the council’s maintenance team were regularly called to the site to resolve issues such as removing rags and other materials which had been tangled around the shaft and behind the pump’s impeller, subsequently overworking the motor."
+  - type: case
+    case_id: "grundfos-kxg034-2024"
+    title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
+    author: "Grundfos（官方案例，未署名）"
+    year: 2024
+    venue: "Grundfos 官方案例（厂商案例）"
+    note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→振动/轴承轴封损伤、频繁跳闸”的跨品牌旁证，不套用型号。"
+    quote: "Facing costly repairs and frequent tripping due to clogging, IWK agreed to try the new solution."
+  - type: case
+    case_id: "yiyang-zilongjun-2025"
+    title: "市政部门开展泵站专项检修 保障两会期间排水安全"
+    author: "林斌（益阳市城市管理和综合执法局办公室）"
+    year: 2025
+    venue: "益阳市人民政府网站（市城市管理和综合执法局，政府网站新闻）"
+    note: "益阳紫龙郡泵站潜水泵（未写品牌/型号）：运维发现运行电流持续异常，检查为格栅杂物堵塞 + 叶轮缠绕大量塑料袋与油污结块，清理淤积物并检查电机、轴承后电流恢复正常、排水恢复顺畅；只作“格栅/进水口堵塞、叶轮缠绕→泵体负荷过大/电流异常”的跨品牌 L2 旁证，不套用电流数值或型号。"
+    quote: "检修过程中，作业人员将潜水泵吊出池体进行细致检查，发现叶轮处缠绕大量塑料袋与油污结块，格栅也被杂物严重堵塞。"
 - id: c4
   cause: 电机保护断路器设置不正确。
   prior: high

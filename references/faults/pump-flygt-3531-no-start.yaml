@@ -75,6 +75,14 @@ causes:
         doc: flygt-3531
         section: "7.1"
         quote: "Сработал сигнал тревоги на панели управления."
+      - type: case
+        case_id: "wwdmag-flygt-ottawa-2020"
+        title: "No Compromise on Reliability: A WWTP Turns on a Dime"
+        author: "Wastewater Digest（未署名；稿件标注 Sponsored: Flygt, a Xylem brand）"
+        year: 2020
+        venue: "Wastewater Digest（行业媒体，Flygt/Xylem 赞助内容）"
+        note: "加拿大渥太华 ROPEC 污水处理厂临时旁通泵 Flygt CS-3400（行业媒体 Flygt/Xylem 赞助稿）：调试时一台 CS-3400 无法启动、高电流跳闸，初判堵塞，实为变频器（VFD）故障；只作“高电流跳闸/不启动先查 VFD 与电气、别直接认定叶轮堵塞”的跨型号旁证，不据此新增手册原因。"
+        quote: "When the pumps were being brought online, one of the CS-3400s would not start. Initially, it was believed that the pump was clogged because it was tripping on high current. However, the culprit turned out to be a defective variable frequency drive, which was quickly replaced within only two days."
   - id: c2
     cause: 泵不能自动启动，但可以手动启动。
     prior: high
@@ -105,6 +113,22 @@ causes:
         doc: flygt-3531
         section: "7.1"
         quote: "Рабочее колесо заклинило."
+      - type: case
+        case_id: "xian-ning-2020"
+        title: "王英水厂污泥池潜水排污泵故障维修"
+        author: "陈诗军（机电设备部）"
+        year: 2020
+        venue: "咸宁联合水务有限公司网站（水务企业新闻）"
+        note: "咸宁王英水厂污泥池潜水排污泵（未写品牌/型号，非本系列）：叶轮被异物堵塞导致抽送量减少、叶轮被异物卡死导致不能运转，清理叶轮异物后恢复；跨品牌 L2 旁证，不套用型号或运行参数。"
+        quote: "检修中发现：1#排泥池其中一台排污潜水排污泵，疑似叶轮内部局部空间被异物堵塞导致抽送量减少，另一台潜水排污泵疑似叶轮被异物卡死导致不能运转。"
+      - type: case
+        case_id: "guo-lin-song-2022"
+        title: "潜水轴流泵在地下污水处理厂的改进应用"
+        author: "郭林松、彭一鸣、李雅晴（长江生态环保集团有限公司）"
+        year: 2022
+        venue: "《中国给水排水》2022 年第 6 期，10-13 页"
+        note: "九江两河地下污水处理厂潜水轴流泵（非潜水排污泵、未写型号）：叶轮被垃圾杂物缠绕抱死不能运行；只作“叶轮缠绕抱死→不能运行”的跨机型旁证，不套用排污泵型号或改造方案。"
+        quote: "经常发生泵叶轮被垃圾等杂物缠绕"
 safety:
   - clause: "3.2.5"
     quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"

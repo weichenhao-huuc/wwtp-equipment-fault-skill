@@ -100,6 +100,14 @@ causes:
         doc: ebara-dkeu-dkexu
         section: "7"
         quote: "Internal pump wear."
+      - type: case
+        case_id: "yuan-bao-guo-2023"
+        title: "排水泵站供电的优化安全运行管理"
+        author: "袁保国（河南省商丘）"
+        year: 2023
+        venue: "期刊网（chinaqikan.com），原刊未标注"
+        note: "某中型排水泵站潜污泵（未写品牌/型号）：橡胶轴承磨损、叶片磨损不均→运行噪音/振动，需更换磨损轴承和叶轮；橡胶轴承与本库滚动轴承结构不同，只作“轴承/叶轮磨损→振动/噪音”的跨品牌机理旁证，不套用磨损数值。"
+        quote: "2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。"
   - id: c2
     cause: 泵堵塞。
     prior: high

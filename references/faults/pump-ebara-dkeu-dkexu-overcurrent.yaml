@@ -66,6 +66,14 @@ causes:
         doc: ebara-dkeu-dkexu
         section: "7"
         quote: "Gravity of pumped liquid greater than that specified."
+      - type: case
+        case_id: "zhang-hui-2024"
+        title: "QW型潜污泵电机烧毁故障原因分析与处理"
+        author: "张慧、季国宾、郭骏、梁强、魏晓丰（中海油田能源发展装备技术有限公司）"
+        year: 2024
+        venue: "《电器工业》2024 年第 4 期，43-46 页"
+        note: "渤海地区某油气终端处理厂 50BWQB15-28-3 型潜污泵（QW 型，3 kW/380 V/3 相，非本系列同型号）：进水口被浓稠污泥堵死→叶轮堵转；另解剖见两相线圈烧毁、一相完好、保护未动作→缺相运行过载烧毁；只作“污泥堵塞/叶轮堵转→过载烧毁”和“缺相→绕组烧毁”的跨品牌旁证，不套用 3 kW 参数或修复方案。"
+        quote: "经检查发现，潜污泵所排污水的液体过于浓稠，导致进水口被堵，由此造成叶轮的堵转。"
   - id: c2
     cause: 水中混砂。
     prior: high
