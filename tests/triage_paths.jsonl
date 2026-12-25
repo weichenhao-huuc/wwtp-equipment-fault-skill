@@ -931,3 +931,33 @@
 {"id": "t929", "fault": "pump-ebara-dkeu-dkexu-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
 {"id": "t930", "fault": "pump-ebara-dkeu-dkexu-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c1"}
 {"id": "t931", "fault": "pump-ebara-dkeu-dkexu-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t932", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t933", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t934", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t935", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t936", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t937", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t938", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c8"}
+{"id": "t939", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t940", "fault": "pump-cnp-wq-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t941", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t942", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c6"}
+{"id": "t943", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c5"}
+{"id": "t944", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t945", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t946", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c2"}
+{"id": "t947", "fault": "pump-cnp-wq-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t948", "fault": "pump-cnp-wq-pressure-fluctuation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t949", "fault": "pump-cnp-wq-pressure-fluctuation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t950", "fault": "pump-cnp-wq-pressure-fluctuation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t951", "fault": "pump-cnp-wq-pressure-fluctuation", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t952", "fault": "pump-cnp-wq-overcurrent", "answers": {"q1": "a"}, "expect": "conclude:c5"}
+{"id": "t953", "fault": "pump-cnp-wq-overcurrent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t954", "fault": "pump-cnp-wq-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t955", "fault": "pump-cnp-wq-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t956", "fault": "pump-cnp-wq-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t957", "fault": "pump-cnp-wq-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t958", "fault": "pump-cnp-wq-bearing-heat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t959", "fault": "pump-cnp-wq-bearing-heat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t960", "fault": "pump-cnp-wq-bearing-heat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t961", "fault": "pump-cnp-wq-bearing-heat", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}

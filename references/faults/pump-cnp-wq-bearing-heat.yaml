@@ -1,0 +1,92 @@
+# 现象：轴承发热（样本第 44 页，常见故障及解决方法，第 5 组）
+# 知识源：杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书（编号 20250810，references/manuals/cnp-wq.md，中文原文；与上海连成 WQX、凯泉、Flygt、Sulzer ABS、EBARA 等系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-cnp-wq-bearing-heat
+equipment: 潜水排污泵
+applies_to:
+  brand: 南方泵业（CNP）
+  series: WQ / WQF / WQ(JY) / WQ-QG
+  models: ["南方泵业 WQ / WQF / WQ(JY) / WQ-QG（杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书，封面编号 20250810，PDF 27 页 2-up，样本页码 1–49；WQ 50–500 mm、0.75–315 kW 共 123 行 + 40 口径补充 4 型号（0.37–0.55 kW，无耦合装置），WQF 不锈钢型 50–150 mm、0.75–15 kW 共 33 行，WQ(JY) 搅匀型为 WQ/WQF 可选配置（铸铁 ≤90 kW、不锈钢 ≤22 kW 可配），WQ-QG 切割型 50–100 mm、0.75–7.5 kW 共 21 行（带刀盘）；380 V/50 Hz、介质温度 ≤40 ℃、密度 ≤1050 kg/m³、pH 4–10、IP68、F 级、标配电缆 9 m；Z 自动耦合 / Y 硬管移动 / R 软管移动，仅湿井、无干装；油室 5# 白油，PTC 105 ℃、漏水探头、浮子开关均选配；样本未见防爆认证；故障表覆盖全册四个子系列、未按型号分表；不含 2026 版 WQ(II)/WQ-W/WQ-X/WQ-H 及上海连成 WQX 等其他品牌系列）"]
+title: 轴承发热
+phenomenon:
+  - 南方泵业 潜污泵轴承发热
+  - 南方泵业 潜污泵轴承过热
+  - 南方泵业 WQ 轴承发热
+  - 南方泵业 WQ 轴承温度高
+  - CNP 潜污泵轴承发热
+  - CNP WQ 轴承发热
+  - 南泵 WQ 轴承发热
+  - WQF 轴承发热
+  - WQ-QG 轴承发热
+  - 轴承发热
+  - 轴承过热
+  - 轴承温度高
+triage:
+  - id: q1
+    ask: 停机断电挂牌后拆检轴承：是否磨损（滚道/滚动体磨损、间隙变大、转动卡滞或运行有异响）？
+    why: 第 44 页第 5 组第 1 行“轴承磨损”，处理为更换轴承
+    options:
+      - key: a
+        text: 轴承磨损
+        conclude: [c1]
+      - key: b
+        text: 轴承未见磨损
+        then: q2
+  - id: q2
+    ask: 检查轴承油脂量：是否过少或过多（样本第 44 页给油脂添加量约为油室内腔 1/3～1/2）？
+    why: 第 44 页第 5 组第 2 行“轴承油脂过少或过多”，处理为油脂添加量约为油室内腔1/3～1/2
+    options:
+      - key: a
+        text: 油脂过少或过多
+        conclude: [c2]
+      - key: b
+        text: 油脂量在正常范围
+        then: q3
+  - id: q3
+    ask: 检查油脂状态：是否变质（变色、乳化、结块、含水或含杂质）？
+    why: 第 44 页第 5 组第 3 行“油脂变质”，处理为更换油脂
+    options:
+      - key: a
+        text: 油脂变质
+        conclude: [c3]
+      - key: b
+        text: 油脂未变质
+        other: 第 44 页第 5 组“轴承发热”的三类原因（轴承磨损、轴承油脂过少或过多、油脂变质）均已排除，联系南方泵业服务。
+causes:
+  - id: c1
+    cause: 轴承磨损。
+    prior: high
+    confirm: 拆检见轴承滚道/滚动体磨损、间隙变大、转动卡滞，或运行有异响
+    fix: 更换轴承。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "轴承磨损"
+  - id: c2
+    cause: 轴承油脂过少或过多（样本第 44 页原词“油脂”，与油室 5# 白油表述不一致，按原文保留）。
+    prior: medium
+    confirm: 检查油室油脂量，明显少于 1/3 或多于 1/2 油室内腔
+    fix: 油脂添加量约为油室内腔1/3～1/2。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "轴承油脂过少或过多"
+  - id: c3
+    cause: 油脂变质。
+    prior: medium
+    confirm: 检查油脂变色、乳化、结块、含水或含杂质
+    fix: 更换油脂。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "油脂变质"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 发现轴承温升过高时必须立即停机检查，不得继续运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵拆检轴承或更换油脂时，只走吊环/链条，不能拉电缆

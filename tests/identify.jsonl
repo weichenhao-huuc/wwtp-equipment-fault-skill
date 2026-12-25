@@ -135,3 +135,11 @@
 {"id": "i135", "text": "荏原 DKEXU 100DKEU", "expect": "line:ebara-dkeu-dkexu"}
 {"id": "i136", "text": "EBARA 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
 {"id": "i137", "text": "50DKEU461.5", "expect": "line:ebara-dkeu-dkexu"}
+{"id": "i138", "text": "南方泵业 WQ 潜污泵", "expect": "line:cnp-wq"}
+{"id": "i139", "text": "南方泵业 潜污泵", "expect": "line:cnp-wq"}
+{"id": "i140", "text": "南泵 WQ", "expect": "line:cnp-wq"}
+{"id": "i141", "text": "CNP WQ 潜污泵", "expect": "line:cnp-wq"}
+{"id": "i142", "text": "WQF 潜污泵", "expect": "line:cnp-wq"}
+{"id": "i143", "text": "WQ-QG 潜污泵", "expect": "line:cnp-wq"}
+{"id": "i144", "text": "40WQ5-7-0.37", "expect": "line:cnp-wq"}
+{"id": "i145", "text": "WQ(JY) 搅匀型潜污泵", "expect": "line:cnp-wq"}

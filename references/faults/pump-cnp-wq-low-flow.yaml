@@ -1,0 +1,197 @@
+# 现象：泵不出水或流量不足（样本第 44 页，常见故障及解决方法，第 1 组）
+# 知识源：杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书（编号 20250810，references/manuals/cnp-wq.md，中文原文；与上海连成 WQX、凯泉、Flygt、Sulzer ABS、EBARA 等系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-cnp-wq-low-flow
+equipment: 潜水排污泵
+applies_to:
+  brand: 南方泵业（CNP）
+  series: WQ / WQF / WQ(JY) / WQ-QG
+  models: ["南方泵业 WQ / WQF / WQ(JY) / WQ-QG（杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书，封面编号 20250810，PDF 27 页 2-up，样本页码 1–49；WQ 50–500 mm、0.75–315 kW 共 123 行 + 40 口径补充 4 型号（0.37–0.55 kW，无耦合装置），WQF 不锈钢型 50–150 mm、0.75–15 kW 共 33 行，WQ(JY) 搅匀型为 WQ/WQF 可选配置（铸铁 ≤90 kW、不锈钢 ≤22 kW 可配），WQ-QG 切割型 50–100 mm、0.75–7.5 kW 共 21 行（带刀盘）；380 V/50 Hz、介质温度 ≤40 ℃、密度 ≤1050 kg/m³、pH 4–10、IP68、F 级、标配电缆 9 m；Z 自动耦合 / Y 硬管移动 / R 软管移动，仅湿井、无干装；油室 5# 白油，PTC 105 ℃、漏水探头、浮子开关均选配；样本未见防爆认证；故障表覆盖全册四个子系列、未按型号分表；不含 2026 版 WQ(II)/WQ-W/WQ-X/WQ-H 及上海连成 WQX 等其他品牌系列）"]
+title: 泵不出水或流量不足
+phenomenon:
+  - 南方泵业 潜污泵不出水
+  - 南方泵业 潜污泵流量不足
+  - 南方泵业 WQ 不出水
+  - 南方泵业 WQ 流量不足
+  - CNP 潜污泵不出水
+  - CNP 潜污泵流量不足
+  - CNP WQ 不出水
+  - CNP WQ 流量不足
+  - 南泵 WQ 不出水
+  - 南泵 WQ 流量不足
+  - WQF 不出水
+  - WQF 流量不足
+  - WQ-QG 不出水
+  - WQ-QG 流量不足
+  - 泵不出水或流量不足
+  - 泵不出水
+  - 流量不足
+triage:
+  - id: q1
+    ask: 先确认转向：点动电机，从泵吸入口看叶轮是否逆时针旋转（从电机看泵应为顺时针）？
+    why: 第 44 页第 1 组第 1 行“电机反转”，处理为调整两相电源相序；样本第 3 页给正确转向“从泵吸入口看，叶轮逆时针旋转；从电机看泵，叶轮顺时针”
+    options:
+      - key: a
+        text: 转向相反（反转）
+        conclude: [c1]
+      - key: b
+        text: 转向正确
+        then: q2
+  - id: q2
+    ask: 断电挂牌后检查泵和管路：叶轮流道或出水管路是否被杂物堵塞（吊泵/拆管可见缠绕、堵塞）？
+    why: 第 44 页第 1 组第 2 行“叶轮流道堵塞或管道堵塞”，处理为清除杂物，最好在进水口处加细格栅
+    options:
+      - key: a
+        text: 叶轮流道或管道有堵塞
+        conclude: [c2]
+      - key: b
+        text: 叶轮与管路均无堵塞
+        then: q3
+  - id: q3
+    ask: 检查管路阻力：出口阀门是否未打开或开度不足、管路弯头是否过多或管径偏小；必要时检查叶轮是否刮蹭（原表写作“检查叶轮是否刮成”）？
+    why: 第 44 页第 1 组第 3 行“管路阻力过大”，处理为减少弯道/增大管径、检查阀门是否打开、检查叶轮是否刮成（原文）
+    options:
+      - key: a
+        text: 阀门未开/开度不足、弯头过多或管径偏小，或叶轮有刮蹭
+        conclude: [c3]
+      - key: b
+        text: 管路阻力与叶轮间隙均正常
+        then: q4
+  - id: q4
+    ask: 拆检叶轮：是否严重磨损（叶片变薄、缺口、与口环间隙明显变大）？
+    why: 第 44 页第 1 组第 4 行“叶轮磨损严重”，处理为更换叶轮
+    options:
+      - key: a
+        text: 叶轮严重磨损
+        conclude: [c4]
+      - key: b
+        text: 叶轮未见严重磨损
+        then: q5
+  - id: q5
+    ask: 观察运行和液位：介质中是否混有气体（泵体进气、液位过低、液面出现漩涡或吸空）？
+    why: 第 44 页第 1 组第 5 行“介质中混有气体”，处理为排除气体，增加液位深度达到最低水位要求“▽”
+    options:
+      - key: a
+        text: 介质中混有气体或液位过低吸空
+        conclude: [c5]
+      - key: b
+        text: 介质中无气体、液位正常
+        then: q6
+  - id: q6
+    ask: 检查出水管路上的止回阀：安装方向是否装反（介质不能正向顶开阀板）？
+    why: 第 44 页第 1 组第 6 行“止回阀方向装反”，处理为调整止回阀方向
+    options:
+      - key: a
+        text: 止回阀装反
+        conclude: [c6]
+      - key: b
+        text: 止回阀方向正确
+        then: q7
+  - id: q7
+    ask: 若为自动耦合安装（Z 型）：耦合底座与泵出口法兰接合处是否漏水或密封不严？（非耦合安装 Y/R 或 40 口径无耦合装置选“不适用/无漏水”）
+    why: 第 44 页第 1 组第 8 行“耦合漏水”，处理为检查安装是否合适，保证导杆垂直；样本仅 Z 型为自动耦合安装，40 口径无耦合装置
+    options:
+      - key: a
+        text: 耦合处漏水或密封不严
+        conclude: [c8]
+      - key: b
+        text: 不适用或耦合处无漏水
+        then: q8
+  - id: q8
+    ask: 上述原因均已排除后，客户是否仍反映扬程/流量不够，且现场测试方法尚未核实（测点、压力表/流量计或工况换算与泵额定点不符）？
+    why: 第 44 页第 1 组第 7 行“客户现场说扬程不够”，处理为排除上述原因后，看客户测试方法是否正确
+    options:
+      - key: a
+        text: 客户仍反映扬程不够、测试方法尚未核实
+        conclude: [c7]
+      - key: b
+        text: 上述原因均已排除且测试方法正确
+        other: 第 44 页第 1 组“泵不出水或流量不足”的八类原因（电机反转、叶轮流道/管道堵塞、管路阻力过大、叶轮磨损严重、介质混有气体、止回阀装反、客户现场说扬程不够、耦合漏水）均已排除，联系南方泵业服务。
+causes:
+  - id: c1
+    cause: 电机反转。
+    prior: high
+    confirm: 点动电机，从泵吸入口看叶轮顺时针旋转（从电机看逆时针），与正确转向相反
+    fix: 调整两相电源相序（调换任意两相）。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "电机反转"
+  - id: c2
+    cause: 叶轮流道堵塞或管道堵塞。
+    prior: high
+    confirm: 断电挂牌后吊泵/拆管检查见叶轮流道或出水管路被杂物堵塞
+    fix: 清除杂物，最好在进水口处加细格栅。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "叶轮流道堵塞或管道堵塞"
+  - id: c3
+    cause: 管路阻力过大。
+    prior: medium
+    confirm: 出口阀未打开/开度不足、管路弯头过多或管径偏小，或检查见叶轮刮蹭（原表写作“检查叶轮是否刮成”）
+    fix: 减少管路弯道、增大管径，检查并打开阀门，检查叶轮是否刮蹭。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "管路阻力过大"
+  - id: c4
+    cause: 叶轮磨损严重。
+    prior: medium
+    confirm: 拆检见叶轮叶片变薄、缺口或与口环间隙明显变大
+    fix: 更换叶轮。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "叶轮磨损严重"
+  - id: c5
+    cause: 介质中混有气体。
+    prior: medium
+    confirm: 泵体进气、液位过低或液面出现漩涡/吸空，介质中混有气体
+    fix: 排除气体，增加液位深度达到最低水位要求“▽”。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "介质中混有气体"
+  - id: c6
+    cause: 止回阀方向装反。
+    prior: medium
+    confirm: 出水管路止回阀装反，介质不能正向顶开阀板
+    fix: 调整止回阀方向。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "止回阀方向装反"
+  - id: c7
+    cause: 客户现场说扬程不够（排除其他原因后核对客户测试方法）。
+    prior: low
+    confirm: 上述原因均已排除，客户仍反映扬程不够，且现场测试方法尚未核实
+    fix: 排除上述原因后，看客户测试方法是否正确。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "客户现场说扬程不够"
+  - id: c8
+    cause: 耦合漏水。
+    prior: medium
+    confirm: 自动耦合安装（Z 型）时，耦合底座与泵出口法兰接合处漏水或密封不严
+    fix: 检查安装是否合适，保证导杆垂直。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "耦合漏水"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 流量明显不足或不出水时立即停机检查，不得在最低液位以下强行运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵清理叶轮/管路或拆检磨损时，只走吊环/链条，不能拉电缆

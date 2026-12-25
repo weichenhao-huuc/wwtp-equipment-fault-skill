@@ -1,0 +1,130 @@
+# 现象：电流过大（样本第 44 页，常见故障及解决方法，第 4 组）
+# 知识源：杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书（编号 20250810，references/manuals/cnp-wq.md，中文原文；与上海连成 WQX、凯泉、Flygt、Sulzer ABS、EBARA 等系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-cnp-wq-overcurrent
+equipment: 潜水排污泵
+applies_to:
+  brand: 南方泵业（CNP）
+  series: WQ / WQF / WQ(JY) / WQ-QG
+  models: ["南方泵业 WQ / WQF / WQ(JY) / WQ-QG（杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书，封面编号 20250810，PDF 27 页 2-up，样本页码 1–49；WQ 50–500 mm、0.75–315 kW 共 123 行 + 40 口径补充 4 型号（0.37–0.55 kW，无耦合装置），WQF 不锈钢型 50–150 mm、0.75–15 kW 共 33 行，WQ(JY) 搅匀型为 WQ/WQF 可选配置（铸铁 ≤90 kW、不锈钢 ≤22 kW 可配），WQ-QG 切割型 50–100 mm、0.75–7.5 kW 共 21 行（带刀盘）；380 V/50 Hz、介质温度 ≤40 ℃、密度 ≤1050 kg/m³、pH 4–10、IP68、F 级、标配电缆 9 m；Z 自动耦合 / Y 硬管移动 / R 软管移动，仅湿井、无干装；油室 5# 白油，PTC 105 ℃、漏水探头、浮子开关均选配；样本未见防爆认证；故障表覆盖全册四个子系列、未按型号分表；不含 2026 版 WQ(II)/WQ-W/WQ-X/WQ-H 及上海连成 WQX 等其他品牌系列）"]
+title: 电流过大
+phenomenon:
+  - 南方泵业 潜污泵电流过大
+  - 南方泵业 WQ 电流过大
+  - 南方泵业 WQ 过流
+  - CNP 潜污泵电流过大
+  - CNP WQ 电流过大
+  - 南泵 WQ 电流大
+  - WQF 电流过大
+  - WQ-QG 电流过大
+  - 潜污泵电流过大
+  - 电流过大
+triage:
+  - id: q1
+    ask: 用电压表测控制柜进线电压：是否过低（明显低于额定 380 V）？
+    why: 第 44 页第 4 组第 5 行“电源电压过低”，处理为解决电源电压问题；样本第 2 页写标配电机额定电压 380 V、额定频率 50 Hz
+    options:
+      - key: a
+        text: 电源电压过低
+        conclude: [c5]
+      - key: b
+        text: 电源电压正常
+        then: q2
+  - id: q2
+    ask: 查看出口阀开度、流量与出口压力：是否出口阀开得过大致使大流量运行，或选泵扬程高于实际装置扬程（装置扬程大幅降低）；关小出口阀后电流是否明显下降？
+    why: 第 44 页第 4 组第 1 行“选泵扬程超出实际扬程或装置扬程大幅度降低，致使泵大流量运行”，处理为关小出口管路阀门或车小叶轮外径，或更换与现场实际工况匹配的泵
+    options:
+      - key: a
+        text: 流量过大或扬程不匹配（关小出口阀电流下降）
+        conclude: [c1]
+      - key: b
+        text: 出口流量与扬程匹配正常
+        then: q3
+  - id: q3
+    ask: 检查介质：密度是否超过 1050 kg/m³、或粘度过高、浓度过大？
+    why: 第 44 页第 4 组第 2 行“介质的密度或粘度过高”，处理为稀释介质；样本第 1 页使用条件介质密度“≤1050kg/m³”
+    options:
+      - key: a
+        text: 介质的密度或粘度过高
+        conclude: [c2]
+      - key: b
+        text: 介质密度与粘度正常
+        then: q4
+  - id: q4
+    ask: 听诊并拆检轴承：轴承是否损坏（异响、振动、滚道/滚动体磨损或转动卡滞）？
+    why: 第 44 页第 4 组第 3 行“轴承损坏”，处理为更换轴承
+    options:
+      - key: a
+        text: 轴承损坏
+        conclude: [c3]
+      - key: b
+        text: 轴承正常
+        then: q5
+  - id: q5
+    ask: 拆检叶轮口环处：是否有杂物卡阻或缠绕？
+    why: 第 44 页第 4 组第 4 行“口环处有杂物”，处理为清理杂物
+    options:
+      - key: a
+        text: 口环处有杂物
+        conclude: [c4]
+      - key: b
+        text: 口环处无杂物
+        other: 第 44 页第 4 组“电流过大”的五类原因（选泵扬程超出实际扬程或装置扬程大幅降低致大流量运行、介质密度或粘度过高、轴承损坏、口环处有杂物、电源电压过低）均已排除，联系南方泵业服务。
+causes:
+  - id: c1
+    cause: 选泵扬程超出实际扬程或装置扬程大幅度降低，致使泵大流量运行。
+    prior: high
+    confirm: 出口阀开度过大、流量过大或实际装置扬程远低于选型扬程，关小出口阀后电流明显下降
+    fix: 关小出口管路阀门或车小叶轮外径，或更换与现场实际工况匹配的泵。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "选泵扬程超出实际扬程或装置扬程大幅度降低，致使泵大流量运行"
+  - id: c2
+    cause: 介质的密度或粘度过高。
+    prior: medium
+    confirm: 介质密度超过 1050 kg/m³、粘度过高或浓度过大
+    fix: 稀释介质。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "介质的密度或粘度过高"
+  - id: c3
+    cause: 轴承损坏。
+    prior: medium
+    confirm: 运行有异响、振动，拆检见轴承滚道/滚动体磨损或转动卡滞
+    fix: 更换轴承。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "轴承损坏"
+  - id: c4
+    cause: 口环处有杂物。
+    prior: medium
+    confirm: 拆检叶轮口环处见杂物卡阻或缠绕
+    fix: 清理杂物。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "口环处有杂物"
+  - id: c5
+    cause: 电源电压过低。
+    prior: high
+    confirm: 控制柜进线电压明显低于额定 380 V
+    fix: 解决电源电压问题。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "电源电压过低"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 电流显示值过高时必须立即停机检查，不得靠反复合闸或长时间过载运行
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵拆检轴承或清理口环杂物时，只走吊环/链条，不能拉电缆

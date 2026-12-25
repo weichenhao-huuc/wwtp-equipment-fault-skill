@@ -1,0 +1,153 @@
+# 现象：不能启动（样本第 44 页，常见故障及解决方法，第 2 组）
+# 知识源：杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书（编号 20250810，references/manuals/cnp-wq.md，中文原文；与上海连成 WQX、凯泉、Flygt、Sulzer ABS、EBARA 等系列不得互套）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-cnp-wq-no-start
+equipment: 潜水排污泵
+applies_to:
+  brand: 南方泵业（CNP）
+  series: WQ / WQF / WQ(JY) / WQ-QG
+  models: ["南方泵业 WQ / WQF / WQ(JY) / WQ-QG（杭州南泵流体机械有限公司《WQ/WQF/WQ(JY)/WQ-QG 50Hz 污水污物潜水电泵》产品综合样本/使用说明书，封面编号 20250810，PDF 27 页 2-up，样本页码 1–49；WQ 50–500 mm、0.75–315 kW 共 123 行 + 40 口径补充 4 型号（0.37–0.55 kW，无耦合装置），WQF 不锈钢型 50–150 mm、0.75–15 kW 共 33 行，WQ(JY) 搅匀型为 WQ/WQF 可选配置（铸铁 ≤90 kW、不锈钢 ≤22 kW 可配），WQ-QG 切割型 50–100 mm、0.75–7.5 kW 共 21 行（带刀盘）；380 V/50 Hz、介质温度 ≤40 ℃、密度 ≤1050 kg/m³、pH 4–10、IP68、F 级、标配电缆 9 m；Z 自动耦合 / Y 硬管移动 / R 软管移动，仅湿井、无干装；油室 5# 白油，PTC 105 ℃、漏水探头、浮子开关均选配；样本未见防爆认证；故障表覆盖全册四个子系列、未按型号分表；不含 2026 版 WQ(II)/WQ-W/WQ-X/WQ-H 及上海连成 WQX 等其他品牌系列）"]
+title: 不能启动
+phenomenon:
+  - 南方泵业 潜污泵不能启动
+  - 南方泵业 潜污泵不启动
+  - 南方泵业 WQ 不能启动
+  - 南方泵业 WQ 不启动
+  - CNP 潜污泵不能启动
+  - CNP 潜污泵不启动
+  - CNP WQ 不能启动
+  - 南泵 WQ 不启动
+  - WQF 不启动
+  - WQ-QG 不启动
+  - 泵不能启动
+  - 泵不启动
+  - 不能启动
+triage:
+  - id: q1
+    ask: 检查电源进线：是否缺相（熔丝/断路器一相断开、接触器一极不吸、三相电压缺一相）？
+    why: 第 44 页第 2 组第 1 行“缺相”，处理为检查线路，排除缺相问题
+    options:
+      - key: a
+        text: 存在缺相
+        conclude: [c1]
+      - key: b
+        text: 三相齐全、无缺相
+        then: q2
+  - id: q2
+    ask: 用电压表测控制柜进线电压：是否明显低于额定 380 V（样本未给电压允差，按铭牌与供电实际情况判断）？
+    why: 第 44 页第 2 组第 6 行“电源电压低”，处理为解决电源电压问题；样本第 2 页写标配电机额定电压 380 V、额定频率 50 Hz
+    options:
+      - key: a
+        text: 电源电压过低
+        conclude: [c6]
+      - key: b
+        text: 电源电压正常
+        then: q3
+  - id: q3
+    ask: 检查控制柜：控制回路、接触器、继电器或接线是否故障（不吸合、指示灯异常、保护装置误动作、接线松动等）？
+    why: 第 44 页第 2 组第 5 行“控制柜故障”，处理为检查控制柜，排除故障
+    options:
+      - key: a
+        text: 控制柜存在故障
+        conclude: [c5]
+      - key: b
+        text: 控制柜正常
+        then: q4
+  - id: q4
+    ask: 断电后，用欧姆表检查定子绕组、绕组接头和电缆：是否存在断路（不导通或断线）？
+    why: 第 44 页第 2 组第 3 行“绕组接头或电缆断路”，处理为用欧姆表检查后修复
+    options:
+      - key: a
+        text: 绕组接头或电缆断路
+        conclude: [c3]
+      - key: b
+        text: 绕组接头与电缆导通正常
+        then: q5
+  - id: q5
+    ask: 检查电机定子绕组：是否烧毁（焦味、发黑、绝缘或绕组损坏）？
+    why: 第 44 页第 2 组第 4 行“定子绕组烧毁”，处理为更换绕组或定子，最好加测温元件
+    options:
+      - key: a
+        text: 定子绕组烧毁
+        conclude: [c4]
+      - key: b
+        text: 定子绕组未见烧毁
+        then: q6
+  - id: q6
+    ask: 断电挂牌后盘动叶轮：是否卡住（盘不动或有杂物、缠绕物卡阻）？
+    why: 第 44 页第 2 组第 2 行“叶轮卡住”，处理为清除杂物
+    options:
+      - key: a
+        text: 叶轮卡住
+        conclude: [c2]
+      - key: b
+        text: 叶轮能灵活盘动
+        other: 第 44 页第 2 组“不能启动”的六类原因（缺相、叶轮卡住、绕组接头或电缆断路、定子绕组烧毁、控制柜故障、电源电压低）均已排除，联系南方泵业服务。
+causes:
+  - id: c1
+    cause: 缺相。
+    prior: high
+    confirm: 电源进线熔丝/断路器一相断开、接触器一极不吸或三相电压缺一相
+    fix: 检查线路，排除缺相问题。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "缺相"
+  - id: c2
+    cause: 叶轮卡住。
+    prior: high
+    confirm: 断电挂牌后盘车，叶轮盘不动或有杂物、缠绕物卡阻
+    fix: 清除杂物。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "叶轮卡住"
+  - id: c3
+    cause: 绕组接头或电缆断路。
+    prior: medium
+    confirm: 断电后用欧姆表测绕组、绕组接头或电缆，存在不导通或断线
+    fix: 用欧姆表检查后修复。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "绕组接头或电缆断路"
+  - id: c4
+    cause: 定子绕组烧毁。
+    prior: medium
+    confirm: 电机有焦味、绕组发黑或绝缘/绕组损坏
+    fix: 更换绕组或定子，最好加测温元件。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "定子绕组烧毁"
+  - id: c5
+    cause: 控制柜故障。
+    prior: high
+    confirm: 控制回路、接触器、继电器或接线故障（不吸合、指示灯异常、保护装置误动作等）
+    fix: 检查控制柜，排除故障。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "控制柜故障"
+  - id: c6
+    cause: 电源电压低。
+    prior: high
+    confirm: 控制柜进线电压明显低于额定 380 V
+    fix: 解决电源电压问题。
+    sources:
+      - type: manual
+        doc: cnp-wq
+        section: "44"
+        quote: "电源电压低"
+safety:
+  - clause: "3.2.5"
+    quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
+    note: 不能启动且伴随电机严重故障、缺相或绕组烧毁时，必须先停机断电排查，不得反复强行合闸启动
+  - clause: "3.2.6-3"
+    quote: "起吊和吊放潜水泵时，严禁直接牵提泵的电缆。"
+    note: 需要吊泵清理卡阻叶轮或更换绕组/定子时，只走吊环/链条，不能拉电缆

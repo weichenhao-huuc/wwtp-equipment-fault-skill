@@ -179,3 +179,9 @@
 {"id": "c177", "kind": "diagnose", "text": "EBARA DKEU 潜污泵流量不足", "expect": "pump-ebara-dkeu-dkexu-low-flow"}
 {"id": "c178", "kind": "diagnose", "text": "EBARA DKEXU 电流过大", "expect": "pump-ebara-dkeu-dkexu-overcurrent"}
 {"id": "c179", "kind": "diagnose", "text": "EBARA DKEU 潜污泵振动大", "expect": "pump-ebara-dkeu-dkexu-noise"}
+{"id": "c180", "kind": "diagnose", "text": "南方泵业 WQ 潜污泵不能启动", "expect": "pump-cnp-wq-no-start"}
+{"id": "c181", "kind": "diagnose", "text": "南方泵业 WQ 不出水", "expect": "pump-cnp-wq-low-flow"}
+{"id": "c182", "kind": "diagnose", "text": "CNP WQ 吐出压力波动大", "expect": "pump-cnp-wq-pressure-fluctuation"}
+{"id": "c183", "kind": "diagnose", "text": "南泵 WQ 电流过大", "expect": "pump-cnp-wq-overcurrent"}
+{"id": "c184", "kind": "diagnose", "text": "WQF 潜污泵轴承发热", "expect": "pump-cnp-wq-bearing-heat"}
+{"id": "c185", "kind": "diagnose", "text": "南方泵业 WQ-QG 流量不足", "expect": "pump-cnp-wq-low-flow"}
