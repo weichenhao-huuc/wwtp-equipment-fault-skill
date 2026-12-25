@@ -391,6 +391,21 @@ categories:
               - pump-liancheng-wqx-no-start
               - pump-liancheng-wqx-stator-burn
               - pump-liancheng-wqx-overcurrent
+          - id: wilo-rexa-pro-s04
+            brand: Wilo（威乐）
+            series: Rexa PRO-S04
+            models: ["Wilo-Rexa PRO-S04 系列（DN 40/50 径向切刀双级切碎机潜水泵，5.1 型号段 Rexa PRO-S04 .../T .../O；具体型号/功率/电压/频率按铭牌；不含 Rexa PRO-S03/S02、Rexa FIT、Rexa MINI）"]
+            status: active
+            manual: wilo-rexa-pro-s04
+            aliases: [Wilo-Rexa PRO-S04, Wilo Rexa PRO-S04, 威乐 Rexa PRO-S04, 威乐 Wilo-Rexa PRO-S04, Rexa PRO-S04, Rexa PRO S04, PRO-S04, S04, 威乐 S04, Wilo S04]
+            note: 主源为 WILO SE 官方中文《Wilo-Rexa PRO-S04 安装及操作说明》（文档号 6094311，Ed.02/2026-05，PDF 32 页，正文印刷页 1–29，中文；独立成册 IOM），quote 用中文原文。S04 是带径向切刀的双级切碎机潜水泵（5.1 写“完全潜水式切碎机水泵”“具有双重剪切效应的径向切刀”；9.6.2 有更换切碎机/切板/切割头），按结构归入 submersible-cutting-pump 切割型潜水排污泵，不是普通非切割潜污泵；与 Flygt 3153、KSB Amarex N S 32-160、上海连成 WQX 及其他系列均不得互套。只收 Rexa PRO-S04（S04，DN 40/50，型号段 Rexa PRO-S04 .../T .../O）；5.4 的 Rexa PRO-S03-112A/21T011X540/O 只是型号代码示例，S03（DN 32/40）及 S02、Rexa FIT、Rexa MINI 不纳入；手册无逐型号功率/电压/流量/扬程表，均写“见铭牌”。故障表第 10 章 p24–25“故障、原因和排除方法”6 组 38 条原因（水泵不启动 3、启动后很快就触发电机保护 7、运行无流量 5、启动但达不到工况点 11、运行不安静噪声大 8、密封室监控设备报告故障或关闭水泵 4），cause_key 记 10-r1–10-r38；quote 用中文原文；第 1 组第 3 条排除方法交叉引用的“故障：机械密封泄漏，密封室监控设备报告故障并关闭水泵”与第 6 组实际标题不一致，按原文保留；第 2/4 组“旋转方向错误”“接线只有两相”、第 3/4/5 组“水力部件堵塞”/“入口堵塞”、第 4/5 组“流体生成大量气体”“水力部件出现磨损迹象”均按组保留独立 cause_key，不合并。材质 5.2：水泵壳体/叶轮/电机外壳 EN-GJL-250，切碎机 1.4528/59 HRC（AISI 440B+Co），轴最大 2.5 kW 为 1.4401（AISI 316）、最小 3.9 kW 为 1.4021（AISI 420）（2.5–3.9 kW 之间未写，不推算），电机侧密封 C/MgSiO4、流体侧 SiC/SiC、静态密封 NBR。限值：介质温度 3–40 ℃（短时 60 ℃/3 min），最大潜水 20 m，最大开关频率 15 次/h，电缆 10 m，IP68，绝缘等级 H（2026-05 中文主源；Wilo 官方 Rexa PRO-S 产品页与旧版 Ed.01/2023-11 写 F 级，版本冲突，条目按主源 H 并注明以铭牌为准），电压公差 ±10%、频率 ±2%；手册未给 pH、密度上限、含固率/颗粒直径，不套 CNP/连成/Flygt 数值。安装仅立式固定湿式（悬挂装置）与立式便携湿式（水泵支脚）两种，无干装/干井、无卧式安装（“卧式压力连接”指法兰方向）；浸入式 S1，非浸入式仅带双温度回路温度调节装置时允许。监测/保护：标配双金属片双温度回路（低温 7/9 停泵自动重启、高温 7/8 停泵手动重启，动作温度手册未给数值，不套 Flygt 140 ℃），选配 PTC（3x 60–300 Ω、4x 80–400 Ω）或单回路温度限制装置（手动重启、不得浮出水面）；外部铅芯湿度电极阈值 30 kOhm，报警或停泵，手册建议始终停泵；1000 V 绝缘测量预调试 ≥20 MΩ、间隔 ≥2 MΩ；电机保护开关需温度补偿、差分触发、重启锁定。密封室油 1800 ml（Marcol 52/82、Total Finavestan A 80 B），维护 8000 h 或 2 年、大修 15000 h 或 10 年。防爆：IECEx/ATEX（设备组 II、类别 2、1/2 区、禁 0 区）与 FM Class I Div 1，CSA-Ex 为否；13.3 仅适用获防爆认证水泵并要求核对铭牌，官方产品页称 S04 整机标配 Ex，手册未给完整 Ex 铭牌字符串，不编造；严禁输送易燃易爆介质。本系列 38 个 cause_key 暂无公开可溯源案例（C 区零结果，无案例文件；官方产品页、经销商页、控制装置故障代码页、旧版 Rexa PRO 文档等仅边界/排除项）。
+            entries:
+              - pump-wilo-rexa-pro-s04-no-start
+              - pump-wilo-rexa-pro-s04-trip
+              - pump-wilo-rexa-pro-s04-no-flow
+              - pump-wilo-rexa-pro-s04-low-performance
+              - pump-wilo-rexa-pro-s04-noise
+              - pump-wilo-rexa-pro-s04-seal-chamber
       - id: screw-pump
         name: 螺杆泵（污泥/加药输送）
         status: planned

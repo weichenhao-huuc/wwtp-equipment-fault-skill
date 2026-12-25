@@ -151,3 +151,11 @@
 {"id": "i151", "text": "150WQ(II)150-10-7.5", "expect": "line:liancheng-wq2"}
 {"id": "i152", "text": "上海连成 小型潜水排污泵", "expect": "line:liancheng-wq2"}
 {"id": "i153", "text": "上海连成 WQX 不出水", "expect": "line:liancheng-wqx"}
+{"id": "i154", "text": "Wilo-Rexa PRO-S04", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i155", "text": "威乐 Rexa PRO-S04 切割泵", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i156", "text": "威乐 Rexa PRO-S04 潜污泵", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i157", "text": "Rexa PRO-S04", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i158", "text": "Wilo Rexa PRO-S04 切碎泵", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i159", "text": "威乐 S04", "expect": "line:wilo-rexa-pro-s04"}
+{"id": "i160", "text": "Wilo-Rexa PRO-S03", "expect": "unknown"}
+{"id": "i161", "text": "Wilo-Rexa PRO-S04 切割型潜水排污泵", "expect": "line:wilo-rexa-pro-s04"}

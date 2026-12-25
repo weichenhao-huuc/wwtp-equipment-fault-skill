@@ -190,3 +190,15 @@
 {"id": "c188", "kind": "diagnose", "text": "WQ(II) 潜污泵定子烧坏", "expect": "pump-liancheng-wq2-stator-burn"}
 {"id": "c189", "kind": "diagnose", "text": "上海连成 WQ2 电流过大", "expect": "pump-liancheng-wq2-overcurrent"}
 {"id": "c190", "kind": "diagnose", "text": "50WQ(II)15-8-0.75 不出水", "expect": "pump-liancheng-wq2-low-flow"}
+{"id": "c191", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 不启动", "expect": "pump-wilo-rexa-pro-s04-no-start"}
+{"id": "c192", "kind": "diagnose", "text": "威乐 Rexa PRO-S04 水泵不启动", "expect": "pump-wilo-rexa-pro-s04-no-start"}
+{"id": "c193", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 启动后很快就触发电机保护", "expect": "pump-wilo-rexa-pro-s04-trip"}
+{"id": "c194", "kind": "diagnose", "text": "Rexa PRO-S04 启动跳闸", "expect": "pump-wilo-rexa-pro-s04-trip"}
+{"id": "c195", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 运行但无流量", "expect": "pump-wilo-rexa-pro-s04-no-flow"}
+{"id": "c196", "kind": "diagnose", "text": "威乐 Rexa PRO-S04 不出水", "expect": "pump-wilo-rexa-pro-s04-no-flow"}
+{"id": "c197", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 达不到工况点", "expect": "pump-wilo-rexa-pro-s04-low-performance"}
+{"id": "c198", "kind": "diagnose", "text": "Rexa PRO-S04 流量不足", "expect": "pump-wilo-rexa-pro-s04-low-performance"}
+{"id": "c199", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 运行噪声大", "expect": "pump-wilo-rexa-pro-s04-noise"}
+{"id": "c200", "kind": "diagnose", "text": "威乐 Rexa PRO-S04 噪音大", "expect": "pump-wilo-rexa-pro-s04-noise"}
+{"id": "c201", "kind": "diagnose", "text": "Wilo-Rexa PRO-S04 密封室监控报警", "expect": "pump-wilo-rexa-pro-s04-seal-chamber"}
+{"id": "c202", "kind": "diagnose", "text": "Rexa PRO-S04 密封室监控设备关闭水泵", "expect": "pump-wilo-rexa-pro-s04-seal-chamber"}
