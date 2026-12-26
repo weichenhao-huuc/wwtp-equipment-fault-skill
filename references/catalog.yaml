@@ -792,11 +792,33 @@ categories:
               - plate-filter-jinkaidi-plate-unhook
       - id: decanter
         name: 离心脱水机（卧螺沉降离心机）
-        status: planned
+        status: active
         aka: [离心脱水机, 卧螺离心机, 卧螺, 差速器]
         typical_locations: [污泥脱水机房]
         traits: [卧式圆筒转鼓高速旋转, 有差速器和主副电机, 振动和噪音明显]
         excludes: [带式/板框压滤机]
+        lines:
+          - id: decanter-zhikai
+            brand: 成都智楷分离科技有限公司（智楷分离）
+            series: 卧螺离心机（两相/三相操作指南通用）
+            models: [具体型号按铭牌/合同/随机资料（官网操作指南未列型号表；官网产品页另列 LW/LWS 等型号仅作背景）]
+            status: active
+            manual: decanter-zhikai
+            aliases: [智楷, 智楷分离, 智楷离心机, 智楷卧螺离心机, 智楷离心脱水机, 成都智楷, 成都智楷离心机, 智楷卧螺]
+            note: 主源为成都智楷分离科技有限公司官网在线《卧螺离心机操作指南》（https://www.zkseparation.com/manual/decanter/op.html ，不是正式 PDF，无文档号/版本号/发布日期；只以 op.html 为主源，不拼安装/维护页）。页面未列具体型号/型号表/性能表，官网产品页的 LW/LWS 等型号仅作背景不写入手册覆盖；具体型号/转鼓直径/转速/功率/电压/材质按铭牌/合同/随机资料；不并入叠螺脱水机、带式/板框压滤机、碟式/管式离心机或其他厂家卧螺离心机。故障表“故障分析及排除”25 个物理行 F-r1–F-r25（原表无行号，按表格顺序编）覆盖 12 个故障现象；每个物理行建 1 条条目、原因格内 1)2)3) 并列项拆为独立 cause，共 12 条 / 92 原因；处理表中部分行合并故 fix 用原行对应项或整行照录；原文 `磨擦`、`佛`、`值值`、`重零部件` 等错字照录。安全门用 CJJ 60-2011 3.2.5，note 关联手册注意事项（专职人员、启动前检查进出料阀门/接斗/螺栓、未达设定转速严禁供料、停机前先停进料、进料停机后必须清洗）。3 篇期刊案例为跨品牌弱旁证（卢沟桥 2006 挂振动 c3 与主轴承温度 c1/c2；绍兴 2014 挂振动 c4/c10 与异响 c5；绍兴 2020 挂振动 c4/c8），共 7 次引用，均不计型号级覆盖、不套数值；其余原因零案例，无智楷同品牌/同型号具体厂公开案例。
+            entries:
+              - decanter-zhikai-unable-start
+              - decanter-zhikai-vibration
+              - decanter-zhikai-noise
+              - decanter-zhikai-main-bearing-temp
+              - decanter-zhikai-diff-temp
+              - decanter-zhikai-diff-speed-fluctuation
+              - decanter-zhikai-shutdown
+              - decanter-zhikai-no-discharge
+              - decanter-zhikai-cake-wet
+              - decanter-zhikai-clarified-solids
+              - decanter-zhikai-overload-no-discharge
+              - decanter-zhikai-main-motor-overcurrent
       - id: screw-press
         name: 叠螺脱水机
         status: active

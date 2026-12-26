@@ -1,0 +1,86 @@
+id: decanter-zhikai-overload-no-discharge
+equipment: 卧螺离心机
+applies_to:
+  brand: 成都智楷分离科技有限公司（智楷分离）
+  series: 卧螺离心机（两相/三相操作指南通用）
+  models:
+  - 具体型号按铭牌/合同/随机资料（官网操作指南未列型号表；官网产品页另列 LW/LWS 等型号仅作背景）
+title: 智楷卧螺离心机负荷大但不排料（排料口/外壳与转鼓间/进料管与螺旋锥形套堵塞）
+phenomenon:
+- 智楷卧螺离心机负荷大不排料
+- 智楷卧螺离心机扭矩高不出泥
+- 智楷离心脱水机负荷高不排料
+- 卧螺离心机负荷大不排料
+- 卧螺离心机扭矩高不出料
+- 离心脱水机电流高但不出泥
+- 污泥离心机堵住不排料
+- 卧螺离心机负荷高排料不畅
+triage:
+- id: q1
+  ask: 转鼓排料口是否阻塞？
+  why: 对应手册 F 表（F-r23）中“负荷大，但不排料”原因分支
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q2
+- id: q2
+  ask: 外壳与转鼓之间是否有物料堆积？
+  why: 对应手册 F 表（F-r23）中“负荷大，但不排料”原因分支
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q3
+- id: q3
+  ask: 进料管与螺旋锥形套之间是否有积料堵塞？
+  why: 对应手册 F 表（F-r23）中“负荷大，但不排料”原因分支
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，以上都不是
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+causes:
+- id: c1
+  cause: 转鼓排料口阻塞
+  prior: high
+  confirm: 转鼓排料口是否阻塞
+  fix: 停机检查并排除堵塞现象
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r23
+    quote: 转鼓排料口阻塞
+- id: c2
+  cause: 外壳与转鼓间有料堆积
+  prior: medium
+  confirm: 外壳与转鼓之间是否有物料堆积
+  fix: 打开机罩检查
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r23
+    quote: 外壳与转鼓间有料堆积
+- id: c3
+  cause: 进料管与螺旋锥形套间有积料堵塞。
+  prior: medium
+  confirm: 进料管与螺旋锥形套之间是否有积料堵塞
+  fix: 抽出进料管，除残料。
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r23
+    quote: 进料管与螺旋锥形套间有积料堵塞。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；启动前检查进出料管路阀门、出渣接斗和连接螺栓，未达到设定转速前严禁供料、停机前必须先停进料、进料停机后必须清洗（智楷《卧螺离心机操作指南》注意事项）；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。

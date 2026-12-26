@@ -1,0 +1,249 @@
+id: decanter-zhikai-clarified-solids
+equipment: 卧螺离心机
+applies_to:
+  brand: 成都智楷分离科技有限公司（智楷分离）
+  series: 卧螺离心机（两相/三相操作指南通用）
+  models:
+  - 具体型号按铭牌/合同/随机资料（官网操作指南未列型号表；官网产品页另列 LW/LWS 等型号仅作背景）
+title: 智楷卧螺离心机清液中含固量高（含固率/流量/物料性质变化/分离因数不够/液层浅/转速下降/差速过大/副电机控制失灵）
+phenomenon:
+- 智楷卧螺离心机清液含固高
+- 智楷卧螺离心机出水跑泥
+- 智楷离心脱水机清液浑浊
+- 卧螺离心机清液含固量高
+- 卧螺离心机出水跑泥
+- 卧螺离心机滤液浑浊
+- 离心脱水机清液带泥
+- 污泥离心机上清液浑浊
+triage:
+- id: q1
+  ask: 先分方向：现场主要是进料/工艺参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因分析类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 进料/工艺参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q6
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q11
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 进离心机物料含固率是否增大？
+  why: 工艺类原因：对应手册 F 表（F-r20）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q3
+- id: q3
+  ask: 进离心机流量是否加大？
+  why: 工艺类原因：对应手册 F 表（F-r20）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q4
+- id: q4
+  ask: 物料性质是否发生变化？
+  why: 工艺类原因：对应手册 F 表（F-r20）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 物料是否难以分离？
+  why: 工艺类原因：对应手册 F 表（F-r20）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+- id: q6
+  ask: 分离因数是否不够？
+  why: 机械类原因：对应手册 F 表（F-r21）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 进料量是否太大？
+  why: 机械类原因：对应手册 F 表（F-r21）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 液层深度是否太浅？
+  why: 机械类原因：对应手册 F 表（F-r21）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 主机转速是否下降？
+  why: 机械类原因：对应手册 F 表（F-r21）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 差转速是否过大？
+  why: 机械类原因：对应手册 F 表（F-r21）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+- id: q11
+  ask: 副电机控制是否失灵、差转速是否过大？
+  why: 电气类原因：对应手册 F 表（F-r22）中“清液中含固量高”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+causes:
+- id: c1
+  cause: 进离心机物料的含固率增大
+  prior: high
+  confirm: 进离心机物料含固率是否增大
+  fix: 减少进料量
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r20
+    quote: 进离心机物料的含固率增大
+- id: c2
+  cause: 进离心机流量加大了
+  prior: medium
+  confirm: 进离心机流量是否加大
+  fix: 降低进离心机的流量
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r20
+    quote: 进离心机流量加大了
+- id: c3
+  cause: 物料性质发生了变化
+  prior: medium
+  confirm: 物料性质是否发生变化
+  fix: a.调整物料处理工艺；b.重新调整机器的设定值
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r20
+    quote: 物料性质发生了变化
+- id: c4
+  cause: 物料难以分离
+  prior: medium
+  confirm: 物料是否难以分离
+  fix: 改进工艺
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r20
+    quote: 物料难以分离
+- id: c5
+  cause: 分离因数不够
+  prior: high
+  confirm: 分离因数是否不够
+  fix: 提高转鼓转速
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r21
+    quote: 分离因数不够
+- id: c6
+  cause: 进料量太大
+  prior: medium
+  confirm: 进料量是否太大
+  fix: 减少进料量
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r21
+    quote: 进料量太大
+- id: c7
+  cause: 液层深度太浅
+  prior: medium
+  confirm: 液层深度是否太浅
+  fix: 调液层深度
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r21
+    quote: 液层深度太浅
+- id: c8
+  cause: 主机的转速下降了
+  prior: medium
+  confirm: 主机转速是否下降
+  fix: 检查皮带的张紧力及主电机
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r21
+    quote: 主机的转速下降了
+- id: c9
+  cause: 差转速过大
+  prior: medium
+  confirm: 差转速是否过大
+  fix: 调整差转速到适当值
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r21
+    quote: 差转速过大
+- id: c10
+  cause: 副电机控制失灵，差转速过大
+  prior: high
+  confirm: 副电机控制是否失灵、差转速是否过大
+  fix: a.调整差速到适量；b.检查、排除副电机控制故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r22
+    quote: 副电机控制失灵，差转速过大
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；启动前检查进出料管路阀门、出渣接斗和连接螺栓，未达到设定转速前严禁供料、停机前必须先停进料、进料停机后必须清洗（智楷《卧螺离心机操作指南》注意事项）；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。

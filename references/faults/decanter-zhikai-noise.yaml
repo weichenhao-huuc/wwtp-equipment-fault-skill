@@ -1,0 +1,299 @@
+id: decanter-zhikai-noise
+equipment: 卧螺离心机
+applies_to:
+  brand: 成都智楷分离科技有限公司（智楷分离）
+  series: 卧螺离心机（两相/三相操作指南通用）
+  models:
+  - 具体型号按铭牌/合同/随机资料（官网操作指南未列型号表；官网产品页另列 LW/LWS 等型号仅作背景）
+title: 智楷卧螺离心机有异常噪音（物料流速/固形物/动平衡/轴承/油品/排出口/电机）
+phenomenon:
+- 智楷卧螺离心机有异常噪音
+- 智楷卧螺离心机异响
+- 智楷离心脱水机声音异常
+- 卧螺离心机异响
+- 卧螺离心机噪音大
+- 离心脱水机有异常响声
+- 污泥离心机声音不正常
+- 卧螺离心机运转有杂音
+triage:
+- id: q1
+  ask: 先分方向：现场主要是进料/工艺参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因分析类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 进料/工艺参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q4
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q11
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 物料流速是否过大？
+  why: 工艺类原因：对应手册 F 表（F-r5）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q3
+- id: q3
+  ask: 物料中无定形固形物是否过多？
+  why: 工艺类原因：对应手册 F 表（F-r5）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+- id: q4
+  ask: 转子动平衡是否破坏（堵塞、磨损、变形）？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 主机转速是否过高？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 运行扭矩是否过大？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 转鼓或螺旋上的轴承是否损坏？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 润滑油温度、油量是否异常，油中是否有金属粉末或异物混入？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 排出口是否敞开？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 出渣口是否不畅通？
+  why: 机械类原因：对应手册 F 表（F-r6）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+- id: q11
+  ask: 主电机轴承或风扇是否损坏？
+  why: 电气类原因：对应手册 F 表（F-r7）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，不是这个原因
+    then: q12
+- id: q12
+  ask: 主电机转子是否磨擦？
+  why: 电气类原因：对应手册 F 表（F-r7）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，不是这个原因
+    then: q13
+- id: q13
+  ask: 供电电压是否过高、频率是否不稳？
+  why: 电气类原因：对应手册 F 表（F-r7）中“有异常噪音”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c12
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+causes:
+- id: c1
+  cause: 物料流速过大
+  prior: high
+  confirm: 物料流速是否过大
+  fix: 减小流量
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r5
+    quote: 物料流速过大
+- id: c2
+  cause: 物料中无定形固形物多
+  prior: medium
+  confirm: 物料中无定形固形物是否过多
+  fix: 预去除无定形固形物
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r5
+    quote: 物料中无定形固形物多
+- id: c3
+  cause: 动平衡破坏 (堵塞、磨损、变形)
+  prior: high
+  confirm: 转子动平衡是否破坏（堵塞、磨损、变形）
+  fix: 检修相关部件
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 动平衡破坏 (堵塞、磨损、变形)
+- id: c4
+  cause: 主机转速过高
+  prior: medium
+  confirm: 主机转速是否过高
+  fix: 降低转速至适量
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 主机转速过高
+- id: c5
+  cause: 扭矩过大
+  prior: medium
+  confirm: 运行扭矩是否过大
+  fix: 调低扭矩至适量
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 扭矩过大
+  - type: case
+    case_id: shaoxing-centrifuge-retrofit-2014
+    title: 绍兴污水处理厂离心机系统存在的问题及解决对策
+    author: 蔡芝斌
+    year: 2014
+    venue: 《中国给水排水》2014年第8期92-95页
+    note: 绍兴污水处理厂离心机系统（原文未写品牌/型号，正文提及液压马达，与智楷双电机结构不同，非智楷型号级）：只作离心机振动大及轴承/杂物/地脚螺栓原因的跨品牌弱旁证，不套用其液压马达漏油或转速/配件规格，不覆盖其他原因。
+    quote: 二是有浮渣等大块杂物进入机内,缠绕在螺旋上,造成转动失衡
+- id: c6
+  cause: 转鼓或螺旋上的轴承损坏
+  prior: medium
+  confirm: 转鼓或螺旋上的轴承是否损坏
+  fix: 更换损坏轴承
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 转鼓或螺旋上的轴承损坏
+- id: c7
+  cause: 润滑油温度，油量是否正常，油中是否有金属粉末佛、或异物混入
+  prior: medium
+  confirm: 润滑油温度、油量是否异常，油中是否有金属粉末或异物混入
+  fix: 检查更换
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 润滑油温度，油量是否正常，油中是否有金属粉末佛、或异物混入
+- id: c8
+  cause: 排出口敞开
+  prior: medium
+  confirm: 排出口是否敞开
+  fix: 将排出口用管道连接
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 排出口敞开
+- id: c9
+  cause: 出渣口不畅通
+  prior: medium
+  confirm: 出渣口是否不畅通
+  fix: 保证出渣口畅通
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r6
+    quote: 出渣口不畅通
+- id: c10
+  cause: 主电机轴承或风扇损坏
+  prior: high
+  confirm: 主电机轴承或风扇是否损坏
+  fix: 更换轴承或风扇
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r7
+    quote: 主电机轴承或风扇损坏
+- id: c11
+  cause: 主电机转子磨擦
+  prior: medium
+  confirm: 主电机转子是否磨擦
+  fix: 检修主电机转子、定子
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r7
+    quote: 主电机转子磨擦
+- id: c12
+  cause: 供电电压过高，频率不稳
+  prior: low
+  confirm: 供电电压是否过高、频率是否不稳
+  fix: 与供电部门联系
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r7
+    quote: 供电电压过高，频率不稳
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；启动前检查进出料管路阀门、出渣接斗和连接螺栓，未达到设定转速前严禁供料、停机前必须先停进料、进料停机后必须清洗（智楷《卧螺离心机操作指南》注意事项）；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。

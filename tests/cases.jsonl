@@ -1,91 +1,91 @@
-{"id":"c01","kind":"diagnose","text":"Sulzer J7 潜水泵启动不了，合上开关一点动静都没有","expect":"pump-sulzer-j-no-start"}
-{"id":"c02","kind":"ambiguous","text":"潜水泵合闸后不转，也没有任何声音","expect":null,"note":"未给品牌，Sulzer 与 DESMI 都有不转条目且同分，应先确认品牌/型号"}
-{"id":"c03","kind":"diagnose","text":"J4 潜水泵启动后立即停止，热保护动作","expect":"pump-sulzer-j-trip"}
-{"id":"c04","kind":"ambiguous","text":"泵一启动就停，电机保护器动作","expect":null,"note":"未给品牌，Sulzer 与 DESMI 都有启动即停条目且同分，应先确认品牌/型号"}
-{"id":"c05","kind":"ambiguous","text":"潜水泵出水量很少，扬程不够","expect":null,"note":"未给品牌，两个品牌都有流量偏低条目且同分，应先确认品牌/型号"}
-{"id":"c06","kind":"ambiguous","text":"泵流量不足，抽不上水","expect":null,"note":"未给品牌，两个品牌都有流量不足条目且同分，应先确认品牌/型号"}
-{"id":"c07","kind":"diagnose","text":"Sulzer JS7 运行时噪音大，振动得厉害","expect":"pump-sulzer-j-noise"}
-{"id":"c08","kind":"ambiguous","text":"潜水泵有异响，泵体抖动","expect":null,"note":"未给品牌，两个品牌都有噪音振动条目且同分，应先确认品牌/型号"}
-{"id":"c09","kind":"diagnose","text":"J7 泵按了启动没动静，也不转","expect":"pump-sulzer-j-no-start"}
-{"id":"c10","kind":"out_of_scope","text":"出水水质有点浑，总磷感觉偏高","expect":null,"note":"工艺异常，不在设备故障库范围"}
-{"id":"c11","kind":"out_of_scope","text":"污泥脱水机压不出泥了","expect":null,"note":"设备尚未收录，应答未收录"}
-{"id":"c12","kind":"out_of_scope","text":"格栅前后水位差变大，齿耙倾斜","expect":null,"note":"格栅已收录 4 条（过载停机/链条跑偏/卸渣不净/异响振动），该描述不在厂商故障表四条内，应答未命中/继续追问"}
-{"id":"c13","kind":"vague","text":"泵坏了","expect":null,"note":"信息不足，应先追问设备型号与具体现象"}
-{"id":"c14","kind":"diagnose","text":"DESMI XP 潜污泵合闸后不转，控制面板显示保护装置已断开","expect":"pump-desmi-xp-no-start"}
-{"id":"c15","kind":"diagnose","text":"代斯米 XP 泵启动后立即停止，热保护跳了","expect":"pump-desmi-xp-trip"}
-{"id":"c16","kind":"diagnose","text":"DESMI XP 流量不足，抽不上水","expect":"pump-desmi-xp-low-flow"}
-{"id":"c17","kind":"diagnose","text":"代斯米 XP 潜污泵振动大，有异响","expect":"pump-desmi-xp-noise"}
-{"id":"c18","kind":"diagnose","text":"DESMI XP 油室放出来的油乳化发白了","expect":"pump-desmi-xp-oil-seal"}
-{"id":"c19","kind":"ambiguous","text":"潜污泵不转","expect":null,"note":"未给品牌，两个品牌都有不转条目，应先确认型号"}
-{"id":"c20","kind":"diagnose","text":"连成 WQX 切割泵不出水","expect":"pump-liancheng-wqx-low-flow"}
-{"id":"c21","kind":"diagnose","text":"南京兰江泵业 回转式格栅清污机过载报警、停机","expect":"screen-lanjiang-overload"}
-{"id":"c22","kind":"diagnose","text":"南京兰江 回转式格栅清污机链条跑偏、单边磨损","expect":"screen-lanjiang-chain-deviation"}
-{"id":"c23","kind":"diagnose","text":"兰江回转式格栅清污机卸渣不净，杂物粘连耙齿","expect":"screen-lanjiang-poor-discharge"}
-{"id":"c24","kind":"diagnose","text":"兰江回转式格栅清污机运行异响、振动大","expect":"screen-lanjiang-noise"}
-{"id":"c25","kind":"diagnose","text":"格栅机过载报警停机，链条上缠着纤维","expect":"screen-lanjiang-overload","note":"未给品牌，库里只有兰江这一条回转式格栅系列，lookup 会提示先核对铭牌"}
-{"id":"c26","kind":"diagnose","text":"回转式格栅除污机有异响，振动大","expect":"screen-lanjiang-noise"}
-{"id":"c27","kind":"diagnose","text":"上海连成 WQX 切割泵不能起动，控制柜没反应","expect":"pump-liancheng-wqx-no-start"}
-{"id":"c28","kind":"diagnose","text":"连成 WQX 潜污泵定子烧坏，绕组烧了","expect":"pump-liancheng-wqx-stator-burn"}
-{"id":"c29","kind":"diagnose","text":"连成 WQX 泵电流过大，电流表读数偏高","expect":"pump-liancheng-wqx-overcurrent"}
-{"id":"c30","kind":"diagnose","text":"格兰富 SL1 潜污泵电机不启动，保险丝熔断","expect":"pump-grundfos-sl-no-start"}
-{"id":"c31","kind":"diagnose","text":"格兰富 SLV 潜污泵运行一会儿就跳闸，电机保护断路器跳了","expect":"pump-grundfos-sl-trip"}
-{"id":"c32","kind":"diagnose","text":"格兰富 SL1 潜污泵热保护动作，热敏开关不久后跳闸","expect":"pump-grundfos-sl-thermal-trip"}
-{"id":"c33","kind":"diagnose","text":"格兰富 SLV 潜污泵出水偏少，流量偏低，低于标准性能","expect":"pump-grundfos-sl-low-performance"}
-{"id":"c34","kind":"diagnose","text":"格兰富 SL1 潜污泵运转但不出水，不泵送液体","expect":"pump-grundfos-sl-no-water"}
-{"id":"c35","kind":"diagnose","text":"格兰富 SLV 潜污泵功耗大，电流偏大","expect":"pump-grundfos-sl-slv-high-power"}
-{"id":"c36","kind":"diagnose","text":"格兰富 SL1 潜污泵噪音大，振动大","expect":"pump-grundfos-sl-noise"}
-{"id":"c37","kind":"diagnose","text":"格兰富 SL1 潜污泵泵堵塞，液体含大颗粒","expect":"pump-grundfos-sl-clog"}
-{"id":"c38","kind":"out_of_scope","text":"KSB Amarex N 潜污泵不能启动","expect":null,"note":"KSB Amarex N 已收录，但表 27 没有单独的“不能启动”现象条目；不硬套其他条目，先追问具体现象"}
-{"id":"c39","kind":"diagnose","text":"KSB Amarex N 潜污泵运行但不出水，不输送液体","expect":"pump-ksb-amarex-no-liquid"}
-{"id":"c40","kind":"diagnose","text":"KSB Amarex N 潜污泵出水量小，输送流量太小","expect":"pump-ksb-amarex-low-flow"}
-{"id":"c41","kind":"diagnose","text":"KSB Amarex N 潜污泵电流消耗过大，电机过载","expect":"pump-ksb-amarex-overcurrent"}
-{"id":"c42","kind":"diagnose","text":"KSB Amarex N 潜污泵扬程偏低，打不高","expect":"pump-ksb-amarex-low-head"}
-{"id":"c43","kind":"diagnose","text":"KSB Amarex N 潜污泵振动大，噪音大","expect":"pump-ksb-amarex-vibration-noise"}
-{"id":"c44","kind":"diagnose","text":"Flygt 3102 潜污泵不能启动，控制柜有报警","expect":"pump-flygt-3102-no-start"}
-{"id":"c45","kind":"diagnose","text":"Flygt 3102 潜污泵液位到了还不停机","expect":"pump-flygt-3102-wont-stop"}
-{"id":"c46","kind":"diagnose","text":"Flygt 3102 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3102-rapid-cycle"}
-{"id":"c47","kind":"diagnose","text":"Flygt 3102 潜污泵电机保护跳闸","expect":"pump-flygt-3102-trip"}
-{"id":"c48","kind":"diagnose","text":"Flygt 3102 潜污泵不出水","expect":"pump-flygt-3102-low-flow"}
-{"id":"c49","kind":"diagnose","text":"Flygt 3127 潜污泵不能启动，控制柜有报警","expect":"pump-flygt-3127-no-start"}
-{"id":"c50","kind":"diagnose","text":"Flygt 3127 潜污泵液位到了还不停机","expect":"pump-flygt-3127-wont-stop"}
-{"id":"c51","kind":"diagnose","text":"Flygt 3127 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3127-rapid-cycle"}
-{"id":"c52","kind":"diagnose","text":"Flygt 3127 潜污泵电机保护跳闸","expect":"pump-flygt-3127-trip"}
-{"id":"c53","kind":"diagnose","text":"Flygt 3127 潜污泵不出水","expect":"pump-flygt-3127-low-flow"}
-{"id":"c54","kind":"diagnose","text":"Flygt 3085 潜污泵不能启动，控制柜有报警","expect":"pump-flygt-3085-no-start"}
-{"id":"c55","kind":"diagnose","text":"Flygt 3085 潜污泵液位到了还不停机","expect":"pump-flygt-3085-wont-stop"}
-{"id":"c56","kind":"diagnose","text":"Flygt 3085 潜污泵频繁启停，刚停又启动","expect":"pump-flygt-3085-rapid-cycle"}
-{"id":"c57","kind":"diagnose","text":"Flygt 3085 潜污泵电机保护跳闸","expect":"pump-flygt-3085-trip"}
-{"id":"c58","kind":"diagnose","text":"Flygt 3085 潜污泵不出水","expect":"pump-flygt-3085-low-flow"}
-{"id":"c59","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机不转，手盘也盘不动","expect":"blower-hdsr-not-turn"}
-{"id":"c60","kind":"diagnose","text":"HDSR 罗茨鼓风机异响振动大","expect":"blower-hdsr-noise"}
-{"id":"c61","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机过热，机壳烫手","expect":"blower-hdsr-overheat"}
-{"id":"c62","kind":"diagnose","text":"HDSR 罗茨鼓风机气流不足，风量小","expect":"blower-hdsr-low-flow"}
-{"id":"c63","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机排气压力突然上升","expect":"blower-hdsr-pressure-surge"}
-{"id":"c64","kind":"diagnose","text":"HDSR 罗茨鼓风机漏油","expect":"blower-hdsr-oil-leak"}
-{"id":"c65","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机电机不转","expect":"blower-hdsr-motor-not-turn"}
-{"id":"c66","kind":"diagnose","text":"HDSR 罗茨鼓风机电机反转","expect":"blower-hdsr-motor-reverse"}
-{"id":"c67","kind":"diagnose","text":"华东风机 HDSR 罗茨鼓风机电机过热","expect":"blower-hdsr-motor-overheat"}
-{"id":"c68","kind":"diagnose","text":"HDSR 罗茨鼓风机电机转速过低","expect":"blower-hdsr-motor-low-speed"}
-{"id":"c69","kind":"diagnose","text":"Flygt 3153 不能启动","expect":"pump-flygt-3153-no-start"}
-{"id":"c70","kind":"diagnose","text":"飞力 3153 液位到了还不停","expect":"pump-flygt-3153-wont-stop"}
-{"id":"c71","kind":"diagnose","text":"Flygt 3153 频繁启停","expect":"pump-flygt-3153-rapid-cycle"}
-{"id":"c72","kind":"diagnose","text":"Flygt 3153 电机保护跳闸","expect":"pump-flygt-3153-trip"}
-{"id":"c73","kind":"diagnose","text":"飞力 3153 不出水","expect":"pump-flygt-3153-low-flow"}
-{"id":"c74","kind":"diagnose","text":"百事德 BKW 罗茨风机不转","expect":"blower-bkw-not-turn"}
-{"id":"c75","kind":"diagnose","text":"百事德 BKW 罗茨风机异响","expect":"blower-bkw-noise"}
-{"id":"c76","kind":"diagnose","text":"BKW 罗茨风机过热","expect":"blower-bkw-overheat"}
-{"id":"c77","kind":"diagnose","text":"百事德 BKW 漏油","expect":"blower-bkw-oil-leak"}
-{"id":"c78","kind":"diagnose","text":"BKW 罗茨风机风量不足","expect":"blower-bkw-low-flow"}
-{"id":"c79","kind":"diagnose","text":"锦工 JGR 罗茨风机不转","expect":"blower-jingong-not-turn"}
-{"id":"c80","kind":"diagnose","text":"锦工罗茨鼓风机异响","expect":"blower-jingong-noise"}
-{"id":"c81","kind":"diagnose","text":"JGR 罗茨风机过热","expect":"blower-jingong-overheat"}
-{"id":"c82","kind":"diagnose","text":"锦工 JGR 风量不足","expect":"blower-jingong-low-flow"}
-{"id":"c83","kind":"diagnose","text":"锦工罗茨风机漏油","expect":"blower-jingong-oil-leak"}
-{"id":"c84","kind":"diagnose","text":"锦工 JGR 电机不转","expect":"blower-jingong-motor-not-turn"}
-{"id":"c85","kind":"diagnose","text":"锦工罗茨鼓风机电机反转","expect":"blower-jingong-motor-reverse"}
-{"id":"c86","kind":"diagnose","text":"JGR 风机电机过热","expect":"blower-jingong-motor-overheat"}
-{"id":"c87","kind":"diagnose","text":"锦工罗茨风机转速过低","expect":"blower-jingong-motor-low-speed"}
-{"id":"c88","kind":"diagnose","text":"锦工 JGR 排气压力突然上升","expect":"blower-jingong-pressure-surge"}
+{"id": "c01", "kind": "diagnose", "text": "Sulzer J7 潜水泵启动不了，合上开关一点动静都没有", "expect": "pump-sulzer-j-no-start"}
+{"id": "c02", "kind": "ambiguous", "text": "潜水泵合闸后不转，也没有任何声音", "expect": null, "note": "未给品牌，Sulzer 与 DESMI 都有不转条目且同分，应先确认品牌/型号"}
+{"id": "c03", "kind": "diagnose", "text": "J4 潜水泵启动后立即停止，热保护动作", "expect": "pump-sulzer-j-trip"}
+{"id": "c04", "kind": "ambiguous", "text": "泵一启动就停，电机保护器动作", "expect": null, "note": "未给品牌，Sulzer 与 DESMI 都有启动即停条目且同分，应先确认品牌/型号"}
+{"id": "c05", "kind": "ambiguous", "text": "潜水泵出水量很少，扬程不够", "expect": null, "note": "未给品牌，两个品牌都有流量偏低条目且同分，应先确认品牌/型号"}
+{"id": "c06", "kind": "ambiguous", "text": "泵流量不足，抽不上水", "expect": null, "note": "未给品牌，两个品牌都有流量不足条目且同分，应先确认品牌/型号"}
+{"id": "c07", "kind": "diagnose", "text": "Sulzer JS7 运行时噪音大，振动得厉害", "expect": "pump-sulzer-j-noise"}
+{"id": "c08", "kind": "ambiguous", "text": "潜水泵有异响，泵体抖动", "expect": null, "note": "未给品牌，两个品牌都有噪音振动条目且同分，应先确认品牌/型号"}
+{"id": "c09", "kind": "diagnose", "text": "J7 泵按了启动没动静，也不转", "expect": "pump-sulzer-j-no-start"}
+{"id": "c10", "kind": "out_of_scope", "text": "出水水质有点浑，总磷感觉偏高", "expect": null, "note": "工艺异常，不在设备故障库范围"}
+{"id": "c11", "kind": "out_of_scope", "text": "污泥脱水机压不出泥了", "expect": null, "note": "设备尚未收录，应答未收录"}
+{"id": "c12", "kind": "out_of_scope", "text": "格栅前后水位差变大，齿耙倾斜", "expect": null, "note": "格栅已收录 4 条（过载停机/链条跑偏/卸渣不净/异响振动），该描述不在厂商故障表四条内，应答未命中/继续追问"}
+{"id": "c13", "kind": "vague", "text": "泵坏了", "expect": null, "note": "信息不足，应先追问设备型号与具体现象"}
+{"id": "c14", "kind": "diagnose", "text": "DESMI XP 潜污泵合闸后不转，控制面板显示保护装置已断开", "expect": "pump-desmi-xp-no-start"}
+{"id": "c15", "kind": "diagnose", "text": "代斯米 XP 泵启动后立即停止，热保护跳了", "expect": "pump-desmi-xp-trip"}
+{"id": "c16", "kind": "diagnose", "text": "DESMI XP 流量不足，抽不上水", "expect": "pump-desmi-xp-low-flow"}
+{"id": "c17", "kind": "diagnose", "text": "代斯米 XP 潜污泵振动大，有异响", "expect": "pump-desmi-xp-noise"}
+{"id": "c18", "kind": "diagnose", "text": "DESMI XP 油室放出来的油乳化发白了", "expect": "pump-desmi-xp-oil-seal"}
+{"id": "c19", "kind": "ambiguous", "text": "潜污泵不转", "expect": null, "note": "未给品牌，两个品牌都有不转条目，应先确认型号"}
+{"id": "c20", "kind": "diagnose", "text": "连成 WQX 切割泵不出水", "expect": "pump-liancheng-wqx-low-flow"}
+{"id": "c21", "kind": "diagnose", "text": "南京兰江泵业 回转式格栅清污机过载报警、停机", "expect": "screen-lanjiang-overload"}
+{"id": "c22", "kind": "diagnose", "text": "南京兰江 回转式格栅清污机链条跑偏、单边磨损", "expect": "screen-lanjiang-chain-deviation"}
+{"id": "c23", "kind": "diagnose", "text": "兰江回转式格栅清污机卸渣不净，杂物粘连耙齿", "expect": "screen-lanjiang-poor-discharge"}
+{"id": "c24", "kind": "diagnose", "text": "兰江回转式格栅清污机运行异响、振动大", "expect": "screen-lanjiang-noise"}
+{"id": "c25", "kind": "diagnose", "text": "格栅机过载报警停机，链条上缠着纤维", "expect": "screen-lanjiang-overload", "note": "未给品牌，库里只有兰江这一条回转式格栅系列，lookup 会提示先核对铭牌"}
+{"id": "c26", "kind": "diagnose", "text": "回转式格栅除污机有异响，振动大", "expect": "screen-lanjiang-noise"}
+{"id": "c27", "kind": "diagnose", "text": "上海连成 WQX 切割泵不能起动，控制柜没反应", "expect": "pump-liancheng-wqx-no-start"}
+{"id": "c28", "kind": "diagnose", "text": "连成 WQX 潜污泵定子烧坏，绕组烧了", "expect": "pump-liancheng-wqx-stator-burn"}
+{"id": "c29", "kind": "diagnose", "text": "连成 WQX 泵电流过大，电流表读数偏高", "expect": "pump-liancheng-wqx-overcurrent"}
+{"id": "c30", "kind": "diagnose", "text": "格兰富 SL1 潜污泵电机不启动，保险丝熔断", "expect": "pump-grundfos-sl-no-start"}
+{"id": "c31", "kind": "diagnose", "text": "格兰富 SLV 潜污泵运行一会儿就跳闸，电机保护断路器跳了", "expect": "pump-grundfos-sl-trip"}
+{"id": "c32", "kind": "diagnose", "text": "格兰富 SL1 潜污泵热保护动作，热敏开关不久后跳闸", "expect": "pump-grundfos-sl-thermal-trip"}
+{"id": "c33", "kind": "diagnose", "text": "格兰富 SLV 潜污泵出水偏少，流量偏低，低于标准性能", "expect": "pump-grundfos-sl-low-performance"}
+{"id": "c34", "kind": "diagnose", "text": "格兰富 SL1 潜污泵运转但不出水，不泵送液体", "expect": "pump-grundfos-sl-no-water"}
+{"id": "c35", "kind": "diagnose", "text": "格兰富 SLV 潜污泵功耗大，电流偏大", "expect": "pump-grundfos-sl-slv-high-power"}
+{"id": "c36", "kind": "diagnose", "text": "格兰富 SL1 潜污泵噪音大，振动大", "expect": "pump-grundfos-sl-noise"}
+{"id": "c37", "kind": "diagnose", "text": "格兰富 SL1 潜污泵泵堵塞，液体含大颗粒", "expect": "pump-grundfos-sl-clog"}
+{"id": "c38", "kind": "out_of_scope", "text": "KSB Amarex N 潜污泵不能启动", "expect": null, "note": "KSB Amarex N 已收录，但表 27 没有单独的“不能启动”现象条目；不硬套其他条目，先追问具体现象"}
+{"id": "c39", "kind": "diagnose", "text": "KSB Amarex N 潜污泵运行但不出水，不输送液体", "expect": "pump-ksb-amarex-no-liquid"}
+{"id": "c40", "kind": "diagnose", "text": "KSB Amarex N 潜污泵出水量小，输送流量太小", "expect": "pump-ksb-amarex-low-flow"}
+{"id": "c41", "kind": "diagnose", "text": "KSB Amarex N 潜污泵电流消耗过大，电机过载", "expect": "pump-ksb-amarex-overcurrent"}
+{"id": "c42", "kind": "diagnose", "text": "KSB Amarex N 潜污泵扬程偏低，打不高", "expect": "pump-ksb-amarex-low-head"}
+{"id": "c43", "kind": "diagnose", "text": "KSB Amarex N 潜污泵振动大，噪音大", "expect": "pump-ksb-amarex-vibration-noise"}
+{"id": "c44", "kind": "diagnose", "text": "Flygt 3102 潜污泵不能启动，控制柜有报警", "expect": "pump-flygt-3102-no-start"}
+{"id": "c45", "kind": "diagnose", "text": "Flygt 3102 潜污泵液位到了还不停机", "expect": "pump-flygt-3102-wont-stop"}
+{"id": "c46", "kind": "diagnose", "text": "Flygt 3102 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3102-rapid-cycle"}
+{"id": "c47", "kind": "diagnose", "text": "Flygt 3102 潜污泵电机保护跳闸", "expect": "pump-flygt-3102-trip"}
+{"id": "c48", "kind": "diagnose", "text": "Flygt 3102 潜污泵不出水", "expect": "pump-flygt-3102-low-flow"}
+{"id": "c49", "kind": "diagnose", "text": "Flygt 3127 潜污泵不能启动，控制柜有报警", "expect": "pump-flygt-3127-no-start"}
+{"id": "c50", "kind": "diagnose", "text": "Flygt 3127 潜污泵液位到了还不停机", "expect": "pump-flygt-3127-wont-stop"}
+{"id": "c51", "kind": "diagnose", "text": "Flygt 3127 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3127-rapid-cycle"}
+{"id": "c52", "kind": "diagnose", "text": "Flygt 3127 潜污泵电机保护跳闸", "expect": "pump-flygt-3127-trip"}
+{"id": "c53", "kind": "diagnose", "text": "Flygt 3127 潜污泵不出水", "expect": "pump-flygt-3127-low-flow"}
+{"id": "c54", "kind": "diagnose", "text": "Flygt 3085 潜污泵不能启动，控制柜有报警", "expect": "pump-flygt-3085-no-start"}
+{"id": "c55", "kind": "diagnose", "text": "Flygt 3085 潜污泵液位到了还不停机", "expect": "pump-flygt-3085-wont-stop"}
+{"id": "c56", "kind": "diagnose", "text": "Flygt 3085 潜污泵频繁启停，刚停又启动", "expect": "pump-flygt-3085-rapid-cycle"}
+{"id": "c57", "kind": "diagnose", "text": "Flygt 3085 潜污泵电机保护跳闸", "expect": "pump-flygt-3085-trip"}
+{"id": "c58", "kind": "diagnose", "text": "Flygt 3085 潜污泵不出水", "expect": "pump-flygt-3085-low-flow"}
+{"id": "c59", "kind": "diagnose", "text": "华东风机 HDSR 罗茨鼓风机不转，手盘也盘不动", "expect": "blower-hdsr-not-turn"}
+{"id": "c60", "kind": "diagnose", "text": "HDSR 罗茨鼓风机异响振动大", "expect": "blower-hdsr-noise"}
+{"id": "c61", "kind": "diagnose", "text": "华东风机 HDSR 罗茨鼓风机过热，机壳烫手", "expect": "blower-hdsr-overheat"}
+{"id": "c62", "kind": "diagnose", "text": "HDSR 罗茨鼓风机气流不足，风量小", "expect": "blower-hdsr-low-flow"}
+{"id": "c63", "kind": "diagnose", "text": "华东风机 HDSR 罗茨鼓风机排气压力突然上升", "expect": "blower-hdsr-pressure-surge"}
+{"id": "c64", "kind": "diagnose", "text": "HDSR 罗茨鼓风机漏油", "expect": "blower-hdsr-oil-leak"}
+{"id": "c65", "kind": "diagnose", "text": "华东风机 HDSR 罗茨鼓风机电机不转", "expect": "blower-hdsr-motor-not-turn"}
+{"id": "c66", "kind": "diagnose", "text": "HDSR 罗茨鼓风机电机反转", "expect": "blower-hdsr-motor-reverse"}
+{"id": "c67", "kind": "diagnose", "text": "华东风机 HDSR 罗茨鼓风机电机过热", "expect": "blower-hdsr-motor-overheat"}
+{"id": "c68", "kind": "diagnose", "text": "HDSR 罗茨鼓风机电机转速过低", "expect": "blower-hdsr-motor-low-speed"}
+{"id": "c69", "kind": "diagnose", "text": "Flygt 3153 不能启动", "expect": "pump-flygt-3153-no-start"}
+{"id": "c70", "kind": "diagnose", "text": "飞力 3153 液位到了还不停", "expect": "pump-flygt-3153-wont-stop"}
+{"id": "c71", "kind": "diagnose", "text": "Flygt 3153 频繁启停", "expect": "pump-flygt-3153-rapid-cycle"}
+{"id": "c72", "kind": "diagnose", "text": "Flygt 3153 电机保护跳闸", "expect": "pump-flygt-3153-trip"}
+{"id": "c73", "kind": "diagnose", "text": "飞力 3153 不出水", "expect": "pump-flygt-3153-low-flow"}
+{"id": "c74", "kind": "diagnose", "text": "百事德 BKW 罗茨风机不转", "expect": "blower-bkw-not-turn"}
+{"id": "c75", "kind": "diagnose", "text": "百事德 BKW 罗茨风机异响", "expect": "blower-bkw-noise"}
+{"id": "c76", "kind": "diagnose", "text": "BKW 罗茨风机过热", "expect": "blower-bkw-overheat"}
+{"id": "c77", "kind": "diagnose", "text": "百事德 BKW 漏油", "expect": "blower-bkw-oil-leak"}
+{"id": "c78", "kind": "diagnose", "text": "BKW 罗茨风机风量不足", "expect": "blower-bkw-low-flow"}
+{"id": "c79", "kind": "diagnose", "text": "锦工 JGR 罗茨风机不转", "expect": "blower-jingong-not-turn"}
+{"id": "c80", "kind": "diagnose", "text": "锦工罗茨鼓风机异响", "expect": "blower-jingong-noise"}
+{"id": "c81", "kind": "diagnose", "text": "JGR 罗茨风机过热", "expect": "blower-jingong-overheat"}
+{"id": "c82", "kind": "diagnose", "text": "锦工 JGR 风量不足", "expect": "blower-jingong-low-flow"}
+{"id": "c83", "kind": "diagnose", "text": "锦工罗茨风机漏油", "expect": "blower-jingong-oil-leak"}
+{"id": "c84", "kind": "diagnose", "text": "锦工 JGR 电机不转", "expect": "blower-jingong-motor-not-turn"}
+{"id": "c85", "kind": "diagnose", "text": "锦工罗茨鼓风机电机反转", "expect": "blower-jingong-motor-reverse"}
+{"id": "c86", "kind": "diagnose", "text": "JGR 风机电机过热", "expect": "blower-jingong-motor-overheat"}
+{"id": "c87", "kind": "diagnose", "text": "锦工罗茨风机转速过低", "expect": "blower-jingong-motor-low-speed"}
+{"id": "c88", "kind": "diagnose", "text": "锦工 JGR 排气压力突然上升", "expect": "blower-jingong-pressure-surge"}
 {"id": "c89", "kind": "diagnose", "text": "丰源罗茨风机风量不足", "expect": "blower-fengyuan-low-flow"}
 {"id": "c90", "kind": "diagnose", "text": "章丘丰源罗茨鼓风机电流大", "expect": "blower-fengyuan-overcurrent"}
 {"id": "c91", "kind": "diagnose", "text": "丰源罗茨风机过热", "expect": "blower-fengyuan-overheat"}
@@ -409,3 +409,15 @@
 {"id": "c409", "kind": "diagnose", "text": "金凯地压滤机主梁弯曲", "expect": "plate-filter-jinkaidi-beam-bend"}
 {"id": "c410", "kind": "diagnose", "text": "金凯地压滤机过滤效果差", "expect": "plate-filter-jinkaidi-poor-filtration"}
 {"id": "c411", "kind": "diagnose", "text": "金凯地压滤机拉板脱钩", "expect": "plate-filter-jinkaidi-plate-unhook"}
+{"id": "c412", "kind": "diagnose", "text": "智楷卧螺离心机无法起动", "expect": "decanter-zhikai-unable-start"}
+{"id": "c413", "kind": "diagnose", "text": "智楷卧螺离心机振动大", "expect": "decanter-zhikai-vibration"}
+{"id": "c414", "kind": "diagnose", "text": "智楷卧螺离心机有异常噪音", "expect": "decanter-zhikai-noise"}
+{"id": "c415", "kind": "diagnose", "text": "智楷卧螺离心机主轴承温度过高", "expect": "decanter-zhikai-main-bearing-temp"}
+{"id": "c416", "kind": "diagnose", "text": "智楷卧螺离心机差速器温度过高", "expect": "decanter-zhikai-diff-temp"}
+{"id": "c417", "kind": "diagnose", "text": "智楷卧螺离心机差转速波动大", "expect": "decanter-zhikai-diff-speed-fluctuation"}
+{"id": "c418", "kind": "diagnose", "text": "智楷卧螺离心机运行中停车", "expect": "decanter-zhikai-shutdown"}
+{"id": "c419", "kind": "diagnose", "text": "智楷卧螺离心机不排料", "expect": "decanter-zhikai-no-discharge"}
+{"id": "c420", "kind": "diagnose", "text": "智楷卧螺离心机排料含水率高", "expect": "decanter-zhikai-cake-wet"}
+{"id": "c421", "kind": "diagnose", "text": "智楷卧螺离心机清液含固高", "expect": "decanter-zhikai-clarified-solids"}
+{"id": "c422", "kind": "diagnose", "text": "智楷卧螺离心机负荷大不排料", "expect": "decanter-zhikai-overload-no-discharge"}
+{"id": "c423", "kind": "diagnose", "text": "智楷卧螺离心机主电机电流大过热", "expect": "decanter-zhikai-main-motor-overcurrent"}

@@ -1,0 +1,204 @@
+id: decanter-zhikai-unable-start
+equipment: 卧螺离心机
+applies_to:
+  brand: 成都智楷分离科技有限公司（智楷分离）
+  series: 卧螺离心机（两相/三相操作指南通用）
+  models:
+  - 具体型号按铭牌/合同/随机资料（官网操作指南未列型号表；官网产品页另列 LW/LWS 等型号仅作背景）
+title: 智楷卧螺离心机无法起动（电源/主电机/控制柜或传动/转鼓受阻/机盖联锁）
+phenomenon:
+- 智楷卧螺离心机无法起动
+- 智楷卧螺离心机启动不了
+- 智楷离心脱水机无法启动
+- 卧螺离心机无法起动
+- 卧螺离心机启动不了
+- 离心脱水机开不起来
+- 卧螺离心机启动后跳停
+- 污泥离心机无法启动
+triage:
+- id: q1
+  ask: 先分方向：现场主要是设备本体机械异常（振动/噪音/温升/泄漏等）、电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因分析类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q2
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q6
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 检查传动皮带是否松弛/损坏、主轴承是否损坏（传动部分）？
+  why: 机械类原因：对应手册 F 表（F-r1）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q3
+- id: q3
+  ask: 盘车检查转鼓是否变形、有无异物卡住，核对运输中轴承保护螺钉是否已松开取走？
+  why: 机械类原因：对应手册 F 表（F-r1）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q4
+- id: q4
+  ask: 检查机盖是否未盖好、装配确认插片是否未正确插入？
+  why: 机械类原因：对应手册 F 表（F-r1）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 盘车检查转鼓内存留物是否过多、螺旋是否受阻？
+  why: 机械类原因：对应手册 F 表（F-r1）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+- id: q6
+  ask: 测供电电源：是否无电源供给或供电电压过低？
+  why: 电气类原因：对应手册 F 表（F-r2）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 检查主电机是否故障（绕组/轴承/接线等）？
+  why: 电气类原因：对应手册 F 表（F-r2）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 查看控制柜是否有警报或故障？
+  why: 电气类原因：对应手册 F 表（F-r2）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 检查连接线路是否氧化、脱落，主电机接线是否正确？
+  why: 电气类原因：对应手册 F 表（F-r2）中“离心机无法起动”
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象列出的原因均未对上；请按智楷操作指南检查，必要时联系智楷分离售后。
+causes:
+- id: c1
+  cause: 传动部分故障：a. 皮带损坏;b. 主轴承损坏
+  prior: high
+  confirm: 检查传动皮带是否松弛/损坏、主轴承是否损坏（传动部分）
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r1
+    quote: 传动部分故障：a. 皮带损坏;b. 主轴承损坏
+- id: c2
+  cause: 转鼓受阻:a.转鼓变形;b.有异物卡住;c.运输中轴承保护螺钉未松开取走
+  prior: medium
+  confirm: 盘车检查转鼓是否变形、有无异物卡住，核对运输中轴承保护螺钉是否已松开取走
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r1
+    quote: 转鼓受阻:a.转鼓变形;b.有异物卡住;c.运输中轴承保护螺钉未松开取走
+- id: c3
+  cause: 机盖未盖好；装配确认插片未正确插入
+  prior: medium
+  confirm: 检查机盖是否未盖好、装配确认插片是否未正确插入
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r1
+    quote: 机盖未盖好；装配确认插片未正确插入
+- id: c4
+  cause: 转鼓内存留物过多，螺旋受阻
+  prior: medium
+  confirm: 盘车检查转鼓内存留物是否过多、螺旋是否受阻
+  fix: 加清水冲洗并配合手动盘车。
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r1
+    quote: 转鼓内存留物过多，螺旋受阻
+- id: c5
+  cause: 无电源供给，供电电压过低
+  prior: high
+  confirm: 测供电电源：是否无电源供给或供电电压过低
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r2
+    quote: 无电源供给，供电电压过低
+- id: c6
+  cause: 主电机故障
+  prior: medium
+  confirm: 检查主电机是否故障（绕组/轴承/接线等）
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r2
+    quote: 主电机故障
+- id: c7
+  cause: 控制柜中的警报及故障
+  prior: medium
+  confirm: 查看控制柜是否有警报或故障
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r2
+    quote: 控制柜中的警报及故障
+- id: c8
+  cause: 连接线路氧化，脱落 主电机接线不正确
+  prior: medium
+  confirm: 检查连接线路是否氧化、脱落，主电机接线是否正确
+  fix: 针对性排除故障
+  sources:
+  - type: manual
+    doc: decanter-zhikai
+    section: F-r2
+    quote: 连接线路氧化，脱落 主电机接线不正确
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；启动前检查进出料管路阀门、出渣接斗和连接螺栓，未达到设定转速前严禁供料、停机前必须先停进料、进料停机后必须清洗（智楷《卧螺离心机操作指南》注意事项）；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。

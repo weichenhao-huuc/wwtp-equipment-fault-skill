@@ -1641,3 +1641,162 @@
 {"id": "t1639", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "b"}, "expect": "conclude:c2"}
 {"id": "t1640", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "c"}, "expect": "conclude:c3"}
 {"id": "t1641", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "d"}, "expect": "other"}
+{"id": "t1642", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1643", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1644", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1645", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1646", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1647", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "c", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1648", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "c", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1649", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "c", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1650", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "c", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c8"}
+{"id": "t1651", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "c", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t1652", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1653", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1654", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1655", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1656", "fault": "decanter-zhikai-unable-start", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1657", "fault": "decanter-zhikai-vibration", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1658", "fault": "decanter-zhikai-vibration", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1659", "fault": "decanter-zhikai-vibration", "answers": {"q1": "a", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1660", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1661", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1662", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1663", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1664", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1665", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c8"}
+{"id": "t1666", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c9"}
+{"id": "t1667", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c10"}
+{"id": "t1668", "fault": "decanter-zhikai-vibration", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b"}, "expect": "other"}
+{"id": "t1669", "fault": "decanter-zhikai-vibration", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1670", "fault": "decanter-zhikai-vibration", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1671", "fault": "decanter-zhikai-vibration", "answers": {"q1": "d", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1672", "fault": "decanter-zhikai-noise", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1673", "fault": "decanter-zhikai-noise", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1674", "fault": "decanter-zhikai-noise", "answers": {"q1": "a", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1675", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1676", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1677", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1678", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1679", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1680", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c8"}
+{"id": "t1681", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c9"}
+{"id": "t1682", "fault": "decanter-zhikai-noise", "answers": {"q1": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b"}, "expect": "other"}
+{"id": "t1683", "fault": "decanter-zhikai-noise", "answers": {"q1": "c", "q11": "a"}, "expect": "conclude:c10"}
+{"id": "t1684", "fault": "decanter-zhikai-noise", "answers": {"q1": "c", "q11": "b", "q12": "a"}, "expect": "conclude:c11"}
+{"id": "t1685", "fault": "decanter-zhikai-noise", "answers": {"q1": "c", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c12"}
+{"id": "t1686", "fault": "decanter-zhikai-noise", "answers": {"q1": "c", "q11": "b", "q12": "b", "q13": "b"}, "expect": "other"}
+{"id": "t1687", "fault": "decanter-zhikai-noise", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1688", "fault": "decanter-zhikai-noise", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1689", "fault": "decanter-zhikai-noise", "answers": {"q1": "d", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1690", "fault": "decanter-zhikai-main-bearing-temp", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1691", "fault": "decanter-zhikai-main-bearing-temp", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1692", "fault": "decanter-zhikai-main-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1693", "fault": "decanter-zhikai-main-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1694", "fault": "decanter-zhikai-main-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1695", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1696", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "a", "q2": "b"}, "expect": "other"}
+{"id": "t1697", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1698", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1699", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1700", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1701", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1702", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1703", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1704", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1705", "fault": "decanter-zhikai-diff-temp", "answers": {"q1": "d", "q2": "b"}, "expect": "other"}
+{"id": "t1706", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1707", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1708", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "a", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1709", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1710", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1711", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1712", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1713", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1714", "fault": "decanter-zhikai-diff-speed-fluctuation", "answers": {"q1": "d", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1715", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1716", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1717", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1718", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1719", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1720", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1721", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1722", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "c", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1723", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "c", "q8": "b", "q9": "a"}, "expect": "conclude:c8"}
+{"id": "t1724", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "c", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c9"}
+{"id": "t1725", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "c", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c10"}
+{"id": "t1726", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "c", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c11"}
+{"id": "t1727", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "c", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b"}, "expect": "other"}
+{"id": "t1728", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1729", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1730", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1731", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1732", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1733", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1734", "fault": "decanter-zhikai-shutdown", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1735", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1736", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1737", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1738", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1739", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1740", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "c", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1741", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "c", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1742", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "c", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1743", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "c", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1744", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1745", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1746", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1747", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1748", "fault": "decanter-zhikai-no-discharge", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1749", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1750", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1751", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1752", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1753", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1754", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1755", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1756", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1757", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c8"}
+{"id": "t1758", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t1759", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "c", "q10": "a"}, "expect": "conclude:c9"}
+{"id": "t1760", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "c", "q10": "b", "q11": "a"}, "expect": "conclude:c10"}
+{"id": "t1761", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "c", "q10": "b", "q11": "b"}, "expect": "other"}
+{"id": "t1762", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1763", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1764", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1765", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1766", "fault": "decanter-zhikai-cake-wet", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1767", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1768", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1769", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1770", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1771", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1772", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1773", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1774", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c7"}
+{"id": "t1775", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c8"}
+{"id": "t1776", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c9"}
+{"id": "t1777", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b"}, "expect": "other"}
+{"id": "t1778", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "c", "q11": "a"}, "expect": "conclude:c10"}
+{"id": "t1779", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "c", "q11": "b"}, "expect": "other"}
+{"id": "t1780", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1781", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1782", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1783", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1784", "fault": "decanter-zhikai-clarified-solids", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1785", "fault": "decanter-zhikai-overload-no-discharge", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1786", "fault": "decanter-zhikai-overload-no-discharge", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1787", "fault": "decanter-zhikai-overload-no-discharge", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1788", "fault": "decanter-zhikai-overload-no-discharge", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1789", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1790", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1791", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1792", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1793", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "c", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t1794", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "c", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t1795", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "c", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c6"}
+{"id": "t1796", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "c", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1797", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1798", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1799", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t1800", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
