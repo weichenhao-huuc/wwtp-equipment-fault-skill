@@ -126,6 +126,22 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第3行（8-r3）；第37页同行 Remedy
     quote: The pressure is too high.
+  - type: case
+    case_id: "terneuzen-wwtp-pcp-backpressure"
+    title: "Long-life Bredel hose pumps for thickened sludge help to make waste less wasteful"
+    author: "无个人署名；Watson-Marlow Fluid Technology Solutions（WMFTS）"
+    year: "未标注（页面未给发布日期）"
+    venue: "Watson-Marlow Fluid Technology Solutions 官网·Case Study（厂商客户案例，带宣传性质）"
+    note: "荷兰 Scheldestromen 水务局 Terneuzen 污水处理厂螺杆泵（未写品牌/型号，非 NETZSCH NEMO NM BY）：砂粒 + 100 mm 压水管长距离/弯头高背压，定子、转子平均寿命约 2.5 个月，输送能力持续下降，后改用 Bredel 软管泵。只作“排出压力过高→定子寿命短”的跨品牌 L2 旁证，不套用 2.5 个月、3～4 次/年、42% 等数值，不把改用软管泵当作 NM BY 处置。"
+    quote: "This, in combination with a dry matter content between 6% and 8% (sludge and sand), ensured that the pump had a high back pressure. This caused the pump to wear out quickly."
+  - type: case
+    case_id: "qiantang-wwtp-screw-pump-pressure-2011"
+    title: "单螺杆泵输送脱水污泥的应用探讨"
+    author: "蔡芝斌，李再澄，杨平昌，杨玲（绍兴水处理发展有限公司；杭州兴龙泵业有限公司）"
+    year: 2011
+    venue: "《给水排水》2011 年第 37 卷第 1 期，93–96 页（维普题录；上海图书馆《全国报刊索引》检索片段）"
+    note: "萧山钱塘污水处理厂 XGN85B06 单螺杆泵（未写品牌，非 NETZSCH NEMO NM BY）：运行初期管路布置不合理，出口压力最高 4.3 MPa、超过六级泵额定 3.6 MPa，改管路后降至 2～2.2 MPa；检索片段后文截断，未报告定/转子磨损量或寿命结果。只作“出口压力过高→降压处置”的跨品牌 L2 弱旁证，不套用 4.3/3.6/2～2.2 MPa 等数值。"
+    quote: "运行初期由于管道设置不够合理，泵的出口压力最高曾达到 4.3 MPa（超过六级泵额定压力 3.6 MPa），经过改进（将大曲率半径弯管取代钢编织软管，减少变径等）出口压力降到 2～2.2 MPa"
 - id: c2
   cause: The temperature of the liquid medium is too high, the stator is too ductile.
   prior: high
@@ -186,6 +202,22 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第15行（8-r15）；第37页同行 Remedy
     quote: The pump is running dry.
+  - type: case
+    case_id: "fotang-wwtp-sludge-pump-dry-run-2020"
+    title: "污水处理厂干污泥输送的几点改进"
+    author: "方伟强，虞炜安，徐步进，樊俊（义乌市水处理有限责任公司佛堂污水处理厂）"
+    year: 2020
+    venue: "《资源节约与环保》2020 年第 9 期，113+115 页（全文转载于淮安市三畅仪表有限公司官网）"
+    note: "义乌佛堂污水处理厂干污泥单螺杆泵（未写品牌/型号，非 NETZSCH NEMO NM BY）：离心机排泥波动、泥斗架桥致泵腔缺泥干摩擦，定子超温保护效果不佳，报警时定子磨损已同步产生；改造泥斗并加装雷达料位 PLC 联锁变频后避免干摩擦。只作“干运转→定子过度磨损”的跨品牌 L2 旁证，不套用 8 m³/h、22 kW、20 bar 等数值或改造方案。"
+    quote: "离心机产泥量小于干泥泵输送量的情况下，螺杆泵螺旋槽内因缺少污泥而致使螺杆泵定转子间未填满污泥，引起定转子的干摩擦。虽然在定子上有超温传感器进行干运行保护，这种保护方式效果不佳，往往在发生报警后，定子的磨损也已经同步产生。"
+  - type: case
+    case_id: "wusong-wwtp-screw-pump-1998"
+    title: "螺杆泵在吴淞污水厂污泥处理中的应用"
+    author: "陈学聚"
+    year: 1998
+    venue: "《中国市政工程》1998 年第 4 期，46 页（维普题录；上海图书馆《全国报刊索引》全文片段）"
+    note: "上海吴淞污水厂湿污泥输送螺杆泵（未写品牌/型号，非 NETZSCH NEMO NM BY）：原文指出螺杆泵空转时橡胶定子因干摩擦瞬间高温烧坏，厂内无断料停车保护，“损坏定子的情况已时有发生”；文末为对策建议，无单次抢修后的量化结果，仅作“干运转→定子烧坏/寿命短”的跨品牌 L2 旁证，不套用其转速、寿命数值。"
+    quote: "螺杆泵决不允许开空车，不能在没有物料的状态下运行。如果空转，橡胶定子由于干摩擦，瞬间产生高温而烧坏。吴淞污水厂现行设备中由于没有物料显示和断料停车保护装置，损坏定子的情况已时有发生。"
 - id: c8
   cause: The stator material is brittle.
   prior: medium

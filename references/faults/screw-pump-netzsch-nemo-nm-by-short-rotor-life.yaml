@@ -82,6 +82,22 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第3行（8-r3）；第37页同行 Remedy
     quote: The pressure is too high.
+  - type: case
+    case_id: "terneuzen-wwtp-pcp-backpressure"
+    title: "Long-life Bredel hose pumps for thickened sludge help to make waste less wasteful"
+    author: "无个人署名；Watson-Marlow Fluid Technology Solutions（WMFTS）"
+    year: "未标注（页面未给发布日期）"
+    venue: "Watson-Marlow Fluid Technology Solutions 官网·Case Study（厂商客户案例，带宣传性质）"
+    note: "荷兰 Scheldestromen 水务局 Terneuzen 污水处理厂螺杆泵（未写品牌/型号，非 NETZSCH NEMO NM BY）：砂粒 + 100 mm 压水管长距离/弯头高背压，定子、转子平均寿命约 2.5 个月，输送能力持续下降，后改用 Bredel 软管泵。只作“排出压力过高→转子寿命短”的跨品牌 L2 旁证，不套用 2.5 个月、3～4 次/年、42% 等数值，不把改用软管泵当作 NM BY 处置。"
+    quote: "This, in combination with a dry matter content between 6% and 8% (sludge and sand), ensured that the pump had a high back pressure. This caused the pump to wear out quickly."
+  - type: case
+    case_id: "qiantang-wwtp-screw-pump-pressure-2011"
+    title: "单螺杆泵输送脱水污泥的应用探讨"
+    author: "蔡芝斌，李再澄，杨平昌，杨玲（绍兴水处理发展有限公司；杭州兴龙泵业有限公司）"
+    year: 2011
+    venue: "《给水排水》2011 年第 37 卷第 1 期，93–96 页（维普题录；上海图书馆《全国报刊索引》检索片段）"
+    note: "萧山钱塘污水处理厂 XGN85B06 单螺杆泵（未写品牌，非 NETZSCH NEMO NM BY）：运行初期管路布置不合理，出口压力最高 4.3 MPa、超过六级泵额定 3.6 MPa，改管路后降至 2～2.2 MPa；检索片段后文截断，未报告定/转子磨损量或寿命结果。只作“出口压力过高→降压处置”的跨品牌 L2 弱旁证，不套用 4.3/3.6/2～2.2 MPa 等数值。"
+    quote: "运行初期由于管道设置不够合理，泵的出口压力最高曾达到 4.3 MPa（超过六级泵额定压力 3.6 MPa），经过改进（将大曲率半径弯管取代钢编织软管，减少变径等）出口压力降到 2～2.2 MPa"
 - id: c2
   cause: The temperature of the liquid medium is too high, the stator is too ductile.
   prior: high

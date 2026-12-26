@@ -51,6 +51,14 @@ causes:
     doc: prominent-sigma2-s2ba
     section: 13 Troubleshooting p63 警告（13-r9 **）
     quote: If the pump diaphragm rupture sensor triggers, stop the pump immediately and only operate once a new multi-layer safety diaphragm has been fitted.
+  - type: case
+    case_id: "jinyang-wwtp-diaphragm-2026"
+    title: "晋阳污水处理厂：高效处置设备险情 筑牢安全生产防线"
+    author: "未署名（来源：山西排专委）"
+    year: 2026
+    venue: "中国城镇供水排水协会官网“综合新闻”（行业协会官网/会员单位供稿）"
+    note: "晋阳污水处理厂 PAC 4# 加药泵（未写品牌/型号，非 ProMinent S2Ba）：巡检发现“泵体隔膜破损”，关进药阀门、切备用泵并更换调试后恢复；原文未写隔膜破裂传感器触发、药液渗漏或背板泄漏，只作“工作隔膜破裂”原因的跨品牌 L2 旁证，不挂 13-r6/13-r7，不套用 30 分钟等数值。"
+    quote: "近日，运行班组夜班交接巡检过程中，发现PAC 4#加药泵泵体隔膜破损，发现隐患后，现场运行人员第一时间关停故障泵进药阀门，切换备用泵保障工艺运行，同步将现场险情上报班组长，防止风险持续扩大。"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
