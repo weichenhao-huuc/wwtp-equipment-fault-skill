@@ -421,3 +421,7 @@
 {"id": "c421", "kind": "diagnose", "text": "智楷卧螺离心机清液含固高", "expect": "decanter-zhikai-clarified-solids"}
 {"id": "c422", "kind": "diagnose", "text": "智楷卧螺离心机负荷大不排料", "expect": "decanter-zhikai-overload-no-discharge"}
 {"id": "c423", "kind": "diagnose", "text": "智楷卧螺离心机主电机电流大过热", "expect": "decanter-zhikai-main-motor-overcurrent"}
+{"id": "c424", "kind": "diagnose", "text": "天兴刮泥机启动，电机不运转", "expect": "tianxing-cg7d-motor-not-running"}
+{"id": "c425", "kind": "diagnose", "text": "天兴刮泥机电机启动，减速机声音过大", "expect": "tianxing-cg7d-reducer-noise"}
+{"id": "c426", "kind": "diagnose", "text": "天兴刮泥机设备运行不稳，有松动", "expect": "tianxing-cg7d-loose-fasteners"}
+{"id": "c427", "kind": "diagnose", "text": "中心传动刮泥机减速机异响", "expect": "tianxing-cg7d-reducer-noise"}

@@ -293,3 +293,6 @@
 {"id": "i293", "text": "智楷离心脱水机", "expect": "line:decanter-zhikai"}
 {"id": "i294", "text": "成都智楷离心机", "expect": "line:decanter-zhikai"}
 {"id": "i295", "text": "智楷分离卧螺沉降离心机", "expect": "line:decanter-zhikai"}
+{"id": "i296", "text": "唐山天兴CG7D-6000刮泥机", "expect": "line:tianxing-cg7d"}
+{"id": "i297", "text": "天兴刮泥机", "expect": "line:tianxing-cg7d"}
+{"id": "i298", "text": "中心传动刮泥机", "expect": "type:scraper"}

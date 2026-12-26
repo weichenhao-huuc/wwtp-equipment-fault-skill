@@ -1800,3 +1800,12 @@
 {"id": "t1798", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
 {"id": "t1799", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
 {"id": "t1800", "fault": "decanter-zhikai-main-motor-overcurrent", "answers": {"q1": "d", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1801", "fault": "tianxing-cg7d-motor-not-running", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1802", "fault": "tianxing-cg7d-motor-not-running", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1803", "fault": "tianxing-cg7d-motor-not-running", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1804", "fault": "tianxing-cg7d-reducer-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1805", "fault": "tianxing-cg7d-reducer-noise", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1806", "fault": "tianxing-cg7d-reducer-noise", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1807", "fault": "tianxing-cg7d-loose-fasteners", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1808", "fault": "tianxing-cg7d-loose-fasteners", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1809", "fault": "tianxing-cg7d-loose-fasteners", "answers": {"q1": "c"}, "expect": "other"}
