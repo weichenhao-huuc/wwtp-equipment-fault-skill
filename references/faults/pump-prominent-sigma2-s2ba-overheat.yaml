@@ -1,0 +1,54 @@
+# 现象：驱动电机很热（第 13 章 Troubleshooting 第 6 组，2019 英文版 p63）
+# 知识源：ProMinent《Operating instructions Diaphragm Motor-Driven Metering Pump Sigma / 2 Basic Type S2Ba》2019 英文版 BA SI 088 01/19 EN（references/manuals/prominent-sigma2-s2ba.md，英文原文；只收 Sigma/2 Basic S2Ba）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-prominent-sigma2-s2ba-overheat
+equipment: 隔膜计量泵
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Sigma-2-Basic-S2Ba
+  models:
+  - ProMinent-Sigma-2-Basic-S2Ba 隔膜计量泵（容量代码 16050、16090、16130、07120、07220、04350；泵头材质 PV、SS、TT；位移体 S、A、H；泵头规格 0、1、4、5、6、7、H；设计 0、1、F、M；防护 0、1、2；具体型号、电机、电压、频率按铭牌）
+title: 驱动电机很热
+phenomenon:
+- ProMinent Sigma/2 Basic S2Ba 电机很热
+- S2Ba 计量泵电机
+- S2Ba 加药泵电机
+- ProMinent S2Ba 电机过热
+- Sigma/2 Basic S2Ba 电机过热
+- Sigma/2 Basic S2Ba 电机发烫
+- Sigma/2 Basic 电机过热
+- Sigma/2 Basic 电机很热
+- Sigma 2 Basic 电机过热
+- S2Ba 驱动电机
+- S2Ba 电机很热
+- S2Ba 电机过热
+- S2Ba 电机发烫
+- S2Ba 电机温度高
+- 隔膜计量泵电机过热
+triage:
+- id: q1
+  ask: 停泵、关闭进出口阀、隔离药液并泄压后，检查排出管路：是不是严重变窄（阀门误关/未全开、管路堵塞或背压过高）？
+  why: 第 13 章第 6 组（13-r10）列排出管路严重变窄，处置为排除排出管路的变窄
+  options:
+  - key: a
+    text: 是，排出管路严重变窄
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 排出管路未见变窄
+    other: 第 13 章“The drive motor is very hot”表列原因（排出管路严重变窄）已排除；按故障表第 11 行（13-r11）联系 ProMinent 服务，不要带故障长时间运行。
+causes:
+- id: c1
+  cause: 排出管路严重变窄。
+  prior: high
+  confirm: 停泵、隔离药液并泄压后检查排出管路是否严重变窄（出口阀误关/未全开、管路堵塞、背压过高等）
+  fix: 排除排出管路的变窄。
+  sources:
+  - type: manual
+    doc: prominent-sigma2-s2ba
+    section: 13 Troubleshooting 表 Tasks 第 10 行（13-r10，p63）
+    quote: The discharge line is seriously constricted.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 驱动电机很热、出现电机严重故障或异常振动时立即停泵；检查排出管路前先停泵、关进出口阀、隔离药液并泄压，不要带压拆卸

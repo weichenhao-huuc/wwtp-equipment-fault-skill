@@ -1,0 +1,76 @@
+# 现象：冲程动作完整且已排气，但泵不吸液 / 不上量（第 13 章 Troubleshooting 第 1 组，2019 英文版 p62）
+# 知识源：ProMinent《Operating instructions Diaphragm Motor-Driven Metering Pump Sigma / 2 Basic Type S2Ba》2019 英文版 BA SI 088 01/19 EN（references/manuals/prominent-sigma2-s2ba.md，英文原文；只收 Sigma/2 Basic S2Ba）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-prominent-sigma2-s2ba-no-prime
+equipment: 隔膜计量泵
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Sigma-2-Basic-S2Ba
+  models:
+  - ProMinent-Sigma-2-Basic-S2Ba 隔膜计量泵（容量代码 16050、16090、16130、07120、07220、04350；泵头材质 PV、SS、TT；位移体 S、A、H；泵头规格 0、1、4、5、6、7、H；设计 0、1、F、M；防护 0、1、2；具体型号、电机、电压、频率按铭牌）
+title: 冲程动作和排气正常，但泵不吸液（不上量）
+phenomenon:
+- ProMinent Sigma/2 Basic S2Ba 不吸液
+- S2Ba 计量泵不上量
+- S2Ba 计量泵不吸液
+- S2Ba 加药泵不上量
+- ProMinent S2Ba 不上量
+- Sigma/2 Basic S2Ba 不吸液
+- Sigma/2 Basic S2Ba 不上量
+- Sigma/2 Basic 不吸液
+- Sigma/2 Basic 不上量
+- Sigma 2 Basic 不吸液
+- S2Ba 不吸液
+- S2Ba 不上量
+- S2Ba 不吸药
+- S2Ba 不出药
+- S2Ba 打不上药
+- 隔膜计量泵冲程正常、已排气仍不吸液
+triage:
+- id: q1
+  ask: 停泵、关闭进出口阀并隔离药液后，检查吸入阀和排出阀：是不是脏污或磨损（异物、结晶、阀球/阀座磨损）？
+  why: 第 13 章第 1 组第 1 条（13-r1）列阀脏污或磨损，处置为维修阀
+  options:
+  - key: a
+    text: 是，阀脏污或磨损
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 检查药液里是不是有大于 0.3 mm 的颗粒或杂质？
+  why: 第 13 章第 1 组第 2 条（13-r2）列计量介质含大于 0.3 mm 的颗粒，处置为在吸入管装过滤器
+  options:
+  - key: a
+    text: 是，药液含大于 0.3 mm 的颗粒
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    other: 第 13 章“Pump does not prime in spite of full stroke motion and bleeding”表列的 2 条原因（阀脏污或磨损、药液含大于 0.3 mm 颗粒）均已排除；按故障表第 11 行（13-r11）联系 ProMinent 服务，不要靠反复干运转强推。
+causes:
+- id: c1
+  cause: 阀脏污或磨损。
+  prior: high
+  confirm: 停泵、关闭进出口阀并隔离药液后，拆检吸入阀和排出阀，查看阀球、阀座和阀体是否脏污、结晶或磨损
+  fix: 维修阀——见“维修”章节。
+  sources:
+  - type: manual
+    doc: prominent-sigma2-s2ba
+    section: 13 Troubleshooting 表 Tasks 第 1 行（13-r1，p62）
+    quote: The valves are dirty or worn.
+- id: c2
+  cause: 计量介质含大于 0.3 mm 的颗粒。
+  prior: medium
+  confirm: 检查药液是否含大于 0.3 mm 的颗粒或杂质（必要时取样过滤或查过滤器配置）
+  fix: 在吸入管安装合适过滤器。
+  sources:
+  - type: manual
+    doc: prominent-sigma2-s2ba
+    section: 13 Troubleshooting 表 Tasks 第 2 行（13-r2，p62）
+    quote: The feed chemical has particles larger than 0.3 mm.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 计量泵出现电机严重故障、异常声响或振动、电压/电流/流量显示异常或大量漏液时立即停泵；拆泵头、阀或隔膜前必须先停泵、关进出口阀、隔离药液并泄压，电气检查由合格电工进行

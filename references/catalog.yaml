@@ -486,11 +486,28 @@ categories:
         excludes: [潜污泵（无定子）]
       - id: dosing-pump
         name: 计量泵/加药泵
-        status: planned
+        status: active
         aka: [计量泵, 加药泵, 隔膜泵, 柱塞泵]
         typical_locations: [加药间, 消毒间, 絮凝剂配制区]
         traits: [体积小, 接药箱和细药管, 流量可调, 有隔膜或柱塞]
         excludes: [污水提升泵]
+        note: 当前只收录 ProMinent Sigma/2 Basic S2Ba 隔膜计量泵（prominent-sigma2-s2ba）；Sigma/1、Sigma/2 S2Ca/S2Cb/SCKa、alpha、gamma、DDA/DMH 等其他计量泵未收录，不要套用。
+        lines:
+          - id: prominent-sigma2-s2ba
+            brand: ProMinent（普罗名特）
+            series: Sigma-2-Basic-S2Ba
+            models: ["ProMinent-Sigma-2-Basic-S2Ba 隔膜计量泵（容量代码 16050、16090、16130、07120、07220、04350；泵头材质 PV、SS、TT；位移体 S、A、H；泵头规格 0、1、4、5、6、7、H；设计 0、1、F、M；防护 0、1、2；具体型号、电机、电压、频率按铭牌）"]
+            status: active
+            manual: prominent-sigma2-s2ba
+            aliases: [ProMinent-Sigma-2-Basic-S2Ba, ProMinent-S2Ba, 普罗名特-Sigma-2-Basic-S2Ba, 普罗名特-S2Ba, Sigma-2-Basic-S2Ba, S2Ba, S2Ba计量泵, S2Ba加药泵]
+            note: 主源为 ProMinent 官方英文《Operating instructions Diaphragm Motor-Driven Metering Pump Sigma / 2 Basic Type S2Ba》（Part no. 985908，BA SI 088 01/19 EN，2019-03，PDF 96 页；references/manuals/prominent-sigma2-s2ba.md，quote 用英文原文 + 项目中文翻译）；2014 英文版（BA SI 063 01/14 EN，68 页）与 2022 中文版（984282，BA SI 025 07/22 ZH，80 页）只作版本差异核对，不拼版。只收 Sigma/2 Basic S2Ba 隔膜计量泵（容量 16050/16090/16130/07120/07220/04350，泵头 PV/SS/TT，位移体 S/A/H，防护 IP55 / ATEX Exe T3 / Exd T4；具体配置按铭牌），不含 Sigma/1、Sigma/2 S2Ca/S2Cb/SCKa、alpha、gamma、Grundfos DDA/DMH 等。故障表为第 13 章 Troubleshooting（2019 英文 p61–63）单一表，7 个故障描述、11 条原因行，cause_key 记 13-r1–13-r11；已建 6 条条目 / 10 条原因：不上量（13-r1 阀脏污/磨损、13-r2 颗粒 >0.3 mm）、达不到高压力（13-r3 阀、13-r4 电机接线错误、13-r5 电源电压失效）、背板漏液（13-r6 泵头螺钉松、13-r7 隔膜泄漏）、溢流阀大量泄漏（13-r8 阀球/阀座脏污/磨损）、隔膜破裂传感器触发（13-r9 工作隔膜破裂）、驱动电机很热（13-r10 排出管路严重变窄）；13-r11“All other faults / Other causes / Call ProMinent® Service”无具体现象与原因，不单独建条目，由各条目 other 兜底。版本差异保留：2019 英文/2022 中文拧紧扭矩 7.5±0.5 Nm（2014 旧版 4.5–5.0 Nm），齿轮油量 0.5 vs 0.55 L，60 Hz 16130 流量 156 vs 163 L/h，2022 中文新增整泵黏度表；本库条目按 2019 英文主源，现场以随机手册/铭牌为准。安全门引 CJJ 60-2011 3.2.5；本系列 10 条原因暂无公开可溯源案例（C 区零结果，无案例文件；产品页、备件页、应用宣传等仅边界记录）。
+            entries:
+              - pump-prominent-sigma2-s2ba-no-prime
+              - pump-prominent-sigma2-s2ba-low-pressure
+              - pump-prominent-sigma2-s2ba-backplate-leak
+              - pump-prominent-sigma2-s2ba-relief-leak
+              - pump-prominent-sigma2-s2ba-diaphragm-sensor
+              - pump-prominent-sigma2-s2ba-overheat
 
   - id: screening
     name: 格栅/拦污设备

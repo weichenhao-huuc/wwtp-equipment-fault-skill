@@ -1,0 +1,57 @@
+# 现象：隔膜破裂传感器已触发（第 13 章 Troubleshooting 第 5 组，2019 英文版 p62–63）
+# 知识源：ProMinent《Operating instructions Diaphragm Motor-Driven Metering Pump Sigma / 2 Basic Type S2Ba》2019 英文版 BA SI 088 01/19 EN（references/manuals/prominent-sigma2-s2ba.md，英文原文；只收 Sigma/2 Basic S2Ba）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: pump-prominent-sigma2-s2ba-diaphragm-sensor
+equipment: 隔膜计量泵
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Sigma-2-Basic-S2Ba
+  models:
+  - ProMinent-Sigma-2-Basic-S2Ba 隔膜计量泵（容量代码 16050、16090、16130、07120、07220、04350；泵头材质 PV、SS、TT；位移体 S、A、H；泵头规格 0、1、4、5、6、7、H；设计 0、1、F、M；防护 0、1、2；具体型号、电机、电压、频率按铭牌）
+title: 隔膜破裂传感器已触发
+phenomenon:
+- ProMinent Sigma/2 Basic S2Ba 隔膜破裂传感器
+- S2Ba 计量泵隔膜破裂
+- S2Ba 加药泵隔膜破裂
+- ProMinent S2Ba 隔膜破裂
+- Sigma/2 Basic S2Ba 隔膜破裂传感器
+- Sigma/2 Basic S2Ba 隔膜破裂
+- Sigma/2 Basic 隔膜破裂
+- Sigma/2 Basic 隔膜报警
+- Sigma 2 Basic 隔膜破裂
+- S2Ba 隔膜破裂传感器
+- S2Ba 隔膜破裂
+- S2Ba 隔膜破了
+- S2Ba 隔膜报警
+- 计量泵隔膜破裂传感器触发
+triage:
+- id: q1
+  ask: 检查隔膜破裂指示或信号：工作隔膜是不是已经破裂（光学指示红柱弹出，或触点式隔膜破裂信号动作）？
+  why: 第 13 章第 5 组（13-r9）列工作隔膜破裂，处置为更换隔膜；隔膜破裂传感器触发即指向该原因
+  options:
+  - key: a
+    text: 是，工作隔膜已破裂
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未确认隔膜破裂
+    other: 隔膜破裂传感器已触发但未确认工作隔膜破裂，第 13 章表列原因（工作隔膜破裂）未对上；按故障表第 11 行（13-r11）联系 ProMinent 服务，不要继续强运行。
+causes:
+- id: c1
+  cause: 工作隔膜已破裂。
+  prior: high
+  confirm: 检查光学破裂指示（红柱）或触点式隔膜破裂信号，确认工作隔膜已破裂
+  fix: 更换隔膜——见“维修”章节。若输送可燃介质或处于爆炸危险区，隔膜破裂传感器触发时必须立即停泵，只有在装好新的多层安全隔膜后才可运行；工作隔膜破裂后精准计量不再有保证，关键工艺不得继续使用（p63 警告）。
+  sources:
+  - type: manual
+    doc: prominent-sigma2-s2ba
+    section: 13 Troubleshooting 表 Tasks 第 9 行（13-r9，p62）
+    quote: The operating diaphragm has ruptured.**
+  - type: manual
+    doc: prominent-sigma2-s2ba
+    section: 13 Troubleshooting p63 警告（13-r9 **）
+    quote: If the pump diaphragm rupture sensor triggers, stop the pump immediately and only operate once a new multi-layer safety diaphragm has been fitted.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 隔膜破裂传感器触发或大量漏液时立即停泵；更换隔膜前先停泵、关进出口阀、隔离药液并泄压，按药液安全数据表做好个人防护

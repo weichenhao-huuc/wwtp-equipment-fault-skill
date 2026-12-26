@@ -211,3 +211,18 @@
 {"id": "i211", "text": "Wilo-Rexa MINI3-S 不出水", "expect": "line:wilo-rexa-mini3-s"}
 {"id": "i212", "text": "Rexa MINI3", "expect": "unknown"}
 {"id": "i213", "text": "Wilo-Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}
+{"id": "i214", "text": "ProMinent Sigma/2 Basic S2Ba 隔膜计量泵", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i215", "text": "普罗名特 Sigma/2 Basic S2Ba 加药泵", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i216", "text": "S2Ba 计量泵 不上量", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i217", "text": "Sigma/2 Basic S2Ba 电机过热", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i218", "text": "S2Ba 隔膜破裂传感器触发", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i219", "text": "S2Ba 背板漏液", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i220", "text": "ProMinent S2Ba 溢流阀漏液", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i221", "text": "Sigma 2 Basic S2Ba 压力不足", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i222", "text": "Sigma/2 Basic S2Ca", "expect": "unknown"}
+{"id": "i223", "text": "Sigma/2 Basic S2Cb", "expect": "unknown"}
+{"id": "i224", "text": "S2Ca 计量泵", "expect": "type:dosing-pump"}
+{"id": "i225", "text": "ProMinent alpha 计量泵", "expect": "type:dosing-pump"}
+{"id": "i226", "text": "DDA 计量泵", "expect": "type:dosing-pump"}
+{"id": "i227", "text": "计量泵", "expect": "type:dosing-pump"}
+{"id": "i228", "text": "S2Ba", "expect": "line:prominent-sigma2-s2ba"}

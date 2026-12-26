@@ -258,3 +258,29 @@
 {"id": "c258", "kind": "diagnose", "text": "MINI3-S 输出量降低", "expect": "pump-wilo-rexa-mini3-s-low-performance"}
 {"id": "c259", "kind": "diagnose", "text": "威乐 MINI3-S 出水量小", "expect": "pump-wilo-rexa-mini3-s-low-performance"}
 {"id": "c260", "kind": "diagnose", "text": "MINI3-S 扬程不足", "expect": "pump-wilo-rexa-mini3-s-low-performance"}
+{"id": "c261", "kind": "diagnose", "text": "ProMinent S2Ba 不吸液", "expect": "pump-prominent-sigma2-s2ba-no-prime"}
+{"id": "c262", "kind": "diagnose", "text": "Sigma/2 Basic S2Ba 不上量", "expect": "pump-prominent-sigma2-s2ba-no-prime"}
+{"id": "c263", "kind": "diagnose", "text": "S2Ba 不吸药", "expect": "pump-prominent-sigma2-s2ba-no-prime"}
+{"id": "c264", "kind": "diagnose", "text": "ProMinent S2Ba 压力不足", "expect": "pump-prominent-sigma2-s2ba-low-pressure"}
+{"id": "c265", "kind": "diagnose", "text": "Sigma/2 Basic S2Ba 压力上不去", "expect": "pump-prominent-sigma2-s2ba-low-pressure"}
+{"id": "c266", "kind": "diagnose", "text": "S2Ba 出口压力低", "expect": "pump-prominent-sigma2-s2ba-low-pressure"}
+{"id": "c267", "kind": "diagnose", "text": "ProMinent S2Ba 背板漏液", "expect": "pump-prominent-sigma2-s2ba-backplate-leak"}
+{"id": "c268", "kind": "diagnose", "text": "Sigma/2 Basic S2Ba 泵头漏液", "expect": "pump-prominent-sigma2-s2ba-backplate-leak"}
+{"id": "c269", "kind": "diagnose", "text": "S2Ba 背板处漏液", "expect": "pump-prominent-sigma2-s2ba-backplate-leak"}
+{"id": "c270", "kind": "diagnose", "text": "ProMinent S2Ba 溢流阀漏液", "expect": "pump-prominent-sigma2-s2ba-relief-leak"}
+{"id": "c271", "kind": "diagnose", "text": "Sigma/2 Basic S2Ba 溢流阀大量泄漏", "expect": "pump-prominent-sigma2-s2ba-relief-leak"}
+{"id": "c272", "kind": "diagnose", "text": "S2Ba 溢流阀处大量泄漏", "expect": "pump-prominent-sigma2-s2ba-relief-leak"}
+{"id": "c273", "kind": "diagnose", "text": "ProMinent S2Ba 隔膜破裂传感器报警", "expect": "pump-prominent-sigma2-s2ba-diaphragm-sensor"}
+{"id": "c274", "kind": "diagnose", "text": "Sigma/2 Basic S2Ba 隔膜破裂", "expect": "pump-prominent-sigma2-s2ba-diaphragm-sensor"}
+{"id": "c275", "kind": "diagnose", "text": "S2Ba 隔膜破了", "expect": "pump-prominent-sigma2-s2ba-diaphragm-sensor"}
+{"id": "c276", "kind": "diagnose", "text": "ProMinent S2Ba 驱动电机很热", "expect": "pump-prominent-sigma2-s2ba-overheat"}
+{"id": "c277", "kind": "diagnose", "text": "Sigma/2 Basic S2Ba 电机过热", "expect": "pump-prominent-sigma2-s2ba-overheat"}
+{"id": "c278", "kind": "diagnose", "text": "S2Ba 电机发烫", "expect": "pump-prominent-sigma2-s2ba-overheat"}
+{"id": "c279", "kind": "out_of_scope", "text": "Sigma/2 Basic S2Ca 计量泵不上量", "expect": null}
+{"id": "c280", "kind": "vague", "text": "S2Ba 运行正常", "expect": null}
+{"id": "c281", "kind": "diagnose", "text": "ProMinent Sigma/2 Basic S2Ba 计量泵不上量", "expect": "pump-prominent-sigma2-s2ba-no-prime"}
+{"id": "c282", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵压力不足", "expect": "pump-prominent-sigma2-s2ba-low-pressure"}
+{"id": "c283", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵背板漏液", "expect": "pump-prominent-sigma2-s2ba-backplate-leak"}
+{"id": "c284", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵溢流阀漏液", "expect": "pump-prominent-sigma2-s2ba-relief-leak"}
+{"id": "c285", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵隔膜破裂", "expect": "pump-prominent-sigma2-s2ba-diaphragm-sensor"}
+{"id": "c286", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵电机过热", "expect": "pump-prominent-sigma2-s2ba-overheat"}

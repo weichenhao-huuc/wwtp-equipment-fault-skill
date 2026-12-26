@@ -1219,3 +1219,19 @@
 {"id": "t1217", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t1218", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t1219", "fault": "pump-wilo-rexa-mini3-s-low-performance", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1220", "fault": "pump-prominent-sigma2-s2ba-no-prime", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1221", "fault": "pump-prominent-sigma2-s2ba-no-prime", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1222", "fault": "pump-prominent-sigma2-s2ba-no-prime", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1223", "fault": "pump-prominent-sigma2-s2ba-low-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1224", "fault": "pump-prominent-sigma2-s2ba-low-pressure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1225", "fault": "pump-prominent-sigma2-s2ba-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1226", "fault": "pump-prominent-sigma2-s2ba-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1227", "fault": "pump-prominent-sigma2-s2ba-backplate-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1228", "fault": "pump-prominent-sigma2-s2ba-backplate-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1229", "fault": "pump-prominent-sigma2-s2ba-backplate-leak", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1230", "fault": "pump-prominent-sigma2-s2ba-relief-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1231", "fault": "pump-prominent-sigma2-s2ba-relief-leak", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1232", "fault": "pump-prominent-sigma2-s2ba-diaphragm-sensor", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1233", "fault": "pump-prominent-sigma2-s2ba-diaphragm-sensor", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1234", "fault": "pump-prominent-sigma2-s2ba-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1235", "fault": "pump-prominent-sigma2-s2ba-overheat", "answers": {"q1": "b"}, "expect": "other"}
