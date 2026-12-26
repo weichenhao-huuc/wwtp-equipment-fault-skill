@@ -601,10 +601,17 @@ categories:
           - id: baishide-bk
             brand: 百事德机械（江苏）有限公司
             series: BK 型三叶罗茨鼓风机
-            models: ["BK 型（未收录，待补型号表）"]
-            status: planned
-            aliases: [百事德 BK 型, BK 型, BK 罗茨风机, 百事德 BK 罗茨风机]
-            note: 目前只收录百事德 BKW 型（line baishide-bkw）；BK 型未找到可溯源说明书，未收录条目，不要套用 BKW
+            models: ["BK 型（说明书未列具体型号表，具体型号按铭牌）"]
+            status: active
+            manual: baishide-bk
+            aliases: [百事德 BK 型, 百事德 BK, BK 型, BK 罗茨风机, 百事德 BK 罗茨风机, BK 型三叶罗茨鼓风机]
+            note: 手册为《BK型罗茨风机使用说明书2011》（百事德机械（江苏）有限公司；第三方文档站人人文库全文副本，非官网直链；主源 17 页，第七章故障表 5 组 26 行）；与同品牌 BKW 型（line baishide-bkw）为不同系列、不同手册，不互套；2016/2023 转载本改“安全阀”、ISO460，主源用“泄压阀”、220 号重负荷工业齿轮油，现场以随机说明书/铭牌/厂家确认为准；手册未列具体型号/性能/电机/振动噪声温度阈值/油量/冷却水参数，按铭牌，不推算；C 区零案例
+            entries:
+              - blower-bk-not-turn
+              - blower-bk-noise
+              - blower-bk-overheat
+              - blower-bk-oil-leak
+              - blower-bk-low-flow
           - id: baishide-bkw
             brand: 百事德机械（江苏）有限公司
             series: BKW 型三叶罗茨鼓风机
@@ -612,7 +619,7 @@ categories:
             status: active
             manual: baishide-bkw
             aliases: [百事德 BKW, BKW, BKW 型, BKW 罗茨风机, BKW 型三叶罗茨鼓风机, 百事德 BKW 罗茨风机]
-            note: 手册为《百事德三叶罗茨鼓风机 BKW 型使用说明书》（百事德机械（江苏）有限公司）；仅收录 BKW 型，百事德 BK 等其他系列未收录，不要套用
+            note: 手册为《百事德三叶罗茨鼓风机 BKW 型使用说明书》（百事德机械（江苏）有限公司）；仅收录 BKW 型，百事德 BK 型另有 line baishide-bk（不同手册、不同系列），二者不要互套
             entries:
               - blower-bkw-not-turn
               - blower-bkw-noise

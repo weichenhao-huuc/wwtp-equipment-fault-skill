@@ -375,3 +375,9 @@
 {"id": "c375", "kind": "out_of_scope", "text": "耐驰 NM BY 螺杆泵变频器报警", "expect": null}
 {"id": "c376", "kind": "out_of_scope", "text": "Mono 螺杆泵不吸液", "expect": null}
 {"id": "c377", "kind": "out_of_scope", "text": "NM125BY 螺杆泵泄漏", "expect": null}
+{"id": "c378", "kind": "diagnose", "text": "百事德 BK 罗茨风机不转", "expect": "blower-bk-not-turn"}
+{"id": "c379", "kind": "diagnose", "text": "BK 罗茨风机异响", "expect": "blower-bk-noise"}
+{"id": "c380", "kind": "diagnose", "text": "百事德 BK 罗茨风机过热", "expect": "blower-bk-overheat"}
+{"id": "c381", "kind": "diagnose", "text": "百事德 BK 漏油", "expect": "blower-bk-oil-leak"}
+{"id": "c382", "kind": "diagnose", "text": "BK 罗茨风机风量不足", "expect": "blower-bk-low-flow"}
+{"id": "c383", "kind": "diagnose", "text": "百事德 BKW 罗茨风机异响", "expect": "blower-bkw-noise"}

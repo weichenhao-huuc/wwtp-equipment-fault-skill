@@ -1,0 +1,264 @@
+id: blower-bk-noise
+equipment: 罗茨鼓风机
+applies_to:
+  brand: 百事德机械（江苏）有限公司
+  series: BK 型三叶罗茨鼓风机
+  models: [BK 型（说明书未列具体型号表，具体型号按铭牌）]
+title: 罗茨鼓风机异常声音或振动
+phenomenon:
+- 百事德 BK 罗茨风机异响
+- BK 罗茨风机振动大
+- 百事德 BK 型罗茨鼓风机噪音大
+- 百事德 BK 风机声音异常
+- BK 型风机异响
+- 百事德 BK 异常声音或振动
+- 罗茨风机异响
+- 罗茨鼓风机振动大
+- 异常声音
+- 声音异常
+- 异常振动
+- 异响
+- 振动大
+- 噪音大
+triage:
+- id: q1
+  ask: 停机看皮带：有没有打滑痕迹、皮带过松或磨损？
+  why: 表里异常声音/异常振动第一条是皮带打滑，外观检查最便宜
+  options:
+  - key: a
+    text: 皮带打滑、过松或有打滑痕迹
+    conclude: [c1]
+  - key: b
+    text: 皮带正常
+    then: q2
+- id: q2
+  ask: 停机看齿轮油油标：油位是否低于油标中间，或油量明显不足？
+  why: 表里列了齿轮油不足，油标可直接观察
+  options:
+  - key: a
+    text: 齿轮油不足
+    conclude: [c2]
+  - key: b
+    text: 齿轮油油位正常
+    then: q3
+- id: q3
+  ask: 检查轴承润滑脂：是否不足、干涸或长期没补脂？
+  why: 表里列了轴承润滑油脂不足
+  options:
+  - key: a
+    text: 轴承润滑油脂不足
+    conclude: [c3]
+  - key: b
+    text: 润滑脂正常
+    then: q4
+- id: q4
+  ask: 断电挂牌后盘车并打开检查口：内部是异物粘接，还是转子与缸体/转子之间有接触摩擦？
+  why: 表里把异物力粘接和内部接触分开列，拆检可区分
+  options:
+  - key: a
+    text: 异物粘接（内部粘附杂物）
+    conclude: [c4]
+  - key: b
+    text: 内部接触（有碰擦/磨痕）
+    conclude: [c5]
+  - key: c
+    text: 内部没有明显粘接或接触
+    then: q5
+- id: q5
+  ask: 看进、排气压力表：压力是不是异常（超过铭牌值或明显波动）？
+  why: 表里列了压力异常，压力表可直接读数
+  options:
+  - key: a
+    text: 压力异常
+    conclude: [c6]
+  - key: b
+    text: 压力正常
+    then: q6
+- id: q6
+  ask: 查旁路单向阀（现场若装有）：有没有卡住或动作不良？没有装旁路阀选“没有装/正常”。
+  why: 表里列了旁路单向阀不良，属外部阀门检查
+  options:
+  - key: a
+    text: 有，旁路单向阀动作不良
+    conclude: [c7]
+  - key: b
+    text: 没有装或动作正常
+    then: q7
+- id: q7
+  ask: 查泄压阀：有没有动作不良、漏气或设定不对？
+  why: 表里列了泄压阀动作不良；主源称“泄压阀”，2023 转载本称“安全阀”
+  options:
+  - key: a
+    text: 泄压阀动作不良
+    conclude: [c8]
+  - key: b
+    text: 泄压阀正常
+    then: q8
+- id: q8
+  ask: 看机房温度和通风：是不是室内换气不足（室温超过 40℃ 或明显闷热）？
+  why: 表里列了室内换气不足，机房温度和通风可直接观察
+  options:
+  - key: a
+    text: 室内换气不足
+    conclude: [c9]
+  - key: b
+    text: 通风和室温正常
+    other: 异常声音/振动表列的九类原因（皮带打滑、齿轮油不足、轴承润滑油脂不足、异物力粘接、内部接触、压力异常、旁路单向阀不良、泄压阀动作不良、室内换气不足）均已排除，联系厂家检查转子和轴承间隙。
+causes:
+- id: c1
+  cause: 皮带打滑
+  prior: high
+  confirm: 停机看 V 带：有打滑痕迹、皮带过松或磨损
+  fix: 皮带拉紧或更换；按说明书检查皮带张紧度。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 皮带打滑
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 皮带拉紧或更换
+- id: c2
+  cause: 齿轮油不足
+  prior: high
+  confirm: 停机看齿轮油油标：油位低于油标中间
+  fix: 加油至油标规定位置；按说明书每三个月换油一次，油脏提前换。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 齿轮油不足
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 加油
+  - type: manual
+    doc: baishide-bk
+    section: 五 运转与停机
+    quote: 每三个月换油一次，若油脏了则应提前换
+- id: c3
+  cause: 轴承润滑油脂不足
+  prior: medium
+  confirm: 检查轴承润滑点：润滑脂不足、干涸或累计运行 150 小时未补脂
+  fix: 补充润滑油脂；按说明书累计运行 150 小时加一次，3 个月内不足 150 小时也须用黄油枪打入。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 轴承润滑油脂不足
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 补充润滑油脂
+  - type: manual
+    doc: baishide-bk
+    section: 五 运转与停机
+    quote: 累计运行 150 小时加一次（3 个月内不足 150 小时也必须用黄油枪打入）
+- id: c4
+  cause: 异物力粘接
+  prior: medium
+  confirm: 拆开检查口可见转子或机壳内部粘附杂物（原文写作“异物力粘接”，照录）
+  fix: 清扫内部。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 异物力粘接
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 清扫内部
+- id: c5
+  cause: 内部接触
+  prior: medium
+  confirm: 盘车或拆检发现转子与缸体/转子之间有碰擦、磨痕
+  fix: 点检内部；联系厂家检查间隙和转子，不要继续带磨擦运行。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 内部接触
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 点检内部
+- id: c6
+  cause: 压力异常
+  prior: medium
+  confirm: 压力表读数超过铭牌值或异常波动
+  fix: 除掉压力异常原因；按说明书确认阀门全部开启、管路无堵塞，排气压力超过铭牌值或电流超过额定电流时立即停机检查原因。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 压力异常
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 除掉压力异常原因
+  - type: manual
+    doc: baishide-bk
+    section: 五 运转与停机
+    quote: 电流值超过电机额定电流时，应考虑到吸入、排气侧的异常阻力和电机反转等情况，立即停机检查原因
+- id: c7
+  cause: 旁路单向阀不良
+  prior: low
+  confirm: 现场装有旁路单向阀时，检查发现阀瓣卡滞、动作不良
+  fix: 点检单向阀或更换。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 旁路单向阀不良
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 点检单向阀或更换
+- id: c8
+  cause: 泄压阀动作不良
+  prior: low
+  confirm: 泄压阀漏气、卡滞或设定不准；按说明书确认泄压阀在工作压力 1.1 倍时开始放气
+  fix: 点检泄压阀、调整；按说明书调整至工作压力 1.1 倍时开始放气，检查时手指不能接触泄压阀。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 泄压阀动作不良
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 点检泄压阀、调整
+  - type: manual
+    doc: baishide-bk
+    section: 五 运转与停机
+    quote: 再确认泄压阀在工作压力 1.1 倍时开始放气
+  - type: manual
+    doc: baishide-bk
+    section: 五 运转与停机
+    quote: 检查泄压阀是否排气时手指不能接触泄压阀
+- id: c9
+  cause: 室内换气不足
+  prior: low
+  confirm: 机房室温超过 40℃、闷热或通风不足
+  fix: 检查或改善换气设施，降低室内温度；按说明书设置换气扇，保证机房内温度不超过 40℃。
+  sources:
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 室内换气不足
+  - type: manual
+    doc: baishide-bk
+    section: 七 故障原因及措施
+    quote: 检查或改善换气设施，降低室内温度
+  - type: manual
+    doc: baishide-bk
+    section: 四 安装
+    quote: 保证机房内温度不超过 40℃
+safety:
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 异常不能排除时立即按操作程序停机；BK 手册另要求手转皮带轮时必须停机并切断电源，运转时必须先安装好皮带罩
+- clause: 3.10.13
+  quote: 正常运行的罗茨鼓风机，严禁完全关闭排气阀，不得超负荷运行。
+  note: 罗茨鼓风机严禁关死排气阀，不得超负荷运行

@@ -1407,3 +1407,36 @@
 {"id": "t1405", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t1406", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t1407", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1408", "fault": "blower-bk-not-turn", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1409", "fault": "blower-bk-not-turn", "answers": {"q1": "a", "q2": "c"}, "expect": "other"}
+{"id": "t1410", "fault": "blower-bk-not-turn", "answers": {"q1": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1411", "fault": "blower-bk-not-turn", "answers": {"q1": "b", "q3": "b"}, "expect": "conclude:c3"}
+{"id": "t1412", "fault": "blower-bk-not-turn", "answers": {"q1": "b", "q3": "c"}, "expect": "other"}
+{"id": "t1413", "fault": "blower-bk-not-turn", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1414", "fault": "blower-bk-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1415", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1416", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1417", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1418", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1419", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c", "q5": "a"}, "expect": "conclude:c6"}
+{"id": "t1420", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c", "q5": "b", "q6": "a"}, "expect": "conclude:c7"}
+{"id": "t1421", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c8"}
+{"id": "t1422", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c9"}
+{"id": "t1423", "fault": "blower-bk-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t1424", "fault": "blower-bk-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1425", "fault": "blower-bk-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1426", "fault": "blower-bk-overheat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1427", "fault": "blower-bk-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1428", "fault": "blower-bk-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1429", "fault": "blower-bk-oil-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1430", "fault": "blower-bk-oil-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1431", "fault": "blower-bk-oil-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1432", "fault": "blower-bk-oil-leak", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1433", "fault": "blower-bk-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1434", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1435", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1436", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1437", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1438", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1439", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1440", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}

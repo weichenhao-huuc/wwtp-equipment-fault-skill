@@ -257,3 +257,9 @@
 {"id": "i257", "text": "NETZSCH NEMO NS 螺杆泵", "expect": "type:screw-pump"}
 {"id": "i258", "text": "NEMO NS", "expect": "unknown"}
 {"id": "i259", "text": "Mono 螺杆泵", "expect": "type:screw-pump"}
+{"id": "i260", "text": "百事德 BK 罗茨鼓风机", "expect": "line:baishide-bk"}
+{"id": "i261", "text": "BK 型三叶罗茨风机", "expect": "line:baishide-bk"}
+{"id": "i262", "text": "百事德 BK 罗茨风机不转", "expect": "line:baishide-bk"}
+{"id": "i263", "text": "BK 型罗茨鼓风机风量不足", "expect": "line:baishide-bk"}
+{"id": "i264", "text": "百事德 BK 风机振动大", "expect": "line:baishide-bk"}
+{"id": "i265", "text": "BK 型三叶罗茨鼓风机漏油", "expect": "line:baishide-bk"}
