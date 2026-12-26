@@ -1,0 +1,73 @@
+# 现象：衬套磨损（原文故障表第 8 组，5-1-r21～r22）
+# 知识源：江苏如克环保设备有限公司《转鼓式格栅操作维护说明》（references/manuals/ruke-drum-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-ruke-bushing-wear
+equipment: 转鼓式格栅除污机
+applies_to:
+  brand: 江苏如克环保设备有限公司（如克/RUKE）
+  series: 转鼓式格栅除污机（RZGS 系列）
+  models: ["转鼓式格栅除污机（主源未列具体型号；同厂 RZGS 产品页列 RZGS-600～RZGS-2600，具体型号按铭牌/订货确认）"]
+title: 转鼓格栅衬套磨损（物料改变/运行时间长/设备空转时间长）
+phenomenon:
+  - 转鼓格栅衬套磨损
+  - 转鼓格栅衬套磨薄
+  - 转鼓格栅衬套间隙大
+  - 转鼓格栅螺旋衬套磨损
+  - 转鼓格栅衬套磨坏
+  - 转鼓格栅螺旋间隙变大
+  - 转鼓格栅衬套寿命短
+triage:
+  - id: q1
+    ask: 先切断主电源并挂牌，检查衬套磨损情况：衬套是否明显磨薄、间隙变大、变形或磨穿？螺旋叶片活动间隙是否在 2mm 到 3mm 之间？
+    why: 原文维护保养要求检查螺旋叶片活动间隙（2mm 和 3mm 之间换下面轴套）；先确认衬套是否确实磨损
+    options:
+      - key: a
+        text: 衬套明显磨薄、间隙变大、变形或磨穿，或叶片活动间隙在 2mm 到 3mm 之间
+        then: q2
+      - key: b
+        text: 衬套没有明显磨损
+        other: 现场未见明显衬套磨损，建议按厂家要求继续观察；若确有异常再联系厂家。
+      - key: c
+        text: 看不出来
+        then: q2
+  - id: q2
+    ask: 问现场运行情况：输送的物料是否改过、不符合原来设计要求或运行时间很长？还是设备经常空转、空运转时间过长？
+    why: 故障表“衬套磨损”两条原因是输送物料改变/不符合原设计要求/运行时间长、设备空运转时间过长
+    options:
+      - key: a
+        text: 输送物料改变、不符合原设计要求，或运行时间很长
+        conclude: [c1]
+      - key: b
+        text: 设备经常空转，或空运转时间过长
+        conclude: [c2]
+      - key: c
+        text: 看不出属于哪一种
+        other: 厂商故障表“衬套磨损”列的两类原因（物料改变/运行时间长、设备空运转时间过长）未对上，联系厂家确认衬套选型和更换周期。
+causes:
+  - id: c1
+    cause: 输送物料改变，不符合原来设计要求，运行时间长
+    prior: medium
+    confirm: 现场输送物料种类或性质已改变、不符合原设计要求，且设备累计运行时间长
+    fix: 调整或更换其它型号衬套。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r21"
+        quote: "输送物料改变，不符合原来设计要求，运行时间长"
+  - id: c2
+    cause: 设备空运转时间过长
+    prior: medium
+    confirm: 现场设备经常空转，或空运转时间明显过长
+    fix: 防止设备空转。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r22"
+        quote: "设备空运转时间过长"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 检查衬套、测量叶片间隙前必须切断电源并挂牌，有人监护
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 衬套磨损导致异响、卡阻时立即停机检修

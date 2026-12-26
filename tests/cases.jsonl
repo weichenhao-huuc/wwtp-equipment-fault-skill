@@ -391,3 +391,11 @@
 {"id": "c391", "kind": "diagnose", "text": "龙粤带式压滤机滤液浑浊", "expect": "belt-filter-longyue-filtrate-solids"}
 {"id": "c392", "kind": "diagnose", "text": "龙粤带式压滤机喷嘴堵塞", "expect": "belt-filter-longyue-cloth-not-clean"}
 {"id": "c393", "kind": "diagnose", "text": "龙粤带式压滤机絮凝效果差", "expect": "belt-filter-longyue-poor-flocculation"}
+{"id": "c394", "kind": "diagnose", "text": "如克转鼓格栅电机无法起动", "expect": "screen-ruke-motor-no-start"}
+{"id": "c395", "kind": "diagnose", "text": "如克转鼓格栅电机转向相反", "expect": "screen-ruke-motor-reverse"}
+{"id": "c396", "kind": "diagnose", "text": "如克转鼓格栅保险丝熔断或继电器跳开", "expect": "screen-ruke-fuse-trip"}
+{"id": "c397", "kind": "diagnose", "text": "如克转鼓格栅电机过载", "expect": "screen-ruke-motor-overload"}
+{"id": "c398", "kind": "diagnose", "text": "如克转鼓格栅减速机故障", "expect": "screen-ruke-reducer-fault"}
+{"id": "c399", "kind": "diagnose", "text": "如克转鼓格栅螺旋体堵塞", "expect": "screen-ruke-spiral-blockage"}
+{"id": "c400", "kind": "diagnose", "text": "如克转鼓格栅衬套松开", "expect": "screen-ruke-bushing-loose"}
+{"id": "c401", "kind": "diagnose", "text": "如克转鼓格栅衬套磨损", "expect": "screen-ruke-bushing-wear"}

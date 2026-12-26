@@ -270,3 +270,11 @@
 {"id": "i270", "text": "龙粤渣泥带式脱水机", "expect": "line:longyue-belt-filter"}
 {"id": "i271", "text": "龙粤辊式脱水机", "expect": "line:longyue-belt-filter"}
 {"id": "i272", "text": "龙粤环保带式压滤机", "expect": "line:longyue-belt-filter"}
+{"id": "i273", "text": "如克转鼓格栅", "expect": "line:ruke-drum-screen"}
+{"id": "i274", "text": "江苏如克环保 转鼓式格栅除污机", "expect": "line:ruke-drum-screen"}
+{"id": "i275", "text": "如克 RZGS 转鼓式格栅", "expect": "line:ruke-drum-screen"}
+{"id": "i276", "text": "RUKE 转鼓式螺旋格栅除污机", "expect": "line:ruke-drum-screen"}
+{"id": "i277", "text": "如克环保转鼓细格栅", "expect": "line:ruke-drum-screen"}
+{"id": "i278", "text": "转鼓式格栅除污机", "expect": "type:drum-screen"}
+{"id": "i279", "text": "转鼓格栅", "expect": "type:drum-screen"}
+{"id": "i280", "text": "如克转鼓格栅电机过载", "expect": "line:ruke-drum-screen"}

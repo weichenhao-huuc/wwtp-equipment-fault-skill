@@ -1,0 +1,83 @@
+# 现象：保险丝熔断或继电器跳开（原文故障表第 3 组，5-1-r5～r7）
+# 知识源：江苏如克环保设备有限公司《转鼓式格栅操作维护说明》（references/manuals/ruke-drum-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-ruke-fuse-trip
+equipment: 转鼓式格栅除污机
+applies_to:
+  brand: 江苏如克环保设备有限公司（如克/RUKE）
+  series: 转鼓式格栅除污机（RZGS 系列）
+  models: ["转鼓式格栅除污机（主源未列具体型号；同厂 RZGS 产品页列 RZGS-600～RZGS-2600，具体型号按铭牌/订货确认）"]
+title: 转鼓格栅保险丝熔断或继电器跳开（线路/电机短路/过载）
+phenomenon:
+  - 转鼓格栅保险丝熔断
+  - 转鼓格栅继电器跳开
+  - 转鼓格栅一送电就跳
+  - 转鼓格栅合闸就跳闸
+  - 转鼓格栅频繁跳闸
+  - 转鼓格栅热继电器动作
+  - 转鼓格栅控制回路跳开
+triage:
+  - id: q1
+    ask: 先断电挂牌，检查动力线和控制线：有没有电线破皮、进水、烧焦、线间短路或接地短路？用兆欧表测线路绝缘是否明显偏低？
+    why: 故障表“保险丝熔断或继电器跳开”第一条原因是电气线路短路，先查线路外观和绝缘
+    options:
+      - key: a
+        text: 有电线破皮、进水、烧焦、线间或接地短路，绝缘明显偏低
+        conclude: [c1]
+      - key: b
+        text: 线路外观和绝缘正常
+        then: q2
+      - key: c
+        text: 看不出来
+        then: q2
+  - id: q2
+    ask: 检查电机：有没有焦糊味或绕组烧毁迹象？测绕组绝缘/通断是否异常？断电后手盘转鼓/螺旋能不能盘动、有没有卡滞？
+    why: 排除线路短路后，故障表列的原因是电机短路或电机过载
+    options:
+      - key: a
+        text: 电机有焦糊味、绕组烧毁或绝缘异常
+        conclude: [c2]
+      - key: b
+        text: 电机外观和绝缘正常，但手盘卡滞、负荷重或运行电流偏大
+        conclude: [c3]
+      - key: c
+        text: 看不出来
+        other: 厂商故障表“保险丝熔断或继电器跳开”列的原因（电气线路短路、电机短路、电机过载）均未对上，联系厂家检查控制回路和电机。
+causes:
+  - id: c1
+    cause: 电气线路短路
+    prior: high
+    confirm: 断电后检查发现电线破皮、进水、烧焦、线间或接地短路，线路绝缘明显偏低
+    fix: 修复线路。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r5"
+        quote: "电气线路短路"
+  - id: c2
+    cause: 电机短路
+    prior: medium
+    confirm: 电机有焦糊味、绕组烧毁或绕组绝缘/通断异常
+    fix: 专业人员修复或更换。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r6"
+        quote: "电机短路"
+  - id: c3
+    cause: 电机过载
+    prior: medium
+    confirm: 电机外观和绝缘正常，但手盘转鼓/螺旋卡滞、负荷重或运行电流偏大
+    fix: 查清原因后，减少负荷运行。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r7"
+        quote: "电机过载"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 查线路、电机和盘车前必须切断电源并挂牌，电气检测由合格电工进行
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 跳闸后先停机查原因，不得反复合闸强送电

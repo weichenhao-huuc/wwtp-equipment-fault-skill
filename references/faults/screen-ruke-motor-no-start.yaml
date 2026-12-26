@@ -1,0 +1,88 @@
+# 现象：电机无法起动（原文故障表第 1 组，5-1-r1～r3）
+# 知识源：江苏如克环保设备有限公司《转鼓式格栅操作维护说明》（references/manuals/ruke-drum-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-ruke-motor-no-start
+equipment: 转鼓式格栅除污机
+applies_to:
+  brand: 江苏如克环保设备有限公司（如克/RUKE）
+  series: 转鼓式格栅除污机（RZGS 系列）
+  models: ["转鼓式格栅除污机（主源未列具体型号；同厂 RZGS 产品页列 RZGS-600～RZGS-2600，具体型号按铭牌/订货确认）"]
+title: 转鼓格栅电机无法起动（保险丝/热继电器/接触器）
+phenomenon:
+  - 转鼓格栅电机无法起动
+  - 转鼓格栅电机启动不了
+  - 转鼓格栅电机不转
+  - 转鼓格栅电机不动作
+  - 转鼓格栅按启动没反应
+  - 转鼓格栅电机没动静
+  - 转鼓格栅不启动
+  - 转鼓格栅主电机起不来
+  - 转鼓格栅启动按钮按了没反应
+triage:
+  - id: q1
+    ask: 先切断主电源并挂牌，打开控制箱看保险丝和热继电器：保险丝有没有熔断或熔断器有没有断开？热继电器有没有跳开或脱扣？
+    why: 故障表“电机无法起动”前两条原因是保险丝熔断、热继电器跳开，先看不用拆机的保护回路
+    options:
+      - key: a
+        text: 保险丝熔断或熔断器断开
+        conclude: [c1]
+      - key: b
+        text: 热继电器跳开或脱扣
+        conclude: [c2]
+      - key: c
+        text: 保险丝和热继电器都正常，没断开
+        then: q2
+      - key: d
+        text: 看不出来
+        then: q2
+  - id: q2
+    ask: 按启动按钮时接触器有没有吸合动作？断电后检查接触器接线端子有没有松动、脱落或烧蚀？
+    why: 排除保险丝和热继电器后，故障表第三条原因是接触器接头松动或不动作
+    options:
+      - key: a
+        text: 接触器不吸合，或接线端子松动、脱落、烧蚀
+        conclude: [c3]
+      - key: b
+        text: 接触器能正常吸合，接线端子也牢固
+        other: 厂商故障表“电机无法起动”列的三类原因（保险丝熔断、热继电器跳开、接触器接头松动或不动作）均未对上，联系厂家检查电机及控制回路。
+      - key: c
+        text: 看不出来
+        other: 现场判断不了，先按厂商故障表排查或联系厂家；不要带电拆检控制回路。
+causes:
+  - id: c1
+    cause: 保险丝熔断
+    prior: high
+    confirm: 断电挂牌后打开控制箱，看到保险丝熔断或熔断器断开；更换前须查清短路点
+    fix: 查找修理故障点，更换保险丝。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r1"
+        quote: "保险丝熔断"
+  - id: c2
+    cause: 热继电器跳开
+    prior: high
+    confirm: 控制箱内热继电器处于跳开或脱扣位置，复位前未查清过载原因
+    fix: 查找修理故障点，将继电器适当调整。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r2"
+        quote: "热继电器跳开"
+  - id: c3
+    cause: 接触器接头松动或不动作
+    prior: medium
+    confirm: 按启动按钮接触器不吸合，或断电检查发现接触器接线端子松动、脱落、烧蚀
+    fix: 查清原因后恢复。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r3"
+        quote: "接触器接头松动或不动作"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 打开控制箱、检查接触器前必须切断电源并挂牌，有人监护
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 电机无法起动先停机检查，不要反复强送电

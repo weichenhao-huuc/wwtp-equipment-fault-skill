@@ -1,0 +1,60 @@
+# 现象：衬套松开（原文故障表第 7 组，5-1-r19～r20）
+# 知识源：江苏如克环保设备有限公司《转鼓式格栅操作维护说明》（references/manuals/ruke-drum-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-ruke-bushing-loose
+equipment: 转鼓式格栅除污机
+applies_to:
+  brand: 江苏如克环保设备有限公司（如克/RUKE）
+  series: 转鼓式格栅除污机（RZGS 系列）
+  models: ["转鼓式格栅除污机（主源未列具体型号；同厂 RZGS 产品页列 RZGS-600～RZGS-2600，具体型号按铭牌/订货确认）"]
+title: 转鼓格栅衬套松开（连接螺钉松动脱落/物料粘附堆积）
+phenomenon:
+  - 转鼓格栅衬套松开
+  - 转鼓格栅衬套松动
+  - 转鼓格栅衬套晃
+  - 转鼓格栅衬套异响
+  - 转鼓格栅螺旋衬套松动
+  - 转鼓格栅衬套连接螺钉掉了
+  - 转鼓格栅料槽衬套松动
+triage:
+  - id: q1
+    ask: 先切断主电源并挂牌，看衬套固定连接螺钉：有没有松动、脱落或缺失？如果螺钉完好，料槽和螺旋体之间有没有物料粘附、堆积？
+    why: 故障表“衬套松开”两条原因是连接螺钉松动或脱落、物料粘附堆积在料槽和螺旋体之间，先做外部检查
+    options:
+      - key: a
+        text: 衬套连接螺钉松动、脱落或缺失
+        conclude: [c1]
+      - key: b
+        text: 连接螺钉完好，但料槽和螺旋体之间粘附、堆积了物料
+        conclude: [c2]
+      - key: c
+        text: 看不出明显异常
+        other: 厂商故障表“衬套松开”列的两类原因（连接螺钉松动或脱落、物料粘附堆积）均未对上，联系厂家检查衬套和螺旋体。
+causes:
+  - id: c1
+    cause: 连接螺钉松动或脱落
+    prior: high
+    confirm: 断电挂牌后检查衬套固定连接螺钉松动、脱落或缺失
+    fix: 紧固或更换螺钉。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r19"
+        quote: "连接螺钉松动或脱落"
+  - id: c2
+    cause: 物料粘附、堆积在料槽和螺旋体之间
+    prior: medium
+    confirm: 连接螺钉完好，但料槽和螺旋体之间粘附、堆积了物料
+    fix: 采用正确的衬套。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r20"
+        quote: "物料粘附、堆积在料槽和螺旋体之间"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 检查、紧固衬套螺钉前必须切断电源并挂牌，有人监护
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 发现衬套松动、异响应立即停机，不得带病运行

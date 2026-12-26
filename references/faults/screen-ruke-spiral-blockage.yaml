@@ -1,0 +1,123 @@
+# 现象：螺旋体堵塞（原文故障表第 6 组，5-1-r14～r18）
+# 知识源：江苏如克环保设备有限公司《转鼓式格栅操作维护说明》（references/manuals/ruke-drum-screen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: screen-ruke-spiral-blockage
+equipment: 转鼓式格栅除污机
+applies_to:
+  brand: 江苏如克环保设备有限公司（如克/RUKE）
+  series: 转鼓式格栅除污机（RZGS 系列）
+  models: ["转鼓式格栅除污机（主源未列具体型号；同厂 RZGS 产品页列 RZGS-600～RZGS-2600，具体型号按铭牌/订货确认）"]
+title: 转鼓格栅螺旋体堵塞（螺旋弯曲/过量物料/冻结/衬套松开/物料挤入）
+phenomenon:
+  - 转鼓格栅螺旋体堵塞
+  - 转鼓格栅螺旋堵了
+  - 转鼓格栅螺旋输送机堵塞
+  - 转鼓格栅螺旋不送料
+  - 转鼓格栅螺旋卡死
+  - 转鼓格栅螺旋转不动
+  - 转鼓格栅料槽堵住
+  - 转鼓格栅栅渣排不出去
+triage:
+  - id: q1
+    ask: 先切断主电源并挂牌，打开检修口看螺旋体：螺旋体有没有明显弯曲、变形或碰擦料槽？
+    why: 故障表“堵塞”第一条原因是螺旋体弯曲，先做不用拆机的目视检查
+    options:
+      - key: a
+        text: 螺旋体明显弯曲、变形或碰擦料槽
+        conclude: [c1]
+      - key: b
+        text: 螺旋体没有明显弯曲
+        then: q2
+      - key: c
+        text: 看不出来
+        then: q2
+  - id: q2
+    ask: 看螺旋体和料槽里面：是被过量栅渣等物料堵满，还是冬天结冰、物料冻结成块？
+    why: 排除螺旋体弯曲后，故障表列的原因是螺旋体被过量物料堵塞或物料冻结
+    options:
+      - key: a
+        text: 被过量物料堵满
+        conclude: [c2]
+      - key: b
+        text: 有结冰或物料冻结成块
+        conclude: [c3]
+      - key: c
+        text: 没有过量物料，也没有冻结
+        then: q3
+      - key: d
+        text: 看不出来
+        then: q3
+  - id: q3
+    ask: 看衬套和连接螺钉：衬套有没有松开、连接螺钉有没有脱落？如果没有，物料是否挤在料槽与衬套之间？
+    why: 故障表“堵塞”后两条原因是衬套松开、物料挤入料槽与衬套之间
+    options:
+      - key: a
+        text: 衬套松开或连接螺钉脱落
+        conclude: [c4]
+      - key: b
+        text: 衬套不松，但物料挤在料槽与衬套之间
+        conclude: [c5]
+      - key: c
+        text: 看不出明显异常
+        other: 厂商故障表“堵塞”列的五类原因（螺旋体弯曲、螺旋体被过量物料堵塞、物料冻结、衬套松开、物料挤入料槽与衬套之间）均未对上，联系厂家检查。
+causes:
+  - id: c1
+    cause: 螺旋体弯曲
+    prior: high
+    confirm: 断电挂牌后打开检修口，目视螺旋体弯曲、变形或碰擦料槽
+    fix: 校直或更换螺旋体。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r14"
+        quote: "螺旋体弯曲"
+  - id: c2
+    cause: 螺旋体被过量物料堵塞
+    prior: high
+    confirm: 打开检修口看到螺旋体与料槽被过量栅渣等物料堵满
+    fix: 清除多余物料。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r15"
+        quote: "螺旋体被过量物料堵塞"
+  - id: c3
+    cause: 物料冻结
+    prior: medium
+    confirm: 低温环境下螺旋体或料槽内有结冰、物料冻结成块
+    fix: 加热熔化。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r16"
+        quote: "物料冻结"
+  - id: c4
+    cause: 衬套松开
+    prior: medium
+    confirm: 断电挂牌后检查发现衬套松开或固定连接螺钉脱落
+    fix: 紧固或更换衬套。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r17"
+        quote: "衬套松开"
+  - id: c5
+    cause: 物料挤入料槽与衬套之间
+    prior: medium
+    confirm: 衬套未松开，但物料挤入料槽与衬套之间造成卡阻
+    fix: 排除。
+    sources:
+      - type: manual
+        doc: ruke-drum-screen
+        section: "5-1-r18"
+        quote: "物料挤入料槽与衬套之间"
+safety:
+  - clause: "3.1.9"
+    quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
+    note: 打开检修口、清堵和检查螺旋体前必须切断电源并挂牌，有人监护
+  - clause: "3.1.5"
+    quote: "格栅运行中应定时巡检，发现设备异常应立即停机检修。"
+    note: 螺旋卡阻、出料口堵塞时立即停机，不要强行运转
+  - clause: "3.1.5-条文说明"
+    quote: "发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。"
+    note: 传动部位卡死不得强行开机；清堵时禁止将手或工具伸入运转的螺旋

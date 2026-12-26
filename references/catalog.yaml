@@ -559,11 +559,29 @@ categories:
               - screen-lanjiang-noise
       - id: drum-screen
         name: 转鼓格栅（转鼓式细格栅）
-        status: planned
-        aka: [转鼓, 转鼓格栅, 转鼓式格栅, 细格栅转鼓]
-        typical_locations: [细格栅渠, 膜前端]
-        traits: [圆筒形转鼓, 鼓面有滤网/栅缝, 内部有螺旋输送或冲洗装置]
+        status: active
+        aka: [转鼓, 转鼓格栅, 转鼓式格栅, 细格栅转鼓, 转鼓式格栅除污机, 转鼓式细格栅, 转鼓细格栅, 如克转鼓格栅, RZGS]
+        typical_locations: [细格栅渠, 膜前端, 进水渠]
+        traits: [圆筒形转鼓, 鼓面有滤网/栅缝, 内部有螺旋输送或冲洗装置, 转鼓式格栅除污机呈 35° 安装在水渠中]
         excludes: [耙齿式格栅]
+        lines:
+          - id: ruke-drum-screen
+            brand: 江苏如克环保设备有限公司（如克/RUKE）
+            series: 转鼓式格栅除污机（RZGS 系列）
+            models: ["转鼓式格栅除污机（主源未列具体型号；同厂 RZGS 产品页列 RZGS-600～RZGS-2600，具体型号按铭牌/订货确认）"]
+            status: active
+            manual: ruke-drum-screen
+            aliases: [如克, 如克环保, 江苏如克, RUKE, 如克转鼓格栅, 如克转鼓式格栅, 如克 RZGS, RZGS 转鼓式格栅, RZGS 转鼓式螺旋格栅除污机]
+            note: 主源为江苏如克环保设备有限公司《转鼓式格栅操作维护说明》（环保在线技术文章网页，2023-08-10，非正式 PDF 说明书）；原文未列具体型号，同厂 RZGS 产品页参数只作背景、不写入 quote；不并入南京兰江回转式格栅、GSM81830 微滤机或其他厂家转鼓格栅。
+            entries:
+              - screen-ruke-motor-no-start
+              - screen-ruke-motor-reverse
+              - screen-ruke-fuse-trip
+              - screen-ruke-motor-overload
+              - screen-ruke-reducer-fault
+              - screen-ruke-spiral-blockage
+              - screen-ruke-bushing-loose
+              - screen-ruke-bushing-wear
 
   - id: blower-aeration
     name: 鼓风/曝气设备

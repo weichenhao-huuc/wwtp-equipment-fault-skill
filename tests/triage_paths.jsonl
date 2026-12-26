@@ -1460,3 +1460,82 @@
 {"id": "t1458", "fault": "belt-filter-longyue-cloth-not-clean", "answers": {"q1": "b"}, "expect": "other"}
 {"id": "t1459", "fault": "belt-filter-longyue-poor-flocculation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t1460", "fault": "belt-filter-longyue-poor-flocculation", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1461", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1462", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t1463", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c3"}
+{"id": "t1464", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "c", "q2": "b"}, "expect": "other"}
+{"id": "t1465", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t1466", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c3"}
+{"id": "t1467", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "d", "q2": "b"}, "expect": "other"}
+{"id": "t1468", "fault": "screen-ruke-motor-no-start", "answers": {"q1": "d", "q2": "c"}, "expect": "other"}
+{"id": "t1469", "fault": "screen-ruke-motor-reverse", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1470", "fault": "screen-ruke-motor-reverse", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1471", "fault": "screen-ruke-motor-reverse", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1472", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1473", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1474", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "b", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1475", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "b", "q2": "c"}, "expect": "other"}
+{"id": "t1476", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1477", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1478", "fault": "screen-ruke-fuse-trip", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t1479", "fault": "screen-ruke-motor-overload", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1480", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1481", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1482", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1483", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1484", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1485", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1486", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1487", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1488", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1489", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1490", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1491", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1492", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1493", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1494", "fault": "screen-ruke-motor-overload", "answers": {"q1": "b", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1495", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1496", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1497", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1498", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1499", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1500", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1501", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1502", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "b", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1503", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1504", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1505", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1506", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1507", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1508", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1509", "fault": "screen-ruke-motor-overload", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1510", "fault": "screen-ruke-reducer-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1511", "fault": "screen-ruke-reducer-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1512", "fault": "screen-ruke-reducer-fault", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1513", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1514", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1515", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1516", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "c", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1517", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "c", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1518", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "c", "q3": "c"}, "expect": "other"}
+{"id": "t1519", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "d", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1520", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "d", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1521", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "b", "q2": "d", "q3": "c"}, "expect": "other"}
+{"id": "t1522", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1523", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1524", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "c", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1525", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "c", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1526", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "c", "q3": "c"}, "expect": "other"}
+{"id": "t1527", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "d", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1528", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "d", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1529", "fault": "screen-ruke-spiral-blockage", "answers": {"q1": "c", "q2": "d", "q3": "c"}, "expect": "other"}
+{"id": "t1530", "fault": "screen-ruke-bushing-loose", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1531", "fault": "screen-ruke-bushing-loose", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t1532", "fault": "screen-ruke-bushing-loose", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1533", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1534", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "a", "q2": "b"}, "expect": "conclude:c2"}
+{"id": "t1535", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "a", "q2": "c"}, "expect": "other"}
+{"id": "t1536", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1537", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1538", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c2"}
+{"id": "t1539", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
