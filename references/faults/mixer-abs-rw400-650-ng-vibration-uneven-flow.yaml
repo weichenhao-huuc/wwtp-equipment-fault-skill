@@ -134,6 +134,14 @@ causes:
     doc: abs-rw400-650-ng
     section: 第38页 §7.2.1 Faults；Possible causes 第4条（7.2.1-r4）
     quote: Propeller is damaged.
+  - type: case
+    case_id: "sulzer-jiangxinzhou-rw6553-propeller-break-2006"
+    title: "潜水搅拌器叶片断裂原因分析及技术改造措施"
+    author: "张庆五"
+    year: 2006
+    venue: "《中国给水排水》2006 年第 18 期 21–23 页"
+    note: "南京江心洲污水处理厂 RW 6553A100/12EC（RW 650 系列旧型号/带导流圈变体，非当前 RW 400/650 [NG] 基本型号）：叶片陆续断裂，分析与水力条件、叶片结构/制造工艺及缺支撑有关；只作“螺旋桨损坏”的同品牌旧型号 L2 旁证，不证明 NG 必然发生，不套用 470 r/min、229 kg、3 mm、45° 等数值。"
+    quote: "叶片在运行不到半年的时间里陆续发生了断裂"
 - id: c5
   cause: Restriction to the free inflow or outflow in the area of the RW flow ring.
   prior: medium
