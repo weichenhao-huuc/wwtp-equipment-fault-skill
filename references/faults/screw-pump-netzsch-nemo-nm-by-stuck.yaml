@@ -93,6 +93,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第4行（8-r4）；第37页同行 Remedy
     quote: There are foreign bodies in the pump.
+  - type: case
+    case_id: "scotts-valley-wwtp-screw-pump-ragging-2025"
+    title: "Super Shredder to the Rescue!"
+    author: "Jane Cooper"
+    year: 2025
+    venue: "Franklin Miller, Inc. 官网 · Latest News / Case Study（厂商客户案例，带推广性质）"
+    note: "美国加州 Scotts Valley 市污水处理厂浮渣螺杆泵（原文只称 screw pump/浮渣泵，未写品牌/型号，非 NETZSCH NEMO NM BY，也未确认是单螺杆 progressive cavity 泵）：抹布/湿巾进入泵内缠绕，泵 ragged up、couldn’t turn，每周至少一次拆泵用大扳手手动转动清除；初沉池至浮渣井加装 SUPER SHREDDER 后未再缠绕。只作“异物入泵→卡住不能转动→清除异物”的跨品牌 L2 弱旁证；原文未写过载/启动失败，不挂 drive-overload/no-start 的 8-r4，不把加装破碎机写成 NM BY 处置。"
+    quote: "This screw pump would rag up monthly, forcing the operators to take it apart and use large wrenches to manually turn the pump to remove the clogged rags and wipes."
 - id: c2
   cause: The temperature of the liquid medium is too high, the stator is too ductile.
   prior: high

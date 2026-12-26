@@ -60,6 +60,14 @@ causes:
     doc: prominent-sigma2-s2ba
     section: 13 Troubleshooting 表 Tasks 第 1 行（13-r1，p62）
     quote: The valves are dirty or worn.
+  - type: case
+    case_id: "lanzhou-petrochemical-carbonate-pump-2020"
+    title: "化工污水处理装置碳酸钠隔膜计量泵故障分析"
+    author: "徐波、程增强"
+    year: 2020
+    venue: "《基层建设》2020 年第 20 期（中国期刊网全文）"
+    note: "兰州石化污水处理厂化工污水处理车间碳酸钠隔膜计量泵（米顿罗 MC72P125P4/VV3，非 ProMinent Sigma/2 Basic S2Ba）：3.2.3 节历次检修记述颗粒过大或杂物卡塞在阀球与阀座之间，造成隔膜泵不能正常输送液体；入口管线加装立式大容量过滤器并定期清洗。只作“阀脏污/卡塞→不能正常输送”的跨品牌 L2 旁证；2009 年该泵流量不足事故经检查阀未堵塞/无磨损，根因是膜片变形，原文未把该次事故归因于阀，亦未给颗粒粒径，不套用 0.3 mm 或泵参数。"
+    quote: "3.2.3 阀件卡塞，形成卡阀现象。由于输送介质的颗粒过大或存在杂物，将卡塞在阀球与阀座之间，造成隔膜泵不能正常输送液体。"
 - id: c2
   cause: 计量介质含大于 0.3 mm 的颗粒。
   prior: medium
@@ -70,6 +78,14 @@ causes:
     doc: prominent-sigma2-s2ba
     section: 13 Troubleshooting 表 Tasks 第 2 行（13-r2，p62）
     quote: The feed chemical has particles larger than 0.3 mm.
+  - type: case
+    case_id: "lanzhou-petrochemical-carbonate-pump-2020"
+    title: "化工污水处理装置碳酸钠隔膜计量泵故障分析"
+    author: "徐波、程增强"
+    year: 2020
+    venue: "《基层建设》2020 年第 20 期（中国期刊网全文）"
+    note: "兰州石化污水处理厂化工污水处理车间碳酸钠隔膜计量泵（米顿罗 MC72P125P4/VV3，非 ProMinent Sigma/2 Basic S2Ba）：3.2.1 节记输送介质中坚硬固体颗粒造成阀球/阀座点蚀，3.2.3 节记颗粒过大或杂物卡塞造成不能正常输送；入口管线加装立式大容量过滤器并定期清洗。只作“介质含固体颗粒→阀件损伤/卡塞”的跨品牌 L2 旁证；原文未给 0.3 mm 粒径阈值，不套用该阈值及泵参数。"
+    quote: "3.2.1 阀球与阀座产生点蚀。主要原因是输送介质中含有坚硬的固体颗粒，改进方法为工艺操作要保证碳酸钠充分溶解，并改善阀球阀座的材质，以提高其耐磨性。"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
