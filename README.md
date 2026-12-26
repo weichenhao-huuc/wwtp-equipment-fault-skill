@@ -212,6 +212,9 @@ python scripts/validate.py --category pump
 python scripts/resolve.py "进水渠上的齿耙卡住了"
 python scripts/catalog.py list
 
+# 2.1 不知道型号：先做第一轮通用现场初筛（不给型号级结论）
+python scripts/unknown_model.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水"
+
 # 3. 检索一条现场描述（自动按提到的品牌/型号过滤）
 python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 
@@ -229,9 +232,12 @@ python scripts/eval.py --category pump
 
 ## 快速演示（5–10 分钟）
 
-按下面 4 步演示“未知设备定位 → 型号检索 → 有案例旁证的追问 → 零案例边界”：
+按下面 5 步演示“未知型号初筛 → 未知设备定位 → 型号检索 → 有案例旁证的追问 → 零案例边界”：
 
 ```bash
+# 0. 不知道型号：先做通用现场初筛，不引用任何型号级结论
+python scripts/unknown_model.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水"
+
 # 1. 未知设备先定位（格栅机，不猜型号）
 python scripts/resolve.py "进水渠上的齿耙卡住了"
 
@@ -245,10 +251,11 @@ python scripts/triage.py pump-ksb-amarex-krt-low-flow --answers "q1=c,q2=c,q3=b,
 python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 ```
 
-讲解要点：第 3 步展示“手册原因 + 同品牌同系列公开案例旁证”；第 4 步展示“没有公开案例时，只给手册出处，不硬挂跨品牌案例”。更完整的边界和零结果说明见下节。
+讲解要点：第 0 步展示“不知道型号也能先给安全通用初筛，不把问型号当门槛”；第 3 步展示“手册原因 + 同品牌同系列公开案例旁证”；第 4 步展示“没有公开案例时，只给手册出处，不硬挂跨品牌案例”。更完整的边界和零结果说明见下节。
 
 ## 已知边界与零案例说明
 
+- **未知型号模式**：用户没有品牌/系列/型号时，先按 `references/unknown-model.md` 和 `scripts/unknown_model.py` 给出 2–3 项现场可观察检查 + 安全提示，并索取铭牌/照片；未确认型号前不引用任何具体系列的原因、阈值或案例，不把“请提供型号”作为停止回答的理由。
 - **同品牌同系列待补 83 条**：R2–R4 检索后仍无“同品牌 + 同系列/明确型号 + 目标设备自身故障”的可溯源公开案例；其中 9 条完全无任何案例引用（ABS XFP PE1–PE3 的 `cycling`/`low-flow`、南方泵业 WQ 的 `bearing-heat`、EBARA DL W/C 的 `short-stop`/`vibration-noise`、格兰富 SE/SL 9–30 kW 的 `no-start`、HDSR 电机不转/漏油、锦工 JGR 漏油）。
 - 其余 74 条只有跨品牌、同品牌其他系列或弱旁证；跨品牌不当作合格覆盖，不硬挂、不编造。
 - **边界案例不挂载**：`sulzer-xfp-downtime-contrablock-2025`（XFP 堵塞/ContraBlock Evo 改造，未写 PE 机座）、`jingong-jgr-oil-leak-2021`（锦工官网机械密封技术文章自述）、`ksb-amarex-krt-shaft-break-2018` 等只作记录，不挂 cause_key。
