@@ -115,6 +115,14 @@ causes:
     doc: ksb-amarex-krt
     section: 8 表30 B（8-r1）
     quote: Насос качает против слишком высокого давления
+  - type: case
+    case_id: "terneuzen-wwtp-pcp-backpressure"
+    title: "Long-life Bredel hose pumps for thickened sludge help to make waste less wasteful"
+    author: "无个人署名；Watson-Marlow Fluid Technology Solutions（WMFTS）"
+    year: "未标注（页面未给发布日期）"
+    venue: "Watson-Marlow Fluid Technology Solutions 官网·Case Study（厂商客户案例，带宣传性质）"
+    note: "荷兰 Scheldestromen 水务局 Terneuzen 污水处理厂螺杆泵（未写品牌/型号，非 KSB Amarex KRT，亦非潜水离心泵）：100 mm 压水管长距离/弯头阻力叠加 6%～8% 干物质造成高背压，输送能力持续下降、需提速维持流量，最终故障；改用 Bredel 软管泵。只作“排出压力过高→流量低”的跨泵型、跨品牌弱旁证，不套用任何数值或“改软管泵”处置。"
+    quote: "This, in combination with a dry matter content between 6% and 8% (sludge and sand), ensured that the pump had a high back pressure. This caused the pump to wear out quickly."
 - id: c2
   cause: 排出管路中的闸阀未完全打开。
   prior: high
@@ -197,6 +205,14 @@ causes:
     doc: ksb-amarex-krt
     section: 8 表30 B（8-r10）
     quote: Недопустимое содержание воздуха или газа в перекачиваемой жидкости
+  - type: case
+    case_id: "anqing-sludge-pump-2022"
+    title: "迎高温 战酷暑 协力抢修保生产"
+    author: "张道胜（安庆市城市管理局）"
+    year: 2022
+    venue: "安庆市城市管理局官网（政府网站水务企业新闻）"
+    note: "安庆首创二期项目剩余污泥泵（未写品牌/型号，非 KSB Amarex KRT）：出泥量小、运行电流异常，排查发现污泥泵房液位偏低、进水管夹气导致进水量不足；打开阀门排气后电流和出泥量恢复正常。只作“输送介质含气→流量低”的跨品牌 L2 旁证，不套用电流数值或泵型。"
+    quote: "终于发现污泥泵房液位偏低进水管夹气，导致进水量不足，运行电流达不到正常值。"
 - id: c7
   cause: 旋转方向错误。
   prior: high
@@ -227,6 +243,14 @@ causes:
     doc: ksb-amarex-krt
     section: 8 表30 B（8-r18）
     quote: Слишком сильное падение уровня воды во время работы
+  - type: case
+    case_id: "anqing-sludge-pump-2022"
+    title: "迎高温 战酷暑 协力抢修保生产"
+    author: "张道胜（安庆市城市管理局）"
+    year: 2022
+    venue: "安庆市城市管理局官网（政府网站水务企业新闻）"
+    note: "同一事故中“污泥泵房液位偏低”是进水管夹气的前因（未写品牌/型号，非 KSB Amarex KRT）：只作“液位过低→进水量不足”的跨品牌弱旁证；原文未写“运行中液位下降过大/过快”，不套用其数值或泵型。"
+    quote: "终于发现污泥泵房液位偏低进水管夹气，导致进水量不足，运行电流达不到正常值。"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
