@@ -1,0 +1,160 @@
+id: mixer-abs-rw400-650-ng-vibration-uneven-flow
+equipment: 潜水搅拌器/推流器
+applies_to:
+  brand: Sulzer（苏尔寿）ABS
+  series: RW 400–650 [NG]
+  models:
+  - ABS RW 400 / RW 650 [NG] 潜水搅拌器（英文主源 50 Hz 基本型号：RW 4021–4024、4031–4033、6521–6525、6531–6533；60 Hz 基本型号：RW 4021–4024、4031、6521–6522、6531–6535；带 flow ring 为选配变体，不另建型号；具体型号、功率、电压、频率按铭牌；不含 RCP 400 和 RCP 500 回流泵，不含 XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW）
+title: 剧烈振动或流态不均（§7.2.1 Faults）
+phenomenon:
+- ABS RW 400 剧烈振动
+- ABS RW 650 剧烈振动
+- ABS RW 400 流态不均
+- ABS RW 650 流态不均
+- Sulzer ABS RW 400 振动大
+- Sulzer ABS RW 650 振动大
+- RW 400 NG 振动
+- RW 650 NG 振动
+- RW 4021 振动
+- RW 6533 振动
+- RW 6533 推流不均
+- RW 400 搅拌器抖动
+- RW 650 搅拌器抖动
+- RW 400 搅拌器水流不均
+- RW 650 搅拌器水流不均
+- RW 400 潜水搅拌器剧烈振动
+- RW 650 潜水搅拌器流态不均
+- RW 400 潜水搅拌器流态不均
+- RW 650 潜水搅拌器剧烈振动
+triage:
+- id: q1
+  ask: 先不要拆机：检查池内液位和搅拌器安装位置，螺旋桨是否没有足够的液体覆盖（浸没不足、露出水面或吸入空气）？
+  why: §7.2.1-r1 列“Minimum liquid coverage of the RW propeller is not present.”；§6.1 要求整机完全浸没，Figure 31 只标 min. 0,5 B / min. H，手册未给单一最小淹没深度数值
+  options:
+  - key: a
+    text: 是，螺旋桨液体覆盖不足
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 浸没正常
+    then: q2
+- id: q2
+  ask: 螺旋桨区域是否处在直接曝气区，或运行中有气泡/空气被吸入螺旋桨？
+  why: §7.2.1-r2 列“Aeration in the RW propeller area.”；§6.1 禁止在直接曝气区域运行、运行中不得吸入空气
+  options:
+  - key: a
+    text: 是，叶轮区有曝气/吸气
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 无明显曝气
+    then: q3
+- id: q3
+  ask: 核对转向：从电机后端向前端看，螺旋桨是否转向错误（不是顺时针）？若不确定，由合格人员按手册 §5.7.4/§5.7.5 核对，不要凭感觉换相
+  why: §7.2.1-r3 列“Wrong direction of rotation of the propeller.”；§5.7.4 正确转向为从电机后端向前端看螺旋桨顺时针，§5.7.5 在控制柜交换两相并复检
+  options:
+  - key: a
+    text: 是，转向错误
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 转向正确
+    then: q4
+- id: q4
+  ask: 立即停机断电后检查螺旋桨：叶轮是否损坏（破裂、严重磨损，或桨毂/SD ring 有明显划伤）？
+  why: §7.2.1-r4 列“Propeller is damaged.”；§7.3 说明叶轮可能出现破裂点和磨损，流态显著下降时须更换螺旋桨
+  options:
+  - key: a
+    text: 是，螺旋桨损坏
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 螺旋桨未见损坏
+    then: q5
+- id: q5
+  ask: 本机若配有导流圈（RW flow ring，选配），其区域进出流是否受阻（缠绕物、泥沙沉积、池壁/附件挡住）？未配导流圈请选“否/不适用”
+  why: §7.2.1-r5 列“Restriction to the free inflow or outflow in the area of the RW flow ring.”；§6.1 明确该项仅适用于装有 flow ring 的 RW
+  options:
+  - key: a
+    text: 是，导流圈区域受阻
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未受阻或未配导流圈
+    then: q6
+- id: q6
+  ask: 停机断电后检查安装件：托架（bracket）、导杆、连接/耦合件等是否损坏或松动？
+  why: §7.2.1-r7 列“Parts of the installation, such as bracket or coupling parts, have become defective or loose.”；§5.3/5.4 的托架、导杆、减振器等安装件属本机范围
+  options:
+  - key: a
+    text: 是，安装件损坏或松动
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 安装件未见异常
+    other: §7.2.1 为 RW 400/650 列出的6条可能原因（不含仅 RCP 的 inflow cone 条）均已排除；按手册保持停机并联系当地 Sulzer Service Centre。控制箱电流过载频繁跳闸、DI 密封监测或定子温度传感器动作时同样应立即停机检查，但这些不是本节的独立原因行。
+causes:
+- id: c1
+  cause: Minimum liquid coverage of the RW propeller is not present.
+  prior: high
+  confirm: 检查池内液位和搅拌器位置，确认螺旋桨是否没有足够液体覆盖；§6.1 要求整机完全浸没，Figure 31 只给 min. 0,5 B / min. H，无单一最小淹没深度数值，不套用其他型号数值
+  fix: In these cases the unit should be immediately switched off and inspected. If no fault can be found, or the fault remains after it has apparently been corrected, the unit should be left switched off.
+  sources:
+  - type: manual
+    doc: abs-rw400-650-ng
+    section: 第38页 §7.2.1 Faults；Possible causes 第1条（7.2.1-r1）
+    quote: Minimum liquid coverage of the RW propeller is not present.
+- id: c2
+  cause: Aeration in the RW propeller area.
+  prior: high
+  confirm: 检查螺旋桨区域是否处在直接曝气区，或运行中是否有气泡/空气被吸入；§6.1 禁止在直接曝气区域运行，要求螺旋桨不吸气
+  fix: In these cases the unit should be immediately switched off and inspected. If no fault can be found, or the fault remains after it has apparently been corrected, the unit should be left switched off.
+  sources:
+  - type: manual
+    doc: abs-rw400-650-ng
+    section: 第38页 §7.2.1 Faults；Possible causes 第2条（7.2.1-r2）
+    quote: Aeration in the RW propeller area.
+- id: c3
+  cause: Wrong direction of rotation of the propeller.
+  prior: high
+  confirm: 由合格人员核对转向：从电机后端向前端看螺旋桨应顺时针；不确定时按 §5.7.4/§5.7.5 复检，不在带载运行时凭感觉换相
+  fix: In these cases the unit should be immediately switched off and inspected. If no fault can be found, or the fault remains after it has apparently been corrected, the unit should be left switched off.
+  sources:
+  - type: manual
+    doc: abs-rw400-650-ng
+    section: 第38页 §7.2.1 Faults；Possible causes 第3条（7.2.1-r3）
+    quote: Wrong direction of rotation of the propeller.
+- id: c4
+  cause: Propeller is damaged.
+  prior: medium
+  confirm: 停机断电后检查螺旋桨是否有破裂、严重磨损，或桨毂/SD ring 明显划伤；§7.3 写流态显著下降且叶轮损坏时必须更换，手册未给可接受缺陷尺寸
+  fix: In these cases the unit should be immediately switched off and inspected. If no fault can be found, or the fault remains after it has apparently been corrected, the unit should be left switched off.
+  sources:
+  - type: manual
+    doc: abs-rw400-650-ng
+    section: 第38页 §7.2.1 Faults；Possible causes 第4条（7.2.1-r4）
+    quote: Propeller is damaged.
+- id: c5
+  cause: Restriction to the free inflow or outflow in the area of the RW flow ring.
+  prior: medium
+  confirm: 仅对配有 flow ring 的 RW：停机检查导流圈区域进出流是否被缠绕物、沉积或周边附件阻挡；未配导流圈不适用本条，可调整安装位置或方向
+  fix: In these cases the unit should be immediately switched off and inspected. If no fault can be found, or the fault remains after it has apparently been corrected, the unit should be left switched off.
+  sources:
+  - type: manual
+    doc: abs-rw400-650-ng
+    section: 第38页 §7.2.1 Faults；Possible causes 第5条（7.2.1-r5）
+    quote: Restriction to the free inflow or outflow in the area of the RW flow ring.
+- id: c6
+  cause: Parts of the installation, such as bracket or coupling parts, have become defective or loose.
+  prior: medium
+  confirm: 停机断电后检查托架、导杆、连接/耦合件等安装件是否损坏或松动（手册未给紧固扭矩，不套用其他条款）
+  fix: In these cases the unit should be immediately switched off and inspected. If no fault can be found, or the fault remains after it has apparently been corrected, the unit should be left switched off.
+  sources:
+  - type: manual
+    doc: abs-rw400-650-ng
+    section: 第38页 §7.2.1 Faults；Possible causes 第7条（7.2.1-r7）
+    quote: Parts of the installation, such as bracket or coupling parts, have become defective or loose.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 潜水搅拌器出现异常声响或剧烈振动、电机严重故障、电流异常或大量漏水时立即停机并检查；需要吊出、清障或拆检螺旋桨/安装件时，先停机断电挂牌，由合格人员按手册 §7 和现场受限空间/起重安全要求作业；防爆型只能整机浸没运行，维修须用原厂件并由授权车间处理（手册 §1.3、§5.7、§6.1、§7.2.1）

@@ -339,3 +339,39 @@
 {"id": "c339", "kind": "out_of_scope", "text": "立丰 MDS410 泥饼不能排出", "expect": null}
 {"id": "c340", "kind": "out_of_scope", "text": "立丰 MDS410 运行正常", "expect": null}
 {"id": "c341", "kind": "out_of_scope", "text": "MDS410 隔膜泵不上量", "expect": null}
+{"id": "c342", "kind": "diagnose", "text": "ABS RW 400 剧烈振动", "expect": "mixer-abs-rw400-650-ng-vibration-uneven-flow"}
+{"id": "c343", "kind": "diagnose", "text": "RW 650 潜水搅拌器流态不均", "expect": "mixer-abs-rw400-650-ng-vibration-uneven-flow"}
+{"id": "c344", "kind": "diagnose", "text": "Sulzer ABS RW 650 振动大", "expect": "mixer-abs-rw400-650-ng-vibration-uneven-flow"}
+{"id": "c345", "kind": "diagnose", "text": "RW 6533 推流不均", "expect": "mixer-abs-rw400-650-ng-vibration-uneven-flow"}
+{"id": "c346", "kind": "out_of_scope", "text": "Flygt 潜水搅拌器剧烈振动", "expect": null}
+{"id": "c347", "kind": "out_of_scope", "text": "RCP 400 剧烈振动", "expect": null}
+{"id": "c348", "kind": "out_of_scope", "text": "RW 300 潜水搅拌器振动", "expect": null}
+{"id": "c349", "kind": "out_of_scope", "text": "RW 400 LW 剧烈振动", "expect": null}
+{"id": "c350", "kind": "diagnose", "text": "耐驰 NM BY 螺杆泵不启动", "expect": "screw-pump-netzsch-nemo-nm-by-no-start"}
+{"id": "c351", "kind": "diagnose", "text": "NM090BY 螺杆泵不启动", "expect": "screw-pump-netzsch-nemo-nm-by-no-start"}
+{"id": "c352", "kind": "diagnose", "text": "NETZSCH NEMO NM BY 泵不吸液", "expect": "screw-pump-netzsch-nemo-nm-by-no-suction"}
+{"id": "c353", "kind": "diagnose", "text": "NM038BY 泵不吸液", "expect": "screw-pump-netzsch-nemo-nm-by-no-suction"}
+{"id": "c354", "kind": "diagnose", "text": "NEMO NM BY 输送量过小", "expect": "screw-pump-netzsch-nemo-nm-by-low-flow"}
+{"id": "c355", "kind": "diagnose", "text": "NM053BY 螺杆泵输送量过小", "expect": "screw-pump-netzsch-nemo-nm-by-low-flow"}
+{"id": "c356", "kind": "diagnose", "text": "耐驰 NM BY 螺杆泵压力过低", "expect": "screw-pump-netzsch-nemo-nm-by-low-pressure"}
+{"id": "c357", "kind": "diagnose", "text": "NM038BY 泵压力过低", "expect": "screw-pump-netzsch-nemo-nm-by-low-pressure"}
+{"id": "c358", "kind": "diagnose", "text": "NETZSCH NEMO NM BY 输送介质不稳定", "expect": "screw-pump-netzsch-nemo-nm-by-unstable-flow"}
+{"id": "c359", "kind": "diagnose", "text": "NM038BY 泵输送介质不稳定", "expect": "screw-pump-netzsch-nemo-nm-by-unstable-flow"}
+{"id": "c360", "kind": "diagnose", "text": "NEMO NM BY 泵运行噪声大", "expect": "screw-pump-netzsch-nemo-nm-by-loud-noise"}
+{"id": "c361", "kind": "diagnose", "text": "NM038BY 泵运行噪声大", "expect": "screw-pump-netzsch-nemo-nm-by-loud-noise"}
+{"id": "c362", "kind": "diagnose", "text": "耐驰 NM BY 螺杆泵卡死", "expect": "screw-pump-netzsch-nemo-nm-by-stuck"}
+{"id": "c363", "kind": "diagnose", "text": "NM038BY 泵卡死", "expect": "screw-pump-netzsch-nemo-nm-by-stuck"}
+{"id": "c364", "kind": "diagnose", "text": "NETZSCH NEMO NM BY 驱动装置过载", "expect": "screw-pump-netzsch-nemo-nm-by-drive-overload"}
+{"id": "c365", "kind": "diagnose", "text": "NM038BY 泵驱动装置过载", "expect": "screw-pump-netzsch-nemo-nm-by-drive-overload"}
+{"id": "c366", "kind": "diagnose", "text": "NEMO NM BY 定子使用寿命过短", "expect": "screw-pump-netzsch-nemo-nm-by-short-stator-life"}
+{"id": "c367", "kind": "diagnose", "text": "NM038BY 泵定子使用寿命过短", "expect": "screw-pump-netzsch-nemo-nm-by-short-stator-life"}
+{"id": "c368", "kind": "diagnose", "text": "耐驰 NM BY 螺杆泵转子使用寿命过短", "expect": "screw-pump-netzsch-nemo-nm-by-short-rotor-life"}
+{"id": "c369", "kind": "diagnose", "text": "NM038BY 泵转子使用寿命过短", "expect": "screw-pump-netzsch-nemo-nm-by-short-rotor-life"}
+{"id": "c370", "kind": "diagnose", "text": "NETZSCH NEMO NM BY 轴封泄漏", "expect": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak"}
+{"id": "c371", "kind": "diagnose", "text": "NM038BY 泵轴封泄漏", "expect": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak"}
+{"id": "c372", "kind": "out_of_scope", "text": "NETZSCH NEMO NS 螺杆泵不吸液", "expect": null}
+{"id": "c373", "kind": "out_of_scope", "text": "NETZSCH NEMO BP 螺杆泵卡死", "expect": null}
+{"id": "c374", "kind": "out_of_scope", "text": "耐驰 NM BY 螺杆泵喷淋不出水", "expect": null}
+{"id": "c375", "kind": "out_of_scope", "text": "耐驰 NM BY 螺杆泵变频器报警", "expect": null}
+{"id": "c376", "kind": "out_of_scope", "text": "Mono 螺杆泵不吸液", "expect": null}
+{"id": "c377", "kind": "out_of_scope", "text": "NM125BY 螺杆泵泄漏", "expect": null}

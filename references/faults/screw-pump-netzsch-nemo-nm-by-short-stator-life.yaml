@@ -1,0 +1,212 @@
+id: screw-pump-netzsch-nemo-nm-by-short-stator-life
+equipment: 螺杆泵（污泥/加药输送）
+applies_to:
+  brand: NETZSCH（耐驰）
+  series: NEMO NM BY
+  models:
+  - NETZSCH NEMO NM BY 系列（手册列出的泵规格：NM 015、NM 021、NM 031、NM 038、NM 045、NM 053、NM 063、NM 076、NM 090、NM 105、NM 125；具体订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不含 NEMO NS、BP、SA、BT、MY 等其他系列）
+title: The stator life time is too short（定子使用寿命过短）
+phenomenon:
+- 耐驰 NM BY 螺杆泵定子使用寿命过短
+- NETZSCH NEMO NM BY 定子使用寿命过短
+- NEMO NM BY 定子使用寿命过短
+- NM090BY 螺杆泵定子使用寿命过短
+- NM038BY 泵定子使用寿命过短
+- NM053BY 螺杆泵定子使用寿命过短
+- NM 090 BY 定子使用寿命过短
+- NM 038 BY 定子使用寿命过短
+triage:
+- id: q1
+  ask: 用压力表测量出口压力：是否高于订货资料/允许压力（泵壳或端法兰压力口径按订货确认书，手册未给单一通用值）？
+  why: 第36页 8.1 Trouble Chart 第3行（8-r3）原因原文：“The pressure is too high.”；第37页同行 Remedy：“Measure the pressure with a manometer and check against order details. Reduce the pressure or change the drive.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 不符合
+    then: q2
+- id: q2
+  ask: 测量介质温度：是否过高，导致定子过软（对照订货资料；手册未给非防爆通用温度上限）？
+  why: 第36页 8.1 Trouble Chart 第5行（8-r5）原因原文：“The temperature of the liquid medium is too high, the stator is too ductile.”；第37页同行 Remedy：“If the liquid medium temperature cannot be lowered, use a reduced diameter rotor.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 不符合
+    then: q3
+- id: q3
+  ask: 停机检查定子：是否溶胀，弹性体与输送介质不相容？
+  why: 第36页 8.1 Trouble Chart 第6行（8-r6）原因原文：“The stator has swollen, the elastomer is not compatible with the medium.”；第37页同行 Remedy：“Check whether the liquid medium agrees with the order requirements. Possibly change stator material..”（Remedy 原文末尾两个句点“..”照录）
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 不符合
+    then: q4
+- id: q4
+  ask: 检查介质含固率和泵内堵塞：含固率是否过高并导致流量下降或堵塞？
+  why: 第36页 8.1 Trouble Chart 第7行（8-r7）原因原文：“The solids content of the medium is too high and leads to blockages.”；第37页同行 Remedy：“Increase the liquid part of the medium.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 不符合
+    then: q5
+- id: q5
+  ask: 检查介质是否在静置时沉积或硬化（停机后泵内/管路是否有板结、结块）？
+  why: 第36页 8.1 Trouble Chart 第8行（8-r8）原因原文：“The liquid medium sediments or hardens when left to stand.”；第37页同行 Remedy：“Clean the pump and rinse through after each run.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 不符合
+    then: q6
+- id: q6
+  ask: 检查吸程、吸入阻力和介质温度：是否吸程过大或压力过低，出现汽蚀迹象（噪声、流量/压力下降、振动）？
+  why: 第36页 8.1 Trouble Chart 第14行（8-r14）原因原文：“The suction is too great or pressure too low (cavitation).”；第37页同行 Remedy：“Decrease suction resistance, lower the temperature of the liquid medium, install the pump at a lower location.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 不符合
+    then: q7
+- id: q7
+  ask: 检查运行记录和吸入侧：泵是否曾干运转（泵腔未灌满、吸入侧断液、无干转保护）？
+  why: 第36页 8.1 Trouble Chart 第15行（8-r15）原因原文：“The pump is running dry.”；第37页同行 Remedy：“Fill up the pump, provide for dry running protection, move the pipes.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 不符合
+    then: q8
+- id: q8
+  ask: 停机检查定子：定子材质是否发脆（开裂、脆化）？
+  why: 第36页 8.1 Trouble Chart 第17行（8-r17）原因原文：“The stator material is brittle.”；第37页同行 Remedy：“Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 不符合
+    then: q9
+- id: q9
+  ask: 停机检查转子：转子是否磨损（磨损、腐蚀或汽蚀痕迹）？
+  why: 第36页 8.1 Trouble Chart 第18行（8-r18）原因原文：“The rotor is worn out.”；第37页同行 Remedy：“Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 不符合
+    other: 本条目（The stator life time is too short）列出的 9 条原因均已排除；按手册第 8.2 节交叉定位仍无法确定时联系 NETZSCH/厂家，不要自行拆检或改工艺参数，也不要把本手册没有的原因补进来。
+causes:
+- id: c1
+  cause: The pressure is too high.
+  prior: medium
+  confirm: 用合格压力表测量出口压力并对照订货确认书/铭牌；手册的 6 bar/10 bar 等是特定泵壳口径，未在订货确认书确认时可参考，不当作全系列通用阈值
+  fix: Measure the pressure with a manometer and check against order details. Reduce the pressure or change the drive.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第3行（8-r3）；第37页同行 Remedy
+    quote: The pressure is too high.
+- id: c2
+  cause: The temperature of the liquid medium is too high, the stator is too ductile.
+  prior: high
+  confirm: 测量输送介质温度并对照订货确认书；手册未给非防爆通用介质温度上下限，不用防爆温度组别 T4 100 °C 等代替
+  fix: If the liquid medium temperature cannot be lowered, use a reduced diameter rotor.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第5行（8-r5）；第37页同行 Remedy
+    quote: The temperature of the liquid medium is too high, the stator is too ductile.
+- id: c3
+  cause: The stator has swollen, the elastomer is not compatible with the medium.
+  prior: medium
+  confirm: 停机后检查定子是否溶胀/变形，并核对介质与订货资料；必要时更换定子材质
+  fix: Check whether the liquid medium agrees with the order requirements. Possibly change stator material..
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第6行（8-r6）；第37页同行 Remedy；Remedy 原文末尾两个句点“..”照录
+    quote: The stator has swollen, the elastomer is not compatible with the medium.
+- id: c4
+  cause: The solids content of the medium is too high and leads to blockages.
+  prior: high
+  confirm: 核对介质含固率与订货资料，检查入口/泵腔是否因高含固率堵塞；手册未给最大含固率数值
+  fix: Increase the liquid part of the medium.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第7行（8-r7）；第37页同行 Remedy
+    quote: The solids content of the medium is too high and leads to blockages.
+- id: c5
+  cause: The liquid medium sediments or hardens when left to stand.
+  prior: high
+  confirm: 检查停机静置后介质是否沉积或硬化、泵内是否板结；手册未给静置时间限值
+  fix: Clean the pump and rinse through after each run.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第8行（8-r8）；第37页同行 Remedy
+    quote: The liquid medium sediments or hardens when left to stand.
+- id: c6
+  cause: The suction is too great or pressure too low (cavitation).
+  prior: medium
+  confirm: 检查吸程、吸入管阻力和介质温度是否导致汽蚀；手册未给汽蚀余量/最低吸入压力数值
+  fix: Decrease suction resistance, lower the temperature of the liquid medium, install the pump at a lower location.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第14行（8-r14）；第37页同行 Remedy
+    quote: The suction is too great or pressure too low (cavitation).
+- id: c7
+  cause: The pump is running dry.
+  prior: high
+  confirm: 检查泵腔是否灌满、吸入侧是否断液以及有无干转保护；手册强调严禁干运转，几转即可损坏定子
+  fix: Fill up the pump, provide for dry running protection, move the pipes.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第15行（8-r15）；第37页同行 Remedy
+    quote: The pump is running dry.
+- id: c8
+  cause: The stator material is brittle.
+  prior: medium
+  confirm: 停机后检查定子是否有脆裂/老化迹象，并核对介质是否符合订货资料；必要时更换定子材质
+  fix: Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第17行（8-r17）；第37页同行 Remedy
+    quote: The stator material is brittle.
+- id: c9
+  cause: The rotor is worn out.
+  prior: medium
+  confirm: 停机后检查转子磨损、腐蚀、汽蚀痕迹并查找原因；手册未给转子间隙/直径磨损限值
+  fix: Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第18行（8-r18）；第37页同行 Remedy
+    quote: The rotor is worn out.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 螺杆泵严禁干运转（手册写明干转几转即可损坏定子）、严禁对着关闭的进出口阀运行，启动前必须开阀排气并灌泵；正排量泵可产生足以使容器或管路爆裂的压力。出现异常声响/振动、电机严重故障、大量泄漏、过载或堵转时立即停机，检修前断电、卸压、冷却并挂牌上锁，由专业人员按手册第7、8章作业；防爆/变频运行还须满足手册的 PTC、干运转保护和超压保护要求（第12–13、25–27页）

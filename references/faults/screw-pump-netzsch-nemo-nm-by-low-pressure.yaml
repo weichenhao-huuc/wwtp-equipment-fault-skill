@@ -1,0 +1,254 @@
+id: screw-pump-netzsch-nemo-nm-by-low-pressure
+equipment: 螺杆泵（污泥/加药输送）
+applies_to:
+  brand: NETZSCH（耐驰）
+  series: NEMO NM BY
+  models:
+  - NETZSCH NEMO NM BY 系列（手册列出的泵规格：NM 015、NM 021、NM 031、NM 038、NM 045、NM 053、NM 063、NM 076、NM 090、NM 105、NM 125；具体订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不含 NEMO NS、BP、SA、BT、MY 等其他系列）
+title: The pressure is too low（压力过低）
+phenomenon:
+- 耐驰 NM BY 螺杆泵压力过低
+- NETZSCH NEMO NM BY 泵压力过低
+- NEMO NM BY 泵压力过低
+- NM090BY 螺杆泵压力过低
+- NM038BY 泵压力过低
+- NM053BY 螺杆泵压力过低
+- NM 090 BY 压力过低
+- NM 038 BY 压力过低
+triage:
+- id: q1
+  ask: 核对订货资料和现场供电/接线：泵的电气设备与供电是否不匹配（电压、频率、接线不符，或缺相/两相运行）？
+  why: 第36页 8.1 Trouble Chart 第2行（8-r2）原因原文：“The pump electrical equipment is not compatible with the electrical supply.”；第37页同行 Remedy：“Check order information. Examine electrical installation (possibly 2 phase operation).”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 不符合
+    then: q2
+- id: q2
+  ask: 检查吸入管：是否吸入了空气（吸入液位过低、入口有漩涡/气泡或吸入管积气）？
+  why: 第36页 8.1 Trouble Chart 第9行（8-r9）原因原文：“There is air in the suction pipe.”；第37页同行 Remedy：“Increase the suction liquid level, prevent turbulance and air bubbles at the inlet.”（Remedy 原文拼写“turbulance”照录）
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 不符合
+    then: q3
+- id: q3
+  ask: 检查吸入管：是否有泄漏（管路、接头或密封处渗漏/吸气）？
+  why: 第36页 8.1 Trouble Chart 第10行（8-r10）原因原文：“The suction pipe is leaking.”；第37页同行 Remedy：“Check seals and tighten pipe connections.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 不符合
+    then: q4
+- id: q4
+  ask: 停机断电卸压后检查轴封：是否泄漏？并确认本机轴封是填料函还是机械密封（按订货资料/铭牌，手册未给标配表）？
+  why: '第36页 8.1 Trouble Chart 第11行（8-r11）原因原文：“The shaft seal is leaking.”；第37页同行 Remedy：“Stuffing box : tighten or renew. Mechanical seal : renew seals, eliminate solid deposits.”（原表未在 P11“The shaft seal is leaking”列勾选本行，仅在 P2–P5 勾选，照录不补）'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 不符合
+    then: q5
+- id: q5
+  ask: 检查驱动转速：是否过低（调速驱动设定偏低、传动异常或驱动选型偏小）？
+  why: '第36页 8.1 Trouble Chart 第12行（8-r12）原因原文：“The rpm is too low.”；第37页同行 Remedy：“In the case of adjustable drives : increase the rpm. If necessary change the drive.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 不符合
+    then: q6
+- id: q6
+  ask: 本机是否采用缩小直径转子：若是，冷态启动时介质/定子是否尚未达到工作温度（未预热）？
+  why: '第36页 8.1 Trouble Chart 第13行（8-r13）原因原文：“With reduced diameter rotors : operating temperature has not been reached.”；第37页同行 Remedy：“Warm up the pump (stator) to operating temperature first of all.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 不符合
+    then: q7
+- id: q7
+  ask: 检查吸程、吸入阻力和介质温度：是否吸程过大或压力过低，出现汽蚀迹象（噪声、流量/压力下降、振动）？
+  why: 第36页 8.1 Trouble Chart 第14行（8-r14）原因原文：“The suction is too great or pressure too low (cavitation).”；第37页同行 Remedy：“Decrease suction resistance, lower the temperature of the liquid medium, install the pump at a lower location.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 不符合
+    then: q8
+- id: q8
+  ask: 检查运行记录和吸入侧：泵是否曾干运转（泵腔未灌满、吸入侧断液、无干转保护）？
+  why: 第36页 8.1 Trouble Chart 第15行（8-r15）原因原文：“The pump is running dry.”；第37页同行 Remedy：“Fill up the pump, provide for dry running protection, move the pipes.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 不符合
+    then: q9
+- id: q9
+  ask: 停机检查定子和介质温度：定子是否磨损，或液体温度是否过低？
+  why: 第36页 8.1 Trouble Chart 第16行（8-r16）原因原文：“The stator is worn out, or temperature of liquid is too low.”；第37页同行 Remedy：“Replace with a new stator or ensure correct liquid temperature.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 不符合
+    then: q10
+- id: q10
+  ask: 停机检查定子：定子材质是否发脆（开裂、脆化）？
+  why: 第36页 8.1 Trouble Chart 第17行（8-r17）原因原文：“The stator material is brittle.”；第37页同行 Remedy：“Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c10
+  - key: b
+    text: 否 / 不符合
+    then: q11
+- id: q11
+  ask: 停机检查转子：转子是否磨损（磨损、腐蚀或汽蚀痕迹）？
+  why: 第36页 8.1 Trouble Chart 第18行（8-r18）原因原文：“The rotor is worn out.”；第37页同行 Remedy：“Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c11
+  - key: b
+    text: 否 / 不符合
+    other: 本条目（The pressure is too low）列出的 11 条原因均已排除；按手册第 8.2 节交叉定位仍无法确定时联系 NETZSCH/厂家，不要自行拆检或改工艺参数，也不要把本手册没有的原因补进来。
+causes:
+- id: c1
+  cause: The pump electrical equipment is not compatible with the electrical supply.
+  prior: high
+  confirm: 对照订货资料检查供电电压、频率、接线和缺相/两相运行痕迹；手册未给 NM BY 额定电压/功率表
+  fix: Check order information. Examine electrical installation (possibly 2 phase operation).
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第2行（8-r2）；第37页同行 Remedy
+    quote: The pump electrical equipment is not compatible with the electrical supply.
+- id: c2
+  cause: There is air in the suction pipe.
+  prior: high
+  confirm: 检查吸入液位、入口流态和吸入管是否积气/吸气；手册要求提高吸入液位并防止入口紊流和气泡
+  fix: Increase the suction liquid level, prevent turbulance and air bubbles at the inlet.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第9行（8-r9）；第37页同行 Remedy；Remedy 原文拼写“turbulance”照录
+    quote: There is air in the suction pipe.
+- id: c3
+  cause: The suction pipe is leaking.
+  prior: high
+  confirm: 停机检查吸入管、接头和密封是否泄漏；必要时按手册检查密封并拧紧管路连接
+  fix: Check seals and tighten pipe connections.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第10行（8-r10）；第37页同行 Remedy
+    quote: The suction pipe is leaking.
+- id: c4
+  cause: The shaft seal is leaking.
+  prior: high
+  confirm: 停机断电卸压后检查轴封是否泄漏；按本机配置区分填料函（拧紧或更换）与机械密封（换密封件、清除固体沉积物）；手册未给 NM BY 标配密封型式
+  fix: 'Stuffing box : tighten or renew. Mechanical seal : renew seals, eliminate solid deposits.'
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第11行（8-r11）；第37页同行 Remedy；原表未在 P11“The shaft seal is leaking”列勾选本行，仅在 P2–P5 勾选，照录不补
+    quote: The shaft seal is leaking.
+- id: c5
+  cause: The rpm is too low.
+  prior: high
+  confirm: 检查调速驱动设定/实际转速是否过低，并对照订货资料；必要时调整转速或更换驱动装置
+  fix: 'In the case of adjustable drives : increase the rpm. If necessary change the drive.'
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第12行（8-r12）；第37页同行 Remedy
+    quote: The rpm is too low.
+- id: c6
+  cause: 'With reduced diameter rotors : operating temperature has not been reached.'
+  prior: high
+  confirm: 核对订货资料是否采用缩小直径转子；若介质温度低且泵尚未达到工作温度，先按手册预热泵（定子）
+  fix: Warm up the pump (stator) to operating temperature first of all.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第13行（8-r13）；第37页同行 Remedy
+    quote: 'With reduced diameter rotors : operating temperature has not been reached.'
+- id: c7
+  cause: The suction is too great or pressure too low (cavitation).
+  prior: medium
+  confirm: 检查吸程、吸入管阻力和介质温度是否导致汽蚀；手册未给汽蚀余量/最低吸入压力数值
+  fix: Decrease suction resistance, lower the temperature of the liquid medium, install the pump at a lower location.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第14行（8-r14）；第37页同行 Remedy
+    quote: The suction is too great or pressure too low (cavitation).
+- id: c8
+  cause: The pump is running dry.
+  prior: high
+  confirm: 检查泵腔是否灌满、吸入侧是否断液以及有无干转保护；手册强调严禁干运转，几转即可损坏定子
+  fix: Fill up the pump, provide for dry running protection, move the pipes.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第15行（8-r15）；第37页同行 Remedy
+    quote: The pump is running dry.
+- id: c9
+  cause: The stator is worn out, or temperature of liquid is too low.
+  prior: medium
+  confirm: 停机后检查定子内衬磨损情况（手册未给配合间隙/寿命数值），并核对液体温度是否过低；必要时更换新定子或确保液体温度正确
+  fix: Replace with a new stator or ensure correct liquid temperature.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第16行（8-r16）；第37页同行 Remedy
+    quote: The stator is worn out, or temperature of liquid is too low.
+- id: c10
+  cause: The stator material is brittle.
+  prior: medium
+  confirm: 停机后检查定子是否有脆裂/老化迹象，并核对介质是否符合订货资料；必要时更换定子材质
+  fix: Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第17行（8-r17）；第37页同行 Remedy
+    quote: The stator material is brittle.
+- id: c11
+  cause: The rotor is worn out.
+  prior: medium
+  confirm: 停机后检查转子磨损、腐蚀、汽蚀痕迹并查找原因；手册未给转子间隙/直径磨损限值
+  fix: Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第18行（8-r18）；第37页同行 Remedy
+    quote: The rotor is worn out.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 螺杆泵严禁干运转（手册写明干转几转即可损坏定子）、严禁对着关闭的进出口阀运行，启动前必须开阀排气并灌泵；正排量泵可产生足以使容器或管路爆裂的压力。出现异常声响/振动、电机严重故障、大量泄漏、过载或堵转时立即停机，检修前断电、卸压、冷却并挂牌上锁，由专业人员按手册第7、8章作业；防爆/变频运行还须满足手册的 PTC、干运转保护和超压保护要求（第12–13、25–27页）

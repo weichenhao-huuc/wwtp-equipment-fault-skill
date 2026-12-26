@@ -1299,3 +1299,111 @@
 {"id": "t1297", "fault": "screw-press-lifeng-mds410-piping-valve-looseness", "answers": {"q1": "b"}, "expect": "other"}
 {"id": "t1298", "fault": "screw-press-lifeng-mds410-piping-valve-broken", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t1299", "fault": "screw-press-lifeng-mds410-piping-valve-broken", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1300", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1301", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1302", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1303", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1304", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1305", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1306", "fault": "mixer-abs-rw400-650-ng-vibration-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t1307", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1308", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1309", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1310", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1311", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1312", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1313", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1314", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1315", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1316", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1317", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t1318", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t1319", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13"}
+{"id": "t1320", "fault": "screw-pump-netzsch-nemo-nm-by-drive-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b"}, "expect": "other"}
+{"id": "t1321", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1322", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1323", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1324", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1325", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1326", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1327", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1328", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1329", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1330", "fault": "screw-pump-netzsch-nemo-nm-by-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t1331", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1332", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1333", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1334", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1335", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1336", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1337", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1338", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1339", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1340", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1341", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t1342", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t1343", "fault": "screw-pump-netzsch-nemo-nm-by-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b"}, "expect": "other"}
+{"id": "t1344", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1345", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1346", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1347", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1348", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1349", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1350", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1351", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1352", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1353", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t1354", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t1355", "fault": "screw-pump-netzsch-nemo-nm-by-low-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b"}, "expect": "other"}
+{"id": "t1356", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1357", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1358", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1359", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1360", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1361", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1362", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1363", "fault": "screw-pump-netzsch-nemo-nm-by-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1364", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1365", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1366", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1367", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1368", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1369", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1370", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1371", "fault": "screw-pump-netzsch-nemo-nm-by-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1372", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1373", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1374", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1375", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1376", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1377", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1378", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1379", "fault": "screw-pump-netzsch-nemo-nm-by-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1380", "fault": "screw-pump-netzsch-nemo-nm-by-short-rotor-life", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1381", "fault": "screw-pump-netzsch-nemo-nm-by-short-rotor-life", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1382", "fault": "screw-pump-netzsch-nemo-nm-by-short-rotor-life", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1383", "fault": "screw-pump-netzsch-nemo-nm-by-short-rotor-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1384", "fault": "screw-pump-netzsch-nemo-nm-by-short-rotor-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1385", "fault": "screw-pump-netzsch-nemo-nm-by-short-rotor-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1386", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1387", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1388", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1389", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1390", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1391", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1392", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t1393", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t1394", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t1395", "fault": "screw-pump-netzsch-nemo-nm-by-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t1396", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1397", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1398", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1399", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1400", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1401", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t1402", "fault": "screw-pump-netzsch-nemo-nm-by-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t1403", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1404", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1405", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1406", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1407", "fault": "screw-pump-netzsch-nemo-nm-by-unstable-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}

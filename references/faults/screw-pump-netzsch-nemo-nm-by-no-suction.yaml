@@ -1,0 +1,170 @@
+id: screw-pump-netzsch-nemo-nm-by-no-suction
+equipment: 螺杆泵（污泥/加药输送）
+applies_to:
+  brand: NETZSCH（耐驰）
+  series: NEMO NM BY
+  models:
+  - NETZSCH NEMO NM BY 系列（手册列出的泵规格：NM 015、NM 021、NM 031、NM 038、NM 045、NM 053、NM 063、NM 076、NM 090、NM 105、NM 125；具体订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不含 NEMO NS、BP、SA、BT、MY 等其他系列）
+title: The pump is no longer sucking（泵不再吸液）
+phenomenon:
+- 耐驰 NM BY 螺杆泵不吸液
+- NETZSCH NEMO NM BY 泵不吸液
+- NEMO NM BY 泵不吸液
+- NM090BY 螺杆泵不吸液
+- NM038BY 泵不吸液
+- NM053BY 螺杆泵不吸液
+- NM 090 BY 不吸液
+- NM 038 BY 不吸液
+triage:
+- id: q1
+  ask: 检查吸入管：是否有泄漏（管路、接头或密封处渗漏/吸气）？
+  why: 第36页 8.1 Trouble Chart 第10行（8-r10）原因原文：“The suction pipe is leaking.”；第37页同行 Remedy：“Check seals and tighten pipe connections.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 不符合
+    then: q2
+- id: q2
+  ask: 停机断电卸压后检查轴封：是否泄漏？并确认本机轴封是填料函还是机械密封（按订货资料/铭牌，手册未给标配表）？
+  why: '第36页 8.1 Trouble Chart 第11行（8-r11）原因原文：“The shaft seal is leaking.”；第37页同行 Remedy：“Stuffing box : tighten or renew. Mechanical seal : renew seals, eliminate solid deposits.”（原表未在 P11“The shaft seal is leaking”列勾选本行，仅在 P2–P5 勾选，照录不补）'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 不符合
+    then: q3
+- id: q3
+  ask: 本机是否采用缩小直径转子：若是，冷态启动时介质/定子是否尚未达到工作温度（未预热）？
+  why: '第36页 8.1 Trouble Chart 第13行（8-r13）原因原文：“With reduced diameter rotors : operating temperature has not been reached.”；第37页同行 Remedy：“Warm up the pump (stator) to operating temperature first of all.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 不符合
+    then: q4
+- id: q4
+  ask: 停机检查定子和介质温度：定子是否磨损，或液体温度是否过低？
+  why: 第36页 8.1 Trouble Chart 第16行（8-r16）原因原文：“The stator is worn out, or temperature of liquid is too low.”；第37页同行 Remedy：“Replace with a new stator or ensure correct liquid temperature.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 不符合
+    then: q5
+- id: q5
+  ask: 停机检查定子：定子材质是否发脆（开裂、脆化）？
+  why: 第36页 8.1 Trouble Chart 第17行（8-r17）原因原文：“The stator material is brittle.”；第37页同行 Remedy：“Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 不符合
+    then: q6
+- id: q6
+  ask: 停机检查转子：转子是否磨损（磨损、腐蚀或汽蚀痕迹）？
+  why: 第36页 8.1 Trouble Chart 第18行（8-r18）原因原文：“The rotor is worn out.”；第37页同行 Remedy：“Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 不符合
+    then: q7
+- id: q7
+  ask: 检查机械密封和转向：旋转方向是否与铭牌/订货确认书要求相反？
+  why: '第36页 8.1 Trouble Chart 第28行（8-r28）原因原文：“Mechanical seal : rotation is incorrect.”；第37页同行 Remedy：“Change electrical connection.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 不符合
+    other: 本条目（The pump is no longer sucking）列出的 7 条原因均已排除；按手册第 8.2 节交叉定位仍无法确定时联系 NETZSCH/厂家，不要自行拆检或改工艺参数，也不要把本手册没有的原因补进来。
+causes:
+- id: c1
+  cause: The suction pipe is leaking.
+  prior: high
+  confirm: 停机检查吸入管、接头和密封是否泄漏；必要时按手册检查密封并拧紧管路连接
+  fix: Check seals and tighten pipe connections.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第10行（8-r10）；第37页同行 Remedy
+    quote: The suction pipe is leaking.
+- id: c2
+  cause: The shaft seal is leaking.
+  prior: high
+  confirm: 停机断电卸压后检查轴封是否泄漏；按本机配置区分填料函（拧紧或更换）与机械密封（换密封件、清除固体沉积物）；手册未给 NM BY 标配密封型式
+  fix: 'Stuffing box : tighten or renew. Mechanical seal : renew seals, eliminate solid deposits.'
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第11行（8-r11）；第37页同行 Remedy；原表未在 P11“The shaft seal is leaking”列勾选本行，仅在 P2–P5 勾选，照录不补
+    quote: The shaft seal is leaking.
+- id: c3
+  cause: 'With reduced diameter rotors : operating temperature has not been reached.'
+  prior: high
+  confirm: 核对订货资料是否采用缩小直径转子；若介质温度低且泵尚未达到工作温度，先按手册预热泵（定子）
+  fix: Warm up the pump (stator) to operating temperature first of all.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第13行（8-r13）；第37页同行 Remedy
+    quote: 'With reduced diameter rotors : operating temperature has not been reached.'
+- id: c4
+  cause: The stator is worn out, or temperature of liquid is too low.
+  prior: medium
+  confirm: 停机后检查定子内衬磨损情况（手册未给配合间隙/寿命数值），并核对液体温度是否过低；必要时更换新定子或确保液体温度正确
+  fix: Replace with a new stator or ensure correct liquid temperature.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第16行（8-r16）；第37页同行 Remedy
+    quote: The stator is worn out, or temperature of liquid is too low.
+- id: c5
+  cause: The stator material is brittle.
+  prior: medium
+  confirm: 停机后检查定子是否有脆裂/老化迹象，并核对介质是否符合订货资料；必要时更换定子材质
+  fix: Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第17行（8-r17）；第37页同行 Remedy
+    quote: The stator material is brittle.
+- id: c6
+  cause: The rotor is worn out.
+  prior: medium
+  confirm: 停机后检查转子磨损、腐蚀、汽蚀痕迹并查找原因；手册未给转子间隙/直径磨损限值
+  fix: Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第18行（8-r18）；第37页同行 Remedy
+    quote: The rotor is worn out.
+- id: c7
+  cause: 'Mechanical seal : rotation is incorrect.'
+  prior: high
+  confirm: 按铭牌/订货确认书核对泵转向；若为机械密封且转向错误，按手册改变电气接线，由合格人员操作
+  fix: Change electrical connection.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第28行（8-r28）；第37页同行 Remedy
+    quote: 'Mechanical seal : rotation is incorrect.'
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 螺杆泵严禁干运转（手册写明干转几转即可损坏定子）、严禁对着关闭的进出口阀运行，启动前必须开阀排气并灌泵；正排量泵可产生足以使容器或管路爆裂的压力。出现异常声响/振动、电机严重故障、大量泄漏、过载或堵转时立即停机，检修前断电、卸压、冷却并挂牌上锁，由专业人员按手册第7、8章作业；防爆/变频运行还须满足手册的 PTC、干运转保护和超压保护要求（第12–13、25–27页）

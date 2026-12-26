@@ -3,7 +3,7 @@ equipment: 罗茨鼓风机
 applies_to:
   brand: 山东章丘丰源机械有限公司
   series: FSR 系列罗茨鼓风机（普通/高压系列）
-  models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+  models: ["FSR40、FSR50、FSR65、FSR80、FSR100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
 title: 罗茨鼓风机漏油
 phenomenon:
 - 丰源罗茨风机漏油

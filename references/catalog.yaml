@@ -479,11 +479,33 @@ categories:
               - pump-wilo-rexa-mini3-s-low-performance
       - id: screw-pump
         name: 螺杆泵（污泥/加药输送）
-        status: planned
+        status: active
         aka: [螺杆泵, 单螺杆泵, 污泥螺杆泵, 加药螺杆泵]
         typical_locations: [污泥泵房, 脱水机房, 加药间]
         traits: [有定子和转子（橡胶定子）, 出口脉动小、可输送高粘度污泥, 常配变频]
         excludes: [潜污泵（无定子）]
+        note: 当前只收录 NETZSCH NEMO NM BY 系列单螺杆泵（netzsch-nemo-nm-by）；NEMO NS、BP、SA、BT、MY 等其他系列及其他品牌螺杆泵未收录，不要套用。
+        lines:
+          - id: netzsch-nemo-nm-by
+            brand: NETZSCH（耐驰）
+            series: NEMO NM BY
+            models: ["NETZSCH NEMO NM BY 系列（手册列出的泵规格：NM 015、NM 021、NM 031、NM 038、NM 045、NM 053、NM 063、NM 076、NM 090、NM 105、NM 125；具体订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不含 NEMO NS、BP、SA、BT、MY 等其他系列）"]
+            status: active
+            manual: netzsch-nemo-nm-by
+            aliases: [NEMO NM BY, NEMO NM-BY, NEMO BY, NM BY, NM-BY, 耐驰 NEMO NM BY, 耐驰 NM BY, NETZSCH NEMO NM BY, NETZSCH NM BY, NM015BY, NM021BY, NM031BY, NM038BY, NM045BY, NM053BY, NM063BY, NM076BY, NM090BY, NM105BY, NM125BY, NM 015 BY, NM 021 BY, NM 031 BY, NM 038 BY, NM 045 BY, NM 053 BY, NM 063 BY, NM 076 BY, NM 090 BY, NM 105 BY, NM 125 BY]
+            note: "主源为 NETZSCH Pumps North America, LLC 英文《Operating and Maintenance Instructions — NEMO® Pump, Model Number: NM BY》（封面 Sales Order/Job Number、Machine Number、Date of Issue 空白；各章页脚 text no. 30100，修订 1994–2004；附 2011 年 11 月 VFD 专页；PDF 60 页，元数据创建 2006-10-11、修改 2014-12-23；第三方 E.W. Process 网站托管 https://www.ewprocess.com/wp-content/uploads/Netzsch-BY-Manual.pdf，非 netzsch.com 官网直链，经主审接受并如实标注来源性质）；较新 B.1（ManualsLib NM038BY/NM125BY）本轮 403 未取得全文，不拼版；德文 130 页旧版第8章少“不同轴”一行，只作版本差异核对。手册列出泵规格 NM 015、021、031、038、045、053、063、076、090、105、125；无逐型号性能表，实际订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不并入 NEMO NS、BP、SA、BT、MY 等其他系列及其他品牌螺杆泵。第8章 8.1 Trouble Chart（p36）为 11 个现象列 P1–P11 × 30 条原因行 8-r1–8-r30 的矩阵，p37 为同行 30 条 Remedy；90 个矢量 X 已逐格还原，按现象列拆为 11 条故障条目、90 条原因记录（跨现象列重复的 cause 保留在各条目本地 c1…，手册 30 条原因行全部覆盖、无重复无遗漏）。矩阵原始边界照录：8-r11“轴封泄漏”只在 P2–P5 勾选、原表未在 P11 勾选，P11 条目不补；8-r7/8-r8 未在 P3/P4 勾选，不挪列；8-r26 Remedy 写“page 7.4”，本手册 §7.4 实为双端面机械密封缓冲液系统，页码疑点照录；8-r6 Remedy 末尾“..”照录；8-r9“turbulance”拼写照录。安全门：严禁干运转（几转即损坏定子）、禁止对着关闭的进出口阀运行、启动前开阀排气并灌泵、正排量泵可产生足以使容器/管路爆裂的压力；防爆要求干运转/超压/堵转保护，检修按 OSHA 挂牌上锁；变频须恒转矩 VFD 且必须接驱动 PTC（2011 专页）；双端面机封缓冲液压力约高产品压力 10%（至少 2 bar）、水出口 ≤60 °C 只适用于该密封配置；6 bar/10 bar 为订货确认书未另行确认时的特定泵壳口径；T4 100 °C 等只是防爆温度组别，均不跨配置套用。手册未给非防爆介质温度上下限、粘度/密度/比重/含固率/颗粒上限、额定转速/功率/电压/防护/绝缘、整机材质牌号、NM BY 标配轴封/密封材质、干转允许时间、VFD 参数、振动/轴承温度/噪声故障阈值、传感器配置，均不推算；unknown-tree screw-pump 的新泵静摩擦分支、VFD 参数分支等缺口只记录、未改树。30 条原因行（本系列）暂无公开可溯源合格案例（C 区零结果；品牌级边界案例 netzsch-nemo-leesburg-vfd-start-2022 不挂载、不计覆盖）。"
+            entries:
+              - screw-pump-netzsch-nemo-nm-by-no-start
+              - screw-pump-netzsch-nemo-nm-by-no-suction
+              - screw-pump-netzsch-nemo-nm-by-low-flow
+              - screw-pump-netzsch-nemo-nm-by-low-pressure
+              - screw-pump-netzsch-nemo-nm-by-unstable-flow
+              - screw-pump-netzsch-nemo-nm-by-loud-noise
+              - screw-pump-netzsch-nemo-nm-by-stuck
+              - screw-pump-netzsch-nemo-nm-by-drive-overload
+              - screw-pump-netzsch-nemo-nm-by-short-stator-life
+              - screw-pump-netzsch-nemo-nm-by-short-rotor-life
+              - screw-pump-netzsch-nemo-nm-by-shaft-seal-leak
       - id: dosing-pump
         name: 计量泵/加药泵
         status: active
@@ -631,7 +653,7 @@ categories:
           - id: fengyuan-fsr
             brand: 山东章丘丰源机械有限公司
             series: FSR 系列罗茨鼓风机（普通/高压系列）
-            models: ["FSR40/50/65/80/100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
+            models: ["FSR40、FSR50、FSR65、FSR80、FSR100 等（手册示例；具体型号按铭牌，覆盖口径 Φ40–Φ650）"]
             status: active
             manual: fengyuan-fsr
             aliases: [丰源, 丰源罗茨风机, 丰源罗茨鼓风机, 章丘丰源, 山东丰源, 丰源 FSR, FSR 罗茨风机, 章丘丰源罗茨风机]
@@ -760,11 +782,23 @@ categories:
     types:
       - id: submersible-mixer
         name: 潜水搅拌器/推流器
-        status: planned
+        status: active
         aka: [潜水搅拌器, 潜水搅拌机, 推流器, 潜水推进器]
         typical_locations: [调节池, 厌氧池, 缺氧池]
         traits: [整机浸没在水中, 有导杆/吊链固定, 叶轮是桨叶式, 推动池内水流]
         excludes: [潜水排污泵（出口接管道）]
+        note: 当前只收录 Sulzer（苏尔寿）ABS RW 400 / RW 650 [NG] 潜水搅拌器（abs-rw400-650-ng）；其他品牌潜水搅拌器/推流器及 Sulzer XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW、RCP 400/500 回流泵、SB-KA 推流器未收录，不要套用。
+        lines:
+          - id: abs-rw400-650-ng
+            brand: Sulzer（苏尔寿）ABS
+            series: RW 400–650 [NG]
+            models: ["ABS RW 400 / RW 650 [NG] 潜水搅拌器（英文主源 50 Hz 基本型号：RW 4021–4024、4031–4033、6521–6525、6531–6533；60 Hz 基本型号：RW 4021–4024、4031、6521–6522、6531–6535；带 flow ring 为选配变体，不另建型号；具体型号、功率、电压、频率按铭牌；不含 RCP 400 和 RCP 500 回流泵，不含 XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW）"]
+            status: active
+            manual: abs-rw400-650-ng
+            aliases: [ABS RW 400, ABS RW 650, Sulzer ABS RW 400, Sulzer ABS RW 650, ABS RW400, ABS RW650, RW 400 NG, RW 650 NG, RW400 NG, RW650 NG, RW 400 搅拌器, RW 650 搅拌器, RW400 搅拌器, RW650 搅拌器, RW 4021, RW 4022, RW 4023, RW 4024, RW 4031, RW 4032, RW 4033, RW 6521, RW 6522, RW 6523, RW 6524, RW 6525, RW 6531, RW 6532, RW 6533, RW 6534, RW 6535, 潜水搅拌器 RW 400, 潜水搅拌器 RW 650]
+            note: 主源为 Sulzer 官网公开英文 Installation and Operating Instructions《Submersible Mixer Type ABS RW 400 and 650 [NG] / Submersible Recirculation Pump Type ABS RCP 400 and 500 [NG]》（文档号 6006546-03 (07.2023)，封面 1549-01，42 页，英文 Original Instructions，PDF 元数据 2023-07-18；官方直链）；中文核对版 6006183-07 (04.2026) 44 页覆盖 RW 300–900/RCP 250–800/SB-KA 等更宽范围，只作交叉核对、不拼版。本 line 只收 RW 400 / RW 650 [NG] 潜水搅拌器：50 Hz 基本型号 RW 4021–4024、4031–4033、6521–6525、6531–6533；60 Hz 基本型号 RW 4021–4024、4031、6521–6522、6531–6535；带 flow ring 为选配变体，不另建型号；不含 RCP 400/500 回流泵（共用手册中的 RCP 故障行 7.2.1-r6 RCP inflow cone 明确排除）、XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW 及其他厂家搅拌器。手册 §7.2.1（p38）不是结构化故障表，而是统一现象 “heavy vibrations develop or uneven flow patterns occur” 下的 7 条 Possible causes 项目符号 + 统一停机检查处置；本 line 取 RW 相关 6 条（r1 浸没不足、r2 叶轮区曝气、r3 转向错误、r4 螺旋桨损坏、r5 RW flow ring 进出流受阻（仅装导流圈时）、r7 安装件如 bracket/coupling 损坏或松动），对应 1 条故障条目。r4 原文只写 Propeller，未限定 RW/RCP，按 RW 结构（螺旋桨）纳入并注明；r5 仅适用于选配 flow ring，未装导流圈不适用。段末控制箱电流过载频繁跳闸、DI 密封监测或定子温度传感器动作只是同样立即停机的通用触发，不是 Possible causes 行，未另编原因；手册无故障代码表，无“不启动/流量低/泄漏/缠绕纤维/轴承/电气控制”独立原因行，不把 unknown-tree 的原因反向写入。p5/p20 无；关键边界：§6.1 必须整机完全浸没、不得在直接曝气区运行；Figure 31 只给 min. 0,5 B/min. H，无单一最小淹没深度；§5.7.4 从电机后端向前端看螺旋桨顺时针；无齿轮箱，结构图不含齿轮箱；材质仅给耐磨叶轮/不锈钢盖选配/A4-70 螺钉，无牌号；绝缘等级正文 F、英文铭牌图例 H 冲突（以铭牌为准）；VFD 最低频率英文 2023 为 25 Hz、中文 2026 为 30 Hz 冲突，不写死数值；FM 油室 DI 英文标配/中文选配、ATEX 标记 2G vs 2Gk/Gb 等版本差异不自行统一。pH、密度、粘度、含固率、最大颗粒、最大启动次数、热保护动作温度、绝缘电阻 MΩ 阈值、轴承/振动烈度限值、DI 动作电阻值、油量（英文版）手册未给，不推算。本系列 6 个 cause_key 暂无公开可溯源可挂载案例（C 区零结果；同型号案例 sulzer-crispijana-rw6533-bearing-burnout-2019 为高浓度污泥致轴承损坏/电机烧毁，不属 §7.2.1 任一原因，不挂载，仅作边界）。
+            entries:
+              - mixer-abs-rw400-650-ng-vibration-uneven-flow
       - id: mixer
         name: 搅拌机（立式/桨式）
         status: planned

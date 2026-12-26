@@ -1,0 +1,212 @@
+id: screw-pump-netzsch-nemo-nm-by-loud-noise
+equipment: 螺杆泵（污泥/加药输送）
+applies_to:
+  brand: NETZSCH（耐驰）
+  series: NEMO NM BY
+  models:
+  - NETZSCH NEMO NM BY 系列（手册列出的泵规格：NM 015、NM 021、NM 031、NM 038、NM 045、NM 053、NM 063、NM 076、NM 090、NM 105、NM 125；具体订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不含 NEMO NS、BP、SA、BT、MY 等其他系列）
+title: The pump is running loudly（泵运行噪声大）
+phenomenon:
+- 耐驰 NM BY 螺杆泵噪声大
+- NETZSCH NEMO NM BY 泵运行噪声大
+- NEMO NM BY 泵运行噪声大
+- NM090BY 螺杆泵噪声大
+- NM038BY 泵运行噪声大
+- NM053BY 螺杆泵噪声大
+- NM 090 BY 运行噪声大
+- NM 038 BY 运行噪声大
+triage:
+- id: q1
+  ask: 检查吸程、吸入阻力和介质温度：是否吸程过大或压力过低，出现汽蚀迹象（噪声、流量/压力下降、振动）？
+  why: 第36页 8.1 Trouble Chart 第14行（8-r14）原因原文：“The suction is too great or pressure too low (cavitation).”；第37页同行 Remedy：“Decrease suction resistance, lower the temperature of the liquid medium, install the pump at a lower location.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 不符合
+    then: q2
+- id: q2
+  ask: 检查运行记录和吸入侧：泵是否曾干运转（泵腔未灌满、吸入侧断液、无干转保护）？
+  why: 第36页 8.1 Trouble Chart 第15行（8-r15）原因原文：“The pump is running dry.”；第37页同行 Remedy：“Fill up the pump, provide for dry running protection, move the pipes.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 不符合
+    then: q3
+- id: q3
+  ask: 停机检查定子和介质温度：定子是否磨损，或液体温度是否过低？
+  why: 第36页 8.1 Trouble Chart 第16行（8-r16）原因原文：“The stator is worn out, or temperature of liquid is too low.”；第37页同行 Remedy：“Replace with a new stator or ensure correct liquid temperature.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 不符合
+    then: q4
+- id: q4
+  ask: 停机检查定子：定子材质是否发脆（开裂、脆化）？
+  why: 第36页 8.1 Trouble Chart 第17行（8-r17）原因原文：“The stator material is brittle.”；第37页同行 Remedy：“Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 不符合
+    then: q5
+- id: q5
+  ask: 停机检查转子：转子是否磨损（磨损、腐蚀或汽蚀痕迹）？
+  why: 第36页 8.1 Trouble Chart 第18行（8-r18）原因原文：“The rotor is worn out.”；第37页同行 Remedy：“Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 不符合
+    then: q6
+- id: q6
+  ask: 停机拆检万向节：万向节是否磨损（间隙、松旷或润滑不良）？
+  why: 第36页 8.1 Trouble Chart 第19行（8-r19）原因原文：“The joints are worn out.”；第37页同行 Remedy：“Replace relevant parts, carefully reseal and lubricate.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 不符合
+    then: q7
+- id: q7
+  ask: 停机检查机组：泵与驱动装置是否不同轴（联轴器/找正偏斜）？
+  why: 第36页 8.1 Trouble Chart 第20行（8-r20）原因原文：“The pump and drive are not axially aligned.”；第37页同行 Remedy：“Re-align the unit.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 不符合
+    then: q8
+- id: q8
+  ask: 停机检查联轴器：弹性元件是否磨损？
+  why: 第36页 8.1 Trouble Chart 第21行（8-r21）原因原文：“The elastic element of the coupling is worn out.”；第37页同行 Remedy：“Use a new connection and re-align the pump.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 不符合
+    then: q9
+- id: q9
+  ask: 停机断电后检查滚动轴承：是否损坏（异响、卡滞、发热或拆检损坏）？
+  why: 第36页 8.1 Trouble Chart 第22行（8-r22）原因原文：“The roller bearings are destroyed.”；第37页同行 Remedy：“Replace roller bearings, lubricate, reseal. At higher temperatures observe the lubricant and the bearings.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 不符合
+    other: 本条目（The pump is running loudly）列出的 9 条原因均已排除；按手册第 8.2 节交叉定位仍无法确定时联系 NETZSCH/厂家，不要自行拆检或改工艺参数，也不要把本手册没有的原因补进来。
+causes:
+- id: c1
+  cause: The suction is too great or pressure too low (cavitation).
+  prior: medium
+  confirm: 检查吸程、吸入管阻力和介质温度是否导致汽蚀；手册未给汽蚀余量/最低吸入压力数值
+  fix: Decrease suction resistance, lower the temperature of the liquid medium, install the pump at a lower location.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第14行（8-r14）；第37页同行 Remedy
+    quote: The suction is too great or pressure too low (cavitation).
+- id: c2
+  cause: The pump is running dry.
+  prior: high
+  confirm: 检查泵腔是否灌满、吸入侧是否断液以及有无干转保护；手册强调严禁干运转，几转即可损坏定子
+  fix: Fill up the pump, provide for dry running protection, move the pipes.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第15行（8-r15）；第37页同行 Remedy
+    quote: The pump is running dry.
+- id: c3
+  cause: The stator is worn out, or temperature of liquid is too low.
+  prior: medium
+  confirm: 停机后检查定子内衬磨损情况（手册未给配合间隙/寿命数值），并核对液体温度是否过低；必要时更换新定子或确保液体温度正确
+  fix: Replace with a new stator or ensure correct liquid temperature.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第16行（8-r16）；第37页同行 Remedy
+    quote: The stator is worn out, or temperature of liquid is too low.
+- id: c4
+  cause: The stator material is brittle.
+  prior: medium
+  confirm: 停机后检查定子是否有脆裂/老化迹象，并核对介质是否符合订货资料；必要时更换定子材质
+  fix: Fit a new stator. Check the liquid medium agrees with order details; if necessary change the stator material.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第17行（8-r17）；第37页同行 Remedy
+    quote: The stator material is brittle.
+- id: c5
+  cause: The rotor is worn out.
+  prior: medium
+  confirm: 停机后检查转子磨损、腐蚀、汽蚀痕迹并查找原因；手册未给转子间隙/直径磨损限值
+  fix: Change rotor, establish the cause. Wear and tear, corrosion, cavitation; if necessary change to a different material or coating.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第18行（8-r18）；第37页同行 Remedy
+    quote: The rotor is worn out.
+- id: c6
+  cause: The joints are worn out.
+  prior: medium
+  confirm: 停机后按手册检查万向节/连接杆磨损；若需润滑按 SM-Pin Joint Seals 对应表，不用其他系列油量
+  fix: Replace relevant parts, carefully reseal and lubricate.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第19行（8-r19）；第37页同行 Remedy
+    quote: The joints are worn out.
+- id: c7
+  cause: The pump and drive are not axially aligned.
+  prior: medium
+  confirm: 停机后检查泵与驱动装置的同轴度/找正状态；手册未给允许偏差数值，德文130页旧版无此行
+  fix: Re-align the unit.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第20行（8-r20）；第37页同行 Remedy
+    quote: The pump and drive are not axially aligned.
+- id: c8
+  cause: The elastic element of the coupling is worn out.
+  prior: medium
+  confirm: 停机后检查联轴器弹性元件是否磨损；如更换新连接件，按手册重新找正泵
+  fix: Use a new connection and re-align the pump.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第21行（8-r21）；第37页同行 Remedy
+    quote: The elastic element of the coupling is worn out.
+- id: c9
+  cause: The roller bearings are destroyed.
+  prior: medium
+  confirm: 停机后检查滚动轴承状态；更换轴承、润滑并重新密封，温度较高时注意润滑剂和轴承；手册未给轴承型号/温度限值
+  fix: Replace roller bearings, lubricate, reseal. At higher temperatures observe the lubricant and the bearings.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第22行（8-r22）；第37页同行 Remedy
+    quote: The roller bearings are destroyed.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 螺杆泵严禁干运转（手册写明干转几转即可损坏定子）、严禁对着关闭的进出口阀运行，启动前必须开阀排气并灌泵；正排量泵可产生足以使容器或管路爆裂的压力。出现异常声响/振动、电机严重故障、大量泄漏、过载或堵转时立即停机，检修前断电、卸压、冷却并挂牌上锁，由专业人员按手册第7、8章作业；防爆/变频运行还须满足手册的 PTC、干运转保护和超压保护要求（第12–13、25–27页）

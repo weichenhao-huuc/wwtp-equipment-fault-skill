@@ -238,3 +238,22 @@
 {"id": "i238", "text": "MDS510 叠螺机", "expect": "type:screw-press"}
 {"id": "i239", "text": "MDS510", "expect": "unknown"}
 {"id": "i240", "text": "MDS200", "expect": "unknown"}
+{"id": "i241", "text": "ABS RW 400 潜水搅拌器", "expect": "line:abs-rw400-650-ng"}
+{"id": "i242", "text": "ABS RW 650 NG 潜水搅拌器", "expect": "line:abs-rw400-650-ng"}
+{"id": "i243", "text": "Sulzer ABS RW 650 搅拌器", "expect": "line:abs-rw400-650-ng"}
+{"id": "i244", "text": "RW 6533 潜水搅拌器", "expect": "line:abs-rw400-650-ng"}
+{"id": "i245", "text": "RW 4021", "expect": "line:abs-rw400-650-ng"}
+{"id": "i246", "text": "潜水搅拌器", "expect": "type:submersible-mixer"}
+{"id": "i247", "text": "潜水推流器", "expect": "type:submersible-mixer"}
+{"id": "i248", "text": "Flygt 潜水搅拌器", "expect": "type:submersible-mixer"}
+{"id": "i249", "text": "RW 400 LW 潜水搅拌器", "expect": "type:submersible-mixer"}
+{"id": "i250", "text": "NETZSCH NEMO NM BY 螺杆泵", "expect": "line:netzsch-nemo-nm-by"}
+{"id": "i251", "text": "NEMO NM BY", "expect": "line:netzsch-nemo-nm-by"}
+{"id": "i252", "text": "NM090BY", "expect": "line:netzsch-nemo-nm-by"}
+{"id": "i253", "text": "NM 038 BY 螺杆泵", "expect": "line:netzsch-nemo-nm-by"}
+{"id": "i254", "text": "耐驰 NM BY 螺杆泵", "expect": "line:netzsch-nemo-nm-by"}
+{"id": "i255", "text": "螺杆泵", "expect": "type:screw-pump"}
+{"id": "i256", "text": "单螺杆泵", "expect": "type:screw-pump"}
+{"id": "i257", "text": "NETZSCH NEMO NS 螺杆泵", "expect": "type:screw-pump"}
+{"id": "i258", "text": "NEMO NS", "expect": "unknown"}
+{"id": "i259", "text": "Mono 螺杆泵", "expect": "type:screw-pump"}

@@ -1,0 +1,170 @@
+id: screw-pump-netzsch-nemo-nm-by-shaft-seal-leak
+equipment: 螺杆泵（污泥/加药输送）
+applies_to:
+  brand: NETZSCH（耐驰）
+  series: NEMO NM BY
+  models:
+  - NETZSCH NEMO NM BY 系列（手册列出的泵规格：NM 015、NM 021、NM 031、NM 038、NM 045、NM 053、NM 063、NM 076、NM 090、NM 105、NM 125；具体订单型号、级数、压力、材质、转速、功率按铭牌与订货确认书；不含 NEMO NS、BP、SA、BT、MY 等其他系列）
+title: The shaft seal is leaking（轴封泄漏）
+phenomenon:
+- 耐驰 NM BY 螺杆泵轴封泄漏
+- NETZSCH NEMO NM BY 轴封泄漏
+- NEMO NM BY 轴封泄漏
+- NM090BY 螺杆泵轴封泄漏
+- NM038BY 泵轴封泄漏
+- NM053BY 螺杆泵轴封泄漏
+- NM 090 BY 轴封泄漏
+- NM 038 BY 轴封泄漏
+triage:
+- id: q1
+  ask: 检查介质是否在静置时沉积或硬化（停机后泵内/管路是否有板结、结块）？
+  why: 第36页 8.1 Trouble Chart 第8行（8-r8）原因原文：“The liquid medium sediments or hardens when left to stand.”；第37页同行 Remedy：“Clean the pump and rinse through after each run.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 不符合
+    then: q2
+- id: q2
+  ask: 停机断电后检查滚动轴承：是否损坏（异响、卡滞、发热或拆检损坏）？
+  why: 第36页 8.1 Trouble Chart 第22行（8-r22）原因原文：“The roller bearings are destroyed.”；第37页同行 Remedy：“Replace roller bearings, lubricate, reseal. At higher temperatures observe the lubricant and the bearings.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 不符合
+    then: q3
+- id: q3
+  ask: 检查填料函：填料压盖是否压得过紧？
+  why: 第36页 8.1 Trouble Chart 第26行（8-r26）原因原文：“The stuffing box is incorrectly tightened.”；第37页同行 Remedy：“Service stuffing box according to page 7.4, if necessary renew worn shaft.”（Remedy 写“page 7.4”，本手册 §7.4 为双端面机械密封缓冲液系统，页码疑点照录）
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 不符合
+    then: q4
+- id: q4
+  ask: 检查填料：所装填料是否与输送介质不相适应（溶胀、腐蚀、损坏）？
+  why: 第36页 8.1 Trouble Chart 第27行（8-r27）原因原文：“The packing is not suited to the liquid medium.”；第37页同行 Remedy：“Replace fitted packing with another packing type.”
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 不符合
+    then: q5
+- id: q5
+  ask: 检查机械密封和转向：旋转方向是否与铭牌/订货确认书要求相反？
+  why: '第36页 8.1 Trouble Chart 第28行（8-r28）原因原文：“Mechanical seal : rotation is incorrect.”；第37页同行 Remedy：“Change electrical connection.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 不符合
+    then: q6
+- id: q6
+  ask: 停机断电卸压后检查机械密封：动环与配对环是否失效（裂纹、磨损、密封面损坏）？
+  why: '第36页 8.1 Trouble Chart 第29行（8-r29）原因原文：“Mechanical seal : mechanical seal and mating ring have failed.”；第37页同行 Remedy：“Replace relevant rings with new ones.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 不符合
+    then: q7
+- id: q7
+  ask: 停机断电卸压后检查机械密封：弹性体是否损坏、溶胀或发脆？
+  why: '第36页 8.1 Trouble Chart 第30行（8-r30）原因原文：“Mechanical seal : elastomers damaged, swollen or brittle.”；第37页同行 Remedy：“Replace elastomers. Check whether the liquid medium agrees with order details, if necessary change material.”'
+  options:
+  - key: a
+    text: 是 / 符合该原因
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 不符合
+    other: 本条目（The shaft seal is leaking）列出的 7 条原因均已排除；按手册第 8.2 节交叉定位仍无法确定时联系 NETZSCH/厂家，不要自行拆检或改工艺参数，也不要把本手册没有的原因补进来。
+causes:
+- id: c1
+  cause: The liquid medium sediments or hardens when left to stand.
+  prior: high
+  confirm: 检查停机静置后介质是否沉积或硬化、泵内是否板结；手册未给静置时间限值
+  fix: Clean the pump and rinse through after each run.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第8行（8-r8）；第37页同行 Remedy
+    quote: The liquid medium sediments or hardens when left to stand.
+- id: c2
+  cause: The roller bearings are destroyed.
+  prior: medium
+  confirm: 停机后检查滚动轴承状态；更换轴承、润滑并重新密封，温度较高时注意润滑剂和轴承；手册未给轴承型号/温度限值
+  fix: Replace roller bearings, lubricate, reseal. At higher temperatures observe the lubricant and the bearings.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第22行（8-r22）；第37页同行 Remedy
+    quote: The roller bearings are destroyed.
+- id: c3
+  cause: The stuffing box is incorrectly tightened.
+  prior: high
+  confirm: 检查填料函压紧程度，按手册维护；手册 Remedy 写“page 7.4”，但本 60 页手册 §7.4 实为双端面机械密封缓冲液系统，未见填料函维护步骤，疑为旧版页码遗留，照录并向厂家确认
+  fix: Service stuffing box according to page 7.4, if necessary renew worn shaft.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第26行（8-r26）；第37页同行 Remedy；Remedy 写“page 7.4”，本手册 §7.4 为双端面机械密封缓冲液系统，页码疑点照录
+    quote: The stuffing box is incorrectly tightened.
+- id: c4
+  cause: The packing is not suited to the liquid medium.
+  prior: medium
+  confirm: 检查填料材质/状态与介质是否相容；必要时更换其他填料类型；手册未给填料牌号表
+  fix: Replace fitted packing with another packing type.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第27行（8-r27）；第37页同行 Remedy
+    quote: The packing is not suited to the liquid medium.
+- id: c5
+  cause: 'Mechanical seal : rotation is incorrect.'
+  prior: high
+  confirm: 按铭牌/订货确认书核对泵转向；若为机械密封且转向错误，按手册改变电气接线，由合格人员操作
+  fix: Change electrical connection.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第28行（8-r28）；第37页同行 Remedy
+    quote: 'Mechanical seal : rotation is incorrect.'
+- id: c6
+  cause: 'Mechanical seal : mechanical seal and mating ring have failed.'
+  prior: medium
+  confirm: 停机断电卸压后检查机械密封动环和配对环；若失效，按手册更换相关密封环
+  fix: Replace relevant rings with new ones.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第29行（8-r29）；第37页同行 Remedy
+    quote: 'Mechanical seal : mechanical seal and mating ring have failed.'
+- id: c7
+  cause: 'Mechanical seal : elastomers damaged, swollen or brittle.'
+  prior: medium
+  confirm: 停机断电卸压后检查机械密封弹性体；更换弹性体并核对介质是否符合订货资料，必要时更换材质
+  fix: Replace elastomers. Check whether the liquid medium agrees with order details, if necessary change material.
+  sources:
+  - type: manual
+    doc: netzsch-nemo-nm-by
+    section: 第36页 8.1 Trouble Chart 第30行（8-r30）；第37页同行 Remedy
+    quote: 'Mechanical seal : elastomers damaged, swollen or brittle.'
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 螺杆泵严禁干运转（手册写明干转几转即可损坏定子）、严禁对着关闭的进出口阀运行，启动前必须开阀排气并灌泵；正排量泵可产生足以使容器或管路爆裂的压力。出现异常声响/振动、电机严重故障、大量泄漏、过载或堵转时立即停机，检修前断电、卸压、冷却并挂牌上锁，由专业人员按手册第7、8章作业；防爆/变频运行还须满足手册的 PTC、干运转保护和超压保护要求（第12–13、25–27页）
