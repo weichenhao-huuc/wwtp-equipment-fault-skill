@@ -79,6 +79,14 @@ causes:
     doc: prominent-sigma2-s2ba
     section: 13 Troubleshooting p63 警告（13-r7 **）
     quote: If the pump diaphragm rupture sensor triggers, stop the pump immediately and only operate once a new multi-layer safety diaphragm has been fitted.
+  - type: case
+    case_id: "anqing-no3-waterworks-pac-2025"
+    title: "三水厂及时排除4号PAC加药泵流量异常隐患"
+    author: "张伟（制水）"
+    year: 2025
+    venue: "安庆水务集团有限公司官网（2025-07-16）"
+    note: "安庆水务三水厂净化车间 4 号 PAC 加药泵（原文未写品牌/型号/泵型，非 ProMinent Sigma/2 Basic S2Ba）：4 号泵原设定 300 L/h、实际仅 100 L/h，原文称“确认该流量异常是因6号泵泵膜破损渗漏所致”，对 6 号泵更换内膜、4 号泵清沙并临时加风扇降温后“故障设备恢复正常运行”。仅作 13-r7“隔膜泄漏”的跨品牌弱旁证：原文写“泵膜破损渗漏”且更换内膜，但未写“背板漏液”或漏液具体部位，也未写泵头螺钉、电机温度或压力/流量测量；不套用 300/100 L/h 等数值，不计型号级覆盖；原文 4 号/6 号泵编号及因果表述照录不推断。"
+    quote: "经进一步勘察，确认该流量异常是因6号泵泵膜破损渗漏所致，若不及时处理，可能导致设备运行故障，影响供水安全。"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
