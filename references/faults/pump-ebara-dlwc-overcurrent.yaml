@@ -172,6 +172,14 @@ causes:
     section: 12 TROUBLESHOOTING 第5组第6条（12-r38）
     quote: Excessive flow
     note: 全家族共用故障表，DL W/C 适用
+  - type: case
+    case_id: "taishan-crf-pump-overload-2023"
+    title: "潜水泵过载报警原因分析及处理"
+    author: "华朝旭（台山核电合营有限公司）"
+    year: 2023
+    venue: "期刊网（chinaqikan.com）论文全文页面（未显示期刊名/卷期/页码）"
+    note: "某核电站 CRF 潜水泵 2CRF1270PO（未写品牌/型号，非 DL W/C，非污水厂）：出口耦合泄漏及设计扬程过大导致工作扬程低、实际流量 220 m³/h 大于设计 100 m³/h，实测电流 68 A 大于额定 55 A，车削叶轮后流量、电流下降并消除过载；仅作“扬程低/流量过大→过电流”的跨品牌、跨行业 L2 旁证，原文匿名某核电站，不套用其电压、电流、功率、流量或叶轮直径数值。"
+    quote: "通过测量，发现该泵的实测流量为220m3/h，而设计流量为100m3/h。 因此该泵的设计扬程远大于实际应用所需扬程，导致该潜水泵的运行流量大于设计流量，运行电流大于额定电流。"
 - id: c7
   cause: 水泵吸入异物。
   prior: high
