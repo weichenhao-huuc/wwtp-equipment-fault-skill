@@ -178,3 +178,79 @@
   5. 本手册是北美版 2011 文件，压力单位 bar 与 VFD 页 psi/60 Hz 例并存；不能把 60 psi、60 Hz 示例当 NM BY 额定参数。
 - **B 条目结构建议（只作交接提示，A 岗不写条目）**：按 11 个现象拆成 11 条条目，每条只纳入 P 列勾选的 8-rN；同一原因出现在多列时分别引用同一 quote 和同一处置，不重复造原因。11 条现象中 P1–P11 均可从原表逐字取标题；`8-r17`、`8-r20`、`8-r24` 等跨列原因较多，triage 时优先用现场可观察量（是否灌泵/吸入口空气、吸入管泄漏、压力表、电流、介质温度、粘度/含固率、拆检转子/定子/轴承、轴封外观等）区分，不要把手册已给的型号配置当现场提问。
 - **结论**：**建议主审在有保留条件下转 active**：本手册是完整 60 页厂商说明书（第三方托管），第 8 章故障矩阵可逐行核对（30 行 × 11 列，90 个 X 全部还原）；但需主审确认来源性质（E.W. Process 托管）可接受、B.1 新版未核对、8-r26 页码疑点和版本差异是否影响条目表述；若主审要求官网直链或最新 B.1 完整版作为主源，则本轮只能停在“手册侦察完成、待版本确认”，不转 active。
+
+## 8. 收尾复核（2026-12-26 A+C 收尾任务追加；不改前文主源摘录、quote 与页码）
+
+> 说明：本节是收尾复核追加段。前文第 1–7 节是既有主源摘录与初轮结论，保持原样；第 170 行“ManualsLib 403、未取得全文、不声称已核对 B.1”描述的是前一轮状态，本轮补充核对结果见本节。
+
+### 8.1 复核卡
+
+- **既有主源（不变）**：NETZSCH Pumps North America, LLC `Operating and Maintenance Instructions — NEMO® Pump`，封面 `Model Number: NM BY`；60 页英文 PDF；各页页脚 `text no. 30100`（修订日期 1994–2004）；内附 2011 年 11 月 VFD 专页；E.W. Process 第三方托管 `https://www.ewprocess.com/wp-content/uploads/Netzsch-BY-Manual.pdf`；2026-12-26 重新下载核对：HTTP 200、1,348,812 bytes、60 页、元数据 `CreationDate 2006-10-11` / `ModDate 2014-12-23`、PDF p36–37 为第 8 章矩阵与 Remedy、90 个矢量 X 逐格可还原。来源性质仍为**厂商说明书 PDF、第三方 E.W. Process 网站托管，不是 netzsch.com 官网直链**。
+- **本轮取得的新版/补充资料**：
+  - **B.1 完整 PDF（已取得，全文可读）**：`Operating and maintenance instructions — Original Instructions — NM045BY - NM125BY....B.1`；URL `https://vnpumps360.com/wp-content/uploads/2023/07/IOM-NETZSCH-PCP-NM045.125-FSIP_compressed.pdf`；第三方泵销售/服务网站 VNPUMPS360 托管（非 NETZSCH 官网直链；PDF 第 2 页为 NETZSCH Vietnam Company Limited 联系页；文件名含 `FSIP_compressed`）；**211 页**、英文；4,703,328 bytes；PDF 元数据 `CreationDate 2020-02-03`、`ModDate 2023-07-14`、`Creator Apache FOP Version 2.2`、`Producer iLovePDF`。目录（PDF p3）`issued: 02.03.2018 Revision: 10 text no. 00001-1/1`；第 8 章（PDF p36，印刷页 43）`issued: 17.07.2017 Revision: 5 text no. 08000-1/2`；故障矩阵 PDF p37（印刷页 44，`PAGE 8.0R`，`text no. R 08000-1/2`）与 PDF p38（印刷页 45，`PAGE 8.1`，`text no. 08000-2/2`）。**仅覆盖 NM045BY–NM125BY....B.1**，不含 NM015BY/NM021BY/NM031BY/NM038BY。
+  - **ManualsLib**：直接 `requests.get` 三条 URL（`https://www.manualslib.com/manual/3214716/Netzsch-Nm038by.html`、`https://www.manualslib.com/manual/3527280/Netzsch-Nm125by-B-1-Series.html`、`https://www.manualslib.com/products/Netzsch-Nm038by-1273672.html`）均返回 **HTTP 403**（Cloudflare `Just a moment...`）；`web_fetch` 可读到页面摘要/FAQ，但只是预览，**不计作全文**。预览显示：NM038BY 为 109 页，封面字段 `NM038BY / D8411276 / 4300003998/000100 / 21.02.2018 / 4500201470`；NM125BY B.1 Series 为 211 页，封面 `NM045BY - NM125BY....B.1`。ManualsLib 的 NM038BY 全文（B.1 或 2018 版）本轮未取得，未做逐行对比。
+  - **其他尝试（不采用）**：Mingjie Pump 托管 `https://www.mingjiepump.com/wp-content/uploads/2024/03/NEMO%C2%AE-NM038BY02S12B-Pump-Operating-and-Maintenance-Instructions.pdf` 下载成功（220 页、17,341,926 bytes，PDF p1 `NM038BY02S12B / D488511-488512 / 43014775/0030 / 13.10.2015`；正文为扫描图，非 B.1，且仅针对 NM038BY02S12B 配置），**不作 B.1 版本核对**。
+- **主源是否建议变更**：**否（建议主源仍为 E.W. Process 托管的 60 页 NM BY 英文版）**。理由：① 新取得的 B.1 完整版只覆盖 NM045BY–NM125BY，不覆盖 NM015BY/NM021BY/NM031BY/NM038BY，不能整体替代覆盖 11 个泵规格的旧主源；② B.1 故障表有实质差异（8-r16 删除低温条款、8-r20 新增 P11 勾选、8-r13 处置混入德文句、8-r23 增加换驱动、8-r2 出现双句点等），若改主源会改变既有 11 条条目/90 条原因记录的 quote、现象归属与数值口径；③ B.1 同为第三方托管，来源性质不优于旧主源。**是否在条目中补充“B.1 差异提示”、是否未来以 B.1 为 NM045–NM125 的分段主源，交主审裁决；本轮不换主源、不改 YAML。**
+- **日期**：2026-12-26。
+
+### 8.2 B.1（211 页）与旧版（60 页）的总体结构差异
+
+- 旧版 60 页：第 8 章故障矩阵在 **PDF p36（1 页 30 行 × 11 列，90 个 X）**，Remedy 在 **PDF p37**；表页脚 `issued 20.09.95 / 21.09.95 / 22.09.95`、Revision 3、text no. `30100`。
+- B.1 211 页：第 8 章在 **PDF p36（8.0）、p37（8.0R，印刷页 44，原因 8-r1–8-r16）、p38（8.1，印刷页 45，原因 8-r17–8-r30）**，原因与 Remedy 同页；页脚 `issued 17.07.2017 Revision 5`、text no. `R 08000-1/2` / `08000-2/2`。11 个现象列 P1–P11 的列名、顺序与旧版一致；原因行仍为 30 行，`8-r1`–`8-r30` 与旧版逐行对应（B.1 未增删原因行）。
+- **勾选矩阵**：旧版 90 个 X；B.1 经页面 `x` 字符坐标 + 渲染图逐格核对为 **91 个 X**。**唯一勾选差异：8-r20 `The pump and drive are not axially aligned.` 旧版只勾 P6，B.1 勾 P6 与 P11（`The shaft seal is leaking`）**；其余 29 行勾选与旧版完全一致（8-r11 仍只在 P2–P5、不在 P11；8-r7/8-r8 仍不在 P3/P4）。
+
+### 8.3 A2 差异逐行清单（旧版 60 页 ↔ B.1 211 页）
+
+| cause_key | 旧版位置 / 原文 | B.1 位置 / 原文 | 差异与影响 | 备注 |
+|---|---|---|---|---|
+| 8-r1 | 旧 p36/37：`In new pumps or stators : the static friction is too great.` | B.1 p37：`In new pumps or stators: the static friction is too great.` | 仅冒号前空格差异；原因/处置/P1,P8 勾选无差异 | 逐项核对无实质差异 |
+| 8-r2 | 旧 p36/37：`The pump electrical equipment is not compatible with the electrical supply.` | B.1 p37：`The pump electrical equipment is not compatible with the electrical supply..` | B.1 原因末尾为**双句点 `..`**；处置/P1,P3,P4,P8 勾选同旧版 | 新排版/拼写瑕疵，照录 |
+| 8-r3 | 旧 p36/37：`The pressure is too high.` | B.1 p37：`The pressure is too high.` | 逐项核对无差异（原因、处置、P3,P8,P9,P10 同旧版） | — |
+| 8-r4 | 旧 p36/37：`There are foreign bodies in the pump.` | B.1 p37：同左 | 逐项核对无差异（P1,P7,P8 同旧版） | — |
+| 8-r5 | 旧 p36/37：`The temperature of the liquid medium is too high, the stator is too ductile.` | B.1 p37：同左 | 逐项核对无差异（P1,P7,P8,P9,P10 同旧版） | — |
+| 8-r6 | 旧 p36/37 原因同左；旧处置末尾：`Possibly change stator material..` | B.1 p37 原因同左；B.1 处置：`Check whether the liquid medium agrees with the order requirements. Possibly change stator material.` | 旧版处置末尾双句点 `..`，B.1 改为单句点 `.`；原因/P1,P7,P8,P9 无差异 | 旧版疑点“末尾 ..”在 B.1 已修正 |
+| 8-r7 | 旧 p36/37：`The solids content of the medium is too high and leads to blockages.` | B.1 p37：同左 | 逐项核对无差异（P1,P7,P8,P9；仍不在 P3/P4） | — |
+| 8-r8 | 旧 p36/37：`The liquid medium sediments or hardens when left to stand.` | B.1 p37：同左 | 逐项核对无差异（P1,P7,P8,P9,P10,P11；仍不在 P3/P4） | — |
+| 8-r9 | 旧 p36/37：原因同左；处置 `...prevent turbulance and air bubbles at the inlet.` | B.1 p37：原因同左；处置同左（仍为 `turbulance`） | 逐项核对无差异；B.1 仍保留拼写 `turbulance`（非 turbulence）；P3,P4,P5 同旧版 | 拼写照录 |
+| 8-r10 | 旧 p36/37：`The suction pipe is leaking.` | B.1 p37：同左 | 逐项核对无差异（P2,P3,P4,P5 同旧版） | — |
+| 8-r11 | 旧 p36/37：`The shaft seal is leaking.`；P2–P5 | B.1 p37：同左；P2–P5 | 原因/处置/勾选无差异；**B.1 仍只在 P2–P5 勾选、未在 P11 勾选** | 原表勾选异常在 B.1 仍存在 |
+| 8-r12 | 旧 p36/37：`The rpm is too low.`；处置 `In the case of adjustable drives : increase the rpm...` | B.1 p37：原因同左；处置 `In the case of adjustable drives: increase the rpm. If necessary change the drive.` | 仅冒号前空格差异；原因/处置实质/P3,P4 无差异 | — |
+| 8-r13 | 旧 p36/37：`With reduced diameter rotors : operating temperature has not been reached.`；处置 `Warm up the pump (stator) to operating temperature first of all.` | B.1 p37：原因 `With reduced diameter rotors: operating temperature has not been reached.`；处置 `Pumpe (Stator) erst auf Betriebstemperatur erwärmen.Warm up the pump (stator) to operating temperature first of all.` | **B.1 处置在英文前混入德文句 `Pumpe (Stator) erst auf Betriebstemperatur erwärmen.`（项目翻译：先将泵（定子）预热至工作温度；句号后无空格接英文同义句）**；原因仅冒号空格差异；P2,P3,P4 同旧版 | B.1 新增双语拼接瑕疵，照录 |
+| 8-r14 | 旧 p36/37：`The suction is too great or pressure too low (cavitation).` | B.1 p37：同左 | 逐项核对无差异（P3,P4,P5,P6,P9,P10 同旧版） | — |
+| 8-r15 | 旧 p36/37：`The pump is running dry.` | B.1 p37：同左 | 逐项核对无差异（P3,P4,P6,P7,P8,P9 同旧版） | — |
+| 8-r16 | 旧 p36/37：`The stator is worn out, or temperature of liquid is too low.`；处置 `Replace with a new stator or ensure correct liquid temperature.` | B.1 p37：原因 `The stator is worn out.`；处置 `Replace with a new stator.` | **实质差异**：B.1 删除了“or temperature of liquid is too low / or ensure correct liquid temperature”（低温条款）；B.1 该行只表示定子磨损；P2,P3,P4,P6 勾选同旧版 | 影响：若按 B.1 引用，8-r16 不再涵盖“液体温度过低”；旧版 8-r16 的低温含义需主审决定是否保留/是否另注 |
+| 8-r17 | 旧 p36/37：`The stator material is brittle.` | B.1 p38：同左 | 逐项核对无差异（P2,P3,P4,P6,P9,P10 同旧版） | — |
+| 8-r18 | 旧 p36/37：`The rotor is worn out.` | B.1 p38：同左 | 逐项核对无差异（P2,P3,P4,P6,P9 同旧版） | — |
+| 8-r19 | 旧 p36/37：`The joints are worn out.` | B.1 p38：同左 | 逐项核对无差异（P6 同旧版） | — |
+| 8-r20 | 旧 p36/37：`The pump and drive are not axially aligned.`；旧勾选 **P6** | B.1 p38：同左；B.1 勾选 **P6 + P11** | **勾选差异**：B.1 在 P11 `The shaft seal is leaking` 列新增 X（旧版仅 P6）；原因/处置文字无差异 | 唯一矩阵勾选变化；若未来按 B.1 建 P11 条目，本行会进入 P11；本轮不改旧主源条目 |
+| 8-r21 | 旧 p36/37：`The elastic element of the coupling is worn out.` | B.1 p38：同左 | 逐项核对无差异（P6 同旧版） | — |
+| 8-r22 | 旧 p36/37：`The roller bearings are destroyed.` | B.1 p38：同左 | 逐项核对无差异（P6,P11 同旧版） | — |
+| 8-r23 | 旧 p36/37：`The rpm is too high.`；处置 `In the case of adjustable drives : lower the rpm.` | B.1 p38：原因同左；处置 `In the case of adjustable drives : lower the rpm. If necessary change the drive.` | **B.1 处置末尾新增 `If necessary change the drive.`（必要时更换驱动装置）**；原因/P8 勾选同旧版 | 新增处置句 |
+| 8-r24 | 旧 p36/37：`The viscosity is too high.` | B.1 p38：同左 | 逐项核对无差异（P8 同旧版） | — |
+| 8-r25 | 旧 p36/37：`The specific weight of the medium is too high.` | B.1 p38：同左 | 逐项核对无差异（P8 同旧版） | — |
+| 8-r26 | 旧 p36/37：`The stuffing box is incorrectly tightened.`；处置 `Service stuffing box according to page 7.4, if necessary renew worn shaft.` | B.1 p38：同左（措辞、`page 7.4` 均未改） | 原因/处置/P8,P11 无差异；**B.1 §7.4 实际是 `7.4 Shaft Sealing through Single Mechanical Seal`（PDF p33–35 / 印刷页 39–41），仍不是填料函维护页** | `page 7.4` 疑点在 B.1 仍未修正 |
+| 8-r27 | 旧 p36/37：`The packing is not suited to the liquid medium.` | B.1 p38：同左 | 逐项核对无差异（P11 同旧版） | — |
+| 8-r28 | 旧 p36/37：`Mechanical seal : rotation is incorrect.` | B.1 p38：`Mechanical seal: rotation is incorrect.` | 仅冒号前空格差异；原因/处置/P2,P11 同旧版 | — |
+| 8-r29 | 旧 p36/37：`Mechanical seal : mechanical seal and mating ring have failed.` | B.1 p38：`Mechanical seal: mechanical seal and mating ring have failed.` | 仅冒号前空格差异；原因/处置/P11 同旧版 | — |
+| 8-r30 | 旧 p36/37：`Mechanical seal : elastomers damaged, swollen or brittle.` | B.1 p38：`Mechanical seal: elastomers damaged, swollen or brittle.` | 仅冒号前空格差异；原因/处置/P11 同旧版 | — |
+
+### 8.4 原表照录异常复核（对本轮任务 3 个复核点）
+
+- **8-r11 轴封泄漏只在 P2–P5 勾选、P11 未勾选**：已在旧版 PDF p36 渲染图与矢量 X（90 个 X 全还原）核对，确认 P2、P3、P4、P5 有 X，P11 无 X；B.1 PDF p37 亦为 P2–P5、P11 无 X。**两版一致，照录，不补 X、不改 quote。**
+- **8-r26 Remedy 写 `page 7.4`，与 §7.4 双端面机封缓冲液系统不符**：旧版 §7.4（PDF p32–33）确为 `Double Mechanical Seal in "back-to-back" Arrangement with Buffer Fluid System`，不是填料函维护；B.1 §7.4（PDF p33–35）为 `Shaft Sealing through Single Mechanical Seal`，也不是填料函维护。**旧版与 B.1 均未给出 `page 7.4` 对应的填料函维护步骤；原文照录，不改条目。**
+- **8-r6 Remedy 末尾 `..`**：旧版 PDF p37 确为 `Possibly change stator material..`（双句点）；B.1 p37 为单句点 `.`。旧版异常属实；B.1 已修正。
+- **8-r9 `turbulance` 拼写**：旧版 PDF p37 与 B.1 p37 均作 `turbulance`（非 `turbulence`）。旧版异常属实；B.1 未修正。
+- **8-r7/8-r8 不在 P3/P4 勾选**：旧版 PDF p36 与 B.1 PDF p37 均确认：8-r7 为 P1,P7,P8,P9；8-r8 为 P1,P7,P8,P9,P10,P11；均未勾 P3/P4。**两版一致，照录。**
+
+### 8.5 疑点与边界（收尾）
+
+- **B.1 覆盖范围限制**：B.1 完整版只覆盖 `NM045BY - NM125BY....B.1`（7 个规格：045/053/063/076/090/105/125，具体以 B.1 文件范围为准）；不覆盖 NM015BY、NM021BY、NM031BY、NM038BY。NM038BY 只拿到 ManualsLib 预览（109 页，2018 版封面），未取得全文；Mingjie 的 220 页 NM038BY02S12B 是 2015 年、扫描正文、非 B.1，不能补作 B.1 核对。**因此本轮不能声称“B.1 全系列 11 个泵规格已逐行核对”；仅核对 NM045–NM125 B.1 的故障表。**
+- **B.1 来源性质**：VNPUMPS360 是第三方泵销售/服务网站，非 NETZSCH 官方直链；文件内页有 NETZSCH Vietnam 联系信息（可能为区域副本）。作为版本差异核对材料可用；作为新主源仍需主审接受来源性质并确认是否覆盖全部型号。
+- **B.1 故障表新增/遗留瑕疵**：8-r2 原因末尾双句点 `..`；8-r13 处置混入德文句后无空格接英文；8-r26 `page 7.4` 仍指向机械密封而非填料函；8-r9 `turbulance` 仍在；8-r16 删除“液体温度过低”语义；8-r20 新增 P11 勾选。以上均只记录，不自行统一、不改既有条目 quote。
+- **德文 130 页旧版**：前文第 1.2 节已记 29 行、缺“不同轴”行；本轮未重复下载核对，B.1 对照只用英文 60 页旧版。
+- **未解决疑点（交主审）**：
+  1. 是否在未来把 NM045–NM125 的 B.1 作为独立分段主源/版本提示写入条目，还是维持旧 60 页主源并仅在手册摘录保留本节？
+  2. 若未来采用 B.1：8-r16 是否删除低温语义、8-r20 是否纳入 P11、8-r13 德文句是否照录/翻译、8-r2 双句点是否照录，需主审定口径。
+  3. NM038BY 的 B.1 全文（ManualsLib 109 页 2018 版）未取得；如需覆盖 NM038BY，需另找可完整下载的官方或可接受第三方全文。
+  4. 8-r26 `page 7.4` 在两版均不符，仍需向厂家确认正确的填料函维护页；本轮不补造。
+- **改动边界**：仅本手册文件追加第 8 节、共享施工单 A/C 区；未改第 1–7 节、未改任何 faults/catalog/unknown-trees/tests/README/SKILL/docs、未运行 git。

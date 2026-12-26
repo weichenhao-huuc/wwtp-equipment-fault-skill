@@ -232,3 +232,54 @@ In these cases the unit should be immediately switched off and inspected. If no 
 6. 油品更换：英文 §4.1 `oil change is not necessary`；中文 §9.3–9.4 给排油/加油步骤与注油量（新版补充）。
 7. 型号与文件范围：英文只覆盖 RW 400/650 + RCP 400/500（42 页）；中文 6006183-07 覆盖 RW 400/650/750/900、LW/DM、RW 480、RW 550、RCP 400/500/800、SB-KA（44 页），不能把中文版更宽型号表并入本 line。
 8. 中文 §9.2.1 故障列表去掉英文 r1/r2 的 “RW” 限定，改用通用“叶轮”；英文更具体，本摘录以英文适用对象为准（见 A2）。
+
+## 9. 收尾复核（2026-12-26，A 区；不删改上文摘录、quote 与页码）
+
+### A1 复核卡
+
+- 复核范围：既有主源英文 Original Instructions `6006546-03 (07.2023)`（42 页）与中文交叉版 `6006183-07 (04.2026)`（44 页）保持不变；本轮追查现行官方 TDS/样本，核对材质、轴/螺旋桨/密封材质、泄漏/温度传感器、绝缘、ATEX、允许介质温度/密度/pH/粘度、安装型式、重量/功率。
+- 本轮实际取得（官方直链，均已下载/读取文本并核对页数/日期）：
+  1. **RW 400 TDS（50 Hz，英文）**：`https://www.sulzer.com/en/-/media/files/products/submersible-mixers/submersible-mixer-type-abs-rw/technical-data-sheets/rw_400_tds.pdf`，2 页，页脚印 `50Hz en 07.2025`，PDF 元数据 `2025-07-23`；本地副本 `C:\Users\31315\AppData\Local\Temp\abs_rw400_650_ng\rw400_tds_en.pdf`（167,207 bytes）。
+  2. **RW 650 TDS（50 Hz，英文）**：`https://www.sulzer.com/en/-/media/files/products/submersible-mixers/submersible-mixer-type-abs-rw/technical-data-sheets/rw_650_tds.pdf`，2 页，页脚印 `50Hz en 07.2025`，PDF 元数据 `2025-07-23`；本地副本 `...\rw650_tds_en.pdf`（228,526 bytes）。
+  3. **RW 400 / RW 650 中文 TDS（50 Hz）**：`https://www.sulzer.com/zh-cn/-/media/files/products/submersible-mixers/submersible-mixer-type-abs-rw/technical-data-sheets/rw_400_tds.pdf`（页脚 `23.05.2022`）、`.../rw_650_tds.pdf`（页脚 `01.07.2021`）；用于版本交叉核对，不替代英文 2025 TDS。
+  4. **RW 400 TDS 60 Hz（英文）**：`https://www.sulzer.com/en/-/media/files/products/submersible-mixers/submersible-mixer-type-abs-rw/technical-data-sheets/rw_400_60hz_tds.pdf`；只做 60 Hz 性能/材质交叉核对，未作为主源；RW 650 60 Hz TDS 本轮未下载。
+  5. **官方样本 `E10336 en 10.2024`**（`Mixing solutions Submersible mixers type ABS RW 200–650`，8 页）：`https://www.sulzer.com/en/-/media/files/products/submersible-mixers/submersible-mixer-type-abs-rw/brochures/submersiblemixerstypeabs_rw200650_e10336.pdf`，页脚 `E10336 en 10.2024, Copyright © Sulzer Ltd 2024`，PDF 元数据 `2024-10-30`；本地副本 `...\rw400_650_brochure_en.pdf`（1,080,423 bytes）。只作现行官方 ATEX/FM/CSA 口径和系列范围交叉核对，不是本 line 完整说明书，不拼版。
+  6. 官方产品页（英文中国站/中文站）：`https://www.sulzer.com/en/china/shared/products/submersible-mixer-type-abs-rw`、`https://www.sulzer.com/zh-cn/shared/products/submersible-mixer-type-abs-rw`；中文页写“危险场所 ATEX（Ex II 2G Ex h db IIB T4 Gb）、FM 和 CSA 可供选择”。
+- 主源是否变更：**否**。TDS（2 页）与样本（8 页）是现行官方技术数据表/营销样本，不能替代 42 页 Original Instructions，也不改 6 条 cause_key 和 quote。
+
+### A2 差异逐行清单（TDS/样本 vs 主源）
+
+| 项目 | 主源/2026 中文交叉版 | 2025 TDS / 2024 样本（或中文 TDS） | 差异/结论 |
+|---|---|---|---|
+| 故障表/6 条 cause_key | 英文 §7.2.1（p38）7 条 Possible causes，本 line 取 RW 相关 6 条 r1–r5、r7 | TDS 无故障表；样本无故障表 | 无可比故障行；6 条 cause_key 与 quote 全部不变 |
+| 材质（EC 铸铁） | 主手册只给“耐磨叶轮/不锈钢盖选配/A4-70 螺钉”，无牌号 | TDS p2：电机壳 `EN-GJL-250, painted`；滑动支架 RW400 `EN-GJL-250/EN-GJS-400-18 painted, polyamide`、RW650 `EN-GJS-400-18 painted, polyamide`；电机轴 `Stainless steel 1.4021 (AISI 420)`；叶轮 `1.4571 (AISI 316Ti)`；紧固件 `1.4401 (AISI 316)` | **补充**：官方 TDS 首次给出完整牌号，但属 TDS 而非主手册；是否写入条目/材质字段由主审决定，不自行改 quote |
+| 材质（CR 不锈钢） | 同上 | TDS p2：电机壳 `1.4404 (AISI 316L)`；滑动支架 `1.4408 / polyamide (CF-8M)`；电机轴 `1.4404 (AISI 316L)`；叶轮 `1.4571 (AISI 316Ti)`；紧固件 `1.4401 (AISI 316)` | 同上；EC/CR 两版均列，不把 CR 当标配 |
+| 轴 / 螺旋桨 / 密封 | 主手册无牌号、无密封材质 | TDS p1：Propeller 2- or 3-blade axial；shaft sealing：Mechanical seal `Silicon carbide / Silicon carbide`；O-rings and lip seals `NBR`；选配 seals in viton、double MS；Solids deflection ring 保护机械密封 | **补充**：SiC/SiC 机封、NBR O 圈/唇封为选配丁腈/氟胶；不推导到其他部位 |
+| 泄漏监测 DI | 英文 §1.3：Ex d IIB T4 无油室 DI；FM 认证 RW 400/650 与 RCP 400/500 带油室 DI；中文 §1.3：FM 可选配置可设油室 DI | TDS p1：`DI system with a sensor in the oil chamber (not in Ex version) and connection chamber`；样本 p2 写 ATEX/FM/CSA 可选，未逐项写 DI | **冲突/表述差异**：TDS 笼统写“非防爆版有油室 DI”，英文 IOM 写 FM 防爆带油室 DI，中文 IOM 写 FM 可选；三者不能统一，保留原文待主审裁决 |
+| 温度监测 | 英文主手册只写 thermal sensors/DI、未给动作温度；中文 §6.1 未给动作温度 | TDS p1：`Thermal sensors in the stator which open at 140 °C`；中文 TDS：“温度达140 °C时自动断开”；样本 p3 写 stator insulation class F（155°C），未写动作值 | **补充**：TDS 给 140°C 动作值；属 TDS 口径，是否进入条目/阈值由主审决定，不反写主手册 quote |
+| 绝缘等级 | 英文 §4.1 与铭牌图写 F，铭牌图例写 `Insul. Cl.H`；中文 §6.1 写 F | 英文 2025 TDS 与中文 TDS 均写 `insulation class F (155 °C)` | **冲突未解**：TDS 不写 H；不能消除英文铭牌图例 `H` 与正文 `F` 矛盾，仍以铭牌为准 |
+| ATEX 标记 | 英文 §1.3 `ATEX II 2G Ex db IIB T4 Gb`，英文 p13 铭牌 `II 2G Ex h db IIB T4 Gb`；中文 §1.3 `ATEX II 2Gk Ex h db IIB T4` | 2024 样本 p2：`Certification for ATEX (Ex II 2G Ex h db IIB T4 Gb), FM and CSA available as an option`；中文官网产品页同；TDS 只写 `Options: Explosion-proof version`，无 ATEX 标记 | **差异**：现行 2024/2025 官方口径支持 `2G Ex h db`（与英文铭牌一致），但中文 IOM 多 `k`；仍不自行统一，不改条目 |
+| 允许介质温度/潜没 | 英文 §1.3/§6.1：连续运行介质 ≤40°C，最大潜没 20 m（中文同） | TDS p1：`Maximum allowable temperature of the medium for continuous operation is 40 °C`，`max. submergence 20 m` | 一致；无新增阈值 |
+| 密度/pH/粘度/含固率 | 主手册未给 | 2025 TDS、2024 样本均未给 pH/密度/粘度/含固率（TDS 仅给 40°C 与 20 m） | 仍空白，不推算；保持原边界 |
+| 安装型式 | 英文 §6.1 四种安装（4a–4d）；支架/方形导杆、bracket、coupling；附件 lifting hoop 等 | TDS p1：`integrally casted installation bracket for attachment on a square guide tube`；`Different versions with a bracket for vertical angle adjustment and / or a flow ring`；Accessories：lifting hoop、vertical angle adjustment、vibration damper、vortex shield | 无新增安装型式；TDS 只确认方形导杆+角度调节/导流圈选件，不能新增 4e 或把附件当安装型式 |
+| 重量 | 英文 IOM p13：RW400 `96/107 kg`；RW650 `155/173/182/200/214/232 kg`；中文 IOM 同 | 英文 TDS p1：RW400 `92 kg`（无导流环）/`106 kg`（带导流环）；RW650 `150/180/200 kg`（无）/`168/198/218 kg`（带）；中文 TDS：RW400 `96/102 kg`；RW650 同英文 TDS | **冲突**：三套重量不一致（IOM 96/107、TDS 92/106、中文 TDS 96/102；650 IOM 155–232 vs TDS 150–218）；不写死重量，以铭牌/到货配置为准，交主审 |
+| 功率/电流/转速 | 英文 IOM p13：RW400 4021–24 `3.0 kW / 9.2 A / 702 rpm`，4031–33 `4.0 kW / 10.7 A / 680 rpm`，eff 71.5/71.2，pf 0.65/0.74；RW650 6531–33 `5.0/7.5/10.0 kW`、`18.1/24.4/31.9 A`、`470/462/470 rpm`、eff 70.4/72.2/75.1、pf 0.56/0.61/0.60 | 2025 TDS：RW400 `3.0/4.0 kW`、`9.3/10.9 A`、`703/680 rpm`、eff 71.5/71.2、pf 0.65/0.74；RW650 `5.0/7.5/10.0 kW`、`18.2/24.5/32.0 A`、`470/462/470 rpm`、eff 70.4/72.2/75.1、pf 0.56/0.61/0.60 | **微小差异**：TDS 电流/转速与 IOM 略有 0.1 A/1 rpm 差（650 10 kW 32.0 vs 31.9 A）；不用于 cause/阈值；额定值以铭牌为准；不修改主源数据 |
+| 导流环/型号范围 | 主源 50 Hz 基本型号 4021–4024、4031–4033、6521–6525、6531–6533；flow ring 为选配变体 | TDS p1 另列 flow ring 水力编号 4041–4053*/6541–6553*（对应不同 P_P，仍配 3/4/5/7.5/10 kW 电机；如 6553* 6.2 kW 配 10 kW 电机）；样本 p7 是 RW 200–650 全系列汇总（最大 11 kW 50Hz / 13 kW 60Hz、最大流量 0.83/0.92 m³/s、桨径 185–650 mm），不是 RW400/650 单型值 | 不新增型号；`6553*` 是带导流环的水力编号/变体，是否在 TDS 口径下视为“650 系列带导流环变体”由主审决定；样本全系列汇总数据不得写进 RW400/650 |
+| 轴承/维护 | 主手册：终身润滑、免维护；无油脂/轴承型号 | TDS p1：`All bearings are lubricated-for-life and maintenance-free, with a calculated lifetime of more than 100 000 h`；样本 p3 同 | 一致；TDS 仍不给轴承型号/润滑脂，仍不推算 |
+| 60 Hz | 主源 60 Hz：4021–4024 3.5/4.6 kW（480V 8.7/10.3 A，858/841 rpm）；6521–6522、6531–6535；电压 460 V | RW400 60 Hz TDS：4021–4024 3.5/4.6 kW、480V 8.7/10.3 A、858/841 rpm、eff 76.0/77.5、pf 0.68/0.74；材质同 50Hz；介质 40°C、潜没 20m、绝缘 F、温度 140°C | 基本一致；TDS 写 480 V 与 IOM 460 V 的标注差异只记录；不新增 650 60Hz 未取项 |
+
+### A3 疑点与边界
+
+1. 目前官方 TDS（2025-07）给出材质/密封/温度传感器等完整数据，但原主手册（2023 英文、2026 中文）没有；本轮不修改任何 cause_key/quote。主审可决定是否在 B 区/后续条目中引用 TDS（需标 `type: manual` 或新增来源并走校验），或仅留作 A 区证据。
+2. TDS 温度传感器 140°C 与“热保护动作温度”是否可直接写入条目，需主审确认；TDS 只写 thermal sensors in stator open at 140°C，未区分 PTC/PT100 选配（TDS 选项写 PTC or PT 100），也未给 DI 动作电阻。
+3. 重量/电流等小差异不构成故障原因；条目/阈值不应引用 TDS 数值，现场以铭牌/随机文件为准。
+4. 密度/pH/粘度/含固率、最大颗粒/纤维、最大启动次数、绝缘电阻阈值、DI 动作电阻、油量（英文主源）仍空白；TDS 也未补。中文 2026 IOM 油量 0.80/0.04 L、1.20/0.04 L 只作中文版补充，不纳入英文 quote。
+5. 本系列无其他年份完整说明书；官方 2025 TDS 与 2024 样本已下载核对，未取得更新版完整 IOM（仍以 2023 英文 42 页为主源）。
+6. 未解决疑点交主审：① 是否将 TDS 材质/密封/140°C 作为条目补充（不改变现有 6 条 cause_key）；② ATEX `2Gk` vs `2G Ex h db` 是否在条目注记；③ FM 油室 DI 冲突（英文 IOM 标配 / 中文 IOM 选配 / TDS 非防爆版有）；④ 重量三套数据取舍；⑤ 绝缘 F/H 仍以铭牌为准不做统一。
+
+### A4 A 实际改动文件
+
+- `references/manuals/abs-rw400-650-ng.md`（仅追加本“收尾复核”段，原文与 quote 未改）
+- 其他：`子agent交接/共享施工单-abs-rw400-650-ng-收尾.md`（填写【A 区】与【C 区】；未改第 0 节及他区）
+- 新增案例：`references/cases/sulzer-jiangxinzhou-rw6553-propeller-break-2006.md`（跨型号 L2 旁证，详见 C 区）
+- 临时下载：`C:\Users\31315\AppData\Local\Temp\abs_rw400_650_ng\rw400_tds_en.pdf`、`rw650_tds_en.pdf`、`rw400_650_brochure_en.pdf`

@@ -172,3 +172,60 @@
 - **官网产品页与手册冲突（以手册为准）**：ProMinent 官网 Sigma/2 Basic 产品页写“冲程长度调节范围 0–100%”“借助自锁旋钮以 1% 步幅手动调节”；2019 英文手册 p49 只列 `100% = 4 rotations`、`25 % = 1 rotation`、`0.5 % = 1 scale mark on stroke adjustment dial`。B 条目不得用产品页 1% 步幅/0–100% 覆盖手册的刻度/圈数描述，且手册正文未列“最小冲程百分比”。
 - **本手册未给出/不得推算**：2019 英文版未给 pH、密度上限、含固率、最大颗粒直径（除 13-r2 的 0.3 mm 颗粒限值外）、整泵黏度范围表（仅溢流阀 200 mPa·s）；不得从其他系列/品牌或 2022 中文版直接补入英文主表。2022 中文版新增黏度表已单列在 A3，供主审决定是否采用。
 - **安全/隔离**：维修前必须断电、卸压、按安全数据表冲洗；泵头/阀/隔膜拆装需专业人员；不得带压拆卸；这些安全门不替代 CJJ 60 条文，由 B/主审处理。
+
+## 8. 收尾复核（2026-12-26，A+C 收尾任务追加；不改前文主源摘录与既有 quote）
+
+> 说明：前文第 1–7 节保持原样。本轮补做任务要求的 2022 英文版获取尝试、2019 英文主源/2014 英文/2022 中文官方全文重新下载核对、13-r1–13-r11 逐行对照及 13-r11 措辞复核。**前文 §6（原第 163 行）把 `V0/M/N` 写成 2022 中文版 identity code 电源栏新增项，经官方 2022 中文版原文复核不成立：p6 电源栏只列 `S`/`T`/`R` 与无电机 `1/2/3`；`V0/M/N` 在 p58 的 15.7“电机数据”表中（2019 英文版 p70 同样已有），不是 identity code 电源栏选项。特此以本节为准。**
+
+### 8.1 复核卡
+
+- **既有主源（不变）**：ProMinent 官方 2019 英文版《Operating instructions — Diaphragm motor-driven metering pump Sigma/2 Basic type S2Ba》，`Part no. 985908`，`Version: BA SI 088 01/19 EN`，`P_SI_0074_SW`；URL `https://www.prominent.ch/resources/OperatingInstructions/English/9543/985908-BA-SI-088-01-19-EN-Motorpump-Sigma-2-S2Ba-EN.pdf`；2026-12-26 重新下载：HTTP 200、96 页、3,060,626 bytes，PDF 元数据 `CreationDate 2019-03-12`、`ModDate 2019-03-12`、title `Diaphragm motor-driven metering pump, Sigma/ 2 Basic type S2Ba`。来源：ProMinent 官网（prominent.ch）直链，官方 PDF。**主源建议不变。**
+- **2014 英文版（重新下载核对，用于版本差异）**：官方 URL `https://www.prominent.com/resources/OperatingInstructions/English/9543/985908-BA-SI-063-01-14-EN-Motorpumpe-Sigma-2-S2Ba-EN.pdf`；HTTP 200、68 页、2,317,360 bytes；元数据 `CreationDate 2014-01-07`、title `BA_Sigma_2_Basis cut, 2, en_GB`；`Version: BA SI 063 01/14 EN`、`P_SI_0074_SW`。
+- **2022 中文版（重新下载核对，官方全文，本轮采用为 2022 对照本）**：官方 URL `https://www.prominent.de/resources/OperatingInstructions/Chinese/14773/984282-BA-SI-025-07-22-ZH-Sigma-2-Basis-ZH.pdf`；HTTP 200、80 页、2,552,463 bytes；元数据 `CreationDate 2022-07-04`、`ModDate 2022-07-04`、title `隔膜式电机计量泵, Sigma/ 2 基本型 S2Ba`；`Part no. 984282`、`Version: BA SI 025 07/22 ZH`、`P_SI_0074_SW`。来源：ProMinent 官网（prominent.de）直链，官方 PDF。
+- **2022 英文版（未取得全文，仅预览）**：
+  - ManualsLib 预览：`https://www.manualslib.com/manual/2636943/Prominent-Sigma-S2ba.html`；页面仅显示封面信息 `Operating instructions — Diaphragm motor-driven metering pump — Sigma/ 2 Basic type S2Ba — EN — P_SI_0074_SW`、`Part no. 985908`、`Original operating instructions (2006/42/EC)`、`Version: BA SI 107 07/22 EN`；没有可用的正文/故障表全文，**不计作全文，不作为对照本**。
+  - 2026-12-26 尝试官方直链候选 5 条（prominent.ch / prominent.com / prominent.de，`English/9543/` 与 `English/24098/` 两种目录，文件名按 `985908-BA-SI-107-07-22-EN-Motorpump-Sigma-2-S2Ba-EN.pdf` 构造）均返回 **HTTP 404**；官方产品页下载区由脚本渲染，抓取原始 HTML 未取得直链。
+  - 结论：**2022 英文完整版未取得**；本轮 2022 版对照全部使用官方 2022 中文完整版，差异以中文原文引用，不把 ManualsLib 预览或 2022 中文版回译成“2022 英文原文”。
+- **日期**：2026-12-26。
+
+### 8.2 A2 逐行清单：13-r1–13-r11（2019 英文主源 ↔ 2014 英文 ↔ 2022 中文）
+
+> 2019 英文主源故障表：第 13 章，p62–63；2014 英文：第 12 章，表在 p40–41（警告 p42）；2022 中文：第 13 章“排除功能故障”，p51–52（表在 p52）。三版均为 7 个故障描述、11 条原因行，行序与 `13-r1`–`13-r11` 一一对应，**未增删行**。2022 中文原文 quote 如下；2014 英文除注明外与 2019 英文逐字相同。
+
+| cause_key | 2019 英文原文（p62–63） | 2022 中文原文（p52） | 2014 英文 / 差异与影响 |
+|---|---|---|---|
+| 13-r1 | Fault: `Pump does not prime in spite of full stroke motion and bleeding.` Cause: `The valves are dirty or worn.` Remedy: `Repair the valves - see chapter entitled "Repair".` | 故障：`尽管已执行完整的冲程运动及排气过程，但泵未能进行抽吸。` 原因：`阀脏污或磨损。` 处置：`修复阀 - 参见“维修”章节。` | 2014 同 2019（p40–41）；逐项核对无差异（仅中文译文措辞）。 |
+| 13-r2 | Cause: `The feed chemical has particles larger than 0.3 mm.` Remedy: `Install a suitable filter in the suction line.` | 原因：`计量介质中含有直径大于 0.3 mm 的颗粒。` 处置：`在吸入管道内安装合适的过滤器。` | 2014 同 2019；逐项核对无差异；0.3 mm 阈值三版一致。 |
+| 13-r3 | Fault: `Pump does not reach high pressure rates.` Cause: `The valves are dirty or worn.` Remedy: `Repair the valves - see chapter entitled "Repair".` | 故障：`泵无法达到较高的压力。` 原因：`阀脏污或磨损。` 处置：`修复阀 - 参见“维修”章节。` | 2014 同 2019；逐项核对无差异。 |
+| 13-r4 | Cause: `The motor is wired incorrectly.` Remedy: `1. Check the mains voltage and mains frequency. 2. Wire the motor correctly.` | 原因：`电机连接错误。` 处置：`1.检验电源电压和电源频率。 2.正确连接电机。` | 2014 同 2019；逐项核对无差异（步骤数、检查项相同）。 |
+| 13-r5 | Cause: `The mains voltage has failed.` Remedy: `Eliminate the cause.` | 原因：`电源电压下降。` 处置：`排除故障原因。` | 2014 同 2019；**中文译文作“电源电压下降”，英文主源作 `has failed`**；语义略有宽窄差异（失效/下降），按英文主源 quote，中文只作对照，不据此改阈值或扩大语义。 |
+| 13-r6 | Fault: `Fluid is escaping from the backplate.` Cause: `The dosing head screws are no longer tight enough.` Remedy: `Tighten the screws crosswise to the specified tightening torque.` | 故障：`液体从泵头垫圈处溢出。` 原因：`泵头螺栓不够紧固。` 处置：`以指定的拧紧力矩按照交叉规则拧紧泵头螺栓。` | 2014 同 2019；中文把 `backplate` 译为“泵头垫圈”，英文主源仍为 `backplate`；按英文 quote，不改写英文。 |
+| 13-r7 | Cause: `The diaphragm leaks.**` Remedy: `Replace the diaphragm - refer to the "Repair" chapter.` | 原因：`隔膜密封不严。**` 处置：`更换隔膜 - 参见“维修”章节。` | 2014 同 2019；逐项核对无差异；`**` 警告三版均保留。 |
+| 13-r8 | Fault: `Large leaks occur at the relief valve.` Cause: `The ball or ball seat are dirty or worn.` Remedy: `Clean or replace the ball and ball seat.*` | 故障：`溢流阀泄漏严重。` 原因：`阀球或阀球座脏污或已磨损。` 处置：`清洁或更换阀球和阀球座。*` | 2014 同 2019 文字，但 2014 该行无 `*` 脚注标记（2019/2022 有 `*`）；属脚注标记差异，不影响原因/处置文字。 |
+| 13-r9 | Fault: `The diaphragm rupture sensor has triggered.` Cause: `The operating diaphragm has ruptured.**` Remedy: `Replace the diaphragm - refer to the "Repair" chapter.` | 故障：`隔膜破裂传感器已触发。` 原因：`工作隔膜已破裂。**` 处置：`更换隔膜 - 参见“维修”章节。` | 2014 同 2019；逐项核对无差异；仍与 13-r7 分开，未合并。 |
+| 13-r10 | Fault: `The drive motor is very hot.` Cause: `The discharge line is seriously constricted.` Remedy: `Rectify any constriction of the discharge line.` | 故障：`驱动电机过热。` 原因：`压力管道严重变窄。` 处置：`排除压力管道变窄的原因。` | 2014 同 2019；逐项核对无差异（“discharge line”译为“压力管道/排出管路”，同一含义）。 |
+| 13-r11 | Fault: `All other faults.` Cause: `Other causes.` Remedy: `Call ProMinent® Service.` | 故障：`所有其它故障。` 原因：`其它原因。` 处置：`联系 ProMinent 售后服务人员。` | 2014 为 `Call the ProMinent customer services.`；三版均为兜底句，**无具体原因**。不改写成具体故障，不据此新增具体原因。 |
+
+- **13-r11 措辞复核结论**：2019 英文 `All other faults. / Other causes. / Call ProMinent® Service.`；2022 中文 `所有其它故障。 / 其它原因。 / 联系 ProMinent 售后服务人员。`；2014 英文 `All other faults. / Other causes. / Call the ProMinent customer services.`。仍为“其他原因 + 联系厂家服务”，**不能落成具体部件原因**；维持既有“联系厂家服务”边界。
+
+### 8.3 任务指定技术参数 / 版本差异核对（含页码与原文）
+
+| 项目 | 2019 英文主源（96 页） | 2014 英文（68 页） | 2022 中文（80 页） | 2022 英文 | 差异与影响 |
+|---|---|---|---|---|---|
+| 泵头螺钉拧紧扭矩 | p54：`Tightening torque for screws: 7.5±0.5 Nm`（标题 `Tightening torques` / `Liquid ends with integral relief valve`） | p33：`Tightening torques for dosing head: 4.5 ... 5.0 Nm` | p45：`螺栓的拧紧扭矩：7.5±0.5 Nm` | 未取得全文 | 2019→2022 维持 7.5±0.5 Nm；2014→2019 由 4.5–5.0 改 7.5±0.5 Nm。按维修版本/主源使用，不混用。 |
+| 齿轮油量 | p73：`Gear oil` 表 `Supplied quantity` / `Required quantity approx.` 为 `0.5 l` | p50：`0.5 l` | p61（15.13 齿轮油）：供应油量 `1.0 l`、所需油量大约 `0.55 l`（Mobil Gear 634，VG 460，订货号 1004542） | 未取得全文 | 2019/2014 为 0.5 l，2022 中文为 0.55 l；存在版本差异，不自行合并。 |
+| 60 Hz 16130 PVT 流量 | p68：`16130 PVT`，`10 bar`，`145 psi`，`156 l/h`，`41.0 gph`，`238 strokes/min` | p46：`156 l/h`，`41.0 gph`，`238 strokes/min` | p56：`16130 PVT`，`10 bar`，`145 psi`，`163 l/h`，`41.0 gph`，`238 冲程/分钟` | 未取得全文 | 2019/2014 为 156 l/h，2022 中文为 163 l/h；**2022 中文表同时仍写 41.0 gph（41.0 US gph≈155 l/h），与 163 l/h 不一致，疑为 2022 中文表内单位换算/排版冲突，交主审/厂家确认，不据此换算阈值。** |
+| identity code | p5–6 | p5–6（无密封 F/G/H、无液压接头 C、无 ATEX 专章） | p5–6 | 未取得全文 | 2022 中文 p5：密封件材料增 `F`（符合 FDA）/`G`（1935/2004 (10/2011)）/`H`（卫生级设计）；液压接头增 `C`（无菌夹紧螺旋连接 DIN 11864-3）；p6：设计栏为 `0`/`1`/`M`（2019 为 `0`/`1`/`F`/`M`，2022 把 `F` 放密封材料）；冲程长度调节只列 `0`/`1`/`4`（2019 列 `0`–`6`）；电源栏只列 `S`/`T`/`R` + 无电机 `1`/`2`/`3`。**前文 §6 称 2022 中文电源栏列 `V0`/`M`/`N` 系误记：`V0`/`M`/`N` 在 2022 中文 p58 15.7 电机数据表，2019 英文 p70 同样已有，非 identity code 电源栏选项。** |
+| ATEX 标识 | p6–8 说明 + p89–90 声明 | 无 ATEX 标识说明专章；仅 identity code `Exe design ATEX-T3` / `Exd design ATEX-T4` 与旧 EC 声明 | p6–8 说明 + p76–77 声明 | 未取得全文 | 2019 与 2022 的 ATEX 机械一致性声明/安装声明均日期 `2018-11-16`，产品型号 `S2Ba...§$_ _`（§=`L` 或 `P`，$=`1` 或 `2`），系统防爆标识 `II 2G Ex h IIC T3 Gb X`（$=1）/`II 2G Ex h IIC T4 Gb X`（$=2），`X` 最高介质温度 `90 °C`，环境温度 `-10 ... +40 °C`；2022 中文说明 p8 温度等级表增列 `T6 85 °C`、`T5 100 °C` 及 T4 135 °C/T3 200 °C/T2 300 °C/T1 450 °C，并给出 EPL 示例及“X 可能为另一环境温度下限（例如 -10 °C）”；声明本体数值/日期/型号无变化。2022 中文 ATEX 安全说明另列最大安装高度 1000 m、绝缘电阻须大于 5 MΩ。 |
+| 黏度表 | 无整泵黏度表；仅集成式溢流阀 `up to 200 mPa s`（p37、p49） | 无整泵黏度表 | p56 15.2 表 6：`标准` 200 冲程/分钟、`0 ...200` mPas；`带阀弹簧` 130 冲程/分钟、`200 ...500` mPas；`带阀弹簧和吸入侧入口` 90 冲程/分钟、`500 ...1000*` mPas；`* 仅针对正确匹配的装配。` | 未取得全文 | 2022 中文新增整泵黏度表；2019 英文主源没有，不能直接回填英文主源，供主审决定是否单列。 |
+| 章节/故障表对应 | 第 13 章 p61–63（表 p62–63） | 第 12 章 p40–42（表 p40–41） | 第 13 章 p51–52（表 p52） | 未取得全文 | 2019 与 2022 章节号同为 13，`13-r1`–`13-r11` 一一对应；2014 章节号为 12（不是 13-r 编号来源）。 |
+
+### 8.4 疑点与边界
+
+- **2022 英文版全文未取得**：ManualsLib 仅有封面/目录预览（`Part no. 985908`、`Version: BA SI 107 07/22 EN`）；官方 5 条候选直链均 404；官方产品页下载链接由 JS 加载，未抓到直链。**不把 2022 中文版回译或 ManualsLib 预览宣称为 2022 英文原文。**
+- **2022 中文版内部不一致**：p56 表 16130 PVT 同时写 `163 l/h` 与 `41.0 gph`，按 1 US gph≈3.785 L/h，41.0 gph≈155 L/h，与 163 不一致；不能自行判断哪个为准，记录待主审/厂家确认。
+- **2022 中文版与 2019 英文差异**：齿轮油 0.55 vs 0.5 l；60 Hz 16130 PVT 163 vs 156 l/h；identity code 增密封 F/G/H、液压接头 C、设计栏改 0/1/M、冲程调节仅 0/1/4、电源栏无 V0/M/N；新增黏度表；新增 ATEX 说明 T6/T5 表/EPL 示例；ATEX 声明本体未变；拧紧扭矩均 7.5±0.5 Nm（2014 才为 4.5–5.0 Nm）。**不改既有条目，不自行统一版本。**
+- **13-r11 仍为兜底句**：无具体原因，维持“联系 ProMinent 服务”，不挂具体故障原因；不因 2022 中文“所有其它故障”改写为具体原因。
+- **前文 §6 误记更正**：2022 中文 identity code 电源栏没有 `V0`/`M`/`N`，见上表；`V0`/`M`/`N` 属 15.7 电机数据表（2019 英文 p70 亦有），不是 identity code 选项。旧主源 2019 英文保持不变，前文 §1–§7 不改，仅本节更正并交主审知悉。
+- **未解决疑点（交主审）**：① 是否继续维持 2019 英文为主源（建议维持，因 2022 英文全文未取得）；② 2022 中文 16130 PVT 163 l/h 与 41.0 gph 冲突如何取舍；③ 2022 中文新增黏度表是否单独作为参考；④ 是否向 ProMinent 索取官方 2022 英文版 `BA SI 107 07/22 EN` 后再做英文逐字对照；⑤ 13-r11 是否保持在条目中或按主审规则处理。
+- **改动边界**：仅本手册文件追加第 8 节与共享施工单 A/C 区；未改第 1–7 节、未改 faults/catalog/unknown-trees/tests/README/SKILL/docs、未运行 git、未新建/修改案例文件。
