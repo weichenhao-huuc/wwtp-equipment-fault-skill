@@ -1,0 +1,66 @@
+id: screw-press-lifeng-mds410-vfd-display-off
+equipment: 叠螺式污泥脱水机
+applies_to:
+  brand: 浙江立丰环保设备有限公司（立丰环保）
+  series: MDS410 系列
+  models:
+  - 立丰 MDS410 系列叠螺式污泥脱水机（封面/前言写 MDS410 系列；p12/p20 型号表列 MDS-412、MDS-413；p6 安全标签出现 MDS-411 型，p31 易损件表写 410 型；无完整型号规格表，具体型号、功率、电压按铭牌）
+title: 变频器显示屏和 LED 灯不亮（p25 变频器-显示屏和 LED 灯不亮）
+phenomenon:
+- MDS410 变频器显示屏不亮
+- MDS410 变频器 LED 灯不亮
+- MDS410 变频器黑屏
+- 立丰叠螺机变频器显示屏不亮
+- MDS-412 变频器屏幕不亮
+- 叠螺脱水机变频器显示不亮
+- MDS-412 变频器黑屏
+- MDS-413 变频器显示屏不亮
+- MDS-413 变频器黑屏
+triage:
+- id: q1
+  ask: 停机断电后检查变频器显示屏/显示板的接线和接插件：是不是接触不良？
+  why: p25 第20行（trouble-r20）列“接触不良”，对策为“检查线路”
+  options:
+  - key: a
+    text: 是，接触不良
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 接线未见异常
+    then: q2
+- id: q2
+  ask: 由专业电工检查：是否确认变频器故障？
+  why: p25 第21行（trouble-r21）列“变频器故障”，对策为“更换变频器”
+  options:
+  - key: a
+    text: 是，确认变频器故障
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现变频器故障
+    other: p25 变频器“显示屏和 LED 灯不亮”所列2条原因（接触不良、变频器故障）均已排除；请按手册第26–27页确认机器总电源/电源指示灯，并联系本公司/代理点。
+causes:
+- id: c1
+  cause: 接触不良
+  prior: high
+  confirm: 切断电源后检查变频器显示屏/LED 的接线、端子和接插件是否松动、断线或接触不良
+  fix: 检查线路
+  sources:
+  - type: manual
+    doc: lifeng-mds410
+    section: 第25页“发生异常情况时的处理”p25 第20行（trouble-r20）
+    quote: 接触不良
+- id: c2
+  cause: 变频器故障
+  prior: medium
+  confirm: 由专业电工检查变频器及显示单元，确认是否为变频器故障（不自行拆开变频器）
+  fix: 更换变频器
+  sources:
+  - type: manual
+    doc: lifeng-mds410
+    section: 第25页“发生异常情况时的处理”p25 第21行（trouble-r21）
+    quote: 变频器故障
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 叠螺机出现电机严重故障、异常声响或振动、电压/电流显示异常、大量漏水时立即停机；检查电控柜、电机、定时器、变频器接线或拆检前，必须切断总电源和电控柜内电源，由专业技术人员操作（手册 p4、p17、p20、p26–27）

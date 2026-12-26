@@ -1235,3 +1235,67 @@
 {"id": "t1233", "fault": "pump-prominent-sigma2-s2ba-diaphragm-sensor", "answers": {"q1": "b"}, "expect": "other"}
 {"id": "t1234", "fault": "pump-prominent-sigma2-s2ba-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t1235", "fault": "pump-prominent-sigma2-s2ba-overheat", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1236", "fault": "screw-press-lifeng-mds410-control-cabinet-light-off", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1237", "fault": "screw-press-lifeng-mds410-control-cabinet-light-off", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1238", "fault": "screw-press-lifeng-mds410-motor-not-running", "answers": {"q1": "a"}, "expect": "conclude:c3"}
+{"id": "t1239", "fault": "screw-press-lifeng-mds410-motor-not-running", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1240", "fault": "screw-press-lifeng-mds410-motor-not-running", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1241", "fault": "screw-press-lifeng-mds410-motor-not-running", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1242", "fault": "screw-press-lifeng-mds410-motor-overheat", "answers": {"q1": "a"}, "expect": "conclude:c3"}
+{"id": "t1243", "fault": "screw-press-lifeng-mds410-motor-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1244", "fault": "screw-press-lifeng-mds410-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t1245", "fault": "screw-press-lifeng-mds410-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1246", "fault": "screw-press-lifeng-mds410-motor-abnormal-noise", "answers": {"q1": "a"}, "expect": "conclude:c2"}
+{"id": "t1247", "fault": "screw-press-lifeng-mds410-motor-abnormal-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1248", "fault": "screw-press-lifeng-mds410-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1249", "fault": "screw-press-lifeng-mds410-motor-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1250", "fault": "screw-press-lifeng-mds410-motor-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1251", "fault": "screw-press-lifeng-mds410-motor-vibration", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1252", "fault": "screw-press-lifeng-mds410-motor-oil-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1253", "fault": "screw-press-lifeng-mds410-motor-oil-leak", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1254", "fault": "screw-press-lifeng-mds410-timer-stuck", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1255", "fault": "screw-press-lifeng-mds410-timer-stuck", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1256", "fault": "screw-press-lifeng-mds410-timer-setpoint-mismatch", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1257", "fault": "screw-press-lifeng-mds410-timer-setpoint-mismatch", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1258", "fault": "screw-press-lifeng-mds410-vfd-setpoint-mismatch", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1259", "fault": "screw-press-lifeng-mds410-vfd-setpoint-mismatch", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1260", "fault": "screw-press-lifeng-mds410-vfd-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1261", "fault": "screw-press-lifeng-mds410-vfd-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1262", "fault": "screw-press-lifeng-mds410-vfd-overheat", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1263", "fault": "screw-press-lifeng-mds410-vfd-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1264", "fault": "screw-press-lifeng-mds410-vfd-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1265", "fault": "screw-press-lifeng-mds410-vfd-vibration", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1266", "fault": "screw-press-lifeng-mds410-vfd-display-off", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1267", "fault": "screw-press-lifeng-mds410-vfd-display-off", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1268", "fault": "screw-press-lifeng-mds410-vfd-display-off", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1269", "fault": "screw-press-lifeng-mds410-backplate-gap-off", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1270", "fault": "screw-press-lifeng-mds410-backplate-gap-off", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1271", "fault": "screw-press-lifeng-mds410-cake-moisture-fluctuation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1272", "fault": "screw-press-lifeng-mds410-cake-moisture-fluctuation", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1273", "fault": "screw-press-lifeng-mds410-traveling-ring-stuck", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1274", "fault": "screw-press-lifeng-mds410-traveling-ring-stuck", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1275", "fault": "screw-press-lifeng-mds410-gap-mud-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1276", "fault": "screw-press-lifeng-mds410-gap-mud-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1277", "fault": "screw-press-lifeng-mds410-gap-mud-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1278", "fault": "screw-press-lifeng-mds410-gap-mud-leak", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1279", "fault": "screw-press-lifeng-mds410-filtrate-solids-high", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1280", "fault": "screw-press-lifeng-mds410-filtrate-solids-high", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1281", "fault": "screw-press-lifeng-mds410-filtrate-solids-high", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1282", "fault": "screw-press-lifeng-mds410-filtrate-solids-high", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1283", "fault": "screw-press-lifeng-mds410-solenoid-stuck", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1284", "fault": "screw-press-lifeng-mds410-solenoid-stuck", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1285", "fault": "screw-press-lifeng-mds410-solenoid-stuck", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1286", "fault": "screw-press-lifeng-mds410-solenoid-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1287", "fault": "screw-press-lifeng-mds410-solenoid-incomplete-switch", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1288", "fault": "screw-press-lifeng-mds410-solenoid-incomplete-switch", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1289", "fault": "screw-press-lifeng-mds410-solenoid-incomplete-switch", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1290", "fault": "screw-press-lifeng-mds410-solenoid-water-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1291", "fault": "screw-press-lifeng-mds410-solenoid-water-leak", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1292", "fault": "screw-press-lifeng-mds410-flocculation-tank-sludge-buildup", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1293", "fault": "screw-press-lifeng-mds410-flocculation-tank-sludge-buildup", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1294", "fault": "screw-press-lifeng-mds410-fastener-looseness", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1295", "fault": "screw-press-lifeng-mds410-fastener-looseness", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1296", "fault": "screw-press-lifeng-mds410-piping-valve-looseness", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1297", "fault": "screw-press-lifeng-mds410-piping-valve-looseness", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1298", "fault": "screw-press-lifeng-mds410-piping-valve-broken", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1299", "fault": "screw-press-lifeng-mds410-piping-valve-broken", "answers": {"q1": "b"}, "expect": "other"}

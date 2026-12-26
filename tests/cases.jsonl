@@ -284,3 +284,58 @@
 {"id": "c284", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵溢流阀漏液", "expect": "pump-prominent-sigma2-s2ba-relief-leak"}
 {"id": "c285", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵隔膜破裂", "expect": "pump-prominent-sigma2-s2ba-diaphragm-sensor"}
 {"id": "c286", "kind": "diagnose", "text": "ProMinent S2Ba 计量泵电机过热", "expect": "pump-prominent-sigma2-s2ba-overheat"}
+{"id": "c287", "kind": "diagnose", "text": "立丰 MDS410 电控柜灯不亮", "expect": "screw-press-lifeng-mds410-control-cabinet-light-off"}
+{"id": "c288", "kind": "diagnose", "text": "MDS-412 电控柜指示灯不亮", "expect": "screw-press-lifeng-mds410-control-cabinet-light-off"}
+{"id": "c289", "kind": "diagnose", "text": "立丰 MDS410 电机不动", "expect": "screw-press-lifeng-mds410-motor-not-running"}
+{"id": "c290", "kind": "diagnose", "text": "MDS-413 电机不转", "expect": "screw-press-lifeng-mds410-motor-not-running"}
+{"id": "c291", "kind": "diagnose", "text": "立丰 MDS410 电机过热", "expect": "screw-press-lifeng-mds410-motor-overheat"}
+{"id": "c292", "kind": "diagnose", "text": "MDS-412 电机异常发热", "expect": "screw-press-lifeng-mds410-motor-overheat"}
+{"id": "c293", "kind": "diagnose", "text": "立丰 MDS410 电机异响", "expect": "screw-press-lifeng-mds410-motor-abnormal-noise"}
+{"id": "c294", "kind": "diagnose", "text": "MDS-412 电机异常杂音", "expect": "screw-press-lifeng-mds410-motor-abnormal-noise"}
+{"id": "c295", "kind": "diagnose", "text": "立丰 MDS410 电机振动", "expect": "screw-press-lifeng-mds410-motor-vibration"}
+{"id": "c296", "kind": "diagnose", "text": "MDS-412 电机抖动", "expect": "screw-press-lifeng-mds410-motor-vibration"}
+{"id": "c297", "kind": "diagnose", "text": "立丰 MDS410 电机漏油", "expect": "screw-press-lifeng-mds410-motor-oil-leak"}
+{"id": "c298", "kind": "diagnose", "text": "MDS-412 电机渗油", "expect": "screw-press-lifeng-mds410-motor-oil-leak"}
+{"id": "c299", "kind": "diagnose", "text": "立丰 MDS410 定时器不动", "expect": "screw-press-lifeng-mds410-timer-stuck"}
+{"id": "c300", "kind": "diagnose", "text": "MDS-412 定时器不转", "expect": "screw-press-lifeng-mds410-timer-stuck"}
+{"id": "c301", "kind": "diagnose", "text": "立丰 MDS410 定时器不按设定值运行", "expect": "screw-press-lifeng-mds410-timer-setpoint-mismatch"}
+{"id": "c302", "kind": "diagnose", "text": "MDS-412 定时器设定不准", "expect": "screw-press-lifeng-mds410-timer-setpoint-mismatch"}
+{"id": "c303", "kind": "diagnose", "text": "立丰 MDS410 变频器不按设定值运行", "expect": "screw-press-lifeng-mds410-vfd-setpoint-mismatch"}
+{"id": "c304", "kind": "diagnose", "text": "MDS-412 变频器频率不对", "expect": "screw-press-lifeng-mds410-vfd-setpoint-mismatch"}
+{"id": "c305", "kind": "diagnose", "text": "立丰 MDS410 变频器过热", "expect": "screw-press-lifeng-mds410-vfd-overheat"}
+{"id": "c306", "kind": "diagnose", "text": "MDS-412 变频器异常发热", "expect": "screw-press-lifeng-mds410-vfd-overheat"}
+{"id": "c307", "kind": "diagnose", "text": "立丰 MDS410 变频器振动", "expect": "screw-press-lifeng-mds410-vfd-vibration"}
+{"id": "c308", "kind": "diagnose", "text": "MDS-412 变频器抖动", "expect": "screw-press-lifeng-mds410-vfd-vibration"}
+{"id": "c309", "kind": "diagnose", "text": "立丰 MDS410 变频器显示屏不亮", "expect": "screw-press-lifeng-mds410-vfd-display-off"}
+{"id": "c310", "kind": "diagnose", "text": "MDS-412 变频器黑屏", "expect": "screw-press-lifeng-mds410-vfd-display-off"}
+{"id": "c311", "kind": "diagnose", "text": "立丰 MDS410 背压板间隙不对", "expect": "screw-press-lifeng-mds410-backplate-gap-off"}
+{"id": "c312", "kind": "diagnose", "text": "MDS-412 背压板间隙不合适", "expect": "screw-press-lifeng-mds410-backplate-gap-off"}
+{"id": "c313", "kind": "diagnose", "text": "立丰 MDS410 泥饼含水率波动大", "expect": "screw-press-lifeng-mds410-cake-moisture-fluctuation"}
+{"id": "c314", "kind": "diagnose", "text": "立丰叠螺机泥饼含水率波动", "expect": "screw-press-lifeng-mds410-cake-moisture-fluctuation"}
+{"id": "c315", "kind": "diagnose", "text": "立丰 MDS410 游动环不动", "expect": "screw-press-lifeng-mds410-traveling-ring-stuck"}
+{"id": "c316", "kind": "diagnose", "text": "MDS-412 游动环不转", "expect": "screw-press-lifeng-mds410-traveling-ring-stuck"}
+{"id": "c317", "kind": "diagnose", "text": "立丰 MDS410 滤缝漏泥太多", "expect": "screw-press-lifeng-mds410-gap-mud-leak"}
+{"id": "c318", "kind": "diagnose", "text": "立丰叠螺机滤缝漏泥", "expect": "screw-press-lifeng-mds410-gap-mud-leak"}
+{"id": "c319", "kind": "diagnose", "text": "立丰 MDS410 滤液含固率高", "expect": "screw-press-lifeng-mds410-filtrate-solids-high"}
+{"id": "c320", "kind": "diagnose", "text": "MDS-412 滤液含固率太高", "expect": "screw-press-lifeng-mds410-filtrate-solids-high"}
+{"id": "c321", "kind": "diagnose", "text": "立丰 MDS410 电磁阀不动", "expect": "screw-press-lifeng-mds410-solenoid-stuck"}
+{"id": "c322", "kind": "diagnose", "text": "MDS-412 电磁阀不动作", "expect": "screw-press-lifeng-mds410-solenoid-stuck"}
+{"id": "c323", "kind": "diagnose", "text": "立丰 MDS410 电磁阀不能完全开关", "expect": "screw-press-lifeng-mds410-solenoid-incomplete-switch"}
+{"id": "c324", "kind": "diagnose", "text": "MDS-412 电磁阀关不严", "expect": "screw-press-lifeng-mds410-solenoid-incomplete-switch"}
+{"id": "c325", "kind": "diagnose", "text": "立丰 MDS410 电磁阀漏水", "expect": "screw-press-lifeng-mds410-solenoid-water-leak"}
+{"id": "c326", "kind": "diagnose", "text": "MDS-412 电磁阀渗水", "expect": "screw-press-lifeng-mds410-solenoid-water-leak"}
+{"id": "c327", "kind": "diagnose", "text": "立丰 MDS410 絮凝混合槽污泥堆积", "expect": "screw-press-lifeng-mds410-flocculation-tank-sludge-buildup"}
+{"id": "c328", "kind": "diagnose", "text": "MDS-412 平流管污泥堆积", "expect": "screw-press-lifeng-mds410-flocculation-tank-sludge-buildup"}
+{"id": "c329", "kind": "diagnose", "text": "立丰 MDS410 螺丝螺帽松动", "expect": "screw-press-lifeng-mds410-fastener-looseness"}
+{"id": "c330", "kind": "diagnose", "text": "MDS-412 螺帽松动", "expect": "screw-press-lifeng-mds410-fastener-looseness"}
+{"id": "c331", "kind": "diagnose", "text": "立丰 MDS410 配管阀门松动", "expect": "screw-press-lifeng-mds410-piping-valve-looseness"}
+{"id": "c332", "kind": "diagnose", "text": "立丰叠螺机配管阀门松动", "expect": "screw-press-lifeng-mds410-piping-valve-looseness"}
+{"id": "c333", "kind": "diagnose", "text": "立丰 MDS410 配管阀门破损", "expect": "screw-press-lifeng-mds410-piping-valve-broken"}
+{"id": "c334", "kind": "diagnose", "text": "MDS-412 阀门破损", "expect": "screw-press-lifeng-mds410-piping-valve-broken"}
+{"id": "c335", "kind": "out_of_scope", "text": "MDS510 叠螺机电机过热", "expect": null}
+{"id": "c336", "kind": "out_of_scope", "text": "MDS200 叠螺机滤缝漏泥", "expect": null}
+{"id": "c337", "kind": "out_of_scope", "text": "立丰 MDS510 电机过热", "expect": null}
+{"id": "c338", "kind": "out_of_scope", "text": "立丰 MDS410 喷淋不出水", "expect": null}
+{"id": "c339", "kind": "out_of_scope", "text": "立丰 MDS410 泥饼不能排出", "expect": null}
+{"id": "c340", "kind": "out_of_scope", "text": "立丰 MDS410 运行正常", "expect": null}
+{"id": "c341", "kind": "out_of_scope", "text": "MDS410 隔膜泵不上量", "expect": null}

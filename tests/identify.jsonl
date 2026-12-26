@@ -226,3 +226,15 @@
 {"id": "i226", "text": "DDA 计量泵", "expect": "type:dosing-pump"}
 {"id": "i227", "text": "计量泵", "expect": "type:dosing-pump"}
 {"id": "i228", "text": "S2Ba", "expect": "line:prominent-sigma2-s2ba"}
+{"id": "i229", "text": "立丰 MDS410 叠螺脱水机", "expect": "line:lifeng-mds410"}
+{"id": "i230", "text": "立丰叠螺机", "expect": "line:lifeng-mds410"}
+{"id": "i231", "text": "MDS-412 叠螺机", "expect": "line:lifeng-mds410"}
+{"id": "i232", "text": "MDS-413 叠螺脱水机", "expect": "line:lifeng-mds410"}
+{"id": "i233", "text": "MDS410 电机过热", "expect": "line:lifeng-mds410"}
+{"id": "i234", "text": "MDS-411 安全标签", "expect": "line:lifeng-mds410"}
+{"id": "i235", "text": "MDS410", "expect": "line:lifeng-mds410"}
+{"id": "i236", "text": "叠螺机", "expect": "type:screw-press"}
+{"id": "i237", "text": "叠螺脱水机", "expect": "type:screw-press"}
+{"id": "i238", "text": "MDS510 叠螺机", "expect": "type:screw-press"}
+{"id": "i239", "text": "MDS510", "expect": "unknown"}
+{"id": "i240", "text": "MDS200", "expect": "unknown"}
