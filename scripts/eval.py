@@ -26,11 +26,23 @@ from catalog import find_line, iter_types, load_catalog  # noqa: E402
 from lookup import MIN_SCORE, lookup  # noqa: E402
 from resolve import identify_all  # noqa: E402
 from triage import load_faults, walk  # noqa: E402
+from unknown_diagnose import (  # noqa: E402
+    GENERIC_CHOICES,
+    TREES_DIR,
+    AnswerError,
+    detect_emergency,
+    infer_type,
+    load_catalog_types,
+    load_tree,
+    simulate_tree,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "tests" / "cases.jsonl"
 PATHS = ROOT / "tests" / "triage_paths.jsonl"
 IDENTIFY = ROOT / "tests" / "identify.jsonl"
+UNKNOWN_CASES = ROOT / "tests" / "unknown_cases.jsonl"
+UNKNOWN_PATHS = ROOT / "tests" / "unknown_paths.jsonl"
 
 
 def identify_outcome(res: dict) -> str:
@@ -70,6 +82,17 @@ def outcome_of(res: dict) -> str:
     if st == "see":
         return "see:" + res["see"]
     return st
+
+
+def unknown_infer_outcome(text: str, catalog_types: dict) -> str:
+    if detect_emergency(text):
+        return "safety-stop"
+    tid, _how = infer_type(text, catalog_types)
+    if tid is None:
+        return "unknown"
+    if tid in GENERIC_CHOICES:
+        return f"generic:{tid}"
+    return f"type:{tid}"
 
 
 def _line_tokens(line: dict) -> set[str]:
@@ -246,6 +269,65 @@ def main() -> int:
             print(f"  未命中 {pid}: 期望 {exp}，实际 {got}")
         total += len(prows)
         bad += len(pmiss)
+
+    # 4) 未知型号类型推断 + 安全红线（unknown_diagnose.infer_type / detect_emergency）
+    if UNKNOWN_CASES.exists():
+        catalog_types = load_catalog_types()
+        urows = [json.loads(l) for l in UNKNOWN_CASES.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if scope:
+            if args.series:
+                urows = []
+            else:
+                urows = [
+                    r for r in urows
+                    if str(r.get("expect") or "").startswith("type:")
+                    and str(r["expect"]).split(":", 1)[1] in scope["type_ids"]
+                ]
+        uok, umiss = 0, []
+        for r in urows:
+            got = unknown_infer_outcome(r["text"], catalog_types)
+            if got == r["expect"]:
+                uok += 1
+            else:
+                umiss.append((r["id"], r["expect"], got))
+        print("\n== 未知型号类型推断（unknown_diagnose） ==")
+        print(f"  合计 {uok}/{len(urows)}")
+        for uid, exp, got in umiss:
+            print(f"  未命中 {uid}: 期望 {exp}，实际 {got}")
+        total += len(urows)
+        bad += len(umiss)
+
+    # 5) 未知型号诊断路径（unknown_diagnose.simulate_tree）
+    if UNKNOWN_PATHS.exists():
+        catalog_types = load_catalog_types()
+        uprows = [json.loads(l) for l in UNKNOWN_PATHS.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if scope:
+            if args.series:
+                uprows = []
+            else:
+                uprows = [r for r in uprows if str(r.get("type") or "") in scope["type_ids"]]
+        tree_cache: dict[str, dict] = {}
+        upok, upmiss = 0, []
+        for r in uprows:
+            tid = str(r["type"])
+            if tid not in tree_cache:
+                tree_cache[tid] = load_tree(TREES_DIR / f"{tid}.yaml")
+            try:
+                res = simulate_tree(tree_cache[tid], [str(a) for a in (r.get("answers") or [])])
+                got = f"{res['outcome']}:{res['level']}"
+            except AnswerError as e:
+                got = f"error:{e.code}"
+            exp = f"{r['expect_outcome']}:{r['expect_level']}"
+            if got == exp:
+                upok += 1
+            else:
+                upmiss.append((r["id"], exp, got))
+        print("\n== 未知型号诊断路径（unknown_diagnose） ==")
+        print(f"  合计 {upok}/{len(uprows)}")
+        for pid, exp, got in upmiss:
+            print(f"  未命中 {pid}: 期望 {exp}，实际 {got}")
+        total += len(uprows)
+        bad += len(upmiss)
 
     print(f"\n总计 {total} 项，通过 {total - bad} 项")
     return 0 if bad == 0 else 1

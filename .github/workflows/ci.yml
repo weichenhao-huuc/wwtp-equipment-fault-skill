@@ -17,5 +17,7 @@ jobs:
         run: python scripts/validate.py
       - name: 校验未知型号通用诊断树（21/21）
         run: python scripts/unknown_diagnose.py --check
+      - name: 实跑未知型号诊断树全部路径（2259 条）
+        run: python scripts/unknown_diagnose.py --check-paths
       - name: 跑种子测试集
         run: python scripts/eval.py

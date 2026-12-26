@@ -8,9 +8,10 @@ cause_key、阈值、quote 或案例。
 用法：
   python scripts/unknown_diagnose.py --list
   python scripts/unknown_diagnose.py --check
+  python scripts/unknown_diagnose.py --check-paths
   python scripts/unknown_diagnose.py --check-type submersible-sewage-pump
   python scripts/unknown_diagnose.py --type submersible-sewage-pump --answers "yes,no,yes"
-  python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水" --answers "running,valve_open,no_leak,no_reverse,blocked"
+  python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水" --answers "low_flow,running,open_low_pressure,enough,blocked"
   python scripts/unknown_diagnose.py --type submersible-sewage-pump    # 交互式逐问
 """
 from __future__ import annotations
@@ -37,6 +38,21 @@ FORBIDDEN_BRANDS = [
     "锦工", "丰源", "兰江", "ABS", "凯士比", "威乐", "荏原", "苏尔寿",
     "飞力",
 ]
+# 与 unknown_model.classify_symptom 的 emergency 口径一致：安全红线优先于任何排故追问
+EMERGENCY_KEYWORDS = ("漏电", "触电", "冒烟", "焦糊", "焦味", "水淹", "涌水")
+EMERGENCY_ACTION = (
+    "立即停机断电并撤离人员，不做设备识别或排故追问；"
+    "由合格电工/现场应急人员确认安全、排除险情后再检查设备。"
+)
+EMERGENCY_SAFETY = [
+    "不要带电检查、施救或触碰设备；先切断电源并挂牌，人员撤到安全位置。",
+    "按现场应急规程上报；电气故障由合格电工处理，有限空间、吊装、带压作业按现场规程执行。",
+]
+# 具体阀门型式关键词；只有泛称“阀门”时先提示细分，不硬判成闸阀/蝶阀
+VALVE_SPECIFIC_WORDS = (
+    "闸阀", "蝶阀", "止回阀", "截止阀", "电动阀", "球阀",
+    "闸门", "启闭机", "闸板", "拍门",
+)
 # unknown_model.classify_type 的内部 key -> catalog 子类 id
 CARD_TO_TYPE = {
     "pump_sub": "submersible-sewage-pump",
@@ -269,7 +285,12 @@ def check_all(catalog_types: dict[str, dict]) -> tuple[list[str], list[str]]:
 # ---------- 类型推断 ----------
 
 def infer_type(text: str, catalog_types: dict[str, dict]) -> tuple[str | None, str]:
-    """按 catalog 名称/别称最长匹配，再退回 unknown_model.classify_type。"""
+    """先用 unknown_model 的细分关键词分类；泛称/未识别时再用 catalog 名称/别称最长匹配。
+
+    说明：catalog 别称里既有“细格栅”（属格栅机）又有“转鼓”（属转鼓格栅），
+    若只按最长别称匹配，“转鼓细格栅”会被误判成格栅机；因此细分关键词分类优先。
+    泛称“阀门”（未写闸阀/蝶阀/止回阀/闸门等）单独返回 generic，提示先细分。
+    """
     norm = text.replace(" ", "")
     matches: list[tuple[int, str]] = []
     for tid, t in catalog_types.items():
@@ -278,25 +299,43 @@ def infer_type(text: str, catalog_types: dict[str, dict]) -> tuple[str | None, s
             key = str(nm).replace(" ", "")
             if key and key in norm:
                 matches.append((len(key), tid))
+    catalog_best: str | None = None
+    catalog_note = "catalog 名称/别称匹配"
     if matches:
         matches.sort(reverse=True)
         top_len = matches[0][0]
         top = {tid for ln, tid in matches if ln == top_len}
         if len(top) == 1:
-            return next(iter(top)), "catalog 名称/别称匹配"
-        # 同长度命中多个类型时，若都指向同一类别下的不同型号，交给 symptom/子类选择
-        return None, f"多个类型同时匹配: {sorted(top)}"
+            catalog_best = next(iter(top))
+        else:
+            catalog_note = f"多个类型同时匹配: {sorted(top)}"
 
     try:
         from unknown_model import classify_type  # 同目录脚本
     except Exception:  # noqa: BLE001
-        return None, "无法调用 unknown_model.classify_type"
-    raw = classify_type(text)
+        raw = None
+    else:
+        raw = classify_type(text)
+
+    if raw == "valve_gate" and "阀门" in norm and not any(k in norm for k in VALVE_SPECIFIC_WORDS):
+        return "valve", "generic（泛称阀门，需细分）"
     if raw in CARD_TO_TYPE:
         return CARD_TO_TYPE[raw], "unknown_model 关键词分类"
     if raw in GENERIC_CHOICES:
+        # 如“隔膜压滤机”被关键词分成泛称 dewatering，但 catalog 别称能落到板框压滤机
+        if catalog_best:
+            return catalog_best, catalog_note
         return raw, "generic"
+    if catalog_best:
+        return catalog_best, catalog_note
+    if matches:
+        return None, catalog_note
     return None, "未识别设备类型"
+
+
+def detect_emergency(text: str) -> bool:
+    """现场描述出现漏电/触电/冒烟/焦糊/水淹等安全红线。"""
+    return any(k in text for k in EMERGENCY_KEYWORDS)
 
 
 # ---------- 运行决策树 ----------
@@ -342,6 +381,104 @@ def choose_answer(node: dict, token: str) -> str | None:
         if 0 <= i < len(keys):
             return keys[i]
     return None
+
+
+class AnswerError(ValueError):
+    """回答序列走不通；code: incomplete / node / invalid / extra。"""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+def simulate_tree(tree: dict, answers: list[str]) -> dict:
+    """纯函数：按顺序回答沿树走到底，返回 {outcome, level, path}。"""
+    node_id = str(tree["start"])
+    used: list[str] = []
+    idx = 0
+    while True:
+        node = tree["nodes"][node_id]
+        if idx >= len(answers):
+            raise AnswerError("incomplete", f"回答未走完，当前节点：{node_id}")
+        raw = str(answers[idx]).strip()
+        idx += 1
+        if "=" in raw:
+            want_node, key = raw.split("=", 1)
+            if want_node.strip() != node_id:
+                raise AnswerError("node", f"回答节点不匹配：当前在 {node_id}，收到 {raw}")
+        else:
+            key = raw
+        chosen = choose_answer(node, key)
+        if chosen is None:
+            raise AnswerError("invalid", f"无效回答 {raw!r}；节点 {node_id} 可选项：{list(node['options'])}")
+        used.append(f"{node_id}={chosen}")
+        opt = node["options"][chosen]
+        if opt.get("result"):
+            rid = str(opt["result"])
+            if idx < len(answers):
+                raise AnswerError("extra", f"已到终点，但还有多余回答：{answers[idx:]}")
+            return {"outcome": rid, "level": str(tree["outcomes"][rid]["level"]), "path": used}
+        node_id = str(opt["next"])
+
+
+def enumerate_paths(tree: dict) -> list[tuple[str, list[str]]]:
+    """枚举从 start 到每个终点的所有回答路径（须先通过结构校验，树无环）。"""
+    paths: list[tuple[str, list[str]]] = []
+
+    def dfs(nid: str, answers: list[str]) -> None:
+        node = tree["nodes"][nid]
+        for key, opt in node["options"].items():
+            nxt_answers = answers + [str(key)]
+            if opt.get("result"):
+                paths.append((str(opt["result"]), nxt_answers))
+            else:
+                dfs(str(opt["next"]), nxt_answers)
+
+    dfs(str(tree["start"]), [])
+    return paths
+
+
+def check_all_paths(catalog_types: dict[str, dict]) -> tuple[list[str], int, int]:
+    """对 21 张树枚举全部根→终点路径并用 simulate_tree 实跑。"""
+    errs, loaded = check_all(catalog_types)
+    if errs:
+        return errs, 0, 0
+    total_paths = 0
+    total_outcomes: set[tuple[str, str]] = set()
+    for p in sorted(TREES_DIR.glob("*.yaml")):
+        tree = load_tree(p)
+        for expected, answers in enumerate_paths(tree):
+            total_paths += 1
+            try:
+                res = simulate_tree(tree, answers)
+            except AnswerError as e:
+                errs.append(f"{p.name}: 路径 {'/'.join(answers)} 走不通: {e}")
+                continue
+            if res["outcome"] != expected:
+                errs.append(f"{p.name}: 路径 {'/'.join(answers)} 期望 {expected}，实际 {res['outcome']}")
+            total_outcomes.add((p.stem, res["outcome"]))
+    for p in sorted(TREES_DIR.glob("*.yaml")):
+        tree = load_tree(p)
+        for oid in tree["outcomes"]:
+            if (p.stem, oid) not in total_outcomes:
+                errs.append(f"{p.name}: 终点 {oid} 没有被任何完整路径走到")
+    return errs, total_paths, len(total_outcomes)
+
+
+def render_emergency_stop() -> str:
+    lines = [
+        "",
+        "== 未知型号通用诊断 ==",
+        "判定：安全停机",
+        "最终问题：现场出现漏电/触电/冒烟/焦糊味/水淹等安全红线",
+        f"处置：{EMERGENCY_ACTION}",
+        "说明：安全红线优先于设备识别和排故追问；本结论不引用任何型号级原因、阈值或案例。",
+        "",
+        "安全提示：",
+    ]
+    for s in EMERGENCY_SAFETY:
+        lines.append(f"- {s}")
+    return "\n".join(lines)
 
 
 def run_tree(tree: dict, answers: list[str] | None, interactive: bool) -> int:
@@ -420,6 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--interactive", action="store_true", help="交互式逐问")
     parser.add_argument("--list", action="store_true", help="列出全部类型")
     parser.add_argument("--check", action="store_true", help="校验全部决策树与 21 类型覆盖")
+    parser.add_argument("--check-paths", action="store_true", help="枚举全部根→终点路径并逐条实跑校验")
     parser.add_argument("--check-type", help="只校验一个类型的决策树")
     args = parser.parse_args(argv)
 
@@ -437,6 +575,18 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  - {e}")
             return 1
         print(f"[ OK ] 未知型号决策树：{len(loaded)}/{len(catalog_types)} 类型全覆盖，结构/可达性/无环/无品牌名校验通过")
+        return 0
+
+    if args.check_paths:
+        errs, n_paths, n_outcomes = check_all_paths(catalog_types)
+        if errs:
+            print("[FAIL] 未知型号决策树路径校验")
+            for e in errs[:50]:
+                print(f"  - {e}")
+            if len(errs) > 50:
+                print(f"  ... 共 {len(errs)} 条错误")
+            return 1
+        print(f"[ OK ] 未知型号决策树：21/21 类型、{n_paths} 条根→终点路径全部实跑通过，覆盖 {n_outcomes} 个终点")
         return 0
 
     if args.check_type:
@@ -462,6 +612,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[ OK ] {tid}：{len(tree['nodes'])} 个问题节点 / {len(tree['outcomes'])} 个终点，结构校验通过")
         return 0
 
+    # 安全红线优先于任何设备识别/排故追问
+    if args.text and detect_emergency(args.text):
+        print(f"用户描述：{args.text}")
+        print(render_emergency_stop())
+        return 0
+
     tid = args.type_id
     if not tid and args.text:
         tid, how = infer_type(args.text, catalog_types)
@@ -473,7 +629,9 @@ def main(argv: list[str] | None = None) -> int:
             print("请用 --type 指定具体类型后重新诊断。")
             return 2
         if not tid:
-            print(f"没识别出设备类型（{how}）；请用 --list 查看类型并用 --type 指定。", file=sys.stderr)
+            print(f"无法从描述判断设备类型（{how}）。", file=sys.stderr)
+            print("不要猜类型：请先补充设备所在位置（泵房/格栅渠/脱水机房/阀门井/渠道等）、外观和动作（有没有电机/叶轮/链条/滤布/手轮），或拍铭牌和现场照片。", file=sys.stderr)
+            print("也可以用 --list 查看目录 21 类型，再用 --type 指定后重新诊断。", file=sys.stderr)
             return 2
         print(f"设备类型推断：{catalog_types.get(tid, {}).get('name', tid)}（{how}）")
 

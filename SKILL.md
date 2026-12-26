@@ -86,13 +86,14 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
   - `suspected` 高度怀疑：现场特征指向某类原因，但还缺拆检/测量确认；
   - `teardown` 待拆检/待试验：外部条件都排除了，需要拆检、试运或专项测量；
   - `safety` 安全停机：出现漏电、冒烟、异常声响/振动、大量漏水等红线，先停机断电撤人，不继续排故追问。
+  - **安全红线前置**：用户描述里出现漏电/触电/冒烟/焦糊味/水淹等关键词时，`unknown_diagnose.py` 在推断设备类型之前直接输出“安全停机”，不做设备识别或排故追问；不要先问型号或现象再提醒。
 - **边界**：通用树只给“常见、有现场可观察证据”的结论；涉及具体阈值、间隙、绝缘电阻值、轴承型号、PLC 参数等，未知型号不写数值，统一标“需查型号手册 / 需铭牌 / 需拆检”；不得引用 `references/faults/*.yaml` 的 cause_key、quote、阈值或 `references/cases/` 的案例当结论。
 - **命令**：
   - `python scripts/unknown_diagnose.py --list` 列出 21 类型与目录状态；
   - `python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水"` 自动推断类型后逐问（交互式可加 `--interactive`；脚本化可用 `--answers "low_flow,running,open_low_pressure,enough,blocked"`）；
   - 类型推断不出来时用 `--type <id>`；泛称“脱水机/输送机/阀门”会提示先细分类型；
-  - `python scripts/unknown_diagnose.py --check` 校验 21/21 全覆盖、结构/可达性/无环/无品牌名；施工中可 `--check-type <id>`；
-  - 输出说明：`scripts/unknown_diagnose.py` 的 4 级判定与 `references/unknown-trees/*.yaml` 对应。
+  - `python scripts/unknown_diagnose.py --check` 校验 21/21 全覆盖、结构/可达性/无环/无品牌名；`--check-paths` 枚举全部根→终点路径逐条实跑（2259 条/399 个终点）；施工中可 `--check-type <id>`；
+  - 输出说明：`scripts/unknown_diagnose.py` 的 4 级判定与 `references/unknown-trees/*.yaml` 对应；演示脚本与验收记录见 `docs/unknown-mode-demo.md`。
 - **和型号级的关系**：通用树收敛后，如果拿到铭牌/型号，仍回到 `lookup.py` + `triage.py` 用型号级条目复核；通用结论不是型号级结论，不能替代厂家故障表。
 
 ## 输出模板

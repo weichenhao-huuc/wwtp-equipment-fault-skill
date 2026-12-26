@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""未知型号第一轮通用现场初筛（覆盖目录全部 8 大类 / 17 类型）。
+"""未知型号第一轮通用现场初筛（覆盖目录全部 8 大类 / 21 类型）。
 
 只输出通用可观察检查项，不引用具体系列/型号的 cause、阈值或案例。
 确认型号后应改用 lookup.py + triage.py。
@@ -271,7 +271,7 @@ def classify_type(text: str):
         return "screen_drum"
     if any(k in text for k in ("格栅", "齿耙", "栅条", "耙齿", "清污机")):
         return "screen_bar"
-    if any(k in text for k in ("表面曝气", "曝气机", "转刷", "曝气叶轮")):
+    if any(k in text for k in ("表面曝气", "曝气机", "表曝机", "表曝", "倒伞", "转刷", "曝气叶轮")):
         return "surface_aerator"
     if any(k in text for k in ("离心鼓风机", "空气悬浮", "磁悬浮", "蜗壳式鼓风机", "高速鼓风机")):
         return "blower_centrifugal"

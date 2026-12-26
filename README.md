@@ -9,7 +9,7 @@
 >
 > 为什么换源：CJJ 60 是“应…”的义务条款，不是“坏成什么样、怎么查”的排故知识；排故知识在厂家型号手册的故障表和现场案例里。CJJ 60 现在只当安全门和阈值用。
 
-> 未知型号模式（v3）：不知道品牌/系列/型号也能排故。`references/unknown-model.md` + `scripts/unknown_model.py` 给第一轮通用现场初筛；`references/unknown-trees/*.yaml` 21 张通用物理因果决策树 + `scripts/unknown_diagnose.py` 按“现象分流 → 外部条件 → 本体 → 电气/保护/控制 → 待拆检”逐问，把现场可观察证据收敛到**已确认 / 高度怀疑 / 待拆检 / 安全停机**四类终点。覆盖目录全部 8 大类 / 21 类型，不引用任何型号级 cause、阈值或案例；具体间隙/阈值/绝缘值/轴承型号/PLC 参数在未知型号下统一标“需查型号手册/铭牌/拆检”。`unknown_diagnose.py --check` 校验 21/21 全覆盖、可达性、无环、无品牌名。
+> 未知型号模式（v3）：不知道品牌/系列/型号也能排故。`references/unknown-model.md` + `scripts/unknown_model.py` 给第一轮通用现场初筛；`references/unknown-trees/*.yaml` 21 张通用物理因果决策树 + `scripts/unknown_diagnose.py` 按“现象分流 → 外部条件 → 本体 → 电气/保护/控制 → 待拆检”逐问，把现场可观察证据收敛到**已确认 / 高度怀疑 / 待拆检 / 安全停机**四类终点。覆盖目录全部 8 大类 / 21 类型，不引用任何型号级 cause、阈值或案例；具体间隙/阈值/绝缘值/轴承型号/PLC 参数在未知型号下统一标“需查型号手册/铭牌/拆检”。`unknown_diagnose.py --check` 校验 21/21 全覆盖、可达性、无环、无品牌名；`--check-paths` 把 21 张树全部 2259 条根→终点路径逐条实跑；评测集 28 条自然语言推断 + 77 条代表路径；演示脚本与验收记录见 `docs/unknown-mode-demo.md`。
 
 ## 和最近的邻居差在哪
 
@@ -18,7 +18,7 @@
 | 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**，并下钻到**型号**（`applies_to` 写明品牌/系列/型号） |
 | 形态 | 静态故障树 + Streamlit 应用，必须接 Ollama 或在线 API | **追问树**：一次只问一个问题，走 `then / conclude / see / other` 四种落点；Skill 包离线可跑，宿主自带模型 |
 | 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条原因 `quote` 逐字出自厂家说明书摘录，`validate.py` 去空白后子串比对，对不上 CI 就红；83 篇补充维修案例的 `quote` 同样逐字出自 `references/cases/` 摘录并带题录；安全条款逐字出自 CJJ 60 摘录 |
-| 质量保证 | `validate.py` 65 条全过 | `validate.py` 194 条全过；结构+追问树可达性+引文校验+目录校验 + `unknown_diagnose.py --check` 21/21 通用树校验 + `eval.py` 跑检索分类、设备定位和追问路径（1692 项），GitHub Actions 自动跑 |
+| 质量保证 | `validate.py` 65 条全过 | `validate.py` 194 条全过；结构+追问树可达性+引文校验+目录校验 + `unknown_diagnose.py --check` 21/21 通用树校验 + `--check-paths` 2259 条路径实跑 + `eval.py` 跑检索分类、设备定位、追问路径、未知型号推断与诊断路径（1797 项），GitHub Actions 自动跑 |
 
 ## 仓库结构
 
@@ -197,15 +197,18 @@
 │   ├── lookup.py               # 零模型检索：先按型号锁定系列，再关键词打分
 │   ├── triage.py               # 追问树执行器：按 answers 沿 triage 走到结论
 │   ├── unknown_model.py        # 未知型号静态通用初筛 + 类型分类（覆盖 8 大类 / 21 类型）
-│   ├── unknown_diagnose.py     # 未知型号通用诊断树引擎/校验器（21 类型；--check / --check-type / --list / --answers / --interactive）
+│   ├── unknown_diagnose.py     # 未知型号通用诊断树引擎/校验器（21 类型；--check / --check-paths / --check-type / --list / --answers / --interactive）
 │   ├── validate.py             # 结构 + 追问树完整性 + 引文逐字 + 目录一致性校验
-│   └── eval.py                 # 跑 tests/ 下三个种子集：检索分类 + 设备定位 + 追问路径
+│   └── eval.py                 # 跑 tests/ 下五个种子集：检索分类 + 设备定位 + 追问路径 + 未知型号类型推断 + 未知型号诊断路径
 ├── tests/
 │   ├── cases.jsonl             # 260 题：检索分类（249 diagnose + 6 歧义 + 4 超范围 + 1 模糊）
 │   ├── identify.jsonl          # 213 题：设备定位（型号/子类/大类/待收录/未认出/多系列歧义/多设备拆句/新品牌系列）
+│   ├── unknown_cases.jsonl     # 28 题：未知名自然语言推断（21 类型 + 3 泛称 + 2 未识别 + 2 安全红线）
+│   ├── unknown_paths.jsonl     # 77 条：21 类型代表回答路径（四类终点 + 本轮新增类型重点场景）
 │   └── triage_paths.jsonl      # 1219 条：追问树有效路径（Sulzer 26 + DESMI 38 + 兰江格栅 14 + 连成 WQX 22 + 格兰富 SL1/SLV 34 + 格兰富 SE/SL 9–30 kW 37 + KSB Amarex N 40 + KSB Amarex N S 32-160 33 + KSB Amarex KRT 46 + Flygt 3102 28 + Flygt 3127 28 + Flygt 3085 28 + Flygt 3069 28 + Flygt 3171 34 + Flygt 3202 34 + Flygt 3301 34 + Flygt 3312 34 + Flygt 3315 34 + Flygt 3356 34 + Flygt 3400 34 + Flygt 3531 34 + Flygt 3231 34 + Flygt 3306 34 + ABS XFP PE1–PE3 16 + EBARA DKEU / DKEXU 34 + 南方泵业 WQ 30 + 上海连成 WQ(II) 22 + Wilo-Rexa PRO-S04 44 + Wilo-Rexa PRO-S03 44 + EBARA DL W/C 49 + Wilo-Rexa MINI3-S 16 + Flygt 3153 28 + 华东风机 HDSR 57 + 百事德 BKW 33 + 锦工 JGR 56 + 丰源 FSR 42）
 ├── docs/
 │   ├── framework.md            # 整体框架：设备目录、未知设备定位、按系列检索防串条目
+│   ├── unknown-mode-demo.md    # 未知型号模式演示脚本与验收记录（9 个实际运行案例 + 自动化验收）
 │   ├── authoring-workflow.md   # 写条目的工作流 SOP（分层、triage 规则、案例、自检表、坑位）
 │   ├── multisource-comparison.md  # 多品牌手册对照（含 Sulzer / DESMI XP / 连成 WQX / KSB Amarex N / N S / Flygt 等差异、阈值口径）
 │   └── prior-art.md            # 动手前的查重记录
@@ -233,6 +236,7 @@ python scripts/unknown_model.py "潜水泵在水下，出水很小，有平稳�
 # 2.2 不知道型号但要做决定性排故：沿 21 类通用诊断树逐问，收敛到四类终点之一
 python scripts/unknown_diagnose.py --list                  # 查看 21 类型与目录状态
 python scripts/unknown_diagnose.py --check                 # 校验 21/21 全覆盖、可达性、无环、无品牌名
+python scripts/unknown_diagnose.py --check-paths           # 2259 条根→终点路径逐条实跑，覆盖 399 个终点
 python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水" --interactive
 # 或脚本化回答（选项 key 见 YAML）：
 python scripts/unknown_diagnose.py --type submersible-sewage-pump --answers "low_flow,running,open_low_pressure,enough,blocked"
@@ -243,12 +247,14 @@ python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 # 4. 按追问树走（q1 回答 b，q4 回答 a）
 python scripts/triage.py pump-sulzer-j-no-start --answers "q1=b,q4=a"
 
-# 5. 跑种子评测（检索分类 260 + 设备定位 213 + 追问路径 1219 = 1692 项）
+# 5. 跑种子评测（检索分类 260 + 设备定位 213 + 追问路径 1219 + 未知型号推断 28 + 未知型号路径 77 = 1797 项）
 python scripts/eval.py
 # 施工中只跑刚改的系列/大类相关用例：
 python scripts/eval.py --series flygt-3356
 python scripts/eval.py --category pump
 ```
+
+未知型号模式的完整演示脚本与验收记录见 `docs/unknown-mode-demo.md`。
 
 把 `SKILL.md` 交给能读本地文件的 Agent 宿主即可使用；脚本只是保证“不编”和“可复测”的护栏。
 
@@ -361,6 +367,7 @@ python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 - [x] 主审挂载既有 KSB 本钢会议论文 `ksb-bengang-krtk150-2005` 至 KSB Amarex KRT `low-flow` c4 与 `low-head` c2（仅旁证内部零件腐蚀/磨损，不给流量/扬程阈值，不确认现象列）；案例文件 83 篇、被引用 55 篇、引用 446 次、289/945 原因与 185/194 条目有案例旁证、未挂载 28 篇、9 条纯零案例不变；83 条同品牌同系列待补口径不变（该 2 条原本按待挂载合格线索排除在 R3/R4 待补清单外）
 - [ ] 其他品牌罗茨鼓风机（百事德 BK 等）与其他设备：罗茨鼓风机已有 HDSR、BKW、JGR、FSR 四本，BK 仍为 planned；离心鼓风机、脱水机等仍 planned
 - [x] 未知型号模式升级（v3）：`references/unknown-trees/*.yaml` 21 张通用物理因果决策树 + `scripts/unknown_diagnose.py` 引擎/校验器；按目录全部 8 大类 / 21 类型全覆盖，支持现象分流 → 外部条件 → 本体 → 电气/保护/控制 → 待拆检，收敛到已确认/高度怀疑/待拆检/安全停机四类终点；`--check` 校验 21/21、可达性、无环、无品牌名；不改型号级 faults/cases/catalog/tests，不引用型号级 cause/阈值/案例
+- [x] 未知型号模式行为测试与演示验收：新增 `tests/unknown_cases.jsonl`（28 条自然语言推断/泛称/未识别/安全红线）与 `tests/unknown_paths.jsonl`（77 条代表路径），接入 `eval.py`（1692→1797 项）；`unknown_diagnose.py --check-paths` 实跑 2259 条根→终点路径、覆盖 399 个终点；修复“转鼓细格栅”误判为格栅机、“表曝机”漏识别、泛称“阀门”不提示细分；漏电/冒烟等红线在推断类型前直接输出安全停机；新增 `docs/unknown-mode-demo.md`（9 个实际运行案例），CI 增加 `--check-paths`
 - [ ] 覆盖设备扩到 9 类、30 题以上测试集后再写正式指标
 
 ## 免责声明

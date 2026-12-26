@@ -116,7 +116,8 @@
 5. 已知型号时仍按原 `SKILL.md` 流程走 `lookup.py` + `triage.py`，不要用通用初筛或通用树替代型号级故障树。
 6. 命令行辅助：
    - 第一轮静态初筛：`python scripts/unknown_model.py "<现场描述>"`，覆盖目录 8 大类 / 21 类型。
-   - 通用诊断树：`python scripts/unknown_diagnose.py "<现场描述>"`（自动推断类型，交互式加 `--interactive`，脚本化用 `--answers "key1,key2,..."`；推断不出用 `--type <类型id>`；`--list` 查看 21 类型；`--check` 校验 21/21 全覆盖、可达性、无环、无品牌名；施工中 `--check-type <id>`）。
+   - 通用诊断树：`python scripts/unknown_diagnose.py "<现场描述>"`（自动推断类型，交互式加 `--interactive`，脚本化用 `--answers "key1,key2,..."`；推断不出用 `--type <类型id>`；`--list` 查看 21 类型；`--check` 校验 21/21 全覆盖、可达性、无环、无品牌名；`--check-paths` 实跑全部 2259 条根→终点路径、覆盖 399 个终点；施工中 `--check-type <id>`）。
+   - 安全红线：描述含漏电/触电/冒烟/焦糊味/水淹等，脚本在推断类型前直接输出“安全停机”；`tests/unknown_cases.jsonl`（28 条自然语言推断/泛称/未识别/安全红线）与 `tests/unknown_paths.jsonl`（77 条代表路径）已接入 `eval.py`。
 
 ## 4. 通用诊断树（决定最终问题，21 类型）
 
@@ -129,4 +130,4 @@
   - `teardown` 待拆检/待试验：外部条件排除，需要拆检、试运或专项测量；
   - `safety` 安全停机：漏电、冒烟、异常声响/振动、大量漏水等红线，先停机断电撤人。
 - 边界：通用树不出现品牌/系列名，不引用型号级 cause/quote/阈值/案例；未知型号下不写具体数值；`catalog_status` 仅表示目录状态，planned 类型可走通用树但不代表有型号级条目；通用树不改 `references/faults/`、`references/cases/`、`catalog.yaml`、`tests/`。
-- 校验：`python scripts/unknown_diagnose.py --check` 必须 21/21 通过（id 对应 catalog、可达性、终点全被引用、无环、无品牌名、字段白名单）。
+- 校验：`python scripts/unknown_diagnose.py --check` 必须 21/21 通过（id 对应 catalog、可达性、终点全被引用、无环、无品牌名、字段白名单）；`--check-paths` 枚举并实跑全部根→终点路径（2259 条，覆盖 399 个终点）；`eval.py` 第 4/5 节校验自然语言类型推断与代表回答路径；演示见 `docs/unknown-mode-demo.md`。

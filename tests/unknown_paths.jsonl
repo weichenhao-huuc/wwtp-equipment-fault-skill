@@ -1,0 +1,77 @@
+{"id": "up01", "type": "bar-screen", "answers": ["chain", "tension"], "expect_outcome": "o_chain_tension", "expect_level": "confirmed"}
+{"id": "up02", "type": "bar-screen", "answers": ["chain", "worn"], "expect_outcome": "o_chain_wear", "expect_level": "suspected"}
+{"id": "up03", "type": "bar-screen", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up04", "type": "belt-conveyor", "answers": ["leak", "leak"], "expect_outcome": "o_oil_leak", "expect_level": "confirmed"}
+{"id": "up05", "type": "belt-conveyor", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up06", "type": "belt-conveyor", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up07", "type": "belt-filter", "answers": ["cloth_run", "damage"], "expect_outcome": "o_cloth_damage", "expect_level": "confirmed"}
+{"id": "up08", "type": "belt-filter", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up09", "type": "belt-filter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up10", "type": "centrifugal-blower", "answers": ["leak", "air"], "expect_outcome": "o_pipe_leak", "expect_level": "confirmed"}
+{"id": "up11", "type": "centrifugal-blower", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up12", "type": "centrifugal-blower", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up13", "type": "decanter", "answers": ["leak", "oil"], "expect_outcome": "o_oil_leak", "expect_level": "confirmed"}
+{"id": "up14", "type": "decanter", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up15", "type": "decanter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up16", "type": "dosing-pump", "answers": ["fluctuate", "air"], "expect_outcome": "o_air_lock", "expect_level": "confirmed"}
+{"id": "up17", "type": "dosing-pump", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up18", "type": "dosing-pump", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up19", "type": "drum-screen", "answers": ["clog", "clogged"], "expect_outcome": "o_drum_clog", "expect_level": "confirmed"}
+{"id": "up20", "type": "drum-screen", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up21", "type": "drum-screen", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up22", "type": "gate-valve", "answers": ["cannot_operate", "actuator_fault"], "expect_outcome": "o_actuator_fault", "expect_level": "confirmed"}
+{"id": "up23", "type": "gate-valve", "answers": ["leak_external", "body"], "expect_outcome": "o_body_leak", "expect_level": "suspected"}
+{"id": "up24", "type": "gate-valve", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up25", "type": "mixer", "answers": ["leak", "oil"], "expect_outcome": "o_oil_leak", "expect_level": "confirmed"}
+{"id": "up26", "type": "mixer", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up27", "type": "mixer", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up28", "type": "penstock", "answers": ["jam", "debris"], "expect_outcome": "o_jam_debris", "expect_level": "confirmed"}
+{"id": "up29", "type": "penstock", "answers": ["jam", "door"], "expect_outcome": "o_door_suspected", "expect_level": "suspected"}
+{"id": "up30", "type": "penstock", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up31", "type": "plate-filter", "answers": ["leak", "oil"], "expect_outcome": "o_hydraulic_leak", "expect_level": "confirmed"}
+{"id": "up32", "type": "plate-filter", "answers": ["no_pressure", "valve"], "expect_outcome": "o_hydraulic_valve", "expect_level": "suspected"}
+{"id": "up33", "type": "plate-filter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up34", "type": "roots-blower", "answers": ["leak", "overfill"], "expect_outcome": "o_oil_overfill", "expect_level": "confirmed"}
+{"id": "up35", "type": "roots-blower", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up36", "type": "roots-blower", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up37", "type": "scraper", "answers": ["leak", "overfill"], "expect_outcome": "o_oil_overfill", "expect_level": "confirmed"}
+{"id": "up38", "type": "scraper", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up39", "type": "scraper", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up40", "type": "screw-conveyor", "answers": ["leak", "oil"], "expect_outcome": "o_oil_leak", "expect_level": "confirmed"}
+{"id": "up41", "type": "screw-conveyor", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up42", "type": "screw-conveyor", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up43", "type": "screw-press", "answers": ["flush", "flush_fault"], "expect_outcome": "o_flush_fault", "expect_level": "confirmed"}
+{"id": "up44", "type": "screw-press", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up45", "type": "screw-press", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up46", "type": "screw-pump", "answers": ["leak", "pipe_flange"], "expect_outcome": "o_external_leak", "expect_level": "confirmed"}
+{"id": "up47", "type": "screw-pump", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up48", "type": "screw-pump", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up49", "type": "submersible-cutting-pump", "answers": ["leak", "external"], "expect_outcome": "o_external_leak", "expect_level": "confirmed"}
+{"id": "up50", "type": "submersible-cutting-pump", "answers": ["leak", "oil_emulsion"], "expect_outcome": "o_seal_suspected", "expect_level": "suspected"}
+{"id": "up51", "type": "submersible-cutting-pump", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up52", "type": "submersible-mixer", "answers": ["leak", "seal_fault"], "expect_outcome": "o_seal_leak", "expect_level": "confirmed"}
+{"id": "up53", "type": "submersible-mixer", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up54", "type": "submersible-mixer", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up55", "type": "submersible-sewage-pump", "answers": ["leak", "external"], "expect_outcome": "o_external_leak", "expect_level": "confirmed"}
+{"id": "up56", "type": "submersible-sewage-pump", "answers": ["leak", "oil_emulsion"], "expect_outcome": "o_seal_leak_suspected", "expect_level": "suspected"}
+{"id": "up57", "type": "submersible-sewage-pump", "answers": ["leak", "unknown"], "expect_outcome": "o_leak_teardown", "expect_level": "teardown"}
+{"id": "up58", "type": "submersible-sewage-pump", "answers": ["unclear", "emergency"], "expect_outcome": "o_safety_stop", "expect_level": "safety"}
+{"id": "up59", "type": "suction-dredger", "answers": ["leak", "air_leak"], "expect_outcome": "o_air_leak", "expect_level": "confirmed"}
+{"id": "up60", "type": "suction-dredger", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up61", "type": "suction-dredger", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up62", "type": "surface-aerator", "answers": ["leak", "cable"], "expect_outcome": "o_cable_seal", "expect_level": "confirmed"}
+{"id": "up63", "type": "surface-aerator", "answers": ["no_run", "power_fault"], "expect_outcome": "o_electrical_control", "expect_level": "suspected"}
+{"id": "up64", "type": "surface-aerator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up65", "type": "submersible-sewage-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "blocked"], "expect_outcome": "o_blockage", "expect_level": "confirmed"}
+{"id": "up66", "type": "submersible-sewage-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "cannot_see", "tight", "normal", "cannot_see"], "expect_outcome": "o_teardown_performance", "expect_level": "teardown"}
+{"id": "up67", "type": "bar-screen", "answers": ["overload", "clean", "no_mech", "drive_ok"], "expect_outcome": "o_overload_teardown", "expect_level": "teardown"}
+{"id": "up68", "type": "roots-blower", "answers": ["low_flow", "clean", "valve_closed"], "expect_outcome": "o_outlet_throttled", "expect_level": "confirmed"}
+{"id": "up69", "type": "belt-filter", "answers": ["wet_cake", "dosing_ok", "feed_ok", "cloth_clog"], "expect_outcome": "o_cloth_clog", "expect_level": "confirmed"}
+{"id": "up70", "type": "decanter", "answers": ["wet_cake", "normal", "normal"], "expect_outcome": "o_dewater_teardown", "expect_level": "teardown"}
+{"id": "up71", "type": "screw-press", "answers": ["wet_cake", "normal", "blocked"], "expect_outcome": "o_ring_block", "expect_level": "confirmed"}
+{"id": "up72", "type": "submersible-mixer", "answers": ["noise", "mount"], "expect_outcome": "o_mount_loose", "expect_level": "confirmed"}
+{"id": "up73", "type": "mixer", "answers": ["poor_mixing", "running", "damaged"], "expect_outcome": "o_blade_fault", "expect_level": "confirmed"}
+{"id": "up74", "type": "screw-conveyor", "answers": ["no_convey", "feed_fault"], "expect_outcome": "o_feed_block", "expect_level": "confirmed"}
+{"id": "up75", "type": "belt-conveyor", "answers": ["slip", "deviation"], "expect_outcome": "o_deviation", "expect_level": "confirmed"}
+{"id": "up76", "type": "gate-valve", "answers": ["cannot_operate", "stiff", "debris"], "expect_outcome": "o_debris_jam", "expect_level": "confirmed"}
+{"id": "up77", "type": "penstock", "answers": ["position", "sensor"], "expect_outcome": "o_sensor", "expect_level": "confirmed"}
