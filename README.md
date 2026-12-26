@@ -255,7 +255,7 @@ python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 
 ## 已知边界与零案例说明
 
-- **未知型号模式**：用户没有品牌/系列/型号时，先按 `references/unknown-model.md` 和 `scripts/unknown_model.py` 给出 2–3 项现场可观察检查 + 安全提示，并索取铭牌/照片；未确认型号前不引用任何具体系列的原因、阈值或案例，不把“请提供型号”作为停止回答的理由。
+- **未知型号模式**：用户没有品牌/系列/型号时，先按 `references/unknown-model.md` 和 `scripts/unknown_model.py` 给出 2–3 项现场可观察检查 + 安全提示，并索取铭牌/照片；覆盖目录全部 **8 大类 / 21 类型**（active 类型给通用首轮初筛，planned 类型明确“目录已建、条目未收录”并只给通用安全初筛）；未确认型号前不引用任何具体系列的原因、阈值或案例，不把“请提供型号”作为停止回答的理由。
 - **同品牌同系列待补 83 条**：R2–R4 检索后仍无“同品牌 + 同系列/明确型号 + 目标设备自身故障”的可溯源公开案例；其中 9 条完全无任何案例引用（ABS XFP PE1–PE3 的 `cycling`/`low-flow`、南方泵业 WQ 的 `bearing-heat`、EBARA DL W/C 的 `short-stop`/`vibration-noise`、格兰富 SE/SL 9–30 kW 的 `no-start`、HDSR 电机不转/漏油、锦工 JGR 漏油）。
 - 其余 74 条只有跨品牌、同品牌其他系列或弱旁证；跨品牌不当作合格覆盖，不硬挂、不编造。
 - **边界案例不挂载**：`sulzer-xfp-downtime-contrablock-2025`（XFP 堵塞/ContraBlock Evo 改造，未写 PE 机座）、`jingong-jgr-oil-leak-2021`（锦工官网机械密封技术文章自述）、`ksb-amarex-krt-shaft-break-2018` 等只作记录，不挂 cause_key。
