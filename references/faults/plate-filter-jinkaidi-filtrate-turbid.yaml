@@ -1,0 +1,99 @@
+id: plate-filter-jinkaidi-filtrate-turbid
+equipment: 板框压滤机
+applies_to:
+  brand: 佛山市金凯地过滤设备有限公司
+  series: 厢式与板框式压滤机系列
+  models:
+  - 具体型号按铭牌/合同/随机资料（手册仅给型号编码规则：X 厢式、B 板框，未给完整型号表/性能表）
+title: 金凯地压滤机滤液浑浊（滤布破裂/选择不当/开孔过大/缝合开线）
+phenomenon:
+- 金凯地压滤机滤液浑浊
+- 金凯地压滤机滤液不清
+- 金凯地压滤机出液浑
+- 金凯地板框压滤机滤液浑浊
+- 金凯地厢式压滤机滤液浑浊
+- 板框压滤机滤液浑浊
+- 板框压滤机滤液不清
+- 压滤机出液浑浊
+triage:
+- id: q1
+  ask: 停机断电后检查滤布：滤布是否破裂、开孔过大？滤布缝合处是否开线？
+  why: 原表 11-r6 第 1、3、4 条原因是滤布破裂、滤布开孔过大、滤布缝合处开线，先做滤布外观检查
+  options:
+  - key: a
+    text: 滤布破裂
+    conclude:
+    - c1
+  - key: b
+    text: 滤布开孔过大
+    conclude:
+    - c3
+  - key: c
+    text: 滤布缝合处开线
+    conclude:
+    - c4
+  - key: d
+    text: 滤布外观完好
+    then: q2
+  - key: e
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 核对滤布选型：滤布是否选择不当（材质、目数或透气性与物料不匹配）？
+  why: 原表 11-r6 第 2 条原因是滤布选择不当
+  options:
+  - key: a
+    text: 滤布选择不当
+    conclude:
+    - c2
+  - key: b
+    text: 滤布选型合适
+    other: 原表“滤液浑浊”列出的滤布破裂、选择不当、开孔过大、缝合开线四类原因均未对上；请停机后联系金凯地售后检查滤板密封和滤布安装。
+  - key: c
+    text: 看不出
+    other: 现场判断不了，请停机后联系金凯地售后检查滤布选型和滤板密封。
+causes:
+- id: c1
+  cause: 滤布破裂
+  prior: high
+  confirm: 停机后检查滤布，发现破口、破裂
+  fix: 更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r6
+    quote: 滤布破裂
+- id: c2
+  cause: 滤布选择不当
+  prior: medium
+  confirm: 核对滤布材质/目数/透气性，确认与原物料不匹配、选型不当
+  fix: 重新试验，更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r6
+    quote: 滤布选择不当
+- id: c3
+  cause: 滤布开孔过大
+  prior: medium
+  confirm: 检查滤布发现开孔过大或孔径不符合要求
+  fix: 更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r6
+    quote: 滤布开孔过大
+- id: c4
+  cause: 滤布缝合处开线
+  prior: medium
+  confirm: 检查滤布缝合处，发现开线、脱缝
+  fix: 重新缝合。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r6
+    quote: 滤布缝合处开线
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在断电停机状态下工作；检修液压设备前必须先卸掉系统压力，压紧或拉板时严禁将手伸入滤板整理滤布（手册印刷页 12）；出现电机严重故障、异常声响或振动、大量漏油/漏水等情况立即停机。

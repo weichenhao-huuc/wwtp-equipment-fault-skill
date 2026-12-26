@@ -1539,3 +1539,105 @@
 {"id": "t1537", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c1"}
 {"id": "t1538", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c2"}
 {"id": "t1539", "fault": "screen-ruke-bushing-wear", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t1540", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "a"}, "expect": "conclude:c2"}
+{"id": "t1541", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1542", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1543", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "c", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1544", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "c", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1545", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "c", "q3": "c"}, "expect": "conclude:c6"}
+{"id": "t1546", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "c", "q3": "d"}, "expect": "other"}
+{"id": "t1547", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "d", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1548", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "d", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1549", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "d", "q3": "c"}, "expect": "conclude:c6"}
+{"id": "t1550", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "b", "q2": "d", "q3": "d"}, "expect": "other"}
+{"id": "t1551", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1552", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1553", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "c", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1554", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "c", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1555", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "c", "q3": "c"}, "expect": "conclude:c6"}
+{"id": "t1556", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "c", "q3": "d"}, "expect": "other"}
+{"id": "t1557", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "d", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t1558", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "d", "q3": "b"}, "expect": "conclude:c5"}
+{"id": "t1559", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "d", "q3": "c"}, "expect": "conclude:c6"}
+{"id": "t1560", "fault": "plate-filter-jinkaidi-pressure-low", "answers": {"q1": "c", "q2": "d", "q3": "d"}, "expect": "other"}
+{"id": "t1561", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "a"}, "expect": "conclude:c2"}
+{"id": "t1562", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1563", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "b", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1564", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "b", "q2": "c"}, "expect": "conclude:c4"}
+{"id": "t1565", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "b", "q2": "d"}, "expect": "other"}
+{"id": "t1566", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1567", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1568", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "c", "q2": "c"}, "expect": "conclude:c4"}
+{"id": "t1569", "fault": "plate-filter-jinkaidi-pressure-hold-loss", "answers": {"q1": "c", "q2": "d"}, "expect": "other"}
+{"id": "t1570", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "a"}, "expect": "conclude:c3"}
+{"id": "t1571", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t1572", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1573", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c4"}
+{"id": "t1574", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t1575", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t1576", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "d", "q2": "b"}, "expect": "conclude:c4"}
+{"id": "t1577", "fault": "plate-filter-jinkaidi-plate-leak", "answers": {"q1": "d", "q2": "c"}, "expect": "other"}
+{"id": "t1578", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1579", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1580", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1581", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1582", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1583", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1584", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1585", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1586", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "b", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1587", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1588", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1589", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1590", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1591", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1592", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1593", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "b", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1594", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1595", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1596", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1597", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1598", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1599", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1600", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1601", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "b", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1602", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1603", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1604", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "b", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1605", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t1606", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1607", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "b"}, "expect": "conclude:c5"}
+{"id": "t1608", "fault": "plate-filter-jinkaidi-plate-break", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t1609", "fault": "plate-filter-jinkaidi-plate-lift", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1610", "fault": "plate-filter-jinkaidi-plate-lift", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t1611", "fault": "plate-filter-jinkaidi-plate-lift", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1612", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1613", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "b"}, "expect": "conclude:c3"}
+{"id": "t1614", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "c"}, "expect": "conclude:c4"}
+{"id": "t1615", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1616", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "d", "q2": "b"}, "expect": "other"}
+{"id": "t1617", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "d", "q2": "c"}, "expect": "other"}
+{"id": "t1618", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "e", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1619", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "e", "q2": "b"}, "expect": "other"}
+{"id": "t1620", "fault": "plate-filter-jinkaidi-filtrate-turbid", "answers": {"q1": "e", "q2": "c"}, "expect": "other"}
+{"id": "t1621", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "a"}, "expect": "conclude:c3"}
+{"id": "t1622", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1623", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "b", "q2": "b"}, "expect": "conclude:c1"}
+{"id": "t1624", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "b", "q2": "c"}, "expect": "other"}
+{"id": "t1625", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1626", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c1"}
+{"id": "t1627", "fault": "plate-filter-jinkaidi-hydraulic-noise", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t1628", "fault": "plate-filter-jinkaidi-beam-bend", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1629", "fault": "plate-filter-jinkaidi-beam-bend", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t1630", "fault": "plate-filter-jinkaidi-beam-bend", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t1631", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1632", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1633", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "b", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1634", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "b", "q2": "c"}, "expect": "other"}
+{"id": "t1635", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1636", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "c", "q2": "b"}, "expect": "conclude:c3"}
+{"id": "t1637", "fault": "plate-filter-jinkaidi-poor-filtration", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t1638", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1639", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t1640", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t1641", "fault": "plate-filter-jinkaidi-plate-unhook", "answers": {"q1": "d"}, "expect": "other"}

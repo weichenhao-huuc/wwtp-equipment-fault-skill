@@ -1,0 +1,58 @@
+id: plate-filter-jinkaidi-plate-lift
+equipment: 板框压滤机
+applies_to:
+  brand: 佛山市金凯地过滤设备有限公司
+  series: 厢式与板框式压滤机系列
+  models:
+  - 具体型号按铭牌/合同/随机资料（手册仅给型号编码规则：X 厢式、B 板框，未给完整型号表/性能表）
+title: 金凯地压滤机滤板向上抬起（安装基础不平/滤板下部除渣不净）
+phenomenon:
+- 金凯地压滤机滤板向上抬起
+- 金凯地压滤机滤板抬起
+- 金凯地压滤机滤板上翘
+- 金凯地板框压滤机滤板抬起
+- 金凯地厢式压滤机滤板抬起
+- 板框压滤机滤板向上抬起
+- 板框压滤机滤板抬起
+- 压滤机滤板上翘
+triage:
+- id: q1
+  ask: 停机断电后检查基础和滤板底部：安装基础是否不平？滤板下部是否除渣不净、积泥？
+  why: 原表 11-r5 两条原因是安装基础不平、滤板下部除渣不净
+  options:
+  - key: a
+    text: 安装基础不平
+    conclude:
+    - c1
+  - key: b
+    text: 滤板下部除渣不净或积泥
+    conclude:
+    - c2
+  - key: c
+    text: 看不出明显异常
+    other: 原表“滤板向上抬起”列出的安装基础不平、滤板下部除渣不净两类原因均未对上；请停机断电后联系金凯地售后检查机架和滤板排列。
+causes:
+- id: c1
+  cause: 安装基础不平
+  prior: high
+  confirm: 检查安装基础，发现基础不平或机架不水平
+  fix: 重新修整地基。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r5
+    quote: 安装基础不平
+- id: c2
+  cause: 滤板下部除渣不净
+  prior: high
+  confirm: 检查滤板下部，发现除渣不净、积泥或杂物未清理
+  fix: 清理干净。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r5
+    quote: 滤板下部除渣不净
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在断电停机状态下工作；检修液压设备前必须先卸掉系统压力，压紧或拉板时严禁将手伸入滤板整理滤布（手册印刷页 12）；出现电机严重故障、异常声响或振动、大量漏油/漏水等情况立即停机。

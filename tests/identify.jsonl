@@ -278,3 +278,11 @@
 {"id": "i278", "text": "转鼓式格栅除污机", "expect": "type:drum-screen"}
 {"id": "i279", "text": "转鼓格栅", "expect": "type:drum-screen"}
 {"id": "i280", "text": "如克转鼓格栅电机过载", "expect": "line:ruke-drum-screen"}
+{"id": "i281", "text": "金凯地压滤机", "expect": "line:plate-filter-jinkaidi"}
+{"id": "i282", "text": "佛山金凯地厢式压滤机", "expect": "line:plate-filter-jinkaidi"}
+{"id": "i283", "text": "金凯地环保工程板框压滤机", "expect": "line:plate-filter-jinkaidi"}
+{"id": "i284", "text": "金凯地隔膜压滤机", "expect": "line:plate-filter-jinkaidi"}
+{"id": "i285", "text": "板框压滤机", "expect": "type:plate-filter"}
+{"id": "i286", "text": "厢式压滤机", "expect": "type:plate-filter"}
+{"id": "i287", "text": "隔膜压滤机", "expect": "type:plate-filter"}
+{"id": "i288", "text": "金凯地高压压滤机", "expect": "line:plate-filter-jinkaidi"}

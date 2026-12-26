@@ -399,3 +399,13 @@
 {"id": "c399", "kind": "diagnose", "text": "如克转鼓格栅螺旋体堵塞", "expect": "screen-ruke-spiral-blockage"}
 {"id": "c400", "kind": "diagnose", "text": "如克转鼓格栅衬套松开", "expect": "screen-ruke-bushing-loose"}
 {"id": "c401", "kind": "diagnose", "text": "如克转鼓格栅衬套磨损", "expect": "screen-ruke-bushing-wear"}
+{"id": "c402", "kind": "diagnose", "text": "金凯地压滤机压力不足", "expect": "plate-filter-jinkaidi-pressure-low"}
+{"id": "c403", "kind": "diagnose", "text": "金凯地压滤机保压不足", "expect": "plate-filter-jinkaidi-pressure-hold-loss"}
+{"id": "c404", "kind": "diagnose", "text": "金凯地压滤机滤板之间漏料", "expect": "plate-filter-jinkaidi-plate-leak"}
+{"id": "c405", "kind": "diagnose", "text": "金凯地压滤机滤板破裂", "expect": "plate-filter-jinkaidi-plate-break"}
+{"id": "c406", "kind": "diagnose", "text": "金凯地压滤机滤板向上抬起", "expect": "plate-filter-jinkaidi-plate-lift"}
+{"id": "c407", "kind": "diagnose", "text": "金凯地压滤机滤液浑浊", "expect": "plate-filter-jinkaidi-filtrate-turbid"}
+{"id": "c408", "kind": "diagnose", "text": "金凯地压滤机液压系统有噪声", "expect": "plate-filter-jinkaidi-hydraulic-noise"}
+{"id": "c409", "kind": "diagnose", "text": "金凯地压滤机主梁弯曲", "expect": "plate-filter-jinkaidi-beam-bend"}
+{"id": "c410", "kind": "diagnose", "text": "金凯地压滤机过滤效果差", "expect": "plate-filter-jinkaidi-poor-filtration"}
+{"id": "c411", "kind": "diagnose", "text": "金凯地压滤机拉板脱钩", "expect": "plate-filter-jinkaidi-plate-unhook"}

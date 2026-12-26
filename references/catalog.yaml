@@ -764,12 +764,32 @@ categories:
               - belt-filter-longyue-cloth-not-clean
               - belt-filter-longyue-poor-flocculation
       - id: plate-filter
-        name: 板框压滤机
-        status: planned
-        aka: [板框压滤机, 板框机, 滤板, 隔膜压滤机]
+        name: 板框压滤机（厢式/隔膜）
+        status: active
+        aka: [板框压滤机, 板框机, 厢式压滤机, 隔膜压滤机, 滤板压滤机]
         typical_locations: [污泥脱水机房]
         traits: [一排滤板压紧后进泥, 间歇卸泥, 有液压站/拉板小车]
-        excludes: [带式压滤机]
+        excludes: [带式压滤机, 叠螺脱水机, 离心脱水机]
+        lines:
+          - id: plate-filter-jinkaidi
+            brand: 佛山市金凯地过滤设备有限公司
+            series: 厢式与板框式压滤机系列
+            models: ["具体型号按铭牌/合同/随机资料（手册仅给型号编码规则：X 厢式、B 板框，未给完整型号表/性能表）"]
+            status: active
+            manual: plate-filter-jinkaidi
+            aliases: [金凯地, 金凯地环保工程, 佛山金凯地, 金凯地压滤机, 佛山金凯地压滤机]
+            note: 主源为金凯地官网托管 PDF《压滤机使用说明书》（19 页 PDF/印刷页 1–38，无文档号/版本号）；catalog 品牌采用 PDF 封面“佛山市金凯地过滤设备有限公司”，保留官网品牌“金凯地环保工程”作别名；覆盖手册所述厢式、板框式压滤机系列（型号编码 X 厢式、B 板框；隔膜压榨/高压/程控/滤板材质尺寸按编码与铭牌合同），不拆子系列、不并入隔膜专机或其他厂家压滤机；未给完整型号表/性能表/额定过滤压力/材质牌号/噪声振动温度阈值，不推算；原文错字与存放/垒放冲突照录不合并。3 篇水司/企业官网案例为跨品牌弱旁证（仅挂 11-r1 油缸密封圈磨损、11-r2 活塞密封圈磨损相关 cause），不计型号级覆盖。
+            entries:
+              - plate-filter-jinkaidi-pressure-low
+              - plate-filter-jinkaidi-pressure-hold-loss
+              - plate-filter-jinkaidi-plate-leak
+              - plate-filter-jinkaidi-plate-break
+              - plate-filter-jinkaidi-plate-lift
+              - plate-filter-jinkaidi-filtrate-turbid
+              - plate-filter-jinkaidi-hydraulic-noise
+              - plate-filter-jinkaidi-beam-bend
+              - plate-filter-jinkaidi-poor-filtration
+              - plate-filter-jinkaidi-plate-unhook
       - id: decanter
         name: 离心脱水机（卧螺沉降离心机）
         status: planned

@@ -1,0 +1,82 @@
+id: plate-filter-jinkaidi-hydraulic-noise
+equipment: 板框压滤机
+applies_to:
+  brand: 佛山市金凯地过滤设备有限公司
+  series: 厢式与板框式压滤机系列
+  models:
+  - 具体型号按铭牌/合同/随机资料（手册仅给型号编码规则：X 厢式、B 板框，未给完整型号表/性能表）
+title: 金凯地压滤机液压系统有噪声（吸入空气/紧固件松动/液压油粘度过大）
+phenomenon:
+- 金凯地压滤机液压系统有噪声
+- 金凯地压滤机液压异响
+- 金凯地压滤机液压站噪声大
+- 金凯地板框压滤机液压异响
+- 金凯地厢式压滤机液压噪声
+- 板框压滤机液压系统有噪声
+- 板框压滤机液压异响
+- 压滤机液压站噪声大
+triage:
+- id: q1
+  ask: 停机后检查液压油：油温是否过低、油品牌号是否不对，导致液压油粘度过大？
+  why: 原表 11-r7 第 3 条原因是液压油粘度过大
+  options:
+  - key: a
+    text: 液压油粘度过大（油温低或油品不对）
+    conclude:
+    - c3
+  - key: b
+    text: 液压油粘度正常
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 检查液压管路和泵吸油口：紧固件是否松动？吸油管路/泵是否吸入空气（有进气声、油箱泡沫）？
+  why: 原表 11-r7 其余两条原因是吸入空气、紧固件松动
+  options:
+  - key: a
+    text: 紧固件松动
+    conclude:
+    - c2
+  - key: b
+    text: 吸入空气
+    conclude:
+    - c1
+  - key: c
+    text: 看不出明显异常
+    other: 原表“液压系统有噪声”列出的吸入空气、紧固件松动、液压油粘度过大三类原因均未对上；请停机泄压后联系金凯地售后检查液压泵和阀件。
+causes:
+- id: c1
+  cause: 吸入空气
+  prior: high
+  confirm: 检查液压泵吸油管路/接头，发现吸入空气（进气声、油箱泡沫、油位过低）
+  fix: 打开放气阀放气。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r7
+    quote: 吸入空气
+- id: c2
+  cause: 紧固件松动
+  prior: high
+  confirm: 检查液压管路、泵体或阀块紧固件，发现松动
+  fix: 将紧固件紧固。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r7
+    quote: 紧固件松动
+- id: c3
+  cause: 液压油粘度过大
+  prior: medium
+  confirm: 检查油温/油品，液压油粘度过大（油温过低或油品牌号不符）
+  fix: 降低液压由粘度（原文如此，即降低液压油粘度）。
+  sources:
+  - type: manual
+    doc: plate-filter-jinkaidi
+    section: 11-r7
+    quote: 液压油粘度过大
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在断电停机状态下工作；检修液压设备前必须先卸掉系统压力，压紧或拉板时严禁将手伸入滤板整理滤布（手册印刷页 12）；出现电机严重故障、异常声响或振动、大量漏油/漏水等情况立即停机。
