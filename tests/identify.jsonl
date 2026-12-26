@@ -263,3 +263,10 @@
 {"id": "i263", "text": "BK 型罗茨鼓风机风量不足", "expect": "line:baishide-bk"}
 {"id": "i264", "text": "百事德 BK 风机振动大", "expect": "line:baishide-bk"}
 {"id": "i265", "text": "BK 型三叶罗茨鼓风机漏油", "expect": "line:baishide-bk"}
+{"id": "i266", "text": "龙粤带式压滤机", "expect": "line:longyue-belt-filter"}
+{"id": "i267", "text": "广州龙粤环保带式压滤机", "expect": "line:longyue-belt-filter"}
+{"id": "i268", "text": "龙粤 DYJ2000P1", "expect": "line:longyue-belt-filter"}
+{"id": "i269", "text": "龙粤带式脱水机", "expect": "line:longyue-belt-filter"}
+{"id": "i270", "text": "龙粤渣泥带式脱水机", "expect": "line:longyue-belt-filter"}
+{"id": "i271", "text": "龙粤辊式脱水机", "expect": "line:longyue-belt-filter"}
+{"id": "i272", "text": "龙粤环保带式压滤机", "expect": "line:longyue-belt-filter"}

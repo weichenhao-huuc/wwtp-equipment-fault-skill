@@ -381,3 +381,13 @@
 {"id": "c381", "kind": "diagnose", "text": "百事德 BK 漏油", "expect": "blower-bk-oil-leak"}
 {"id": "c382", "kind": "diagnose", "text": "BK 罗茨风机风量不足", "expect": "blower-bk-low-flow"}
 {"id": "c383", "kind": "diagnose", "text": "百事德 BKW 罗茨风机异响", "expect": "blower-bkw-noise"}
+{"id": "c384", "kind": "diagnose", "text": "龙粤带式压滤机电控柜不通电", "expect": "belt-filter-longyue-control-no-power"}
+{"id": "c385", "kind": "diagnose", "text": "龙粤带式压滤机气压表不能调节", "expect": "belt-filter-longyue-air-pressure-unadjustable"}
+{"id": "c386", "kind": "diagnose", "text": "龙粤带式压滤机主机自动停机", "expect": "belt-filter-longyue-auto-stop"}
+{"id": "c387", "kind": "diagnose", "text": "龙粤带式压滤机滤网跑偏", "expect": "belt-filter-longyue-cloth-deviation"}
+{"id": "c388", "kind": "diagnose", "text": "龙粤带式压滤机辊轴不能转动", "expect": "belt-filter-longyue-roller-stuck"}
+{"id": "c389", "kind": "diagnose", "text": "龙粤带式压滤机泥饼太湿", "expect": "belt-filter-longyue-cake-wet"}
+{"id": "c390", "kind": "diagnose", "text": "龙粤带式压滤机两侧漏泥", "expect": "belt-filter-longyue-side-mud-leak"}
+{"id": "c391", "kind": "diagnose", "text": "龙粤带式压滤机滤液浑浊", "expect": "belt-filter-longyue-filtrate-solids"}
+{"id": "c392", "kind": "diagnose", "text": "龙粤带式压滤机喷嘴堵塞", "expect": "belt-filter-longyue-cloth-not-clean"}
+{"id": "c393", "kind": "diagnose", "text": "龙粤带式压滤机絮凝效果差", "expect": "belt-filter-longyue-poor-flocculation"}

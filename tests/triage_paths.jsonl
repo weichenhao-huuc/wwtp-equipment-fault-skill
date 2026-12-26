@@ -1440,3 +1440,23 @@
 {"id": "t1438", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
 {"id": "t1439", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
 {"id": "t1440", "fault": "blower-bk-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t1441", "fault": "belt-filter-longyue-control-no-power", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1442", "fault": "belt-filter-longyue-control-no-power", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1443", "fault": "belt-filter-longyue-air-pressure-unadjustable", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1444", "fault": "belt-filter-longyue-air-pressure-unadjustable", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1445", "fault": "belt-filter-longyue-auto-stop", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1446", "fault": "belt-filter-longyue-auto-stop", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1447", "fault": "belt-filter-longyue-cloth-deviation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1448", "fault": "belt-filter-longyue-cloth-deviation", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1449", "fault": "belt-filter-longyue-roller-stuck", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1450", "fault": "belt-filter-longyue-roller-stuck", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1451", "fault": "belt-filter-longyue-cake-wet", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1452", "fault": "belt-filter-longyue-cake-wet", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1453", "fault": "belt-filter-longyue-side-mud-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1454", "fault": "belt-filter-longyue-side-mud-leak", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1455", "fault": "belt-filter-longyue-filtrate-solids", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1456", "fault": "belt-filter-longyue-filtrate-solids", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1457", "fault": "belt-filter-longyue-cloth-not-clean", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1458", "fault": "belt-filter-longyue-cloth-not-clean", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1459", "fault": "belt-filter-longyue-poor-flocculation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1460", "fault": "belt-filter-longyue-poor-flocculation", "answers": {"q1": "b"}, "expect": "other"}

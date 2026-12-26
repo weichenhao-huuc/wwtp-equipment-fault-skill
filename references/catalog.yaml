@@ -719,11 +719,32 @@ categories:
     types:
       - id: belt-filter
         name: 带式压滤机
-        status: planned
-        aka: [带式压滤机, 带式脱水机, 压滤带, 滤布]
+        status: active
+        aka: [带式压滤机, 带式脱水机, 压滤带, 滤布, 带式浓缩脱水机, 带式压滤脱水机]
         typical_locations: [污泥脱水机房]
         traits: [上下两条滤布夹着泥走, 有张紧辊和刮泥板, 连续运行]
         excludes: [板框压滤机（间歇、滤板）]
+        note: 当前只收录广州市龙粤环保机械设备有限公司《渣（泥）带式（辊式）脱水机 操作使用及维护保养说明书》（16 页中文，无文档号/版本号；第三方 B2B 平台机电之家 img.jdzj.com 托管的完整厂商 PDF，非龙粤官网直链；PDF 元数据时间 2016-07-21 仅作文件时间）。手册封面机型号空白，第 5 页只示例 DYJ2000P1，第 11–12 页按带宽 500–3000 mm 分档，无完整型号规格/性能表，具体型号、功率、电压按铭牌/合同；官网产品页 DYJN...P1-2FZ、DYJ...P3、YODYJ 只作背景，不属本手册覆盖表。不并入叠螺脱水机（lifeng-mds410）、板框压滤机、离心脱水机或其他厂家带式压滤机。故障表为第 10 章“十、常见故障及排除”（PDF 第 8–9 页）10 个物理行、无印刷行号，按全表编号 10-r1–10-r10，每行原因格内“或/、”并列项照录不拆行；无“其他/联系厂家”兜底行。手册 PAM 浓度/使用期限/搅拌速度前后冲突照录不合并，压力单位原文小写 mpa 不换算，具体现场以随机资料/铭牌/厂家确认。C 区零龙粤型号级案例，仅 `sandashuitang-belt-filter-2013` 跨品牌弱旁证按 10-r4、10-r7、10-r9 挂载（不套数值、不计型号级覆盖），其余 7 行零案例。
+        lines:
+          - id: longyue-belt-filter
+            brand: 广州市龙粤环保机械设备有限公司（龙粤环保）
+            series: 渣（泥）带式（辊式）脱水机 / 带式压滤机
+            models: ["具体型号按铭牌/合同（手册第 5 页示例 DYJ2000P1；带宽 500–3000 mm 分档）"]
+            status: active
+            manual: longyue-belt-filter
+            aliases: [龙粤带式压滤机, 龙粤带式脱水机, 龙粤环保带式压滤机, 广州龙粤带式压滤机, 广州龙粤环保带式压滤机, 龙粤渣泥带式脱水机, 龙粤辊式脱水机, 龙粤带式压滤脱水机, DYJ2000P1, 龙粤 DYJ2000P1]
+            note: 第三方 B2B 平台机电之家 img.jdzj.com 托管完整 16 页说明书（非官网直链，来源性质已在手册摘录标注）；封面机型号空白，第 5 页示例 DYJ2000P1，带宽 500–3000 mm 分档，无完整型号表；具体型号/功率/电压按铭牌/合同；不并入其他厂家带式压滤机或叠螺机。10 个物理行 10-r1–10-r10 各建 1 条条目（1 cause/行，不拆并列原因）；PAM 浓度/使用期限/搅拌速度、压力 mpa 小写等内部冲突照录，现场以随机资料/厂家为准。10-r4、10-r7、10-r9 挂跨品牌弱旁证 sandashuitang-belt-filter-2013（三水大塘某厂三网带式压滤机，未写品牌/型号、印染项目；不套数值、不计型号级覆盖）；另 7 行零案例。
+            entries:
+              - belt-filter-longyue-control-no-power
+              - belt-filter-longyue-air-pressure-unadjustable
+              - belt-filter-longyue-auto-stop
+              - belt-filter-longyue-cloth-deviation
+              - belt-filter-longyue-roller-stuck
+              - belt-filter-longyue-cake-wet
+              - belt-filter-longyue-side-mud-leak
+              - belt-filter-longyue-filtrate-solids
+              - belt-filter-longyue-cloth-not-clean
+              - belt-filter-longyue-poor-flocculation
       - id: plate-filter
         name: 板框压滤机
         status: planned
