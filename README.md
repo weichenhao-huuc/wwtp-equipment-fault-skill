@@ -9,6 +9,8 @@
 >
 > 为什么换源：CJJ 60 是“应…”的义务条款，不是“坏成什么样、怎么查”的排故知识；排故知识在厂家型号手册的故障表和现场案例里。CJJ 60 现在只当安全门和阈值用。
 
+> 未知型号模式（v3）：不知道品牌/系列/型号也能排故。`references/unknown-model.md` + `scripts/unknown_model.py` 给第一轮通用现场初筛；`references/unknown-trees/*.yaml` 21 张通用物理因果决策树 + `scripts/unknown_diagnose.py` 按“现象分流 → 外部条件 → 本体 → 电气/保护/控制 → 待拆检”逐问，把现场可观察证据收敛到**已确认 / 高度怀疑 / 待拆检 / 安全停机**四类终点。覆盖目录全部 8 大类 / 21 类型，不引用任何型号级 cause、阈值或案例；具体间隙/阈值/绝缘值/轴承型号/PLC 参数在未知型号下统一标“需查型号手册/铭牌/拆检”。`unknown_diagnose.py --check` 校验 21/21 全覆盖、可达性、无环、无品牌名。
+
 ## 和最近的邻居差在哪
 
 | | [wastewater-ops-agent](https://github.com/xianyouxupeng/wastewater-ops-agent) | 本项目 |
@@ -16,7 +18,7 @@
 | 覆盖面 | 10 条故障树，其中 8 条是**工艺异常**（氨氮/COD/TN/TP 超标、污泥膨胀、生物泡沫、二沉池漂泥、污泥老化），设备类只有曝气系统 1 条 | 只做**设备本体故障**，并下钻到**型号**（`applies_to` 写明品牌/系列/型号） |
 | 形态 | 静态故障树 + Streamlit 应用，必须接 Ollama 或在线 API | **追问树**：一次只问一个问题，走 `then / conclude / see / other` 四种落点；Skill 包离线可跑，宿主自带模型 |
 | 溯源 | 大量引用“厂内SOP-A03/B01/E01”这类不可核编号 | 每条原因 `quote` 逐字出自厂家说明书摘录，`validate.py` 去空白后子串比对，对不上 CI 就红；83 篇补充维修案例的 `quote` 同样逐字出自 `references/cases/` 摘录并带题录；安全条款逐字出自 CJJ 60 摘录 |
-| 质量保证 | `validate.py` 65 条全过 | `validate.py` 194 条全过；结构+追问树可达性+引文校验+目录校验 + `eval.py` 跑检索分类、设备定位和追问路径（1692 项），GitHub Actions 自动跑 |
+| 质量保证 | `validate.py` 65 条全过 | `validate.py` 194 条全过；结构+追问树可达性+引文校验+目录校验 + `unknown_diagnose.py --check` 21/21 通用树校验 + `eval.py` 跑检索分类、设备定位和追问路径（1692 项），GitHub Actions 自动跑 |
 
 ## 仓库结构
 
@@ -60,6 +62,17 @@
 │   │   └── lanjiang-rotary-screen.md  # 南京兰江泵业回转式格栅清污机厂商技术文章摘录（安装/维保/4条故障表）
 │   ├── standards/
 │   │   └── cjj60-excerpts.txt  # CJJ 60 条文摘录（现只用于 safety 安全门）
+│   ├── unknown-trees/          # 21 张未知型号通用诊断树 YAML（按 catalog 21 个类型 id 命名，schema_version: 1；每张含 safety/start/nodes/outcomes，4 级终点；结构与品牌名校验见 unknown_diagnose.py）
+│   │   ├── submersible-sewage-pump.yaml   # 潜水排污泵
+│   │   ├── submersible-cutting-pump.yaml  # 切割型潜水排污泵
+│   │   ├── screw-pump.yaml / dosing-pump.yaml        # 螺杆泵 / 计量泵
+│   │   ├── bar-screen.yaml / drum-screen.yaml        # 格栅机 / 转鼓格栅
+│   │   ├── roots-blower.yaml / centrifugal-blower.yaml / surface-aerator.yaml  # 鼓风/曝气
+│   │   ├── scraper.yaml / suction-dredger.yaml       # 刮泥机 / 吸泥机
+│   │   ├── belt-filter.yaml / plate-filter.yaml / decanter.yaml / screw-press.yaml  # 污泥脱水
+│   │   ├── submersible-mixer.yaml / mixer.yaml       # 加药与搅拌
+│   │   ├── screw-conveyor.yaml / belt-conveyor.yaml  # 输送设备
+│   │   └── gate-valve.yaml / penstock.yaml           # 阀门 / 闸门与启闭机
 │   ├── cases/                  # L2 公开维修案例摘录（83 篇，逐字摘录+题录）
 │   │   ├── xylem-swan-river-3171-2015.md # Flygt NZ-3171 替换受潮短路旧泵（厂商案例，3171 系列型号级记录，故障在旧泵）
 │   │   ├── cqswjt-wulong-np3171-2025.md # 武隆厂采购原泵 NP3171.181MT433（采购公告，无故障描述，型号级边界记录，未挂原因）
@@ -183,6 +196,8 @@
 │   ├── catalog.py              # 设备目录查询：list / show
 │   ├── lookup.py               # 零模型检索：先按型号锁定系列，再关键词打分
 │   ├── triage.py               # 追问树执行器：按 answers 沿 triage 走到结论
+│   ├── unknown_model.py        # 未知型号静态通用初筛 + 类型分类（覆盖 8 大类 / 21 类型）
+│   ├── unknown_diagnose.py     # 未知型号通用诊断树引擎/校验器（21 类型；--check / --check-type / --list / --answers / --interactive）
 │   ├── validate.py             # 结构 + 追问树完整性 + 引文逐字 + 目录一致性校验
 │   └── eval.py                 # 跑 tests/ 下三个种子集：检索分类 + 设备定位 + 追问路径
 ├── tests/
@@ -215,6 +230,13 @@ python scripts/catalog.py list
 # 2.1 不知道型号：先做第一轮通用现场初筛（不给型号级结论）
 python scripts/unknown_model.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水"
 
+# 2.2 不知道型号但要做决定性排故：沿 21 类通用诊断树逐问，收敛到四类终点之一
+python scripts/unknown_diagnose.py --list                  # 查看 21 类型与目录状态
+python scripts/unknown_diagnose.py --check                 # 校验 21/21 全覆盖、可达性、无环、无品牌名
+python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水" --interactive
+# 或脚本化回答（选项 key 见 YAML）：
+python scripts/unknown_diagnose.py --type submersible-sewage-pump --answers "low_flow,running,open_low_pressure,enough,blocked"
+
 # 3. 检索一条现场描述（自动按提到的品牌/型号过滤）
 python scripts/lookup.py "Sulzer J7 的泵嗡嗡响但是不转"
 
@@ -232,11 +254,12 @@ python scripts/eval.py --category pump
 
 ## 快速演示（5–10 分钟）
 
-按下面 5 步演示“未知型号初筛 → 未知设备定位 → 型号检索 → 有案例旁证的追问 → 零案例边界”：
+按下面 5 步演示“未知型号初筛/通用诊断 → 未知设备定位 → 型号检索 → 有案例旁证的追问 → 零案例边界”：
 
 ```bash
-# 0. 不知道型号：先做通用现场初筛，不引用任何型号级结论
+# 0. 不知道型号：先做通用现场初筛，并沿通用诊断树收敛到结论（不引用任何型号级结论）
 python scripts/unknown_model.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水"
+python scripts/unknown_diagnose.py --type submersible-sewage-pump --answers "low_flow,running,open_low_pressure,enough,blocked"
 
 # 1. 未知设备先定位（格栅机，不猜型号）
 python scripts/resolve.py "进水渠上的齿耙卡住了"
@@ -251,11 +274,11 @@ python scripts/triage.py pump-ksb-amarex-krt-low-flow --answers "q1=c,q2=c,q3=b,
 python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 ```
 
-讲解要点：第 0 步展示“不知道型号也能先给安全通用初筛，不把问型号当门槛”；第 3 步展示“手册原因 + 同品牌同系列公开案例旁证”；第 4 步展示“没有公开案例时，只给手册出处，不硬挂跨品牌案例”。更完整的边界和零结果说明见下节。
+讲解要点：第 0 步展示“不知道型号也能先给安全通用初筛，再沿通用树用现场证据收敛到‘已确认/高度怀疑/待拆检/安全停机’，不把问型号当门槛”；第 3 步展示“手册原因 + 同品牌同系列公开案例旁证”；第 4 步展示“没有公开案例时，只给手册出处，不硬挂跨品牌案例”。更完整的边界和零结果说明见下节。
 
 ## 已知边界与零案例说明
 
-- **未知型号模式**：用户没有品牌/系列/型号时，先按 `references/unknown-model.md` 和 `scripts/unknown_model.py` 给出 2–3 项现场可观察检查 + 安全提示，并索取铭牌/照片；覆盖目录全部 **8 大类 / 21 类型**（active 类型给通用首轮初筛，planned 类型明确“目录已建、条目未收录”并只给通用安全初筛）；未确认型号前不引用任何具体系列的原因、阈值或案例，不把“请提供型号”作为停止回答的理由。
+- **未知型号模式**：用户没有品牌/系列/型号时，先按 `references/unknown-model.md` 和 `scripts/unknown_model.py` 给出 2–3 项现场可观察检查 + 安全提示，并索取铭牌/照片；再用 `scripts/unknown_diagnose.py` 沿 `references/unknown-trees/*.yaml` 的 21 张通用诊断树逐问，靠现场证据收敛到 **已确认 / 高度怀疑 / 待拆检 / 安全停机** 四类终点，并说明还需要查型号手册/铭牌/拆检的部分。覆盖目录全部 **8 大类 / 21 类型**（active 与 planned 类型都可走通用树；planned 类型仍明确“目录已建、条目未收录”）；未确认型号前不引用任何具体系列的原因、阈值或案例，不把“请提供型号”作为停止回答的理由；通用树不含品牌/系列名，也不改型号级 `references/faults/*.yaml`。
 - **同品牌同系列待补 83 条**：R2–R4 检索后仍无“同品牌 + 同系列/明确型号 + 目标设备自身故障”的可溯源公开案例；其中 9 条完全无任何案例引用（ABS XFP PE1–PE3 的 `cycling`/`low-flow`、南方泵业 WQ 的 `bearing-heat`、EBARA DL W/C 的 `short-stop`/`vibration-noise`、格兰富 SE/SL 9–30 kW 的 `no-start`、HDSR 电机不转/漏油、锦工 JGR 漏油）。
 - 其余 74 条只有跨品牌、同品牌其他系列或弱旁证；跨品牌不当作合格覆盖，不硬挂、不编造。
 - **边界案例不挂载**：`sulzer-xfp-downtime-contrablock-2025`（XFP 堵塞/ContraBlock Evo 改造，未写 PE 机座）、`jingong-jgr-oil-leak-2021`（锦工官网机械密封技术文章自述）、`ksb-amarex-krt-shaft-break-2018` 等只作记录，不挂 cause_key。
@@ -337,6 +360,7 @@ python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 - [x] 补 R4 案例检索批次（R4-A 9 条纯零案例 + Flygt N 32 条；R4-B KSB/格兰富/Wilo/EBARA/ABS/南方泵业/上海连成 42 条）：新增 1 篇边界记录 `jingong-jgr-oil-leak-2021`（锦工官网机械密封技术文章自述，未写具体型号/项目/拆检，不挂载）；两批均未找到同品牌同系列/型号合格故障案例，83 条待补维持零结果；案例文件 83 篇（水泵 52 篇、罗茨风机 25 篇、格栅 6 篇）、被引用 54 篇、引用 444 次、185/194 条目与 287/945 原因有案例旁证、9 条纯零案例不变
 - [x] 主审挂载既有 KSB 本钢会议论文 `ksb-bengang-krtk150-2005` 至 KSB Amarex KRT `low-flow` c4 与 `low-head` c2（仅旁证内部零件腐蚀/磨损，不给流量/扬程阈值，不确认现象列）；案例文件 83 篇、被引用 55 篇、引用 446 次、289/945 原因与 185/194 条目有案例旁证、未挂载 28 篇、9 条纯零案例不变；83 条同品牌同系列待补口径不变（该 2 条原本按待挂载合格线索排除在 R3/R4 待补清单外）
 - [ ] 其他品牌罗茨鼓风机（百事德 BK 等）与其他设备：罗茨鼓风机已有 HDSR、BKW、JGR、FSR 四本，BK 仍为 planned；离心鼓风机、脱水机等仍 planned
+- [x] 未知型号模式升级（v3）：`references/unknown-trees/*.yaml` 21 张通用物理因果决策树 + `scripts/unknown_diagnose.py` 引擎/校验器；按目录全部 8 大类 / 21 类型全覆盖，支持现象分流 → 外部条件 → 本体 → 电气/保护/控制 → 待拆检，收敛到已确认/高度怀疑/待拆检/安全停机四类终点；`--check` 校验 21/21、可达性、无环、无品牌名；不改型号级 faults/cases/catalog/tests，不引用型号级 cause/阈值/案例
 - [ ] 覆盖设备扩到 9 类、30 题以上测试集后再写正式指标
 
 ## 免责声明

@@ -1,0 +1,240 @@
+schema_version: 1
+id: mixer
+name: 立式/桨式搅拌机
+category: dosing-mixing
+catalog_status: planned
+safety:
+  - 搅拌轴和桨叶旋转时有卷入/打击风险，检查、清理或紧固桨叶必须停机断电挂牌；严禁在运行中伸手或工具入罐。
+  - 上罐/平台作业注意护栏、防滑、防坠落；接触药液或污泥按现场防护要求执行。
+  - 皮带/联轴器护罩打开前必须断电；禁止在过载/卡阻未排除时反复合闸。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      poor_mixing:
+        text: 池/罐内搅拌效果差、药剂絮凝不好、局部不均匀或沉泥
+        next: q_turning
+      no_run:
+        text: 搅拌轴不转、电机不动作或启动不了
+        next: q_power
+      trip:
+        text: 过载、跳闸、卡阻或启动即停
+        next: q_jam
+      noise:
+        text: 异响、振动、桨叶碰擦或减速机声异常
+        next: q_noise
+      leak:
+        text: 漏油、轴封漏液或罐顶渗漏
+        next: q_leak
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_turning:
+    ask: 先确认搅拌机是否在转：电机是否转、搅拌轴/桨叶是否跟着转？是平稳转动还是只响不转？
+    options:
+      running:
+        text: 电机在转、搅拌轴和桨叶也在转
+        next: q_blade
+      no_turn:
+        text: 电机转但搅拌轴/桨叶不转，或只响不转
+        next: q_jam
+      unknown:
+        text: 看不到或不确定
+        next: q_liquid
+  q_blade:
+    ask: 停机断电挂牌后检查桨叶和搅拌轴：桨叶是否脱落、变形、腐蚀、缠绕，轴是否松脱或折断，安装高度是否变化？
+    options:
+      damaged:
+        text: 桨叶脱落、变形、腐蚀、缠绕或轴松脱/折断/高度变化
+        result: o_blade_fault
+      normal:
+        text: 桨叶完整、固定正常、高度正常
+        next: q_liquid
+      unknown:
+        text: 看不清或没检查
+        next: q_liquid
+  q_liquid:
+    ask: 检查罐/池内液体条件：液位是否过低没过桨叶、是否有大量浮渣/沉泥、加药/进水/回流是否明显变化？
+    options:
+      liquid_fault:
+        text: 液位过低淹没不了桨叶，或加药/进水/回流明显变化
+        result: o_liquid_fault
+      normal:
+        text: 液位和工艺条件看着正常
+        result: o_mixing_teardown
+      unknown:
+        text: 不确定
+        result: o_mixing_teardown
+  q_jam:
+    ask: 停机断电挂牌后检查（或安全盘车）：桨叶/搅拌轴是否被泥块、硬物、缠绕物卡住？减速机/轴承能否盘动？
+    options:
+      debris:
+        text: 桨叶/轴缠绕或卡泥块/硬物，清理后能盘动
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_stuck
+      free:
+        text: 能盘动，机械不卡
+        next: q_electrical
+      unknown:
+        text: 无法盘车或看不到
+        next: q_electrical
+  q_power:
+    ask: 控制柜有没有电？过载/急停/接触器有无动作？变频器有无报警？
+    options:
+      power_fault:
+        text: 没电、过载/急停动作、接触器不吸合或变频器报警
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作，但电机不转
+        next: q_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_free
+  q_free:
+    ask: 停机断电挂牌后检查：桨叶/搅拌轴/减速机能否盘动？是否卡死？电缆和电机外观是否异常？
+    options:
+      debris:
+        text: 桨叶/轴受缠绕或卡物，清理后能盘动
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_stuck
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+  q_electrical:
+    ask: 检查电气：过载/急停是否动作、接触器是否吸合、变频器有无报警、电机温升/绝缘是否异常？
+    options:
+      protection:
+        text: 过载/急停动作、接触器不吸合或变频器报警
+        result: o_electrical_control
+      electrical_fault:
+        text: 保护无动作但电机不转，或电机温升/绝缘明显异常
+        result: o_electrical_motor
+      unknown:
+        text: 不懂电或无法测量
+        result: o_need_measure
+  q_noise:
+    ask: 声音/振动更像哪一种？
+    options:
+      blade:
+        text: 桨叶碰罐壁/挡板、缠绕物刮擦或周期性撞击
+        next: q_jam
+      drive:
+        text: 减速机/轴承处持续摩擦、温度高或嗡嗡声
+        result: o_drive_suspected
+      mount:
+        text: 支架/基础/联轴器/护罩松动、对中不好，整机晃
+        result: o_mount_loose
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      oil:
+        text: 减速机/轴承座漏油
+        result: o_oil_leak
+      seal:
+        text: 轴封/罐顶密封处漏药液或渗水
+        result: o_shaft_seal_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断搅拌效果、桨叶、卡阻、电气还是泄漏问题。
+    action: 安全观察搅拌轴是否转、液位/混合状态、控制柜报警和泄漏点。
+    needs: 至少补充“搅拌轴是否转、液位/混合状态、报警/保护、哪里漏”。
+  o_blade_fault:
+    level: confirmed
+    title: 桨叶脱落/变形/腐蚀/缠绕或搅拌轴松脱/折断/高度变化
+    finding: 停机后看到桨叶脱落、变形、腐蚀、缠绕，或轴松脱/折断/安装高度变化。
+    action: 断电挂牌后清除缠绕物、修复或更换桨叶/搅拌轴，按设备资料恢复安装高度并紧固。
+    needs: 修复后点动确认转动平稳、无碰擦。
+  o_liquid_fault:
+    level: confirmed
+    title: 液位过低未淹没桨叶或加药/进水/回流明显变化
+    finding: 现场看到液位过低、桨叶未完全浸没，或加药/进水/回流明显变化。
+    action: 调整液位到桨叶正常浸没范围，核对加药/进水/回流和药剂浓度。
+    needs: 调整后观察混合和絮凝效果。
+  o_mixing_teardown:
+    level: teardown
+    title: 搅拌效果差原因未确认，需复核转向/转速/桨型与流态
+    finding: 桨叶、液位和工艺条件外观未见明显异常，但混合效果仍差。
+    action: 复核电机转向、转速/电流、桨叶类型和安装位置，必要时做混合试验或吊出检查。
+    needs: 转向确认、电流/转速记录和拆检结果。
+  o_jam_debris:
+    level: confirmed
+    title: 桨叶/搅拌轴被泥块、硬物或缠绕物卡住
+    finding: 现场看到桨叶/轴缠绕或卡泥块/硬物，清理后能盘动。
+    action: 断电挂牌后清除卡物，检查桨叶变形和键/联轴器；上游加强除杂。
+    needs: 清理后点动确认转动平稳、电流正常。
+  o_mech_stuck:
+    level: suspected
+    title: 桨叶/搅拌轴/减速机/轴承机械卡死
+    finding: 清理后仍盘不动，机械卡阻。
+    action: 断电挂牌后由设备人员拆检桨叶、搅拌轴、联轴器、轴承和减速机；禁止强行启动。
+    needs: 拆检确认卡滞部位。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/接触器/变频器控制异常
+    finding: 控制柜无电、过载/急停动作、接触器不吸合或变频器报警。
+    action: 由合格电工检查电源、接触器、热保护、急停回路和变频器报警。
+    needs: 电工测量与报警记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电机/绕组/电缆故障嫌疑
+    finding: 有电、机械能盘动但电机不转，或电机温升/绝缘异常。
+    action: 由合格电工测量绝缘、缺相、绕组电阻和电缆，必要时更换/修复电机。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或拆检
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相和电流，再断电挂牌后拆检桨叶、轴和减速机。
+    needs: 电工测量记录或拆检结果。
+  o_drive_suspected:
+    level: suspected
+    title: 减速机/轴承/轴故障嫌疑
+    finding: 减速机、轴承或轴处持续摩擦、温度高或嗡嗡声。
+    action: 断电挂牌后检查减速机油位/油质、轴承间隙和轴弯曲，必要时拆检更换。
+    needs: 拆检确认。
+  o_mount_loose:
+    level: confirmed
+    title: 支架/基础/联轴器/护罩松动或对中不良
+    finding: 现场看到支架、基础、联轴器或护罩松动，或整机明显晃动。
+    action: 断电挂牌后紧固支架/地脚、检查联轴器对中和护罩固定。
+    needs: 紧固后试运确认无晃动/异响。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查桨叶与传动
+    finding: 外部未见明显碰擦、减速机或固定问题，异响仍存在。
+    action: 断电挂牌后检查桨叶与罐壁/挡板间隙、轴弯曲、轴承和减速机，试运测电流/振动。
+    needs: 拆检与试运记录。
+  o_oil_leak:
+    level: confirmed
+    title: 减速机/轴承座漏油
+    finding: 现场看到减速机或轴承座漏油。
+    action: 停机后更换油封/垫片，补油到规定范围并清理通气孔。
+    needs: 修复后确认无渗漏、油位正常。
+  o_shaft_seal_leak:
+    level: confirmed
+    title: 轴封/罐顶密封处漏药液或渗水
+    finding: 现场看到轴封或罐顶密封处漏药液/渗水。
+    action: 停机隔离后更换轴封/密封垫，检查轴磨损和罐顶密封面。
+    needs: 修复后确认无渗漏。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏来源未确认，需隔离后检查
+    finding: 只看到油迹/液迹，无法判断来自减速机、轴封还是罐体。
+    action: 停机清理外部后观察漏点，必要时拆检轴封或减速机。
+    needs: 泄漏点照片或拆检结果。

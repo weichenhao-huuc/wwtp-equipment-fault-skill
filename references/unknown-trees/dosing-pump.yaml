@@ -1,0 +1,225 @@
+schema_version: 1
+id: dosing-pump
+name: 计量泵/加药泵
+category: pump
+catalog_status: planned
+safety:
+  - 停泵断电，关闭进出口阀并泄压；拆泵头前先隔离药液并做化学品防护。
+  - 禁止带电拆泵头或带压拆卸加药管；药剂溅到皮肤/眼睛按现场急救规程处理。
+  - 药液可能腐蚀或有毒，作业区保持通风，废液按现场要求收集。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      no_flow:
+        text: 不出药、流量明显不足或加药量不准
+        next: q_tank
+      fluctuate:
+        text: 流量波动大、忽大忽小或出口压力不稳
+        next: q_air
+      no_run:
+        text: 电机/泵不动作、不启动或跳闸
+        next: q_power
+      leak:
+        text: 泵头、接头或药管泄漏
+        next: q_leak
+      noise:
+        text: 异响、敲击、振动或明显发热
+        next: q_noise
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_tank:
+    ask: 先看药箱液位和吸入侧：药箱是否抽空、进口阀是否没开、过滤器/单向阀是否堵塞或吸入管漏气？
+    options:
+      no_feed:
+        text: 药箱空、阀门没开、过滤器堵或吸入管漏气
+        result: o_no_feed
+      feed_ok:
+        text: 药箱有药、阀门打开、过滤器通畅且不漏气
+        next: q_air
+      unknown:
+        text: 判断不了
+        next: q_air
+  q_air:
+    ask: 停泵隔离后检查泵头和药管：有没有明显气泡、气锁，或排气口/排气阀没排尽空气？
+    options:
+      air:
+        text: 泵头/药管有气泡、气塞，排气后流量恢复
+        result: o_air_lock
+      no_air:
+        text: 没有明显气泡或气塞
+        next: q_head
+      unknown:
+        text: 看不到或不确定
+        next: q_head
+  q_head:
+    ask: 停泵隔离并泄压后检查泵头：隔膜/柱塞/密封是否破损、泄漏、磨损，单向阀是否卡住？
+    options:
+      diaphragm:
+        text: 隔膜破损、柱塞密封漏药或泵头有明显磨损
+        result: o_head_leak
+      valve_stuck:
+        text: 吸入/排出单向阀卡住、结垢或被杂物堵住
+        result: o_check_valve
+      normal:
+        text: 泵头和单向阀外观正常
+        next: q_stroke
+      cannot_see:
+        text: 没拆开，无法检查
+        next: q_stroke
+  q_stroke:
+    ask: 看冲程/频率/行程设定和背压：冲程是否被调小、频率/设定是否变过，或出口背压明显偏高？
+    options:
+      setting:
+        text: 冲程/频率被调小、设定不对或背压偏高
+        result: o_setting_backpressure
+      normal:
+        text: 冲程/频率设定正常，背压不明显高
+        result: o_teardown_calibration
+      unknown:
+        text: 不确定，看不懂设定
+        result: o_teardown_calibration
+  q_power:
+    ask: 控制柜有没有电？保护器/热保护是否动作？控制信号/变频器有无报警？
+    options:
+      power_fault:
+        text: 没电、保护动作或控制器报警
+        result: o_electrical_control
+      power_ok:
+        text: 有电、保护未动作、有控制信号但泵不动作
+        next: q_stuck
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_stuck
+  q_stuck:
+    ask: 停泵断电并隔离药液后盘动/检查传动：隔膜或柱塞是否卡死、连杆/联轴器是否脱落？
+    options:
+      stuck:
+        text: 泵头卡死、隔膜/柱塞卡住或传动脱落
+        result: o_mech_stuck
+      free:
+        text: 传动能动作，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 不敢拆或看不到
+        result: o_need_measure
+  q_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      head:
+        text: 泵头隔膜/柱塞密封处漏药
+        result: o_head_leak
+      pipe:
+        text: 药管、接头或单向阀外部漏药
+        result: o_pipe_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+  q_noise:
+    ask: 声音更像哪一种？
+    options:
+      cavitation:
+        text: 吸空/缺药声、泵头敲击，流量不稳
+        next: q_tank
+      check_valve:
+        text: 单向阀/背压阀处连续颤动或敲击
+        result: o_check_valve
+      mech:
+        text: 电机/减速机/轴承持续摩擦或振动
+        result: o_mech_noise
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断缺药、气塞、泵头损坏还是控制问题。
+    action: 先安全观察药箱液位、进出口阀、药管气泡、冲程/频率设定和泄漏点。
+    needs: 至少补充“药箱有无药、进出口阀状态、有无气泡/泄漏、设定值”。
+  o_no_feed:
+    level: confirmed
+    title: 药箱缺药、进口阀关闭或吸入侧堵塞/漏气
+    finding: 现场看到药箱空、进口阀未开、过滤器/单向阀堵或吸入管漏气。
+    action: 补充药液、打开进口阀、清洗过滤器/吸入管并消除漏气；严禁无药干运行。
+    needs: 恢复供药后排气并复测流量。
+  o_air_lock:
+    level: confirmed
+    title: 泵头/药管气锁或吸入空气
+    finding: 泵头/药管可见气泡或气塞，排气后流量恢复。
+    action: 按规程打开排气阀排尽空气，检查吸入管接头和药箱液位是否吸气。
+    needs: 排气后复测流量；反复进气要查吸入侧密封。
+  o_head_leak:
+    level: confirmed
+    title: 隔膜破损、柱塞密封泄漏或泵头磨损
+    finding: 停泵拆开或观察泵头发现隔膜破损、密封漏药或柱塞/泵头磨损。
+    action: 隔离药液泄压后更换隔膜/密封/柱塞，按厂家资料检查泵头。
+    needs: 更换后先清水试运，再切回药液并复测流量。
+  o_check_valve:
+    level: confirmed
+    title: 吸入/排出单向阀卡住或堵塞
+    finding: 检查发现单向阀球/阀座被结垢、杂物卡住或堵塞。
+    action: 停泵隔离清洗/更换单向阀，检查药液是否易结垢。
+    needs: 清洗后复测流量与压力波动。
+  o_setting_backpressure:
+    level: confirmed
+    title: 冲程/频率设定偏小或出口背压偏高
+    finding: 看到冲程/频率被调小、设定不对，或出口背压明显偏高。
+    action: 按工艺要求恢复冲程/频率设定；检查背压阀和出口管路是否堵塞。
+    needs: 调整后核对实际加药量，不要超量投加。
+  o_teardown_calibration:
+    level: teardown
+    title: 外部检查正常，需拆检泵头或做流量标定
+    finding: 药箱、管路、气泡、泵头外观和设定均未见明显异常，加药量仍不准。
+    action: 拆检隔膜/柱塞/单向阀，按量筒做实际流量标定并核对泵铭牌参数。
+    needs: 流量标定结果、泵头拆检记录和铭牌型号。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/控制信号异常
+    finding: 控制柜无电、保护动作或控制器报警。
+    action: 由合格电工检查电源、保险丝、控制信号和变频器/控制器报警。
+    needs: 电工测量/报警记录。
+  o_mech_stuck:
+    level: confirmed
+    title: 泵头卡死或传动部件脱落
+    finding: 停泵隔离后检查发现隔膜/柱塞卡死，或连杆/联轴器脱落。
+    action: 隔离药液泄压后拆泵头清理/更换卡滞件，重新连接并校正传动。
+    needs: 修复后清水试运确认动作正常。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、保护未动作、机械能动作但电机不转。
+    action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不动作原因未确认，需电工测量或拆检泵头
+    finding: 无法区分电气故障和泵头机械卡阻。
+    action: 先由电工检查电源/控制，再隔离药液拆检泵头；禁止带电拆泵头。
+    needs: 电工测量记录或泵头拆检结果。
+  o_pipe_leak:
+    level: confirmed
+    title: 药管、接头或单向阀外部泄漏
+    finding: 现场看到药管、接头或单向阀外部漏药。
+    action: 停泵关阀泄压并做化学品防护后更换接头/密封，修复漏点。
+    needs: 修复后确认无渗漏。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏来源未确认，需隔离后检查
+    finding: 只看到漏药，无法判断来自泵头、药管还是接头。
+    action: 停泵关阀泄压、擦干外部后观察漏点；必要时拆检泵头。
+    needs: 泄漏点照片或拆检结果。
+  o_mech_noise:
+    level: suspected
+    title: 电机/减速机/轴承机械故障嫌疑
+    finding: 电机/减速机/轴承区域有持续摩擦声或振动。
+    action: 停机断电后检查轴承、减速机油位和联轴器/连杆对中。
+    needs: 拆检或振动/温度测量确认。
+  o_noise_teardown:
+    level: teardown
+    title: 异响原因未确认，需拆检
+    finding: 外部未发现缺药、气塞或单向阀明显问题。
+    action: 检查泵头运动件、传动连杆、轴承和减速机。
+    needs: 拆检及试运记录。

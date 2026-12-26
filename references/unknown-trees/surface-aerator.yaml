@@ -1,0 +1,294 @@
+schema_version: 1
+id: surface-aerator
+name: 表面曝气机
+category: blower-aeration
+catalog_status: planned
+safety:
+  - 停机断电挂牌并等叶轮/转刷完全停稳后检查；禁止在运行时靠近叶轮、转刷或池边无防护作业。
+  - 池边/水上作业按防落水、防滑倒和有限空间规程执行，禁止带电下水或拉扯电缆。
+  - 浮筒/支架/钢丝绳腐蚀断裂可能导致设备倾覆，发现明显倾斜先停机撤离再处理。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      low_aeration:
+        text: 曝气差、无翻花、推流弱或充氧不足
+        next: q_running
+      overload:
+        text: 过载、跳停、启动即停或卡阻
+        next: q_jam
+      noise:
+        text: 异响、振动大、叶轮刮擦或设备倾斜
+        next: q_noise
+      no_run:
+        text: 完全不转、没反应或电机不转
+        next: q_power
+      leak:
+        text: 减速机漏油、电缆密封进水或浮筒破损进水
+        next: q_leak
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_running:
+    ask: 叶轮/转刷在不在转？看水面翻花、轴转动或听运行声音。
+    options:
+      turning:
+        text: 在转
+        next: q_impeller
+      stopped:
+        text: 不转或转速明显慢
+        next: q_power
+      unknown:
+        text: 看不清
+        next: q_impeller
+  q_impeller:
+    ask: 停机断电、等停稳后检查叶轮/转刷：是否被纤维、塑料袋、水草缠绕，叶片是否变形、缺失或松脱？
+    options:
+      wrapped:
+        text: 叶轮/转刷被纤维、水草或杂物缠绕卡住
+        result: o_impeller_wrapped
+      damaged:
+        text: 叶片/转刷变形、缺失、断裂或松脱
+        result: o_impeller_damaged
+      clean:
+        text: 叶轮/转刷干净、叶片完整
+        next: q_submergence
+      cannot_see:
+        text: 看不到或不能靠近
+        next: q_submergence
+  q_submergence:
+    ask: 看浮筒/支架和液位：叶轮浸没深度是否明显不对（过深/过浅/露出水面），浮筒是否倾斜或漏水下沉？
+    options:
+      immersion:
+        text: 浸没深度明显不对或浮筒倾斜/下沉
+        result: o_immersion
+      normal:
+        text: 浸没深度正常、浮筒水平不歪
+        next: q_rotation
+      unknown:
+        text: 不确定
+        next: q_rotation
+  q_rotation:
+    ask: 最近是否维修过电气/换相？点动时叶轮/转刷转向是否与标识或原转向相反？
+    options:
+      reversed:
+        text: 修过电气后反转，或转向明显相反
+        result: o_reverse
+      normal:
+        text: 转向正常或未动过电气
+        next: q_speed
+      unknown:
+        text: 不知道
+        next: q_speed
+  q_speed:
+    ask: 检查转速/传动：皮带是否打滑/松脱、变速机/减速机是否打滑，或变频器限速/报警？
+    options:
+      low_speed:
+        text: 皮带打滑/松脱、传动打滑或变频器限速/报警
+        result: o_low_speed
+      normal:
+        text: 转速和传动正常
+        result: o_low_aeration_teardown
+      unknown:
+        text: 不确定
+        result: o_low_aeration_teardown
+  q_jam:
+    ask: 停机断电、等叶轮停稳后检查：叶轮/转刷是否被杂物、纤维、水草或冰/硬物卡死？
+    options:
+      jam:
+        text: 叶轮/转刷被杂物卡死，清理后能盘动
+        result: o_impeller_wrapped
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_seized
+      free:
+        text: 能盘动、没有明显卡物
+        next: q_drive
+      unknown:
+        text: 无法检查
+        next: q_drive
+  q_drive:
+    ask: 检查减速机/轴承/电机：是否漏油、轴承卡滞、电机过热或过载保护整定过小？
+    options:
+      drive_fault:
+        text: 减速机漏油/卡滞、轴承异常或电机明显发热/保护整定小
+        result: o_drive_fault
+      normal:
+        text: 减速机、轴承和电机外观/手感无异常
+        result: o_overload_teardown
+      unknown:
+        text: 不确定
+        result: o_overload_teardown
+  q_noise:
+    ask: 异响/振动更像哪一种？
+    options:
+      scrape:
+        text: 叶轮/转刷刮擦、碰击或周期性卡一下
+        next: q_jam
+      tilt:
+        text: 整机倾斜、浮筒/支架/绳索松动或晃动大
+        result: o_float_loose
+      drive:
+        text: 减速机/轴承处持续摩擦或嗡嗡振动
+        next: q_drive
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_power:
+    ask: 控制柜有没有电？保护器/热保护是否动作？接触器/变频器有无报警？
+    options:
+      power_fault:
+        text: 没电、保护动作或变频器报警
+        result: o_electrical_control
+      power_ok:
+        text: 有电、保护未动作，但电机不转
+        next: q_stuck
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_stuck
+  q_stuck:
+    ask: 停机断电、等叶轮停稳后盘车：叶轮/转刷是否卡物、传动是否卡死？能盘动吗？
+    options:
+      debris:
+        text: 有杂物卡住叶轮/转刷，清理后能盘动
+        result: o_impeller_wrapped
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_seized
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+  q_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      oil:
+        text: 减速机/油封处漏油或油位异常
+        result: o_oil_leak
+      cable:
+        text: 电缆密封/接线盒进水或破损
+        result: o_cable_seal
+      float:
+        text: 浮筒破损进水、下沉或明显倾斜
+        result: o_float_damage
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断曝气差、卡阻、倾斜还是电气问题。
+    action: 安全观察叶轮/转刷是否在转、水面翻花、浮筒是否倾斜、有无异响或漏油。
+    needs: 至少补充“是否在转、翻花/浸没深度、浮筒是否水平、有无异响/报警”。
+  o_impeller_wrapped:
+    level: confirmed
+    title: 叶轮/转刷被纤维、水草或杂物缠绕卡住
+    finding: 停机断电后看到叶轮/转刷被纤维、水草、塑料袋等缠绕，清理后能盘动。
+    action: 停机断电、等停稳后用工具清理叶轮/转刷；检查上游是否需拦截纤维/水草。
+    needs: 清理后点动确认转向、电流和翻花恢复。
+  o_impeller_damaged:
+    level: suspected
+    title: 叶轮/转刷叶片变形、缺失、断裂或松脱
+    finding: 看到叶片/转刷变形、缺失、断裂或紧固件松脱。
+    action: 停机断电后按厂家资料更换/修复叶片或转刷，紧固松动件并做平衡检查。
+    needs: 需要型号资料和更换件；修复后试运测振动。
+  o_immersion:
+    level: confirmed
+    title: 叶轮浸没深度不当或浮筒倾斜/下沉
+    finding: 现场看到叶轮过深/过浅/露出水面，或浮筒倾斜、进水下沉。
+    action: 停机后调整浮筒/支架/绳索高度，修复或更换进水浮筒；确认浸没深度符合设备要求。
+    needs: 具体浸没深度按设备说明/现场标记确认。
+  o_reverse:
+    level: confirmed
+    title: 电机转向错误（反转）
+    finding: 修过电气后反转，或转向与标识相反。
+    action: 由合格电工按接线图纠正相序，禁止带电调线。
+    needs: 调相后点动确认水面翻花正常。
+  o_low_speed:
+    level: confirmed
+    title: 转速偏低、皮带/传动打滑或变频器限速
+    finding: 皮带打滑/松脱、传动打滑、变频器限速或报警。
+    action: 停机检查皮带张紧/磨损、变速机和变频器设定，由电工处理报警。
+    needs: 恢复转速后观察翻花和电流。
+  o_low_aeration_teardown:
+    level: teardown
+    title: 曝气差原因未确认，需核对浸没深度/转速/叶轮状态
+    finding: 叶轮干净、浸没深度、转向和传动未见明确异常，但曝气仍差。
+    action: 复核实际液位、叶轮转速/浸没深度、叶轮磨损和池内流态，必要时做充氧测试。
+    needs: 液位、转速、浸没深度记录和铭牌型号。
+  o_mech_seized:
+    level: suspected
+    title: 叶轮/转刷机械卡死或轴承/减速机卡滞
+    finding: 清理杂物后仍盘不动，机械卡阻。
+    action: 停机断电、等停稳后由设备人员拆检轴承、密封、减速机和叶轮；禁止强行启动。
+    needs: 拆检确认卡滞部位。
+  o_drive_fault:
+    level: suspected
+    title: 减速机/轴承/电机故障或过载整定不当
+    finding: 减速机漏油/卡滞、轴承异常、电机过热或保护整定过小。
+    action: 停机后检查减速机油位油质、轴承和电机；由电工核对保护整定。
+    needs: 减速机/轴承拆检或电工测量确认。
+  o_overload_teardown:
+    level: teardown
+    title: 外部未发现卡阻，需复查过载保护与传动
+    finding: 叶轮、减速机和电机外观正常，但运行仍过载。
+    action: 复查过载保护整定、运行电流、减速机内部、叶轮浸没阻力和轴承。
+    needs: 运行电流、保护整定值和拆检记录。
+  o_float_loose:
+    level: confirmed
+    title: 浮筒/支架/绳索松动、腐蚀或倾斜
+    finding: 现场看到浮筒、支架、绳索或地锚松动、腐蚀、倾斜、晃动大。
+    action: 停机撤离倾斜设备后，修复/更换腐蚀件和松动连接，校正浮筒水平。
+    needs: 修复后试运观察整机稳定性。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查传动与叶轮
+    finding: 外部未发现卡物、浮筒松动或减速机明显异常。
+    action: 检查叶轮平衡/叶片紧固、轴承、减速机和支架共振。
+    needs: 拆检与振动记录。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/变频器控制异常
+    finding: 控制柜无电、保护动作或变频器报警。
+    action: 由合格电工检查电源、缺相、热保护、电缆密封和变频器报警。
+    needs: 电工测量/报警记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、保护未动作、机械能盘动但电机不转。
+    action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或拆检
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相和电流，再停机拆检叶轮/减速机。
+    needs: 电工测量记录或拆检结果。
+  o_oil_leak:
+    level: confirmed
+    title: 减速机/油封处漏油或油位异常
+    finding: 现场看到减速机/油封处漏油或油位异常。
+    action: 停机后更换油封/垫片，补油/换油到规定范围并清理通气孔。
+    needs: 修复后确认无渗漏、油位正常。
+  o_cable_seal:
+    level: confirmed
+    title: 电缆密封/接线盒进水或破损
+    finding: 现场看到电缆护套破损、进线密封松脱或接线盒进水。
+    action: 断电后由电工修复电缆/进线密封，干燥接线腔并测绝缘。
+    needs: 绝缘测试合格后再送电；禁止带电打开接线盒。
+  o_float_damage:
+    level: confirmed
+    title: 浮筒破损进水/下沉
+    finding: 现场看到浮筒破损、进水或下沉。
+    action: 停机撤离后修补/更换浮筒，检查支架和绳索受力。
+    needs: 修复后观察浮筒水平和设备稳定。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏/进水来源未确认，需隔离后检查
+    finding: 只看到油迹或水迹，无法判断来自油封、电缆入口还是浮筒。
+    action: 停机断电后擦干外部观察渗漏点，必要时拆检减速机或浮筒。
+    needs: 泄漏点照片或拆检结果。

@@ -1,0 +1,249 @@
+schema_version: 1
+id: submersible-mixer
+name: 潜水搅拌器（推流器）
+category: dosing-mixing
+catalog_status: planned
+safety:
+  - 潜水设备带电，检查叶轮/提拉必须先断电挂牌，拉开现场隔离开关；严禁带电吊起或触碰叶轮。
+  - 吊装、提升导轨/浮筒作业使用合格吊具和人员配合，池边注意防滑防坠落，有限空间按现场要求执行。
+  - 频繁启停/过载未排除前不要反复合闸；检修后确认密封和绝缘再下水。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      poor_mixing:
+        text: 搅拌/推流效果差、死区、污泥上浮或池面不均匀
+        next: q_wrapped
+      no_run:
+        text: 完全不转、启动不了或跳闸后不动作
+        next: q_power
+      trip:
+        text: 过载、跳闸、漏电保护动作或启动即停
+        next: q_jam
+      noise:
+        text: 异响、振动、金属摩擦或齿轮箱声异常
+        next: q_noise
+      leak:
+        text: 漏油、进水、密封报警或电缆/接线盒进水
+        next: q_seal
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_wrapped:
+    ask: 停机断电挂牌后（或通过可靠观察）检查叶轮：是否缠绕纤维/塑料袋/杂物，叶片是否被泥块或硬物卡住？
+    options:
+      wrapped:
+        text: 叶轮缠绕纤维/塑料袋或卡有杂物
+        result: o_wrapped
+      worn:
+        text: 叶轮明显磨损、腐蚀、变形或叶片缺损
+        result: o_blade_wear
+      clean:
+        text: 叶轮干净、叶片完整
+        next: q_install
+      unknown:
+        text: 水下看不清或不能吊起
+        next: q_install
+  q_install:
+    ask: 检查安装状态：角度/方向是否偏、安装深度/导轨位置是否变、浮筒/支架是否松动或浮起、池内是否有明显短流/死区？
+    options:
+      wrong:
+        text: 角度/方向/深度明显不对，浮筒/支架松动或移位
+        result: o_install
+      normal:
+        text: 安装方向、深度和固定看着正常
+        next: q_process
+      unknown:
+        text: 不确定
+        next: q_process
+  q_process:
+    ask: 先看池内工艺条件：进水水量/水质是否明显变化、回流/曝气是否变化、池内是否有大量浮渣/沉泥？
+    options:
+      process:
+        text: 进水/回流/曝气明显变化或池内浮渣/沉泥很多
+        result: o_process
+      normal:
+        text: 进水和池况看着正常
+        result: o_poor_teardown
+      unknown:
+        text: 不确定
+        result: o_poor_teardown
+  q_jam:
+    ask: 停机断电挂牌后检查（或尝试盘动叶轮）：叶轮是否卡死、缠绕、结泥/硬物卡阻？能否盘动？
+    options:
+      debris:
+        text: 叶轮/导流罩卡泥块、硬物或缠绕物，清理后能盘动
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_stuck
+      free:
+        text: 能盘动，机械不卡
+        next: q_electrical
+      unknown:
+        text: 无法盘车或水下看不到
+        next: q_electrical
+  q_power:
+    ask: 控制柜有没有电？过载/漏电/急停/接触器有无动作？电机是否只是不转但无异响？
+    options:
+      power_fault:
+        text: 没电、保护/急停动作、接触器不吸合或漏电报警
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作但电机不转
+        next: q_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_free
+  q_free:
+    ask: 停机断电挂牌后检查叶轮/轴：能否盘动？是否卡死或缠绕？电缆/接线盒有无进水？
+    options:
+      debris:
+        text: 叶轮卡泥/硬物/缠绕，清理后能盘动
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_stuck
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或水下看不到
+        result: o_need_measure
+  q_noise:
+    ask: 声音/振动更像哪一种？
+    options:
+      blade:
+        text: 叶轮处金属摩擦、碰擦或周期性撞击
+        next: q_jam
+      bearing:
+        text: 轴/减速箱/轴承处持续摩擦、温度高或嗡嗡声
+        result: o_bearing_suspected
+      mount:
+        text: 导轨/支架/浮筒松动，整机晃动或振动大
+        result: o_mount_loose
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_electrical:
+    ask: 检查电气：过载/漏电保护是否动作、接触器是否吸合、变频器有无报警、电机温升/绝缘是否异常？
+    options:
+      protection:
+        text: 过载/漏电保护动作、接触器不吸合或变频器报警
+        result: o_electrical_control
+      electrical_fault:
+        text: 保护无动作但电机不转，或电机温升/绝缘明显异常
+        result: o_electrical_motor
+      unknown:
+        text: 不懂电或无法测量
+        result: o_need_measure
+  q_seal:
+    ask: 检查密封和电缆：油室是否乳化/进水、机械密封/油封是否漏油、电缆护套/接线盒是否进水？
+    options:
+      seal_fault:
+        text: 油室乳化/进水、密封漏油或电缆/接线盒进水
+        result: o_seal_leak
+      normal:
+        text: 密封、油室和电缆看着正常
+        result: o_leak_teardown
+      unknown:
+        text: 不确定
+        result: o_leak_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断搅拌效果、卡阻、过载还是密封问题。
+    action: 安全观察池面搅拌/推流状态、控制柜报警和保护动作、叶轮是否转、有无漏油/进水。
+    needs: 至少补充“搅拌效果、叶轮是否转、报警/保护、泄漏迹象”。
+  o_wrapped:
+    level: confirmed
+    title: 叶轮缠绕纤维/塑料袋或卡有杂物
+    finding: 现场看到叶轮缠绕纤维/塑料袋或卡有杂物。
+    action: 断电挂牌后提升设备清除缠绕物，检查叶轮和机械密封；上游加强格栅/除杂。
+    needs: 清理后确认叶轮转动平稳、电流正常。
+  o_blade_wear:
+    level: suspected
+    title: 叶轮磨损、腐蚀、变形或叶片缺损
+    finding: 现场看到叶轮明显磨损、腐蚀、变形或叶片缺损。
+    action: 按厂家资料检查叶轮间隙/磨损，必要时更换叶轮并复查密封。
+    needs: 需要型号手册确认叶轮状态标准。
+  o_install:
+    level: confirmed
+    title: 安装角度/方向/深度不当或支架/浮筒松动移位
+    finding: 现场看到角度、方向或深度明显不对，浮筒/支架松动或移位。
+    action: 断电挂牌后按设备安装要求调整角度/深度并紧固支架/浮筒。
+    needs: 调整后观察池面推流/搅拌效果。
+  o_process:
+    level: suspected
+    title: 进水/回流/曝气变化或池内浮渣/沉泥过多
+    finding: 现场看到进水、回流或曝气明显变化，或池内浮渣/沉泥很多。
+    action: 核对工艺水量、回流和曝气，清理浮渣/沉泥，必要时调整搅拌运行方式。
+    needs: 工艺参数记录和调整后池面观察。
+  o_poor_teardown:
+    level: teardown
+    title: 搅拌/推流效果差原因未确认，需查叶轮与安装
+    finding: 叶轮、安装和工艺条件外观未见明显异常，但效果仍差。
+    action: 复核叶轮转向、实际转速/电流、安装位置和池型流态，必要时吊出检查叶轮/密封。
+    needs: 转向确认、电流记录和吊出/拆检结果。
+  o_jam_debris:
+    level: confirmed
+    title: 叶轮/导流罩被泥块、硬物或缠绕物卡住
+    finding: 现场看到叶轮/导流罩卡泥块、硬物或缠绕物，清理后能盘动。
+    action: 断电挂牌后清除卡物，检查叶轮变形和密封；上游加强除杂。
+    needs: 清理后确认转动平稳、电流正常。
+  o_mech_stuck:
+    level: suspected
+    title: 叶轮/轴/轴承/减速箱机械卡死
+    finding: 清理后仍盘不动，机械卡阻。
+    action: 断电挂牌后由设备人员拆检叶轮、轴、轴承和密封/减速箱；禁止强行启动。
+    needs: 拆检确认卡滞部位。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/接触器/漏电回路异常
+    finding: 控制柜无电、保护/急停动作、接触器不吸合或漏电报警。
+    action: 由合格电工检查电源、接触器、热保护、漏电开关、急停回路和电缆绝缘。
+    needs: 电工测量与报警记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电机/绕组/电缆故障嫌疑
+    finding: 有电、机械能盘动但电机不转，或电机温升/绝缘异常。
+    action: 由合格电工测量电机绝缘、缺相、绕组电阻和电缆；必要时吊出烘干/更换电机。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或吊出检查
+    finding: 无法区分电气故障、机械卡阻或密封进水导致故障。
+    action: 先测绝缘/缺相/保护，再断电挂牌后吊出检查叶轮、轴承和密封。
+    needs: 电工测量记录或吊出拆检结果。
+  o_bearing_suspected:
+    level: suspected
+    title: 轴承/轴/减速箱故障嫌疑
+    finding: 轴、轴承或减速箱处持续摩擦、温度高或嗡嗡声。
+    action: 断电挂牌后检查密封、油室和轴承/减速箱磨损，必要时拆检更换。
+    needs: 拆检确认；下水前确认密封和绝缘。
+  o_mount_loose:
+    level: confirmed
+    title: 导轨/支架/浮筒松动导致晃动振动
+    finding: 现场看到导轨、支架或浮筒松动，整机晃动或振动大。
+    action: 断电挂牌后紧固导轨/支架/浮筒连接，检查池底固定和吊耳。
+    needs: 紧固后试运确认无晃动。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查叶轮与轴承
+    finding: 叶轮、安装和轴承外观未见明显异常，异响仍存在。
+    action: 断电挂牌后吊出检查叶轮间隙、碰擦、轴承和减速箱，试运测电流/振动。
+    needs: 吊出检查和试运记录。
+  o_seal_leak:
+    level: confirmed
+    title: 油室进水/乳化、密封漏油或电缆/接线盒进水
+    finding: 现场看到油室乳化/进水、密封漏油或电缆/接线盒进水。
+    action: 断电挂牌后吊出，更换机械密封/油封和电缆密封，清洗油室并做绝缘检测；确认合格再下水。
+    needs: 绝缘测试合格、密封无渗漏。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏/进水来源未确认，需吊出检查
+    finding: 池面只看到油迹/报警或密封外观无明显异常。
+    action: 断电挂牌后吊出检查机械密封、油室、电缆护套和接线盒，做绝缘测试。
+    needs: 吊出检查和绝缘测试结果。

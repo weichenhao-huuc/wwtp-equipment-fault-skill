@@ -1,0 +1,267 @@
+schema_version: 1
+id: bar-screen
+name: 格栅机（回转式/阶梯式/链条式）
+category: screening
+catalog_status: active
+safety:
+  - 清理栅条/耙齿必须停机断电挂牌，使用长柄工具，严禁把手伸入栅渠或链条/链轮。
+  - 栅渠属于有限空间/临水作业区域，下渠按有限空间和防坠落、防滑倒规程执行。
+  - 电机、限位和过载保护复位由合格电工/设备人员操作，禁止短接过载保护强行运行。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      overload:
+        text: 过载报警停机、卡阻跳停或启动即跳
+        next: q_overload
+      chain:
+        text: 链条跑偏、单边磨损或耙齿歪斜
+        next: q_chain_tension
+      poor:
+        text: 卸渣不净、耙齿粘渣或栅渣带水多
+        next: q_sticky
+      noise:
+        text: 运行异响、金属摩擦或振动大
+        next: q_noise
+      no_run:
+        text: 电机不转、完全不动或没反应
+        next: q_power
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_overload:
+    ask: 停机断电挂牌后，用工具/观察检查栅条、耙齿之间是否卡有大块杂物、纤维、木条或布条？
+    options:
+      debris:
+        text: 看到大块杂物/纤维卡在栅条或耙齿间
+        result: o_debris_jam
+      clean:
+        text: 栅条和耙齿间没有明显杂物
+        next: q_chain_jam
+      cannot_see:
+        text: 栅渠深或看不清
+        next: q_chain_jam
+  q_chain_jam:
+    ask: 检查链条、链轮、耙齿、导轨和行程限位：有没有链条脱轨、耙齿变形卡死、限位/过载整定不当或机械卡阻？
+    options:
+      chain_mech:
+        text: 链条脱轨/卡死、耙齿变形或导轨卡阻可见
+        result: o_chain_jam
+      no_mech:
+        text: 链条/耙齿/导轨外观正常，限位也正常
+        next: q_drive
+      unknown:
+        text: 看不清或不会判断
+        next: q_drive
+  q_drive:
+    ask: 检查减速机油位/油质、轴承和电机：有无漏油、轴承卡滞、电机过热或过载保护整定过小？
+    options:
+      drive_fault:
+        text: 减速机漏油/卡滞、轴承异常或电机明显发热/保护整定过小
+        result: o_drive_fault
+      drive_ok:
+        text: 减速机、轴承和电机外观/手感无异常
+        result: o_overload_teardown
+      unknown:
+        text: 不确定
+        result: o_overload_teardown
+  q_chain_tension:
+    ask: 停机断电挂牌后检查链条张紧和两侧：链条是否明显过松、左右张紧不一、链轮偏斜或单边磨损？
+    options:
+      tension:
+        text: 链条明显过松或两侧张紧不一致
+        result: o_chain_tension
+      worn:
+        text: 链轮/链条/销轴明显磨损或偏斜
+        result: o_chain_wear
+      normal:
+        text: 张紧和链轮外观看着正常
+        next: q_guide
+      unknown:
+        text: 看不清
+        next: q_guide
+  q_guide:
+    ask: 检查耙齿/导向块/导轨是否变形、缺失、卡偏，或两侧间隙不一致导致链条跑偏？
+    options:
+      guide:
+        text: 耙齿变形/缺失、导向块磨损或导轨卡偏
+        result: o_guide_wear
+      normal:
+        text: 耙齿、导向和导轨未见明显异常
+        result: o_chain_teardown
+      unknown:
+        text: 看不清
+        result: o_chain_teardown
+  q_sticky:
+    ask: 停机断电挂牌后看耙齿和栅条：是否粘附油泥、油脂、纤维或垃圾，卸渣口/接渣斗是否堵塞？
+    options:
+      sticky:
+        text: 耙齿/栅条粘满油泥、纤维或垃圾
+        result: o_sticky_rake
+      chute:
+        text: 耙齿不粘但卸渣口/落渣溜槽或下游输送机堵塞
+        result: o_chute_blocked
+      clean:
+        text: 耙齿干净、卸渣口不堵
+        next: q_rake_damage
+      unknown:
+        text: 看不清
+        next: q_rake_damage
+  q_rake_damage:
+    ask: 检查耙齿是否变形、缺损、间距变大，或耙齿与栅条间隙过大导致刮不干净？
+    options:
+      damaged:
+        text: 耙齿变形、缺损或与栅条间隙明显大
+        result: o_rake_damage
+      normal:
+        text: 耙齿完整、间隙正常
+        result: o_discharge_teardown
+      unknown:
+        text: 不确定
+        result: o_discharge_teardown
+  q_noise:
+    ask: 声音更像哪一种？
+    options:
+      scrape:
+        text: 金属刮擦/撞击，或某一行程位置卡一下
+        next: q_overload
+      chain:
+        text: 链条/链轮处周期性咔嗒或抖动
+        next: q_chain_tension
+      drive:
+        text: 减速机/电机处持续摩擦或嗡嗡振动
+        next: q_drive
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_power:
+    ask: 控制柜有没有电？过载保护/急停/限位是否动作？电机接触器是否吸合？
+    options:
+      power_fault:
+        text: 没电、保护/急停/限位动作或接触器不吸合
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作，但电机不转
+        next: q_mech_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_mech_free
+  q_mech_free:
+    ask: 停机断电挂牌后，用工具/盘车检查传动：是否被杂物卡死，还是链条/耙齿/减速机卡阻？能盘动吗？
+    options:
+      debris:
+        text: 杂物卡住耙齿/链条，清理后能盘动
+        result: o_debris_jam
+      stuck:
+        text: 清理杂物后仍盘不动，机械卡阻或无杂物卡死
+        result: o_chain_jam
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断过载、跑偏、卸渣不净还是电气问题。
+    action: 先安全观察报警/保护状态、栅条是否卡杂物、链条是否跑偏、耙齿是否粘渣。
+    needs: 至少补充“是否过载报警、栅条有无杂物、链条/耙齿外观、卸渣口是否堵”。
+  o_debris_jam:
+    level: confirmed
+    title: 栅条/耙齿被大块杂物或纤维卡住
+    finding: 停机断电后看到大块杂物、纤维、布条等卡在栅条/耙齿间，清理后可动作。
+    action: 用工具清理杂物；检查上游是否有大块垃圾进入，必要时加粗格栅或及时清渣。
+    needs: 清理后点动确认链条和耙齿运行正常。
+  o_chain_jam:
+    level: confirmed
+    title: 链条脱轨/卡死、耙齿变形或导轨卡阻
+    finding: 看到链条脱轨、卡死、耙齿变形或导轨卡阻等机械问题。
+    action: 停机断电挂牌后修复/更换链条、耙齿、导轨并重新张紧校正；不要强行启动。
+    needs: 修复后手动盘车确认无卡阻，再点动试运。
+  o_drive_fault:
+    level: suspected
+    title: 减速机/轴承/电机故障或过载整定不当
+    finding: 减速机漏油/卡滞、轴承异常、电机过热或过载保护整定过小。
+    action: 检查减速机油位油质、轴承和电机；由电工核对过载保护整定。
+    needs: 减速机/轴承拆检或电工测量确认。
+  o_overload_teardown:
+    level: teardown
+    title: 外部未发现卡阻，需复查过载保护与传动
+    finding: 栅条、链条、耙齿和减速机外观正常，但运行仍过载。
+    action: 复查过载保护整定、电机电流、减速机内部和链条实际阻力。
+    needs: 运行电流、保护整定值和减速机拆检记录。
+  o_chain_tension:
+    level: confirmed
+    title: 链条张紧不当或左右张紧不一致
+    finding: 现场看到链条明显过松或两侧张紧不一致。
+    action: 停机断电后按厂家要求调整张紧装置，保证两侧一致。
+    needs: 调整后手动盘车和点动检查是否还跑偏。
+  o_chain_wear:
+    level: suspected
+    title: 链条/链轮磨损或链轮偏斜
+    finding: 链轮、链条或销轴明显磨损、偏斜或节距拉长。
+    action: 按厂家资料成对更换磨损链条/链轮，校正链轮对中。
+    needs: 具体磨损限值/节距需查型号手册。
+  o_guide_wear:
+    level: suspected
+    title: 耙齿/导向块/导轨变形或磨损
+    finding: 耙齿变形/缺失、导向块磨损或导轨卡偏，导致链条跑偏。
+    action: 校正/更换耙齿、导向块和导轨，检查两侧间隙。
+    needs: 修复后点动确认无偏磨；必要时查厂家间隙要求。
+  o_chain_teardown:
+    level: teardown
+    title: 跑偏原因未确认，需复查链条与导轨对中
+    finding: 链条张紧、链轮和导轨外观未见明显异常，但仍跑偏。
+    action: 检查机架变形、链轮轴线对中、导轨平行度和耙齿受力。
+    needs: 对中测量或拆检记录、铭牌型号。
+  o_sticky_rake:
+    level: confirmed
+    title: 耙齿/栅条粘附油泥、油脂或纤维
+    finding: 现场看到耙齿或栅条粘满油泥、油脂、纤维，卸渣时粘连。
+    action: 停机断电后清理耙齿/栅条；排查上游油脂/纤维来源，必要时加清洗措施。
+    needs: 清理后观察卸渣是否恢复。
+  o_chute_blocked:
+    level: confirmed
+    title: 卸渣口/落渣溜槽或下游输送机堵塞
+    finding: 耙齿不粘但卸渣口、溜槽或下游输送机堵住，栅渣排不出去。
+    action: 停机断电后清理卸渣口/溜槽和下游输送机，检查落料是否顺畅。
+    needs: 清理后试运行确认排渣通畅。
+  o_rake_damage:
+    level: suspected
+    title: 耙齿变形/缺损或耙齿与栅条间隙过大
+    finding: 看到耙齿变形、缺损或与栅条间隙明显大，导致刮渣不净。
+    action: 按厂家资料校正/更换耙齿，调整耙齿与栅条间隙。
+    needs: 具体间隙值需查型号手册。
+  o_discharge_teardown:
+    level: teardown
+    title: 卸渣不净原因未确认，需复查耙齿与运行行程
+    finding: 耙齿、卸渣口和栅条外观正常，但卸渣仍不净。
+    action: 检查耙齿行程/限位、链条同步、栅条间距和来渣量是否超负荷。
+    needs: 行程记录、视频或拆检结果。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/限位控制异常
+    finding: 控制柜无电、过载/急停/限位动作或接触器不吸合。
+    action: 由合格电工检查电源、接触器、热保护和限位开关；不要短接保护强启。
+    needs: 电工测量与保护/限位状态记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、无保护动作、机械能盘动但电机不转。
+    action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或拆检传动
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相和电流，再停机拆检链条/减速机。
+    needs: 电工测量记录或传动拆检结果。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需拆检
+    finding: 外部未发现明显杂物卡阻、链条跑偏或减速机异常。
+    action: 检查链条/链轮磨损、耙齿刮擦、导轮轴承和机架振动。
+    needs: 拆检与试运记录。

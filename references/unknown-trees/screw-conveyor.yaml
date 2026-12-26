@@ -1,0 +1,231 @@
+schema_version: 1
+id: screw-conveyor
+name: 螺旋输送机
+category: conveying
+catalog_status: planned
+safety:
+  - 螺旋叶片旋转时有卷入/剪切危险，打开盖板、清堵或检查叶片必须先停机断电挂牌；严禁运行中伸手或工具入槽。
+  - 清堵使用工具并做好防滑、防坠落；密闭机槽/料仓作业按有限空间要求执行。
+  - 禁止在卡阻/过载未排除时反复合闸；检修后确认盖板和防护罩复位。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      no_convey:
+        text: 不输送、物料堵在入口/机槽内不出料、卸料口不下料
+        next: q_feed
+      no_run:
+        text: 螺旋不转、电机不动作或启动不了
+        next: q_power
+      trip:
+        text: 过载、跳停、卡阻或启动即停
+        next: q_jam
+      noise:
+        text: 异响、振动、叶片碰擦机槽或减速机声异常
+        next: q_noise
+      leak:
+        text: 机槽/盖板/卸料口漏泥水，或减速机/轴承漏油
+        next: q_leak
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_feed:
+    ask: 先看物料和出入口：进料是否突然过量、物料含水大/结块/粘附，入口、卸料口或机槽排料口是否堵？
+    options:
+      feed_fault:
+        text: 进料过量、物料结块/过湿粘附，或入口/卸料口/机槽堵塞
+        result: o_feed_block
+      normal:
+        text: 进料量、物料状态和出入口看着正常
+        next: q_flight
+      unknown:
+        text: 不确定
+        next: q_flight
+  q_flight:
+    ask: 停机断电挂牌后打开检查：螺旋是否在转？叶片是否缠绕纤维/杂物、卡泥块/硬物、变形或明显磨损，底部是否积泥顶住螺旋？
+    options:
+      jammed:
+        text: 叶片缠绕杂物或卡泥块/硬物，清理后能盘动
+        result: o_jam_debris
+      worn:
+        text: 叶片明显磨损、变形、与机槽间隙大，或积泥顶住螺旋
+        result: o_flight_wear
+      normal:
+        text: 叶片和机槽内看着干净、无缠绕、无卡物
+        result: o_no_convey_teardown
+      unknown:
+        text: 看不清或没打开
+        result: o_no_convey_teardown
+  q_jam:
+    ask: 停机断电挂牌后检查：螺旋叶片/槽内是否卡泥块、硬物、缠绕物？清理后能否盘动？减速机/轴承是否卡滞？
+    options:
+      debris:
+        text: 叶片卡泥块/硬物/缠绕物，清理后能盘动
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_stuck
+      free:
+        text: 能盘动，机械不卡
+        next: q_electrical
+      unknown:
+        text: 无法盘车或看不到
+        next: q_electrical
+  q_power:
+    ask: 控制柜有没有电？过载/急停/接触器有无动作？变频器（如有）有无报警？
+    options:
+      power_fault:
+        text: 没电、过载/急停动作、接触器不吸合或变频器报警
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作，但电机不转
+        next: q_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_free
+  q_free:
+    ask: 停机断电挂牌后检查：螺旋/减速机能否盘动？是否卡死？电缆/电机外观是否异常？
+    options:
+      debris:
+        text: 叶片卡泥块/硬物/缠绕物，清理后能盘动
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_stuck
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+  q_electrical:
+    ask: 检查电气：过载/急停是否动作、接触器是否吸合、变频器有无报警、电机温升/绝缘是否异常？
+    options:
+      protection:
+        text: 过载/急停动作、接触器不吸合或变频器报警
+        result: o_electrical_control
+      electrical_fault:
+        text: 保护无动作但电机不转，或电机温升/绝缘明显异常
+        result: o_electrical_motor
+      unknown:
+        text: 不懂电或无法测量
+        result: o_need_measure
+  q_noise:
+    ask: 声音/振动更像哪一种？
+    options:
+      flight:
+        text: 叶片碰擦机槽、刮擦或周期性撞击
+        next: q_jam
+      drive:
+        text: 减速机/轴承处持续摩擦、温度高或嗡嗡声
+        result: o_drive_suspected
+      mount:
+        text: 支架/吊挂/基础松动，整机晃动或皮带/联轴器异常
+        result: o_mount_loose
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      trough:
+        text: 机槽/盖板/卸料口漏泥水或物料外溢
+        result: o_trough_leak
+      oil:
+        text: 减速机/轴承座漏油
+        result: o_oil_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断堵料、卡阻、过载还是泄漏问题。
+    action: 安全观察进料/物料状态、螺旋是否转、控制柜报警和泄漏点。
+    needs: 至少补充“进料/出料状态、螺旋是否转、报警/保护、哪里漏”。
+  o_feed_block:
+    level: confirmed
+    title: 进料过量、物料结块/过湿粘附或入口/卸料口/机槽堵塞
+    finding: 现场看到进料过量、物料结块/过湿，或入口、卸料口、机槽堵塞。
+    action: 停机断电挂牌后清理入口、机槽和卸料口，控制进料量，检查上游除杂/脱水。
+    needs: 清理后空载点动确认螺旋转动平稳。
+  o_jam_debris:
+    level: confirmed
+    title: 螺旋叶片被泥块、硬物或缠绕物卡住
+    finding: 现场看到叶片卡泥块/硬物/缠绕物，清理后能盘动。
+    action: 停机断电挂牌后清除卡物，检查叶片是否变形、机槽是否刮擦；上游加强除杂。
+    needs: 清理后点动确认转向、电流和出料正常。
+  o_flight_wear:
+    level: suspected
+    title: 螺旋叶片磨损/变形/间隙大或积泥顶住螺旋
+    finding: 现场看到叶片明显磨损、变形、间隙大，或积泥顶住螺旋。
+    action: 停机断电挂牌后清理积泥，按厂家资料检查叶片磨损/间隙，必要时更换叶片或螺旋轴。
+    needs: 需要型号手册确认磨损/间隙标准。
+  o_no_convey_teardown:
+    level: teardown
+    title: 不输送原因未确认，需复核转向/转速与物料
+    finding: 叶片和机槽外观未见明显异常，但物料仍不出料。
+    action: 复核电机转向、螺旋转速、叶片旋向、机身倾角和物料含水/粘性，必要时空载/负载试运。
+    needs: 转向确认、转速记录和试运观察。
+  o_mech_stuck:
+    level: suspected
+    title: 螺旋/减速机/轴承机械卡死
+    finding: 清理后仍盘不动，机械卡阻。
+    action: 断电挂牌后由设备人员拆检螺旋轴、叶片、轴承和减速机；禁止强行启动。
+    needs: 拆检确认卡滞部位。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/接触器/变频器控制异常
+    finding: 控制柜无电、过载/急停动作、接触器不吸合或变频器报警。
+    action: 由合格电工检查电源、接触器、热保护、急停回路和变频器报警。
+    needs: 电工测量与报警记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电机/绕组/电缆故障嫌疑
+    finding: 有电、机械能盘动但电机不转，或电机温升/绝缘异常。
+    action: 由合格电工测量绝缘、缺相、绕组电阻和电缆，必要时更换/修复电机。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或拆检
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相和电流，再断电挂牌后拆检螺旋、轴承和减速机。
+    needs: 电工测量记录或拆检结果。
+  o_drive_suspected:
+    level: suspected
+    title: 减速机/轴承/轴故障嫌疑
+    finding: 减速机、轴承或轴处持续摩擦、温度高或嗡嗡声。
+    action: 断电挂牌后检查减速机油位/油质、轴承间隙、螺旋轴是否弯曲或碰槽，必要时拆检更换。
+    needs: 拆检确认。
+  o_mount_loose:
+    level: confirmed
+    title: 支架/吊挂/基础松动或皮带/联轴器异常
+    finding: 现场看到支架、吊挂或基础松动，整机晃动，或皮带/联轴器异常。
+    action: 停机断电挂牌后紧固支架/吊挂/地脚，检查皮带张紧/联轴器对中和护罩。
+    needs: 紧固后试运确认无晃动/异响。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查螺旋与机槽间隙
+    finding: 外部未见明显卡物、驱动或固定问题，异响仍存在。
+    action: 断电挂牌后检查叶片与机槽间隙、轴直线度、轴承和减速机，空载试运测电流/振动。
+    needs: 拆检与试运记录。
+  o_trough_leak:
+    level: confirmed
+    title: 机槽/盖板/卸料口漏泥水或物料外溢
+    finding: 现场看到机槽、盖板或卸料口漏泥水/物料外溢。
+    action: 停机清理后更换密封垫、紧固盖板/卸料口法兰，修复变形机槽。
+    needs: 修复后确认无渗漏。
+  o_oil_leak:
+    level: confirmed
+    title: 减速机/轴承座漏油
+    finding: 现场看到减速机或轴承座漏油。
+    action: 停机后更换油封/垫片，补油到规定范围并清理通气孔。
+    needs: 修复后确认无渗漏、油位正常。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏来源未确认，需清理后检查
+    finding: 只看到泥水/油迹，无法判断来自机槽、卸料口还是减速机。
+    action: 停机清理外部后观察漏点，必要时更换盖板密封或检查减速机油封。
+    needs: 泄漏点照片或拆检结果。

@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""未知型号通用诊断：按 references/unknown-trees/*.yaml 的物理因果树逐问排查。
+
+目标：没有品牌/系列/型号时，也能用现场可观察证据把常见故障收敛到
+“已确认 / 高度怀疑 / 待拆检 / 安全停机”四类终点；不引用任何型号级的
+cause_key、阈值、quote 或案例。
+
+用法：
+  python scripts/unknown_diagnose.py --list
+  python scripts/unknown_diagnose.py --check
+  python scripts/unknown_diagnose.py --check-type submersible-sewage-pump
+  python scripts/unknown_diagnose.py --type submersible-sewage-pump --answers "yes,no,yes"
+  python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水" --answers "running,valve_open,no_leak,no_reverse,blocked"
+  python scripts/unknown_diagnose.py --type submersible-sewage-pump    # 交互式逐问
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+TREES_DIR = ROOT / "references" / "unknown-trees"
+CATALOG = ROOT / "references" / "catalog.yaml"
+
+LEVELS = {
+    "confirmed": "已确认",
+    "suspected": "高度怀疑",
+    "teardown": "待拆检/待试验",
+    "safety": "安全停机",
+}
+FORBIDDEN_BRANDS = [
+    "Sulzer", "Flygt", "KSB", "EBARA", "Wilo", "Grundfos", "格兰富",
+    "南方泵业", "上海连成", "DESMI", "Xylem", "华东风机", "百事德",
+    "锦工", "丰源", "兰江", "ABS", "凯士比", "威乐", "荏原", "苏尔寿",
+    "飞力",
+]
+# unknown_model.classify_type 的内部 key -> catalog 子类 id
+CARD_TO_TYPE = {
+    "pump_sub": "submersible-sewage-pump",
+    "pump_cutting": "submersible-cutting-pump",
+    "pump_screw": "screw-pump",
+    "pump_dosing": "dosing-pump",
+    "screen_bar": "bar-screen",
+    "screen_drum": "drum-screen",
+    "blower_roots": "roots-blower",
+    "blower_centrifugal": "centrifugal-blower",
+    "surface_aerator": "surface-aerator",
+    "sludge_scraper": "scraper",
+    "sludge_suction": "suction-dredger",
+    "dewatering_belt": "belt-filter",
+    "dewatering_plate": "plate-filter",
+    "dewatering_decanter": "decanter",
+    "dewatering_screw": "screw-press",
+    "mixer_sub": "submersible-mixer",
+    "mixer": "mixer",
+    "conveyor_screw": "screw-conveyor",
+    "conveyor_belt": "belt-conveyor",
+    "valve_gate": "gate-valve",
+    "valve_penstock": "penstock",
+}
+GENERIC_CHOICES = {
+    "dewatering": ("污泥脱水设备（需要细分类型）", [
+        ("belt-filter", "带式压滤机"), ("plate-filter", "板框压滤机"),
+        ("decanter", "离心脱水机（卧螺）"), ("screw-press", "叠螺脱水机"),
+    ]),
+    "conveyor": ("输送设备（需要细分类型）", [
+        ("screw-conveyor", "螺旋输送机"), ("belt-conveyor", "皮带输送机"),
+    ]),
+    "valve": ("阀门与闸门（需要细分类型）", [
+        ("gate-valve", "闸阀/蝶阀/止回阀"), ("penstock", "闸门与启闭机"),
+    ]),
+}
+
+
+# ---------- 目录与树加载 ----------
+
+def load_catalog_types() -> dict[str, dict]:
+    data = yaml.safe_load(CATALOG.read_text(encoding="utf-8")) or {}
+    out: dict[str, dict] = {}
+    for cat in data.get("categories") or []:
+        for t in cat.get("types") or []:
+            out[str(t["id"])] = {
+                "id": str(t["id"]),
+                "name": str(t.get("name") or t["id"]),
+                "status": str(t.get("status") or "planned"),
+                "category": str(cat.get("id") or ""),
+                "category_name": str(cat.get("name") or ""),
+                "aka": [str(x) for x in (t.get("aka") or [])],
+            }
+    return out
+
+
+def load_tree(path: Path) -> dict:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("YAML 顶层必须是映射")
+    return data
+
+
+def iter_strings(obj):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            yield from iter_strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from iter_strings(v)
+
+
+def validate_tree(tree: dict, path: Path, catalog_types: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+    tid = str(tree.get("id") or "")
+    if not tid:
+        errs.append("缺 id")
+    elif tid != path.stem:
+        errs.append(f"id({tid}) 与文件名({path.stem})不一致")
+    if tid and tid not in catalog_types:
+        errs.append(f"id({tid}) 不在 catalog.yaml 的 21 个类型中")
+    if not tree.get("name"):
+        errs.append("缺 name")
+    if not isinstance(tree.get("safety"), list) or not tree["safety"]:
+        errs.append("safety 必须是非空列表")
+    elif not all(isinstance(x, str) and x.strip() for x in tree["safety"]):
+        errs.append("safety 每项必须是非空字符串")
+
+    nodes = tree.get("nodes")
+    outcomes = tree.get("outcomes")
+    if not isinstance(nodes, dict) or not nodes:
+        errs.append("nodes 必须是非空映射")
+        return errs
+    if not isinstance(outcomes, dict) or not outcomes:
+        errs.append("outcomes 必须是非空映射")
+        return errs
+
+    start = tree.get("start")
+    if not start or start not in nodes:
+        errs.append(f"start({start!r}) 不在 nodes 中")
+
+    for oid, out in outcomes.items():
+        if not isinstance(out, dict):
+            errs.append(f"outcome[{oid}] 不是映射")
+            continue
+        extra = set(out) - {"level", "title", "finding", "action", "needs"}
+        if extra:
+            errs.append(f"outcome[{oid}] 有多余字段: {sorted(extra)}")
+        lvl = out.get("level")
+        if lvl not in LEVELS:
+            errs.append(f"outcome[{oid}].level 必须是 {sorted(LEVELS)} 之一，实际 {lvl!r}")
+        for k in ("title", "finding", "action"):
+            if not out.get(k) or not str(out[k]).strip():
+                errs.append(f"outcome[{oid}] 缺 {k}")
+
+    referenced_outcomes: set[str] = set()
+    edge_map: dict[str, list[str]] = {}
+    for nid, node in nodes.items():
+        if not isinstance(node, dict):
+            errs.append(f"node[{nid}] 不是映射")
+            continue
+        extra = set(node) - {"ask", "options", "why"}
+        if extra:
+            errs.append(f"node[{nid}] 有多余字段: {sorted(extra)}")
+        if not node.get("ask") or not str(node["ask"]).strip():
+            errs.append(f"node[{nid}] 缺 ask")
+        opts = node.get("options")
+        if not isinstance(opts, dict) or len(opts) < 2:
+            errs.append(f"node[{nid}] options 至少要有 2 项")
+            continue
+        edge_map[nid] = []
+        for key, opt in opts.items():
+            if not isinstance(opt, dict):
+                errs.append(f"node[{nid}].{key} 不是映射")
+                continue
+            extra = set(opt) - {"text", "next", "result"}
+            if extra:
+                errs.append(f"node[{nid}].{key} 有多余字段: {sorted(extra)}")
+            if not opt.get("text") or not str(opt["text"]).strip():
+                errs.append(f"node[{nid}].{key} 缺 text")
+            has_next = bool(opt.get("next"))
+            has_result = bool(opt.get("result"))
+            if has_next == has_result:
+                errs.append(f"node[{nid}].{key} 必须且只能有 next/result 之一")
+                continue
+            if has_next:
+                nxt = str(opt["next"])
+                if nxt not in nodes:
+                    errs.append(f"node[{nid}].{key} next 指向不存在节点 {nxt}")
+                else:
+                    edge_map[nid].append(nxt)
+            else:
+                rid = str(opt["result"])
+                if rid not in outcomes:
+                    errs.append(f"node[{nid}].{key} result 指向不存在终点 {rid}")
+                else:
+                    referenced_outcomes.add(rid)
+
+    # 可达性
+    if start in nodes:
+        seen: set[str] = set()
+        stack = [str(start)]
+        while stack:
+            cur = stack.pop()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            for nxt in edge_map.get(cur, []):
+                stack.append(nxt)
+        unreachable = set(nodes) - seen
+        if unreachable:
+            errs.append(f"有走不到的节点: {sorted(unreachable)}")
+
+    unused_outcomes = set(outcomes) - referenced_outcomes
+    if unused_outcomes:
+        errs.append(f"有未被任何选项引用的终点: {sorted(unused_outcomes)}")
+
+    # 环检测（DFS 三色）
+    color: dict[str, int] = {}
+
+    def has_cycle(u: str) -> bool:
+        color[u] = 1
+        for v in edge_map.get(u, []):
+            if color.get(v, 0) == 1:
+                return True
+            if color.get(v, 0) == 0 and has_cycle(v):
+                return True
+        color[u] = 2
+        return False
+
+    if start in nodes and has_cycle(str(start)):
+        errs.append("决策树存在环，必须保证任何回答都能走到终点")
+
+    for text in iter_strings(tree):
+        low = text.lower()
+        for brand in FORBIDDEN_BRANDS:
+            if brand.lower() in low:
+                errs.append(f"通用树不得出现品牌/系列名 {brand!r}: {text[:60]}")
+                break
+    return errs
+
+
+def check_all(catalog_types: dict[str, dict]) -> tuple[list[str], list[str]]:
+    files = sorted(TREES_DIR.glob("*.yaml"))
+    errs: list[str] = []
+    loaded: dict[str, dict] = {}
+    for p in files:
+        try:
+            tree = load_tree(p)
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{p.name}: 解析失败: {e}")
+            continue
+        tid = str(tree.get("id") or "")
+        if tid in loaded:
+            errs.append(f"{p.name}: 类型 id 重复 {tid}")
+        loaded[tid] = tree
+        for e in validate_tree(tree, p, catalog_types):
+            errs.append(f"{p.name}: {e}")
+    missing = set(catalog_types) - set(loaded)
+    extra = set(loaded) - set(catalog_types)
+    if missing:
+        errs.append(f"缺少类型的决策树: {sorted(missing)}")
+    if extra:
+        errs.append(f"多出目录外类型: {sorted(extra)}")
+    return errs, sorted(loaded)
+
+
+# ---------- 类型推断 ----------
+
+def infer_type(text: str, catalog_types: dict[str, dict]) -> tuple[str | None, str]:
+    """按 catalog 名称/别称最长匹配，再退回 unknown_model.classify_type。"""
+    norm = text.replace(" ", "")
+    matches: list[tuple[int, str]] = []
+    for tid, t in catalog_types.items():
+        names = [t["name"], *t["aka"], tid]
+        for nm in names:
+            key = str(nm).replace(" ", "")
+            if key and key in norm:
+                matches.append((len(key), tid))
+    if matches:
+        matches.sort(reverse=True)
+        top_len = matches[0][0]
+        top = {tid for ln, tid in matches if ln == top_len}
+        if len(top) == 1:
+            return next(iter(top)), "catalog 名称/别称匹配"
+        # 同长度命中多个类型时，若都指向同一类别下的不同型号，交给 symptom/子类选择
+        return None, f"多个类型同时匹配: {sorted(top)}"
+
+    try:
+        from unknown_model import classify_type  # 同目录脚本
+    except Exception:  # noqa: BLE001
+        return None, "无法调用 unknown_model.classify_type"
+    raw = classify_type(text)
+    if raw in CARD_TO_TYPE:
+        return CARD_TO_TYPE[raw], "unknown_model 关键词分类"
+    if raw in GENERIC_CHOICES:
+        return raw, "generic"
+    return None, "未识别设备类型"
+
+
+# ---------- 运行决策树 ----------
+
+def print_options(tree: dict, node_id: str) -> None:
+    node = tree["nodes"][node_id]
+    if node.get("why"):
+        print(f"（{node['why']}）")
+    for i, (key, opt) in enumerate(node["options"].items(), 1):
+        print(f"  [{i}] {key}：{opt['text']}")
+
+
+def render_outcome(tree: dict, oid: str) -> str:
+    out = tree["outcomes"][oid]
+    lines = [
+        "",
+        "== 未知型号通用诊断 ==",
+        f"设备类型：{tree['name']}（未确认品牌/系列/型号）",
+        f"判定：{LEVELS[out['level']]}",
+        f"最终问题：{out['title']}",
+        f"现场依据：{out['finding']}",
+        f"处置：{out['action']}",
+    ]
+    if out.get("needs"):
+        lines.append(f"还需要：{out['needs']}")
+    lines.append("说明：这是按现场物理证据收敛的通用结论，不引用具体型号的原因表、阈值或案例；确认型号后再按型号级条目复核。")
+    lines.append("")
+    lines.append("安全提示：")
+    for s in tree.get("safety") or []:
+        lines.append(f"- {s}")
+    return "\n".join(lines)
+
+
+def choose_answer(node: dict, token: str) -> str | None:
+    """接受选项 key 或序号（1 起）。"""
+    t = token.strip()
+    opts = node["options"]
+    if t in opts:
+        return t
+    if t.isdigit():
+        i = int(t) - 1
+        keys = list(opts)
+        if 0 <= i < len(keys):
+            return keys[i]
+    return None
+
+
+def run_tree(tree: dict, answers: list[str] | None, interactive: bool) -> int:
+    node_id = str(tree["start"])
+    used: list[str] = []
+    idx = 0
+    while True:
+        node = tree["nodes"][node_id]
+        if answers is not None and idx < len(answers):
+            raw = answers[idx].strip()
+            idx += 1
+            if "=" in raw:
+                want_node, key = raw.split("=", 1)
+                if want_node.strip() != node_id:
+                    print(f"回答节点不匹配：当前在 {node_id}，收到 {raw}", file=sys.stderr)
+                    return 2
+            else:
+                key = raw
+            chosen = choose_answer(node, key)
+            if chosen is None:
+                print(f"无效回答 {raw!r}；节点 {node_id} 可选项：{list(node['options'])}", file=sys.stderr)
+                return 2
+            used.append(f"{node_id}={chosen}")
+        elif answers is not None:
+            print(f"回答未走完，当前节点：{node_id}")
+            print(f"问题：{node['ask']}")
+            print_options(tree, node_id)
+            return 3
+        elif interactive:
+            print(f"\n[{node_id}] {node['ask']}")
+            print_options(tree, node_id)
+            while True:
+                try:
+                    raw = input("请输入选项 key 或序号（q 退出）：").strip()
+                except EOFError:
+                    return 3
+                if raw.lower() in ("q", "quit", "exit"):
+                    return 3
+                chosen = choose_answer(node, raw)
+                if chosen is not None:
+                    break
+                print("没识别，请重新输入。")
+            used.append(f"{node_id}={chosen}")
+        else:
+            print(f"[{node_id}] {node['ask']}")
+            print_options(tree, node_id)
+            return 0
+
+        opt = node["options"][chosen]
+        if opt.get("result"):
+            rid = str(opt["result"])
+            if answers is not None and idx < len(answers):
+                print(f"已到终点，但还有多余回答：{answers[idx:]}", file=sys.stderr)
+                return 2
+            print(f"已走路径：{' → '.join(used)}")
+            print(render_outcome(tree, rid))
+            return 0
+        node_id = str(opt["next"])
+
+
+def print_type_list(catalog_types: dict[str, dict]) -> None:
+    by_cat: dict[str, list[dict]] = {}
+    for t in catalog_types.values():
+        by_cat.setdefault(t["category_name"], []).append(t)
+    for cname, items in by_cat.items():
+        print(f"\n{cname}（{len(items)}）")
+        for t in items:
+            print(f"  {t['id']:<30} {t['name']} [{t['status']}]")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="未知型号通用诊断决策树")
+    parser.add_argument("text", nargs="?", help="现场描述（不带 --type 时用于推断类型）")
+    parser.add_argument("--type", dest="type_id", help="catalog 子类 id")
+    parser.add_argument("--answers", help="逗号分隔的选项 key/序号，如 yes,no,yes 或 q1=yes,q2=no")
+    parser.add_argument("--interactive", action="store_true", help="交互式逐问")
+    parser.add_argument("--list", action="store_true", help="列出全部类型")
+    parser.add_argument("--check", action="store_true", help="校验全部决策树与 21 类型覆盖")
+    parser.add_argument("--check-type", help="只校验一个类型的决策树")
+    args = parser.parse_args(argv)
+
+    catalog_types = load_catalog_types()
+
+    if args.list:
+        print_type_list(catalog_types)
+        return 0
+
+    if args.check:
+        errs, loaded = check_all(catalog_types)
+        if errs:
+            print("[FAIL] 未知型号决策树校验")
+            for e in errs:
+                print(f"  - {e}")
+            return 1
+        print(f"[ OK ] 未知型号决策树：{len(loaded)}/{len(catalog_types)} 类型全覆盖，结构/可达性/无环/无品牌名校验通过")
+        return 0
+
+    if args.check_type:
+        tid = args.check_type
+        if tid not in catalog_types:
+            print(f"[FAIL] 类型 {tid!r} 不在 catalog.yaml", file=sys.stderr)
+            return 2
+        p = TREES_DIR / f"{tid}.yaml"
+        if not p.exists():
+            print(f"[FAIL] 缺少决策树 references/unknown-trees/{tid}.yaml", file=sys.stderr)
+            return 1
+        try:
+            tree = load_tree(p)
+        except Exception as e:  # noqa: BLE001
+            print(f"[FAIL] YAML 解析失败: {e}", file=sys.stderr)
+            return 1
+        errs = validate_tree(tree, p, catalog_types)
+        if errs:
+            print(f"[FAIL] {tid}")
+            for e in errs:
+                print(f"  - {e}")
+            return 1
+        print(f"[ OK ] {tid}：{len(tree['nodes'])} 个问题节点 / {len(tree['outcomes'])} 个终点，结构校验通过")
+        return 0
+
+    tid = args.type_id
+    if not tid and args.text:
+        tid, how = infer_type(args.text, catalog_types)
+        if tid in GENERIC_CHOICES:
+            title, choices = GENERIC_CHOICES[tid]
+            print(f"需要先细分类型：{title}")
+            for cid, cname in choices:
+                print(f"  - {cid}：{cname}")
+            print("请用 --type 指定具体类型后重新诊断。")
+            return 2
+        if not tid:
+            print(f"没识别出设备类型（{how}）；请用 --list 查看类型并用 --type 指定。", file=sys.stderr)
+            return 2
+        print(f"设备类型推断：{catalog_types.get(tid, {}).get('name', tid)}（{how}）")
+
+    if not tid:
+        parser.print_help()
+        return 2
+    if tid not in catalog_types:
+        print(f"类型 {tid!r} 不在 catalog.yaml；用 --list 查看。", file=sys.stderr)
+        return 2
+    p = TREES_DIR / f"{tid}.yaml"
+    if not p.exists():
+        print(f"类型 {tid} 的决策树还没建：references/unknown-trees/{tid}.yaml", file=sys.stderr)
+        return 1
+    try:
+        tree = load_tree(p)
+    except Exception as e:  # noqa: BLE001
+        print(f"决策树解析失败: {e}", file=sys.stderr)
+        return 1
+    errs = validate_tree(tree, p, catalog_types)
+    if errs:
+        print(f"[FAIL] {p.name}")
+        for e in errs:
+            print(f"  - {e}")
+        return 1
+
+    answers = None
+    if args.answers is not None:
+        answers = [x.strip() for x in args.answers.split(",") if x.strip()]
+    return run_tree(tree, answers, args.interactive)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

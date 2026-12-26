@@ -1,6 +1,6 @@
 ---
 name: wwtp-equipment-fault
-description: 污水厂设备本体故障排故（逐句追问式）。当用户描述潜水排污泵（当前收录 Sulzer J / JS / J LS 系列、Sulzer ABS XFP PE1–PE3 系列、EBARA DKEU / DKEXU 系列、南方泵业 WQ / WQF / WQ(JY) / WQ-QG 系列、上海连成 WQ(II) 系列、DESMI XP 系列、格兰富 SL1 / SLV 系列、格兰富 SE / SL 9–30 kW 系列、KSB Amarex N 系列、KSB Amarex KRT 系列、Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3312 / 3315 / 3356 / 3400 / 3531 系列）、切割型潜水排污泵（Xylem Flygt 3153 系列、KSB Amarex N S 32-160 系列、上海连成 WQX 系列、Wilo-Rexa PRO-S04 系列）出现不转、启动即停、热保护跳闸、出水量少、运转不出水、扬程偏低、吐出压力波动大、轴承发热、噪音振动、功耗大、电流过大、水泵堵塞、油室乳化/油位低、定子烧坏等现场现象，或描述回转式格栅清污机（南京兰江泵业）过载停机、链条跑偏、卸渣不净、运行异响振动，或描述罗茨鼓风机（山东华东风机 HDSR 系列、百事德 BKW 型、章丘锦工 JGR 系列、山东章丘丰源 FSR 系列）不转、异常声或振动、撞击声、过热、风量不足、漏油、电机超载电流过大、安全阀失灵、排气压力突然上升、电机不转、电机反转、电机过热、电机转速过低等，需要一步步追问定位原因时使用。按 references/faults/*.yaml 里写死的 triage 追问树作答，每条原因带厂商资料原文出处，安全条款引用 CJJ 60-2011 原文。不用于出水水质超标、污泥膨胀等工艺异常诊断，也不覆盖尚未收录的型号与设备。用户未说明品牌/系列/型号时，先按设备类别做安全通用现场初筛并索取铭牌/照片，不把“请提供型号”作为停止回答的理由；拿到型号后再进入对应系列追问树。
+description: 污水厂设备本体故障排故（逐句追问式）。当用户描述潜水排污泵（当前收录 Sulzer J / JS / J LS 系列、Sulzer ABS XFP PE1–PE3 系列、EBARA DKEU / DKEXU 系列、南方泵业 WQ / WQF / WQ(JY) / WQ-QG 系列、上海连成 WQ(II) 系列、DESMI XP 系列、格兰富 SL1 / SLV 系列、格兰富 SE / SL 9–30 kW 系列、KSB Amarex N 系列、KSB Amarex KRT 系列、Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3312 / 3315 / 3356 / 3400 / 3531 系列）、切割型潜水排污泵（Xylem Flygt 3153 系列、KSB Amarex N S 32-160 系列、上海连成 WQX 系列、Wilo-Rexa PRO-S04 系列）出现不转、启动即停、热保护跳闸、出水量少、运转不出水、扬程偏低、吐出压力波动大、轴承发热、噪音振动、功耗大、电流过大、水泵堵塞、油室乳化/油位低、定子烧坏等现场现象，或描述回转式格栅清污机（南京兰江泵业）过载停机、链条跑偏、卸渣不净、运行异响振动，或描述罗茨鼓风机（山东华东风机 HDSR 系列、百事德 BKW 型、章丘锦工 JGR 系列、山东章丘丰源 FSR 系列）不转、异常声或振动、撞击声、过热、风量不足、漏油、电机超载电流过大、安全阀失灵、排气压力突然上升、电机不转、电机反转、电机过热、电机转速过低等，需要一步步追问定位原因时使用。按 references/faults/*.yaml 里写死的 triage 追问树作答，每条原因带厂商资料原文出处，安全条款引用 CJJ 60-2011 原文。不用于出水水质超标、污泥膨胀等工艺异常诊断，也不覆盖尚未收录的型号与设备。用户未说明品牌/系列/型号时，先用通用现场初筛 + `references/unknown-trees/` 21 张未知型号通用诊断树（`scripts/unknown_diagnose.py`）逐问收敛到“已确认 / 高度怀疑 / 待拆检 / 安全停机”，并继续索取铭牌/照片，不把“请提供型号”作为停止回答的理由；通用树不引用任何具体型号的 cause、阈值或案例，拿到型号后再进入对应系列追问树。
 ---
 
 # 污水厂设备故障排故（v2：追问树版）
@@ -54,18 +54,18 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
 - 排故知识 = `references/manuals/sulzer-j-series.md`、`references/manuals/desmi-xp.md`、`references/manuals/grundfos-sl1-slv.md`、`references/manuals/grundfos-se-sl.md`、`references/manuals/ksb-amarex-n.md`、`references/manuals/ksb-amarex-krt.md`、`references/manuals/ksb-amarex-ns.md`、`references/manuals/flygt-3102.md`、`references/manuals/flygt-3127.md`、`references/manuals/flygt-3085.md`、`references/manuals/flygt-3171.md`、`references/manuals/flygt-3202.md`、`references/manuals/flygt-3301.md`、`references/manuals/flygt-3312.md`、`references/manuals/flygt-3315.md`、`references/manuals/flygt-3356.md`、`references/manuals/flygt-3400.md`、`references/manuals/flygt-3531.md`、`references/manuals/flygt-3231.md`、`references/manuals/flygt-3306.md`、`references/manuals/abs-xfp-pe1-pe3.md`、`references/manuals/ebara-dkeu-dkexu.md`、`references/manuals/cnp-wq.md`、`references/manuals/liancheng-wq2.md`、`references/manuals/wilo-rexa-pro-s04.md`、`references/manuals/wilo-rexa-pro-s03.md`、`references/manuals/ebara-dlwc.md`、`references/manuals/flygt-3153.md`、`references/manuals/flygt-3069.md`、`references/manuals/huadong-hdsr.md`、`references/manuals/baishide-bkw.md`、`references/manuals/jingong-jgr.md`、`references/manuals/fengyuan-fsr.md`、`references/manuals/liancheng-wqx.md`、`references/manuals/lanjiang-rotary-screen.md`（厂商资料逐字摘录，含故障排除表、阈值等；十五份 flygt 为 3102/3127/3085/3069/3202 英文、3171/3301/3315 西班牙文、3312/3356/3400/3531/3231/3306 俄文、3153 德文原文 + 项目中文翻译，ABS XFP PE1–PE3、EBARA DKEU/DKEXU 为英文原文 + 项目中文翻译，百事德 BKW、丰源 FSR 为第三方网站托管的厂家 PDF 全文摘录，兰江为厂商技术文章，文中已如实标注）；
 - 维修案例 = `references/cases/`（76 篇公开期刊/案例库/水务企业/厂商维修/维修企业案例摘录，L2 旁证；水泵 46、罗茨风机 24、格栅 6；已引用 54 篇；跨品牌/跨机型的在 `note` 里写明；厂商服务案例、维修企业宣传页/经验复盘、预防性维保新闻、论坛 UGC 均已按来源性质标注；其中 `xi-feng-hang-2026`、`xauat-grb125-2024`、`zxhn-bk5006-2026`、`bo-tuo-bang-bk5006-2020`、`cqswjt-wulong-np3171-2025`、`xylem-northumbrian-n3202`、`xylem-bromstensstaden-3301`、`santacruz-puerto-deseado-3301-2025`、`xylem-onondaga-n3312-2018`、`xylem-columbia-n3312-2021`、`xylem-rome-vatican-3315-2024`、`rde-3400-835-2024`、`rde-mineralnye-vody-3400-2023`、`rde-stavropol-3400-monitoring`、`xylem-scottish-water-3400-2025`、`rde-gatchina-3531-865-overhaul-2024`、`rde-3531-835-overhaul-2024`、`rde-veshnyaki-vladychino-nz3531-project`、`xylem-los-angeles-3531-bypass-2020`、`xylem-columbus-oars-np3306-715-2017`、`sulzer-kaimai-xfp100e-2013`、`sulzer-winslow-xfp100g-xfp150e-2014`（`santacruz-caleta-olivia-3315-2025` 为供水渗透水厂 3315 定子绝缘下降型号级旁证，挂 3315 trip c5；`rde-korolev-3400-805-2021` 为服务商自述 3400/805 空化磨损型号级旁证，挂 3400 low-flow c6） 为写明具体型号的 WWTP 公开采购/维修/论坛/厂商项目案例边界记录，未挂到原因下）；
 - 安全门 = `references/standards/cjj60-excerpts.txt`（CJJ 60-2011 条文，只管“必须立即停机”“严禁牵提电缆”这类红线）；
-- 未知型号通用初筛 = `references/unknown-model.md` + `scripts/unknown_model.py`（覆盖目录 8 大类 / 21 类型，只给现场可观察检查项和安全提示，不给型号级原因/阈值；planned 类型明确“目录已建、条目未收录”；确认型号后仍回到对应系列 `lookup.py` + `triage.py`）；
+- 未知型号通用初筛与诊断 = `references/unknown-model.md` + `scripts/unknown_model.py`（第一轮静态通用初筛，覆盖目录 8 大类 / 21 类型）+ `references/unknown-trees/*.yaml` + `scripts/unknown_diagnose.py`（21 类型通用物理因果决策树，逐问收敛到“已确认 / 高度怀疑 / 待拆检 / 安全停机”四类终点；只依据现场可观察证据，不给型号级原因/阈值/案例；planned 类型明确“目录已建、条目未收录”；确认型号后仍回到对应系列 `lookup.py` + `triage.py`）；
 - 条目 = `references/faults/pump-sulzer-j-*.yaml`、`references/faults/pump-desmi-xp-*.yaml`、`references/faults/pump-grundfos-sl-*.yaml`、`references/faults/pump-grundfos-se-sl-*.yaml`、`references/faults/pump-ksb-amarex-*.yaml`、`references/faults/pump-ksb-amarex-krt-*.yaml`、`references/faults/pump-ksb-amarex-ns-*.yaml`、`references/faults/pump-flygt-3102-*.yaml`、`references/faults/pump-flygt-3127-*.yaml`、`references/faults/pump-flygt-3085-*.yaml`、`references/faults/pump-flygt-3171-*.yaml`、`references/faults/pump-flygt-3202-*.yaml`、`references/faults/pump-flygt-3301-*.yaml`、`references/faults/pump-flygt-3312-*.yaml`、`references/faults/pump-flygt-3315-*.yaml`、`references/faults/pump-flygt-3356-*.yaml`、`references/faults/pump-flygt-3400-*.yaml`、`references/faults/pump-flygt-3531-*.yaml`、`references/faults/pump-flygt-3231-*.yaml`、`references/faults/pump-flygt-3306-*.yaml`、`references/faults/pump-abs-xfp-pe1-pe3-*.yaml`、`references/faults/pump-ebara-dkeu-dkexu-*.yaml`、`references/faults/pump-cnp-wq-*.yaml`、`references/faults/pump-liancheng-wq2-*.yaml`、`references/faults/pump-wilo-rexa-pro-s04-*.yaml`、`references/faults/pump-flygt-3153-*.yaml`、`references/faults/pump-flygt-3069-*.yaml`、`references/faults/pump-liancheng-wqx-*.yaml`、`references/faults/screen-lanjiang-*.yaml`、`references/faults/blower-hdsr-*.yaml`、`references/faults/blower-bkw-*.yaml`、`references/faults/blower-jingong-*.yaml`、`references/faults/blower-fengyuan-*.yaml`，里面有写死的追问树 `triage`。
 
 ## 工作流程（严格按顺序）
 
 0. **先定位设备（不知道是什么也走这一步）**：跑 `python scripts/resolve.py "<用户原话>"`。
    - 返回“系列”（如 Sulzer J）→ 进入第 1 步核对型号；
-   - 返回“子类”（如 潜水排污泵）且用户没有给品牌/系列/型号 → 先走“未知型号模式”：读 `references/unknown-model.md`，必要时运行 `python scripts/unknown_model.py "<用户原话>"`，输出 2–3 项现场可观察检查 + 安全提示，并索取铭牌/照片；**不要只回“请提供型号”就停住**；拿到型号后再进入第 1/2 步；
+   - 返回“子类”（如 潜水排污泵）且用户没有给品牌/系列/型号 → 先走“未知型号模式”：读 `references/unknown-model.md`，必要时运行 `python scripts/unknown_model.py "<用户原话>"` 做第一轮通用初筛；再运行 `python scripts/unknown_diagnose.py "<用户原话>"`（或 `--type <catalog 子类 id>`）沿 `references/unknown-trees/<id>.yaml` 逐问，用现场可观察证据收敛到“已确认 / 高度怀疑 / 待拆检 / 安全停机”之一，同时索取铭牌/照片；**不要只回“请提供型号”就停住**；拿到型号后再进入第 1/2 步；
    - 返回“大类”或“没认出设备” → **不要猜**，只问现场两个问题：装在厂里哪个位置？长什么样、干什么用？（把返回里的常见位置/特征念给用户选），拿到回答再跑一次 resolve；
    - 返回“目录已建、条目未收录”（planned）→ 直接说这类设备还没收录条目，不套用其他品牌/设备的条目。
    也可以用 `python scripts/catalog.py list` 看全库目录。
-1. **再认设备型号**。若用户已说品牌/系列/型号，按下面清单核对；若没说品牌/型号，先走第 0 步“未知型号模式”，给 2–3 项现场可观察检查和安全提示，同时索取铭牌/照片，**不能只追问型号卡住对话**。已给型号时核对清单：是 Sulzer J / JS / J LS 系列，Sulzer ABS XFP PE1–PE3 系列，EBARA DKEU / DKEXU 系列，南方泵业 WQ / WQF / WQ(JY) / WQ-QG 系列（WQ-QG 为切割型，暂并入本系列），上海连成 WQ(II) 系列（非切割型，与切割型 WQX 不同），Wilo-Rexa PRO-S04 系列（切割型，仅 S04），DESMI XP 系列，格兰富 SL1 / SLV 系列（1.1–11 kW），格兰富 SE / SL 9–30 kW 系列（50/60 Hz、DIN、Generation A，SE 带冷却套管/SL 不带），KSB Amarex N 系列（无 ATEX，DN 50–100），KSB Amarex KRT 系列（DN 40–300，50 Hz；含 S 型切割叶轮选项但非全系切割，按普通潜污泵），Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3306 / 3312 / 3315 / 3356 / 3400 / 3531 系列，Xylem Flygt 3153 系列（切割型），KSB Amarex N S 32-160 系列（切割型，无 ATEX，32-160），上海连成 WQX 系列（切割型潜水排污泵），南京兰江泵业的回转式格栅清污机，山东华东风机 HDSR 系列罗茨鼓风机（HDSR-50 至 HDSR-300），百事德 BKW 型罗茨鼓风机，章丘锦工 JGR 系列罗茨鼓风机，还是山东章丘丰源 FSR 系列罗茨鼓风机？对不上就直接答“这个型号还没收录”；不是对应系列也不能套它们的条目。其他未单列的 Flygt N 系列型号只在目录里占位（planned），KSB 只收无 ATEX 的 Amarex N、Amarex N S 32-160 切割型与 Amarex KRT，罗茨鼓风机已收 HDSR、BKW、锦工 JGR、丰源 FSR，遇到这些之外的系列（如 KSB 其他 Amarex 规格/防爆型、KRT 其他版本/60 Hz、百事德 BK）直接答未收录。
+1. **再认设备型号**。若用户已说品牌/系列/型号，按下面清单核对；若没说品牌/型号，先走第 0 步“未知型号模式”：先给通用现场初筛，再用 `unknown_diagnose.py` 通用诊断树逐问收敛到四类终点之一，并索取铭牌/照片，**不能只追问型号卡住对话**。已给型号时核对清单：是 Sulzer J / JS / J LS 系列，Sulzer ABS XFP PE1–PE3 系列，EBARA DKEU / DKEXU 系列，南方泵业 WQ / WQF / WQ(JY) / WQ-QG 系列（WQ-QG 为切割型，暂并入本系列），上海连成 WQ(II) 系列（非切割型，与切割型 WQX 不同），Wilo-Rexa PRO-S04 系列（切割型，仅 S04），DESMI XP 系列，格兰富 SL1 / SLV 系列（1.1–11 kW），格兰富 SE / SL 9–30 kW 系列（50/60 Hz、DIN、Generation A，SE 带冷却套管/SL 不带），KSB Amarex N 系列（无 ATEX，DN 50–100），KSB Amarex KRT 系列（DN 40–300，50 Hz；含 S 型切割叶轮选项但非全系切割，按普通潜污泵），Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3306 / 3312 / 3315 / 3356 / 3400 / 3531 系列，Xylem Flygt 3153 系列（切割型），KSB Amarex N S 32-160 系列（切割型，无 ATEX，32-160），上海连成 WQX 系列（切割型潜水排污泵），南京兰江泵业的回转式格栅清污机，山东华东风机 HDSR 系列罗茨鼓风机（HDSR-50 至 HDSR-300），百事德 BKW 型罗茨鼓风机，章丘锦工 JGR 系列罗茨鼓风机，还是山东章丘丰源 FSR 系列罗茨鼓风机？对不上就直接答“这个型号还没收录”；不是对应系列也不能套它们的条目。其他未单列的 Flygt N 系列型号只在目录里占位（planned），KSB 只收无 ATEX 的 Amarex N、Amarex N S 32-160 切割型与 Amarex KRT，罗茨鼓风机已收 HDSR、BKW、锦工 JGR、丰源 FSR，遇到这些之外的系列（如 KSB 其他 Amarex 规格/防爆型、KRT 其他版本/60 Hz、百事德 BK）直接答未收录。
 2. **查库**：运行 `python scripts/lookup.py "<用户原话>"`。脚本会先按提到的品牌/型号锁定系列，只在该系列条目里检索；没提型号时若命中多个系列会返回歧义让你追问。脚本说 `need_more_info / out_of_scope` 就按提示继续追问（最多 3 个问题），或者答未收录。
 3. **按追问树走：一次只问一个问题**。读命中条目 yaml 的 `triage`，从第一问 `id` 开始，把 `ask` 念出来，把 `options` 列给用户选。按用户回答对到对应 `key`，看它落到哪一种：
    - `then` → 进入下一个节点，继续问；
@@ -75,9 +75,29 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
    可以用 `python scripts/triage.py <id> --answers "q1=a,q2=c"` 复核自己有没有走错。
 4. **输出**（只许用 conclude 里的 cause 和它自己的字段，不许自己加原因）。
 
+## 未知型号通用诊断树（21 类型，v3 决定性排故）
+
+不知道品牌/系列/型号时，不要停在“请提供型号”。在 `unknown_model.py` 静态初筛之后，用 `scripts/unknown_diagnose.py` 沿 `references/unknown-trees/<类型 id>.yaml` **一次只问一个问题**，靠现场肉眼/耳朵可观察的证据排除：
+
+- **覆盖**：目录全部 8 大类 / 21 类型，每类一张独立 YAML（按 `catalog.yaml` 子类 id 命名）：`submersible-sewage-pump`、`submersible-cutting-pump`、`screw-pump`、`dosing-pump`、`bar-screen`、`drum-screen`、`roots-blower`、`centrifugal-blower`、`surface-aerator`、`scraper`、`suction-dredger`、`belt-filter`、`plate-filter`、`decanter`、`screw-press`、`submersible-mixer`、`mixer`、`screw-conveyor`、`belt-conveyor`、`gate-valve`、`penstock`。active 与 planned 类型都可走通用树；planned 仍然明确“目录已建、条目未收录”，不走型号级条目。
+- **排查顺序**：现象分流 → 外部条件（阀门/液位/过滤/管路/加药/进料）→ 本体（堵塞/缠绕/磨损/密封/轴承/卡阻）→ 电气/保护/控制 → 待拆检；不先入为主认定“叶轮磨损”“电机烧了”这种本体结论。
+- **四类终点**：
+  - `confirmed` 已确认：现场已看到/测到直接证据（如入口被塑料袋堵、出口阀没开、过载保护动作）；
+  - `suspected` 高度怀疑：现场特征指向某类原因，但还缺拆检/测量确认；
+  - `teardown` 待拆检/待试验：外部条件都排除了，需要拆检、试运或专项测量；
+  - `safety` 安全停机：出现漏电、冒烟、异常声响/振动、大量漏水等红线，先停机断电撤人，不继续排故追问。
+- **边界**：通用树只给“常见、有现场可观察证据”的结论；涉及具体阈值、间隙、绝缘电阻值、轴承型号、PLC 参数等，未知型号不写数值，统一标“需查型号手册 / 需铭牌 / 需拆检”；不得引用 `references/faults/*.yaml` 的 cause_key、quote、阈值或 `references/cases/` 的案例当结论。
+- **命令**：
+  - `python scripts/unknown_diagnose.py --list` 列出 21 类型与目录状态；
+  - `python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水"` 自动推断类型后逐问（交互式可加 `--interactive`；脚本化可用 `--answers "low_flow,running,open_low_pressure,enough,blocked"`）；
+  - 类型推断不出来时用 `--type <id>`；泛称“脱水机/输送机/阀门”会提示先细分类型；
+  - `python scripts/unknown_diagnose.py --check` 校验 21/21 全覆盖、结构/可达性/无环/无品牌名；施工中可 `--check-type <id>`；
+  - 输出说明：`scripts/unknown_diagnose.py` 的 4 级判定与 `references/unknown-trees/*.yaml` 对应。
+- **和型号级的关系**：通用树收敛后，如果拿到铭牌/型号，仍回到 `lookup.py` + `triage.py` 用型号级条目复核；通用结论不是型号级结论，不能替代厂家故障表。
+
 ## 输出模板
 
-> 未知型号时改用 `references/unknown-model.md` 第 2 节的通用初筛格式：只输出设备大类、已知现象、2–3 项可观察检查 + 安全提示 + 索取铭牌/照片，不套用下面的型号结论模板。
+> 未知型号时改用 `scripts/unknown_diagnose.py` 的通用诊断输出：设备类型（未确认品牌/系列/型号）、判定（已确认/高度怀疑/待拆检/待试验/安全停机）、最终问题、现场依据、处置、还需要、安全提示与通用结论声明；不套用下面的型号结论模板，也不引用型号级出处/阈值/案例。
 
 ```
 判断：<型号> — <可能原因>（按 prior 排：high 在前）
@@ -92,7 +112,7 @@ description: 污水厂设备本体故障排故（逐句追问式）。当用户�
 ## 硬规则
 
 - 追问树走完 `conclude` 之前**不下结论**；用户答不上来就停在那一步，给选项让他去现场看。
-- 未知型号时先给 `references/unknown-model.md` 的通用现场初筛 + 安全提示 + 索取铭牌/照片，**不得只回“请提供型号”**；也不得引用任何具体系列的 cause/quote/阈值/案例当结论；用户说不知道电流/没拆过时，换成肉眼或耳朵能观察的项。
+- 未知型号时先做 `references/unknown-model.md` 的通用现场初筛 + 安全提示 + 索取铭牌/照片，再沿 `unknown_diagnose.py` / `references/unknown-trees/*.yaml` 通用树逐问，靠现场可观察证据收敛到“已确认 / 高度怀疑 / 待拆检 / 安全停机”之一并说明还需要什么；**不得只回“请提供型号”**；不得引用任何具体系列的 cause/quote/阈值/案例当结论；具体间隙、阈值、绝缘电阻值、轴承型号、PLC 参数等未知型号不能确认的，标“需查型号手册/铭牌/拆检”，不编造；用户说不知道电流/没拆过时，换成肉眼或耳朵能观察的项。
 - 不知道设备是什么时也不许猜；没有目录依据就按 resolve 的提示问位置/外观。
 - 用户一次说了好几个设备或好几个现象（如“格栅卡了，泵也不转”）：resolve.py 会拆句列出多个候选，**不合并、不自动挑**；一次只查一个，先问用户先查哪个（影响进水/溢流 > 设备损坏风险 > 噪音）。同一设备说了多个现象时也一次只取一个现象条目。
 - 提到漏电、有人触电、冒烟、焦糊味、水淹等情况，先按安全红线停机断电，不做设备识别或排故追问。

@@ -1,0 +1,222 @@
+schema_version: 1
+id: drum-screen
+name: 转鼓格栅（转鼓式细格栅）
+category: screening
+catalog_status: planned
+safety:
+  - 停机断电挂牌后检查转鼓和内部螺旋，严禁把手伸入转鼓/格栅缝隙或螺旋输送段。
+  - 清理堵料用长柄工具；进入格栅渠/转鼓内部按有限空间规程，冲洗水作业防滑倒。
+  - 过载保护、限位和电机由设备人员/电工处理，禁止短接保护强启。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      clog:
+        text: 转鼓过水差、格栅前后水位差大或栅缝堵塞
+        next: q_drum_clog
+      spray:
+        text: 冲洗水压力低、喷头堵塞或冲洗不净
+        next: q_spray
+      overload:
+        text: 转鼓过载、卡阻、跳停或启动即跳
+        next: q_overload
+      noise:
+        text: 运行异响、金属摩擦或振动
+        next: q_noise
+      no_run:
+        text: 转鼓完全不转、没反应
+        next: q_power
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_drum_clog:
+    ask: 停机断电挂牌后检查转鼓滤网/栅缝：是否被纤维、布条、塑料袋或油脂泥堵塞？
+    options:
+      clogged:
+        text: 滤网/栅缝明显被纤维、杂物或油脂堵住
+        result: o_drum_clog
+      clear:
+        text: 滤网/栅缝看起来通畅
+        next: q_spray
+      cannot_see:
+        text: 看不到或看不清
+        next: q_spray
+  q_spray:
+    ask: 检查冲洗水：供水阀是否打开、冲洗泵有无压力、过滤器/喷头是否堵塞或喷淋角度偏了？
+    options:
+      spray_fault:
+        text: 冲洗水阀没开、压力低、喷头堵或喷不到转鼓
+        result: o_spray_fault
+      spray_ok:
+        text: 冲洗水压正常、喷头通畅且喷淋覆盖转鼓
+        next: q_rotation
+      unknown:
+        text: 不确定
+        next: q_rotation
+  q_rotation:
+    ask: 看转鼓在不在转、转速是否明显偏慢或打滑？
+    options:
+      not_turning:
+        text: 转鼓不转或转速明显慢
+        next: q_power
+      turning:
+        text: 转鼓在转、转速看着正常
+        next: q_internal
+      unknown:
+        text: 看不到转鼓或不确定
+        next: q_internal
+  q_internal:
+    ask: 检查内部螺旋输送/排渣口：是否被栅渣堵住，导致排渣不畅、转鼓过水差？
+    options:
+      internal_block:
+        text: 内部螺旋或排渣口被栅渣堵住
+        result: o_internal_block
+      clear:
+        text: 内部螺旋和排渣口通畅
+        result: o_clog_teardown
+      unknown:
+        text: 看不到
+        result: o_clog_teardown
+  q_overload:
+    ask: 停机断电挂牌后，用工具/观察检查转鼓和内部螺旋：有没有纤维、硬物卡住转鼓/螺旋，或排渣口堵死？
+    options:
+      jam:
+        text: 看到杂物/纤维卡住转鼓、螺旋或排渣口堵死
+        result: o_rotor_jam
+      no_jam:
+        text: 转鼓和螺旋没有明显卡物
+        next: q_drive
+      unknown:
+        text: 看不清
+        next: q_drive
+  q_drive:
+    ask: 检查减速机/轴承/电机：是否漏油、轴承卡滞、电机过热，或过载保护整定过小？
+    options:
+      drive_fault:
+        text: 减速机漏油/卡滞、轴承异常或电机明显发热/保护整定过小
+        result: o_drive_fault
+      normal:
+        text: 减速机、轴承和电机外观/手感无异常
+        result: o_overload_teardown
+      unknown:
+        text: 不确定
+        result: o_overload_teardown
+  q_noise:
+    ask: 声音更像哪一种？
+    options:
+      scrape:
+        text: 转鼓/螺旋处金属刮擦、撞击或某位置卡一下
+        next: q_overload
+      bearing:
+        text: 减速机/轴承处持续摩擦或振动
+        next: q_drive
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_power:
+    ask: 控制柜有没有电？过载保护/急停/限位是否动作？接触器是否吸合？
+    options:
+      power_fault:
+        text: 没电、保护/急停/限位动作或接触器不吸合
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作，但转鼓不转
+        next: q_mech_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_mech_free
+  q_mech_free:
+    ask: 停机断电挂牌后盘动/检查传动：转鼓或内部螺旋是否卡死、有无杂物卡阻？能盘动吗？
+    options:
+      debris:
+        text: 杂物卡住转鼓/螺旋，清理后能盘动
+        result: o_rotor_jam
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_seized
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断栅缝堵塞、冲洗不足还是传动问题。
+    action: 先安全观察转鼓前后水位差、栅缝是否堵、冲洗水压、转鼓是否转动。
+    needs: 至少补充“是否堵塞/水位差、冲洗水压、转鼓是否在转、有无报警”。
+  o_drum_clog:
+    level: confirmed
+    title: 转鼓滤网/栅缝被纤维或杂物堵塞
+    finding: 停机断电后看到纤维、布条、塑料袋或油脂泥堵住滤网/栅缝。
+    action: 用工具清理转鼓滤网/栅缝，检查上游来渣是否异常；必要时调整冲洗程序。
+    needs: 清理后观察过水是否恢复，必要时测前后水位差。
+  o_spray_fault:
+    level: confirmed
+    title: 冲洗水阀未开、压力低或喷头堵塞
+    finding: 现场看到冲洗水阀关闭、压力低、喷头堵或喷淋没覆盖转鼓。
+    action: 打开冲洗水阀，清理喷头/过滤器，检查冲洗泵和管路压力。
+    needs: 恢复冲洗后观察转鼓是否不再粘渣。
+  o_internal_block:
+    level: confirmed
+    title: 内部螺旋或排渣口被栅渣堵塞
+    finding: 检查看到内部螺旋或排渣口被栅渣堵住，排渣不畅。
+    action: 停机断电后清理内部螺旋和排渣口，检查下游排渣通道。
+    needs: 清理后点动确认排渣顺畅。
+  o_clog_teardown:
+    level: teardown
+    title: 堵塞原因未确认，需复查栅缝/内部螺旋
+    finding: 滤网外观、冲洗水和内部螺旋未见明显异常，但过水仍差。
+    action: 检查栅缝实际堵塞、转鼓内部积渣、排渣口和上游来渣量。
+    needs: 前后水位差记录、转鼓内部照片或拆检结果。
+  o_rotor_jam:
+    level: confirmed
+    title: 转鼓/内部螺旋被杂物卡住
+    finding: 看到纤维、硬物或排渣口堵料卡住转鼓/螺旋，清理后能盘动。
+    action: 用工具清理转鼓/螺旋和排渣口；检查上游大块杂物拦截。
+    needs: 清理后点动确认转向、电流和排渣正常。
+  o_drive_fault:
+    level: suspected
+    title: 减速机/轴承/电机故障或过载整定不当
+    finding: 减速机漏油/卡滞、轴承异常、电机过热或过载保护整定过小。
+    action: 检查减速机油位油质、轴承和电机；由电工核对过载保护整定。
+    needs: 减速机/轴承拆检或电工测量确认。
+  o_overload_teardown:
+    level: teardown
+    title: 外部未发现卡阻，需复查传动与保护整定
+    finding: 转鼓、螺旋、减速机和电机外观正常，但运行仍过载。
+    action: 复查过载保护整定、运行电流、减速机内部和转鼓实际阻力。
+    needs: 运行电流、保护整定值和减速机拆检记录。
+  o_mech_seized:
+    level: suspected
+    title: 转鼓/螺旋传动机械卡死
+    finding: 清理杂物后仍盘不动，机械卡阻。
+    action: 停机断电挂牌后拆检转鼓轴承、密封、螺旋和减速机；禁止强行启动。
+    needs: 拆检确认卡滞部位。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/限位控制异常
+    finding: 控制柜无电、保护/急停/限位动作或接触器不吸合。
+    action: 由合格电工检查电源、接触器、热保护和限位开关；不要短接保护强启。
+    needs: 电工测量与保护/限位状态记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、无保护动作、机械能盘动但电机不转。
+    action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或拆检传动
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相和电流，再停机拆检转鼓/螺旋/减速机。
+    needs: 电工测量记录或传动拆检结果。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需拆检
+    finding: 外部未发现明显卡物、减速机异常或轴承问题。
+    action: 检查转鼓轴承、螺旋摩擦、链轮/齿轮磨损和机架振动。
+    needs: 拆检与试运记录。

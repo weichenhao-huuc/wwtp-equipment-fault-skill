@@ -1,0 +1,303 @@
+schema_version: 1
+id: plate-filter
+name: 板框压滤机
+category: dewatering
+catalog_status: planned
+safety:
+  - 压紧/拉板动作区域有挤压风险，检查必须停机断电挂牌；严禁将手或工具伸入滤板之间。
+  - 液压系统检查前必须停机泄压，禁止带压拆卸油管、油缸或阀件；油液泄漏按防滑/防火要求处理。
+  - 卸泥平台湿滑，注意防滑防坠落；电气、变频器和保护复位由电工/设备人员处理。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      wet_cake:
+        text: 泥饼含水率高、不成饼、漏泥或滤液浑
+        next: q_dose
+      no_pressure:
+        text: 压不紧、液压站压力上不去或保不住压
+        next: q_hydraulic
+      plate_shift:
+        text: 滤板错位、拉板小车卡、不拉板或滤板不齐
+        next: q_plate_jam
+      no_run:
+        text: 整机不动、液压泵/拉板不动作或启动不了
+        next: q_power
+      leak:
+        text: 漏泥、滤液外溢、油管/油缸漏油
+        next: q_leak
+      noise:
+        text: 异响、液压冲击声、拉板撞击或振动
+        next: q_noise
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_dose:
+    ask: 先看加药/絮凝和进泥：加药泵是否在打药、药液是否够、加药管/混合器是否堵，进泥浓度/流量是否突变？
+    options:
+      dosing_fault:
+        text: 加药中断、药液不足、加药管堵或絮凝明显变差
+        result: o_dosing_fault
+      feed_fault:
+        text: 进泥浓度/流量突变、进泥管堵或进泥量明显过大
+        result: o_feed_fault
+      normal:
+        text: 加药和进泥看着正常
+        next: q_plate
+      unknown:
+        text: 不确定
+        next: q_plate
+  q_plate:
+    ask: 停机断电并卸压后检查滤板和滤布：滤布是否堵泥/破损、滤板是否破损/变形、进泥孔/滤液孔是否堵？
+    options:
+      cloth:
+        text: 滤布堵泥、结垢、破损或接缝开
+        result: o_cloth_fault
+      plate_broken:
+        text: 滤板破损、变形、密封面损坏或进泥孔堵
+        result: o_plate_damage
+      normal:
+        text: 滤板和滤布外观正常
+        next: q_press_pressure
+      unknown:
+        text: 不确定
+        next: q_press_pressure
+  q_press_pressure:
+    ask: 看压紧压力和保压：压紧压力是否不足、保压时掉压、油缸/阀件内漏或滤板压不紧密封面漏泥？
+    options:
+      pressure_fault:
+        text: 压紧压力不足、保压掉压或密封面漏泥
+        result: o_hydraulic_pressure
+      normal:
+        text: 压力正常、保压不掉压、密封面不漏
+        result: o_dewater_teardown
+      unknown:
+        text: 不确定
+        result: o_dewater_teardown
+  q_hydraulic:
+    ask: 检查液压站（先停机泄压）：油位是否低、油是否变质、油管/油缸是否漏油、溢流阀/换向阀是否卡滞？
+    options:
+      leak:
+        text: 油位低、油管/油缸/接头明显漏油
+        result: o_hydraulic_leak
+      valve:
+        text: 溢流阀/换向阀卡滞、压力调得过低或油泵异常
+        result: o_hydraulic_valve
+      normal:
+        text: 油位、油质、油管和阀件外观正常
+        result: o_pressure_teardown
+      unknown:
+        text: 不确定
+        result: o_pressure_teardown
+  q_plate_jam:
+    ask: 停机断电后检查滤板/拉板小车/轨道：是否有泥块卡住滤板、小车脱轨、链条卡物或滤板歪斜？
+    options:
+      jam:
+        text: 泥块/硬物卡住滤板或拉板小车，清理后能动作
+        result: o_plate_jam
+      stuck:
+        text: 清理后仍卡死或滤板变形卡住
+        result: o_plate_seized
+      normal:
+        text: 滤板、小车和轨道没有明显卡物
+        next: q_lap_drive
+      unknown:
+        text: 看不清
+        next: q_lap_drive
+  q_lap_drive:
+    ask: 检查拉板传动/限位：链条/钢丝绳/液压拉板是否松动、打滑、磨损，或限位开关位置不对？
+    options:
+      drive_fault:
+        text: 拉板链条/钢丝绳松动/磨损、打滑或限位不对
+        result: o_lap_drive_fault
+      normal:
+        text: 拉板传动和限位看着正常
+        result: o_plate_teardown
+      unknown:
+        text: 不确定
+        result: o_plate_teardown
+  q_power:
+    ask: 控制柜有没有电？过载/急停/限位是否动作？接触器或电机有无报警？
+    options:
+      power_fault:
+        text: 没电、保护/急停/限位动作或接触器不吸合
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作，但整机/液压泵/拉板不动作
+        next: q_mech_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_mech_free
+  q_mech_free:
+    ask: 停机断电挂牌并泄压后检查：液压泵、拉板传动、滤板是否卡死？能否安全盘动/检查？
+    options:
+      debris:
+        text: 泥块/硬物卡住滤板或拉板，清理后能动作
+        result: o_plate_jam
+      stuck:
+        text: 清理后仍卡死，机械/液压执行机构卡阻
+        result: o_plate_seized
+      free:
+        text: 能盘动/动作，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+  q_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      plate:
+        text: 滤板密封面/滤布处漏泥或滤液浑
+        result: o_seal_leak
+      pipe:
+        text: 进泥管、滤液管或接头漏泥/漏水
+        result: o_pipe_leak
+      oil:
+        text: 液压油管、油缸或接头漏油
+        result: o_hydraulic_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+  q_noise:
+    ask: 声音更像哪一种？
+    options:
+      hydraulic:
+        text: 液压泵/溢流阀/油缸处冲击、啸叫或压力波动
+        result: o_hydraulic_valve
+      lap:
+        text: 拉板链条/小车处撞击、卡顿或刮擦
+        next: q_plate_jam
+      plate:
+        text: 滤板/机架处异常撞击或振动
+        result: o_plate_teardown
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断加药、进泥、压紧、拉板还是泄漏问题。
+    action: 安全观察加药/絮凝、进泥、压紧压力、滤板/拉板动作和泄漏点。
+    needs: 至少补充“加药/进泥是否正常、压紧压力、拉板是否卡、哪里漏”。
+  o_dosing_fault:
+    level: confirmed
+    title: 加药中断、药液不足或絮凝变差
+    finding: 加药泵没在打药、药液不足、加药管堵或絮凝明显变差。
+    action: 恢复加药、清理加药管/混合器，按工艺调整药量并做烧杯试验。
+    needs: 恢复后观察絮体和泥饼。
+  o_feed_fault:
+    level: confirmed
+    title: 进泥浓度/流量突变、进泥管堵或进泥超负荷
+    finding: 现场看到进泥浓度/流量明显变化、进泥管堵或进泥量超设备能力。
+    action: 调整进泥流量/浓度、清理进泥管，检查上游浓缩池/储泥池。
+    needs: 调整后观察泥饼和滤液；负荷按设备资料确认。
+  o_cloth_fault:
+    level: confirmed
+    title: 滤布堵泥、结垢、破损或接缝开
+    finding: 现场看到滤布堵泥/结垢/破损/接缝开。
+    action: 停机后清洗或更换滤布，检查滤板表面是否划伤滤布。
+    needs: 清洗/更换后观察滤液和泥饼。
+  o_plate_damage:
+    level: confirmed
+    title: 滤板破损、变形、密封面损坏或进泥孔堵
+    finding: 现场看到滤板破损、变形、密封面损坏或进泥孔堵。
+    action: 停机断电泄压后更换损坏滤板，清理进泥孔和滤液孔。
+    needs: 更换后试压检查密封面是否漏泥。
+  o_hydraulic_pressure:
+    level: suspected
+    title: 压紧压力不足、保压掉压或密封面漏泥
+    finding: 压紧压力不足、保压掉压或滤板密封面漏泥。
+    action: 停机泄压后检查液压油位、油缸/阀件内漏和滤板密封面；按设备资料调整压力。
+    needs: 具体压力值/保压标准需查型号手册；必要时更换油缸密封。
+  o_dewater_teardown:
+    level: teardown
+    title: 泥饼含水率高原因未确认，需复查滤布/进泥/压力
+    finding: 加药、进泥、滤板和压紧压力外观未见明显异常，但泥饼仍湿。
+    action: 复核进泥负荷、药量/絮凝、滤布透气性、压紧压力和过滤时间。
+    needs: 进泥/药量/压力/时间记录和滤布检查。
+  o_hydraulic_leak:
+    level: confirmed
+    title: 液压油位低或油管/油缸/接头漏油
+    finding: 现场看到油位低、油管/油缸/接头明显漏油。
+    action: 停机泄压后更换油封/油管/接头，补油到规定范围并排查漏点。
+    needs: 修复后检查保压是否正常；禁止带压拆油管。
+  o_hydraulic_valve:
+    level: suspected
+    title: 溢流阀/换向阀卡滞、压力调得过低或油泵异常
+    finding: 溢流阀/换向阀卡滞、压力低或油泵异常/噪声。
+    action: 停机泄压后由设备人员检查清洗阀件、油泵和压力整定，禁止随意调高安全压力。
+    needs: 需要型号资料确认压力整定；必要时更换阀件/油泵。
+  o_pressure_teardown:
+    level: teardown
+    title: 压不紧原因未确认，需检查油缸/阀件内漏
+    finding: 油位、油质、油管和阀件外观正常，但仍压不紧/掉压。
+    action: 检查油缸密封内漏、换向阀内漏、压力表准确性和滤板是否变形。
+    needs: 保压测试记录和拆检结果。
+  o_plate_jam:
+    level: confirmed
+    title: 滤板或拉板小车被泥块/硬物卡住
+    finding: 现场看到泥块、硬物卡住滤板或拉板小车，清理后能动作。
+    action: 停机断电挂牌后清除泥块/硬物，检查滤板和小车轨道是否变形。
+    needs: 清理后点动确认拉板到位。
+  o_plate_seized:
+    level: suspected
+    title: 滤板/拉板机构机械卡死或滤板变形
+    finding: 清理后仍卡死或滤板明显变形卡住。
+    action: 停机断电泄压后由设备人员拆检拉板机构、轨道和变形滤板；禁止强行拉板。
+    needs: 拆检确认卡滞/变形部位。
+  o_lap_drive_fault:
+    level: suspected
+    title: 拉板链条/钢丝绳松动/磨损、打滑或限位不对
+    finding: 拉板链条/钢丝绳松动/磨损、打滑或限位开关位置不对。
+    action: 停机断电后调整张紧、更换磨损件，校正限位开关位置。
+    needs: 调整后点动确认拉板行程到位。
+  o_plate_teardown:
+    level: teardown
+    title: 拉板/滤板异常原因未确认，需复查传动与限位
+    finding: 滤板、小车、轨道和拉板传动外观未见明显异常。
+    action: 检查拉板链条/钢丝绳实际张力、限位动作、轨道变形和滤板数量/排列。
+    needs: 传动/限位检查记录或厂家检查。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/限位控制异常
+    finding: 控制柜无电、保护/急停/限位动作或接触器不吸合。
+    action: 由合格电工检查电源、接触器、热保护、限位和电机报警。
+    needs: 电工测量与保护/限位状态记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、无保护动作、机械能动作但电机不转。
+    action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不动作原因未确认，需电工测量或拆检
+    finding: 无法区分电气故障和机械/液压卡阻。
+    action: 先由电工测绝缘、缺相和电流，再停机泄压拆检拉板/液压机构。
+    needs: 电工测量记录或拆检结果。
+  o_seal_leak:
+    level: confirmed
+    title: 滤板密封面/滤布处漏泥或滤液浑
+    finding: 现场看到滤板密封面或滤布处漏泥、滤液浑。
+    action: 停机断电泄压后检查滤布是否夹泥/破损、密封面是否损伤、压力是否不足。
+    needs: 清理/更换后试压观察是否还漏。
+  o_pipe_leak:
+    level: confirmed
+    title: 进泥管、滤液管或接头漏泥/漏水
+    finding: 现场看到进泥管、滤液管或接头漏泥/漏水。
+    action: 停机隔离泄压后更换密封/修复管接头，清理外溢泥水。
+    needs: 修复后确认无渗漏。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏来源未确认，需隔离/泄压后检查
+    finding: 只看到漏泥/漏水/油迹，无法判断来源。
+    action: 停机断电泄压、清理外部后观察漏点，必要时检查滤板、管路或油缸。
+    needs: 泄漏点照片或拆检结果。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查液压与拉板传动
+    finding: 外部未发现明显卡物、液压异常或结构松动。
+    action: 检查液压泵/阀件、油缸、拉板轨道、滤板排列和机架焊缝。
+    needs: 拆检与试运记录。

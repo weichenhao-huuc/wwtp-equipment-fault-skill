@@ -1,0 +1,303 @@
+schema_version: 1
+id: submersible-cutting-pump
+name: 切割型潜水排污泵
+category: pump
+catalog_status: active
+safety:
+  - 切割刀盘和叶轮会在断电后残存惯性，必须停机断电挂牌并等完全停稳后再检查，禁止把手伸入进水口/刀盘。
+  - 吊泵只挂吊环/吊链，严禁牵提电缆；下池和电气检查按有限空间、电工规程执行。
+  - 出现漏电、冒烟、焦糊味、异常巨响或大量漏水时立即停机断电撤离。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      low_flow:
+        text: 出水少、流量小或抽不上水
+        next: q_running
+      no_run:
+        text: 完全不转、没声音或启动不了
+        next: q_power
+      trip:
+        text: 跳闸、保护动作或启动即停
+        next: q_jam_trip
+      noise:
+        text: 金属撞击/摩擦、振动或间歇喘振
+        next: q_noise
+      leak:
+        text: 漏油、油室乳化或外部漏水
+        next: q_leak
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_running:
+    ask: 泵在不在转？贴近听声音或看电流/出水脉动。
+    options:
+      running:
+        text: 在转
+        next: q_valve
+      stopped:
+        text: 不在转
+        next: q_power
+      unknown:
+        text: 水下看不清、判断不了
+        next: q_valve
+  q_valve:
+    ask: 出口阀门是否全开？出口压力是偏高还是偏低？
+    options:
+      throttled:
+        text: 阀门没全开或被关小
+        result: o_valve_throttled
+      high_pressure:
+        text: 阀门全开但出口压力明显偏高
+        result: o_downstream_blocked
+      low_pressure:
+        text: 阀门全开，压力低或看不出
+        next: q_level
+      unknown:
+        text: 阀门/压力不清楚
+        next: q_level
+  q_level:
+    ask: 集水井液位够不够？入口有没有漩涡或明显吸空气？
+    options:
+      low_air:
+        text: 液位低、有漩涡或吸气
+        result: o_low_level_air
+      enough:
+        text: 液位足够
+        next: q_cutter
+      unknown:
+        text: 不确定
+        next: q_cutter
+  q_cutter:
+    ask: 停机断电挂牌、等刀盘停稳后，检查切割刀盘和进水口：有没有纤维/布条缠绕、塑料袋或硬物卡住、刀口崩缺？
+    options:
+      wrapped:
+        text: 刀盘/叶轮被纤维、布条或杂物缠绕卡住
+        result: o_cutter_wrapped
+      worn:
+        text: 刀口明显磨损、崩缺或刀盘间隙明显变大
+        result: o_cutter_worn
+      clear:
+        text: 刀盘和进水口干净、无明显磨损
+        next: q_rotation
+      cannot_see:
+        text: 没吊泵，看不到刀盘
+        next: q_rotation
+  q_rotation:
+    ask: 最近是否维修过电气/换相？点动时转向是否与泵体标识或原转向不符？
+    options:
+      reversed:
+        text: 修过电气后反转或转向不符
+        result: o_reverse
+      normal:
+        text: 没动过电气，转向正常
+        next: q_wear
+      unknown:
+        text: 不知道
+        next: q_wear
+  q_wear:
+    ask: 以上都排除后流量仍小：吊泵看叶轮、蜗壳、切割副是否明显磨损或变形？
+    options:
+      worn:
+        text: 有明显磨损、变形或间隙变大
+        result: o_wear_suspected
+      normal:
+        text: 外观正常或暂时看不到
+        result: o_teardown
+  q_power:
+    ask: 控制柜有没有电？保护器是否动作？浮球/液位信号是否到位？
+    options:
+      no_power_or_trip:
+        text: 没电、保护动作或没有启动信号
+        result: o_electrical_control
+      power_ok:
+        text: 有电、保护未动作、信号正常但泵不转
+        next: q_jam
+      unknown:
+        text: 不懂电，无法判断
+        next: q_jam
+  q_jam:
+    ask: 断电挂牌并等刀盘停稳后盘动叶轮/刀盘：能转动吗？能看到杂物吗？
+    options:
+      debris:
+        text: 被杂物/纤维卡住，清理后能盘动
+        result: o_cutter_wrapped
+      stuck_no_debris:
+        text: 盘不动但看不到杂物
+        result: o_mech_seized
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 不敢盘或看不到
+        result: o_need_measure
+  q_jam_trip:
+    ask: 先停机断电，不要反复复位。等停稳后盘动叶轮/刀盘，或检查入口：是不是被纤维/硬物卡死？
+    options:
+      debris:
+        text: 看到杂物卡住或清理后恢复转动
+        result: o_cutter_wrapped
+      stuck_no_debris:
+        text: 盘不动但看不到杂物
+        result: o_mech_seized
+      free:
+        text: 能盘动，无卡死
+        result: o_need_measure
+      unknown:
+        text: 无法检查
+        result: o_need_measure
+  q_noise:
+    ask: 声音更像哪一种？
+    options:
+      cutter_impact:
+        text: 刀盘处金属撞击/切割异响，或出水忽大忽小
+        next: q_cutter
+      cavitation:
+        text: 间歇喘振、哗啦声，液位低或有吸气
+        next: q_level
+      vibration:
+        text: 整机明显振动或轴承摩擦声
+        next: q_bearing
+      unknown:
+        text: 说不清
+        next: q_cutter
+  q_bearing:
+    ask: 停机断电后检查基础/耦合是否松动、轴承是否松旷卡滞？
+    options:
+      loose:
+        text: 基础、地脚或自动耦合明显松动/歪斜
+        result: o_loose_mount
+      bearing:
+        text: 轴承松旷、卡滞或有摩擦感
+        result: o_bearing_suspected
+      unknown:
+        text: 没拆检，判断不了
+        result: o_noise_teardown
+  q_leak:
+    ask: 渗漏最明显的部位在哪里？
+    options:
+      oil_emulsion:
+        text: 油室油乳化发白或油位异常
+        result: o_seal_suspected
+      external:
+        text: 管接头、法兰或泵体外部可见漏水
+        result: o_external_leak
+      unknown:
+        text: 不知道漏源
+        result: o_leak_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断运行状态、出水、液位或泄漏点。
+    action: 安全观察泵是否在转、出口阀开度、液位、出水与异响，再重新诊断。
+    needs: 至少补充“是否在转、出水/压力、液位、有无异响或漏水”。
+  o_valve_throttled:
+    level: confirmed
+    title: 出口阀门未全开/被关小
+    finding: 现场直接看到阀门开度不足。
+    action: 工艺允许并确认下游安全后缓慢全开出口阀，复测流量和压力。
+    needs: 操作时注意憋压、水锤和溢流。
+  o_downstream_blocked:
+    level: suspected
+    title: 下游管路或止回阀堵塞嫌疑
+    finding: 阀门全开但出口压力明显偏高，说明排出侧阻力大。
+    action: 泄压后检查止回阀和下游管段是否卡住或堵塞。
+    needs: 拆检或清理后看压力是否回落。
+  o_low_level_air:
+    level: confirmed
+    title: 液位过低或吸入空气
+    finding: 液位低、入口有漩涡/吸气或泵露出液面。
+    action: 提高运行液位并检查液位控制，确认入口淹没后再启动。
+    needs: 恢复液位后复测流量。
+  o_cutter_wrapped:
+    level: confirmed
+    title: 切割刀盘/叶轮被纤维或杂物缠绕卡住
+    finding: 断电停稳后看到刀盘或叶轮被纤维、布条、塑料袋或硬物缠住，清理后能盘动。
+    action: 清理刀盘和进水口杂物；检查上游格栅、是否频繁进入长纤维或硬物。
+    needs: 清理后点动确认转向和电流；反复缠绕要查上游拦截。
+  o_cutter_worn:
+    level: suspected
+    title: 切割刀口磨损/崩缺或切割副间隙变大
+    finding: 吊泵看到刀口明显磨损、崩缺或刀盘间隙大，可能造成切割能力下降和流量减小。
+    action: 拍下刀盘/铭牌，按厂家资料核对切割副更换标准并更换磨损件。
+    needs: 具体间隙/更换限值需查型号手册；没有手册前不写数值。
+  o_reverse:
+    level: confirmed
+    title: 转向错误（反转）
+    finding: 修过电气/换相后点动反转，或转向与泵体标识不符。
+    action: 由合格电工按接线图纠正相序，禁止带电调线。
+    needs: 调相后点动确认转向，再复测流量。
+  o_wear_suspected:
+    level: suspected
+    title: 叶轮/蜗壳/切割副磨损
+    finding: 吊泵看到叶轮、蜗壳或切割副明显磨损、变形或间隙大。
+    action: 核对型号手册后更换磨损件，检查介质是否含大量硬质颗粒。
+    needs: 需要型号和间隙标准确认是否超限。
+  o_teardown:
+    level: teardown
+    title: 外部因素已排除，需吊泵拆检
+    finding: 阀门、液位、刀盘外观和转向均未见明确异常，流量仍小。
+    action: 吊泵拆检叶轮、切割副、口环和密封，并核对实际工况。
+    needs: 拆检报告、铭牌型号和性能参数。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/液位控制异常
+    finding: 控制柜无电、保护动作或没有启动信号。
+    action: 由合格电工检查电源、缺相、保护整定和液位开关；不要跨接保护强启。
+    needs: 电工测量结果；未确认前不判电机烧毁。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、保护未动作、刀盘能盘动但泵不转。
+    action: 由合格电工检查缺相、接触器、热保护和电机绝缘；不要带电开接线盒。
+    needs: 电工测量结果。
+  o_mech_seized:
+    level: suspected
+    title: 机械卡死（轴承、密封或内部异物）
+    finding: 断电盘不动但外部看不到杂物。
+    action: 停机隔离后拆泵检查轴承、密封、叶轮与泵壳摩擦；禁止强行加力盘车。
+    needs: 拆检确认卡滞零件。
+  o_need_measure:
+    level: teardown
+    title: 保护动作/不转原因未确认，需电工测量或拆检
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相、电流和保护动作情况，再决定是否吊泵。
+    needs: 电工测量记录；禁止反复复位强启。
+  o_loose_mount:
+    level: confirmed
+    title: 基础或自动耦合装置松动/歪斜
+    finding: 现场看到地脚、基础、耦合或导轨明显松动、歪斜。
+    action: 断电后紧固/校正，确认自动耦合到位再试运。
+    needs: 试运复听振动是否消失。
+  o_bearing_suspected:
+    level: suspected
+    title: 轴承损坏嫌疑
+    finding: 轴承松旷、卡滞或有明显摩擦感。
+    action: 吊泵拆检轴承和密封，按型号手册更换。
+    needs: 拆检确认；拆检前不判断轴承牌号/型号。
+  o_noise_teardown:
+    level: teardown
+    title: 噪声/振动原因未确认，需拆检
+    finding: 外部未发现刀盘卡塞、基础松动或明显磨损。
+    action: 吊泵检查轴承、叶轮平衡、切割副摩擦和基础共振。
+    needs: 拆检与试运记录。
+  o_seal_suspected:
+    level: suspected
+    title: 机械密封泄漏导致油室乳化/进水
+    finding: 油室油乳化或油位异常。
+    action: 断电后检查密封、油室和电缆入口，更换密封和油。
+    needs: 密封检查/压力测试确认；先排除电缆进线进水。
+  o_external_leak:
+    level: confirmed
+    title: 外部管路/接头或泵体漏水
+    finding: 现场看到管接头、法兰或泵体外部漏水。
+    action: 停机隔离泄压后更换密封或修复管接头。
+    needs: 修复后确认无渗漏；泵体内部渗出需拆检密封。
+  o_leak_teardown:
+    level: teardown
+    title: 渗漏来源未确认，需拆检
+    finding: 只看到渗水，无法判断来自管路、电缆入口还是机械密封。
+    action: 断电隔离后观察渗水点，必要时吊泵检查密封。
+    needs: 渗漏点照片或拆检结果。

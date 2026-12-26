@@ -1,0 +1,282 @@
+schema_version: 1
+id: screw-press
+name: 叠螺脱水机
+category: dewatering
+catalog_status: planned
+safety:
+  - 叠螺机固定环/游动环与螺旋轴之间有挤压夹口，检查必须停机断电挂牌；严禁把手或工具伸入环片和螺旋槽。
+  - 清理堵泥用工具，禁止在运行中打开盖板；脱水机房湿滑，注意防滑防坠落。
+  - 加药系统/冲洗水作业按现场化学品和防滑要求；电气和保护复位由电工/设备人员处理。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      wet_cake:
+        text: 泥饼含水率高、跑泥、不成饼或不出泥
+        next: q_dose
+      flush:
+        text: 冲洗水不足、喷淋堵或环片冲洗不净
+        next: q_flush
+      no_run:
+        text: 整机不转、螺旋轴不动作或启动不了
+        next: q_power
+      trip:
+        text: 过载、跳停、卡阻或启动即停
+        next: q_jam
+      noise:
+        text: 异响、金属摩擦、振动或减速机异常
+        next: q_noise
+      leak:
+        text: 滤液管/接头漏泥、漏水或漏油
+        next: q_leak
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_dose:
+    ask: 先看加药/絮凝和进泥：加药泵是否在打药、药液是否够、加药管/混合器是否堵，进泥浓度/流量是否突变或超负荷？
+    options:
+      dosing_fault:
+        text: 加药中断、药液不足、加药管堵或絮凝明显变差
+        result: o_dosing_fault
+      feed_fault:
+        text: 进泥浓度/流量突变、进泥管堵或进泥量明显过大
+        result: o_feed_fault
+      normal:
+        text: 加药和进泥看着正常
+        next: q_ring
+      unknown:
+        text: 不确定
+        next: q_ring
+  q_flush:
+    ask: 检查冲洗水：供水阀是否打开、水压是否足够、喷头/过滤器是否堵塞、冲洗程序是否设定正常？
+    options:
+      flush_fault:
+        text: 冲洗水阀没开、压力不足、喷头/过滤器堵或程序异常
+        result: o_flush_fault
+      flush_ok:
+        text: 冲洗水压正常、喷头通畅、程序正常
+        next: q_ring
+      unknown:
+        text: 不确定
+        next: q_ring
+  q_ring:
+    ask: 停机断电挂牌后检查环片和螺旋轴：固定环/游动环间隙是否堵泥、螺旋轴/叶片是否粘泥或磨损、排渣口是否堵？
+    options:
+      blocked:
+        text: 环片间隙/螺旋槽/排渣口被泥堵住
+        result: o_ring_block
+      worn:
+        text: 游动环/固定环磨损、螺旋叶片明显磨损或间隙大
+        result: o_ring_wear
+      normal:
+        text: 环片和螺旋轴看着干净、无明显磨损
+        next: q_gap
+      unknown:
+        text: 看不清或没拆开
+        next: q_gap
+  q_gap:
+    ask: 检查背压板/间隙/转速设定：背压是否过低或过高、螺旋转速是否过快过慢、排渣口开度是否合适？
+    options:
+      setting:
+        text: 背压/间隙/转速设定明显不合适
+        result: o_setting_fault
+      normal:
+        text: 背压、间隙和转速设定看着正常
+        result: o_dewater_teardown
+      unknown:
+        text: 不确定
+        result: o_dewater_teardown
+  q_jam:
+    ask: 停机断电挂牌后检查：螺旋轴/环片间是否被泥块、硬物、纤维卡死，排渣口是否堵死？
+    options:
+      debris:
+        text: 泥块/硬物/纤维卡住螺旋或环片，清理后能盘动
+        result: o_jam
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_seized
+      free:
+        text: 能盘动，机械不卡
+        next: q_drive
+      unknown:
+        text: 无法盘车或看不到
+        next: q_drive
+  q_drive:
+    ask: 检查减速机/轴承/电机：是否漏油、轴承卡滞、电机过热，或过载保护整定过小？
+    options:
+      drive_fault:
+        text: 减速机漏油/卡滞、轴承异常或电机明显发热/保护整定小
+        result: o_drive_fault
+      normal:
+        text: 减速机、轴承和电机外观无异常
+        result: o_overload_teardown
+      unknown:
+        text: 不确定
+        result: o_overload_teardown
+  q_noise:
+    ask: 声音更像哪一种？
+    options:
+      ring:
+        text: 环片/螺旋轴处金属摩擦、刮擦或周期性卡一下
+        next: q_jam
+      drive:
+        text: 减速机/轴承处持续摩擦或嗡嗡振动
+        next: q_drive
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+  q_power:
+    ask: 控制柜有没有电？过载保护/急停是否动作？接触器或变频器有无报警？
+    options:
+      power_fault:
+        text: 没电、保护/急停动作或变频器报警
+        result: o_electrical_control
+      power_ok:
+        text: 有电、无保护动作，但螺旋轴不动作
+        next: q_mech_free
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_mech_free
+  q_mech_free:
+    ask: 停机断电挂牌后盘动/检查传动：螺旋轴、环片或减速机是否卡死？能盘动吗？
+    options:
+      debris:
+        text: 泥块/硬物/纤维卡住，清理后能盘动
+        result: o_jam
+      stuck:
+        text: 清理后仍盘不动，机械卡阻
+        result: o_mech_seized
+      free:
+        text: 能盘动，机械不卡
+        result: o_electrical_motor
+      unknown:
+        text: 无法盘车或看不到
+        result: o_need_measure
+  q_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      pipe:
+        text: 滤液管、进泥管或接头漏泥/漏水
+        result: o_pipe_leak
+      oil:
+        text: 减速机/轴承处漏油
+        result: o_oil_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断加药、进泥、冲洗、环片堵塞还是电气问题。
+    action: 安全观察加药/絮凝、进泥、冲洗水、螺旋轴是否转动、泥饼状态。
+    needs: 至少补充“加药/进泥是否正常、冲洗水是否正常、螺旋是否转、泥饼/排渣状态”。
+  o_dosing_fault:
+    level: confirmed
+    title: 加药中断、药液不足或絮凝变差
+    finding: 加药泵没在打药、药液不足、加药管堵或絮凝明显变差。
+    action: 恢复加药、清理加药管/混合器，按工艺调整药量并做烧杯试验。
+    needs: 恢复后观察絮体和泥饼。
+  o_feed_fault:
+    level: confirmed
+    title: 进泥浓度/流量突变、进泥管堵或进泥超负荷
+    finding: 现场看到进泥浓度/流量明显变化、进泥管堵或进泥量超设备能力。
+    action: 调整进泥流量/浓度、清理进泥管，检查上游浓缩池/储泥池。
+    needs: 调整后观察泥饼和滤液；负荷按设备资料确认。
+  o_flush_fault:
+    level: confirmed
+    title: 冲洗水阀未开、压力不足或喷头/过滤器堵塞
+    finding: 现场看到冲洗水阀关闭、水压不足、喷头/过滤器堵或冲洗程序异常。
+    action: 打开冲洗阀、清理喷头和过滤器，检查冲洗泵/程序设定。
+    needs: 恢复冲洗后观察环片是否不再堵泥。
+  o_ring_block:
+    level: confirmed
+    title: 环片间隙/螺旋槽/排渣口堵泥
+    finding: 停机后看到固定环/游动环间隙、螺旋槽或排渣口被泥堵住。
+    action: 停机断电挂牌后清理环片、螺旋槽和排渣口，恢复冲洗；检查进泥负荷是否过大。
+    needs: 清理后点动确认螺旋运行和排渣正常。
+  o_ring_wear:
+    level: suspected
+    title: 游动环/固定环或螺旋叶片磨损、间隙变大
+    finding: 现场看到环片磨损、螺旋叶片明显磨损或间隙大。
+    action: 按厂家资料检查环片/螺旋磨损和间隙，必要时更换磨损件。
+    needs: 需要型号手册确认磨损/间隙标准。
+  o_setting_fault:
+    level: confirmed
+    title: 背压/间隙/转速设定不合适
+    finding: 现场看到背压、间隙或螺旋转速设定明显不合适。
+    action: 按设备资料和工艺要求调整背压板/间隙/转速，逐步观察泥饼和电流。
+    needs: 调整后复测泥饼含水率和运行电流；具体参数按配置确认。
+  o_dewater_teardown:
+    level: teardown
+    title: 泥饼含水率高原因未确认，需复查环片/进泥/设定
+    finding: 加药、进泥、冲洗、环片和设定外观未见明显异常，但泥饼仍湿。
+    action: 复核环片间隙、螺旋磨损、进泥负荷、药量和背压/转速设定，必要时做小试。
+    needs: 进泥/药量/设定记录和环片/螺旋拆检结果。
+  o_jam:
+    level: confirmed
+    title: 螺旋轴/环片被泥块、硬物或纤维卡住
+    finding: 现场看到泥块、硬物或纤维卡住螺旋/环片，清理后能盘动。
+    action: 停机断电挂牌后清除卡物，检查环片和螺旋是否变形；上游加强除硬物/纤维。
+    needs: 清理后点动确认转向、电流和排渣正常。
+  o_mech_seized:
+    level: suspected
+    title: 螺旋轴/环片/减速机机械卡死
+    finding: 清理后仍盘不动，机械卡阻。
+    action: 停机断电挂牌后由设备人员拆检螺旋轴、环片、轴承和减速机；禁止强行启动。
+    needs: 拆检确认卡滞部位。
+  o_drive_fault:
+    level: suspected
+    title: 减速机/轴承/电机故障或过载整定不当
+    finding: 减速机漏油/卡滞、轴承异常、电机过热或保护整定小。
+    action: 停机后检查减速机油位油质、轴承和电机；由电工核对过载保护整定。
+    needs: 减速机/轴承拆检或电工测量确认。
+  o_overload_teardown:
+    level: teardown
+    title: 外部未发现卡阻/驱动异常，需复查负荷与保护
+    finding: 螺旋/环片、减速机和电机外观正常，但仍过载。
+    action: 复查过载保护整定、运行电流、进泥负荷和环片实际阻力。
+    needs: 运行电流、保护整定值和进泥记录。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查螺旋与环片
+    finding: 外部未发现明显卡物、减速机异常或轴承问题。
+    action: 检查螺旋叶片/环片间隙、游动环活动、轴承和减速机内部。
+    needs: 拆检与试运记录。
+  o_electrical_control:
+    level: suspected
+    title: 电源/保护/急停/变频器控制异常
+    finding: 控制柜无电、保护/急停动作或变频器报警。
+    action: 由合格电工检查电源、接触器、热保护、急停回路和变频器报警。
+    needs: 电工测量与报警记录。
+  o_electrical_motor:
+    level: suspected
+    title: 电气回路或电机故障嫌疑
+    finding: 有电、无保护动作、机械能盘动但电机不转。
+    action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
+    needs: 电工测量结果。
+  o_need_measure:
+    level: teardown
+    title: 不转原因未确认，需电工测量或拆检
+    finding: 无法区分电气故障和机械卡阻。
+    action: 先由电工测绝缘、缺相和电流，再停机拆检螺旋/环片/减速机。
+    needs: 电工测量记录或拆检结果。
+  o_pipe_leak:
+    level: confirmed
+    title: 滤液管、进泥管或接头漏泥/漏水
+    finding: 现场看到滤液管、进泥管或接头漏泥/漏水。
+    action: 停机隔离后更换密封/修复管接头，清理外溢泥水。
+    needs: 修复后确认无渗漏。
+  o_oil_leak:
+    level: confirmed
+    title: 减速机/轴承处漏油
+    finding: 现场看到减速机或轴承处漏油。
+    action: 停机后更换油封/垫片，补油到规定范围并清理通气孔。
+    needs: 修复后确认无渗漏、油位正常。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏来源未确认，需隔离后检查
+    finding: 只看到漏泥/漏水/油迹，无法判断来源。
+    action: 停机清理外部后观察漏点，必要时检查滤液管、进泥管或减速机。
+    needs: 泄漏点照片或拆检结果。

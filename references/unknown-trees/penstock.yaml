@@ -1,0 +1,276 @@
+schema_version: 1
+id: penstock
+name: 闸门与启闭机
+category: valve-gate
+catalog_status: planned
+safety:
+  - 闸门可能带水压、门下可能有人或杂物，严禁站在门体下方或把身体伸入门槽；检修前必须把闸门可靠锁定/支护、断电挂牌。
+  - 液压/卷扬启闭机有储能和制动装置，检修先断电、切断液压源并泄压到零，确认制动可靠后再作业。
+  - 启闭闸门按现场调度/防汛指令缓慢操作，避免水锤、门体卡死或突然坠落；有限空间/深渠作业按规程执行。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      no_run:
+        text: 闸门提不起/落不下，启闭机不动作或启动不了
+        next: q_power
+      jam:
+        text: 启闭机能响/能动但闸门不动、卡涩、异响、抖动或卡槽
+        next: q_jam
+      not_shut:
+        text: 关不严、漏水/渗漏、门体没落到底
+        next: q_seal
+      position:
+        text: 开度/闸位不对、限位失灵、自动/远程不动作
+        next: q_control
+      leak:
+        text: 液压系统漏油、油管漏、减速机/齿轮箱漏油
+        next: q_hyd
+      noise:
+        text: 启闭机减速机/电机/液压系统异响或振动
+        next: q_noise
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_power:
+    ask: 先看驱动型式和动力源：电动控制柜有没有电/保护动作/急停/限位报警？液压站油泵是否转、油位和压力是否正常？卷扬/螺杆手动手柄是否在手动位？
+    options:
+      electrical:
+        text: 电动：没电、保护/急停/限位动作、接触器不吸合或变频器报警
+        result: o_electrical_fault
+      hydraulic:
+        text: 液压：油泵不转、油位低、压力不足、电磁阀不动作或溢流阀异常
+        result: o_hydraulic_fault
+      power_ok:
+        text: 电源/液压站正常，但闸门不动作
+        next: q_free
+      unknown:
+        text: 不懂电/液压或不敢开柜
+        next: q_free
+  q_free:
+    ask: 停机断电挂牌并泄压后检查：制动器是否未松开/抱死？门槽/门底是否卡杂物？螺杆/钢丝绳/联轴器/液压缸是否卡死，油缸能否手动/手动葫芦盘动？
+    options:
+      brake:
+        text: 卷扬制动器未松开、抱死或手制动没松
+        result: o_brake
+      debris:
+        text: 门槽/门底卡杂物、泥沙或硬物，清理后能动作
+        result: o_jam_debris
+      stuck:
+        text: 清理后仍卡死，螺杆/钢丝绳/联轴器/液压缸卡滞
+        result: o_mech_suspected
+      free:
+        text: 机械/液压缸能手动移动，不卡
+        result: o_no_run_teardown
+      unknown:
+        text: 无法检查或看不清
+        result: o_no_run_teardown
+  q_jam:
+    ask: 停机断电挂牌后检查门槽、门体和启闭机：门槽是否卡杂物/泥沙、滚轮或止水是否卡涩、门体是否变形/吊耳裂纹、螺杆是否弯曲/螺母磨损、钢丝绳是否断股脱槽？
+    options:
+      debris:
+        text: 门槽/门底卡杂物、泥沙或硬物，清理后能动作
+        result: o_jam_debris
+      door:
+        text: 门体变形、滚轮/止水卡涩、吊耳有裂纹或门槽变形
+        result: o_door_suspected
+      mech:
+        text: 螺杆弯曲/螺纹磨损、钢丝绳断股脱槽、联轴器或轴承卡滞
+        result: o_mech_suspected
+      hydraulic:
+        text: 液压缸卡滞、活塞杆弯曲或液压压力不足
+        result: o_hydraulic_fault
+      normal:
+        text: 门槽、门体和启闭机外观看着正常
+        result: o_jam_teardown
+      unknown:
+        text: 看不清或没检查
+        result: o_jam_teardown
+  q_seal:
+    ask: 先确认闸门是否落到底、限位/闸位是否到位；再看止水橡胶是否老化、撕裂、脱落，门槽/门底是否卡杂物，门体是否变形？
+    options:
+      seal_worn:
+        text: 止水橡胶老化、撕裂、脱落或止水面损坏
+        result: o_seal_worn
+      debris:
+        text: 门槽/门底卡杂物、泥沙，闸门落不到底
+        result: o_jam_debris
+      not_closed:
+        text: 限位/行程不对或启闭机没把闸门落到底
+        result: o_not_closed
+      door_deform:
+        text: 门体或门槽变形、止水压不紧
+        result: o_door_suspected
+      normal:
+        text: 落到底、止水和门槽看着正常
+        result: o_leak_teardown
+      unknown:
+        text: 不确定
+        result: o_leak_teardown
+  q_control:
+    ask: 先看控制方式：就地手动能否正常开关？自动/远程是否模式不对、限位/开度/液位信号异常、PLC/远程信号或联锁未满足？
+    options:
+      sensor:
+        text: 限位/开度传感器/液位计脏污、松动、卡住或指示不对
+        result: o_sensor
+      signal:
+        text: 就地正常但远程/自动不动，PLC/信号/模式/联锁不满足
+        result: o_control_signal
+      setting:
+        text: 开度设定、联动/联锁参数明显不对
+        result: o_setting
+      normal:
+        text: 就地/远程和信号看起来正常
+        result: o_control_teardown
+      unknown:
+        text: 不确定
+        result: o_control_teardown
+  q_hyd:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      hydraulic_leak:
+        text: 油缸/活塞杆密封、油管、接头、阀块或油箱漏油
+        result: o_hydraulic_leak
+      oil:
+        text: 减速机/齿轮箱/轴承座漏油
+        result: o_oil_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+  q_noise:
+    ask: 声音/振动更像哪一种？
+    options:
+      gate:
+        text: 门槽/门体处金属摩擦、撞击或抖动
+        next: q_jam
+      drive:
+        text: 减速机/电机/联轴器处持续摩擦、嗡嗡声或振动
+        result: o_drive_suspected
+      hydraulic:
+        text: 液压泵/阀/油缸啸叫、抖动、压力波动
+        result: o_hydraulic_fault
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断动力源、卡阻、渗漏还是控制问题。
+    action: 安全观察启闭机型式（电动/液压/手动）、电源/液压站状态、闸门是否动、渗漏点和报警。
+    needs: 至少补充“启闭机型式、动力源状态、闸门是否动、是否漏水/漏油”。
+  o_electrical_fault:
+    level: suspected
+    title: 电动启闭机电源/保护/急停/限位/接触器/变频器故障
+    finding: 控制柜无电、保护/急停/限位动作、接触器不吸合或变频器报警。
+    action: 由合格电工检查电源、接触器、热保护、急停/限位回路和变频器报警；确认闸门安全位置后再复位。
+    needs: 电工测量与报警记录。
+  o_hydraulic_fault:
+    level: suspected
+    title: 液压站/油泵/阀组/油缸故障（油位低、压力不足或阀组异常）
+    finding: 现场看到油泵不转、油位低、压力不足、电磁阀/溢流阀异常或液压缸卡滞。
+    action: 停机断电并泄压后由液压人员检查油位、油质、油泵、溢流阀、电磁阀、油缸和压力表。
+    needs: 液压压力记录、阀组检查和油质结果。
+  o_brake:
+    level: confirmed
+    title: 卷扬制动器未松开/抱死或手制动未松
+    finding: 现场看到卷扬制动器未松开、抱死或手制动没松。
+    action: 断电挂牌、做好防坠支护后调整/修复制动器，确认松闸间隙和制动力矩。
+    needs: 修复后空载试运确认制动可靠。
+  o_jam_debris:
+    level: confirmed
+    title: 门槽/门底卡杂物、泥沙或硬物
+    finding: 现场看到门槽或门底卡杂物、泥沙、硬物，清理后能动作。
+    action: 断电挂牌、闸门可靠锁定后清理门槽/门底，检查止水和滚轮；必要时用清水冲洗。
+    needs: 清理后手动/点动全行程确认。
+  o_door_suspected:
+    level: suspected
+    title: 门体/门槽变形、滚轮或止水卡涩、吊耳裂纹
+    finding: 现场看到门体或门槽变形、滚轮/止水卡涩、吊耳有裂纹。
+    action: 断电挂牌并可靠锁定闸门后由设备人员检查门体、门槽、滚轮、吊耳和止水，必要时校形、更换或修复。
+    needs: 门体/门槽检查结果；裂纹部位需无损检测确认。
+  o_mech_suspected:
+    level: suspected
+    title: 螺杆弯曲/螺母磨损、钢丝绳断股脱槽、联轴器或轴承卡滞
+    finding: 现场看到螺杆弯曲/螺纹磨损、钢丝绳断股脱槽、联轴器或轴承卡滞。
+    action: 断电挂牌并做好闸门防坠支护后拆检螺杆/螺母、钢丝绳、卷筒、联轴器和轴承，损坏件更换。
+    needs: 拆检确认；钢丝绳/吊具按报废标准检查。
+  o_no_run_teardown:
+    level: teardown
+    title: 闸门不动作原因未确认，需复查控制与机械/液压执行
+    finding: 电源、液压站和机械执行外观未见明显异常，但闸门仍不动作。
+    action: 复核控制回路/联锁、液压压力与油缸动作、螺杆/钢丝绳/制动器实际状态，必要时拆检。
+    needs: 控制/液压记录和拆检结果。
+  o_jam_teardown:
+    level: teardown
+    title: 卡涩原因未确认，需复查门槽、门体与启闭机
+    finding: 门槽、门体和启闭机外观未见明显异常，闸门仍卡涩。
+    action: 断电挂牌并可靠锁定后检查门槽直线度、门体变形、滚轮/止水、螺杆/钢丝绳和液压缸，试运测电流/压力。
+    needs: 检查和试运记录。
+  o_seal_worn:
+    level: confirmed
+    title: 止水橡胶老化、撕裂、脱落或止水面损坏
+    finding: 现场看到止水橡胶老化、撕裂、脱落或止水面损坏。
+    action: 断电挂牌并锁定闸门、隔离上游后更换止水橡胶/修复止水面，调整预压量。
+    needs: 修复后确认关闭严密。
+  o_not_closed:
+    level: confirmed
+    title: 限位/行程不对或闸门未落到底
+    finding: 现场看到限位/行程不对或启闭机没把闸门落到底。
+    action: 按设备资料重新调整限位/行程，确认闸门全关位置和止水压紧。
+    needs: 调整后确认全关、全开位置正确。
+  o_leak_teardown:
+    level: teardown
+    title: 渗漏/漏油来源未确认，需隔离后检查
+    finding: 只看到漏水/漏油，无法判断来自止水、门体、液压还是减速机。
+    action: 停机隔离、清理外部后观察漏点，必要时检查止水、门槽、油缸或减速机。
+    needs: 泄漏点照片或拆检结果。
+  o_sensor:
+    level: confirmed
+    title: 限位/开度传感器/液位计脏污、松动、卡住或指示不对
+    finding: 现场看到限位、开度传感器或液位计脏污、松动、卡住或指示不对。
+    action: 清理并重新固定传感器/液位计，校准限位和开度指示，确认信号正常。
+    needs: 校准后远程/就地指示一致。
+  o_control_signal:
+    level: confirmed
+    title: 远程/自动模式下PLC、信号、模式或联锁未满足
+    finding: 就地可以动作，但远程/自动不动，PLC/信号/模式/联锁不满足。
+    action: 由仪电人员检查PLC/远程信号、手自动切换、模式设定、联锁条件和通讯。
+    needs: 仪电检查与信号记录。
+  o_setting:
+    level: confirmed
+    title: 开度设定或联动/联锁参数明显不对
+    finding: 现场看到开度设定或联动/联锁参数明显不对。
+    action: 按运行/调度要求重新设定开度和联锁参数，确认与工艺/液位控制匹配。
+    needs: 设定核对记录。
+  o_control_teardown:
+    level: teardown
+    title: 控制异常原因未确认，需复查信号与执行机构
+    finding: 就地/远程和信号外观未见明显异常，但开度/自动控制仍异常。
+    action: 复核限位/开度反馈、PLC逻辑、执行器行程和模式切换，必要时做全行程测试。
+    needs: 全行程测试和信号记录。
+  o_hydraulic_leak:
+    level: confirmed
+    title: 油缸/活塞杆密封、油管、接头、阀块或油箱漏油
+    finding: 现场看到油缸/活塞杆密封、油管、接头、阀块或油箱漏油。
+    action: 停机断电并泄压到零后更换密封/油管/接头，补油并检查油位油质。
+    needs: 修复后确认无渗漏、压力正常。
+  o_oil_leak:
+    level: confirmed
+    title: 减速机/齿轮箱/轴承座漏油
+    finding: 现场看到减速机、齿轮箱或轴承座漏油。
+    action: 停机后更换油封/垫片，补油到规定范围并清理通气孔。
+    needs: 修复后确认无渗漏、油位正常。
+  o_drive_suspected:
+    level: suspected
+    title: 减速机/电机/联轴器/轴承故障嫌疑
+    finding: 减速机、电机或联轴器处持续摩擦、嗡嗡声或振动。
+    action: 断电挂牌后检查减速机油位/油质、轴承、联轴器对中和电机；必要时拆检更换。
+    needs: 拆检确认。
+  o_noise_teardown:
+    level: teardown
+    title: 异响/振动原因未确认，需复查启闭机与门体
+    finding: 外部未见明显门槽卡物、驱动或液压异常，异响仍存在。
+    action: 断电挂牌后检查门槽/门体摩擦、减速机/轴承、液压系统和管道支撑，空载/负载试运。
+    needs: 试运记录和拆检结果。

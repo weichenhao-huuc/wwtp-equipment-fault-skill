@@ -1,0 +1,294 @@
+schema_version: 1
+id: gate-valve
+name: 闸阀/蝶阀/止回阀等通用阀门
+category: valve-gate
+catalog_status: planned
+safety:
+  - 阀门可能带压，带压时严禁拆填料压盖、法兰螺栓或阀体；拆卸前必须隔离、泄压、排空并挂牌上锁。
+  - 介质可能是有毒有害、高温或腐蚀性污水/药剂，作业按现场防护和有限空间要求执行。
+  - 启闭阀门应缓慢操作，避免水锤；电动/气动执行器检修先断电断气并确认弹簧/气源储能已释放。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      cannot_operate:
+        text: 阀门打不开/关不上、卡涩、手轮或执行器不动作
+        next: q_operate
+      not_shut:
+        text: 关不严、内漏、止回阀倒流或关闭后仍有流量
+        next: q_internal
+      poor_flow:
+        text: 流量不足、阻力大、开度不对或怀疑阀板/滤网堵
+        next: q_flow
+      leak_external:
+        text: 外漏：填料/阀杆、法兰/接头或阀体漏
+        next: q_ext_leak
+      noise:
+        text: 振动、水锤、敲击、啸叫或异响
+        next: q_noise
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_operate:
+    ask: 先看阀门型式和驱动：是手动、电动还是气动？电动/气动的电源、气源、信号、限位是否正常？手动时手轮/阀杆能不能动？
+    options:
+      actuator_fault:
+        text: 电动/气动：没电、没气、信号/限位/过力矩报警，或执行器脱开
+        result: o_actuator_fault
+      linkage:
+        text: 手轮/连接键/阀杆螺母松脱，手轮空转或连接处打滑
+        result: o_linkage_loose
+      stiff:
+        text: 手轮/阀杆能用力转动但很紧，或完全转不动
+        next: q_stem
+      unknown:
+        text: 不确定
+        next: q_stem
+  q_stem:
+    ask: 停机隔离泄压后检查：阀杆是否锈蚀、结垢、弯曲，阀杆/导向处是否卡杂物，阀板（闸板/蝶板）是否卡硬物或变形？
+    options:
+      stem:
+        text: 阀杆明显锈蚀、结垢、弯曲或卡涩
+        result: o_stem_jam
+      debris:
+        text: 阀杆/导向/阀板处卡有硬物、杂物或结泥
+        result: o_debris_jam
+      disc:
+        text: 阀板（闸板/蝶板）变形、松动、脱落或阀座损坏
+        result: o_disc_suspected
+      normal:
+        text: 阀杆、阀板和阀座外观看着正常
+        result: o_operation_teardown
+      unknown:
+        text: 没拆开或看不清
+        result: o_operation_teardown
+  q_internal:
+    ask: 先确认阀门型式与关闭状态：是闸阀/蝶阀还是止回阀？阀门是否关到位（限位/手轮圈数/指示）？介质是否含砂、杂物或结垢？
+    options:
+      not_closed:
+        text: 行程/限位不到、手轮未关到位或指示不对
+        result: o_not_closed
+      debris:
+        text: 介质含砂/杂物明显，密封面可能卡杂物或结垢
+        result: o_seat_debris
+      worn:
+        text: 密封面/阀座明显磨损、冲刷、划伤或老化
+        result: o_seat_worn
+      check_valve:
+        text: 是止回阀，阀瓣可能卡开、关不严或倒流
+        result: o_check_valve
+      normal:
+        text: 关闭到位、密封面和介质看着正常
+        result: o_lean_teardown
+      unknown:
+        text: 不确定
+        result: o_lean_teardown
+  q_flow:
+    ask: 先看阀门和管路：阀门是否真正全开（手轮/指示/限位）？阀前滤网、管路或阀腔是否堵？阀板是否脱落挡住流道？
+    options:
+      throttled:
+        text: 阀门没全开、开度限制或限位/指示不对
+        result: o_throttled
+      clogged:
+        text: 阀前滤网、管路或阀腔明显堵塞/结垢
+        result: o_clogged
+      disc:
+        text: 阀板松动/脱落或阀腔内卡物挡流
+        result: o_disc_suspected
+      normal:
+        text: 阀门全开、管路和滤网看着通畅
+        next: q_process
+      unknown:
+        text: 不确定
+        next: q_process
+  q_process:
+    ask: 先看管网工况：泵/上游是否正常、管路是否转弯过多或口径不合适、阀前后压差/流量是否本来就低或有旁通？
+    options:
+      process:
+        text: 上游泵/工况变化、旁通打开或管网条件明显异常
+        result: o_process
+      normal:
+        text: 上游和管网看着正常
+        result: o_flow_teardown
+      unknown:
+        text: 不确定
+        result: o_flow_teardown
+  q_ext_leak:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      packing:
+        text: 阀杆/填料压盖处漏
+        result: o_packing_leak
+      flange:
+        text: 法兰、接头或管螺纹处漏
+        result: o_flange_leak
+      body:
+        text: 阀体砂眼、裂纹或阀体接合面漏
+        result: o_body_leak
+      unknown:
+        text: 不知道漏点
+        result: o_leak_teardown
+  q_noise:
+    ask: 声音/振动更像哪一种？
+    options:
+      waterhammer:
+        text: 启闭瞬间或停泵时“咚咚”撞击、管道强烈振动
+        result: o_waterhammer
+      check:
+        text: 止回阀阀瓣反复拍击、哒哒响
+        result: o_check_valve
+      cavitation:
+        text: 阀后持续啸叫、汽蚀声或振动
+        result: o_cavitation
+      loose:
+        text: 阀门内部零件松动、阀板晃动或管道支撑松动
+        result: o_loose_part
+      unknown:
+        text: 说不清
+        result: o_noise_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断阀门卡涩、内漏、堵塞还是泄漏问题。
+    action: 安全观察阀门型式、开关状态/指示、是否内漏/外漏、管路流量和声音。
+    needs: 至少补充“阀门型式、开关是否到位、内漏/外漏、流量/声音”。
+  o_actuator_fault:
+    level: confirmed
+    title: 电动/气动执行器电源、气源、信号或限位故障
+    finding: 现场看到没电、没气、信号/限位/过力矩报警，或执行器与阀杆脱开。
+    action: 由仪电人员检查电源、气源、信号、限位、过力矩和保护；手动方式可先按规程临时操作。
+    needs: 仪电检查与报警记录。
+  o_linkage_loose:
+    level: confirmed
+    title: 手轮/连接键/阀杆螺母松脱或连接打滑
+    finding: 现场看到手轮、连接键或阀杆螺母松脱，手轮空转或连接处打滑。
+    action: 停机隔离泄压后紧固/更换键、螺母或连接件，确认阀杆与阀板联动。
+    needs: 修复后手动全行程开关确认。
+  o_stem_jam:
+    level: confirmed
+    title: 阀杆锈蚀、结垢、弯曲或卡涩
+    finding: 停机后看到阀杆明显锈蚀、结垢、弯曲或卡涩。
+    action: 隔离泄压后清理、除锈、润滑阀杆，检查阀杆直线度和填料压盖；弯曲严重则更换。
+    needs: 修复后全行程开关确认。
+  o_debris_jam:
+    level: confirmed
+    title: 阀杆/导向/阀板处卡硬物、杂物或结泥
+    finding: 停机后看到阀杆、导向或阀板处卡硬物、杂物或结泥。
+    action: 隔离泄压后清除卡物，冲洗阀腔，检查密封面是否被划伤；上游加强除杂。
+    needs: 清理后全行程开关确认。
+  o_disc_suspected:
+    level: suspected
+    title: 阀板（闸板/蝶板）变形、松动、脱落或阀座损坏
+    finding: 现场看到或怀疑阀板变形/松动/脱落、阀座损坏，阀腔卡物挡流。
+    action: 隔离泄压后拆检阀板、阀杆连接和阀座，必要时更换阀板/阀座或整阀。
+    needs: 拆检确认损坏部位。
+  o_operation_teardown:
+    level: teardown
+    title: 阀门卡涩原因未确认，需复查行程与内部
+    finding: 阀杆、阀板和阀座外观未见明显异常，但开关仍困难。
+    action: 复核执行器输出/手轮力矩、行程限位、填料压紧度和阀内结垢，必要时解体检修。
+    needs: 力矩/行程记录和拆检结果。
+  o_not_closed:
+    level: confirmed
+    title: 阀门未关到位（行程/限位/手轮圈数或指示不对）
+    finding: 现场看到行程/限位不到、手轮未关到位或指示不对。
+    action: 重新调整限位/行程，按设备资料确认全关位置，手动全行程核对指示。
+    needs: 调整后确认全关、全开位置正确。
+  o_seat_debris:
+    level: confirmed
+    title: 密封面卡砂/杂物或结垢导致关闭不严
+    finding: 现场看到介质含砂/杂物明显，密封面卡杂物或结垢。
+    action: 隔离泄压后冲洗阀腔、清理密封面，开关数次排污；上游加强过滤/除砂。
+    needs: 清理后确认关闭严密。
+  o_seat_worn:
+    level: suspected
+    title: 密封面/阀座磨损、冲刷、划伤或老化
+    finding: 现场看到密封面/阀座明显磨损、冲刷、划伤或老化。
+    action: 隔离泄压后拆检密封面，研磨修复或更换阀座/密封件，必要时更换整阀。
+    needs: 拆检确认密封面状态。
+  o_check_valve:
+    level: suspected
+    title: 止回阀阀瓣卡开、关不严、拍击或倒流
+    finding: 现场看到/听到止回阀阀瓣卡开、关不严、反复拍击或倒流。
+    action: 隔离泄压后拆检阀瓣、销轴、弹簧和密封面，清理卡物并修复/更换；检查是否缺少缓冲装置。
+    needs: 拆检确认阀瓣和密封面状态。
+  o_lean_teardown:
+    level: teardown
+    title: 关不严/内漏原因未确认，需做密封性检查
+    finding: 关闭到位、密封面和介质外观未见明显异常，但仍有内漏/倒流。
+    action: 隔离后做阀门密封试验/压降检查，复核关闭方向和安装方向，必要时拆检密封面。
+    needs: 密封试验结果或拆检结果。
+  o_throttled:
+    level: confirmed
+    title: 阀门未全开、开度限制或限位/指示不对
+    finding: 现场看到阀门没全开、开度受限或限位/指示不对。
+    action: 按规程全开阀门并重新调整限位/指示，确认手轮/执行器到位。
+    needs: 调整后确认全开和流量恢复。
+  o_clogged:
+    level: confirmed
+    title: 阀前滤网、管路或阀腔堵塞/结垢
+    finding: 现场看到阀前滤网、管路或阀腔明显堵塞/结垢。
+    action: 停机隔离后清理滤网、管路和阀腔，必要时增设/清理过滤器。
+    needs: 清理后确认流量恢复。
+  o_process:
+    level: suspected
+    title: 上游泵/工况变化、旁通打开或管网条件异常
+    finding: 现场看到上游泵/工况变化、旁通打开或管网条件明显异常。
+    action: 核对泵运行、旁通阀状态、管网阻力和工况需求，调整运行方式。
+    needs: 工况记录和调整后流量观察。
+  o_flow_teardown:
+    level: teardown
+    title: 流量不足原因未确认，需复查阀门与管网
+    finding: 阀门全开、管路和上游工况未见明显异常，但流量仍低。
+    action: 复核阀门实际开度、阀腔/滤网结垢、管道堵塞和泵性能，必要时拆检阀门。
+    needs: 流量/压力记录和拆检结果。
+  o_packing_leak:
+    level: confirmed
+    title: 阀杆/填料压盖处泄漏
+    finding: 现场看到阀杆或填料压盖处泄漏。
+    action: 隔离泄压后适当紧固或更换填料，检查阀杆表面是否划伤；禁止带压紧固。
+    needs: 修复后确认无渗漏、开关灵活。
+  o_flange_leak:
+    level: confirmed
+    title: 法兰、接头或管螺纹处泄漏
+    finding: 现场看到法兰、接头或管螺纹处泄漏。
+    action: 隔离泄压后更换垫片/密封件，检查法兰面并按规定力矩紧固。
+    needs: 修复后确认无渗漏。
+  o_body_leak:
+    level: suspected
+    title: 阀体砂眼、裂纹或阀体接合面泄漏
+    finding: 现场看到阀体砂眼、裂纹或阀体接合面泄漏。
+    action: 隔离泄压后确认泄漏部位，轻微砂眼可按规程处理，裂纹/严重缺陷更换阀体或整阀。
+    needs: 拆检/探伤确认。
+  o_leak_teardown:
+    level: teardown
+    title: 外漏来源未确认，需隔离泄压后检查
+    finding: 只看到漏水/漏液，无法判断来自填料、法兰还是阀体。
+    action: 隔离泄压、清理外部后观察漏点，必要时拆检填料或法兰。
+    needs: 泄漏点照片或拆检结果。
+  o_waterhammer:
+    level: suspected
+    title: 水锤/启闭过快或停泵水锤
+    finding: 现场启闭瞬间或停泵时管道强烈撞击、振动，符合水锤特征。
+    action: 缓慢启闭阀门，检查止回阀/缓闭装置、管道支撑和排气，必要时增设水锤消除措施。
+    needs: 操作方式调整后观察；具体措施按管网设计确认。
+  o_cavitation:
+    level: suspected
+    title: 阀后汽蚀/节流噪声或振动
+    finding: 阀后持续啸叫、汽蚀声或振动。
+    action: 复核阀前后压差、开度和流量，避免长期小开度节流；检查阀门选型和管道条件。
+    needs: 压力/流量记录和阀门选型资料。
+  o_loose_part:
+    level: suspected
+    title: 阀门内部零件松动、阀板晃动或管道支撑松动
+    finding: 现场听到/看到阀门内部零件松动、阀板晃动或管道支撑松动。
+    action: 停机隔离泄压后拆检阀板、销轴和连接件，紧固管道支撑。
+    needs: 拆检确认。
+  o_noise_teardown:
+    level: teardown
+    title: 振动/异响原因未确认，需复查阀门与管网
+    finding: 外部未见水锤、汽蚀、松动等明显特征，异响仍存在。
+    action: 记录声音发生的工况，复核阀门开度、压差、管道支撑和介质含气情况，必要时拆检。
+    needs: 工况记录和拆检结果。
