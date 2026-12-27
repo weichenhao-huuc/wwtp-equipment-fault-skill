@@ -199,6 +199,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第4组第2条（10-r17）
     quote: 出口侧滑阀关闭。
+  - type: case
+    case_id: "shenyang-xinwuai-pump-station-closed-gate-2017"
+    title: "沈阳市新五爱泵站“6·19”电气设备淹溺停运较大事故调查报告"
+    author: "沈阳市新五爱泵站“6·19”事故联合调查组（报告未署名个人）"
+    year: 2019
+    venue: "沈阳市应急管理局事故调查报告（安全管理网全文转载，2019-09-12）"
+    note: "沈阳新五爱污雨水合建泵站（未写泵品牌/型号/泵型，跨品牌弱旁证）：2017-06-19 雨水泵自动启动时出水池 3 个闸门均关闭，水无法排出并从压力盖板溢出；只作“出口闸门关闭→泵运行但排水受阻/达不到工况”的弱旁证，原文是闸门而非滑阀、未测流量/扬程，不套事故损失数值，不计型号级覆盖。"
+    quote: "直接原因：１.在水位因降雨快速上升时，未及时启动手动污水泵的情况下，由于雨水出水池3个闸门均处于关闭状态，在雨水泵自动启动后，导致污水从雨水池压力盖板处溢出。"
 - id: c3
   cause: 水力部件堵塞。
   prior: high
@@ -251,6 +259,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第4组第4条（10-r19）
     quote: 旋转方向错误。
+  - type: case
+    case_id: "yuanling-waterworks-phase-reversal-2023"
+    title: "沅陵县自来水有限公司：助企“心贴心” 纾困“水务行”"
+    author: "曹玉芹（湖南日报·新湖南客户端通讯员）"
+    year: 2023
+    venue: "湖南日报·新湖南客户端（省级党媒新闻）"
+    note: "跨行业、跨泵型弱旁证：沅陵县山能环保科技有限公司供水泵房因外部电路整改导致供电相序改变→电机反转→水压不足、供水不畅；对象为供水泵，非污水厂、非潜污泵，只作“相序改变→反转→流量/压力不足”的旁证，不套用数值，不计型号级覆盖。"
+    quote: "此次水压不足系外部电路整改造成泵房内线路供电相序改变，从而引起电机反转，出现设备故障，造成供水不畅。"
 - id: c5
   cause: 管道系统中形成气垫。
   prior: medium
@@ -261,6 +277,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第4组第5条（10-r20）
     quote: 管道系统中形成气垫。
+  - type: case
+    case_id: "toronto-trunk-sewer-bypass-air-entrapment"
+    title: "Trunk Sewer Bypass with Vertical Turbine Pumps"
+    author: "Aquatech Dewatering Company, Inc（官方案例，未署名）"
+    year: "未标注（页面未给发布日期；访问日期 2026-12-27）"
+    venue: "Aquatech Dewatering 官方案例（厂商案例）"
+    note: "加拿大多伦多干渠施工旁通立式涡轮泵系统（跨应用/跨结构，未写原泵品牌型号，C 级弱旁证）：排气/真空释放阀位置不当→排出管高点积气形成气垫→运行不稳、扬程增加、性能下降；原文同时列能力不足/淹没深度不足等其他问题，只摘取气垫一项，不套流量/功率数值，不计型号级覆盖。"
+    quote: "Air and Vacuum relief valves were not installed in the proper location allowing for air to be entrapped at high points on the discharge line. This is another issue usually overlooked by some pumping system designers. Entrapped air in a pipeline results in erratic pump operation and increased head resulting in reduced pump performance."
 - id: c6
   cause: 水泵输送背压过高。
   prior: medium
@@ -271,6 +295,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第4组第6条（10-r21）
     quote: 水泵输送背压过高。
+  - type: case
+    case_id: "terneuzen-wwtp-pcp-backpressure"
+    title: "Long-life Bredel hose pumps for thickened sludge help to make waste less wasteful"
+    author: "无个人署名；Watson-Marlow Fluid Technology Solutions（WMFTS）"
+    year: "未标注（页面未给发布日期）"
+    venue: "Watson-Marlow Fluid Technology Solutions 官网·Case Study（厂商客户案例，带宣传性质）"
+    note: "荷兰 Scheldestromen 水务局 Terneuzen 污水处理厂螺杆泵（未写品牌/型号，非潜水离心泵；C 级跨泵型弱旁证）：100 mm 压水管长距离/弯头阻力叠加 6%～8% 干物质造成高背压→定转子磨损、输送能力持续下降、需提速维持流量，最终故障；只作“排出背压过高→输送能力下降”的弱旁证，原文高背压并非直接导致达不到工况点而是经磨损加速，不套用任何数值或“改软管泵”处置，不计型号级覆盖。"
+    quote: "This, in combination with a dry matter content between 6% and 8% (sludge and sand), ensured that the pump had a high back pressure. This caused the pump to wear out quickly."
 - id: c7
   cause: 水力部件出现磨损迹象。
   prior: medium
@@ -309,6 +341,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第4组第9条（10-r24）
     quote: 流体生成大量气体。
+  - type: case
+    case_id: "anqing-shouchuang-sludge-pump-air-entrainment-2022"
+    title: "迎高温 战酷暑 协力抢修保生产"
+    author: "张道胜（摄影：杨积胜）"
+    year: 2022
+    venue: "安庆市城市管理局官网（政府网站工作简讯）"
+    note: "跨品牌弱旁证：安庆首创二期两台剩余污泥泵运行电流异常、出泥量小，排查发现污泥泵房液位偏低、进水管夹气导致进水量不足，拆泵排气后恢复；原文未写泵品牌、型号及是否潜污泵，只作“进水管夹气（夹带气体）→进水量不足/性能下降”的旁证，原文不是流体自身大量产气，不套用数值，不计型号级覆盖。"
+    quote: "终于发现污泥泵房液位偏低进水管夹气，导致进水量不足，运行电流达不到正常值。"
 - id: c10
   cause: 接线只有两相（缺相）。
   prior: medium

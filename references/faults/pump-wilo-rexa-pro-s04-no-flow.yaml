@@ -88,6 +88,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p24 第3组第1条（10-r11）
     quote: 无流体。
+  - type: case
+    case_id: "rose-creek-voltage-imbalance-2016"
+    title: "One small box saves the day - twice - in pump system solution"
+    author: "Grundfos（官方案例，未署名个人）"
+    year: 2016
+    venue: "Grundfos Ireland Cases（厂商案例；事件发生于 2016 年春，页面未标发布日期）"
+    note: "跨品牌弱旁证：美国 Rose Creek 污水厂 6 台新装 Grundfos 潜水污水泵（未写型号，非 Wilo S04），文末第二次事件为 MP204 欠载报警，现场判断“没有抽送任何液体，液位设定过低”；只作“液位过低/无流体→欠载报警”的弱旁证，原文未明确写整改动作与恢复结果、四要素不完整，不把它写成“运行但无流量”，不套数值，不计型号级覆盖。"
+    quote: "We had an underload alarm,\" he says. \"That tells us right away that we're not pumping any liquid - we had our levels set too low. It took us just a minute to figure out what the issue was, where otherwise we'd be pulling pumps and trying to figure out what was going on. So there again, the MP204 saved the pump, the motor and a lot of time and maintenance."
 - id: c2
   cause: 入口堵塞。
   prior: high
