@@ -88,6 +88,14 @@ causes:
     doc: wilo-rexa-pro-s03
     section: 10 故障、原因和排除方法 第3组第1条（10-r11）
     quote: 无流体。
+  - type: case
+    case_id: "rose-creek-voltage-imbalance-2016"
+    title: "One small box saves the day - twice - in pump system solution"
+    author: "Grundfos（官方案例，未署名个人）"
+    year: 2016
+    venue: "Grundfos Ireland Cases（厂商案例）"
+    note: "美国佐治亚州 Rose Creek 污水厂 6 台新装 Grundfos 潜水污水泵（未写型号，非本系列）：MP204 报 underload 欠载报警，判断为未抽送任何液体、液位设定过低。原文未写整改动作及调整后的液位/流量数值，只写快速定位、避免吊泵和节省维护时间；仅作“液位过低/无流体→欠载报警”的不完整四要素跨品牌弱旁证，不套用数值，不计型号级覆盖。"
+    quote: "That tells us right away that we're not pumping any liquid - we had our levels set too low."
 - id: c2
   cause: 入口堵塞。
   prior: high
@@ -182,6 +190,14 @@ causes:
     doc: wilo-rexa-pro-s03
     section: 10 故障、原因和排除方法 第3组第4条（10-r14）
     quote: 出口侧管道系统或压力软管堵塞。
+  - type: case
+    case_id: "sheboygan-indiana-lift-station-check-valve-2009"
+    title: "Facility Focuses on Motors to Prevent Energy Waste"
+    author: "Adam Krug（Eaton）"
+    year: 2009
+    venue: "Control Engineering 项目报道（工业媒体）"
+    note: "Sheboygan Regional Wastewater 印第安纳大道提升泵站三台 60 hp 泵（原文未写泵品牌型号、泵型未写明，非本系列）：运行中无流量或仅部分流量，检查发现出口侧止回阀堵塞并拆除堵塞物；此处取运行中无流量方向。原文未写堵塞物材质和流量值，不套用 60 hp/115% FLA；跨品牌弱旁证，不计型号级覆盖。"
+    quote: "Maintenance personnel investigated, and found and removed a blockage in the check valve. Without Motor Insight, this issue would not have been detected until the next week when staff looked at the flow charts and realized that, when the pump was running, there was either no flow or only a partial flow."
 - id: c5
   cause: 间歇运行。
   prior: medium

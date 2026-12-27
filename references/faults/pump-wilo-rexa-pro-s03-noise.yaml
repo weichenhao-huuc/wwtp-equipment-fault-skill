@@ -127,6 +127,14 @@ causes:
     doc: wilo-rexa-pro-s03
     section: 10 故障、原因和排除方法 第5组第1条（10-r27）
     quote: 不允许的工况点。
+  - type: case
+    case_id: "cayuga-heights-wwtp-pump-noise-2025"
+    title: "Wilo Pumps Restore Reliability in Cayuga Heights Emergency Upgrade"
+    author: "Wilo USA（官方案例，未署名）"
+    year: "未标注（PDF 未标日期；村政府公告称收录于 Wilo 2025 年 1 月通讯）"
+    venue: "Wilo USA 官方案例 PDF（厂商案例）"
+    note: "美国纽约 Cayuga Heights 污水厂老旧 Allis-Chalmers 端吸泵（干式安装，非本系列；后换 Wilo-Rexa Norm 干式泵）：老泵叶轮磨损、铸件公差问题且需高转速运行→能耗高、维护频繁、噪声显著；换泵后在较低转速连续运行，噪声明显下降。原文未直写“不允许工况点/超出允许范围”，仅按需高转速运行作弱解释；跨结构 B 级弱旁证，不套用型号或数值，不计型号级覆盖。"
+    quote: "Maintaining the pumps was labor-intensive, and the noise level was significant."
 - id: c2
   cause: 水力部件堵塞。
   prior: high
@@ -185,6 +193,14 @@ causes:
     doc: wilo-rexa-pro-s03
     section: 10 故障、原因和排除方法 第5组第6条（10-r32）
     quote: 水力部件出现磨损迹象。
+  - type: case
+    case_id: "jiuquhe-lift-pump-impeller-wear-2020"
+    title: "污水处理厂提升泵叶轮口缘磨损分析与维修"
+    author: "方建飞、田洁、胡浩澜、周航（重庆市三峡水务有限责任公司九曲河污水处理厂）"
+    year: 2020
+    venue: "《设备管理与维修》2020 年第 21 期，59-60 页"
+    note: "重庆九曲河污水处理厂提升泵（论文未写品牌、型号、泵型，非本系列）：叶轮口缘磨损→间隙变大、效率降低、回转精度下降、振动增大→无法正常运行；镶耐磨环修复。只支持“水力部件磨损→振动增大”方向（噪声现象组含振动），跨品牌弱旁证，不套用间隙/材质等维修参数，不计型号级覆盖。"
+    quote: "叶轮口缘磨损后，口缘与密封环的间隙变大，造成提升效率降低，同时影响叶轮回转精度，振动增大，最终导致提升泵无法正常运行。"
 - id: c7
   cause: 电机轴承磨损。
   prior: low
@@ -195,6 +211,22 @@ causes:
     doc: wilo-rexa-pro-s03
     section: 10 故障、原因和排除方法 第5组第7条（10-r33）
     quote: 电机轴承磨损。
+  - type: case
+    case_id: "thief-river-falls-lift-station-bearing-2013"
+    title: "Replacement Submersible Pumps Increase Lift Station Efficiency"
+    author: "Steve London"
+    year: 2013
+    venue: "Pumps & Systems 项目报道（泵行业媒体）"
+    note: "美国明尼苏达 Thief River Falls 9 号提升泵站两台 75 hp 潜水污水泵（原文未写品牌型号，非本系列）：泵因轴承故障失效，运行噪声极大（deafening、rhythmic clunking）；临时更换耐磨环和叶轮仅缓解，后换两台 80 hp 自清洁泵。原文未写“电机轴承”及轴承型号，仅作轴承故障→显著噪声的跨品牌弱旁证，不套用 75/80 hp 或流量数值，不计型号级覆盖。"
+    quote: "Once in operation, one of these less expensive pumps failed within the first two years because of a bearing failure."
+  - type: case
+    case_id: "williams-monaco-wwtp-bearing-wear-2012"
+    title: "Pump Upgrade Resolves Shaking, Leaking Seal Problems"
+    author: "WaterWorld（文章未署名）"
+    year: 2012
+    venue: "WaterWorld 项目报道（水行业媒体）"
+    note: "美国科罗拉多 Henderson 的 Williams-Monaco 污水厂进水提升泵站 4 台 60 hp 潜水排污泵干坑安装（原文未写品牌型号，非本系列）：密封完整性受侵蚀→泄漏→轴承加速磨损；旧泵长期振动，逐台换新泵后振动测试确认消除。跨品牌弱旁证，不套用 60 hp/节电数值，不计型号级覆盖。"
+    quote: "Foremost among maintenance concerns was the erosion of seal integrity of the pumps that allowed leaks resulting in accelerated bearing wear."
 - id: c8
   cause: 水泵已夹紧安装。
   prior: medium

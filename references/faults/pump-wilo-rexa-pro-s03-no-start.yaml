@@ -84,6 +84,14 @@ causes:
     doc: wilo-rexa-pro-s03
     section: 10 故障、原因和排除方法 第1组第2条（10-r2）
     quote: 触发保险丝、电机保护开关或监控设备
+  - type: case
+    case_id: "rose-creek-voltage-imbalance-2016"
+    title: "One small box saves the day - twice - in pump system solution"
+    author: "Grundfos（官方案例，未署名个人）"
+    year: 2016
+    venue: "Grundfos Ireland Cases（厂商案例）"
+    note: "Rose Creek 污水厂 6 台 Grundfos 潜水污水泵（未写型号，非本系列）：多台泵尝试启动即触发 MP204 电机保护单元报警停机；切至发电机后报警消失，确认外部供电不良，修复变电站故障稳压器后恢复。只支持“监控设备/电机保护动作→启动即停机”方向，原文未写保险丝熔断或机械保护开关跳闸；与 trip 10-r7 为同一供电事件的不同现象面；跨品牌弱旁证，不套用数值，不计型号级覆盖。"
+    quote: "So he went down to the influent station and tried starting one pump. It went into alarm and shut off. He started a second pump. Alarm, shut off. He went to a third pump - alarm, shut off."
 - id: c3
   cause: 密封室监控设备（选配）电路断路（取决于接线）。
   prior: low
