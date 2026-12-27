@@ -84,6 +84,14 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r4
     quote: 过滤时进料压力过高
+  - type: case
+    case_id: tianzhuang-coal-prep-filter-press-2013
+    title: 快开式精煤压滤机在田庄选煤厂的应用
+    author: 朱钢村
+    year: 2013
+    venue: 《选煤技术》2013 年第 41 卷第 4 期 38–42 页（中文技术期刊）
+    note: 平顶山天安煤业田庄选煤厂 3 台 X10MZGFK300/1500-UB 快开式精煤压滤机（跨品牌、跨行业、跨机型，非金凯地型号级）：上料泵原未变频，上料压力达到 0.8 MPa 左右且速度过快，常导致中心孔堵塞、滤板破裂、上料管堵塞；加变频后最高上料压力控制在 0.4～0.5 MPa，上述现象消除；只作“进料压力过高—滤板破裂”跨品牌弱旁证，不套用 0.8/0.4～0.5 MPa、300 m²、180 m³/h 等数值。
+    quote: 泵上料压力过高（达到0.8 MPa左右），且上料速度过快的问题，常常导致压滤机中心孔堵塞，滤板破裂，上料管堵塞
 - id: c2
   cause: 进料温度过高
   prior: high
@@ -104,6 +112,14 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r4
     quote: 进料速度过快
+  - type: case
+    case_id: tianzhuang-coal-prep-filter-press-2013
+    title: 快开式精煤压滤机在田庄选煤厂的应用
+    author: 朱钢村
+    year: 2013
+    venue: 《选煤技术》2013 年第 41 卷第 4 期 38–42 页（中文技术期刊）
+    note: 同一田庄选煤厂快开式精煤压滤机案例（跨品牌、跨行业、跨机型，非金凯地型号级）：原文写“且上料速度过快的问题，常常导致压滤机中心孔堵塞，滤板破裂，上料管堵塞”，处置为给上料泵加变频控制转速；与 c1 同一处置同时解决压力与速度问题，原文未分开给两次事件；只作进料速度过快—滤板破裂弱旁证，不套用其压力、流量、机型参数。
+    quote: 且上料速度过快的问题，常常导致压滤机中心孔堵塞，滤板破裂，上料管堵塞
 - id: c4
   cause: 滤板进料孔堵窭
   prior: medium
@@ -114,6 +130,14 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r4
     quote: 滤板进料孔堵窭
+  - type: case
+    case_id: tianzhuang-coal-prep-filter-press-2013
+    title: 快开式精煤压滤机在田庄选煤厂的应用
+    author: 朱钢村
+    year: 2013
+    venue: 《选煤技术》2013 年第 41 卷第 4 期 38–42 页（中文技术期刊）
+    note: 同一田庄选煤厂快开式精煤压滤机案例（跨品牌、跨行业、跨机型，非金凯地型号级）：原文写“造成压滤机中心孔堵塞”，该机中心孔即进料孔，未用“堵窭”二字；加变频限压后“消除了中心孔堵塞”，只作同义弱旁证，不套用其压力、处理量等数值。
+    quote: 常常导致压滤机中心孔堵塞，滤板破裂，上料管堵塞
 - id: c5
   cause: 滤布破损、出液口堵塞
   prior: medium
