@@ -1,12 +1,12 @@
 # 跨品牌/跨类案例全库复核（2026-12-27）
 
-本表复核 `references/faults/*.yaml` 中全部带“跨品牌/跨型号/跨系列/跨设备/跨行业/跨场景/跨泵型/跨结构/跨机型/跨阀门/跨类别/跨类型”等标记的案例引用，共复核 **188 个去重案例、754 次跨品牌/跨类引用**（第 48 次新增 1 个跨品牌弱旁证 `tangshan-runtao-blower-bearing-2025` 并复用 3 篇既有案例 `yu-ming-2012`、`zhou-zhaoju-pipe-noise-2000`、`shijiazhuang-gxq-wwtp-pipe-leak`，共 4 次引用；第 46/47 次新增 2 个跨品牌弱旁证 `daliuta-wwtp-lw350-centrifuge-debug-2022`、`hebei-shenghua-lw720a-pvc-overload-2009` 并新增 3 次既有案例引用 `ca-carbonate-paper-machine-screw-pump-hardening-seal-2021`、`huangbeng-shaanxi-reverse-wiring-2022`、`changqing-drilling-lw600-centrifuge-faults-2018`，共 5 次引用；第 45 次新增 1 个跨品牌弱旁证 `baijiacheng-basement-pump-noise-2012` 并复用 8 篇既有案例，其中 `huangbeng-shaanxi-reverse-wiring-2022` 首次进入本表，共 9 次引用；另新增 1 篇未挂载边界案例 `zhuhai-xinqing-lift-pump-overheat-2020` 不在本表；第 44 次新增 8 个跨品牌弱旁证、5 次既有案例复用，共 13 次引用；第 42 次新增 2 个跨品牌弱旁证、2 次引用；第 43 次复用 8 个既有跨品牌案例新增 23 次引用、0 个新案例；第 41 次新增 2 次引用、2 个新案例；第 38 次新增 2 次引用、2 个新案例；第 39 次新增 14 次引用、6 个新案例；第 37 次新增 25 次引用、6 个新案例；第 36 次新增 21 次引用、5 个新案例；第 34 次新增 27 次引用、6 个案例；其中 `kaopu-bkw-2026`、`liu-xiangbin-wwtp-grating`、`sohu-blower-reverse-2019` 共 6 次引用备注未写“跨”字，但按实际品牌/型号差异仍属跨类）。复核口径按“同功能、同结构、同机理”的原则分三级：
+本表复核 `references/faults/*.yaml` 中全部带“跨品牌/跨型号/跨系列/跨设备/跨行业/跨场景/跨泵型/跨结构/跨机型/跨阀门/跨类别/跨类型”等标记的案例引用，共复核 **190 个去重案例、759 次跨品牌/跨类引用**（第 49 次新增 2 个跨品牌弱旁证 `shanghai-xinghuo-centrifuge-solenoid-leak`、`jiaqing-feed-pump-motor-oil-leak-2022` 并复用 3 篇既有案例 `han-chuan-2025`、`taihe-wwtp-pump-coupling-loose-2025`、`hardenberg-de-aak-pump-vibration-2020`，共 5 次引用；第 48 次新增 1 个跨品牌弱旁证 `tangshan-runtao-blower-bearing-2025` 并复用 3 篇既有案例 `yu-ming-2012`、`zhou-zhaoju-pipe-noise-2000`、`shijiazhuang-gxq-wwtp-pipe-leak`，共 4 次引用；第 46/47 次新增 2 个跨品牌弱旁证 `daliuta-wwtp-lw350-centrifuge-debug-2022`、`hebei-shenghua-lw720a-pvc-overload-2009` 并新增 3 次既有案例引用 `ca-carbonate-paper-machine-screw-pump-hardening-seal-2021`、`huangbeng-shaanxi-reverse-wiring-2022`、`changqing-drilling-lw600-centrifuge-faults-2018`，共 5 次引用；第 45 次新增 1 个跨品牌弱旁证 `baijiacheng-basement-pump-noise-2012` 并复用 8 篇既有案例，其中 `huangbeng-shaanxi-reverse-wiring-2022` 首次进入本表，共 9 次引用；另新增 1 篇未挂载边界案例 `zhuhai-xinqing-lift-pump-overheat-2020` 不在本表；第 44 次新增 8 个跨品牌弱旁证、5 次既有案例复用，共 13 次引用；第 42 次新增 2 个跨品牌弱旁证、2 次引用；第 43 次复用 8 个既有跨品牌案例新增 23 次引用、0 个新案例；第 41 次新增 2 次引用、2 个新案例；第 38 次新增 2 次引用、2 个新案例；第 39 次新增 14 次引用、6 个新案例；第 37 次新增 25 次引用、6 个新案例；第 36 次新增 21 次引用、5 个新案例；第 34 次新增 27 次引用、6 个案例；其中 `kaopu-bkw-2026`、`liu-xiangbin-wwtp-grating`、`sohu-blower-reverse-2019` 共 6 次引用备注未写“跨”字，但按实际品牌/型号差异仍属跨类）。复核口径按“同功能、同结构、同机理”的原则分三级：
 
 - **A 级（同功能同结构同类型，可跨品牌借用）**：如不同厂家同类型潜污泵、同类型罗茨鼓风机、同类型板框压滤机、同类型卧螺离心机；可借用故障机理、排查思路与处置经验，但不套型号级参数/阈值/备件。
 - **B 级（同大类但结构/泵型/机型有差异，仅作参考）**：如潜水轴流泵→潜污泵、周边传动刮泥机→中心传动刮泥机、快开压滤机→板框压滤机；不能直接照搬结构、型号或数值。
 - **C 级（跨设备/跨泵型，仅通用机理低置信线索）**：如曝气设备电机→格栅、无轴螺旋输送器→转鼓格栅、螺杆泵→离心潜污泵；不能当作同型号或同结构案例。
 
-**统计**：A 级 114 个案例（560 次引用）、B 级 58 个案例（161 次引用）、C 级 18 个案例（33 次引用）；`terneuzen-wwtp-pcp-backpressure` 对螺杆泵按 A 级、对潜污泵按 C 级分别计入引用次数；`kelamayi-petrochemical-filter-press-2012` 对板框压滤机按 A 级、对叠螺式污泥脱水机按 C 级分别计入引用次数；`huangbeng-shaanxi-reverse-wiring-2022` 对切割型潜水排污泵按 C 级、对螺杆泵按 A 级分别计入。
+**统计**：A 级 114 个案例（560 次引用）、B 级 58 个案例（161 次引用）、C 级 23 个案例（38 次引用）；`terneuzen-wwtp-pcp-backpressure` 对螺杆泵按 A 级、对潜污泵按 C 级分别计入引用次数；`kelamayi-petrochemical-filter-press-2012` 对板框压滤机按 A 级、对叠螺式污泥脱水机按 C 级分别计入引用次数；`huangbeng-shaanxi-reverse-wiring-2022` 对切割型潜水排污泵按 C 级、对螺杆泵按 A 级分别计入；`han-chuan-2025`、`taihe-wwtp-pump-coupling-loose-2025`、`hardenberg-de-aak-pump-vibration-2020` 对各自原设备类型按原等级、对 MDS410 叠螺式污泥脱水机按 C 级分别计入。
 
 > 说明：本表是文档/设备类型层面的复核，不是物理实验；同一案例对螺杆泵条目为 A、对潜污泵条目为 C（`terneuzen-wwtp-pcp-backpressure`）。
 
@@ -37,7 +37,7 @@
 | `grundfos-kxg034-2024` | 切割型潜水排污泵、潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `gumi-dogae-drum-screen-gear-wear-2026` | 转鼓式格栅除污机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `guo-lin-song-2022` | 切割型潜水排污泵、潜水排污泵 | B | 潜水轴流泵与潜水排污泵叶轮/水力结构不同，按 B 级参考 |
-| `han-chuan-2025` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
+| `han-chuan-2025` | 罗茨鼓风机、叠螺式污泥脱水机 | A（罗茨鼓风机）/ C（叠螺式污泥脱水机） | 对罗茨鼓风机为同功能同结构同类型跨品牌，可跨品牌借用；对 MDS410 叠螺式污泥脱水机为跨设备 C 级弱旁证：汉川某污水站罗茨风机（未写品牌型号）启动后明显异响，检查电机前后轴承长时间未加油脂、干摩擦并加速磨损，换脂并更换磨损较重轴承后启动顺畅无异响；仅支持“电机轴承缺脂/磨损→异响”通用机理，不套罗茨风机齿轮油牌号/轴承处置，不折算型号级覆盖；4 次引用（罗茨鼓风机 A 级 3 次、MDS410 `motor-abnormal-noise` c1/trouble-r8 C 级 1 次） |
 | `hangzhou-xiangfu-waterworks-low-turbidity-2021` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `hangzhou-xiaoshan-airport-gate-valve-2025` | 切割型潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `hebei-chengde-filter-press-cloth-2025` | 板框压滤机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
@@ -103,6 +103,7 @@
 | `shanghai-minhang-waterworks-differential-test` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `shanghai-waterworks-screw-wear-2025` | 叠螺式污泥脱水机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `shanghai-xinghuo-sludge-valve` | 潜水排污泵 | B | 水厂污泥泵电动闸阀与 XFP 潜污泵泵型不同，仅闸阀开度机理通用，按 B 级参考 |
+| `shanghai-xinghuo-centrifuge-solenoid-leak` | 叠螺式污泥脱水机 | C | 上海星火中法供水有限公司官网“公司动态”（页面未标发布日期，2026-12-27 检索），脱水机房离心脱水机反冲洗管路电磁阀无法完全关闭滴漏；检查为阀内泥沙等杂质，清洗阀体/密封圈并加 Y 型过滤器后复发，调整电磁阀出口与离心机进泥管间距后滴漏解决；供水企业/离心机反冲洗系统，非污水厂/非叠螺机，未写品牌型号，跨设备跨行业 C 级弱旁证，仅支持“异物→电磁阀关不严滴漏→清除异物并隔离污染源后恢复”，不套 Y 型过滤器/管路间距，不折算型号级覆盖；1 次引用（MDS410 `solenoid-water-leak` c1/trouble-r36） |
 | `shangjingtao-scraper-bolt-derail-2013` | 中心传动刮泥机 | B | 周边传动刮泥机与中心传动刮泥机结构不同，按 B 级参考 |
 | `shaoxing-centrifuge-retrofit-2014` | 卧螺离心机 | B | 液压差速卧螺离心机与智楷双电机/差速器结构不同，按 B 级参考 |
 | `shaoxing-phase2-centrifuge-2020` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
@@ -173,11 +174,11 @@
 | `shenyang-xinwuai-pump-station-closed-gate-2017` | 潜水排污泵 | B | 沈阳新五爱污雨水合建泵站事故调查报告（未写泵品牌型号/泵型），雨水泵启动时 3 个出水闸门关闭→无法排出溢流；仅“出口阀门关闭→泵运行但无法排出/达不到工况”参考，不套事故损失数值；2 次引用（EBARA no-function c6、Wilo Rexa PRO-S04 low-performance c2） |
 | `taiyuan-jinyang-grit-pump-sand-2026` | 潜水排污泵 | C | 太原晋阳区域保障所 4 号吸砂泵（曝气沉砂池排砂泵，跨设备、未写品牌型号），叶轮被泥沙+塑料袋/纤维缠绕→转动受阻、电流偏高；非单纯混砂唯一原因，不套数值；1 次引用（EBARA overcurrent c2） |
 | `tulln-wwtp-highwater-pump-2026` | 潜水排污泵 | B | MOLL-MOTOR 官方案例，奥地利 Tulln 污水厂 37 kW 潜水防洪泵（未写品牌型号、37 kW 超出 SE/SL 9–30 kW），保护开关损坏→两相运行→电机绕组热过载/绝缘损坏；跨系列、原发原因非供电缺相，仅“两相/缺相运行→绕组热损坏”参考，不套数值；1 次引用（Grundfos trip c1） |
-| `hardenberg-de-aak-pump-vibration-2020` | 潜水排污泵 | B | Xylem 官方案例，荷兰 Hardenberg de Aak 干式泵站旧泵（未写品牌型号，换用 Flygt 13.5 kW N 液压新泵），旧泵电机故障+长期磨损→振动/共振、居民投诉；跨结构，仅“泵本体电机故障/磨损→振动”参考，不套数值；1 次引用（Grundfos noise c4） |
+| `hardenberg-de-aak-pump-vibration-2020` | 潜水排污泵、叠螺式污泥脱水机 | B（潜水排污泵）/ C（叠螺式污泥脱水机） | Xylem 官方案例，荷兰 Hardenberg de Aak 干式泵站旧泵（未写品牌型号，换用 Flygt 13.5 kW N 液压新泵），旧泵电机故障+长期磨损→振动/共振、居民投诉；对潜水排污泵按跨结构 B 级参考；对 MDS410 叠螺式污泥脱水机按跨品牌/跨结构/跨设备 C 级弱旁证，仅支持“电机故障/磨损→振动/共振”，原文未拆检具体电机故障部位、电机故障与泵体磨损并存，不认定单一根因，不套数值、不折算型号级覆盖；2 次引用（Grundfos noise c4、MDS410 `motor-vibration` c2/trouble-r11） |
 | `taiyuan-longcheng-no1-pump-trip-2025` | 潜水排污泵 | A | 太原龙城一号泵站 2 号污水泵（未写品牌型号），水泵倾倒→电缆进水→控制柜缺相→跳闸且无法重启，另见耦合器/导轨断裂；同类型潜污泵跨品牌，仅“缺相→跳闸/无法启动”与“电缆受潮→缺相”参考，c7 原文非护套/芯线破损已注明，不套数值；3 次引用（Grundfos trip c1/c7、Wilo Rexa PRO-S04 no-start c2） |
 | `yangzhou-laiyinyuan-garage-pump-2026` | 潜水排污泵 | B | 扬州莱茵苑小区 46# 车库积水坑排污泵（未写品牌型号、住宅小区而非污水厂），一台对地短路烧毁、另一台叶轮轴磨损空转无法抽水；跨场景，仅“叶轮/轴磨损→空转无法抽水”参考，不套数值；1 次引用（Grundfos low-flow c2） |
 | `taiyuan-fendong-check-valve-reverse-2025` | 潜水排污泵 | B | 太原汾东污水处理厂 MBR 膜池产水泵（未写品牌型号，非潜水排污泵），逆止阀突发故障伴电机倒转→流量下降、异常声响，更换逆止阀恢复；跨结构，仅“反转→流量下降/异常声响”参考，原文反转非相序错误已注明，不套数值；4 次引用（Grundfos low-flow c1、noise c2；KSB Amarex N S vibration-noise 8-r12；EBARA DL W/C vibration-noise c1） |
-| `taihe-wwtp-pump-coupling-loose-2025` | 潜水排污泵 | A | 江西泰和污水处理厂二期 3 台自耦安装提升泵（未写品牌型号），安装不规范→自耦装置底座完全松动→晃动剧烈、噪声大、水量减少，切除旧螺栓重新固定并水泥浇筑修复；同类型潜污泵跨品牌，仅“自耦装置安装/固定不良→水量减少/振动噪声”参考，原文为底座松动而非泵体接口未到位，不套数值；2 次引用（Grundfos low-flow c8、noise c8） |
+| `taihe-wwtp-pump-coupling-loose-2025` | 潜水排污泵、叠螺式污泥脱水机 | A（潜水排污泵）/ C（叠螺式污泥脱水机） | 江西泰和污水处理厂二期 3 台自耦安装提升泵（未写品牌型号），安装不规范→自耦装置底座完全松动→晃动剧烈、噪声大、水量减少，切除旧螺栓重新固定并水泥浇筑修复；对潜水排污泵为同类型跨品牌 A 级，仅“自耦装置安装/固定不良→水量减少/振动噪声”参考，原文为底座松动而非泵体接口未到位；对 MDS410 叠螺式污泥脱水机为跨设备 C 级弱旁证，仅支持“固定螺栓松动→晃动/振动/噪声→紧固后恢复”，松动部位是自耦底座而非电机、无振动测值，不套数值、不折算型号级覆盖；3 次引用（Grundfos low-flow c8、noise c8、MDS410 `motor-vibration` c1/trouble-r10） |
 | `changqing-drilling-lw600-centrifuge-faults-2018` | 卧螺离心机 | A | 《设备管理与维修》2018 年第 1 期，长庆钻井 LW600（未写厂家，油田钻井固控），差速器输出轴承碎裂→安全销剪断，滚针轴承损坏散落卡在滚筒轴与螺旋之间→两者同转；同功能同结构跨品牌/跨行业，不套数值；3 次引用（智楷 diff-speed c3、no-discharge c4、diff-temp c4；diff-temp 仅作内部轴承损坏机理，原文未测温度） |
 | `dushanzi-petrochemical-sludge-centrifuge-vibration-2023` | 卧螺离心机 | A | 企业技术文档（原刊未标注），独山子石化 GEA Westfalia 离心机，油泥/PAM 黏附堵塞螺旋槽并伴螺旋叶片不规则磨损→间隙变大、固体输送与分离效果下降；同功能同结构跨品牌/跨行业，不套数值；1 次引用（智楷 cake-wet c7） |
 | `lanzhou-petrochemical-wwtp-centrifuge-instrument-faults-2010` | 卧螺离心机 | A | 《甘肃科技》2010 年第 23 期，兰州石化污水处理厂卧螺离心机，PAM 在液位计传感器探头结块→指示不准→设备误动作；同功能同结构跨品牌/跨行业，不套数值；1 次引用（智楷 shutdown c9） |
@@ -191,6 +192,7 @@
 | `shijiazhuang-gxq-wwtp-pipe-leak` | 罗茨鼓风机 | C | 石家庄高新区污水处理厂 DN1200 曝气螺旋钢管受损漏气，改造更换/焊接管道、安装盲板并紧固法兰后 3 台鼓风机启动、试运行无漏气；系统级、无风机品牌型号、未记录低流量实测/检漏方式，漏点为管体而非法兰/接头，仅部分满足“管道漏气”confirm，属跨品牌 C 级弱旁证，不套数值；2 次引用（JGR low-flow c1/9-r20、HDSR low-flow c1） |
 | `zhou-zhaoju-pipe-noise-2000` | 罗茨鼓风机 | B | 周兆驹等《污水处理厂罗茨风机噪声的综合治理》，《中国给水排水》2000 年第 11 期，山东某污水厂 9 台德国 RV73.5L2G 射流曝气罗茨风机（跨品牌、非 JGR/HDSR）；原文为排气管道再生噪声与固体传声、非严格声学共鸣，扩大汇流管/改支撑/加橡胶阻尼/加装消声器后噪声明显下降，与“管道共鸣”confirm 部分相近，B 级弱旁证，不套数值；2 次引用（JGR noise c8/9-r11、HDSR noise c8） |
 | `jiande-civil-defense-pump-discharge-pipe-fracture-2022` | 切割型潜水排污泵 | B | 杭州市人防办工作动态，建德市人防工程 1 号排水泵（未写泵型/品牌型号，非污水厂），排出管焊接部位断裂、抽水管移位致接口破损→集水井水位几乎不降、出水管上部大量水回流，抢修 2 小时后恢复；跨行业/跨结构，仅“排出管泄漏→排水能力下降/水位不降”弱旁证，原文未测流量，不双挂 low-flow c6、不套 2 小时/24 小时，1 次引用（EBARA DL W/C low-flow c8/12-r28） |
+| `jiaqing-feed-pump-motor-oil-leak-2022` | 叠螺式污泥脱水机 | C | 刘明明、李伟《加氢进料泵电机油封漏油原因及安装改进建议》，《河南化工》2022 年第 5 期 38–39 页，加氢裂化装置加氢进料泵 P1001A 电机（原文未写厂名/电机品牌型号，非污水厂/非叠螺机）：运行中电机轴承箱油封漏油，电机底部排污口/主接线盒端面渗油；拆检油封梳齿磨损，油封定位销与轴承箱上盖定位销开孔不同向致油封强压变形、圆度下降，内侧油封无回油孔、最外侧回油孔朝上；更换带回油孔油封并正确安装后漏油解决、连续运行 4 个多月；跨行业/跨设备 C 级弱旁证，仅支持“电机油封/回油问题→电机侧漏油→更换并正确安装后恢复”，不等同 MDS410“电机故障/更换电机”，不套油封型号/65/75℃/0.11 MPa/4 个月等数值，不折算型号级覆盖；1 次引用（MDS410 `motor-oil-leak` c1/trouble-r12） |
 | `courtry-float-jam-2026` | 切割型潜水排污泵 | B | 法国 Courtry 住宅雨水提升泵站（维修企业项目案例，未写泵型/品牌型号），泵从支架脱落歪倒、浮球被井壁卡住→系统不能正常触发，排空解卡并固定泵/排出管后恢复；原文同时有支架脱落/排出管连接不完整，不能全归因浮球卡阻，不挂 no-start c10，不套 2 m/10 m，1 次引用（EBARA DL W/C no-start c1/12-r1） |
 | `hebei-flood-pump-voltage-drop-2017` | 切割型潜水排污泵 | B | 河北某选矿车间 110 kW 防汛泵（星三角启动，未写泵型/品牌型号），电源线路 200 多米外+新增负荷→角运行时电压严重下降、接触器线圈电压过低无法保持吸合、启动失败；跨行业/跨结构，不挂 no-start c3，不套 300 V/110 kW，1 次引用（EBARA DL W/C no-start c4/12-r4） |
 | `qingxi-top-cover-drainage-fuse-2002` | 切割型潜水排污泵 | B | 《广东电力》2002 年 15 卷 2 期，青溪水电厂水轮机顶盖排水泵控制回路（未写泵型/品牌型号），1995–1996 控制电源保险熔断 9 次（整流二极管击穿/控制电源接地短路），改 PLC 后控制回路故障归零；熔断的是控制电源保险非主回路且未逐字写不能启动，仅极弱旁证，不挂 c9/c6/c7，不套次数/220 V，1 次引用（EBARA DL W/C no-start c8/12-r8） |

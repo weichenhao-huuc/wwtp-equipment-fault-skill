@@ -50,6 +50,14 @@ causes:
     doc: lifeng-mds410
     section: 第25页“发生异常情况时的处理”p25 第10行（trouble-r10）
     quote: 螺丝松动
+  - type: case
+    case_id: "taihe-wwtp-pump-coupling-loose-2025"
+    title: "团结一心 攻坚克难——泰和污水处理厂紧急抢修纪实"
+    author: "肖水凤"
+    year: 2025
+    venue: "南昌水业集团有限责任公司官网基层动态（2025-01-20）"
+    note: "江西泰和污水处理厂二期提升泵（3 台自耦安装潜污泵，原文未写品牌型号；跨设备，非叠螺机/立丰 MDS410）：3 台自耦装置底座完全松动，运行时晃动剧烈、噪声大且水量减少；切除旧螺丝、重新安装固定螺栓并以水泥浇筑二次加固后修复。仅作 MDS410 `motor-vibration` c1/trouble-r10“螺丝松动→电机振动”的跨设备 C 级弱旁证，仅支持“固定螺栓松动→晃动/振动/噪声→紧固后恢复”通用机理；松动部位是自耦装置底座而非电机，原文无振动测值，不套用数值，不折算型号级覆盖。"
+    quote: "二期提升泵因安装不规范，3台自耦装置底座完全松动，运行时晃动剧烈、噪声大且水量减少。"
 - id: c2
   cause: 电机故障
   prior: medium
@@ -60,6 +68,14 @@ causes:
     doc: lifeng-mds410
     section: 第25页“发生异常情况时的处理”p25 第11行（trouble-r11）
     quote: 电机故障
+  - type: case
+    case_id: "hardenberg-de-aak-pump-vibration-2020"
+    title: "Xylem solves vibration problem in wastewater pumping station"
+    author: "Xylem 官网（未署名作者，引述 Hardenberg 市镇下水道管理员 Herman Weekamp）"
+    year: 2020
+    venue: "Xylem 官网应用案例（2020-07-16）"
+    note: "荷兰 Hardenberg 市 de Aak 干式安装污水泵站旧泵（原文未写旧泵品牌型号，非叠螺机/立丰 MDS410）：居民投诉污水泵站振动/共振，原文明确存在 malfunctioning pump motor 且旧泵长期运行显著磨损；调整控制器设置未解决，更换新泵后运行平稳、投诉消失。仅作 MDS410 `motor-vibration` c2/trouble-r11“电机故障→电机振动”的跨品牌/跨结构/跨设备 C 级弱旁证；原文电机故障与泵体磨损并存、未拆检具体电机故障部位，不能认定单一根因；不套用 Flygt 13.5 kW 或泵型参数，不折算型号级覆盖。"
+    quote: "We had to deal with a malfunctioning pump motor, and had established that the pump was already relatively old"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
