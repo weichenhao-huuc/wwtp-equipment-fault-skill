@@ -134,6 +134,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p24 第2组第3条（10-r6）
     quote: 接线只有两相。
+  - type: case
+    case_id: "zhang-hui-2024"
+    title: "QW型潜污泵电机烧毁故障原因分析与处理"
+    author: "张慧、季国宾、郭骏、梁强、魏晓丰（中海油田能源发展装备技术有限公司）"
+    year: 2024
+    venue: "《电器工业》2024 年第 4 期，43-46 页"
+    note: "既有案例复用：渤海地区某油气终端处理厂 50BWQB15-28-3 型潜污泵（QW 型，非 Wilo S04）解剖见两相线圈烧毁、另一相完好、现场保护未动作，判断为缺相引起的过载烧毁；原文后文又写“一台电机跳闸后合不上闸”，不是“启动后很快触发电机保护”的及时动作，且保护未动作、电机已烧毁，只作“缺相→两相绕组烧毁/跳闸”的弱旁证，不套用 3 kW 参数或修复方案，不计型号级覆盖。"
+    quote: "根据电机现场解剖情况可以看出，电机有两相线圈被烧毁，另一相线圈完好，且现场保护未动作。因此判断电机是由缺相引起的过载烧毁的"
 - id: c4
   cause: 相位之间电压差异大。
   prior: medium
@@ -144,6 +152,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p24 第2组第4条（10-r7）
     quote: 相位之间电压差异大。
+  - type: case
+    case_id: "rose-creek-voltage-imbalance-2016"
+    title: "One small box saves the day - twice - in pump system solution"
+    author: "Grundfos（官方案例，未署名个人；引述 Plant Manager Mike Venters、Maintenance Supervisor Jamie Veley）"
+    year: 2016
+    venue: "Grundfos Ireland Cases（厂商案例；事件发生于 2016 年春，页面未标发布日期）"
+    note: "美国佐治亚州 Woodstock 市 Rose Creek Wastewater Treatment Plant 6 台新装 Grundfos 潜水污水泵（未写型号，非 Wilo S04；A 级同功能同结构跨品牌，不计型号级）：启动即报警停机，MP204 报 Current Asymmetry 12.9%，切至发电机后报警消失→确认站内电源异常→变电站调压器故障；电力公司修复后电流不对称降至 1%–2%。原文测到的是电流不对称并追溯至电源/调压器，未给三相电压数值，只作“电源相位不平衡→保护报警停机”的弱旁证，不套数值。"
+    quote: "\"With the generator, the alarm from the MP204 disappeared, thus confirming a bad power feed to the station,\" Watson says. \"Once we checked all the MP204's, it was clear they were all seeing the same issue.\" The plant called its local power company, which sent a truck to a nearby sub-station and confirmed that it had a faulty regulator. The electrician fixed the problem, making the power feeding the station nearly perfect again, with 1-2% current asymmetry."
 - id: c5
   cause: 旋转方向错误。
   prior: high

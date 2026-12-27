@@ -281,6 +281,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第4组第7条（10-r22）
     quote: 水力部件出现磨损迹象。
+  - type: case
+    case_id: "saarland-intake-pumps-wear-2016"
+    title: "Increasing the availability of intake pump stations – Case study"
+    author: "Thomas Bleif（Egger Pumps）"
+    year: 2016
+    venue: "news.eggerpumps.com（厂商案例/技术文）"
+    note: "德国 Saarland 两座污水厂（wastewater treatment plants at Dagstuhl and Lebach）进水提升泵站原单流道叶轮泵（未写品牌/型号，非 Wilo S04；新泵为涡流叶轮，跨品牌、跨水力型式 B 级参考）：长期堵塞/水力不平衡→泵壳耐磨环磨损、联轴器底座支架断裂，标称效率明显下降、能耗增加；换泵后连续运行 12/10 年。只作“水力部件磨损/效率下降”的弱旁证，原文未给流量降幅或型号阈值，不套用，不计型号级覆盖。"
+    quote: "Over time, hydraulic imbalances arose in the pump, causing increased wear on the casing wear rings and breakage in the coupling base brackets. This significantly reduced the originally attractive efficiency of the impeller channel pumps which realistically is only a clean water efficiency value."
 - id: c8
   cause: 出口侧管道系统或压力软管堵塞。
   prior: medium

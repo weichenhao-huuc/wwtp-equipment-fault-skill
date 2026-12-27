@@ -127,6 +127,22 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第5组第1条（10-r27）
     quote: 不允许的工况点。
+  - type: case
+    case_id: "englewood-mclellan-pump-noise-2021"
+    title: "Sometimes, Old Pumps Don’t Just Sound Old"
+    author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
+    year: 2021
+    venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
+    note: "美国科罗拉多州 Englewood 市 McLellan Pumping Station 4 号立式涡轮泵（水库/供水泵，非 Wilo S04、非污水切割泵；C 级跨泵型/跨介质低置信）：多年异常噪声，检查发现 4 号泵长期运行在泵曲线最优区右侧很远→发热、渐进性振动与汽蚀，叶轮受损，泵无法修复而换新泵。只作“偏离工况点→振动/噪声”的弱旁证，不套用型号或数值，不计型号级覆盖。"
+    quote: "Pump 4 had been making noises for years, but it was presumed that this was how old pumps sounded. When Assante and team inspected the pump, audible rumbling near the pump shaft suggested bearing wear. Pump 4 was clearly running far to the right of its optimal range on its pump curve. Rather than moving water efficiently, it was generating heat, which induced progressive vibration and cavitation."
+  - type: case
+    case_id: "lake-george-oversized-pump-vibration-2008"
+    title: "Pumps Provide Life-Cycle, Energy Savings for Resort Town"
+    author: "WaterWorld（原页面未标作者，引述 Town supervisor Dan Merino 与 ITT 分销商销售工程师 Brian Marshall）"
+    year: 2008
+    venue: "WaterWorld（行业媒体公开案例，含厂商线索）"
+    note: "美国纽约州 Lake George 镇上湖污水提升站原长轴泵（非 Wilo S04、非切割式；B 级同大类结构有差异参考）：原泵选型偏大，长轴布置过量振动可震到停车场和周边住宅，出口阀需关约 90% 泵才能“正常”运行；改造为 3 台 Flygt 3202 70 hp 后运行两年未动过。只作“选型过大/关小出口阀→过量振动/噪声”的弱旁证，不套用型号或数值，不计型号级覆盖。"
+    quote: "By examining the upper pump station with Merino, it was evident the existing pump units were oversized. The long shaft arrangement had excessive vibration which would shake the parking lot and surrounding homes,\" Marshall said. Reviewing the pump arrangement, Marshall also learned that the discharge valves had to be closed approximately 90% so that the pumps could operate adequately."
 - id: c2
   cause: 水力部件堵塞。
   prior: high
@@ -185,6 +201,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第5组第6条（10-r32）
     quote: 水力部件出现磨损迹象。
+  - type: case
+    case_id: "englewood-mclellan-pump-noise-2021"
+    title: "Sometimes, Old Pumps Don’t Just Sound Old"
+    author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
+    year: 2021
+    venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
+    note: "同案异因弱旁证：McLellan Pumping Station 4 号泵（4 岁供水立式涡轮泵，非 Wilo S04）噪声检查中吊出拆检，发现叶轮因汽蚀和杂质进入受损，并被视为泵不平衡与振动的重要原因；原文用 damaged 而非 wear。只作“水力部件受损/磨损类→噪声振动”的 C 级低置信旁证（与 10-r27 同案，不重复计数型号覆盖），不套用数值。"
+    quote: "The pump impeller was damaged due to cavitation, and debris entering the pump (Figure xx). The damage to the impeller was a likely cause of the pump imbalance and resulting vibration."
 - id: c7
   cause: 电机轴承磨损。
   prior: low
@@ -195,6 +219,14 @@ causes:
     doc: wilo-rexa-pro-s04
     section: 10 故障、原因和排除方法 p25 第5组第7条（10-r33）
     quote: 电机轴承磨损。
+  - type: case
+    case_id: "kasukabe-water-pump-bearing-noise-2020"
+    title: "现场でベアリングを交換して異音を解消"
+    author: "昭和电机株式会社（未署名个人）"
+    year: 2020
+    venue: "industrial-motor-maintenance.com（维修企业公开案例；检索索引 2020-10-02，原页面正文未标日期）"
+    note: "日本埼玉县春日部市净水场送水泵（清水送水泵，非 Wilo S04、非污水切割泵；C 级跨设备/跨泵型低置信）：送水ポンプ异音→检查确认电机モーターのベアリング摩耗、偏差超 JIS 公差→现场更换轴承→确认异音消除。只作“异音→电机轴承磨损→换轴承后异音消除”的维修企业弱旁证，不套用型号或数值，不计型号级覆盖。"
+    quote: "送水ポンプから異音が発生しているということで、地域の上水の供給に関わる送水ポンプということもあり、早急な対応を求められていました。送水ポンプの確認・調査をしたところ、モーターのベアリングが摩耗し、JIS規格の公差よりもずれが生じていたことが原因でした。 原因の特定ができ、すぐにベアリングの交換が必要だったため、現場にてベアリングの交換をしました。"
 - id: c8
   cause: 水泵已夹紧安装。
   prior: medium
