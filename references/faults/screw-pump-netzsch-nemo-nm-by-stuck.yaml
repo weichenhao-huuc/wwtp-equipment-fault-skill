@@ -141,6 +141,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第8行（8-r8）；第37页同行 Remedy
     quote: The liquid medium sediments or hardens when left to stand.
+  - type: case
+    case_id: "huangbeng-shandong-idle-hardening-2021"
+    title: "长时间带料停机造成单螺杆泵无法启动问题解析"
+    author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
+    year: 2021
+    venue: "黄山黄泵单螺杆泵有限公司官网·服务小贴士（厂商技术服务案例）"
+    note: "匿名厂名（山东某科技有限公司）的跨品牌弱旁证：黄泵 HDNE085S2A10K15 / HDLN38S1A10K1 长时间带料停机且未定期盘车，泵内介质干涸→无法启动，联轴器处管钳盘车阻力大，加介质润滑并缓慢盘车后恢复。原文主诉为无法启动、盘车困难，非明确“卡死/堵转”或拆检报告；只作“介质干涸→盘车阻力大/启动困难”的弱旁证，不套用盘车操作或型号，不计型号级覆盖。"
+    quote: "售服工程师用管钳在联轴器处盘车后发现初步盘车很困难、阻力大"
 - id: c6
   cause: The pump is running dry.
   prior: high

@@ -218,6 +218,22 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第15行（8-r15）；第37页同行 Remedy
     quote: The pump is running dry.
+  - type: case
+    case_id: "huangbeng-hunan-wwtp-dry-run-2022"
+    title: "单螺杆泵输送大颗粒、长纤维工况解决方案"
+    author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
+    year: 2022
+    venue: "黄山黄泵单螺杆泵有限公司官网·服务小贴士（厂商技术服务案例）"
+    note: "匿名厂名（湖南某污水处理厂）的跨品牌弱旁证：黄泵 HDNE095S2A10K1 板框脱泥进料泵因絮状异物缠绕、管线堵塞、进料量不足而缺料干运转，定子橡胶损坏严重，压力上不去（约 0.5 MPa）并伴异响。只作“干运转→压力不足”的弱旁证，不套用 0.5 MPa、切割机改造或型号，不计型号级覆盖。"
+    quote: "客户反馈压力上不去，只能达到0.5MPa左右，并伴随异响"
+  - type: case
+    case_id: "huangbeng-jiangsu-wwtp-dry-run-2025"
+    title: "单螺杆泵干烧问题解析之压滤机与螺杆泵同时开机造成泵腔内部干烧损坏定子"
+    author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
+    year: 2025
+    venue: "黄山黄泵单螺杆泵有限公司官网·服务小贴士（厂商技术服务案例）"
+    note: "匿名厂名（江苏某污水处理厂）的跨品牌弱旁证：黄泵 HDN038ZNS4 与压滤机同时开机，泵无物料空转约半小时→定子干烧、橡胶失去活性、密封性失效，无法上压；更换备用定子、设干运转保护（原文 58 ℃）并整改管线后恢复。只作“干运转→无法上压”的弱旁证，不套用 58 ℃ 报警值、选型/管线改造或型号，不计型号级覆盖。"
+    quote: "泵机组运转良好，初步判断是定子，导致橡胶失去活性，密封性失效，导致泵机组无法上压。"
 - id: c9
   cause: The stator is worn out, or temperature of liquid is too low.
   prior: medium

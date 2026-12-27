@@ -134,6 +134,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第16行（8-r16）；第37页同行 Remedy
     quote: The stator is worn out, or temperature of liquid is too low.
+  - type: case
+    case_id: "huangbeng-shandong-wwtp-stator-carbonized-2020"
+    title: "干运转保护器设置不当造成单螺杆泵干烧问题解析"
+    author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
+    year: 2020
+    venue: "黄山黄泵单螺杆泵有限公司官网·服务小贴士（厂商技术服务案例）"
+    note: "匿名厂名且未写型号（山东某污水处理厂干污泥泵）的跨品牌弱旁证：干运转保护器设置不当/故障未报警→干运转→定子烧坏碳化，出现不上料、无推力；更换定转子后恢复。原文“不上料，无推力”未明写“不再吸液”，且无压力/流量数值，只作“定子烧损→不上料”的低强度机制旁证，不套用保护器设置或备件做法，不计型号级覆盖。"
+    quote: "进一步将单螺杆泵拆卸后，发现定子已经烧坏，碳化严重。"
 - id: c5
   cause: The stator material is brittle.
   prior: medium

@@ -164,6 +164,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第8行（8-r8）；第37页同行 Remedy
     quote: The liquid medium sediments or hardens when left to stand.
+  - type: case
+    case_id: "huangbeng-shandong-idle-hardening-2021"
+    title: "长时间带料停机造成单螺杆泵无法启动问题解析"
+    author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
+    year: 2021
+    venue: "黄山黄泵单螺杆泵有限公司官网·服务小贴士（厂商技术服务案例）"
+    note: "匿名厂名（山东某科技有限公司）的跨品牌弱旁证：黄泵 HDNE085S2A10K15 / HDLN38S1A10K1（非 NETZSCH NEMO NM BY），两台泵首次试车后长期搁置未盘车，泵内介质干涸致无法启动，管钳盘车阻力大，加介质润滑并缓慢盘车后正常启动。只作“介质静置干涸→启动困难”的机制旁证，不套用工频配置/盘车操作，不计型号级覆盖。"
+    quote: "长时间带料停机造成泵内介质干涸是导致单螺杆泵无法启动的原因之一"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
