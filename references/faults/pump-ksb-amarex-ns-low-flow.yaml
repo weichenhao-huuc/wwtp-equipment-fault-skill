@@ -118,6 +118,14 @@ causes:
         doc: ksb-amarex-ns
         section: "8 表22 B"
         quote: "泵输送压力过高"
+      - type: case
+        case_id: "lake-george-oversized-pump-vibration-2008"
+        title: "Pumps Provide Life-Cycle, Energy Savings for Resort Town"
+        author: "WaterWorld（未署名）"
+        year: 2008
+        venue: "WaterWorld"
+        note: "跨品牌/跨结构弱旁证：美国纽约州 Lake George 镇上湖污水提升站原长轴泵选型过大，排出阀需关小约 90% 才能勉强运行并伴随过量振动；只作“泵偏大、高扬程小流量/排出压力过高”的弱旁证，原文未直接测排出压力，非潜污泵/切割泵，不套用数值或型号。"
+        quote: "By examining the upper pump station with Merino, it was evident the existing pump units were oversized."
   - id: c2
     cause: 排出管中的闸阀没有完全打开。
     prior: high
@@ -128,6 +136,14 @@ causes:
         doc: ksb-amarex-ns
         section: "8 表22 B"
         quote: "排出管中的闸阀没有完全打开"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌弱旁证（行业汇总，非单次事故）：洛阳市政排水泵站管理所 QW 系列潜污泵“流量不足或不出水”一节把出水管阀门未完全打开列为原因，处置为消除管道障碍；原文为 10 座泵站多年汇总，未写单次故障/品牌型号，不套用数值。"
+        quote: "出水管上的阀门没有完全打开、阀门轴上缠绕长纤维太多"
   - id: c3
     cause: 进水管路或叶轮阻塞。
     prior: high
@@ -156,6 +172,14 @@ causes:
         doc: ksb-amarex-ns
         section: "8 表22 B"
         quote: "内部部件磨损"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌弱旁证（行业汇总）：洛阳市政排水泵站管理所 QW 系列潜污泵流量不足/不出水条目列叶轮与泵体间耐磨圈磨损、叶轮长期磨损，更换耐磨圈或叶轮；未给单次故障日期/泵站名/品牌型号，不套用 2 mm 判据或数值。"
+        quote: "③叶轮与泵体间的耐磨圈磨损。检查叶轮与耐磨圈在直径方向的最大值超过2mm时，应更换耐磨圈。"
   - id: c5
     cause: 升液管损坏（管道和密封件）。
     prior: medium
@@ -166,6 +190,14 @@ causes:
         doc: ksb-amarex-ns
         section: "8 表22 B"
         quote: "升液管损坏（管道和密封件）"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌弱旁证（行业汇总）：洛阳市政排水泵站管理所 QW 系列潜污泵流量不足/不出水条目列耦合接口密封圈损坏或脱落，清理槽内杂物并粘附新圈；属排出管路接口密封，不等同于升液管本体破裂，只作“管道/密封件损坏→流量不足”的弱旁证，不套数值。"
+        quote: "②耦合接口上的密封圈损坏或脱落。可清理槽内杂物用专用胶粘附上新圈。"
   - id: c6
     cause: 输送介质混有不允许的空气或气体。
     prior: medium
@@ -176,6 +208,14 @@ causes:
         doc: ksb-amarex-ns
         section: "8 表22 B"
         quote: "输送介质混有不允许的空气或气体"
+      - type: case
+        case_id: "toronto-trunk-sewer-bypass-air-entrapment"
+        title: "Trunk Sewer Bypass with Vertical Turbine Pumps"
+        author: "Aquatech Dewatering Company, Inc（官方案例，未署名）"
+        year: "页面未标注（访问日期 2026-12-27）"
+        venue: "厂商官方案例（Aquatech）"
+        note: "跨应用/跨结构 C 级弱旁证：多伦多干渠修复临时旁通泵系统排气阀位置不当，排出管高点积气形成气垫，造成泵运行不稳定、扬程增加、性能下降；对象为施工旁通立式涡轮泵，不是污水厂潜污泵，原文另列多项系统缺陷，不套用流量/功率等数值。"
+        quote: "Air and Vacuum relief valves were not installed in the proper location allowing for air to be entrapped at high points on the discharge line."
   - id: c7
     cause: 旋转方向错误。
     prior: high
@@ -190,6 +230,14 @@ causes:
         doc: ksb-amarex-ns
         section: "5.2.2"
         quote: "通过泵的开口查看，叶轮的旋转方向必须为逆时针（泵壳上有带旋转方向的箭头标记）。"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌弱旁证（行业汇总）：洛阳市政排水泵站管理所 QW 系列潜污泵流量不足/不出水条目写首次使用或拆线检修后易反转，倒换任意两相即可；主审已对 KSB Amarex N 同原因行采纳，未给流量数值，不套用。"
+        quote: "⑥首次使用和拆线检修后的泵易出现反转。倒换动力电揽的任意两相即可。"
   - id: c8
     cause: 在运行过程中水面大幅下降。
     prior: medium
