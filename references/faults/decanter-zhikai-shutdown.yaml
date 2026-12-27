@@ -161,6 +161,14 @@ causes:
     doc: decanter-zhikai
     section: F-r13
     quote: 轴承温度过高
+  - type: case
+    case_id: zhuyingchun-andritz-d5lx-2022
+    title: 离心式脱水机进料端轴承故障分析及预防措施
+    author: 朱迎春
+    year: 2022
+    venue: 《设备管理与维修》2022年第14期125-127页
+    note: 安德里茨 ANDRITZ D5LX 离心脱水机（原文只写“污水处理厂”、未具名，跨品牌，非智楷型号级）：启动后运行2min即因“轴承温度过高”报警自动停机；仅作轴承超温导致自动停机的弱旁证，不套用其 86℃/42℃/振动值/转速等数值，不覆盖其他原因。
+    quote: 运行2min，自动停机，上位机显示“轴承温度过高”报警信息
 - id: c2
   cause: 差速太小
   prior: medium
@@ -171,6 +179,14 @@ causes:
     doc: decanter-zhikai
     section: F-r13
     quote: 差速太小
+  - type: case
+    case_id: lugouqiao-decanter-operation-2006
+    title: 卧螺离心脱水机的运行经验总结
+    author: 高琼、杨士安、吴春江
+    year: 2006
+    venue: 《中国给水排水》2006年第22期92-95页
+    note: 北京卢沟桥污水处理厂卧螺离心机（原文未写品牌/型号，非智楷型号级）：原文为“开启时低差速报警引起主电机停机”，不是稳定运行阶段；仅作差速太小导致停机的同机理跨品牌弱旁证，不套用其转鼓直径/转速/变频/扭矩/进泥量数值，不覆盖其他原因。
+    quote: 离心机开启时低差速报警引起主电机停机
 - id: c3
   cause: 副电机电流或扭矩过载
   prior: medium
@@ -191,6 +207,14 @@ causes:
     doc: decanter-zhikai
     section: F-r13
     quote: 振动过大
+  - type: case
+    case_id: shaoxing-phase2-centrifuge-2020
+    title: 绍兴污泥处理二期工程进口离心机稳定运行措施
+    author: 姚斌、蔡芝斌
+    year: 2020
+    venue: 《中国给水排水》2020年第2期119-122页
+    note: 绍兴污泥处理二期 2 台 760 系列进口离心机（原文未写品牌/型号，非智楷型号级）：原文明确“离心机振动过大引起的报警停机”；仅作振动过大导致报警停机的跨品牌弱旁证，不套用其 1800 r/min、8 kN/m、5～7 r/min、45 m³/h 等参数，不覆盖其他原因。
+    quote: 离心机振动过大引起的报警停机
 - id: c5
   cause: 机器的相关部件损坏、故障
   prior: medium
@@ -201,6 +225,14 @@ causes:
     doc: decanter-zhikai
     section: F-r13
     quote: 机器的相关部件损坏、故障
+  - type: case
+    case_id: ningxia-sinopec-centrifuge-liner-2023
+    title: 中国石化宁夏能化春耕正当时
+    author: 中国电石工业协会（官网未署名）
+    year: 2023
+    venue: 中国电石工业协会官网会员单位供稿/新闻（2023-03-20）
+    note: 中国石化宁夏能化污水装置离心脱水机（原文未写品牌/型号/结构，跨品牌、非智楷型号级）：原文只写四氟衬板被螺旋推送器卷起变形、“无法继续运行”，未写自动停机/联锁停机；仅作部件损坏导致无法继续运行的弱旁证，不套用其抢修时间等数值，不覆盖其他原因。
+    quote: 污泥脱水间的离心脱水机四氟衬板被螺旋推送器卷起，已严重变形，无法继续运行
 - id: c6
   cause: 惰性气体压力低
   prior: low
@@ -231,6 +263,14 @@ causes:
     doc: decanter-zhikai
     section: F-r14
     quote: 控制元件失灵
+  - type: case
+    case_id: shaoxing-phase2-centrifuge-2020
+    title: 绍兴污泥处理二期工程进口离心机稳定运行措施
+    author: 姚斌、蔡芝斌
+    year: 2020
+    venue: 《中国给水排水》2020年第2期119-122页
+    note: 绍兴污泥处理二期 2 台 760 系列进口离心机（原文未写品牌/型号，非智楷型号级）：原文为控制柜变频器、程序模块老化、控制系统故障率高导致经常性报警停机，未写具体控制元件失灵；仅作控制/电气元件故障导致报警停机的弱旁证，不套用其 1800 r/min、8 kN/m、5～7 r/min、45 m³/h 等参数，不覆盖其他原因。
+    quote: 控制柜变频器、程序模块老化严重，控制系统故障率高， 造成离心机经常性报警停机
 - id: c9
   cause: 显示差错
   prior: low

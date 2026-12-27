@@ -107,6 +107,14 @@ causes:
     doc: decanter-zhikai
     section: F-r8
     quote: 轴承损坏或间隙太小
+  - type: case
+    case_id: zhuyingchun-andritz-d5lx-2022
+    title: 离心式脱水机进料端轴承故障分析及预防措施
+    author: 朱迎春
+    year: 2022
+    venue: 《设备管理与维修》2022年第14期125-127页
+    note: 安德里茨 ANDRITZ D5LX 离心脱水机（原文只写“污水处理厂”、未具名，跨品牌，非智楷型号级）：原文只写轴承过热变色、滚珠磨损，未写“间隙太小”；仅作轴承损坏机理弱旁证，不套用其 86℃/42℃/振动值/转速等数值，不覆盖其他原因。
+    quote: 进料端解体后，发现润滑油过热变质，轴承过热变色，滚珠磨损，轴承位正常
 - id: c4
   cause: 轴承外圈或内圈跑套
   prior: medium

@@ -173,6 +173,14 @@ causes:
     doc: decanter-zhikai
     section: F-r20
     quote: 物料性质发生了变化
+  - type: case
+    case_id: lugouqiao-decanter-operation-2006
+    title: 卧螺离心脱水机的运行经验总结
+    author: 高琼、杨士安、吴春江
+    year: 2006
+    venue: 《中国给水排水》2006年第22期92-95页
+    note: 北京卢沟桥污水处理厂卧螺离心机（原文未写品牌/型号，非智楷型号级）：原文2.5节写雨季来水大、污泥负荷冲击致剩余污泥松散/颗粒小、絮凝效果差，伴随“滤液比较混浊”；未测清液含固量，仅作物料性质变化致滤液混浊的弱旁证，不套用其转鼓直径/转速/变频/扭矩/进泥量数值，不覆盖其他原因。
+    quote: 出现不出泥现象，滤液比较混浊
 - id: c4
   cause: 物料难以分离
   prior: medium

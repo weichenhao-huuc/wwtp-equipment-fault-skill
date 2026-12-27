@@ -158,6 +158,14 @@ causes:
     doc: decanter-zhikai
     section: F-r1
     quote: 转鼓内存留物过多，螺旋受阻
+  - type: case
+    case_id: shaoxing-centrifuge-retrofit-2014
+    title: 绍兴污水处理厂离心机系统存在的问题及解决对策
+    author: 蔡芝斌
+    year: 2014
+    venue: 《中国给水排水》2014年第8期92-95页
+    note: 绍兴污水处理厂离心机系统（原文未写品牌/型号，正文提及液压马达，与智楷双电机结构不同，非智楷型号级）：原文为运行中物料/药剂不匹配或螺旋转速不匹配致螺旋被污泥堵死、“不能运转”，未写起动失败；仅作转鼓/螺旋内积泥受阻的弱旁证，不套用其液压马达或转速/配件规格，不覆盖其他原因。
+    quote: 严重时整个螺旋被污泥堵死,不能运转
 - id: c5
   cause: 无电源供给，供电电压过低
   prior: high
