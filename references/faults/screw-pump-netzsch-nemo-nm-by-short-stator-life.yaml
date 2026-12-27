@@ -172,6 +172,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第7行（8-r7）；第37页同行 Remedy
     quote: The solids content of the medium is too high and leads to blockages.
+  - type: case
+    case_id: "urumqi-chengbei-wwtp-netzsch-screw-pump-blockage-2021"
+    title: "一种污泥螺杆泵调速智能控制方法（发明专利应用报道）"
+    author: "李范岭、付龙、崔鑫、石翔、柴兴俊"
+    year: 2021
+    venue: "《中国给水排水》官网 2021-10-25 发明专利应用报道（专利权人供稿，专利号 ZL 2018 1 0734736.X）"
+    note: "乌鲁木齐市城北再生水厂耐驰牌污泥螺杆泵（同品牌、非 NEMO NM BY 系列/型号；跨系列/跨型号弱旁证，不计型号级覆盖）：脱水污泥黏稠易板结/成团→料斗与进料口架桥堵塞、喂入不足干磨损→定转子磨损严重，改造前平均每 3 个月换定转子、每周堵一次，称重+变频改造后 6 个月称降低磨损并防堵。来源为期刊官网专利应用报道/专利权人供稿，缺型号和逐条检修记录；只作“高黏/高含固易架桥污泥堵塞+干磨损→定子寿命短”的同品牌非型号级 L2 弱旁证，不套用 2.0–5.03 m³/h、1.2 m/s、3 个月、6 个月、每周一次等数值或改造方案，不写成 NM BY 阈值。"
+    quote: "由于脱水污泥粘性很大，容易板结、成团，因此在料斗与输送泵连接口之间常常会出现污泥架空而无法顺利入泵的情况，此种情况称之为“架桥”。而且，污泥粘连在料斗壁上难以顺畅下行，导致排泥的速度跟不上污泥喂入速度，料斗泥位将上升，造成污泥螺杆泵堵塞。同时，污泥喂入量较少，不足以填充定转子之间的间隙，还会导致干磨损发生，造成定转子磨损严重。"
 - id: c5
   cause: The liquid medium sediments or hardens when left to stand.
   prior: high

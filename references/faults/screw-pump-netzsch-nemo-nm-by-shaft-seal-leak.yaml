@@ -114,6 +114,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第22行（8-r22）；第37页同行 Remedy
     quote: The roller bearings are destroyed.
+  - type: case
+    case_id: "offshore-115-dehydration-screw-pump-bearing-seal-2018"
+    title: "电脱螺杆泵维修"
+    author: "张青林、赵永芬、屈涛、王德强"
+    year: 2018
+    venue: "中国期刊网（chinaqikan.com）收录技术文章，2018-02-12"
+    note: "海洋石油 115 电脱螺杆泵（油工艺，跨行业；泵型/结构未确认，跨泵型/跨结构弱旁证，不计型号级覆盖）：拆检发现主轴轴承保持架整体破碎、轴承内径间隙 0.2 mm、轴向定位失效致主轴窜动 4 mm，机械密封本体完好但弹簧被压松而驱动端漏油；返修装回漏装垫圈后长期无漏油。直接根因含上次维修漏装 5 mm 垫圈/轴承配合与定位异常，不是渐进磨损；只作“滚动轴承损坏/轴向定位失效→机械密封泄漏”的通用机理旁证，不套用 0.2/0.15/1/4/5 mm 等数值或拆装步骤，不写成 NM BY 阈值。"
+    quote: "海洋石油115的一台螺杆泵在正常注油过程中突然发生了驱动端漏油的故障，工作人员把设备拆解以后在泵的机械密封中发现有油污。然后工作人员对整个机械密封部件进行了拆解清理，发现主轴轴承的保持架整体破碎。"
 - id: c3
   cause: The stuffing box is incorrectly tightened.
   prior: high
