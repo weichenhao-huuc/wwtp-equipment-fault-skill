@@ -60,6 +60,22 @@ causes:
     doc: decanter-zhikai
     section: F-r23
     quote: 转鼓排料口阻塞
+  - type: case
+    case_id: wenzhou-central-wwtp-overload-noise-2024
+    title: 温州市中心片污水处理厂污泥处理系统技术改造
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2024-04-29）
+    note: 温州市中心片污水处理厂进口离心脱水机（跨品牌非型号级弱旁证，原文无品牌/型号）：高扭矩时出泥口堵塞无法出泥、振动加剧，人工盘车疏通；原文未写“过载保护动作”，不套用2/6 kN·m等数值。
+    quote: 当扭矩＞2kN·m时，脱水机经常堵塞出泥口无法出泥
+  - type: case
+    case_id: shenyang-shengyuan-wwtp-blockage-2024
+    title: 污泥离心脱水机堵泥现象研究
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2024-04-30）
+    note: 沈阳圣源水务东部水厂圣骑士 CS21-4（中置信跨品牌型号级弱旁证）：泥饼发黏→固相端多次堵塞，调整PAM、转速、差速、堰板后基本消除；原文未写“转鼓排料口”或过载报警，不套用数值。
+    quote: 固相端多次堵塞，每天必须清扫 2～3 次
 - id: c2
   cause: 外壳与转鼓间有料堆积
   prior: medium

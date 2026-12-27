@@ -205,6 +205,14 @@ causes:
     doc: decanter-zhikai
     section: F-r6
     quote: 主机转速过高
+  - type: case
+    case_id: wenzhou-central-wwtp-overload-noise-2024
+    title: 温州市中心片污水处理厂污泥处理系统技术改造
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2024-04-29）
+    note: 温州市中心片污水处理厂进口离心脱水机（跨品牌非型号级弱旁证，原文无品牌/型号）：转速2920 r/min时振动大、噪音响，正常设定2600 r/min；原文为运行调整经验，不是噪声故障停机，不套用转速值。
+    quote: 考虑到转速达到2920r/min时，脱水机振动较大、噪音很响，正常运行转速设定为2600r/min
 - id: c5
   cause: 扭矩过大
   prior: medium
@@ -243,6 +251,14 @@ causes:
     doc: decanter-zhikai
     section: F-r6
     quote: 润滑油温度，油量是否正常，油中是否有金属粉末佛、或异物混入
+  - type: case
+    case_id: tangshan-sanyou-lubricant-temp-2026
+    title: 离心机专用润滑油脂的分析研究
+    author: 吴皓
+    year: 2026
+    venue: 期刊网（chinaqikan.com）发布论文（未标期刊名/卷期页，原刊待核；网页2026-09-28）
+    note: 唐山三友氯碱卧式沉降离心机（中低置信跨品牌非型号级弱旁证，工业氯碱）：EP-2润滑脂进水液化→螺旋轴承润滑不良→振动、噪音增大；原文未给噪声dB值，不套用铁含量等数值。
+    quote: 原有的润滑油脂一旦接触水汽就会发生液化并被稀释，致使轴承润滑出现问题，导致离心机在运行时振动加剧、噪音增大
 - id: c8
   cause: 排出口敞开
   prior: medium

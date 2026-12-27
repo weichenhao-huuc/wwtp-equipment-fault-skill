@@ -137,6 +137,14 @@ causes:
     doc: decanter-zhikai
     section: F-r10
     quote: 散热不好
+  - type: case
+    case_id: tangshan-sanyou-lubricant-temp-2026
+    title: 离心机专用润滑油脂的分析研究
+    author: 吴皓
+    year: 2026
+    venue: 期刊网（chinaqikan.com）发布论文（未标期刊名/卷期页，原刊待核；网页2026-09-28）
+    note: 唐山三友氯碱卧式沉降离心机（跨品牌非型号级弱旁证，工业氯碱，原刊未标）：夏季散热不好→差速器油温100～104℃；原文90℃仍高于智楷75℃阈值，不得当合格阈值，不套用温度/换油周期。
+    quote: 由于夏季室内温度升高，差速器在运行过程中产生的热量无法及时散发
 - id: c4
   cause: 差速器内部轴承或零件损坏
   prior: medium
@@ -157,6 +165,14 @@ causes:
     doc: decanter-zhikai
     section: F-r10
     quote: 润滑油型号不正确或润滑油变质
+  - type: case
+    case_id: tangshan-sanyou-lubricant-temp-2026
+    title: 离心机专用润滑油脂的分析研究
+    author: 吴皓
+    year: 2026
+    venue: 期刊网（chinaqikan.com）发布论文（未标期刊名/卷期页，原刊待核；网页2026-09-28）
+    note: 唐山三友氯碱卧式沉降离心机（中置信跨品牌非型号级弱旁证）：高温下SHC630油氧化变质、内部积碳，换专用油后降温；原文未称原牌号“不正确”，不套用温度数值。
+    quote: 润滑油在高温下稳定性下降，极易引发氧化变质，进而导致差速器内部积碳问题越来越严重
 - id: c6
   cause: 新差速器
   prior: low

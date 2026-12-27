@@ -197,6 +197,14 @@ causes:
     doc: decanter-zhikai
     section: F-r13
     quote: 副电机电流或扭矩过载
+  - type: case
+    case_id: hulunbuir-jinxin-diff-bearing-2024
+    title: 浓盐水离心机频繁故障跳车原因分析及处理
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2024-04-30）
+    note: 呼伦贝尔金新化工贝亚雷斯 FP600 2RS/M（中置信跨品牌型号级弱旁证，工业浓盐水）：行星齿轮减速器故障导致停车5次，含差转速低、螺旋扭矩高跳车；原文未给副电机电流值或过载保护动作，不套用数值。
+    quote: 主要原因为：（1）差转速低故障跳车。（2）螺旋扭矩高故障跳车。
 - id: c4
   cause: 振动过大
   prior: medium
@@ -253,6 +261,14 @@ causes:
     doc: decanter-zhikai
     section: F-r14
     quote: 主电机过载
+  - type: case
+    case_id: westfalia-ucc450-motor-failure-2021
+    title: 离心脱水机系列故障及原因探析
+    author: 未署名
+    year: 2021
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2021-12-02）
+    note: 威斯伐利亚 UCC450-00-32（低置信跨品牌型号级弱旁证，工业含油污水）：主电机轴承抱死/高温导致自停；原文未写“过载”保护动作或电流值，仅作主电机过载的弱旁证，不套用数值。
+    quote: 巡检发现离心机自停，显示“转鼓主机失效”报警
 - id: c8
   cause: 控制元件失灵
   prior: medium
@@ -291,6 +307,30 @@ causes:
     doc: decanter-zhikai
     section: F-r14
     quote: 技术参数设定值不妥
+  - type: case
+    case_id: beikouquan-oilfield-sludge-decanter-2021
+    title: 影响离心脱水机平稳运行因素及治理措施研究
+    author: 未署名
+    year: 2021
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2021-12-02）
+    note: 新疆油田百口泉采油厂注输联合站 LW450（跨品牌型号级弱旁证，油田污泥非市政污水）：变频调节过大或过快→过电压→主电机报警停机；不套用2 Hz等数值。
+    quote: 主机报警而停机（启动机参数影响）：开启脱水机或运行过程中调节脱水机转速，主电机变频器调节过大或过快，容易造成加（减）速过电压现象，导致主电机报警。
+  - type: case
+    case_id: xiannvhe-waterworks-inverter-parameter-2025
+    title: 脱水机“止闹”记
+    author: 李佳衡
+    year: 2025
+    venue: 神华能源报第03版（2025-11-18）
+    note: 辽宁环保公司仙女河水厂离心脱水机（中低置信跨品牌非型号级弱旁证，原文无品牌/型号）：变频器加减速时间过短→频繁过压报警；原文未明确写运行中停机，仅写报警，不套用5/18 s、86%/78%等数值。
+    quote: 变频器加减速时间仅设为 5 s
+  - type: case
+    case_id: lugouqiao-decanter-operation-2006
+    title: 卧螺离心脱水机的运行经验总结
+    author: 高琼、杨士安、吴春江
+    year: 2006
+    venue: 《中国给水排水》2006年第22期92-95页
+    note: 北京卢沟桥污水处理厂卧螺离心机（既有跨品牌非型号级弱旁证，原文无品牌/型号）：主电机变频器调节过大或过快→加减速过电压→主电机报警停机；复用本既有案例，不套用2 Hz等数值。
+    quote: 主电机变频器调节过大或过快，容易造成加（减）速过电压
 - id: c11
   cause: 副电机驱动失控
   prior: medium

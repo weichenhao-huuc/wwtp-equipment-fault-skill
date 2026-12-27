@@ -186,6 +186,14 @@ causes:
     doc: decanter-zhikai
     section: F-r2
     quote: 主电机故障
+  - type: case
+    case_id: westfalia-ucc450-motor-failure-2021
+    title: 离心脱水机系列故障及原因探析
+    author: 未署名
+    year: 2021
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2021-12-02）
+    note: 威斯伐利亚 UCC450-00-32（跨品牌型号级弱旁证，工业含油污水，厂名未给）：主电机轴承抱死导致无法启动，检修/换电机后恢复；原文未给电流值，仅作主电机故障旁证。
+    quote: 水洗后离心机无法启动，显示屏报警信息仍是‘转鼓主机无效’
 - id: c7
   cause: 控制柜中的警报及故障
   prior: medium
@@ -196,6 +204,14 @@ causes:
     doc: decanter-zhikai
     section: F-r2
     quote: 控制柜中的警报及故障
+  - type: case
+    case_id: beikouquan-oilfield-sludge-decanter-2021
+    title: 影响离心脱水机平稳运行因素及治理措施研究
+    author: 未署名
+    year: 2021
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2021-12-02）
+    note: 新疆油田百口泉采油厂注输联合站 LW450（低置信跨品牌型号级弱旁证，油田污泥非市政污水）：开机时差速低/振动大/声音异常报警停机，根由于停机冲洗不彻底；仅作控制柜报警的次选弱旁证，不套用数值。
+    quote: 离心机开启时由于差速低报警而引起主电机停机或在开启时振动过大、声音异常报警停机
 - id: c8
   cause: 连接线路氧化，脱落 主电机接线不正确
   prior: medium

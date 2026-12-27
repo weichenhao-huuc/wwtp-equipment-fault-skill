@@ -153,6 +153,14 @@ causes:
     doc: decanter-zhikai
     section: F-r20
     quote: 进离心机物料的含固率增大
+  - type: case
+    case_id: kunming-main-city-sludge-centrate-2024
+    title: 昆明主城污水处理厂污泥处置工程搬迁项目调试及稳定运行
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2024-04-29）
+    note: 昆明主城污泥项目阿法拉伐离心机（跨品牌非型号级弱旁证，原文未写型号）：进泥含固率高→负荷受限、上清液浊度高；原文多因并列，不唯一归因，不套用处理量与浊度数值。
+    quote: 二是因脱水机进泥含固率高，导致设备厂家在调试设备时
 - id: c2
   cause: 进离心机流量加大了
   prior: medium
@@ -163,6 +171,14 @@ causes:
     doc: decanter-zhikai
     section: F-r20
     quote: 进离心机流量加大了
+  - type: case
+    case_id: wenjiang-tech-park-wwtp-feed-optimization-2024
+    title: 城镇污水处理厂离心脱水机调试
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2024-04-30）
+    note: 温江科技园污水处理厂韦斯伐利亚离心机（跨品牌非型号级弱旁证）：进泥量过大→泥饼含水率和上清液含固率升高；与c6为同一事实，不套用数值。
+    quote: 当进泥量大于24m³/h，泥饼含水率和上清液含固率升高
 - id: c3
   cause: 物料性质发生了变化
   prior: medium
@@ -191,6 +207,14 @@ causes:
     doc: decanter-zhikai
     section: F-r20
     quote: 物料难以分离
+  - type: case
+    case_id: kunming-main-city-sludge-centrate-2024
+    title: 昆明主城污水处理厂污泥处置工程搬迁项目调试及稳定运行
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2024-04-29）
+    note: 昆明主城污泥项目阿法拉伐离心机（中置信跨品牌弱旁证，原文未写型号）：低有机质、絮凝剂不匹配→上清液浊度高，调整絮凝剂与混合器后改善；原文未直接写“物料难以分离”，不套用数值。
+    quote: 一是因进泥有机质含量低于设计值，且偏差较大，导致降解率低，因而增加脱水机系统负荷
 - id: c5
   cause: 分离因数不够
   prior: high
@@ -211,6 +235,14 @@ causes:
     doc: decanter-zhikai
     section: F-r21
     quote: 进料量太大
+  - type: case
+    case_id: wenjiang-tech-park-wwtp-feed-optimization-2024
+    title: 城镇污水处理厂离心脱水机调试
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2024-04-30）
+    note: 温江科技园污水处理厂韦斯伐利亚离心机（跨品牌非型号级弱旁证）：进料量过大→上清液含固率升高；与c2为同一事实，不套用数值。
+    quote: 当进泥量大于24m³/h，泥饼含水率和上清液含固率升高
 - id: c7
   cause: 液层深度太浅
   prior: medium
@@ -241,6 +273,14 @@ causes:
     doc: decanter-zhikai
     section: F-r21
     quote: 差转速过大
+  - type: case
+    case_id: shanghai-minhang-waterworks-differential-test
+    title: 离心脱水机在闵行水厂排泥水处理工程中的应用
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2024-04-29）
+    note: 闵行水厂排泥水 DSNX-4550（中置信跨品牌型号级弱旁证）：差速12 r/min时分离水SS较高；原文未直接写“差转速过大”，按异常工况点归入，不套用数值。
+    quote: 分离水SS值为166mg/L～218mg/L。但当差速高达12r/min时，污泥含固率降低，仅为39%，分离水SS值较高。
 - id: c10
   cause: 副电机控制失灵，差转速过大
   prior: high

@@ -153,6 +153,14 @@ causes:
     doc: decanter-zhikai
     section: F-r17
     quote: 差速过大
+  - type: case
+    case_id: shanghai-minhang-waterworks-differential-test
+    title: 离心脱水机在闵行水厂排泥水处理工程中的应用
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2024-04-29）
+    note: 闵行水厂排泥水 DSNX-4550（跨品牌型号级弱旁证，自来水厂排泥水非市政污水）：差速过大→泥饼含固率下降、分离水SS升高；不套用12 r/min、39%、166～218 mg/L等数值，不写成智楷阈值。
+    quote: 但当差速高达12r/min时，污泥含固率降低，仅为39%，分离水SS值较高。
 - id: c2
   cause: 进料量过多
   prior: medium
@@ -163,6 +171,14 @@ causes:
     doc: decanter-zhikai
     section: F-r17
     quote: 进料量过多
+  - type: case
+    case_id: wenjiang-tech-park-wwtp-feed-optimization-2024
+    title: 城镇污水处理厂离心脱水机调试
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站技术支持转载（原刊/作者未标注，网页2024-04-30）
+    note: 温江科技园污水处理厂韦斯伐利亚离心机（跨品牌非型号级弱旁证，原刊未标注）：进泥量过大→泥饼含水率和上清液含固率升高，降量优化后改善；不套用24/26 m³/h等数值，不写成智楷阈值。
+    quote: 当进泥量大于24m³/h，泥饼含水率和上清液含固率升高
 - id: c3
   cause: 进料流量过小
   prior: medium
@@ -183,6 +199,14 @@ causes:
     doc: decanter-zhikai
     section: F-r17
     quote: 物料难以分离
+  - type: case
+    case_id: hangzhou-xiangfu-waterworks-low-turbidity-2021
+    title: 卧式螺旋离心机在祥符水厂的运行探讨
+    author: 未署名
+    year: 2021
+    venue: 江苏华铖宝亿机械有限公司网站行业动态转载（原刊/作者未标注，网页2021-12-02）
+    note: 杭州祥符水厂 LW400×1450（跨品牌型号级弱旁证，自来水厂排泥水）：低温低浊、高铝盐、细颗粒污泥难分离→泥饼含水率高；不套用转速、进料量、含固率等数值。
+    quote: 这种情况脱水较为困难
 - id: c5
   cause: 液层深度太深
   prior: high
@@ -193,6 +217,14 @@ causes:
     doc: decanter-zhikai
     section: F-r18
     quote: 液层深度太深
+  - type: case
+    case_id: beijing-no9-waterworks-weir-2019
+    title: 十年经验：北京第九水厂污泥脱水系统改造设备选型
+    author: 王超
+    year: 2019
+    venue: 北极星水处理网转载《给水排水》（原刊年卷期页未核对，网页2019-10-15）
+    note: 北京第九水厂离心脱水机（跨品牌非型号级弱旁证，原文无品牌/型号，自来水厂）：出水堰板过高→转鼓液位升高→泥饼含水率高，降低堰板后改善；不把堰板高度当智楷阈值。
+    quote: 出水堰板太高，转鼓内水位升高，滤液不能及时排出，造成泥饼含水率高
 - id: c6
   cause: 分离因数不够
   prior: medium
