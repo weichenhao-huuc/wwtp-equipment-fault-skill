@@ -1,12 +1,12 @@
 # 跨品牌/跨类案例全库复核（2026-12-27）
 
-本表复核 `references/faults/*.yaml` 中全部带“跨品牌/跨型号/跨系列/跨设备/跨行业/跨场景/跨泵型/跨结构/跨机型/跨阀门/跨类别/跨类型”等标记的案例引用，共复核 **152 个去重案例、632 次跨品牌/跨类引用**（第 34 次新增 27 次引用、6 个案例；其中 `kaopu-bkw-2026`、`liu-xiangbin-wwtp-grating`、`sohu-blower-reverse-2019` 共 6 次引用备注未写“跨”字，但按实际品牌/型号差异仍属跨类）。复核口径按“同功能、同结构、同机理”的原则分三级：
+本表复核 `references/faults/*.yaml` 中全部带“跨品牌/跨型号/跨系列/跨设备/跨行业/跨场景/跨泵型/跨结构/跨机型/跨阀门/跨类别/跨类型”等标记的案例引用，共复核 **157 个去重案例、653 次跨品牌/跨类引用**（第 36 次新增 21 次引用、5 个新案例；第 34 次新增 27 次引用、6 个案例；其中 `kaopu-bkw-2026`、`liu-xiangbin-wwtp-grating`、`sohu-blower-reverse-2019` 共 6 次引用备注未写“跨”字，但按实际品牌/型号差异仍属跨类）。复核口径按“同功能、同结构、同机理”的原则分三级：
 
 - **A 级（同功能同结构同类型，可跨品牌借用）**：如不同厂家同类型潜污泵、同类型罗茨鼓风机、同类型板框压滤机、同类型卧螺离心机；可借用故障机理、排查思路与处置经验，但不套型号级参数/阈值/备件。
 - **B 级（同大类但结构/泵型/机型有差异，仅作参考）**：如潜水轴流泵→潜污泵、周边传动刮泥机→中心传动刮泥机、快开压滤机→板框压滤机；不能直接照搬结构、型号或数值。
 - **C 级（跨设备/跨泵型，仅通用机理低置信线索）**：如曝气设备电机→格栅、无轴螺旋输送器→转鼓格栅、螺杆泵→离心潜污泵；不能当作同型号或同结构案例。
 
-**统计**：A 级 102 个案例（501 次引用）、B 级 39 个案例（117 次引用）、C 级 11 个案例（14 次引用）；`terneuzen-wwtp-pcp-backpressure` 对螺杆泵按 A 级、对潜污泵按 C 级分别计入引用次数。
+**统计**：A 级 103 个案例（510 次引用）、B 级 41 个案例（126 次引用）、C 级 13 个案例（17 次引用）；`terneuzen-wwtp-pcp-backpressure` 对螺杆泵按 A 级、对潜污泵按 C 级分别计入引用次数。
 
 > 说明：本表是文档/设备类型层面的复核，不是物理实验；同一案例对螺杆泵条目为 A、对潜污泵条目为 C（`terneuzen-wwtp-pcp-backpressure`）。
 
@@ -27,7 +27,7 @@
 | `caledonia-flygt-2026` | 潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `cayuga-heights-wwtp-pump-noise-2025` | 切割型潜水排污泵 | B | Cayuga Heights 污水厂 Allis-Chalmers 干式端吸泵/后期 Wilo-Rexa Norm 干式泵与潜水切割泵安装/泵体结构不同，仅“叶轮磨损+需高转速→噪声大、降速后噪声下降”参考；原文未直写不允许工况点，B 级 |
 | `chen-lin-qiong-2018` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
-| `cross-irondequoit-wwtp-vibration-2006` | 潜水排污泵 | B | WEFTEC 2006 会议论文，Cross-Irondequoit 泵站 4 台 800 hp 干坑长轴泵（原文未写品牌型号），泵基础/电机支承不当致振动，改造结构底座与电机独立支承后消除；跨品牌/跨结构，仅“与具体设备/基础安装有关的振动”参考，不套 790 rpm/0.3 mils 数值；1 次引用（KSB vibration-noise 8-r11） |
+| `cross-irondequoit-wwtp-vibration-2006` | 潜水排污泵 | B | WEFTEC 2006 会议论文，Cross-Irondequoit 泵站 4 台 800 hp 干坑长轴泵（原文未写品牌型号），泵基础/电机支承不当致振动，改造结构底座与电机独立支承后消除；跨品牌/跨结构，仅“与具体设备/基础安装有关的振动”参考，不套 790 rpm/0.3 mils 数值；2 次引用（KSB vibration-noise 8-r11、EBARA noise c4） |
 | `daqing-acrylic-filter-press-hydraulic-2006` | 板框压滤机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `eastman-belt-filter-2000` | 带式压滤机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `englewood-mclellan-pump-noise-2021` | 切割型潜水排污泵 | C | 供水立式涡轮泵与切割潜污泵跨泵型/跨介质，仅“偏离工况点→振动/汽蚀/叶轮受损”通用机理；同案在 10-r27、10-r32 引用 2 次，C 级低置信 |
@@ -106,7 +106,7 @@
 | `shangjingtao-scraper-bolt-derail-2013` | 中心传动刮泥机 | B | 周边传动刮泥机与中心传动刮泥机结构不同，按 B 级参考 |
 | `shaoxing-centrifuge-retrofit-2014` | 卧螺离心机 | B | 液压差速卧螺离心机与智楷双电机/差速器结构不同，按 B 级参考 |
 | `shaoxing-phase2-centrifuge-2020` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
-| `sheboygan-indiana-lift-station-check-valve-2009` | 切割型潜水排污泵 | B | Sheboygan 提升泵站（原文未写泵品牌型号/泵型、是否潜水未确认），仅“出口止回阀堵塞→无流量/部分流量→清除后恢复”参考；同案在 S03 low-performance 10-r23、no-flow 10-r14 引用 2 次，不套 60 hp/115% FLA |
+| `sheboygan-indiana-lift-station-check-valve-2009` | 切割型潜水排污泵 | B | Sheboygan 提升泵站（原文未写泵品牌型号/泵型、是否潜水未确认），仅“出口止回阀堵塞→无流量/部分流量→清除后恢复”参考；同案在 S03 low-performance 10-r23、no-flow 10-r14 及 EBARA low-flow c3、no-function c2 引用 4 次，不套 60 hp/115% FLA |
 | `shenyang-shengyuan-wwtp-blockage-2024` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `shi-yong-2021` | 切割型潜水排污泵、潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `shijiazhuang-fiber-2021` | 切割型潜水排污泵、潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
@@ -166,3 +166,8 @@
 | `zhongtai-coking-quick-open-filter-press-2018` | 板框压滤机 | B | 快开式压滤机与板框压滤机结构不同，按 B 级参考 |
 | `zhongtian-wwtp-2026` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `zhuyingchun-andritz-d5lx-2022` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
+| `ganquanpu-industrial-park-sludge-pump-head-2016` | 潜水排污泵 | B | 甘泉堡工业园初沉池排泥潜污泵（项目方案文档、未写品牌型号），污泥粘度高/管路长/系统阻力大且设计扬程 6 m 小于所需约 6.24 m→流量约 5 m³/h；仅“系统扬程过高→流量不足”参考，不挂完全无流量，不套数值；1 次引用（EBARA low-flow c2） |
+| `leiden-noord-wwtp-sludge-viscosity-2009` | 潜水排污泵 | C | 荷兰 AWZI Leiden-Noord 初沉污泥泵为偏心螺杆泵（后改软管泵），跨泵型，仅“污泥粘度/过滤性变化→泵送能力下降”通用机理；不套含固率/流量数值；1 次引用（EBARA low-flow c8） |
+| `rutherglen-ksb-pump-station-contactor-2026` | 潜水排污泵 | A | KSB Ama-Porter 601 NE 单泵污水泵站与 EBARA 同属潜污泵，控制柜接触器故障临时修复恢复；原文未逐字写无法启动且浮球/接线盒多故障并存，仅作控制柜内部故障弱旁证；不套数值；1 次引用（EBARA no-start c2） |
+| `shenyang-xinwuai-pump-station-closed-gate-2017` | 潜水排污泵 | B | 沈阳新五爱污雨水合建泵站事故调查报告（未写泵品牌型号/泵型），雨水泵启动时 3 个出水闸门关闭→无法排出溢流；仅“出口阀门关闭→泵运行但无法排出”参考，不套事故损失数值；1 次引用（EBARA no-function c6） |
+| `taiyuan-jinyang-grit-pump-sand-2026` | 潜水排污泵 | C | 太原晋阳区域保障所 4 号吸砂泵（曝气沉砂池排砂泵，跨设备、未写品牌型号），叶轮被泥沙+塑料袋/纤维缠绕→转动受阻、电流偏高；非单纯混砂唯一原因，不套数值；1 次引用（EBARA overcurrent c2） |
