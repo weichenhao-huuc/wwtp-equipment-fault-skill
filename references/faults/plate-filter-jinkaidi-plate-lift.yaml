@@ -42,6 +42,14 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r5
     quote: 安装基础不平
+  - type: case
+    case_id: xinjiang-huatai-filter-press-fault-analysis
+    title: 板框式压滤机常见故障分析及改造方案
+    author: 肖富强
+    year: 未标明
+    venue: 《中国化工贸易》网站第 78 页（原文只显示期刊网址/页码，年卷期未显示，题录待核）
+    note: 新疆华泰重化工 XMZ 系列厢式压滤机（原文未写具体型号/厂家，非金凯地型号级）：原文故障表列“滤板向上抬起—1.安装基础不准”，只作“安装基础不准”相邻弱旁证，原文不是“不平”；道客巴巴转载页年卷期未显示、题录待核，仅作低置信弱旁证，不套用 XMZ 系列、<0.5 mm 等信息。
+    quote: 2 滤板向上抬起 1.安装基础不准 2.滤板密封面除渣不净
 - id: c2
   cause: 滤板下部除渣不净
   prior: high
@@ -52,6 +60,14 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r5
     quote: 滤板下部除渣不净
+  - type: case
+    case_id: xinjiang-huatai-filter-press-fault-analysis
+    title: 板框式压滤机常见故障分析及改造方案
+    author: 肖富强
+    year: 未标明
+    venue: 《中国化工贸易》网站第 78 页（原文只显示期刊网址/页码，年卷期未显示，题录待核）
+    note: 新疆华泰重化工 XMZ 系列厢式压滤机（原文未写具体型号/厂家，非金凯地型号级）：原文故障表列“滤板向上抬起—2.滤板密封面除渣不净”，只写“滤板密封面”未限定“下部”，只作相邻弱旁证；道客巴巴转载页年卷期未显示、题录待核，仅作低置信弱旁证，不套用 XMZ 系列、<0.5 mm 等信息。
+    quote: 2 滤板向上抬起 1.安装基础不准 2.滤板密封面除渣不净
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

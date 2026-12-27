@@ -56,6 +56,22 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r7
     quote: 吸入空气
+  - type: case
+    case_id: baode-coal-prep-andritz-filter-press-2016
+    title: 安德里茨隔膜板框压滤机常见故障及排除
+    author: 郝喜平、刘钦聚
+    year: 2016
+    venue: 《内蒙古煤炭经济》2016 年第 16 期 104–106 页（中文技术期刊）
+    note: 神东保德选煤厂安德里茨隔膜板框压滤机（原文未写具体型号，非金凯地型号级）：3.9(5) 写“液压油缸存在爬行，有杂音……可能是液压管路进空气导致的”；只作“管路进空气→油缸爬行/杂音”跨品牌弱旁证，原文未写“油箱泡沫”等其他表现，不套用其压力、润滑油等数值。
+    quote: 液压油缸存在爬行，有杂音，活塞磨损。可能是液压管路进空气导致的
+  - type: case
+    case_id: zhongtai-coking-quick-open-filter-press-2018
+    title: 快开式压滤机运行过程中影响因素及故障分析
+    author: 程鹏
+    year: 2018
+    venue: 《机械工程与自动化》2018 年第 3 期 206–207 页（中文技术期刊）
+    note: 新疆众泰煤焦化选煤厂快开式压滤机（原文未写具体厂家/型号，非金凯地型号级）：“油缸吸进空气和紧固件松动均会造成液压系统噪声大……当吸进空气时应及时进行放气”；只作跨品牌弱旁证，金凯地官网转载该文不等于金凯地实例，不套用其滤板损坏占比等数值。
+    quote: 油缸吸进空气和紧固件松动均会造成液压系统噪声大
 - id: c2
   cause: 紧固件松动
   prior: high
@@ -66,6 +82,14 @@ causes:
     doc: plate-filter-jinkaidi
     section: 11-r7
     quote: 紧固件松动
+  - type: case
+    case_id: zhongtai-coking-quick-open-filter-press-2018
+    title: 快开式压滤机运行过程中影响因素及故障分析
+    author: 程鹏
+    year: 2018
+    venue: 《机械工程与自动化》2018 年第 3 期 206–207 页（中文技术期刊）
+    note: 新疆众泰煤焦化选煤厂快开式压滤机（原文未写具体厂家/型号，非金凯地型号级）：“油缸吸进空气和紧固件松动均会造成液压系统噪声大……另外应定时对紧固件进行加固”；只作跨品牌弱旁证，金凯地官网转载该文不等于金凯地实例，不套用其滤板损坏占比等数值。
+    quote: 油缸吸进空气和紧固件松动均会造成液压系统噪声大
 - id: c3
   cause: 液压油粘度过大
   prior: medium
