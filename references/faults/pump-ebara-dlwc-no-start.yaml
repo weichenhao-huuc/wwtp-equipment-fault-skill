@@ -196,6 +196,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第1条（12-r1）
     quote: An obstacle is preventing float movement
     note: 全家族共用故障表，DL W/C 适用；仅限带浮球开关型号
+  - type: case
+    case_id: "courtry-float-jam-2026"
+    title: "Courtry : dépannage et réparation de pompe de relevage du réseau d’eaux pluviales d’une maison"
+    author: "Jonathan NEMCSEK（Prosocius Assainissement）"
+    year: 2026
+    venue: "Prosocius Assainissement 排水维修企业官方项目案例"
+    note: "法国 Courtry 一户住宅雨水提升泵站（排水维修企业项目案例，未写泵品牌/型号/泵型，非污水厂、非 DL W/C）：泵从支架脱落歪倒，浮球被井壁卡住，系统不能正常触发，庭院/车库被淹；排空、解除浮球卡阻、重新调整浮球并固定泵及排出管后试水恢复。仅作“浮球被障碍物卡住→泵不能正常启动”的跨行业弱旁证；原文同时有泵支架脱落、排出管连接不完整，不能把排水失败全归因于浮球卡阻，不挂 12-r10，不套 2 m/10 m 等数值，不计型号级覆盖。"
+    quote: "Ce faisant, le flotteur s’est retrouvé coincé contre la paroi, empêchant le bon déclenchement du système."
 - id: c2
   cause: 电源断电。
   prior: high
@@ -237,6 +245,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第4条（12-r4）
     quote: Large voltage drop
     note: 全家族共用故障表，DL W/C 适用
+  - type: case
+    case_id: "hebei-flood-pump-voltage-drop-2017"
+    title: "水泵不启动故障一例"
+    author: "未署名（河北技校网“学习园地”文章）"
+    year: 2017
+    venue: "河北技校网技术案例（个人经验叙述，非期刊/事故调查报告）"
+    note: "河北某选矿车间 110 kW 防汛泵（星三角启动，未写泵型/品牌/型号，非潜污泵、非 DL W/C）：电源来自 200 多米外配电室，选矿车间新增系统使负荷增加，角运行时线路电压严重下降，角接触器线圈电压过低无法保持吸合，泵不能完成启动；停选矿车间后一次启动成功，后建议改变频器。仅作“线路电压降过大→启动失败”的跨行业弱旁证；原文无额定电压/线路截面/启动电流实测，不挂 12-r3，不套 300 V/110 kW 等数值，不计型号级覆盖。"
+    quote: "于是怀疑新增系统的负荷导致了整个配电容量的上升，而线路较远（200多米）当泵角运行时的大电流导致线路电压的严重下降。"
 - id: c5
   cause: 缺相。
   prior: high
@@ -289,6 +305,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第8条（12-r8）
     quote: Burnt fuse
     note: 全家族共用故障表，DL W/C 适用
+  - type: case
+    case_id: "qingxi-top-cover-drainage-fuse-2002"
+    title: "轴流式水轮机顶盖排水控制回路的改造"
+    author: "陈晓强、骆伟明、甄华铎"
+    year: 2002
+    venue: "《广东电力》2002 年第 15 卷第 2 期，63-64 页"
+    note: "青溪水电厂轴流式水轮机顶盖排水泵控制回路（2 台互备，未写泵品牌/型号/泵型，非潜污泵、非 DL W/C）：1995–1996 年故障统计中控制电源保险熔断 9 次，原因为 DZJ-202 交流继电器桥式整流二极管击穿短路、220V 控制电源经接线柱/水银接点接地短路等；改 PLC 后控制回路故障降为零。熔断的是控制电源保险而非主回路保险，原文以“控制回路故障”统计、未逐字写某次水泵不能启动，仅作“控制回路保险熔断→控制回路失电/不能按要求启动”的跨行业弱旁证，不挂 12-r9/r6/r7，不套故障次数/220 V/PLC 改造方案，不计型号级覆盖。"
+    quote: "2.3 控制电源保险熔断 DZJ-202型交流继电器的桥式整流二极管易击穿，造成短路；……220V控制电源易通过接线柱、水银接点接地短路。"
 - id: c9
   cause: 磁力接触器故障。
   prior: medium
@@ -300,6 +324,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第9条（12-r9）
     quote: Defective magnetic contact
     note: 全家族共用故障表，DL W/C 适用
+  - type: case
+    case_id: "rutherglen-ksb-pump-station-contactor-2026"
+    title: "KSB Sewage Pump Station Repair – Rutherglen, Glasgow"
+    author: "未署名（Caledonia Environmental 维修服务商案例）"
+    year: 2026
+    venue: "Caledonia Environmental 维修服务商项目案例（2026-07-24）"
+    note: "苏格兰 Rutherglen 单泵污水泵站 KSB Ama-Porter 601 NE + KSB EDW 控制柜（跨品牌、非 DL W/C）：控制柜内接触器损坏、临时修复后恢复运行，同时存在接线盒进水、浮球开关不可靠、高高液位报警被断开等多项问题；原文未逐字写“无法启动”，仅作“磁力接触器故障→控制柜不能可靠运行→临时修复恢复”的跨品牌弱旁证，不套电压/电流数值，不计型号级覆盖。"
+    quote: "Further fault finding identified a defective contactor inside the existing control panel. A temporary repair was completed to restore operation. This allowed the pump station to be returned to service, but it was not considered a permanent repair."
 - id: c10
   cause: 浮球开关故障或损坏等（仅带浮球开关的型号）。
   prior: medium
@@ -311,6 +343,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第10条（12-r10）
     quote: Float switch malfunction or defect, etc.
     note: 全家族共用故障表，DL W/C 适用；仅限带浮球开关型号
+  - type: case
+    case_id: "wuhan-zoo-float-switch-failure-2026"
+    title: "水位异常偏高引起排水队警觉，排除地下隐患保障汉阳路面无结冰"
+    author: "秦璟"
+    year: 2026
+    venue: "长江日报/长江网（地方官方媒体）新闻报道（2026-01-20）"
+    note: "武汉市汉阳区武汉动物园片区一处自动运行一体化泵站（未写泵品牌/型号/泵型，非 DL W/C）：前池水位异常偏高，检查发现一个智控浮球故障、不能及时检测水位，导致泵机无法自动启动抽排；更换同型号浮球并修复损坏线路后恢复。仅作“浮球开关故障/损坏→泵机无法自动启动”的跨品牌弱旁证，原文称“智控浮球”未写“浮球开关”完整术语，不挂 12-r1，不套抢修时长等数值，不计型号级覆盖。"
+    quote: "原来是泵站内一个智控浮球出现故障，不能及时检测水位情况，导致泵机无法自动启动抽排。"
 - id: c11
   cause: 接地故障触发保护开关。
   prior: high
@@ -322,6 +362,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第11条（12-r11）
     quote: Protection switch triggered by earth fault
     note: 全家族共用故障表，DL W/C 适用
+  - type: case
+    case_id: "caledonia-flygt-2026"
+    title: "Flygt Pump Chamber Repair – Fowlis, Dundee"
+    author: "Caledonia Environmental（未署名）"
+    year: 2026
+    venue: "Caledonia Environmental 维修案例页（维修企业自述）"
+    note: "英国 Dundee 附近 Fowlis 一座 Flygt 污水泵坑（维修企业自述，未写泵型号，非 DL W/C）：接线盒脱落掉入泵坑、进水导致电气连接受潮，RCD 漏电保护跳闸，系统电气保护停机；更换端子并测试浮球/高液位/报警/止回阀后恢复。原文未使用“earth fault”术语而是 RCD 漏电跳闸，仅作“漏电/接地保护动作→系统停机”的跨品牌弱旁证，不套型号或数值，不计型号级覆盖。"
+    quote: "The system had shut down on electrical protection after a junction box became detached, fell into the chamber and allowed water ingress into the electrical connections."
 - id: c12
   cause: 水泵吸入异物。
   prior: medium
@@ -414,6 +462,14 @@ causes:
     section: 12 TROUBLESHOOTING 第1组第15条（12-r15）
     quote: Mechanical seal is stuck
     note: 全家族共用故障表，DL W/C 适用
+  - type: case
+    case_id: "guo-liyu-2022-water-source-heat-pump-seal-binding"
+    title: "Water Source Heat Pump’s Stuck Problems and Solutions"
+    author: "Liyu Guo, Wenju Shan（珠海科技学院机械工程）"
+    year: 2022
+    venue: "Journal of Physics: Conference Series, 2022, 2174: 012084（AMTMS 2021）"
+    note: "水源热泵机组水泵（IOP 会议论文，未写泵型为潜污泵、未写品牌/型号，非 DL W/C）：4 台机组停机三季后全部不能启动；拆检确认机械密封动环、静环粘连，密封面附着胶、杂质、油污和黑垢，旋转扭矩超过电机启动转矩，电机无法正常启动；解体清洁/处理动静环后恢复。仅作“机械密封动静环粘连/卡死→启动转矩超过电机启动转矩→不能启动”的跨行业弱旁证，不据此推断 EBARA 结垢周期或清洗方式，不套 4 台/停机三季等数值，不计型号级覆盖。"
+    quote: "due to the two rings’ binding, rotating torque beyond the motor starting torque, make the motor can’t start normally."
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
