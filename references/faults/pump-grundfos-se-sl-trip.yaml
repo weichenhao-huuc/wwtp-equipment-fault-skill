@@ -125,6 +125,31 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p27 第2组第1条（9-r2）
     quote: 缺失相位。
+  - type: case
+    case_id: "tulln-wwtp-highwater-pump-2026"
+    title: "Kläranlage Tulln: 37 kW Hochwasserpumpe erfolgreich instandgesetzt"
+    author: "MOLL-MOTOR 官网（未署名作者）"
+    year: 2026
+    venue: "MOLL-MOTOR 官网案例（维修服务商项目报道）"
+    note: "奥地利 Tulln 污水厂 37 kW 潜水防洪泵（未写品牌/型号，37 kW 超出 SE/SL 9–30 kW）：保护开关损坏→两相运行→电机绕组热过载、绝缘损坏，重绕电机并加装 Y/D 起动箱后恢复；只作“两相/缺相运行→绕组热损坏”的跨品牌、跨系列弱旁证，原发原因是保护开关损坏而非供电电源缺相；不套用任何数值，不计型号级覆盖。"
+    quote: "Der daraus resultierende 2-Phasen-Lauf führte zu erheblichen Schäden an der Motorwicklung.”"
+  - type: case
+    case_id: "taiyuan-longcheng-no1-pump-trip-2025"
+    title: "太原城管：迅速抢修水泵故障 保障排水稳定运行——晋阳街管区龙城一号泵站紧急抢修2号污水泵"
+    author: "太原市城市排水管理中心（今日头条“太原广播电视台法制”转引，未署名作者）"
+    year: 2025
+    venue: "今日头条“太原广播电视台法制”（转引太原市城市排水管理中心供稿）"
+    note: "太原龙城一号泵站 2 号污水泵（未写品牌/型号）：水泵倾倒→电缆进水→控制柜缺相→跳闸且无法重启；只作“缺相→跳闸”的跨品牌弱旁证，原发原因为电缆进水而非供电电源缺相；不套用数值，不计型号级覆盖。"
+    quote: "经过一番仔细排查，终于查明了故障原因。原来是水泵发生了倾倒，这一意外导致电缆进水，进而引发了控制柜缺相的问题，最终造成了跳闸。"
+  - type: case
+    case_id: "zhang-hui-2024"
+    title: "QW型潜污泵电机烧毁故障原因分析与处理"
+    author: "张慧、季国宾、郭骏、梁强、魏晓丰（中海油田能源发展装备技术有限公司）"
+    year: 2024
+    venue: "《电器工业》2024 年第 4 期，43-46 页"
+    note: "渤海地区某油气终端处理厂 50BWQB15-28-3 型 QW 潜污泵（3 kW，非本系列）：两相线圈烧毁、一相完好、保护未动作→缺相过载烧毁；只作“缺相→电机烧毁/跳闸”的跨品牌旁证，不套用 3 kW 参数或修复方案；未测三相电压/电流。"
+    quote: "根据电机现场解剖情况可以看出，电机有两相线圈被烧毁，另一相线圈完好，且现场保护未动作。因此判断电机是由缺相引起的过载烧毁的"
+
 - id: c2
   cause: 泵过载。
   prior: high
@@ -237,6 +262,15 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p27 第2组第5条（9-r6）
     quote: 热敏开关跳闸。电机冷却不足。
+  - type: case
+    case_id: "puyang-wwtp-flygt-cycling-2014"
+    title: "飞力潜水泵电机温度报警分析"
+    author: "胡立峰"
+    year: 2014
+    venue: "《电技术》2014 年第 2 期，62–63 页（豆丁网转载）"
+    note: "濮阳市污水处理厂 5 台 Flygt CP3306-610 潜水泵（72.6 kW，非本系列）：冷却夹套进水口被污物堵塞→冷却水不能循环→电机绕组散热不良→温度报警停机、频繁启动；原文写温度报警与热敏开关/PTC 监测，未逐字写“热敏开关跳闸”；只作“电机冷却不足/过热→温度保护动作”的跨品牌弱旁证，不套用型号或温度数值。"
+    quote: "实际运行中泵的冷却系统进水口时常被污物堵塞,这与污水这种特殊的介质有关,污水中的成分复杂,堵塞很难避免。污物堵塞造成泵冷却夹套内的冷却水变成了不能循环流动的死水,使电机定子绕组不能迅速散热。由于散热不好,造成电机绕组温度升高,短时间内即刻发生电机温度报警。"
+
 - id: c6
   cause: 电机湿敏开关跳闸。
   prior: medium
@@ -257,6 +291,15 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p27 第2组第7条（9-r8）
     quote: 电源电缆损坏。
+  - type: case
+    case_id: "taiyuan-longcheng-no1-pump-trip-2025"
+    title: "太原城管：迅速抢修水泵故障 保障排水稳定运行——晋阳街管区龙城一号泵站紧急抢修2号污水泵"
+    author: "太原市城市排水管理中心（今日头条“太原广播电视台法制”转引，未署名作者）"
+    year: 2025
+    venue: "今日头条“太原广播电视台法制”（转引太原市城市排水管理中心供稿）"
+    note: "太原龙城一号泵站 2 号污水泵（未写品牌/型号）：水泵倾倒→电缆进水→控制柜缺相→跳闸且无法重启；原文是电缆进水受潮，未明确写电缆护套破损或芯线断裂；只作“电源电缆受潮/损坏→控制柜缺相”的跨品牌极弱旁证，不套用数值，不计型号级覆盖。"
+    quote: "经过一番仔细排查，终于查明了故障原因。原来是水泵发生了倾倒，这一意外导致电缆进水，进而引发了控制柜缺相的问题，最终造成了跳闸。"
+
 - id: c8
   cause: 电压上下波动。
   prior: medium
@@ -267,6 +310,15 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p27 第2组第8条（9-r9）
     quote: 电压上下波动。
+  - type: case
+    case_id: "rose-creek-voltage-imbalance-2016"
+    title: "One small box saves the day - twice - in pump system solution"
+    author: "Grundfos（官方案例，未署名个人；引述 Plant Manager Mike Venters、Maintenance Supervisor Jamie Veley）"
+    year: 2016
+    venue: "Grundfos Ireland Cases（厂商案例）"
+    note: "Rose Creek 污水厂 6 台新装 Grundfos 潜水污水泵（未写型号）：三相电源不平衡（MP204 报电流不对称 12.9%，追溯至变电站调压器故障）→多台泵启动即报警停机，修复电源后恢复；原文测的是电流不对称而非三相电压差，未给电压偏差数值；只作“供电电压/相位不平衡→保护报警停机”的跨型号弱旁证，不套用数值，不计 SE/SL 9–30 kW 型号级覆盖。"
+    quote: "Watson used the Grundfos GO remote monitoring app to see that the MP204's alarm was registering a \"Current Asymmetry\" of 12.9% - a power imbalance that would quickly destroy any pump"
+
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
