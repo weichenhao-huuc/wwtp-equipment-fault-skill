@@ -6,7 +6,7 @@
 - 年份：2025
 - 原文：https://www.wateronline.com/doc/how-to-bring-quiet-to-pump-and-pipeline-systems-0001
 - 摘录日期：2026-12-26
-- 备注：对象为**德国 Greifswald 污水处理公司（服务 96,000 population equivalents）主泵站**，站内 5 台底座式泵（2 台 55 kW 基载泵、3 台 132 kW 峰值泵；原文未写泵品牌、型号）；故障现象为主泵站长期振动与噪声，地面和附近住宅可明显感知；检查分析为叶轮叶片向排出管产生不均匀排出流、形成周期性压力脉动，压力波在相连管道中传播并激发管路系统与建筑结构振动；处置为在基载泵排出管安装 Hydronauten GmbH 的 QuietHydro 主动阻尼系统，实测泵致压力波降低超过 90%，25 Hz 和 50 Hz 附近主要振动成分明显衰减，居民噪声投诉减少，并称结合 AI 泵控后能耗最多节省 35%。原文**未使用 “resonance / 共振” 作为诊断词**，泵为底座式泵而非 EBARA DL W/C 切割型潜水排污泵；仅作 `pump-ebara-dlwc-vibration-noise` `12-r43`（Resonance on delivery pipes）的**跨设备弱旁证候选**，是否足以挂载由主审判断；不挂 `12-r41`、`12-r42`、`12-r16`、`12-r17`，不套用泵型、型号、功率或压力/振动数值，不折算型号级覆盖。来源为厂商技术专栏（Water Online Guest Column），不是同行评议期刊。
+- 备注：对象为**德国 Greifswald 污水处理公司（服务 96,000 population equivalents）主泵站**，站内 5 台底座式泵（2 台 55 kW 基载泵、3 台 132 kW 峰值泵；原文未写泵品牌、型号）；故障现象为主泵站长期振动与噪声，地面和附近住宅可明显感知；检查分析为叶轮叶片向排出管产生不均匀排出流、形成周期性压力脉动，压力波在相连管道中传播并激发管路系统与建筑结构振动；处置为在基载泵排出管安装 Hydronauten GmbH 的 QuietHydro 主动阻尼系统，实测泵致压力波降低超过 90%，25 Hz 和 50 Hz 附近主要振动成分明显衰减，居民噪声投诉减少，并称结合 AI 泵控后能耗最多节省 35%。原文**未使用 “resonance / 共振” 作为诊断词**，泵为底座式泵而非 EBARA DL W/C 切割型潜水排污泵；仅作 `pump-ebara-dlwc-vibration-noise` `12-r43`（Resonance on delivery pipes）的**跨结构/安装型式弱旁证候选**（底座式干式泵非潜水排污泵，仅管路压力脉动机理通用），是否足以挂载由主审判断；不挂 `12-r41`、`12-r42`、`12-r16`、`12-r17`，不套用泵型、型号、功率或压力/振动数值，不折算型号级覆盖。来源为厂商技术专栏（Water Online Guest Column），不是同行评议期刊。
 
 ## 原文摘录
 

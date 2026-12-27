@@ -90,7 +90,7 @@ causes:
     author: "Johannes Büker、Paul Werner"
     year: 2025
     venue: "Water Online（Guest Column，2025-12-10）"
-    note: "德国 Greifswald 污水处理公司主泵站（服务 96,000 PE）5 台底座式泵（2×55 kW 基载 + 3×132 kW 峰值，原文未写品牌/型号，非 EBARA DL W/C 切割型潜水排污泵）：长期振动噪声并传至附近住宅，分析为叶轮叶片不均匀排出流产生周期性压力脉动、压力波激发排出管路及建筑结构振动；在基载泵排出管安装 QuietHydro 主动阻尼系统后泵致压力波降低超过 90%、25/50 Hz 振动成分明显衰减、居民投诉减少。仅作 12-r43“排出管共振”的跨设备弱旁证：原文未使用 resonance/共振 诊断词，也未写 Adjust the pipe，而是采用主动阻尼；不套用泵型、功率或压力/振动数值，不计型号级覆盖。"
+    note: "德国 Greifswald 污水处理公司主泵站（服务 96,000 PE）5 台底座式泵（2×55 kW 基载 + 3×132 kW 峰值，原文未写品牌/型号，非 EBARA DL W/C 切割型潜水排污泵）：长期振动噪声并传至附近住宅，分析为叶轮叶片不均匀排出流产生周期性压力脉动、压力波激发排出管路及建筑结构振动；在基载泵排出管安装 QuietHydro 主动阻尼系统后泵致压力波降低超过 90%、25/50 Hz 振动成分明显衰减、居民投诉减少。仅作 12-r43“排出管共振”的跨结构/安装型式弱旁证（底座式干式泵非潜水排污泵，仅管路压力脉动机理通用）：原文未使用 resonance/共振 诊断词，也未写 Adjust the pipe，而是采用主动阻尼；不套用泵型、功率或压力/振动数值，不计型号级覆盖。"
     quote: "Impeller blades create uneven discharge flow into the discharge line, generating periodic pressure fluctuations. These propagate as waves through the liquid into all connected pipelines. The pressure waves excite the pipeline system to vibrate — and radiate as airborne sound inside and outside the pumping station."
 safety:
 - clause: 3.2.5
