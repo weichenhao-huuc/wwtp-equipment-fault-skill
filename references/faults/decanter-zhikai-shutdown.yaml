@@ -297,6 +297,15 @@ causes:
     doc: decanter-zhikai
     section: F-r14
     quote: 显示差错
+  - type: case
+    case_id: "lanzhou-petrochemical-wwtp-centrifuge-instrument-faults-2010"
+    title: "卧螺离心机的维护保养与常见故障处理"
+    author: "程浩、杜志鹏（兰州石化公司污水处理厂）"
+    year: 2010
+    venue: "《甘肃科技》2010年第23期77-78、178页"
+    note: "兰州石化公司污水处理厂 8 台卧螺离心机（原文未写品牌/型号；跨品牌、跨行业弱旁证，石化污水厂）：PAM 在静压式液位计传感器探头结块→指示结果不准确→设备误动作；原文为液位计探头结垢致指示不准，非显示器/触摸屏电路“显示差错”，只作极弱旁证，不套用其 8 台、10/5 年、500/5000/7000 h 等数值，不写成智楷阈值。"
+    quote: "也会在静压式液位计的传感器（探头）上结块，造成指示结果不准确，导致设备误动作。"
+
 - id: c10
   cause: 技术参数设定值不妥
   prior: medium
