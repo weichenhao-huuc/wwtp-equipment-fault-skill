@@ -45,6 +45,14 @@ causes:
     doc: longyue-belt-filter
     section: 九 常规维护保养内容
     quote: ①所有辊两端轴承座均为敞开式，安装于轴承座上的黄油嘴均外露，加油时无需拆卸任何零配件，非常方便注入润滑油，要求所有轴承座每半个月添加钙基润滑油一次。
+  - type: case
+    case_id: "eastman-belt-filter-2000"
+    title: "Improving Belt Filter Press Performance Using Reliability Centered Maintenance"
+    author: "C. Michael Bullard、John B. Barber"
+    year: 2000
+    venue: "WEFTEC 2000 会议论文"
+    note: "美国 Eastman Chemical 田纳西州 Kingsport 工业污水处理厂 7 台 1.5 m + 2 台 2.0 m 带宽带式压滤机（跨行业；原文未写品牌/型号）：高带速＋高带张力→辊/轴承转速升高、轴承过早失效，轴承失效-卡死（seizures）为多数辊、驱动电机、滤带撕裂根因；改变运行范式、限制固体负荷后轴承失效 95→32 次/年（-64%）、总失效 247→127 次/年（-49%）。只作“高带速/高张力→轴承过早失效/卡死”的跨行业弱旁证；原文是 3 年统计与 RCM 改进，不是单台“轴承损坏→更换→恢复转动”检修记录，不套用 95→32 次/年、247→127 次/年、带宽/台数/维护成本等数值，不计型号级覆盖。"
+    quote: "The higher rotational speed, combined with the increased belt tension, was determined to be a primary cause of premature bearing failure."
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

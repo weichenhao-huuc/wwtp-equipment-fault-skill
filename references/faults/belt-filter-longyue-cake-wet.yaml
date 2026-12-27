@@ -48,6 +48,30 @@ causes:
     doc: longyue-belt-filter
     section: 七 系统操作规程
     quote: ③检查泥饼含水率是否合格，若有必要，请适当调节网带的张力和速度以及对压辊的压力。
+  - type: case
+    case_id: "skinner-belt-filter-1992"
+    title: "Optimizing Belt Filter Press Dewatering at the Skinner Filtration Plant"
+    author: "George Johnson、George G. Buchanan、Dale D. Newkirk"
+    year: 1992
+    venue: "Journal AWWA 1992 年 11 月 84(11):47–52"
+    note: "美国 MWD Robert A. Skinner 过滤水厂 2 台 1.5 m 带宽 Ashbrook-Simon-Hartley 带式压滤机（跨行业自来水厂铝盐/聚合物污泥；非龙粤）：低滤带张力时泥饼更厚更湿，高张力时更薄更干但产量下降；低聚合物投加量（12%–15%）时投加不足、絮凝差，泥饼薄且含固率原文写 roughly 1 percent（照录，不改写为含水率 1%）。只作“滤带张力不够/絮凝不充分→泥饼更湿”的跨行业弱旁证；原文是 6 个月全规模参数试验，不是单次故障检修，不能证明“压滤转速较快/滤网清洗不干净”，不套用张力 300–400 psi、带速 6 ft/min、聚合物 12%–15% 等数值，不计型号级覆盖。"
+    quote: "At lower belt tension, the product sludge tended to be thicker and wetter. At higher belt tension, the material tended to be thinner and dryer, forming a higher solids cake but with decreased production."
+  - type: case
+    case_id: "villagecreek-belt-filter-2014"
+    title: "Vast improvement in sludge dewatering through chemistry and SMART technology"
+    author: "Kemira 官网客户案例（未署名）"
+    year: 2014
+    venue: "Kemira 官网新闻 / 客户案例"
+    note: "美国得克萨斯州阿灵顿 Village Creek 污水处理厂（Renda Environmental 运营）厌氧消化污泥带式压滤机（供应商 Kemira 客户案例；跨品牌、原文未写设备品牌/型号）：进厂污泥含 PAC 后持水性增加、原化学调理不匹配，泥饼湿软（sloppy），调整铁盐+有机絮凝剂组合并按流量/总固体投加后泥饼由 sloppy 变 crumbly、含固率提高 5%。只作“污泥性质变化/化学调理不匹配→泥饼湿”的供应商来源弱旁证；原文未写“絮凝不充分”或滤网张力/转速/清洗问题，属低证据等级来源，不套用含固率 +5%、处理量 +20%、滤液正磷酸盐 >90% 等数值，不计型号级覆盖。"
+    quote: "The belt press cake went from being sloppy to crumbly once the chemistry went through the system."
+  - type: case
+    case_id: "baimiao-waterworks-2026"
+    title: "这个工作室用“小改造”释放创新“大效能”"
+    author: "未署名（河南水协供稿，中国城镇供水排水协会官网转载）"
+    year: 2026
+    venue: "中国城镇供水排水协会官网（2026-12-21，来源河南水协）"
+    note: "郑州水务集团白庙水厂（供水厂；跨行业，原文未写带式压滤机品牌/型号/台数）：带式压滤机投加絮凝剂浓度不能自动调整、出泥含水率不稳定，工作室优化 PAM 投加装置后加药精准度提升、污泥处理效率进一步改善。只作“PAM 加药浓度不能自动调整/出泥含水率不稳定→优化投加装置”的协会新闻简讯弱旁证；原文未把含水率不稳定归因于龙粤 10-r6 四项原因，无检查过程、故障件或改造前后数值，不套用、不计型号级覆盖。"
+    quote: "针对带式压滤机投加絮凝剂浓度不能自动调整及出泥含水率不稳定的问题，工作室成员对PAM投加装置开展优化改造，有效提升加药精准度，污泥处理效率得到进一步改善。"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

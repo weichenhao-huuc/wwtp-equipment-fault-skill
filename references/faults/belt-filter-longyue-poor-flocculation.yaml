@@ -51,6 +51,22 @@ causes:
     doc: longyue-belt-filter
     section: 七 系统操作规程
     quote: 3、絮凝反应效果不理想，甚至很差时，应检查溶药系统、加药系统及絮凝剂的质量、选用种类、配制浓度和污泥浓度、成份、酸碱性等方面可能引起的问题，严重时应及时联系龙粤公司技术人员协助解决。
+  - type: case
+    case_id: "skinner-belt-filter-1992"
+    title: "Optimizing Belt Filter Press Dewatering at the Skinner Filtration Plant"
+    author: "George Johnson、George G. Buchanan、Dale D. Newkirk"
+    year: 1992
+    venue: "Journal AWWA 1992 年 11 月 84(11):47–52"
+    note: "美国 MWD Robert A. Skinner 过滤水厂 2 台 1.5 m 带宽 Ashbrook-Simon-Hartley 带式压滤机（跨行业自来水厂铝盐/聚合物污泥；非龙粤）：低聚合物投加量（12%–15%）时投加不足→絮凝差，提高投加量后絮凝改善、含固率上升。只作“絮凝液浓度偏低/投加不足→絮凝效果差”的跨行业弱旁证；原文是试验设定，未测龙粤混合比/絮凝液浓度/污泥浓度，不证明混合比不正确或污泥浓度过高，不套用 12%–15% 等数值，不计型号级覆盖。"
+    quote: "At low polymer dosages (12 to 15 percent), poor flocculation occurred because of underdosing."
+  - type: case
+    case_id: "baimiao-waterworks-2026"
+    title: "这个工作室用“小改造”释放创新“大效能”"
+    author: "未署名（河南水协供稿，中国城镇供水排水协会官网转载）"
+    year: 2026
+    venue: "中国城镇供水排水协会官网（2026-12-21，来源河南水协）"
+    note: "郑州水务集团白庙水厂（供水厂；跨行业，原文未写带式压滤机品牌/型号/台数）：带式压滤机絮凝剂浓度不能自动调整→优化 PAM 投加装置后加药精准度提升、污泥处理效率改善。只作“絮凝剂浓度控制/加药精度不足→处理效率改善”的协会新闻简讯弱旁证；原文未写混合比、絮凝液浓度偏低、污泥浓度过高或絮凝效果差实测，不套用、不计型号级覆盖。"
+    quote: "针对带式压滤机投加絮凝剂浓度不能自动调整及出泥含水率不稳定的问题，工作室成员对PAM投加装置开展优化改造，有效提升加药精准度，污泥处理效率得到进一步改善。"
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

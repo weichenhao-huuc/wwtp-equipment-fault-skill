@@ -43,6 +43,14 @@ causes:
     doc: longyue-belt-filter
     section: 十 常见故障及排除
     quote: 更换滤网，检查絮凝剂选用是否恰当，溶解浓度是否过高或低
+  - type: case
+    case_id: "skinner-belt-filter-1992"
+    title: "Optimizing Belt Filter Press Dewatering at the Skinner Filtration Plant"
+    author: "George Johnson、George G. Buchanan、Dale D. Newkirk"
+    year: 1992
+    venue: "Journal AWWA 1992 年 11 月 84(11):47–52"
+    note: "美国 MWD Robert A. Skinner 过滤水厂 2 台 1.5 m 带宽 Ashbrook-Simon-Hartley 带式压滤机（跨行业自来水厂铝盐/聚合物污泥；非龙粤）：原文列 flooding/recycling/extrusion 等固体损失工况，其中 extrusion 通常由絮凝不良和张力过大引起，低聚合物投加量（12%–15%）时出现絮凝不良。只作“絮凝不充分→挤压/跑料/循环→固体损失”的跨行业弱旁证；原文未测滤液 SS、未写“滤网透水间隙孔过大”或换网，不能证明后一半原因，不套用其带速/张力/投加量等数值，不计型号级覆盖。"
+    quote: "Extrusion occurs when sludge is forced through the belt fabric, usually because of poor flocculation and excessive tension."
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
