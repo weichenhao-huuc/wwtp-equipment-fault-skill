@@ -54,6 +54,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r21"
         quote: "输送物料改变，不符合原来设计要求，运行时间长"
+      - type: case
+        case_id: northumbrian-seaham-drum-screen-overload-2019
+        title: Seaham STW - Inlet Works Upgrade
+        author: 未署名（Northumbrian Water / Mott MacDonald Bentley）
+        year: 2019
+        venue: Water Projects Online，Case Studies 2019
+        note: 英国 Seaham 污水厂两台进水转鼓格栅（跨品牌同结构，非如克型号级）：运行 20 余年后，上游雨水格栅改造使栅渣负荷增加、固体负荷超原设计能力，磨损加快并频繁堵塞故障；原文未定位到衬套，只作 r21“物料改变/超原设计/运行时间长—磨损加速”弱旁证，不套用其规模、流量、费用等数值，不覆盖其他原因。
+        quote: "In recent years, improvements to storm screens within the sewer network had reduced pollution incidents upstream of the works but had increased the solids loading on the inlet screens and screening system to beyond their original design capacity, accelerating the wear rate and leading to frequent blockages and breakdowns."
   - id: c2
     cause: 设备空运转时间过长
     prior: medium
@@ -64,6 +72,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r22"
         quote: "设备空运转时间过长"
+      - type: case
+        case_id: lv-wei-shaftless-screw-idle-wear-2007
+        title: 无轴螺旋输送机运行方式存在的问题及改进措施
+        author: 吕伟
+        year: 2007
+        venue: 《中国设备工程》2007年第3期44–45页
+        note: 某污水厂四台细格栅+单台无轴螺旋输送器（跨品牌跨设备，非如克型号级）：栅渣量少但联动频繁，大部分时间空转，造成衬板及螺旋磨损严重，改为 PLC 独立定时（每 180 min 运行 1 min）后长期观察正常；原文未写格栅类型/品牌/型号，“衬板”与如克“衬套”不完全等同，只作 r22 空转—磨损弱旁证，不套用其数值，不覆盖其他原因。
+        quote: "在实际运行中，每次输送的渣量非常有限，大部分时间空转，造成衬板及螺旋磨损严重、电力损耗大。"
 safety:
   - clause: "3.1.9"
     quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"
