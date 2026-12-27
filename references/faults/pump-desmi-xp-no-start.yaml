@@ -105,6 +105,14 @@ causes:
         doc: desmi-xp
         section: "7 故障1"
         quote: "电源无电。"
+      - type: case
+        case_id: "keqiao-zhanglou-pump-station-power-outage-2026"
+        title: "日夜兼程抢修泵站配电故障 守护区域污水输送安全"
+        author: "沈潇（柯桥传媒全媒体记者）"
+        year: 2026
+        venue: "柯桥传媒微博（新浪新闻同步转载）"
+        note: "跨品牌弱旁证：绍兴柯桥张溇泵站因上级变电所环网柜开关跳闸停电，排查确认进线损坏，应急发电后抢修恢复供电；原文未写泵品牌、型号、台数和单台泵启动尝试，只作“外部停电→电源无电”的旁证，不套用时间、水量、费用等数值，不计 DESMI XP 型号级覆盖。"
+        quote: "当天凌晨4时16分，张溇泵站因上级变电所环网柜开关跳闸发生停电故障。"
   - id: c2
     cause: 缺失相位（缺相）
     prior: high
@@ -115,6 +123,14 @@ causes:
         doc: desmi-xp
         section: "7 故障2a"
         quote: "a）缺失相位。"
+      - type: case
+        case_id: "zhang-hui-2024"
+        title: "QW型潜污泵电机烧毁故障原因分析与处理"
+        author: "张慧、季国宾、郭骏、梁强、魏晓丰（中海油田能源发展装备技术有限公司）"
+        year: 2024
+        venue: "《电器工业》2024 年第 4 期，43-46 页"
+        note: "跨品牌弱旁证：QW 型潜污泵因缺相过载烧毁，拆检两相线圈烧毁、另一相完好且现场保护未动作；原文不是 DESMI XP，也未写控制面板显示保护装置断开，只作“缺相→电机故障”的旁证，不套用 50BWQB15-28-3、3 kW 等数值，不计型号级覆盖。"
+        quote: "根据电机现场解剖情况可以看出，电机有两相线圈被烧毁，另一相线圈完好，且现场保护未动作。"
   - id: c3
     cause: 水泵暂时超载
     prior: low
@@ -125,6 +141,14 @@ causes:
         doc: desmi-xp
         section: "7 故障2b"
         quote: "b）水泵暂时超载。"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌弱旁证：洛阳市市政排水泵站管理所 10 座泵站 40 余台 QW 泵多年运行汇总（非单次事故，无单次日期、具体站名、机号、品牌型号），有过载显示/报警、泵无法启动或电流突升停泵；只作“过载→不能启动/停泵”的旁证，不套用功率、台数等数值，不计型号级覆盖。"
+        quote: "2、过载故障；有过载显示、报警，泵无法启动或运行中电流突然升高停泵。"
   - id: c4
     cause: 叶轮被杂物堵塞
     prior: high
@@ -163,6 +187,22 @@ causes:
         doc: desmi-xp
         section: "7 故障2e"
         quote: "e）热保护跳开。电机冷却不足。"
+      - type: case
+        case_id: "process-paifang-pump-overheat-2024"
+        title: "闭式循环冷却潜污泵和变频调速控制在排涝泵站的联合运用"
+        author: "石海燕（浙江丰球克瑞泵业有限公司）"
+        year: 2024
+        venue: "PROCESS《流程工业》2024 年第 03 期（流程工业网，2024-03-25）"
+        note: "跨品牌弱旁证：某城市污水处理公司排涝泵站普通隔套式冷却潜污泵，低液位/半干式运行＋频繁启停→冷却不良→超温报警停机，冷却后可重启；原文未写厂名、泵品牌/型号，作者供职泵企、带产品宣传性质；只作“冷却不足→热保护动作”的旁证，不套用 185 kW、2300 m³/h 等数值，不计型号级覆盖。"
+        quote: "电动机换热冷却不理想，加上浮球的频繁起动，所以直接导致了电动机发热，触发故障报警。"
+      - type: case
+        case_id: "puyang-wwtp-flygt-cycling-2014"
+        title: "飞力潜水泵电机温度报警分析"
+        author: "胡立峰"
+        year: 2014
+        venue: "《电技术》2014 年第 2 期，62–63 页（豆丁网转载）"
+        note: "跨品牌弱旁证：濮阳市污水处理厂 5 台 Flygt CP3306-610 潜水泵，冷却夹套进水口被污物堵塞→散热不良→绕组温度升高报警；原文另有电机过载因素，不是 DESMI XP，只作“冷却不足→温度报警”的旁证，不套用 140±5℃、电流等数值，不计型号级覆盖。"
+        quote: "由于散热不好,造成电机绕组温度升高,短时间内即刻发生电机温度报警。"
   - id: c7
     cause: 电机湿敏开关跳闸（电机进水/受潮）
     prior: medium
@@ -197,6 +237,14 @@ causes:
         doc: desmi-xp
         section: "7 故障2h"
         quote: "h）电压不稳。"
+      - type: case
+        case_id: "rose-creek-voltage-imbalance-2016"
+        title: "One small box saves the day - twice - in pump system solution"
+        author: "Grundfos（官方案例，未署名个人）"
+        year: 2016
+        venue: "Grundfos Ireland Cases（厂商案例）"
+        note: "跨品牌弱旁证：美国 Rose Creek 污水厂 6 台 Grundfos 潜水污水泵，MP204 报 Current Asymmetry 12.9%，追溯为变电站调压器故障，修复后 1–2%；原文测的是电流不对称率，不是三相电压差，也不等同 DESMI -10%/+10% 允差，只作“电源/电压不平衡→保护报警”的旁证，不套用数值，不计型号级覆盖。"
+        quote: "The electrician fixed the problem, making the power feeding the station nearly perfect again, with 1-2% current asymmetry."
 safety:
   - clause: "3.2.5"
     quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"

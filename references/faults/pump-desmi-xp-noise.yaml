@@ -79,6 +79,14 @@ causes:
         doc: desmi-xp
         section: "7 故障5a"
         quote: "a）杂质导致水泵局部堵塞。"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌弱旁证：洛阳市市政排水泵站管理所 10 座泵站 40 余台 QW 泵多年运行汇总（非单次事故），叶轮被轮胎、铁丝团等杂物缠绕，常伴明显振动；原文写“缠绕”而非“局部堵塞”、只写振动未写噪声，且发生在过载故障段，只作“杂质缠绕/堵叶轮→振动”的旁证，不套用数值，不计型号级覆盖。"
+        quote: "②叶轮被轮胎、铁丝团等杂物缠绕，常伴有明显振动。"
   - id: c2
     cause: 转向错误
     prior: high
@@ -103,6 +111,14 @@ causes:
         doc: desmi-xp
         section: "7 故障5c"
         quote: "c）水泵运行与规定的工作范围不符。"
+      - type: case
+        case_id: "lake-george-oversized-pump-vibration-2008"
+        title: "Pumps Provide Life-Cycle, Energy Savings for Resort Town"
+        author: "WaterWorld（原页面未标作者，引述 Town supervisor Dan Merino 与 ITT 分销商销售工程师 Brian Marshall）"
+        year: 2008
+        venue: "WaterWorld（行业媒体公开案例，含厂商线索）"
+        note: "跨泵型弱旁证（B 级参考）：美国 Lake George 上湖污水提升站原长轴泵选型过大、出口阀关约 90% 才能运行，长轴布置产生过量振动；原文只写振动未写噪声，非潜水排污泵、非 DESMI XP，只作“偏离规定工作范围/选型与阀门开度不当→振动”的旁证，不套用 150 hp、90% 等数值，不计型号级覆盖。"
+        quote: "The long shaft arrangement had excessive vibration which would shake the parking lot and surrounding homes"
   - id: c4
     cause: 水泵出现故障（叶轮/轴承等损坏）
     prior: medium
