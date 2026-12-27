@@ -190,6 +190,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第8行（8-r8）；第37页同行 Remedy
     quote: The liquid medium sediments or hardens when left to stand.
+  - type: case
+    case_id: "ca-carbonate-paper-machine-screw-pump-hardening-seal-2021"
+    title: "碳酸钙螺杆泵泄漏的原因分析与对策"
+    author: "卢政加、刘可庆、郭云鹏"
+    year: 2021
+    venue: "《中华纸业》2021 年第 16 期，36–39 页"
+    note: "跨行业、匿名造纸厂、非 NETZSCH NEMO NM BY（原文未写品牌/型号，只写螺杆泵及定子/转子；未写具体静置时间）。原文写停机不洗刷使管道/泵内液钙沉积并越来越硬，“继续使用会损伤定子和机械密封”，且三台泵平均每月损坏 2 个定子；只作“停机不洗刷→介质沉积硬化→定子损伤/定子寿命短”的跨行业弱旁证。不套用月损 2 个机封/2 个定子、季度 1 个转子、30 m²、1–3 t 水、20–30 天等数值或改填料密封方案，不计型号级覆盖；原文未把转子损坏明确归因于沉积硬化，不挂 short-rotor-life。"
+    quote: "如果不洗刷管道和泵，沉淀的液钙会变得越来越硬，继续使用会损伤定子和机械密封，甚至造成供料不稳和纸面废品。"
 - id: c6
   cause: The suction is too great or pressure too low (cavitation).
   prior: medium
