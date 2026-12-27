@@ -104,6 +104,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第8行（8-r8）；第37页同行 Remedy
     quote: The liquid medium sediments or hardens when left to stand.
+  - type: case
+    case_id: "ca-carbonate-paper-machine-screw-pump-hardening-seal-2021"
+    title: "碳酸钙螺杆泵泄漏的原因分析与对策"
+    author: "卢政加、刘可庆、郭云鹏"
+    year: 2021
+    venue: "《中华纸业》2021 年第 16 期，36–39 页"
+    note: "某造纸机（原文匿名）液体碳酸钙螺杆泵 3 台（两用一备，未写品牌/型号，只写螺杆泵及定子/转子，属单螺杆容积式泵结构线索）：停机不洗刷，管道/盲管中液钙沉积并越积越硬→机械密封弹簧失效、石墨密封端面嵌入硬质颗粒→机械密封损坏、泄漏频繁、供料不稳；改管路并改填料密封后泄漏明显改善、供料稳定、定转子寿命延长。跨行业（造纸液体碳酸钙，非污水污泥）且厂名匿名，仅作 NM BY 8-r8“介质静置沉积/硬化→轴封泄漏”的跨行业/跨品牌弱旁证，不套月损 2 个机封/2 个定子、季度 1 个转子、年报废 1 台、2–4 天、20–30 天等数值，不把改填料密封当 NM BY 方案。"
+    quote: "如果不洗刷管道和泵，沉淀的液钙会变得越来越硬，继续使用会损伤定子和机械密封，甚至造成供料不稳和纸面废品。"
 - id: c2
   cause: The roller bearings are destroyed.
   prior: medium
