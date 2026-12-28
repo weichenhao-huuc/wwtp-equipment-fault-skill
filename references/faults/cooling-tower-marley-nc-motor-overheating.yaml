@@ -1,0 +1,298 @@
+id: cooling-tower-marley-nc-motor-overheating
+equipment: Marley NC 系列钢结构冷却塔本体（开式蒸发冷却塔；镀锌钢塔体、PVC 填料/除水器/百叶、铝质风扇、铸铁减速机、电机、风筒、风扇网、配水盆/热水盆/冷水盆）
+applies_to:
+  brand: SPX Cooling Technologies（Marley，斯必克冷却技术）
+  series: NC 系列钢结构冷却塔（用户手册 ch_Z0628276_B，发行 2/2016）
+  models:
+  - NC 系列（手册未附完整型号表；正文涉及 NC8401–NC8403、NC8405–NC8414、NC8409、NC8410–NC8414；具体型号、塔室数、冷却水量、风机/电机功率、电压按铭牌与合同）
+title: Marley NC 冷却塔马达运转时发热
+phenomenon:
+- Marley NC 冷却塔马达运转时发热
+- Marley NC 冷却塔马达发热
+- Marley NC 冷却塔电机过热
+- 马利 NC 冷却塔电机发烫
+- SPX NC 冷却塔马达过热
+- Marley 冷却塔电机温度高
+- Marley NC 马达运转发热
+triage:
+- id: q1
+  ask: 核对铭牌与三相电压/电流：电压是否错误或不平衡？
+  why: 手册 p30“马达运转时发热”列“电压错误或不平衡”，修理：根据铭牌上的失衡规定值，检查三组线路的和电流状况。
+  options:
+  - key: a
+    text: 是，电压错误或不平衡
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查风扇叶片间距、传动装置及过载保护：马达是否过负荷？
+  why: 手册 p30“马达运转时发热”列“过负荷”，修理：检查风扇叶片间距。请参阅《风扇维修手册》。检查是否有损坏轴承的碎片卡在风扇的传动装置里。
+  options:
+  - key: a
+    text: 是，过负荷
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 核对铭牌、马达转速与齿轮比：马达转速是否错误？
+  why: 手册 p30“马达运转时发热”列“马达转速错误”，修理：在通电情况下核对铭牌。检查马达的 RPM 和齿轮比。
+  options:
+  - key: a
+    text: 是，马达转速错误
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 检查轴承加油量：是否过度润滑？
+  why: 手册 p30“马达运转时发热”列“轴承过度润滑”，修理：冲掉多余的润滑油。打开放油口，加快马达转速。
+  options:
+  - key: a
+    text: 是，轴承过度润滑
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: 核对马达轴承润滑油型号：是否错用？
+  why: 手册 p30“马达运转时发热”列“错用轴承润滑油”，修理：更换合适的润滑油。详见马达制造商的说明。
+  options:
+  - key: a
+    text: 是，错用轴承润滑油
+    conclude:
+    - c5
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q6
+- id: q6
+  ask: 检查线路、控制和马达：是否一相开路？
+  why: 手册 p30“马达运转时发热”列“一相开路”，修理：停止马达后再启动。如果马达为单相电情况就无法启动。检查线路、控制和马达。
+  options:
+  - key: a
+    text: 是，一相开路
+    conclude:
+    - c6
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q7
+- id: q7
+  ask: 检查马达通风口、散热片和周围空间：是否通风不良？
+  why: 手册 p30“马达运转时发热”列“通风不良”，修理：清洗马达，检查通风口。保持马达附近通风畅通。
+  options:
+  - key: a
+    text: 是，通风不良
+    conclude:
+    - c7
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q8
+- id: q8
+  ask: 用欧姆表检查三相绕组：是否线圈绕组错误？
+  why: 手册 p30“马达运转时发热”列“线圈绕组错误”，修理：用欧姆表进行检查。
+  options:
+  - key: a
+    text: 是，线圈绕组错误
+    conclude:
+    - c8
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q9
+- id: q9
+  ask: 检查马达轴跳动/弯曲：轴是否弯曲？
+  why: 手册 p30“马达运转时发热”列“马达轴弯曲”，修理：拉直或更换马达轴。
+  options:
+  - key: a
+    text: 是，马达轴弯曲
+    conclude:
+    - c9
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q10
+- id: q10
+  ask: 检查轴承润滑：是否润滑油不足？
+  why: 手册 p30“马达运转时发热”列“润滑油不足”，修理：移去盖塞，重新润滑轴承。
+  options:
+  - key: a
+    text: 是，润滑油不足
+    conclude:
+    - c10
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q11
+- id: q11
+  ask: 核对启停记录与 VFD 设置：是否启动或变速过于频繁？
+  why: 手册 p30“马达运转时发热”列“启动或变速过于频繁”，修理：限制累积加速时间使之不超过 30 秒/小时。调节速度变化间隔设置。考虑安装 Marley 变速驱动器，以便精确控温。
+  options:
+  - key: a
+    text: 是，启动或变速过于频繁
+    conclude:
+    - c11
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q12
+- id: q12
+  ask: 检查轴承润滑油外观/油质：是否变质或带杂质？
+  why: 手册 p30“马达运转时发热”列“润滑油变质或带有杂质”，修理：冲洗轴承，重新润滑。
+  options:
+  - key: a
+    text: 是，润滑油变质或带有杂质
+    conclude:
+    - c12
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q13
+- id: q13
+  ask: 检查马达轴承温度、声音、振动：轴承是否损坏？
+  why: 手册 p30“马达运转时发热”列“轴承损坏”，修理：更换轴承。
+  options:
+  - key: a
+    text: 是，轴承损坏
+    conclude:
+    - c13
+  - key: b
+    text: 否：以上各项均未发现
+    other: 手册“马达运转时发热”列出的 13 项原因均未发现或已排除。请保持停机断电并锁定挂牌，核对铭牌与随机手册，联系 Marley/SPX 代表或有资质维修人员；不要自行补造手册未列的原因、轴承型号、间隙、报警码或阈值。
+causes:
+- id: c1
+  cause: 电压错误或不平衡
+  prior: high
+  confirm: 由合格电工测量三相电压、电流，与铭牌及失衡规定值核对。
+  fix: 根据铭牌上的失衡规定值，检查三组线路的和电流状况。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r14
+    quote: 电压错误或不平衡
+- id: c2
+  cause: 过负荷
+  prior: high
+  confirm: 断电停稳后检查风扇叶片间距、叶片角度、传动装置有无卡阻/碎片，核对过载保护与运行电流是否超过铭牌。
+  fix: 检查风扇叶片间距。请参阅《风扇维修手册》。检查是否有损坏轴承的碎片卡在风扇的传动装置里。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r15
+    quote: 过负荷
+- id: c3
+  cause: 马达转速错误
+  prior: medium
+  confirm: 由合格电工/维修人员核对马达铭牌、极数/转速及减速机齿轮比，确认实际转速是否与设计匹配（原文修理栏疑排版错位，仅按原文核对）。
+  fix: 在通电情况下核对铭牌。检查马达的 RPM 和齿轮比。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r16
+    quote: 马达转速错误
+- id: c4
+  cause: 轴承过度润滑
+  prior: medium
+  confirm: 断电停稳后检查轴承润滑脂/油位是否过多，按马达制造商说明核对加注量。
+  fix: 冲掉多余的润滑油。打开放油口，加快马达转速。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r17
+    quote: 轴承过度润滑
+- id: c5
+  cause: 错用轴承润滑油
+  prior: medium
+  confirm: 核对马达制造商要求的轴承润滑油/脂牌号与现场实际添加是否一致。
+  fix: 更换合适的润滑油。详见马达制造商的说明。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r18
+    quote: 错用轴承润滑油
+- id: c6
+  cause: 一相开路
+  prior: medium
+  confirm: 由合格电工检查三相线路、熔断器、接触器和马达绕组通断，确认是否一相开路。
+  fix: 停止马达后再启动。如果马达为单相电情况就无法启动。检查线路、控制和马达。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r19
+    quote: 一相开路
+- id: c7
+  cause: 通风不良
+  prior: medium
+  confirm: 断电停稳后检查马达通风口、散热片、风扇罩是否堵塞，周围是否阻碍通风。
+  fix: 清洗马达，检查通风口。保持马达附近通风畅通。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r20
+    quote: 通风不良
+- id: c8
+  cause: 线圈绕组错误
+  prior: medium
+  confirm: 断电验电后由合格电工用欧姆表/兆欧表检查三相绕组电阻、绝缘与接线。
+  fix: 用欧姆表进行检查。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r21
+    quote: 线圈绕组错误
+- id: c9
+  cause: 马达轴弯曲
+  prior: medium
+  confirm: 断电停稳后由维修人员用百分表检查马达轴弯曲/跳动，必要时校直或更换。
+  fix: 拉直或更换马达轴。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r22
+    quote: 马达轴弯曲
+- id: c10
+  cause: 润滑油不足
+  prior: medium
+  confirm: 断电停稳后检查马达轴承润滑脂/油位是否不足、有无漏失。
+  fix: 移去盖塞，重新润滑轴承。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r23
+    quote: 润滑油不足
+- id: c11
+  cause: 启动或变速过于频繁
+  prior: medium
+  confirm: 调取运行/启停记录，核对单速启动频次（p9 每小时不超过六次；p16 约 4–5 次/小时）及 VFD 变速间隔设置；原文 30 秒/小时为修理栏限值，仅按手册核对，不套用其他系列。
+  fix: 限制累积加速时间使之不超过 30 秒/小时。调节速度变化间隔设置。考虑安装 Marley 变速驱动器，以便精确控温。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r24
+    quote: 启动或变速过于频繁
+- id: c12
+  cause: 润滑油变质或带有杂质
+  prior: medium
+  confirm: 断电停稳后检查轴承润滑油/脂颜色、有无乳化、金属屑或杂质。
+  fix: 冲洗轴承，重新润滑。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r25
+    quote: 润滑油变质或带有杂质
+- id: c13
+  cause: 轴承损坏
+  prior: medium
+  confirm: 断电锁定并确认停稳后，检查马达轴承温度、声音、振动；必要时拆检确认轴承损坏。
+  fix: 更换轴承。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r26
+    quote: 轴承损坏
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 冷却塔运行中应巡回检查电流/电压、振动、异常噪声、油位/油温、风机叶片与风筒间隙、飘水与集水盘；本条目按手册 p30–31 故障检查及修理表排查。手册未给振动/噪声/轴承温度/绝缘动作值，不推算，按铭牌和随机资料核对。 本条目覆盖手册“马达运转时发热”（13 条原因）。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障/冒烟/焦糊/漏电、突然异常声响或剧烈振动、叶片刮擦风筒、断轴/联轴器损坏、电流电压异常或大量漏水时立即停机断电并锁定挂牌（手册 p11/p12/p24/p26 要求断电锁定、手盘风扇确认停稳；p10 警告不当 VFD 设置可能使风扇进入不稳定区）。塔顶/风筒/爬梯/湿滑平台按高处作业与防坠落要求；进入塔体/集水盘/风筒按有限空间要求；动火办许可；电气检查由合格电工执行并验电。手册未写 LOTO、有限空间、防坠落、动火许可、绝缘测试等字样，按项目要求补充；具体以现场制度为准。 本条目覆盖手册“马达运转时发热”（13 条原因）。

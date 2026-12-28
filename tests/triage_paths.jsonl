@@ -2138,3 +2138,62 @@
 {"id": "t2138", "fault": "pump-grundfos-dda-suction-valve-leak-warning", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
 {"id": "t2139", "fault": "pump-grundfos-dda-water-shortage-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t2140", "fault": "pump-grundfos-dda-water-shortage-alarm", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2141", "fault": "cooling-tower-marley-nc-cold-water-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2142", "fault": "cooling-tower-marley-nc-cold-water-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2143", "fault": "cooling-tower-marley-nc-cold-water-overheat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2144", "fault": "cooling-tower-marley-nc-cold-water-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2145", "fault": "cooling-tower-marley-nc-cold-water-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2146", "fault": "cooling-tower-marley-nc-cold-water-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2147", "fault": "cooling-tower-marley-nc-excess-drift-loss", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2148", "fault": "cooling-tower-marley-nc-excess-drift-loss", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2149", "fault": "cooling-tower-marley-nc-excess-drift-loss", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2150", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2151", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2152", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2153", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2154", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2155", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2156", "fault": "cooling-tower-marley-nc-fan-drive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2157", "fault": "cooling-tower-marley-nc-fan-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2158", "fault": "cooling-tower-marley-nc-fan-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2159", "fault": "cooling-tower-marley-nc-fan-noise", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2160", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2161", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2162", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2163", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2164", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2165", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2166", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2167", "fault": "cooling-tower-marley-nc-motor-abnormal-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t2168", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2169", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2170", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2171", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2172", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2173", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2174", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2175", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2176", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2177", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2178", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t2179", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t2180", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13"}
+{"id": "t2181", "fault": "cooling-tower-marley-nc-motor-overheating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b"}, "expect": "other"}
+{"id": "t2182", "fault": "cooling-tower-marley-nc-motor-reverse-rotation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2183", "fault": "cooling-tower-marley-nc-motor-reverse-rotation", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2184", "fault": "cooling-tower-marley-nc-motor-speed-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2185", "fault": "cooling-tower-marley-nc-motor-speed-low", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2186", "fault": "cooling-tower-marley-nc-motor-speed-low", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2187", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2188", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2189", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2190", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2191", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2192", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2193", "fault": "cooling-tower-marley-nc-motor-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2194", "fault": "cooling-tower-marley-nc-reducer-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2195", "fault": "cooling-tower-marley-nc-reducer-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2196", "fault": "cooling-tower-marley-nc-reducer-noise", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2197", "fault": "cooling-tower-marley-nc-water-system-scale-debris", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2198", "fault": "cooling-tower-marley-nc-water-system-scale-debris", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2199", "fault": "cooling-tower-marley-nc-water-system-scale-debris", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}

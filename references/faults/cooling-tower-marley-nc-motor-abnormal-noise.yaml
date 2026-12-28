@@ -1,0 +1,179 @@
+id: cooling-tower-marley-nc-motor-abnormal-noise
+equipment: Marley NC 系列钢结构冷却塔本体（开式蒸发冷却塔；镀锌钢塔体、PVC 填料/除水器/百叶、铝质风扇、铸铁减速机、电机、风筒、风扇网、配水盆/热水盆/冷水盆）
+applies_to:
+  brand: SPX Cooling Technologies（Marley，斯必克冷却技术）
+  series: NC 系列钢结构冷却塔（用户手册 ch_Z0628276_B，发行 2/2016）
+  models:
+  - NC 系列（手册未附完整型号表；正文涉及 NC8401–NC8403、NC8405–NC8414、NC8409、NC8410–NC8414；具体型号、塔室数、冷却水量、风机/电机功率、电压按铭牌与合同）
+title: Marley NC 冷却塔马达噪音异常
+phenomenon:
+- Marley NC 冷却塔马达噪音异常
+- Marley NC 电机噪音大
+- 马利 NC 冷却塔电机异响
+- SPX NC 冷却塔马达噪音
+- Marley 冷却塔电机噪音异常
+- Marley NC 马达声音异常
+triage:
+- id: q1
+  ask: 检查线路、控制和马达：马达是否单相运行？
+  why: 手册 p30“马达噪音异常”列“马达单相运行”，修理：停止马达后再启动。如果马达为单相电情况就无法启动。检查线路、控制和马达。
+  options:
+  - key: a
+    text: 是，马达单相运行
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 对照线路图检查马达接线：是否接线错误？
+  why: 手册 p30“马达噪音异常”列“马达接线错误”，修理：根据线路图检查马达接线情况。
+  options:
+  - key: a
+    text: 是，马达接线错误
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 检查马达轴承润滑和声音/振动：轴承是否损坏？
+  why: 手册 p30“马达噪音异常”列“轴承损坏”，修理：检查润滑情况。更换损坏的轴承。
+  options:
+  - key: a
+    text: 是，轴承损坏
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 测量三组线路电压和电流：电路是否失衡？
+  why: 手册 p30“马达噪音异常”列“电路失衡”，修理：检查三组线路的电压和电流情况。如有需要，进行校正。
+  options:
+  - key: a
+    text: 是，电路失衡
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: 检查马达气隙/支承与轴承：空气间隙是否不均匀？
+  why: 手册 p30“马达噪音异常”列“空气间隙不均匀”，修理：检查校正支承接头或轴承。
+  options:
+  - key: a
+    text: 是，空气间隙不均匀
+    conclude:
+    - c5
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q6
+- id: q6
+  ask: 检查转子及风扇叶轮平衡：转子是否失衡？
+  why: 手册 p30“马达噪音异常”列“转子失衡”，修理：重新平衡。
+  options:
+  - key: a
+    text: 是，转子失衡
+    conclude:
+    - c6
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q7
+- id: q7
+  ask: 检查风扇与风扇网间隙/擦痕：风扇是否碰擦到风扇网？
+  why: 手册 p30“马达噪音异常”列“风扇碰擦到风扇网”，修理：重新安装或更换风扇。
+  options:
+  - key: a
+    text: 是，风扇碰擦到风扇网
+    conclude:
+    - c7
+  - key: b
+    text: 否：以上各项均未发现
+    other: 手册“马达噪音异常”列出的 7 项原因均未发现或已排除。请保持停机断电并锁定挂牌，核对铭牌与随机手册，联系 Marley/SPX 代表或有资质维修人员；不要自行补造手册未列的原因、轴承型号、间隙、报警码或阈值。
+causes:
+- id: c1
+  cause: 马达单相运行
+  prior: high
+  confirm: 由合格电工检查三相电源、接触器/熔断器与控制回路，测量三相电流/电压，确认是否缺相或单相运行。
+  fix: 停止马达后再启动。如果马达为单相电情况就无法启动。检查线路、控制和马达。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r7
+    quote: 马达单相运行
+- id: c2
+  cause: 马达接线错误
+  prior: high
+  confirm: 断电挂牌后由合格电工对照线路图核对马达接线（含三角形/星形及端子），确认是否接线错误。
+  fix: 根据线路图检查马达接线情况。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r8
+    quote: 马达接线错误
+- id: c3
+  cause: 轴承损坏
+  prior: medium
+  confirm: 断电锁定并确认停稳后，检查马达轴承润滑、温度、声音与振动；必要时拆检，确认轴承是否损坏（同 Aux Sable 弱旁证场景）。
+  fix: 检查润滑情况。更换损坏的轴承。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r9
+    quote: 轴承损坏
+  - type: case
+    case_id: aux-sable-cooling-tower-motor-reducer-bearing-2008
+    title: Cooling Tower Application Study
+    author: Peter Eitnier（Wilcoxon Sensing Technologies）；Ron Peterson（Aux Sable）
+    year: 2022
+    venue: Wilcoxon Sensing Technologies 应用案例 PDF（2022年7月）
+    note: 跨品牌、无型号弱旁证：Aux Sable 天然气处理厂冷却塔电机非驱动端轴承内圈缺陷，拆检确认后更换/修复电机；原文仅作可听噪音+振动监测，不是 Marley NC 型号级案例，不套用 0.07/0.19 ips、1790/893 r/min 等数值，不计型号级覆盖。
+    quote: there was now an audible noise coming from the motor
+- id: c4
+  cause: 电路失衡
+  prior: medium
+  confirm: 由合格电工测量三相电压、电流并计算不平衡度，与铭牌规定核对。
+  fix: 检查三组线路的电压和电流情况。如有需要，进行校正。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r10
+    quote: 电路失衡
+- id: c5
+  cause: 空气间隙不均匀
+  prior: medium
+  confirm: 断电挂牌后由合格电工/维修人员检查马达支承、轴承及转子与定子气隙是否均匀。
+  fix: 检查校正支承接头或轴承。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r11
+    quote: 空气间隙不均匀
+- id: c6
+  cause: 转子失衡
+  prior: medium
+  confirm: 断电停稳后检查转子/风扇叶轮积灰、损伤与平衡状态，必要时做动平衡。
+  fix: 重新平衡。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r12
+    quote: 转子失衡
+- id: c7
+  cause: 风扇碰擦到风扇网
+  prior: medium
+  confirm: 断电停稳后检查风扇叶片、风扇网有无变形、松动、擦痕和间隙不足。
+  fix: 重新安装或更换风扇。
+  sources:
+  - type: manual
+    doc: cooling-tower-marley-nc
+    section: p30 故障检查及修理 30-r13
+    quote: 风扇碰擦到风扇网
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 冷却塔运行中应巡回检查电流/电压、振动、异常噪声、油位/油温、风机叶片与风筒间隙、飘水与集水盘；本条目按手册 p30–31 故障检查及修理表排查。手册未给振动/噪声/轴承温度/绝缘动作值，不推算，按铭牌和随机资料核对。 本条目覆盖手册“马达噪音异常”（7 条原因）。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障/冒烟/焦糊/漏电、突然异常声响或剧烈振动、叶片刮擦风筒、断轴/联轴器损坏、电流电压异常或大量漏水时立即停机断电并锁定挂牌（手册 p11/p12/p24/p26 要求断电锁定、手盘风扇确认停稳；p10 警告不当 VFD 设置可能使风扇进入不稳定区）。塔顶/风筒/爬梯/湿滑平台按高处作业与防坠落要求；进入塔体/集水盘/风筒按有限空间要求；动火办许可；电气检查由合格电工执行并验电。手册未写 LOTO、有限空间、防坠落、动火许可、绝缘测试等字样，按项目要求补充；具体以现场制度为准。 本条目覆盖手册“马达噪音异常”（7 条原因）。

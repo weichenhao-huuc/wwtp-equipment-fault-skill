@@ -319,3 +319,6 @@
 {"id": "i319", "text": "格兰富DDA计量泵", "expect": "line:dosing-pump-grundfos-dda"}
 {"id": "i320", "text": "格兰富 SMART Digital DDA", "expect": "line:dosing-pump-grundfos-dda"}
 {"id": "i321", "text": "DDA加药泵", "expect": "line:dosing-pump-grundfos-dda"}
+{"id": "i322", "text": "Marley NC 冷却塔", "expect": "line:cooling-tower-marley-nc"}
+{"id": "i323", "text": "马利 NC 钢结构冷却塔", "expect": "line:cooling-tower-marley-nc"}
+{"id": "i324", "text": "SPX NC 冷却塔", "expect": "line:cooling-tower-marley-nc"}
