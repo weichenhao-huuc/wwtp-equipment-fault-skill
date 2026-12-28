@@ -1,12 +1,12 @@
 # 跨品牌/跨类案例全库复核（2026-12-27）
 
-本表复核 `references/faults/*.yaml` 中全部带“跨品牌/跨型号/跨系列/跨设备/跨行业/跨场景/跨泵型/跨结构/跨机型/跨阀门/跨类别/跨类型”等标记的案例引用，共复核 **194 个去重案例、769 次跨品牌/跨类引用**（第 51 次新增 3 个跨品牌 B 级弱旁证 `bkw-changyuanxing-belt-slip-2021`、`bkw-shandong-wwtp-noise-2000`、`bkw-wulongkou-ventilation-retrofit` 并复用 6 篇既有案例 `shijiazhuang-gxq-wwtp-pipe-leak`（C）、`sdblower-safety-valve-2021`、`yu-ming-2012`、`liang-duo-lan-2009`、`xu-jia-jian-2001`、`fushilan-gearbox-joint-2022`（A），共 9 次引用（BKW noise c1/c5/c9、oil-leak c2、low-flow c1/c2）；第 50 次新增 1 个同厂跨系列弱旁证 `jingong-nitrogen-test-2018`，1 次引用（JGR noise c10/9-r13）；第 49 次新增 2 个跨品牌弱旁证 `shanghai-xinghuo-centrifuge-solenoid-leak`、`jiaqing-feed-pump-motor-oil-leak-2022` 并复用 3 篇既有案例 `han-chuan-2025`、`taihe-wwtp-pump-coupling-loose-2025`、`hardenberg-de-aak-pump-vibration-2020`，共 5 次引用；第 48 次新增 1 个跨品牌弱旁证 `tangshan-runtao-blower-bearing-2025` 并复用 3 篇既有案例 `yu-ming-2012`、`zhou-zhaoju-pipe-noise-2000`、`shijiazhuang-gxq-wwtp-pipe-leak`，共 4 次引用；第 46/47 次新增 2 个跨品牌弱旁证 `daliuta-wwtp-lw350-centrifuge-debug-2022`、`hebei-shenghua-lw720a-pvc-overload-2009` 并新增 3 次既有案例引用 `ca-carbonate-paper-machine-screw-pump-hardening-seal-2021`、`huangbeng-shaanxi-reverse-wiring-2022`、`changqing-drilling-lw600-centrifuge-faults-2018`，共 5 次引用；第 45 次新增 1 个跨品牌弱旁证 `baijiacheng-basement-pump-noise-2012` 并复用 8 篇既有案例，其中 `huangbeng-shaanxi-reverse-wiring-2022` 首次进入本表，共 9 次引用；另新增 1 篇未挂载边界案例 `zhuhai-xinqing-lift-pump-overheat-2020` 不在本表；第 44 次新增 8 个跨品牌弱旁证、5 次既有案例复用，共 13 次引用；第 42 次新增 2 个跨品牌弱旁证、2 次引用；第 43 次复用 8 个既有跨品牌案例新增 23 次引用、0 个新案例；第 41 次新增 2 次引用、2 个新案例；第 38 次新增 2 次引用、2 个新案例；第 39 次新增 14 次引用、6 个新案例；第 37 次新增 25 次引用、6 个新案例；第 36 次新增 21 次引用、5 个新案例；第 34 次新增 27 次引用、6 个案例；其中 `kaopu-bkw-2026`、`liu-xiangbin-wwtp-grating`、`sohu-blower-reverse-2019` 共 6 次引用备注未写“跨”字，但按实际品牌/型号差异仍属跨类）。复核口径按“同功能、同结构、同机理”的原则分三级：
+本表复核 `references/faults/*.yaml` 中全部带“跨品牌/跨型号/跨系列/跨设备/跨行业/跨场景/跨泵型/跨结构/跨机型/跨阀门/跨类别/跨类型”等标记的案例引用，共复核 **199 个去重案例、779 次跨品牌/跨类引用**（第 52 次新增 5 个跨品牌弱旁证 `fsr-daqing-jas145-cooling-2010`、`fsr-tongxiang-guoyuanqiao-2007`、`fsr-panzhihua-qt3l64wc-2012`（A，2 次引用）、`fsr-chifeng-wl32-gear-2004`、`fsr-tancheng-d60-backflow-2000`（B）并复用 4 篇既有案例 `liang-duo-lan-2009`、`kang-ning-2016`、`zhongtian-wwtp-2026`（A）、`jingong-nitrogen-test-2018`（B），共 10 次引用（FSR impact c1、overheat c3/c4/c5、shaft-impeller c2/c3、vibration c1/c4/c5）；第 51 次新增 3 个跨品牌 B 级弱旁证 `bkw-changyuanxing-belt-slip-2021`、`bkw-shandong-wwtp-noise-2000`、`bkw-wulongkou-ventilation-retrofit` 并复用 6 篇既有案例 `shijiazhuang-gxq-wwtp-pipe-leak`（C）、`sdblower-safety-valve-2021`、`yu-ming-2012`、`liang-duo-lan-2009`、`xu-jia-jian-2001`、`fushilan-gearbox-joint-2022`（A），共 9 次引用（BKW noise c1/c5/c9、oil-leak c2、low-flow c1/c2）；第 50 次新增 1 个同厂跨系列弱旁证 `jingong-nitrogen-test-2018`，1 次引用（JGR noise c10/9-r13）；第 49 次新增 2 个跨品牌弱旁证 `shanghai-xinghuo-centrifuge-solenoid-leak`、`jiaqing-feed-pump-motor-oil-leak-2022` 并复用 3 篇既有案例 `han-chuan-2025`、`taihe-wwtp-pump-coupling-loose-2025`、`hardenberg-de-aak-pump-vibration-2020`，共 5 次引用；第 48 次新增 1 个跨品牌弱旁证 `tangshan-runtao-blower-bearing-2025` 并复用 3 篇既有案例 `yu-ming-2012`、`zhou-zhaoju-pipe-noise-2000`、`shijiazhuang-gxq-wwtp-pipe-leak`，共 4 次引用；第 46/47 次新增 2 个跨品牌弱旁证 `daliuta-wwtp-lw350-centrifuge-debug-2022`、`hebei-shenghua-lw720a-pvc-overload-2009` 并新增 3 次既有案例引用 `ca-carbonate-paper-machine-screw-pump-hardening-seal-2021`、`huangbeng-shaanxi-reverse-wiring-2022`、`changqing-drilling-lw600-centrifuge-faults-2018`，共 5 次引用；第 45 次新增 1 个跨品牌弱旁证 `baijiacheng-basement-pump-noise-2012` 并复用 8 篇既有案例，其中 `huangbeng-shaanxi-reverse-wiring-2022` 首次进入本表，共 9 次引用；另新增 1 篇未挂载边界案例 `zhuhai-xinqing-lift-pump-overheat-2020` 不在本表；第 44 次新增 8 个跨品牌弱旁证、5 次既有案例复用，共 13 次引用；第 42 次新增 2 个跨品牌弱旁证、2 次引用；第 43 次复用 8 个既有跨品牌案例新增 23 次引用、0 个新案例；第 41 次新增 2 次引用、2 个新案例；第 38 次新增 2 次引用、2 个新案例；第 39 次新增 14 次引用、6 个新案例；第 37 次新增 25 次引用、6 个新案例；第 36 次新增 21 次引用、5 个新案例；第 34 次新增 27 次引用、6 个案例；其中 `kaopu-bkw-2026`、`liu-xiangbin-wwtp-grating`、`sohu-blower-reverse-2019` 共 6 次引用备注未写“跨”字，但按实际品牌/型号差异仍属跨类）。复核口径按“同功能、同结构、同机理”的原则分三级：
 
 - **A 级（同功能同结构同类型，可跨品牌借用）**：如不同厂家同类型潜污泵、同类型罗茨鼓风机、同类型板框压滤机、同类型卧螺离心机；可借用故障机理、排查思路与处置经验，但不套型号级参数/阈值/备件。
 - **B 级（同大类但结构/泵型/机型有差异，仅作参考）**：如潜水轴流泵→潜污泵、周边传动刮泥机→中心传动刮泥机、快开压滤机→板框压滤机；不能直接照搬结构、型号或数值。
 - **C 级（跨设备/跨泵型，仅通用机理低置信线索）**：如曝气设备电机→格栅、无轴螺旋输送器→转鼓格栅、螺杆泵→离心潜污泵；不能当作同型号或同结构案例。
 
-**统计**：A 级 114 个案例（565 次引用）、B 级 62 个案例（165 次引用）、C 级 23 个案例（39 次引用）；`terneuzen-wwtp-pcp-backpressure` 对螺杆泵按 A 级、对潜污泵按 C 级分别计入引用次数；`kelamayi-petrochemical-filter-press-2012` 对板框压滤机按 A 级、对叠螺式污泥脱水机按 C 级分别计入引用次数；`huangbeng-shaanxi-reverse-wiring-2022` 对切割型潜水排污泵按 C 级、对螺杆泵按 A 级分别计入；`han-chuan-2025`、`taihe-wwtp-pump-coupling-loose-2025`、`hardenberg-de-aak-pump-vibration-2020` 对各自原设备类型按原等级、对 MDS410 叠螺式污泥脱水机按 C 级分别计入。
+**统计**：A 级 117 个案例（572 次引用）、B 级 64 个案例（168 次引用）、C 级 23 个案例（39 次引用）；`terneuzen-wwtp-pcp-backpressure` 对螺杆泵按 A 级、对潜污泵按 C 级分别计入引用次数；`kelamayi-petrochemical-filter-press-2012` 对板框压滤机按 A 级、对叠螺式污泥脱水机按 C 级分别计入引用次数；`huangbeng-shaanxi-reverse-wiring-2022` 对切割型潜水排污泵按 C 级、对螺杆泵按 A 级分别计入；`han-chuan-2025`、`taihe-wwtp-pump-coupling-loose-2025`、`hardenberg-de-aak-pump-vibration-2020` 对各自原设备类型按原等级、对 MDS410 叠螺式污泥脱水机按 C 级分别计入。
 
 > 说明：本表是文档/设备类型层面的复核，不是物理实验；同一案例对螺杆泵条目为 A、对潜污泵条目为 C（`terneuzen-wwtp-pcp-backpressure`）。
 
@@ -36,6 +36,11 @@
 | `englewood-mclellan-pump-noise-2021` | 切割型潜水排污泵、潜水排污泵 | C | 供水立式涡轮泵与潜污泵跨泵型/跨介质，仅“偏离工况点→振动/汽蚀/叶轮受损”通用机理；同案在 10-r27、10-r32 及第 37 次 Grundfos noise c3/c6/c7 共引用 5 次，C 级低置信 |
 | `fotang-wwtp-sludge-pump-dry-run-2020` | 螺杆泵（污泥/加药输送） | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `fushilan-gearbox-joint-2022` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
+| `fsr-chifeng-wl32-gear-2004` | 罗茨鼓风机 | B | 赤峰华源毛业粗染厂 WL32 两叶罗茨风机（非丰源 FSR 三叶）维修实践总结、非单起事故记录；两叶轮碰撞/运转叶轮撞击声，原因为间隙 δ2 偏小或齿轮位置变化，外拨主动齿轮加垫圈后恢复；两叶结构不同按 B 级；不套 16 mm 等数值、不计型号级覆盖；1 次引用（FSR impact c1/8-r13） |
+| `fsr-daqing-jas145-cooling-2010` | 罗茨鼓风机 | A | 大庆石化水气厂 8 台长沙鼓风机厂 JAS-145 三叶罗茨风机（非 FSR）：原设计无冷却水（升压 68.6 kPa>49 kPa 应加水冷），主/副油箱与壳体温度超高，排除油量/轴承后确认油箱散热与壳体传热不足，加水冷后主/副油箱由 80～110 ℃降至 19～39 ℃；同功能同结构三叶罗茨按 A 级；不套温度/流量数值、不计型号级覆盖；1 次引用（FSR overheat c4/8-r11） |
+| `fsr-panzhihua-qt3l64wc-2012` | 罗茨鼓风机 | A | 攀枝花钢钒 4 台 QT3L64WC 三叶罗茨风机（非 FSR）：同步齿轮损坏、轮齿脱落 13 个，轮齿材质/热处理不当致磨损变形、传动间隙变化，较小角位移引起叶轮较大线位移→叶轮摩擦碰撞脆裂；自投运振动大（28 mm/s），更换 4 台低转速整机后 5 mm/s。同功能同结构三叶罗茨按 A 级；振动 c4 因果未单独隔离（多因并存、仅伴随证据），与 shaft-impeller c3 为不同条目/现象双挂、非机械复制；不套数值、不计型号级覆盖；2 次引用（FSR shaft-impeller c3/8-r22、vibration c4/8-r29） |
+| `fsr-tancheng-d60-backflow-2000` | 罗茨鼓风机 | B | 山东郯化化肥分厂脱硫系统 D60/L94WD 两叶造气罗茨风机（非 FSR、非水处理）：出口压力超 49 kPa，单台/单线路跳闸后其他机组高压气体倒流、反转扭矩大→风叶打碎；止回阀因硫/煤焦油结焦失效，1998 年 8 台出口全部加装自制止回阀后未再发生；两叶结构+介质不同按 B 级；不套 49 kPa 等数值、不计型号级覆盖；1 次引用（FSR shaft-impeller c2/8-r21） |
+| `fsr-tongxiang-guoyuanqiao-2007` | 罗茨鼓风机 | A | 桐乡果园桥水厂 6 台百事德 BE150/BE200 三叶罗茨风机（非 FSR；与 BKW 同厂不同系列，不作 BKW 案例）：隔声罩进气口小、罩内保温不利散热，夏季机房环境温度高、油温 >55 ℃漏油；拆罩并增设进/排风轴流风机后室外 39 ℃时油温 ≤50 ℃、机房室温降 5～10 ℃并基本 <40 ℃；同功能同结构三叶罗茨按 A 级；降温为通风+围护隔声综合改造，不套温度/风量/噪声数值、不计型号级覆盖；1 次引用（FSR overheat c5/8-r12） |
 | `greifswald-wwtp-pipeline-vibration-2025` | 切割型潜水排污泵 | B | 底座式干式泵与潜水排污泵安装/泵体结构不同，仅管路压力脉动机理通用，按 B 级参考 |
 | `grundfos-kxg034-2024` | 切割型潜水排污泵、潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `gumi-dogae-drum-screen-gear-wear-2026` | 转鼓式格栅除污机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
@@ -61,10 +66,10 @@
 | `jiangsu-water-screen-2025` | 回转式格栅清污机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `jin-gong-jgr125-2021` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `jingong-baosi-2021` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
-| `jingong-nitrogen-test-2018` | 罗茨鼓风机 | B | 山东锦工官网厂商自述实验/试车报告（2018-06～09），对象为氮气循环改造试车的改型罗茨鼓风机（同厂但型号未写，不能确认 JGR；非污水厂）：电机最大振动 12.4 mm/s，检查电机地脚螺栓垫片不合格、两处虚脚（0.10/0.15 mm）、共用钢制底座变形导致虚脚，同时伴电机轴承问题和联轴器对中超差；调整垫片、垫实、更换电机轴承并重新对中后，带负荷试车最大振动降至 3.1/2.2 mm/s。原文是“虚脚/垫片不合格/底座变形”，未写螺母松动或“拧紧”，多因并存且未隔离虚脚单独贡献，现象为振动值而非异常声；同厂跨系列 B 级弱旁证，仅支持“地脚螺栓垫片不良/虚脚→机组振动偏高”，不套振动值，不计 JGR 型号级覆盖；1 次引用（JGR noise c10/9-r13） |
+| `jingong-nitrogen-test-2018` | 罗茨鼓风机 | B | 山东锦工官网厂商自述实验/试车报告（2018-06～09），对象为氮气循环改造试车的改型罗茨鼓风机（同厂但型号未写，不能确认 JGR；非污水厂）：电机最大振动 12.4 mm/s，检查电机地脚螺栓垫片不合格、两处虚脚（0.10/0.15 mm）、共用钢制底座变形导致虚脚，同时伴电机轴承问题和联轴器对中超差；调整垫片、垫实、更换电机轴承并重新对中后，带负荷试车最大振动降至 3.1/2.2 mm/s。原文是“虚脚/垫片不合格/底座变形”，未写螺母松动或“拧紧”，多因并存且未隔离虚脚单独贡献，现象为振动值而非异常声；同厂跨系列 B 级弱旁证，仅支持“地脚螺栓垫片不良/虚脚→机组振动偏高”，不套振动值，不计 JGR 型号级覆盖；2 次引用（JGR noise c10/9-r13、FSR vibration c5/8-r30） |
 | `jinyang-wwtp-diaphragm-2026` | 隔膜计量泵 | B | PAC 加药泵原文未写泵型；与隔膜计量泵同属加药泵，结构未确认，按 B 级参考 |
 | `jiuquhe-lift-pump-impeller-wear-2020` | 切割型潜水排污泵 | B | 重庆九曲河污水厂提升泵（论文未写品牌/型号/泵型、是否潜水未确认），仅“叶轮口缘磨损→效率降低/振动增大”参考；同案在 S03 low-performance 10-r22、noise 10-r32 引用 2 次，不套维修间隙/2205 材质参数 |
-| `kang-ning-2016` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
+| `kang-ning-2016` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值；6 次引用（BK overheat、HDSR pressure-surge、JGR overheat、FSR overcurrent c2、FSR overheat c2/c4；其中 FSR overheat c4 仅作冷却水管路锈堵的补充弱旁证） |
 | `kaopu-bkw-2026` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `kaopu-wwtp-2026` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `kasukabe-water-pump-bearing-noise-2020` | 切割型潜水排污泵 | C | 埼玉县春日部市净水场送水泵（清水）与污水切割泵跨泵型/跨介质，仅“异音→电机轴承磨损→换轴承”通用机理，C 级低置信 |
@@ -76,7 +81,7 @@
 | `lanzhou-petrochemical-carbonate-pump-2020` | 隔膜计量泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `league-city-swrf-step-screen-gearbox-2025` | 转鼓式格栅除污机 | B | 阶梯格栅与转鼓格栅结构不同，按 B 级参考 |
 | `li-lin-wwtp-2026` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
-| `liang-duo-lan-2009` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
+| `liang-duo-lan-2009` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值；6 次引用（BK noise、BKW noise、JGR noise、FSR impact c3/low-flow c1/overheat c3） |
 | `liu-xiangbin-wwtp-grating` | 回转式格栅清污机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `lugouqiao-decanter-operation-2006` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `luohe-shabei-coarse-screen-jam-2025` | 转鼓式格栅除污机 | B | 粗格栅类型未写明，与转鼓格栅结构不同，按 B 级参考 |
@@ -170,7 +175,7 @@
 | `zhang-hui-2024` | 切割型潜水排污泵、潜水排污泵 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `zhang-shuhong-2004` | 回转式格栅清污机 | B | 背耙式格栅与回转式格栅结构不同，按 B 级参考 |
 | `zhongtai-coking-quick-open-filter-press-2018` | 板框压滤机 | B | 快开式压滤机与板框压滤机结构不同，按 B 级参考 |
-| `zhongtian-wwtp-2026` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
+| `zhongtian-wwtp-2026` | 罗茨鼓风机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值；3 次引用（FSR impact c3、vibration c1/c2；匿名污水厂、多因并存） |
 | `zhuyingchun-andritz-d5lx-2022` | 卧螺离心机 | A | 同功能同结构同类型跨品牌，可跨品牌借用；不套型号参数/阈值 |
 | `ganquanpu-industrial-park-sludge-pump-head-2016` | 潜水排污泵 | B | 甘泉堡工业园初沉池排泥潜污泵（项目方案文档、未写品牌型号），污泥粘度高/管路长/系统阻力大且设计扬程 6 m 小于所需约 6.24 m→流量约 5 m³/h；仅“系统扬程过高→流量不足”参考，不挂完全无流量，不套数值；2 次引用（EBARA DKEU low-flow c2、EBARA DL W/C low-flow c5） |
 | `leiden-noord-wwtp-sludge-viscosity-2009` | 潜水排污泵 | C | 荷兰 AWZI Leiden-Noord 初沉污泥泵为偏心螺杆泵（后改软管泵），跨泵型，仅“污泥粘度/过滤性变化→泵送能力下降”通用机理；不套含固率/流量数值；1 次引用（EBARA low-flow c8） |
