@@ -307,3 +307,6 @@
 {"id": "i307", "text": "通用 ZCX 型中心传动单管吸泥机", "expect": "line:suction-dredger-zcx"}
 {"id": "i308", "text": "ZCX 单管吸泥机", "expect": "line:suction-dredger-zcx"}
 {"id": "i309", "text": "中心传动单管吸泥机", "expect": "type:suction-dredger"}
+{"id": "i310", "text": "川源表曝机", "expect": "line:surface-aerator-gsd"}
+{"id": "i311", "text": "GSD SAR 表面曝气机", "expect": "line:surface-aerator-gsd"}
+{"id": "i312", "text": "表面曝气机", "expect": "type:surface-aerator"}

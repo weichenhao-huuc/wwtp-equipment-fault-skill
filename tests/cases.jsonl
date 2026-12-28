@@ -484,3 +484,6 @@
 {"id": "c484", "kind": "diagnose", "text": "单管吸泥机刮不到浮渣", "expect": "suction-dredger-zcx-skimming-abnormal"}
 {"id": "c485", "kind": "diagnose", "text": "ZCX 吸泥机工作桥倾斜", "expect": "suction-dredger-zcx-bridge-tilt"}
 {"id": "c486", "kind": "diagnose", "text": "ZCX 吸泥机吸泥量降低", "expect": "suction-dredger-zcx-suction-low"}
+{"id": "c487", "kind": "diagnose", "text": "川源 SAR 表面曝气机不能启动", "expect": "surface-aerator-gsd-no-start"}
+{"id": "c488", "kind": "diagnose", "text": "川源 SAR 表面曝气机过电流", "expect": "surface-aerator-gsd-overcurrent"}
+{"id": "c489", "kind": "diagnose", "text": "川源 SAR 表面曝气机振动噪音", "expect": "surface-aerator-gsd-vibration-noise"}

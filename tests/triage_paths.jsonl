@@ -1969,3 +1969,20 @@
 {"id": "t1969", "fault": "suction-dredger-zcx-bridge-tilt", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
 {"id": "t1970", "fault": "suction-dredger-zcx-suction-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t1971", "fault": "suction-dredger-zcx-suction-low", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1972", "fault": "surface-aerator-gsd-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1973", "fault": "surface-aerator-gsd-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1974", "fault": "surface-aerator-gsd-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1975", "fault": "surface-aerator-gsd-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1976", "fault": "surface-aerator-gsd-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1977", "fault": "surface-aerator-gsd-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1978", "fault": "surface-aerator-gsd-overcurrent", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1979", "fault": "surface-aerator-gsd-overcurrent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1980", "fault": "surface-aerator-gsd-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1981", "fault": "surface-aerator-gsd-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1982", "fault": "surface-aerator-gsd-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1983", "fault": "surface-aerator-gsd-overcurrent", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1984", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1985", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1986", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1987", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1988", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}

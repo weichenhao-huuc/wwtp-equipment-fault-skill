@@ -743,11 +743,24 @@ categories:
               - centrifugal-blower-zturbo-b-check-valve-fault
       - id: surface-aerator
         name: 表面曝气机
-        status: planned
-        aka: [表曝机, 表面曝气机, 倒伞曝气机, 转刷曝气机]
-        typical_locations: [氧化沟, 卡鲁塞尔池]
+        status: active
+        aka: [表曝机, 表面曝气机, 表面式曝气机, 倒伞曝气机, 转刷曝气机, 浮筒曝气机]
+        typical_locations: [氧化沟, 卡鲁塞尔池, SBR 池]
         traits: [飘在池面, 有叶轮/转刷打水, 通过水面翻花充氧]
-        excludes: [鼓风曝气（池底有曝气头）]
+        excludes: [鼓风曝气（池底有曝气头）, 潜水曝气机, 射流曝气机, 微孔曝气器]
+        lines:
+          - id: surface-aerator-gsd
+            brand: 川源（中国）机械有限公司（GSD）
+            series: SAR 系列表面式曝气机
+            models: [SAR-32, SAR-33, SAR-35, SAR-37, SAR-310, SAR-315, SAR-320, SAR-325, SAR-330, SAR-340, SAR-350, SAR-360, SAR-375, SAR-3100]
+            status: active
+            manual: surface-aerator-gsd
+            aliases: [川源, 川源机械, 川源表曝机, 川源表面曝气机, 川源 SAR, GSD, GSD SAR, SAR, SAR 表面式曝气机, SAR 表面曝气机, 浮筒式表面曝气机, surface-aerator-gsd]
+            note: 主源为川源（中国）机械有限公司企业标准 Q/CY 003-2021《表面曝气机》（2021-04-20 发布、2021-04-30 实施，10 页，带“企业标准信息公共服务平台 公开 2021-04-30”水印，当前经天眼查静态文件镜像取得）；官网 2020-09-27 SAR 样本（8 页）与 2018-07-27 版仅作交叉核对，官网论坛《SAR安装操作维护手册》附件需登录、未取得全文。主审裁定：接受该企业标准作为可溯源原厂完整技术文件，但**不称《使用说明书》**；10.3.1 是 3 张故障检查树（不能启动 5、过电流 5、振动噪音 4，共 14 个叶节点），不是“现象—原因—解决方法”三列表格，多数叶节点原文未给处置动作、仅“过电流→叶轮堵塞”写“清除叶轮堵塞物”，条目只按叶节点建 14 条原因、不补造处置。Q/CY 4.3 与官网 2020 样本性能参数不一致（如 SAR-3100 的 OC-HR/MD、SAR-37 功率），所有性能值均不作现场阈值，具体型号/功率/电压按铭牌与合同。只收浮筒式高速轴流表面曝气机 SAR 14 型，不含 4.1.1 提到但无型号参数的切割式表面曝气机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件及前级电气。安全门中 LOTO、临水/浮筒上作业、叶轮完全停稳确认等为项目补充（原文未写），已逐条标明。10.3.1-r1–r14 建 3 条条目 / 14 条原因；第 74 次主审整合仅接受 1 篇跨品牌、无型号、结构未明的弱旁证挂 no-start c5/10.3.1-r5（卫辉唐庄表曝机电机接地线包烧损、更换备用电机，原文写“异常停运”非“不能启动”，不计型号级覆盖）；洪城水业倒伞曝气设备轴承磨损案因跨结构且未确认电机轴承，不挂 vibration-noise c1/10.3.1-r11，仅留 C3 边界与未挂载案例；其余 13 条原因零案例。
+            entries:
+              - surface-aerator-gsd-no-start
+              - surface-aerator-gsd-overcurrent
+              - surface-aerator-gsd-vibration-noise
 
   - id: sludge-scraper
     name: 排泥/刮泥设备
