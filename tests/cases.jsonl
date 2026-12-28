@@ -502,3 +502,24 @@
 {"id": "c502", "kind": "diagnose", "text": "恒丰泰搅拌机电机电流过载", "expect": "mixer-hengfengtai-current-overload"}
 {"id": "c503", "kind": "diagnose", "text": "恒丰泰搅拌机整套设备展动", "expect": "mixer-hengfengtai-whole-vibration"}
 {"id": "c504", "kind": "diagnose", "text": "恒丰泰搅拌机机架异响", "expect": "mixer-hengfengtai-frame-noise"}
+{"id": "c505", "kind": "diagnose", "text": "格兰富DDA计量泵流量过高，入口压力高于背压", "expect": "pump-grundfos-dda-high-flow"}
+{"id": "c506", "kind": "diagnose", "text": "格兰富DDA计量泵流量过低，计量头内有空气", "expect": "pump-grundfos-dda-low-flow"}
+{"id": "c507", "kind": "diagnose", "text": "格兰富DDA加药泵计量不稳定，流量忽大忽小", "expect": "pump-grundfos-dda-irregular-metering"}
+{"id": "c508", "kind": "diagnose", "text": "格兰富DDA计量泵排水口漏液", "expect": "pump-grundfos-dda-drain-leak"}
+{"id": "c509", "kind": "diagnose", "text": "格兰富DDA计量泵计量头螺丝未拧紧漏液", "expect": "pump-grundfos-dda-liquid-leak"}
+{"id": "c510", "kind": "diagnose", "text": "格兰富DDA计量泵不吸入液体，吸程过高", "expect": "pump-grundfos-dda-no-suction"}
+{"id": "c511", "kind": "diagnose", "text": "格兰富DDA缺水警报，计量水箱为空", "expect": "pump-grundfos-dda-water-shortage-alarm"}
+{"id": "c512", "kind": "diagnose", "text": "格兰富DDA低液位警告，计量水箱几乎为空", "expect": "pump-grundfos-dda-low-level-warning"}
+{"id": "c513", "kind": "diagnose", "text": "格兰富DDA过压警报，背压超出最大工作压力", "expect": "pump-grundfos-dda-overpressure-alarm"}
+{"id": "c514", "kind": "diagnose", "text": "格兰富DDA压差低警告，计量隔膜损坏", "expect": "pump-grundfos-dda-low-differential-alarm"}
+{"id": "c515", "kind": "diagnose", "text": "格兰富DDA气泡警告，吸入线路泄漏", "expect": "pump-grundfos-dda-bubble-warning"}
+{"id": "c516", "kind": "diagnose", "text": "格兰富DDA汽蚀警告，吸入阀堵塞", "expect": "pump-grundfos-dda-cavitation-warning"}
+{"id": "c517", "kind": "diagnose", "text": "格兰富DDA吸水阀泄漏警告，吸入阀泄漏", "expect": "pump-grundfos-dda-suction-valve-leak-warning"}
+{"id": "c518", "kind": "diagnose", "text": "格兰富DDA排放阀泄漏警告，排放阀脏污", "expect": "pump-grundfos-dda-discharge-valve-leak-warning"}
+{"id": "c519", "kind": "diagnose", "text": "格兰富DDA流量偏差警告，计量泵未校准", "expect": "pump-grundfos-dda-flow-deviation-warning"}
+{"id": "c520", "kind": "diagnose", "text": "格兰富DDA压力传感器警告，压力传感器故障", "expect": "pump-grundfos-dda-pressure-sensor-warning"}
+{"id": "c521", "kind": "diagnose", "text": "格兰富DDA电机堵塞警报，背压超出额定压力", "expect": "pump-grundfos-dda-motor-blocked-alarm"}
+{"id": "c522", "kind": "diagnose", "text": "格兰富DDA总线错误警报，现场总线通信错误", "expect": "pump-grundfos-dda-bus-error-alarm"}
+{"id": "c523", "kind": "diagnose", "text": "格兰富DDA电子盒故障警报，E-Box连接错误", "expect": "pump-grundfos-dda-ebox-fault-alarm"}
+{"id": "c524", "kind": "diagnose", "text": "格兰富DDA传感器信号警报，4-20 mA模拟电缆有缺陷", "expect": "pump-grundfos-dda-sensor-signal-alarm"}
+{"id": "c525", "kind": "diagnose", "text": "格兰富DDA立刻维护警告，维护时间间隔到期", "expect": "pump-grundfos-dda-maintenance-due-warning"}

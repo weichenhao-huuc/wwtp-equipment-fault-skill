@@ -2057,3 +2057,84 @@
 {"id": "t2057", "fault": "mixer-hengfengtai-whole-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
 {"id": "t2058", "fault": "mixer-hengfengtai-frame-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t2059", "fault": "mixer-hengfengtai-frame-noise", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2060", "fault": "pump-grundfos-dda-bubble-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2061", "fault": "pump-grundfos-dda-bubble-warning", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2062", "fault": "pump-grundfos-dda-bubble-warning", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2063", "fault": "pump-grundfos-dda-bubble-warning", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2064", "fault": "pump-grundfos-dda-bus-error-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2065", "fault": "pump-grundfos-dda-bus-error-alarm", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2066", "fault": "pump-grundfos-dda-cavitation-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2067", "fault": "pump-grundfos-dda-cavitation-warning", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2068", "fault": "pump-grundfos-dda-cavitation-warning", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2069", "fault": "pump-grundfos-dda-cavitation-warning", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2070", "fault": "pump-grundfos-dda-cavitation-warning", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2071", "fault": "pump-grundfos-dda-discharge-valve-leak-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2072", "fault": "pump-grundfos-dda-discharge-valve-leak-warning", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2073", "fault": "pump-grundfos-dda-discharge-valve-leak-warning", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2074", "fault": "pump-grundfos-dda-discharge-valve-leak-warning", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2075", "fault": "pump-grundfos-dda-discharge-valve-leak-warning", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2076", "fault": "pump-grundfos-dda-drain-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2077", "fault": "pump-grundfos-dda-drain-leak", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2078", "fault": "pump-grundfos-dda-ebox-fault-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2079", "fault": "pump-grundfos-dda-ebox-fault-alarm", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2080", "fault": "pump-grundfos-dda-ebox-fault-alarm", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2081", "fault": "pump-grundfos-dda-flow-deviation-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2082", "fault": "pump-grundfos-dda-flow-deviation-warning", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2083", "fault": "pump-grundfos-dda-flow-deviation-warning", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2084", "fault": "pump-grundfos-dda-high-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2085", "fault": "pump-grundfos-dda-high-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2086", "fault": "pump-grundfos-dda-high-flow", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2087", "fault": "pump-grundfos-dda-irregular-metering", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2088", "fault": "pump-grundfos-dda-irregular-metering", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2089", "fault": "pump-grundfos-dda-irregular-metering", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2090", "fault": "pump-grundfos-dda-liquid-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2091", "fault": "pump-grundfos-dda-liquid-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2092", "fault": "pump-grundfos-dda-liquid-leak", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2093", "fault": "pump-grundfos-dda-low-differential-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2094", "fault": "pump-grundfos-dda-low-differential-alarm", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2095", "fault": "pump-grundfos-dda-low-differential-alarm", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2096", "fault": "pump-grundfos-dda-low-differential-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2097", "fault": "pump-grundfos-dda-low-differential-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2098", "fault": "pump-grundfos-dda-low-differential-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2099", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2100", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2101", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2102", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2103", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2104", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2105", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2106", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2107", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2108", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2109", "fault": "pump-grundfos-dda-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b"}, "expect": "other"}
+{"id": "t2110", "fault": "pump-grundfos-dda-low-level-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2111", "fault": "pump-grundfos-dda-low-level-warning", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2112", "fault": "pump-grundfos-dda-maintenance-due-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2113", "fault": "pump-grundfos-dda-maintenance-due-warning", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2114", "fault": "pump-grundfos-dda-motor-blocked-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2115", "fault": "pump-grundfos-dda-motor-blocked-alarm", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2116", "fault": "pump-grundfos-dda-motor-blocked-alarm", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2117", "fault": "pump-grundfos-dda-motor-blocked-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2118", "fault": "pump-grundfos-dda-motor-blocked-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2119", "fault": "pump-grundfos-dda-motor-blocked-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2120", "fault": "pump-grundfos-dda-no-suction", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2121", "fault": "pump-grundfos-dda-no-suction", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2122", "fault": "pump-grundfos-dda-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2123", "fault": "pump-grundfos-dda-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2124", "fault": "pump-grundfos-dda-overpressure-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2125", "fault": "pump-grundfos-dda-overpressure-alarm", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2126", "fault": "pump-grundfos-dda-overpressure-alarm", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2127", "fault": "pump-grundfos-dda-overpressure-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2128", "fault": "pump-grundfos-dda-overpressure-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2129", "fault": "pump-grundfos-dda-overpressure-alarm", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2130", "fault": "pump-grundfos-dda-pressure-sensor-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2131", "fault": "pump-grundfos-dda-pressure-sensor-warning", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2132", "fault": "pump-grundfos-dda-pressure-sensor-warning", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2133", "fault": "pump-grundfos-dda-pressure-sensor-warning", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2134", "fault": "pump-grundfos-dda-sensor-signal-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2135", "fault": "pump-grundfos-dda-sensor-signal-alarm", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2136", "fault": "pump-grundfos-dda-suction-valve-leak-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2137", "fault": "pump-grundfos-dda-suction-valve-leak-warning", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2138", "fault": "pump-grundfos-dda-suction-valve-leak-warning", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2139", "fault": "pump-grundfos-dda-water-shortage-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2140", "fault": "pump-grundfos-dda-water-shortage-alarm", "answers": {"q1": "b"}, "expect": "other"}

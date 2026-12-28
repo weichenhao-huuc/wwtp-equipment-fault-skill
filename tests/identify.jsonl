@@ -223,7 +223,7 @@
 {"id": "i223", "text": "Sigma/2 Basic S2Cb", "expect": "unknown"}
 {"id": "i224", "text": "S2Ca 计量泵", "expect": "type:dosing-pump"}
 {"id": "i225", "text": "ProMinent alpha 计量泵", "expect": "type:dosing-pump"}
-{"id": "i226", "text": "DDA 计量泵", "expect": "type:dosing-pump"}
+{"id": "i226", "text": "DDA 计量泵", "expect": "line:dosing-pump-grundfos-dda"}
 {"id": "i227", "text": "计量泵", "expect": "type:dosing-pump"}
 {"id": "i228", "text": "S2Ba", "expect": "line:prominent-sigma2-s2ba"}
 {"id": "i229", "text": "立丰 MDS410 叠螺脱水机", "expect": "line:lifeng-mds410"}
@@ -316,3 +316,6 @@
 {"id": "i316", "text": "恒丰泰顶入式搅拌装置", "expect": "line:mixer-hengfengtai"}
 {"id": "i317", "text": "恒丰泰搅拌机", "expect": "line:mixer-hengfengtai"}
 {"id": "i318", "text": "立式搅拌机", "expect": "type:mixer"}
+{"id": "i319", "text": "格兰富DDA计量泵", "expect": "line:dosing-pump-grundfos-dda"}
+{"id": "i320", "text": "格兰富 SMART Digital DDA", "expect": "line:dosing-pump-grundfos-dda"}
+{"id": "i321", "text": "DDA加药泵", "expect": "line:dosing-pump-grundfos-dda"}

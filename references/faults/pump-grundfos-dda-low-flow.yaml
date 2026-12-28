@@ -1,0 +1,291 @@
+id: pump-grundfos-dda-low-flow
+equipment: 格兰富 SMART Digital S DDA 数字隔膜计量泵（DDA 7.5-16 / 12-10 / 17-7 / 30-4；控制类型 AR / FC / FCM；仅计量泵本体）
+applies_to:
+  brand: Grundfos（格兰富）
+  series: SMART-Digital-S-DDA
+  models:
+  - Grundfos SMART Digital S DDA 计量泵（DDA 7.5-16、DDA 12-10、DDA 17-7、DDA 30-4；控制类型 AR、FC、FCM；泵头 PP、PV、SS 1.4435、PVC；具体型号、材质、配置、电源插头按铭牌）
+title: 格兰富DDA计量泵计量流量过低或者为零
+phenomenon:
+- 格兰富DDA计量泵流量过低
+- 格兰富DDA计量泵不出药
+- 格兰富DDA加药泵剂量不足
+- SMART Digital DDA 流量过低
+- DDA 计量泵零流量
+- DDA 加药泵不上量
+- 格兰富DDA计量泵不上量
+triage:
+- id: q1
+  ask: 停泵泄压后检查计量头/排气口或透明吸入管：是否见气泡，按手册除气后流量是否恢复？
+  why: 9.1.2 计量流量过低或者为零 列“计量头内存在空气。”，处置：按手册除气步骤去除泵内气体：只使用除气阀，打开不超过一圈，用手指拧紧，正常运行时保持关闭。三条案例均为跨品牌/无型号弱旁证，积气部位分别为Y型过滤器、阻尼器和系统进气，并非DDA计量头。
+  options:
+  - key: a
+    text: 是，计量头内存在空气
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 停泵断电、关闭进出口阀并泄压后拆检计量头：隔膜是否破损、变形或渗漏？
+  why: 9.1.2 计量流量过低或者为零 列“计量隔膜损坏。”，处置：更换计量隔膜，参见“维护”章节。安庆三水厂案例为“6号泵膜破损致4号泵流量异常”，属跨泵因果，主审不挂9.1.2-r2，仅在C3留边界；本原因仅采纳晋阳（同台泵泵体隔膜破损）与兰州（同台泵膜片变形换膜后恢复）两篇弱旁证。
+  options:
+  - key: a
+    text: 是，计量隔膜损坏
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 检查计量管线、接头和软管：是否有泄漏或损坏？
+  why: 9.1.2 计量流量过低或者为零 列“计量管线泄漏或损坏。”，处置：检查线路，必要时维修线路。
+  options:
+  - key: a
+    text: 是，计量管线泄漏或损坏
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 拆检/清洗吸入阀和排出阀：是否结晶、堵塞或泄漏？
+  why: 9.1.2 计量流量过低或者为零 列“阀门泄漏或者堵塞。”，处置：检查阀门，清洁阀门，必要时更换阀门。两条均为跨品牌/跨结构弱旁证；兰州为3.2节历次检修总结（非单次事件），小榄为PAC原液杂质致阀堵塞的技改案例；不套用数值、不计型号级覆盖。
+  options:
+  - key: a
+    text: 是，阀门泄漏或者堵塞
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: 核对阀门壳体箭头方向与 O 型圈：是否装反、漏装或安装不到位？
+  why: 9.1.2 计量流量过低或者为零 列“未正确安装阀门。”，处置：检查阀门壳体箭头是否指向流量方向，检查所有 O 型圈安装是否无误。
+  options:
+  - key: a
+    text: 是，未正确安装阀门
+    conclude:
+    - c5
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q6
+- id: q6
+  ask: 检查吸入管线及过滤器：是否堵塞、压扁或缩径？
+  why: 9.1.2 计量流量过低或者为零 列“吸入管线堵塞。”，处置：清洁吸入管线，在吸入线路上安装过滤器。
+  options:
+  - key: a
+    text: 是，吸入管线堵塞
+    conclude:
+    - c6
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q7
+- id: q7
+  ask: 核对实际吸程：是否超过手册限值（运行最大 6 m，湿阀按型号 2/3/3/2 m）？
+  why: 9.1.2 计量流量过低或者为零 列“吸程过高。”，处置：降低吸程，启用 SlowMode（参见 SlowMode 章节）。
+  options:
+  - key: a
+    text: 是，吸程过高
+    conclude:
+    - c7
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q8
+- id: q8
+  ask: 核对药液粘度：是否超过当前型号、阀型与慢速模式对应上限？
+  why: 9.1.2 计量流量过低或者为零 列“粘度过高。”，处置：启用 SlowMode，使用更大直径管线，在计量头上安装弹簧加载阀。
+  options:
+  - key: a
+    text: 是，粘度过高
+    conclude:
+    - c8
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q9
+- id: q9
+  ask: 核对校准记录或重新校准：是否存在校准有误？
+  why: 9.1.2 计量流量过低或者为零 列“校准有误。”，处置：校准水泵，参见“校准水泵”章节。
+  options:
+  - key: a
+    text: 是，校准有误
+    conclude:
+    - c9
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q10
+- id: q10
+  ask: 检查脱气阀：是否处于打开状态？
+  why: 9.1.2 计量流量过低或者为零 列“脱气阀处于打开状态。”，处置：关闭脱气阀。
+  options:
+  - key: a
+    text: 是，脱气阀处于打开状态
+    conclude:
+    - c10
+  - key: b
+    text: 否：以上各项均未发现
+    other: 手册“9.1.2 计量流量过低或者为零”列出的 10 项原因均未发现或已排除；请保持停泵断电，核对铭牌与随机手册，联系格兰富服务合作伙伴或专业维修检查。不要自行补造手册未列的故障代码、阈值或其他原因。不要自行拆计量头或强行提高冲程频率。
+causes:
+- id: c1
+  cause: 计量头内存在空气。
+  prior: high
+  confirm: 在透明吸入管/排气口观察气泡，按手册除气后观察流量是否恢复；不要运行中拆计量头。
+  fix: 按手册除气步骤去除泵内气体：只使用除气阀，打开不超过一圈，用手指拧紧，正常运行时保持关闭。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第1行（9.1.2-r1，p32）
+    quote: 计量头内存在空气。
+  - type: case
+    case_id: xian-jingfa-hypochlorite-gas-lock-2021
+    title: 次氯酸钠使用心得
+    author: 李强
+    year: 2021
+    venue: 《工程管理前沿》2021 年第 2 期（中国期刊网全文）
+    note: 跨品牌、无型号、未写泵型弱旁证：原文气泡在投加管道Y型过滤器处，并非DDA计量头，只作“投加系统积气→余氯/投加不稳定→排气后恢复”的机理旁证；不挂9.2.5气泡警告/9.2.6汽蚀警告，不套用运行约3年、保存天数等数值，不计型号级覆盖。
+    quote: 在管道Y型过滤器处发现有较大的气泡，在进行手动排除气后，故障消除，运行恢复正常。
+  - type: case
+    case_id: sanhe-waterworks-diaphragm-pump-vent-2023
+    title: 中州水务运维分公司完成三河水厂一项工艺技术改造
+    author: 未署名（中州水务运维分公司；河南水利投资集团官网发布）
+    year: 2023
+    venue: 河南水利投资集团有限公司官网（省属水务集团官网，2023-10-19）
+    note: 跨品牌、无型号、泵型未写弱旁证：原文积气部位是阻尼器而非计量头，只作“气体积聚→无法正常供药→加装排气装置后恢复”的机理旁证；不挂9.2.5气泡警告/9.2.6汽蚀警告，不套用10余天，不计型号级覆盖。
+    quote: 原因是隔膜泵运行过程中阻尼器内部气体无法排出，导致隔膜泵无法正常供药
+  - type: case
+    case_id: south-uist-wtw-hypochlorite-airlock-2021
+    title: South Uist WTW Disinfection Failure（DWQR 事件 11456）
+    author: Drinking Water Quality Regulator for Scotland（DWQR）
+    year: 2021
+    venue: DWQR 官方事件评估报告（2021-01-04 事件）
+    note: 监管机构官方事件报告，跨品牌、无型号、泵型未写弱旁证：系统进气致加药泵气锁、不投加，只作“系统进气/气锁→不投加”的机理旁证；不挂9.2.5/9.2.6；不套用50 L/100 L/114分钟等数值，不计型号级覆盖。
+    quote: the level dropped which may have allowed air into the system and caused the hypo dosing pumps to airlock
+- id: c2
+  cause: 计量隔膜损坏。
+  prior: high
+  confirm: 停泵断电、关进出口阀并泄压后拆检计量头隔膜，查看是否破损、变形或渗漏；确认前不要强行运行。
+  fix: 更换计量隔膜，参见“维护”章节。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第2行（9.1.2-r2，p32）
+    quote: 计量隔膜损坏。
+  - type: case
+    case_id: jinyang-wwtp-diaphragm-2026
+    title: 晋阳污水处理厂：高效处置设备险情 筑牢安全生产防线
+    author: 未署名（山西排专委）
+    year: 2026
+    venue: 中国城镇供水排水协会官网（行业协会官网/会员单位供稿，2026-07-30）
+    note: 行业协会官网/会员单位供稿，跨品牌、无型号、泵型未写弱旁证：原文只写泵体隔膜破损并更换调试，未写漏液部位/排水口/报警；不挂9.1.4-r1/9.2.4-r1，不套用30分钟，不计型号级覆盖。
+    quote: 发现PAC 4#加药泵泵体隔膜破损
+  - type: case
+    case_id: lanzhou-petrochemical-carbonate-pump-2020
+    title: 化工污水处理装置碳酸钠隔膜计量泵故障分析
+    author: 徐波、程增强
+    year: 2020
+    venue: 《基层建设》2020 年第 20 期（中国期刊网全文）
+    note: 期刊，跨品牌、跨结构弱旁证：米顿罗 MC72P125P4/VV3 液压隔膜计量泵，膜片变形致流量达不到工艺要求，换新膜片后试车成功；只作“隔膜损坏/变形→流量不足→换膜恢复”的机理旁证，不套用膜片材质/行程/参数，不计型号级覆盖。
+    quote: 进一步解体后发现膜片（聚四氟乙烯材质）呈波浪状形变，部分鼓凸并贴靠在限位板上。
+- id: c3
+  cause: 计量管线泄漏或损坏。
+  prior: medium
+  confirm: 检查计量管线、接头、软管是否有药液泄漏、破损或松脱。
+  fix: 检查线路，必要时维修线路。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第3行（9.1.2-r3，p32）
+    quote: 计量管线泄漏或损坏。
+- id: c4
+  cause: 阀门泄漏或者堵塞。
+  prior: high
+  confirm: 停泵泄压后拆检/清洗吸入阀和排出阀，查看阀球/阀座是否结晶、堵塞或泄漏。
+  fix: 检查阀门，清洁阀门，必要时更换阀门。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第4行（9.1.2-r4，p32）
+    quote: 阀门泄漏或者堵塞。
+  - type: case
+    case_id: lanzhou-petrochemical-carbonate-pump-2020
+    title: 化工污水处理装置碳酸钠隔膜计量泵故障分析
+    author: 徐波、程增强
+    year: 2020
+    venue: 《基层建设》2020 年第 20 期（中国期刊网全文）
+    note: 期刊，跨品牌、跨结构弱旁证：原文3.2节为历次检修总结而非单次事件；阀球/阀座点蚀、刺沟、卡塞对应阀门泄漏/堵塞，入口加装立式大容量过滤器；未给颗粒粒径，不套用0.3 mm，不计型号级覆盖。
+    quote: 由于输送介质的颗粒过大或存在杂物，将卡塞在阀球与阀座之间，造成隔膜泵不能正常输送液体。
+  - type: case
+    case_id: xiaolan-waterworks-b353p-pac-2019
+    title: 磁力离心泵在水厂加药系统技改中的应用
+    author: 丁文东、何英华、宋振洪
+    year: 2019
+    venue: 《净水技术》2019 年第 38 卷第 10 期（139–142 页）
+    note: 期刊官网+全文转载，跨品牌、跨结构（B-353P机械隔膜式，厂家未写）弱旁证：PAC原液杂质致背压阀/单向阀堵塞、流量不稳，后改磁力离心泵；只作“阀门堵塞→流量不稳”的机理旁证，不挂隔膜损坏/过压，不套用353 L/h、0.37 kW等数值，不计型号级覆盖。
+    quote: 又因聚合氯化铝原液有杂质导致背压阀、单向阀容易堵塞造成流量不稳定
+- id: c5
+  cause: 未正确安装阀门。
+  prior: medium
+  confirm: 核对阀体箭头方向与流量方向一致，检查 O 型圈是否齐全、安装到位。
+  fix: 检查阀门壳体箭头是否指向流量方向，检查所有 O 型圈安装是否无误。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第5行（9.1.2-r5，p32）
+    quote: 未正确安装阀门。
+- id: c6
+  cause: 吸入管线堵塞。
+  prior: medium
+  confirm: 检查吸入管线、过滤器、底阀是否堵塞、压扁或缩径。
+  fix: 清洁吸入管线，在吸入线路上安装过滤器。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第6行（9.1.2-r6，p32）
+    quote: 吸入管线堵塞。
+- id: c7
+  cause: 吸程过高。
+  prior: medium
+  confirm: 核对实际吸程（液面到泵吸入口高度）是否超过手册限值：运行最大吸升高度 6 m；湿阀吸入按型号 2/3/3/2 m。
+  fix: 降低吸程，启用 SlowMode（参见 SlowMode 章节）。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第7行（9.1.2-r7，p32）
+    quote: 吸程过高。
+- id: c8
+  cause: 粘度过高。
+  prior: medium
+  confirm: 核对药液粘度是否超过当前型号、阀型与慢速模式对应上限（按手册表核对，不套用其他型号）。
+  fix: 启用 SlowMode，使用更大直径管线，在计量头上安装弹簧加载阀。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第8行（9.1.2-r8，p32）
+    quote: 粘度过高。
+- id: c9
+  cause: 校准有误。
+  prior: medium
+  confirm: 核对校准记录或重新校准，确认设定流量与实测是否一致。
+  fix: 校准水泵，参见“校准水泵”章节。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第9行（9.1.2-r9，p32）
+    quote: 校准有误。
+- id: c10
+  cause: 脱气阀处于打开状态。
+  prior: medium
+  confirm: 检查脱气阀是否处于打开状态；正常运行时必须关闭。
+  fix: 关闭脱气阀。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.1.2 计量流量过低或者为零 第10行（9.1.2-r10，p32）
+    quote: 脱气阀处于打开状态。
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 计量泵运行中应巡回检查仪表、流量/压力显示、异常噪声或振动、药液泄漏；本条目按手册第9章故障表排查。 本条目覆盖手册“9.1.2 计量流量过低或者为零”（10 条原因）。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电压/电流/流量显示异常或大量漏液时立即停泵。拆计量头、阀或隔膜前必须先停泵、切断电源、关闭进出口阀、隔离药剂并泄压，穿戴PPE；电气接线由合格电工进行（手册1.4/1.6/1.7同要求）。手册未写LOTO、有限空间、洗眼器/应急淋浴、二次围堰等现场安全门，按项目要求补充。 本条目覆盖手册“9.1.2 计量流量过低或者为零”（10 条原因）。

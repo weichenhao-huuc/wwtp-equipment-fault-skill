@@ -1,0 +1,137 @@
+id: pump-grundfos-dda-overpressure-alarm
+equipment: 格兰富 SMART Digital S DDA 数字隔膜计量泵（DDA 7.5-16 / 12-10 / 17-7 / 30-4；控制类型 AR / FC / FCM；仅计量泵本体）
+applies_to:
+  brand: Grundfos（格兰富）
+  series: SMART-Digital-S-DDA
+  models:
+  - Grundfos SMART Digital S DDA 计量泵（DDA 7.5-16、DDA 12-10、DDA 17-7、DDA 30-4；控制类型 AR、FC、FCM；泵头 PP、PV、SS 1.4435、PVC；具体型号、材质、配置、电源插头按铭牌）
+title: 格兰富DDA过压警报
+phenomenon:
+- 格兰富DDA过压警报
+- 格兰富DDA计量泵过压报警
+- SMART Digital DDA 过压警报
+- DDA 加药泵过压停机
+- 格兰富DDA计量泵压力过高报警
+- DDA 计量泵过压图标
+triage:
+- id: q1
+  ask: 停泵泄压后检查排放阀：是否阻塞、结晶或卡死？
+  why: 9.2.3 过压警报 列“排放阀阻塞。”，处置：必要时更换排放阀，参见“维护”章节。
+  options:
+  - key: a
+    text: 是，排放阀阻塞
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查排放侧隔离阀：是否处于关闭状态或开度不足？
+  why: 9.2.3 过压警报 列“关闭排放侧的隔离阀。”，处置：检查流量方向，注意阀门箭头方向；打开排放侧隔离阀。
+  options:
+  - key: a
+    text: 是，排放侧隔离阀关闭
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 读取排放侧压力并核对型号最大工作压力（16/10/7/4 bar）：背压是否超出？
+  why: 9.2.3 过压警报 列“背压超出最大工作压力。”，处置：降低背压，技术数据按“技术数据”章节。安庆二水厂案例为水司官网、跨品牌/无型号弱旁证：背压阀损坏致药液无法排出、加药泵压力过大停机，更换背压阀/安全阀后恢复；不改写为排放阀阻塞9.2.3-r1，不套用数值，不计型号级覆盖。
+  options:
+  - key: a
+    text: 是，背压超出最大工作压力
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 核对介质粘度与排出压力波形：高粘度介质是否造成压力峰值？
+  why: 9.2.3 过压警报 列“因计量介质粘度较高，出现压力峰值。”，处置：增大排放管线直径。
+  options:
+  - key: a
+    text: 是，高粘度介质造成压力峰值
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: 仅 FC/FCM：核对压力监测的最大压力设定值是否过低？
+  why: 9.2.3 过压警报 列“最大压力设置过低。”，处置：更改压力设置，参见“Pressure monitoring”和“压力设置范围”章节（仅 FC/FCM）。压力监测仅 DDA-FC/FCM 适用，不可写成全型号配置；原文同时使用英文“Pressure monitoring”与中文“压力设置范围”。
+  options:
+  - key: a
+    text: 是，最大压力设置过低
+    conclude:
+    - c5
+  - key: b
+    text: 否：以上各项均未发现
+    other: 手册“9.2.3 过压警报”列出的 5 项原因均未发现或已排除；请保持停泵断电，核对铭牌与随机手册，联系格兰富服务合作伙伴或专业维修检查。不要自行补造手册未列的故障代码、阈值或其他原因。若压力监测设置未启用或型号为 AR，不得套用 FC/FCM 的最大压力设定排查；请核对背压阀/管路是否堵塞并联系服务伙伴。
+causes:
+- id: c1
+  cause: 排放阀阻塞。
+  prior: high
+  confirm: 停泵泄压后检查排放阀是否阻塞、结晶或卡死。
+  fix: 必要时更换排放阀，参见“维护”章节。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.2.3 过压警报 第1行（9.2.3-r1，p33）
+    quote: 排放阀阻塞。
+- id: c2
+  cause: 关闭排放侧的隔离阀。
+  prior: high
+  confirm: 检查排放侧隔离阀是否处于关闭状态或开度不足，核对阀门箭头方向。
+  fix: 检查流量方向，注意阀门箭头方向；打开排放侧隔离阀。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.2.3 过压警报 第2行（9.2.3-r2，p33）
+    quote: 关闭排放侧的隔离阀。
+- id: c3
+  cause: 背压超出最大工作压力。
+  prior: high
+  confirm: 读取排放侧压力，与型号最大工作压力核对：DDA 7.5-16 16 bar、DDA 12-10 10 bar、DDA 17-7 7 bar、DDA 30-4 4 bar；PVC 计量头最大 10 bar。
+  fix: 降低背压，技术数据按“技术数据”章节。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.2.3 过压警报 第3行（9.2.3-r3，p33）
+    quote: 背压超出最大工作压力。
+  - type: case
+    case_id: anqing-no2-waterworks-dosing-2022
+    title: 二水厂紧急维修次氯酸钠加药系统
+    author: 胡书涛
+    year: 2022
+    venue: 安庆水务集团有限公司官网（2022-03-18）
+    note: 水司官网，跨品牌、无型号、泵型未写弱旁证：背压阀损坏致药液无法排出、泵压力过大停机，更换背压阀/安全阀后恢复；只作“背压超出最大工作压力→过压停机”的机理旁证，不改写为排放阀阻塞9.2.3-r1，不套用时间/压力数值，不计型号级覆盖。
+    quote: 初步判断是次氯酸钠加药系统背压阀损坏导致药液无法正常排出，从而导致加药泵压力过大无法正常运行并停机。
+- id: c4
+  cause: 因计量介质粘度较高，出现压力峰值。
+  prior: medium
+  confirm: 核对介质粘度及排出压力波动，确认高粘度是否造成压力峰值。
+  fix: 增大排放管线直径。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.2.3 过压警报 第4行（9.2.3-r4，p33）
+    quote: 因计量介质粘度较高，出现压力峰值。
+- id: c5
+  cause: 最大压力设置过低。
+  prior: medium
+  confirm: 仅 FC/FCM：核对“压力监测”最大压力设定值是否低于系统压力约 0.5 bar 以上；AR 无压力监测，不适用。
+  fix: 更改压力设置，参见“Pressure monitoring”和“压力设置范围”章节（仅 FC/FCM）。
+  sources:
+  - type: manual
+    doc: dosing-pump-grundfos-dda
+    section: 9 故障查找 9.2.3 过压警报 第5行（9.2.3-r5，p33）
+    quote: 最大压力设置过低。
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 计量泵运行中应巡回检查仪表、流量/压力显示、异常噪声或振动、药液泄漏；本条目按手册第9章故障表排查。 本条目覆盖手册“9.2.3 过压警报”（5 条原因）。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响或振动、电压/电流/流量显示异常或大量漏液时立即停泵。拆计量头、阀或隔膜前必须先停泵、切断电源、关闭进出口阀、隔离药剂并泄压，穿戴PPE；电气接线由合格电工进行（手册1.4/1.6/1.7同要求）。手册未写LOTO、有限空间、洗眼器/应急淋浴、二次围堰等现场安全门，按项目要求补充。 本条目覆盖手册“9.2.3 过压警报”（5 条原因）。
