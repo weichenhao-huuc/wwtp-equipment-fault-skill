@@ -16,7 +16,7 @@
 references/catalog.yaml
   category（大类：泵类 / 格栅 / 鼓风曝气 / 冷却换热 / 排泥刮泥 / 污泥脱水 / 加药搅拌 / 输送 / 阀门闸门）
     └ type（子类：潜水排污泵 / 切割型潜污泵 / 罗茨鼓风机 / 板框压滤机 …）
-         └ line（品牌系列：Sulzer J / DESMI XP / 格兰富 SL1 / SLV / 格兰富 SE / SL 9–30 kW / KSB Amarex N / KSB Amarex KRT / KSB Amarex N S 32-160 / Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3312 / 3315 / 3356 / 3400 / 3531 / Xylem Flygt 3153 / 南京兰江泵业回转式格栅清污机 / 连成 WQX / 南方泵业 WQ / WQF / WQ(JY) / WQ-QG / 上海连成 WQ(II) / Wilo-Rexa PRO-S04（切割型）/ Wilo-Rexa PRO-S03（切割型）/ EBARA DL W/C（切割型）/ Wilo-Rexa MINI3-S（切割型）/ 山东华东风机 HDSR 罗茨鼓风机 / 百事德 BK 罗茨鼓风机 / 百事德 BKW 罗茨鼓风机 / 广州龙粤环保 渣（泥）带式（辊式）脱水机（带式压滤机）/ 上海斯频德 CT、CTT 系列螺杆式逆流冷却塔…）
+         └ line（品牌系列：Sulzer J / DESMI XP / 格兰富 SL1 / SLV / 格兰富 SE / SL 9–30 kW / KSB Amarex N / KSB Amarex KRT / KSB Amarex N S 32-160 / Xylem Flygt 3102 / 3127 / 3085 / 3069 / 3171 / 3202 / 3301 / 3231 / 3312 / 3315 / 3356 / 3400 / 3531 / Xylem Flygt 3153 / 南京兰江泵业回转式格栅清污机 / 连成 WQX / 南方泵业 WQ / WQF / WQ(JY) / WQ-QG / 上海连成 WQ(II) / Wilo-Rexa PRO-S04（切割型）/ Wilo-Rexa PRO-S03（切割型）/ EBARA DL W/C（切割型）/ Wilo-Rexa MINI3-S（切割型）/ 山东华东风机 HDSR 罗茨鼓风机 / 百事德 BK 罗茨鼓风机 / 百事德 BKW 罗茨鼓风机 / 广州龙粤环保 渣（泥）带式（辊式）脱水机（带式压滤机）/ 上海斯频德 CT、CTT 系列螺杆式逆流冷却塔 / 恒丰泰顶入式立式搅拌装置（mixer-hengfengtai，按合同定制、图 1 典型结构）…）
               └ entries（故障条目：references/faults/<id>.yaml）
 ```
 
@@ -35,7 +35,7 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
    - line 是 active → 列出型号和条目数，提示核对铭牌后进 lookup；
    - line 是 planned（如 Flygt N 其他型号）→ 明说“目录已建、条目未收录，不要套别的品牌”。
 2. **命中子类别称**（潜污泵、齿耙、罗茨风机、刮泥机…）→ 定位到子类，给出 traits 让现场确认；
-   - planned 子类（吸泥机、搅拌机、表曝机等）→ 明说未收录；刮泥机仅收唐山天兴 CG7D-6000 一个系列。
+   - 已无 planned 子类；吸泥机仅收通用 ZCX 型中心传动单管吸泥机、搅拌机仅收恒丰泰顶入式立式搅拌装置（按合同定制、图 1 结构）、表面曝气机仅收川源 GSD SAR 浮筒式、刮泥机仅收唐山天兴 CG7D-6000 一个系列；提到其他品牌/结构仍明说未收录。
 3. **只命中大类泛称**（“泵”“阀门”“风机”）→ 停在大类，列出该大类下的子类、常见位置、外观特征，让用户再选一次。
 4. **什么都没命中** → 明确说“没认出设备，不要猜”，列出 9 个大类和各自常见位置，只问两个问题：**装在厂里哪个位置？长什么样、干什么用？**
 5. **同时命中多个系列**（如“Sulzer 和 DESMI 哪个好”）→ 返回候选列表让用户选，不自动挑一个。
@@ -56,7 +56,7 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | 用户描述 | scope 结果 | 行为 |
 |---|---|---|
 | 提到 active 系列的品牌/型号（Sulzer、J7…） | active + allowed 条目集 | 只在该系列条目里打分 |
-| 提到 planned 系列/子类（吸泥机、其他未收录设备…） | planned | 直接返回空，由调用方答“未收录” |
+| 提到 planned 系列（Flygt N 其他未单列型号）或未收录设备 | planned | 直接返回空，由调用方答“未收录” |
 | 没提型号，但多个系列最高分并列 | ambiguous | 返回空，要求先确认型号/品牌 |
 | 没提型号，只有一个 active 系列命中 | active（不限制） | 正常返回，但额外打印警告：先核对铭牌，不是该系列不能套用 |
 | 没命中或分数 < 2 | none | need_more_info |
@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（315 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德 BK、BKW/锦工/丰源/连成/Wilo/EBARA/龙粤带式压滤机/江苏如克转鼓格栅/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/江苏蔚联 QLD 启闭机/智拓博 B 系列离心鼓风机/上海斯频德冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机 系列） |
-| `tests/cases.jsonl` | 检索分类测试（493 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/EBARA DL W/C/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/Wilo-Rexa PRO-S03/Wilo-Rexa MINI3-S/连成 WQX/兰江格栅/江苏如克转鼓格栅/华东风机 HDSR/百事德 BK/百事德 BKW/锦工 JGR/丰源 FSR/龙粤带式压滤机/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/上海斯频德冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机 正例、6 条歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（2013 条，覆盖全部 350 条故障条目；本轮新增如克 PD-500 皮带输送机 25 条，覆盖新增 4 条条目 / 21 条原因 conclude 与各分支 other） |
+| `tests/identify.jsonl` | 设备定位测试（318 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德 BK、BKW/锦工/丰源/连成/Wilo/EBARA/龙粤带式压滤机/江苏如克转鼓格栅/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/江苏蔚联 QLD 启闭机/智拓博 B 系列离心鼓风机/上海斯频德冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机/恒丰泰搅拌装置 系列） |
+| `tests/cases.jsonl` | 检索分类测试（504 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/EBARA DL W/C/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/Wilo-Rexa PRO-S03/Wilo-Rexa MINI3-S/连成 WQX/兰江格栅/江苏如克转鼓格栅/华东风机 HDSR/百事德 BK/百事德 BKW/锦工 JGR/丰源 FSR/龙粤带式压滤机/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/上海斯频德冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机/恒丰泰搅拌装置 正例、6 条歧义、超范围、模糊） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（2059 条，覆盖全部 361 条故障条目；本轮新增恒丰泰搅拌装置 46 条，覆盖新增 11 条条目 / 35 条原因 conclude 与各分支 other） |
 
-`python scripts/eval.py` 现在跑五块：检索分类 493 + 设备定位 315 + 追问树 2013 + 未知型号推断 30 + 未知型号诊断路径 81 = 2932 项。
+`python scripts/eval.py` 现在跑五块：检索分类 504 + 设备定位 318 + 追问树 2059 + 未知型号推断 30 + 未知型号诊断路径 81 = 2992 项。
 
 ## 以后怎么加新设备/新案例
 
@@ -95,6 +95,6 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 ## 有意的取舍
 
 - **纯关键词、零模型**：resolve/lookup 都是 Python 规则，不需要密钥，宿主 Agent 只做“把结果转成自然语言”；误判时宁可回 unknown / ambiguous 让人补信息，不硬猜。
-- **planned 不占位条目**：其他品牌泵、其他厂家冷却塔、吸泥机、搅拌机等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格兰富 SL1/SLV、格兰富 SE / SL 9–30 kW、KSB Amarex N、KSB Amarex KRT、KSB Amarex N S 32-160、Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531、ABS XFP PE1–PE3、EBARA DKEU / DKEXU、EBARA DL W/C、Wilo-Rexa MINI3-S（切割型）、南方泵业 WQ / WQF / WQ(JY) / WQ-QG、上海连成 WQ(II)、Wilo-Rexa PRO-S04（切割型）、Wilo-Rexa PRO-S03（切割型）、Flygt 3153、格栅 `bar-screen`、转鼓格栅 `drum-screen`（ruke-drum-screen）、华东风机 HDSR、百事德 BK、百事德 BKW、章丘锦工 JGR、丰源 FSR、广州龙粤环保带式压滤机（`longyue-belt-filter`）、佛山金凯地厢式/板框式压滤机（`plate-filter-jinkaidi`）、成都智楷分离卧螺离心机（`decanter-zhikai`）、唐山天兴 CG7D-6000 中心传动刮泥机（`tianxing-cg7d`）、阀门 HD741H（`valve-hugong-hd741h`）、螺旋输送机 WLS（`screw-conveyor-duan-wls`）、闸门启闭机 QLD（`penstock-weilian-qld`）、离心鼓风机智拓博 B 系列（`centrifugal-blower-zturbo-b`）、冷却塔上海斯频德 CT、CTT 系列（`cooling-tower-sprintf-ct`，仅塔体）、皮带输送机江苏如克 PD-500（`belt-conveyor-ruke`，仅固定式单型号）已按这个流程从 planned 转为 active；Flygt N 其他未单列型号目前仍是 planned）。
+- **planned 不占位条目**：其他品牌泵、其他厂家冷却塔、其他未收设备等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格兰富 SL1/SLV、格兰富 SE / SL 9–30 kW、KSB Amarex N、KSB Amarex KRT、KSB Amarex N S 32-160、Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531、ABS XFP PE1–PE3、EBARA DKEU / DKEXU、EBARA DL W/C、Wilo-Rexa MINI3-S（切割型）、南方泵业 WQ / WQF / WQ(JY) / WQ-QG、上海连成 WQ(II)、Wilo-Rexa PRO-S04（切割型）、Wilo-Rexa PRO-S03（切割型）、Flygt 3153、格栅 `bar-screen`、转鼓格栅 `drum-screen`（ruke-drum-screen）、华东风机 HDSR、百事德 BK、百事德 BKW、章丘锦工 JGR、丰源 FSR、广州龙粤环保带式压滤机（`longyue-belt-filter`）、佛山金凯地厢式/板框式压滤机（`plate-filter-jinkaidi`）、成都智楷分离卧螺离心机（`decanter-zhikai`）、唐山天兴 CG7D-6000 中心传动刮泥机（`tianxing-cg7d`）、阀门 HD741H（`valve-hugong-hd741h`）、螺旋输送机 WLS（`screw-conveyor-duan-wls`）、闸门启闭机 QLD（`penstock-weilian-qld`）、离心鼓风机智拓博 B 系列（`centrifugal-blower-zturbo-b`）、冷却塔上海斯频德 CT、CTT 系列（`cooling-tower-sprintf-ct`，仅塔体）、皮带输送机江苏如克 PD-500（`belt-conveyor-ruke`，仅固定式单型号）、搅拌机恒丰泰顶入式立式搅拌装置（`mixer-hengfengtai`，按合同定制、仅图 1 结构）已按这个流程从 planned 转为 active；Flygt N 其他未单列型号目前仍是 planned）。
 - **目录别称唯一**：同一个别称不能挂在两个子类下（validate 会报），避免定位时互相抢；真要兼容多叫法就都写进同一个子类的 aka。
 - **目录不是知识**：traits 只用于“认设备”，排故原因/处置/阈值一律只能来自对应 line 的手册摘录或案例。`resolve` 的输出不构成排故结论。

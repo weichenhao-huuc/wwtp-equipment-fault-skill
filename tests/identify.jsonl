@@ -313,3 +313,6 @@
 {"id": "i313", "text": "如克 PD-500 皮带输送机", "expect": "line:belt-conveyor-ruke"}
 {"id": "i314", "text": "如克 PD 型皮带输送机", "expect": "line:belt-conveyor-ruke"}
 {"id": "i315", "text": "皮带输送机", "expect": "type:belt-conveyor"}
+{"id": "i316", "text": "恒丰泰顶入式搅拌装置", "expect": "line:mixer-hengfengtai"}
+{"id": "i317", "text": "恒丰泰搅拌机", "expect": "line:mixer-hengfengtai"}
+{"id": "i318", "text": "立式搅拌机", "expect": "type:mixer"}

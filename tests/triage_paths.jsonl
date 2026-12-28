@@ -2011,3 +2011,49 @@
 {"id": "t2011", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
 {"id": "t2012", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
 {"id": "t2013", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t2014", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2015", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2016", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2017", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2018", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2019", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2020", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2021", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2022", "fault": "mixer-hengfengtai-motor-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other"}
+{"id": "t2023", "fault": "mixer-hengfengtai-motor-no-start-loaded", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2024", "fault": "mixer-hengfengtai-motor-no-start-loaded", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2025", "fault": "mixer-hengfengtai-motor-no-start-loaded", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2026", "fault": "mixer-hengfengtai-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2027", "fault": "mixer-hengfengtai-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2028", "fault": "mixer-hengfengtai-overheat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2029", "fault": "mixer-hengfengtai-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2030", "fault": "mixer-hengfengtai-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2031", "fault": "mixer-hengfengtai-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2032", "fault": "mixer-hengfengtai-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2033", "fault": "mixer-hengfengtai-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2034", "fault": "mixer-hengfengtai-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2035", "fault": "mixer-hengfengtai-noise", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2036", "fault": "mixer-hengfengtai-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2037", "fault": "mixer-hengfengtai-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2038", "fault": "mixer-hengfengtai-vibration", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2039", "fault": "mixer-hengfengtai-oil-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2040", "fault": "mixer-hengfengtai-oil-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2041", "fault": "mixer-hengfengtai-oil-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2042", "fault": "mixer-hengfengtai-oil-leak", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2043", "fault": "mixer-hengfengtai-breather-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2044", "fault": "mixer-hengfengtai-breather-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2045", "fault": "mixer-hengfengtai-breather-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2046", "fault": "mixer-hengfengtai-breather-leak", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2047", "fault": "mixer-hengfengtai-output-no-turn", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2048", "fault": "mixer-hengfengtai-output-no-turn", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2049", "fault": "mixer-hengfengtai-output-no-turn", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2050", "fault": "mixer-hengfengtai-current-overload", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2051", "fault": "mixer-hengfengtai-current-overload", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2052", "fault": "mixer-hengfengtai-current-overload", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2053", "fault": "mixer-hengfengtai-whole-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2054", "fault": "mixer-hengfengtai-whole-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2055", "fault": "mixer-hengfengtai-whole-vibration", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2056", "fault": "mixer-hengfengtai-whole-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2057", "fault": "mixer-hengfengtai-whole-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2058", "fault": "mixer-hengfengtai-frame-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2059", "fault": "mixer-hengfengtai-frame-noise", "answers": {"q1": "b"}, "expect": "other"}

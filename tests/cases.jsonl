@@ -491,3 +491,14 @@
 {"id": "c491", "kind": "diagnose", "text": "如克 PD-500 皮带输送机胶带打滑", "expect": "belt-conveyor-ruke-slip"}
 {"id": "c492", "kind": "diagnose", "text": "如克 PD-500 皮带输送机胶带纵向撕裂", "expect": "belt-conveyor-ruke-belt-tear"}
 {"id": "c493", "kind": "diagnose", "text": "如克 PD-500 皮带输送机断带", "expect": "belt-conveyor-ruke-belt-break"}
+{"id": "c494", "kind": "diagnose", "text": "恒丰泰顶入式搅拌机无负载状态下电机不转", "expect": "mixer-hengfengtai-motor-no-start"}
+{"id": "c495", "kind": "diagnose", "text": "恒丰泰搅拌机负载时电机不转", "expect": "mixer-hengfengtai-motor-no-start-loaded"}
+{"id": "c496", "kind": "diagnose", "text": "恒丰泰搅拌机异常发热", "expect": "mixer-hengfengtai-overheat"}
+{"id": "c497", "kind": "diagnose", "text": "恒丰泰搅拌机噪音大", "expect": "mixer-hengfengtai-noise"}
+{"id": "c498", "kind": "diagnose", "text": "恒丰泰搅拌机振动太大", "expect": "mixer-hengfengtai-vibration"}
+{"id": "c499", "kind": "diagnose", "text": "恒丰泰搅拌机减速机漏油", "expect": "mixer-hengfengtai-oil-leak"}
+{"id": "c500", "kind": "diagnose", "text": "恒丰泰搅拌机通气泵处漏油", "expect": "mixer-hengfengtai-breather-leak"}
+{"id": "c501", "kind": "diagnose", "text": "恒丰泰搅拌机电机转动时输出轴不转", "expect": "mixer-hengfengtai-output-no-turn"}
+{"id": "c502", "kind": "diagnose", "text": "恒丰泰搅拌机电机电流过载", "expect": "mixer-hengfengtai-current-overload"}
+{"id": "c503", "kind": "diagnose", "text": "恒丰泰搅拌机整套设备展动", "expect": "mixer-hengfengtai-whole-vibration"}
+{"id": "c504", "kind": "diagnose", "text": "恒丰泰搅拌机机架异响", "expect": "mixer-hengfengtai-frame-noise"}

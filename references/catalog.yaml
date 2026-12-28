@@ -972,11 +972,33 @@ categories:
               - mixer-abs-rw400-650-ng-vibration-uneven-flow
       - id: mixer
         name: 搅拌机（立式/桨式）
-        status: planned
-        aka: [搅拌机, 立式搅拌机, 桨式搅拌机, 框式搅拌机, 搅拌桨]
-        typical_locations: [溶药池, 混合池, 反应池]
+        status: active
+        aka: [搅拌机, 立式搅拌机, 桨式搅拌机, 框式搅拌机, 搅拌桨, 立式搅拌装置, 顶入式搅拌机, 顶入式搅拌装置]
+        typical_locations: [溶药池, 混合池, 反应池, 沉淀池]
         traits: [电机在池顶/平台上, 长轴伸入池内带桨叶]
-        excludes: [潜水搅拌器（整机在水下）]
+        excludes: [潜水搅拌器（整机在水下）, 管线式/管道混合器, 磁力搅拌器]
+        note: 当前只收恒丰泰精密机械股份有限公司（HENG FENG TAI）《搅拌装置操作手册》图 1 所示顶入式立式搅拌装置（mixer-hengfengtai，按合同定制，无编号系列/型号表）；侧入/底入/卧式、皮带驱动、框式/耙式/锚式/涡轮式、潜水搅拌器/推流器、槽钢梁/桥架/平台安装、计量泵/加药泵、刮泥机、螺旋输送机、表面曝气机、鼓风机及独立控制柜内部元件未收录，不套用。
+        lines:
+          - id: mixer-hengfengtai
+            brand: 恒丰泰精密机械股份有限公司（HENG FENG TAI）
+            series: 顶入式立式搅拌装置（按合同定制，图 1 典型结构）
+            models: [按合同定制（图 1 典型结构）]
+            status: active
+            manual: mixer-hengfengtai
+            aliases: [恒丰泰, 恒丰泰搅拌机, 恒丰泰搅拌装置, 恒丰泰顶入式搅拌机, 恒丰泰顶入式搅拌装置, 恒丰泰顶入式立式搅拌装置, 恒丰泰 HENG FENG TAI, HENG FENG TAI 搅拌机, mixer-hengfengtai]
+            note: "主源为恒丰泰《搅拌装置操作手册》/Agitator Operation Manual，汉诺威工业博览会 2025 参展商官方资料库厂家上传 PDF（https://www.hannovermesse.de/apollo/hannover_messe_2025/obs/Binary/A1408504/BS.pdf；17 个 PDF 页/32 个印刷页，正文无文档号/版本/日期，无型号系列表，非经销商页/文档分享站）。主审裁定：接受为 mixer 首条 active 主源，但只限图 1 所示顶入式立式搅拌装置（罐顶法兰安装、电机—减速机直联、多级桨叶，可能带中间/底支撑；按合同定制），models 登记“按合同定制（图 1 典型结构）”，不冒充编号系列，不把 LF130/RF77DV112M4 等合同配套或减速机型号倒推为覆盖系列；不并入侧入/底入/卧式、皮带驱动、框式/耙式/锚式/涡轮式、潜水搅拌器/推流器、槽钢梁/桥架/平台安装（另立 line 待后续任务）、计量泵/加药泵、刮泥机/吸泥机、螺旋输送机、表面曝气机、鼓风机及控制柜内部元件。手册第 5 节“五、故障原因与排除”含两张表：5.1 减速机故障排除 8 组现象/28 条原因（5.1-r1–5.1-r28），5.2 搅拌故障排除 3 组现象/7 条原因（5.2-r1–5.2-r7），合计 11 组现象/35 条原因，建 11 条条目/35 条原因全覆盖。5.1 表题虽为“减速机故障排除”，实际含无负载/负载电机不转、异常发热、噪音大、振动太大、漏油、通气泵处漏油、电机转输出轴不转；B 按原文分配现象，不把电机不转写成减速机不转；5.1-r13/r16/r19 与 5.2-r5/r7 的轴承部位按原文/现场确认，不合并成“轴承故障”一条；5.1-r21–r23 漏油仅指电机法兰/油封/减速器法兰/输出部分油封，不是罐内轴封；主故障表无填料/机械密封泄漏行、附件三只有机械密封检查原则无故障表，主审裁定不设轴封 cause_key/条目、只作边界记录。原文安装/试车数值（底盖水平度、轴直线度、轴封径向摆动、螺栓力矩、空载 30 min/水代料负载≥4 h、噪声 85/90 dB(A)、表面温度、泄漏量、密封腔压力、跑合 2 h）只作安装/试车验收限值，不作运行报警阈值；手册未给材质牌号、介质温度/pH/密度、防护等级、功率/电压/转速、叶轮直径，均按铭牌/合同/随机文件，不套用其他型号或案例数值。安全门保留手册原文（盘车、柔性轴/中间底支撑严禁空载且液位高于叶轮/轴承、拆除机械密封定位压板、支撑不抱死、停机 24 h 先无负载、<0 ℃预热油、平稳吊装），手册缺 LOTO、有限空间许可、临水/高处防坠、吊装专项、动火许可，条目逐条标注为项目补充；引 CJJ 60-2011 3.1.5-条文说明/3.1.6。unknown-tree mixer 未改；树中轴封泄漏分支只有检查原则/无故障表，不反向写条目。C 岗 4 篇水务企业/行业协会官网案例均为跨品牌、无型号、结构未明弱旁证，主审全部接受但仅挂具体原因：5.1-r19 减速机轴承磨损 c1 挂 wulumuqi-ganquanbao-pac-mixer-reducer-bearing-2024（原文未写“振动太大”，仅原因/处置级）、5.1-r16 噪音大 c1 挂 wulumuqi-ganquanbao-clarifier-mixer-motor-bearing-2023 与 anqing-san-shuichang-vertical-mixer-motor-bearing-2023（均为电机轴承，仅支持异响→轴承损坏→更换，不能当减速机型号级）、5.2-r4 叶片脱落或腐蚀 c2 挂 huizhou-tonghu-water-plant-impeller-fracture-2018（原文为叶轮断裂，不改写 quote）；其余 32 条原因零案例，无同品牌四要素公开案例，不计型号级覆盖。"
+            entries:
+              - mixer-hengfengtai-motor-no-start
+              - mixer-hengfengtai-motor-no-start-loaded
+              - mixer-hengfengtai-overheat
+              - mixer-hengfengtai-noise
+              - mixer-hengfengtai-vibration
+              - mixer-hengfengtai-oil-leak
+              - mixer-hengfengtai-breather-leak
+              - mixer-hengfengtai-output-no-turn
+              - mixer-hengfengtai-current-overload
+              - mixer-hengfengtai-whole-vibration
+              - mixer-hengfengtai-frame-noise
 
   - id: conveying
     name: 输送设备
