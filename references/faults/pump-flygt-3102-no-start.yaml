@@ -91,6 +91,14 @@ causes:
         doc: flygt-3102
         section: "7.2"
         quote: "The pump does not start automatically, but can be started manually."
+      - type: case
+        case_id: "wuhan-zoo-float-switch-failure-2026"
+        title: "水位异常偏高引起排水队警觉，排除地下隐患保障汉阳路面无结冰"
+        author: "秦璟"
+        year: 2026
+        venue: "长江日报/长江网（地方官方媒体）新闻报道（2026-01-20）"
+        note: "跨品牌 B 级弱旁证（部分满足）：武汉动物园片区一体化泵站智控浮球故障、不能检测水位→泵机无法自动启动，更换浮球并修线路后恢复；原文未写“手动能启动”、未写泵型/品牌型号，只支持自动启动回路中液位开关故障→不能自动启动，不套数值，不计型号级覆盖。"
+        quote: "原来是泵站内一个智控浮球出现故障，不能及时检测水位情况，导致泵机无法自动启动抽排。"
   - id: c3
     cause: 装置没有收到电压。
     prior: high
