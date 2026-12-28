@@ -1,0 +1,63 @@
+id: penstock-weilian-qld-travel-control-failure
+equipment: 江苏蔚联 QLD 型电动螺杆启闭机（仅启闭机，不含闸门门体）
+applies_to:
+  brand: 江苏蔚联（江苏蔚联机械股份有限公司）
+  series: QLD 型电动螺杆启闭机
+  models:
+  - QLD-50（手册示例；具体型号/启闭吨位/行程/功率按铭牌与合同，不逐档列型号）
+title: QLD 电动螺杆启闭机行程控制机构失灵
+phenomenon:
+- QLD 行程控制机构失灵
+- 蔚联 QLD 行程控制失灵
+- QLD 启闭机限位失灵
+- QLD 启闭机全开全关不停
+- QLD 螺杆启闭机行程控制机构失灵
+- QLD-50 行程控制失灵
+triage:
+- id: q1
+  ask: 停机断电后检查行程控制机构，凸轮是否松动？
+  why: 手册表三第一组“行程控制机构失灵”列出凸轮松动与微动开关损坏两条原因，先查外部可紧固的凸轮。
+  options:
+  - key: a
+    text: 是，凸轮松动
+    conclude:
+    - c1
+  - key: b
+    text: 否：凸轮未见松动，继续查微动开关
+    then: q2
+- id: q2
+  ask: 检查行程控制机构微动开关是否损坏或动作异常？
+  why: 排除凸轮松动后，手册第二条原因为微动开关损坏。
+  options:
+  - key: a
+    text: 是，微动开关损坏或动作异常
+    conclude:
+    - c2
+  - key: b
+    text: 否：两项均未见异常
+    other: 手册表三所列行程控制机构两条原因（凸轮松动、微动开关损坏）均未发现；调整前必须切断电源，仍不能排除时联系厂家，禁止带电调整行程控制机构。
+causes:
+- id: c1
+  cause: 凸轮松动
+  prior: high
+  confirm: 停机断电后检查行程控制机构凸轮固定是否松动；调整前应切断电源。
+  fix: 紧固凸轮
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第1行（7.0-r1）
+    quote: 1.凸轮松动
+- id: c2
+  cause: 微动开关损坏
+  prior: medium
+  confirm: 断电后检查行程控制机构微动开关是否损坏、动作异常；调整后通电检查全开/全关能否准确切断电机电源。
+  fix: 更换微动开关
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第2行（7.0-r2）
+    quote: 2.微动开关损坏
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 作为项目通用检修安全门引用：启闭机/闸门检修前必须切断电源、可靠锁定闸门并设专人监护；进入渠道、闸井等有限空间前按规程通风并办理许可，禁止在闸门运动范围内站人或伸手。本手册只覆盖启闭机，不含闸门门体/门框/导轨/止水/楔块。

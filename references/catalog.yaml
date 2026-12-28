@@ -695,11 +695,52 @@ categories:
               - blower-fengyuan-safety-valve
       - id: centrifugal-blower
         name: 离心鼓风机/空气悬浮鼓风机
-        status: planned
+        status: active
         aka: [离心风机, 离心鼓风机, 空气悬浮风机, 磁悬浮风机, 单级高速]
         typical_locations: [鼓风机房]
         traits: [蜗壳式, 转速高, 常带变频器和轴承温度/振动监测]
         excludes: [罗茨鼓风机（容积式、皮带传动）]
+        note: 当前只收智拓博（ZTURBO，北京智拓博科技有限公司）B 系列气悬浮离心鼓风机（centrifugal-blower-zturbo-b）；其他厂家离心/空气悬浮/磁悬浮鼓风机、智拓博官网现展示的 JX 系列与其他系列未收录，不套用。
+        lines:
+          - id: centrifugal-blower-zturbo-b
+            brand: 智拓博（ZTURBO，北京智拓博科技有限公司）
+            series: B 系列气悬浮离心鼓风机（使用手册 V20200103）
+            models: [B15, B20, B30, B50, B75, B90, B110, B130, B150, B175, B200, B250, B300, B400, B500, B600]
+            status: active
+            manual: centrifugal-blower-zturbo-b
+            aliases: [智拓博, ZTURBO, 智拓博鼓风机, 智拓博离心鼓风机, 智拓博气悬浮, 智拓博气悬浮鼓风机, 智拓博 B 系列, B15, B20, B30, B50, B75, B90, B110, B130, B150, B175, B200, B250, B300, B400, B500, B600]
+            note: >-
+              主源为第三方手册库 Manual Library 托管的北京智拓博科技有限公司《气悬浮离心鼓风机 使用手册》V20200103 全文（内页署智拓博、www.zturbo.com、400-616-8996；官网产品页仅保留手册名称、无当前 PDF 链接；主审按原厂完整公开说明书口径接受，来源性质如实标注）。只收 B 系列（选型表表头 B15–B600），不并入官网现展示的 JX 系列、磁悬浮、多级离心、罗茨/螺杆鼓风机或其他厂家。原表为“故障内容→排故点”两列、无独立原因列，4 组 29 条（自检 12、超限 10、运行 6、止回阀 1；5.3-r1–5.3-r29）建 29 条条目 / 29 条“排故点”原因，不把排故点改写成根因。r20/r23/r26 的“手动转动叶轮/电机”与安全须知“严禁非厂家人员拆机”冲突，只限厂家或授权服务人员执行。r27 原文仅为“只有在恒转速时才有此判断功能”，未给其他处置。手册无油、无冷却水、无安全阀/放空阀，未给振动/温度/电流/转速/压力报警整定值或轴承间隙；型号写法 C75-40A / B15–B600 / B90-8 照录、选型表抽取错位不逐列引用，具体按铭牌/合同。仅 5.3-r19 挂跨品牌无型号弱旁证 centrifugal-blower-angang-air-suspension-surge-2025（仅喘振子环节，不覆盖 r19 全检查链、不套数值、不计型号级覆盖）；其余 28 条零公开案例。
+            entries:
+              - centrifugal-blower-zturbo-b-vibration-sensor-fault
+              - centrifugal-blower-zturbo-b-discharge-pressure-sensor-fault
+              - centrifugal-blower-zturbo-b-inlet-pressure-sensor-fault
+              - centrifugal-blower-zturbo-b-filter-pressure-sensor-fault
+              - centrifugal-blower-zturbo-b-absolute-pressure-sensor-fault
+              - centrifugal-blower-zturbo-b-stator-temp-sensor-1-fault
+              - centrifugal-blower-zturbo-b-discharge-temp-sensor-fault
+              - centrifugal-blower-zturbo-b-inlet-temp-sensor-fault
+              - centrifugal-blower-zturbo-b-control-cabinet-temp-sensor-fault
+              - centrifugal-blower-zturbo-b-vfd-comm-fault
+              - centrifugal-blower-zturbo-b-stator-temp-sensor-2-fault
+              - centrifugal-blower-zturbo-b-reset-emergency-stop
+              - centrifugal-blower-zturbo-b-discharge-pressure-overlimit
+              - centrifugal-blower-zturbo-b-replace-filter
+              - centrifugal-blower-zturbo-b-motor-temp-overlimit
+              - centrifugal-blower-zturbo-b-inlet-temp-overlimit
+              - centrifugal-blower-zturbo-b-discharge-temp-overlimit
+              - centrifugal-blower-zturbo-b-vibration-overlimit
+              - centrifugal-blower-zturbo-b-surge-boundary
+              - centrifugal-blower-zturbo-b-vfd-current-overlimit
+              - centrifugal-blower-zturbo-b-vfd-temp-overlimit
+              - centrifugal-blower-zturbo-b-control-cabinet-temp-overlimit
+              - centrifugal-blower-zturbo-b-start-timeout
+              - centrifugal-blower-zturbo-b-start-speed-too-low
+              - centrifugal-blower-zturbo-b-discharge-pressure-low
+              - centrifugal-blower-zturbo-b-vfd-alarm
+              - centrifugal-blower-zturbo-b-speed-abnormal
+              - centrifugal-blower-zturbo-b-replace-filter-immediately
+              - centrifugal-blower-zturbo-b-check-valve-fault
       - id: surface-aerator
         name: 表面曝气机
         status: planned
@@ -985,8 +1026,24 @@ categories:
               - valve-hugong-hd741h-solenoid-no-power
       - id: penstock
         name: 闸门与启闭机
-        status: planned
+        status: active
         aka: [闸门, 启闭机, 螺杆启闭机, 闸板, 拍门]
         typical_locations: [进水渠, 池壁, 检修井]
         traits: [方形或圆形闸板, 丝杆/卷扬启闭, 有启闭机平台]
         excludes: [管道阀门]
+        note: 当前只收江苏蔚联机械股份有限公司 QLD 型电动螺杆启闭机（penstock-weilian-qld），且只覆盖启闭机本体（电动装置、机座、丝杆、护罩、电气控制箱），不含闸门门体/门框/导轨/止水/楔块；其他厂家启闭机、同厂其他系列、卷扬式/液压式启闭机、拍门与闸门门体未收录，不套用。
+        lines:
+          - id: penstock-weilian-qld
+            brand: 江苏蔚联（江苏蔚联机械股份有限公司）
+            series: QLD 型电动螺杆启闭机
+            models: [QLD-50（手册示例；具体型号/启闭吨位/行程/功率按铭牌与合同，不逐档列型号）]
+            status: active
+            manual: penstock-weilian-qld
+            aliases: [江苏蔚联, 蔚联, 蔚联启闭机, 蔚联 QLD, 蔚联电动螺杆启闭机, QLD 型电动螺杆启闭机, QLD 螺杆启闭机, QLD-50, 电手动螺杆启闭机]
+            note: >-
+              主源为第三方文档站豆丁网托管的江苏蔚联机械股份有限公司《QLD型电动螺杆启闭机 安装使用说明书》12 页全文（两份同文副本互证；非厂家官网直链、非独立 PDF、无版本号/发布日期/页码；官网域名当前不可用；主审判定按“原厂完整公开说明书”口径接受并如实标注来源）。只收 QLD 型电动螺杆启闭机单结构，明确不含闸门门体、门框、导轨、止水/楔块、预埋件、卷扬或液压站，不并入管道阀门、卷扬式/液压式启闭机、拍门及其他厂家/同厂其他系列；双吊点仅一句“所配电动装置与单吊点一致”，未给型号/吊距/同步参数，不单列。型号仅示例 QLD-50（50 kN），表一/二/四在网页预览中 OCR 串列，不逐档引用吨位/行程/功率/尺寸；具体型号、功率、行程按铭牌/合同/随机资料。第 7.0 节表三 4 个物理行 / 4 类故障 / 10 条原因（7.0-r1–7.0-r10：行程控制 2、转矩控制 3、电机烧毁 2、位置指示 3）建 4 条条目 / 10 条原因；r4/r5 共享排除项“2.更换弹簧或微动开关”照录不拆造；转矩控制机构出厂已调好通常无需调整；调整行程控制必须断电，手动指针不得越过危险标志“！”，全开停止后不得强起动，电动工作时不得拨动手/电动转柄。10 条原因经 C 岗多轮检索均无合格公开案例（B1–B17 仅边界，不挂载），不计型号级覆盖。
+            entries:
+              - penstock-weilian-qld-travel-control-failure
+              - penstock-weilian-qld-torque-control-failure
+              - penstock-weilian-qld-motor-burnout
+              - penstock-weilian-qld-position-indicator-failure

@@ -1,0 +1,83 @@
+id: penstock-weilian-qld-position-indicator-failure
+equipment: 江苏蔚联 QLD 型电动螺杆启闭机（仅启闭机，不含闸门门体）
+applies_to:
+  brand: 江苏蔚联（江苏蔚联机械股份有限公司）
+  series: QLD 型电动螺杆启闭机
+  models:
+  - QLD-50（手册示例；具体型号/启闭吨位/行程/功率按铭牌与合同，不逐档列型号）
+title: QLD 电动螺杆启闭机位置指示机构失灵
+phenomenon:
+- QLD 位置指示机构失灵
+- 蔚联 QLD 位置指示失灵
+- QLD 启闭机开度指示不准
+- QLD 启闭机指针不动
+- QLD-50 位置指示机构失灵
+triage:
+- id: q1
+  ask: 停机断电后检查位置指示机构，线绕电位器是否损坏？
+  why: 手册表三“位置指示机构失灵”首先列线绕电位器损坏。
+  options:
+  - key: a
+    text: 是，线绕电位器损坏
+    conclude:
+    - c1
+  - key: b
+    text: 否：电位器未见损坏，继续查指针盘
+    then: q2
+- id: q2
+  ask: 检查位置指示机构指针盘是否松动？
+  why: 手册第二条原因为指针盘松动。
+  options:
+  - key: a
+    text: 是，指针盘松动
+    conclude:
+    - c2
+  - key: b
+    text: 否：指针盘未见松动，继续查导线
+    then: q3
+- id: q3
+  ask: 检查位置指示回路线路/导线是否接触不良？
+  why: 手册第三条原因为导线接触不良。
+  options:
+  - key: a
+    text: 是，导线接触不良
+    conclude:
+    - c3
+  - key: b
+    text: 否：三项均未见异常
+    other: 手册表三所列位置指示机构三条原因（线绕电位器损坏、指针盘松动、导线接触不良）均未发现；手动操作和调整时指针必须在“开－关”马蹄形刻度内，严禁越过危险标志“！”，否则可能损坏电位器；请联系厂家处理。
+causes:
+- id: c1
+  cause: 线绕电位器损坏
+  prior: high
+  confirm: 断电检查位置指示机构线绕电位器是否损坏；手动操作和调整时指针不得越过危险标志“！”，否则电位器会损坏。
+  fix: 更换线绕电位器
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第8行（7.0-r8）
+    quote: 1.线绕电位器损坏
+- id: c2
+  cause: 指针盘松动
+  prior: medium
+  confirm: 断电检查位置指示机构指针盘是否松动；全关时指针调至 0％，全开时停在 100％。
+  fix: 固定指针盘
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第9行（7.0-r9）
+    quote: 2.指针盘松动
+- id: c3
+  cause: 导线接触不良
+  prior: medium
+  confirm: 断电检查位置指示机构导线及接线点是否接触不良。
+  fix: 接好导线
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第10行（7.0-r10）
+    quote: 3.导线接触不良
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 作为项目通用检修安全门引用：启闭机/闸门检修前必须切断电源、可靠锁定闸门并设专人监护；进入渠道、闸井等有限空间前按规程通风并办理许可，禁止在闸门运动范围内站人或伸手。本手册只覆盖启闭机，不含闸门门体/门框/导轨/止水/楔块。

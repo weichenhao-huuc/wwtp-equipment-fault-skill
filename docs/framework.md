@@ -35,7 +35,7 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
    - line 是 active → 列出型号和条目数，提示核对铭牌后进 lookup；
    - line 是 planned（如 Flygt N 其他型号）→ 明说“目录已建、条目未收录，不要套别的品牌”。
 2. **命中子类别称**（潜污泵、齿耙、罗茨风机、刮泥机…）→ 定位到子类，给出 traits 让现场确认；
-   - planned 子类（离心鼓风机、吸泥机、搅拌机等）→ 明说未收录；刮泥机仅收唐山天兴 CG7D-6000 一个系列。
+   - planned 子类（吸泥机、搅拌机、表曝机等）→ 明说未收录；刮泥机仅收唐山天兴 CG7D-6000 一个系列。
 3. **只命中大类泛称**（“泵”“阀门”“风机”）→ 停在大类，列出该大类下的子类、常见位置、外观特征，让用户再选一次。
 4. **什么都没命中** → 明确说“没认出设备，不要猜”，列出 8 个大类和各自常见位置，只问两个问题：**装在厂里哪个位置？长什么样、干什么用？**
 5. **同时命中多个系列**（如“Sulzer 和 DESMI 哪个好”）→ 返回候选列表让用户选，不自动挑一个。
@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（298 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德 BK、BKW/锦工/丰源/连成/Wilo/EBARA/龙粤带式压滤机/江苏如克转鼓格栅/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机 系列） |
+| `tests/identify.jsonl` | 设备定位测试（304 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德 BK、BKW/锦工/丰源/连成/Wilo/EBARA/龙粤带式压滤机/江苏如克转鼓格栅/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/江苏蔚联 QLD 启闭机/智拓博 B 系列离心鼓风机 系列） |
 | `tests/cases.jsonl` | 检索分类测试（427 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/EBARA DL W/C/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/Wilo-Rexa PRO-S03/Wilo-Rexa MINI3-S/连成 WQX/兰江格栅/江苏如克转鼓格栅/华东风机 HDSR/百事德 BK/百事德 BKW/锦工 JGR/丰源 FSR/龙粤带式压滤机/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机 正例、6 条歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（1809 条，覆盖全部 284 条故障条目；本轮新增唐山天兴刮泥机 9 条，覆盖 3 条条目 / 3 条原因 conclude 与各分支 other；前一轮为智楷卧螺离心机 159 条） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（1949 条，覆盖全部 336 条故障条目；本轮新增江苏蔚联 QLD 启闭机 14 条、智拓博 B 系列离心鼓风机 58 条，覆盖新增 33 条条目 / 39 条原因 conclude 与各分支 other） |
 
-`python scripts/eval.py` 现在跑五块：检索分类 427 + 设备定位 298 + 追问树 1809 + 未知型号推断 28 + 未知型号诊断路径 77 = 2639 项。
+`python scripts/eval.py` 现在跑五块：检索分类 479 + 设备定位 304 + 追问树 1949 + 未知型号推断 28 + 未知型号诊断路径 77 = 2837 项。
 
 ## 以后怎么加新设备/新案例
 
@@ -95,6 +95,6 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 ## 有意的取舍
 
 - **纯关键词、零模型**：resolve/lookup 都是 Python 规则，不需要密钥，宿主 Agent 只做“把结果转成自然语言”；误判时宁可回 unknown / ambiguous 让人补信息，不硬猜。
-- **planned 不占位条目**：其他品牌泵、离心鼓风机、吸泥机、搅拌机等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格兰富 SL1/SLV、格兰富 SE / SL 9–30 kW、KSB Amarex N、KSB Amarex KRT、KSB Amarex N S 32-160、Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531、ABS XFP PE1–PE3、EBARA DKEU / DKEXU、EBARA DL W/C、Wilo-Rexa MINI3-S（切割型）、南方泵业 WQ / WQF / WQ(JY) / WQ-QG、上海连成 WQ(II)、Wilo-Rexa PRO-S04（切割型）、Wilo-Rexa PRO-S03（切割型）、Flygt 3153、格栅 `bar-screen`、转鼓格栅 `drum-screen`（ruke-drum-screen）、华东风机 HDSR、百事德 BK、百事德 BKW、章丘锦工 JGR、丰源 FSR、广州龙粤环保带式压滤机（`longyue-belt-filter`）、佛山金凯地厢式/板框式压滤机（`plate-filter-jinkaidi`）、成都智楷分离卧螺离心机（`decanter-zhikai`）、唐山天兴 CG7D-6000 中心传动刮泥机（`tianxing-cg7d`）已按这个流程从 planned 转为 active；Flygt N 其他未单列型号目前仍是 planned）。
+- **planned 不占位条目**：其他品牌泵、离心鼓风机、吸泥机、搅拌机等在目录里先建好“有这号设备 + 特征”，但不写假条目；等手册/案例到位再转 active（DESMI XP、连成 WQX、格兰富 SL1/SLV、格兰富 SE / SL 9–30 kW、KSB Amarex N、KSB Amarex KRT、KSB Amarex N S 32-160、Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531、ABS XFP PE1–PE3、EBARA DKEU / DKEXU、EBARA DL W/C、Wilo-Rexa MINI3-S（切割型）、南方泵业 WQ / WQF / WQ(JY) / WQ-QG、上海连成 WQ(II)、Wilo-Rexa PRO-S04（切割型）、Wilo-Rexa PRO-S03（切割型）、Flygt 3153、格栅 `bar-screen`、转鼓格栅 `drum-screen`（ruke-drum-screen）、华东风机 HDSR、百事德 BK、百事德 BKW、章丘锦工 JGR、丰源 FSR、广州龙粤环保带式压滤机（`longyue-belt-filter`）、佛山金凯地厢式/板框式压滤机（`plate-filter-jinkaidi`）、成都智楷分离卧螺离心机（`decanter-zhikai`）、唐山天兴 CG7D-6000 中心传动刮泥机（`tianxing-cg7d`）、阀门 HD741H（`valve-hugong-hd741h`）、螺旋输送机 WLS（`screw-conveyor-duan-wls`）、闸门启闭机 QLD（`penstock-weilian-qld`）、离心鼓风机智拓博 B 系列（`centrifugal-blower-zturbo-b`）已按这个流程从 planned 转为 active；Flygt N 其他未单列型号目前仍是 planned）。
 - **目录别称唯一**：同一个别称不能挂在两个子类下（validate 会报），避免定位时互相抢；真要兼容多叫法就都写进同一个子类的 aka。
 - **目录不是知识**：traits 只用于“认设备”，排故原因/处置/阈值一律只能来自对应 line 的手册摘录或案例。`resolve` 的输出不构成排故结论。

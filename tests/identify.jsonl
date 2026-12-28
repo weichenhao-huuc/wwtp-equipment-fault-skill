@@ -298,3 +298,7 @@
 {"id": "i298", "text": "中心传动刮泥机", "expect": "type:scraper"}
 {"id": "i299", "text": "上海沪工 HD741H 液动止回蝶阀", "expect": "line:valve-hugong-hd741h"}
 {"id": "i300", "text": "杜安环保 WLS300-N 无轴螺旋输送机", "expect": "line:screw-conveyor-duan-wls"}
+{"id": "i301", "text": "江苏蔚联 QLD-50 电动螺杆启闭机", "expect": "line:penstock-weilian-qld"}
+{"id": "i302", "text": "智拓博 B 系列气悬浮离心鼓风机", "expect": "line:centrifugal-blower-zturbo-b"}
+{"id": "i303", "text": "电动螺杆启闭机", "expect": "type:penstock"}
+{"id": "i304", "text": "离心鼓风机", "expect": "type:centrifugal-blower"}

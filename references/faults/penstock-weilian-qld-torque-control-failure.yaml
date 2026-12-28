@@ -1,0 +1,83 @@
+id: penstock-weilian-qld-torque-control-failure
+equipment: 江苏蔚联 QLD 型电动螺杆启闭机（仅启闭机，不含闸门门体）
+applies_to:
+  brand: 江苏蔚联（江苏蔚联机械股份有限公司）
+  series: QLD 型电动螺杆启闭机
+  models:
+  - QLD-50（手册示例；具体型号/启闭吨位/行程/功率按铭牌与合同，不逐档列型号）
+title: QLD 电动螺杆启闭机转矩控制机构失灵
+phenomenon:
+- QLD 转矩控制机构失灵
+- 蔚联 QLD 转矩控制失灵
+- QLD 启闭机过力矩不动作
+- QLD 启闭机转矩保护失灵
+- QLD-50 转矩控制机构失灵
+triage:
+- id: q1
+  ask: 停机断电后检查转矩控制机构，紧固件是否松动？
+  why: 手册表三第二组首先列紧固件松动，先做不拆件的紧固检查。
+  options:
+  - key: a
+    text: 是，紧固件松动
+    conclude:
+    - c1
+  - key: b
+    text: 否：紧固件未见松动，继续查弹簧
+    then: q2
+- id: q2
+  ask: 检查转矩控制机构弹簧是否失效或损坏？
+  why: 手册第二条原因为弹簧失效或损坏。
+  options:
+  - key: a
+    text: 是，弹簧失效或损坏
+    conclude:
+    - c2
+  - key: b
+    text: 否：弹簧未见异常，继续查微动开关
+    then: q3
+- id: q3
+  ask: 检查转矩控制机构微动开关是否损坏？
+  why: 手册第三条原因为微动开关损坏；原表排除列第 2 项同时对应弹簧和微动开关。
+  options:
+  - key: a
+    text: 是，微动开关损坏
+    conclude:
+    - c3
+  - key: b
+    text: 否：三项均未见异常
+    other: 手册表三所列转矩控制机构三条原因（紧固件松动、弹簧失效或损坏、微动开关损坏）均未发现；手册注明转矩控制机构出厂已调好、通常无需调整，请联系厂家处理。
+causes:
+- id: c1
+  cause: 紧固件松动
+  prior: high
+  confirm: 停机断电后检查转矩控制机构紧固件是否松动。
+  fix: 加固紧固件
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第3行（7.0-r3）
+    quote: 1.紧固件松动
+- id: c2
+  cause: 弹簧失效或损坏
+  prior: medium
+  confirm: 断电检查转矩控制机构弹簧是否失效或损坏。
+  fix: 更换弹簧或微动开关
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第4行（7.0-r4）
+    quote: 2.弹簧失效或损坏
+- id: c3
+  cause: 微动开关损坏
+  prior: medium
+  confirm: 断电检查转矩控制机构微动开关是否损坏；原表排除列第 2 项“更换弹簧或微动开关”同时对应原因 2、3。
+  fix: 更换弹簧或微动开关
+  sources:
+  - type: manual
+    doc: penstock-weilian-qld
+    section: 7.0 性能检查和维修保养（4）故障及排除方法 表三 第5行（7.0-r5）
+    quote: 3.微动开关损坏
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 作为项目通用检修安全门引用：启闭机/闸门检修前必须切断电源、可靠锁定闸门并设专人监护；进入渠道、闸井等有限空间前按规程通风并办理许可，禁止在闸门运动范围内站人或伸手。本手册只覆盖启闭机，不含闸门门体/门框/导轨/止水/楔块。

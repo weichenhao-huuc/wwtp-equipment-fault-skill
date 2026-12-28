@@ -1877,3 +1877,75 @@
 {"id":"t1875","fault":"valve-hugong-hd741h-stem-leak","answers":{"q1":"yes"},"expect":"conclude:c1"}
 {"id":"t1876","fault":"valve-hugong-hd741h-stem-leak","answers":{"q1":"no","q2":"yes"},"expect":"conclude:c2"}
 {"id":"t1877","fault":"valve-hugong-hd741h-stem-leak","answers":{"q1":"no","q2":"no"},"expect":"other"}
+{"id": "t1878", "fault": "penstock-weilian-qld-travel-control-failure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1879", "fault": "penstock-weilian-qld-travel-control-failure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1880", "fault": "penstock-weilian-qld-travel-control-failure", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1881", "fault": "penstock-weilian-qld-torque-control-failure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1882", "fault": "penstock-weilian-qld-torque-control-failure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1883", "fault": "penstock-weilian-qld-torque-control-failure", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1884", "fault": "penstock-weilian-qld-torque-control-failure", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1885", "fault": "penstock-weilian-qld-motor-burnout", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1886", "fault": "penstock-weilian-qld-motor-burnout", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1887", "fault": "penstock-weilian-qld-motor-burnout", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1888", "fault": "penstock-weilian-qld-position-indicator-failure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1889", "fault": "penstock-weilian-qld-position-indicator-failure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1890", "fault": "penstock-weilian-qld-position-indicator-failure", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1891", "fault": "penstock-weilian-qld-position-indicator-failure", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1892", "fault": "centrifugal-blower-zturbo-b-vibration-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1893", "fault": "centrifugal-blower-zturbo-b-vibration-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1894", "fault": "centrifugal-blower-zturbo-b-discharge-pressure-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1895", "fault": "centrifugal-blower-zturbo-b-discharge-pressure-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1896", "fault": "centrifugal-blower-zturbo-b-inlet-pressure-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1897", "fault": "centrifugal-blower-zturbo-b-inlet-pressure-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1898", "fault": "centrifugal-blower-zturbo-b-filter-pressure-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1899", "fault": "centrifugal-blower-zturbo-b-filter-pressure-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1900", "fault": "centrifugal-blower-zturbo-b-absolute-pressure-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1901", "fault": "centrifugal-blower-zturbo-b-absolute-pressure-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1902", "fault": "centrifugal-blower-zturbo-b-stator-temp-sensor-1-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1903", "fault": "centrifugal-blower-zturbo-b-stator-temp-sensor-1-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1904", "fault": "centrifugal-blower-zturbo-b-discharge-temp-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1905", "fault": "centrifugal-blower-zturbo-b-discharge-temp-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1906", "fault": "centrifugal-blower-zturbo-b-inlet-temp-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1907", "fault": "centrifugal-blower-zturbo-b-inlet-temp-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1908", "fault": "centrifugal-blower-zturbo-b-control-cabinet-temp-sensor-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1909", "fault": "centrifugal-blower-zturbo-b-control-cabinet-temp-sensor-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1910", "fault": "centrifugal-blower-zturbo-b-vfd-comm-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1911", "fault": "centrifugal-blower-zturbo-b-vfd-comm-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1912", "fault": "centrifugal-blower-zturbo-b-stator-temp-sensor-2-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1913", "fault": "centrifugal-blower-zturbo-b-stator-temp-sensor-2-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1914", "fault": "centrifugal-blower-zturbo-b-reset-emergency-stop", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1915", "fault": "centrifugal-blower-zturbo-b-reset-emergency-stop", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1916", "fault": "centrifugal-blower-zturbo-b-discharge-pressure-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1917", "fault": "centrifugal-blower-zturbo-b-discharge-pressure-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1918", "fault": "centrifugal-blower-zturbo-b-replace-filter", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1919", "fault": "centrifugal-blower-zturbo-b-replace-filter", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1920", "fault": "centrifugal-blower-zturbo-b-motor-temp-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1921", "fault": "centrifugal-blower-zturbo-b-motor-temp-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1922", "fault": "centrifugal-blower-zturbo-b-inlet-temp-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1923", "fault": "centrifugal-blower-zturbo-b-inlet-temp-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1924", "fault": "centrifugal-blower-zturbo-b-discharge-temp-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1925", "fault": "centrifugal-blower-zturbo-b-discharge-temp-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1926", "fault": "centrifugal-blower-zturbo-b-vibration-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1927", "fault": "centrifugal-blower-zturbo-b-vibration-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1928", "fault": "centrifugal-blower-zturbo-b-surge-boundary", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1929", "fault": "centrifugal-blower-zturbo-b-surge-boundary", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1930", "fault": "centrifugal-blower-zturbo-b-vfd-current-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1931", "fault": "centrifugal-blower-zturbo-b-vfd-current-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1932", "fault": "centrifugal-blower-zturbo-b-vfd-temp-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1933", "fault": "centrifugal-blower-zturbo-b-vfd-temp-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1934", "fault": "centrifugal-blower-zturbo-b-control-cabinet-temp-overlimit", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1935", "fault": "centrifugal-blower-zturbo-b-control-cabinet-temp-overlimit", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1936", "fault": "centrifugal-blower-zturbo-b-start-timeout", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1937", "fault": "centrifugal-blower-zturbo-b-start-timeout", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1938", "fault": "centrifugal-blower-zturbo-b-start-speed-too-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1939", "fault": "centrifugal-blower-zturbo-b-start-speed-too-low", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1940", "fault": "centrifugal-blower-zturbo-b-discharge-pressure-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1941", "fault": "centrifugal-blower-zturbo-b-discharge-pressure-low", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1942", "fault": "centrifugal-blower-zturbo-b-vfd-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1943", "fault": "centrifugal-blower-zturbo-b-vfd-alarm", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1944", "fault": "centrifugal-blower-zturbo-b-speed-abnormal", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1945", "fault": "centrifugal-blower-zturbo-b-speed-abnormal", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1946", "fault": "centrifugal-blower-zturbo-b-replace-filter-immediately", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1947", "fault": "centrifugal-blower-zturbo-b-replace-filter-immediately", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1948", "fault": "centrifugal-blower-zturbo-b-check-valve-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1949", "fault": "centrifugal-blower-zturbo-b-check-valve-fault", "answers": {"q1": "b"}, "expect": "other"}

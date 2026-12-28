@@ -2,7 +2,7 @@ schema_version: 1
 id: penstock
 name: 闸门与启闭机
 category: valve-gate
-catalog_status: planned
+catalog_status: active
 safety:
   - 闸门可能带水压、门下可能有人或杂物，严禁站在门体下方或把身体伸入门槽；检修前必须把闸门可靠锁定/支护、断电挂牌。
   - 液压/卷扬启闭机有储能和制动装置，检修先断电、切断液压源并泄压到零，确认制动可靠后再作业。

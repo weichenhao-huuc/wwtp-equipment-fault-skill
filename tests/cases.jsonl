@@ -444,3 +444,36 @@
 {"id": "c444", "kind": "diagnose", "text": "杜安 WLS 衬套松开", "expect": "screw-conveyor-duan-wls-bushing-loose"}
 {"id": "c445", "kind": "diagnose", "text": "杜安 WLS 衬套磨损", "expect": "screw-conveyor-duan-wls-bushing-wear"}
 {"id": "c446", "kind": "diagnose", "text": "杜安 WLS 不出料或出料过少", "expect": "screw-conveyor-duan-wls-low-output"}
+{"id": "c447", "kind": "diagnose", "text": "蔚联 QLD 行程控制机构失灵", "expect": "penstock-weilian-qld-travel-control-failure"}
+{"id": "c448", "kind": "diagnose", "text": "蔚联 QLD 转矩控制机构失灵", "expect": "penstock-weilian-qld-torque-control-failure"}
+{"id": "c449", "kind": "diagnose", "text": "蔚联 QLD 电机烧毁", "expect": "penstock-weilian-qld-motor-burnout"}
+{"id": "c450", "kind": "diagnose", "text": "蔚联 QLD 位置指示机构失灵", "expect": "penstock-weilian-qld-position-indicator-failure"}
+{"id": "c451", "kind": "diagnose", "text": "智拓博 B 系列 振动传感器故障", "expect": "centrifugal-blower-zturbo-b-vibration-sensor-fault"}
+{"id": "c452", "kind": "diagnose", "text": "智拓博 B 系列 排气压力传感器故障", "expect": "centrifugal-blower-zturbo-b-discharge-pressure-sensor-fault"}
+{"id": "c453", "kind": "diagnose", "text": "智拓博 B 系列 入口压力传感器故障", "expect": "centrifugal-blower-zturbo-b-inlet-pressure-sensor-fault"}
+{"id": "c454", "kind": "diagnose", "text": "智拓博 B 系列 过滤器压力传感器故障", "expect": "centrifugal-blower-zturbo-b-filter-pressure-sensor-fault"}
+{"id": "c455", "kind": "diagnose", "text": "智拓博 B 系列 绝对压力传感器故障", "expect": "centrifugal-blower-zturbo-b-absolute-pressure-sensor-fault"}
+{"id": "c456", "kind": "diagnose", "text": "智拓博 B 系列 定子温度传感器 1 故障", "expect": "centrifugal-blower-zturbo-b-stator-temp-sensor-1-fault"}
+{"id": "c457", "kind": "diagnose", "text": "智拓博 B 系列 排气温度传感器故障", "expect": "centrifugal-blower-zturbo-b-discharge-temp-sensor-fault"}
+{"id": "c458", "kind": "diagnose", "text": "智拓博 B 系列 入口温度传感器故障", "expect": "centrifugal-blower-zturbo-b-inlet-temp-sensor-fault"}
+{"id": "c459", "kind": "diagnose", "text": "智拓博 B 系列 控制柜温度传感器故障", "expect": "centrifugal-blower-zturbo-b-control-cabinet-temp-sensor-fault"}
+{"id": "c460", "kind": "diagnose", "text": "智拓博 B 系列 变频器通讯故障", "expect": "centrifugal-blower-zturbo-b-vfd-comm-fault"}
+{"id": "c461", "kind": "diagnose", "text": "智拓博 B 系列 定子温度传感器 2 故障", "expect": "centrifugal-blower-zturbo-b-stator-temp-sensor-2-fault"}
+{"id": "c462", "kind": "diagnose", "text": "智拓博 B 系列 请复位急停按钮", "expect": "centrifugal-blower-zturbo-b-reset-emergency-stop"}
+{"id": "c463", "kind": "diagnose", "text": "智拓博 B 系列 排气压力超限", "expect": "centrifugal-blower-zturbo-b-discharge-pressure-overlimit"}
+{"id": "c464", "kind": "diagnose", "text": "智拓博 B 系列 请更换过滤器", "expect": "centrifugal-blower-zturbo-b-replace-filter"}
+{"id": "c465", "kind": "diagnose", "text": "智拓博 B 系列 电机温度超限", "expect": "centrifugal-blower-zturbo-b-motor-temp-overlimit"}
+{"id": "c466", "kind": "diagnose", "text": "智拓博 B 系列 入口温度超限", "expect": "centrifugal-blower-zturbo-b-inlet-temp-overlimit"}
+{"id": "c467", "kind": "diagnose", "text": "智拓博 B 系列 排气温度超限", "expect": "centrifugal-blower-zturbo-b-discharge-temp-overlimit"}
+{"id": "c468", "kind": "diagnose", "text": "智拓博 B 系列 振动超限", "expect": "centrifugal-blower-zturbo-b-vibration-overlimit"}
+{"id": "c469", "kind": "diagnose", "text": "智拓博 B 系列 到达喘振边界", "expect": "centrifugal-blower-zturbo-b-surge-boundary"}
+{"id": "c470", "kind": "diagnose", "text": "智拓博 B 系列 变频器电流超限", "expect": "centrifugal-blower-zturbo-b-vfd-current-overlimit"}
+{"id": "c471", "kind": "diagnose", "text": "智拓博 B 系列 变频器温度超限", "expect": "centrifugal-blower-zturbo-b-vfd-temp-overlimit"}
+{"id": "c472", "kind": "diagnose", "text": "智拓博 B 系列 控制柜温度超限", "expect": "centrifugal-blower-zturbo-b-control-cabinet-temp-overlimit"}
+{"id": "c473", "kind": "diagnose", "text": "智拓博 B 系列 启动超时故障", "expect": "centrifugal-blower-zturbo-b-start-timeout"}
+{"id": "c474", "kind": "diagnose", "text": "智拓博 B 系列 启动转速过低", "expect": "centrifugal-blower-zturbo-b-start-speed-too-low"}
+{"id": "c475", "kind": "diagnose", "text": "智拓博 B 系列 排气压力过低", "expect": "centrifugal-blower-zturbo-b-discharge-pressure-low"}
+{"id": "c476", "kind": "diagnose", "text": "智拓博 B 系列 变频器报警", "expect": "centrifugal-blower-zturbo-b-vfd-alarm"}
+{"id": "c477", "kind": "diagnose", "text": "智拓博 B 系列 转速异常", "expect": "centrifugal-blower-zturbo-b-speed-abnormal"}
+{"id": "c478", "kind": "diagnose", "text": "智拓博 B 系列 请立即更换过滤器", "expect": "centrifugal-blower-zturbo-b-replace-filter-immediately"}
+{"id": "c479", "kind": "diagnose", "text": "智拓博 B 系列 止回阀故障", "expect": "centrifugal-blower-zturbo-b-check-valve-fault"}
