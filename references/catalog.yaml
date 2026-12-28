@@ -1014,11 +1014,26 @@ categories:
               - screw-conveyor-duan-wls-low-output
       - id: belt-conveyor
         name: 皮带输送机
-        status: planned
-        aka: [皮带输送机, 皮带机, 输送带]
+        status: active
+        aka: [皮带输送机, 皮带机, 输送带, 胶带输送机]
         typical_locations: [泥饼堆棚, 栅渣外运]
         traits: [有环形皮带、滚筒和托辊, 表面输送泥饼或栅渣]
         excludes: [螺旋输送机]
+        note: 当前只收江苏如克环保设备有限公司（如克）官网《皮带输送机安装 使用 维护说明书》所列 PD 型皮带输送机 PD-500 单型号（belt-conveyor-ruke），仅固定式通用带式（胶带）输送机本体；移动式/挡边式/大倾角/可逆式、杜安或其他厂家 PD 系列（含 PD-400/650/800/1000）、螺旋输送机、带式压滤机滤带、刮板/链斗/斗提/辊道/振动输送机、独立电机/减速机/控制柜均未收录，不套用。
+        lines:
+          - id: belt-conveyor-ruke
+            brand: 江苏如克环保设备有限公司（如克）
+            series: PD 型皮带输送机
+            models: [PD-500]
+            status: active
+            manual: belt-conveyor-ruke
+            aliases: [如克皮带输送机, 如克皮带机, 如克 PD, 如克 PD-500, 如克 PD 型皮带输送机, PD 型皮带输送机, PD-500, PD500, PD-500 型皮带输送机, PD-500 型胶带输送机, 固定式带式输送机, 固定式胶带输送机, belt-conveyor-ruke]
+            note: "主源为江苏如克环保设备有限公司官网技术文章网页版《皮带输送机安装 使用 维护说明书》（http://www.rkqsjbj.com/Article-3436358.html，页面标注更新时间 2023-08-07，无版本号/页码/文档号，非 PDF/非第三方文档站）；正文与杜安环保官方账号 PD 说明书高度同文，不能证明如克原创或 PD-500 为其独有型号，按“厂家官网发布版”登记，不称版本化原厂手册。主审裁定：接受该完整网页版说明书与“四.6 调试”4 组故障自然段（非表格）作为 belt-conveyor 首条 active 主源；只收 PD-500 单型号，不并入 PD-400/650/800/1000 或杜安/其他厂家 PD 系列，不含独立控制柜/电机/减速机/除铁器/称重给料机，不并入螺旋输送机/带式压滤机滤带/刮板/斗提/辊道。原文 4 组故障分别有 5/5/4/7 项子原因，共 21 项，cause_key 4.6-r1–4.6-r4；主审按组拆为 4 条条目 / 21 条原因（4.6-r1 跑偏、4.6-r2 打滑、4.6-r3 纵向撕裂、4.6-r4 断带），组级处置不强行与每条子原因一一对应，原文矛盾处（如“张力不足”与“减小张力”并列）已在条目保留提示。正文煤矿场景套话（煤/矸石/浮煤/巷道/矿总工程师/给煤机/机巷/防爆/阻燃带/消防管路每 50m）已从安全门剔除，只保留通用机械安全要求；LOTO、胶带完全停稳确认、禁止伸手清理夹点、临水/有限空间等为项目补充安全门，已在条目 safety note 标明。手册未给带宽/机长/带速/输送量/功率/电压/频率/胶带材质/托辊直径/防护等级/绝缘等级/润滑油牌号/保护整定值，均按铭牌/随机文件，不推算；产品页 IP55/丁腈橡胶/槽形/硫化接法/挡渣板等参数未并入手册摘录；安装试车数值（-15～40℃、0.5～2.5 t/m³、S=500mm、机架误差 1mm/m 且全长≤35mm、空载≥1h、满负荷 4h）只作安装/试车要求，不作运行阈值。unknown-tree belt-conveyor 未改，树覆盖的类型级初筛保留；树中 o_no_run/o_trip/o_jam/o_noise/o_oil_leak/o_mount_loose 等本手册未列，不建条目；树将断带并入 o_belt_torn 的缺口仅记录。C 岗 3 篇跨行业、无型号弱旁证按主审裁定分别挂入具体原因：4.6-r2 打滑→超载运行 c4 挂 huaneng-jingyuan-coal-conveyor-slip-2021，4.6-r3 纵向撕裂→大块物料或铁器卡住胶带 c2 挂 xingye-hailuo-1004-belt-tear-2010，4.6-r4 断带→接头严重变形或损坏 c5 挂 wanli-no1-mine-conveyor-belt-break-2011（仅支持接头起包/损坏，不支持金属卡子损坏）；4.6-r1 跑偏零案例；全系列 4 条条目 / 21 条原因中 3 条原因有案例、3 次引用、18 条零原因、1 条整条零案例（deviation），均不套数值、不计型号级覆盖，无同品牌/同系列/同型号公开案例。"
+            entries:
+              - belt-conveyor-ruke-deviation
+              - belt-conveyor-ruke-slip
+              - belt-conveyor-ruke-belt-tear
+              - belt-conveyor-ruke-belt-break
 
   - id: valve-gate
     name: 阀门与闸门

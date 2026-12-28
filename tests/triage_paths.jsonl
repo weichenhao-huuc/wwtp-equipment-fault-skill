@@ -1986,3 +1986,28 @@
 {"id": "t1986", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t1987", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t1988", "fault": "surface-aerator-gsd-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t1989", "fault": "belt-conveyor-ruke-deviation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1990", "fault": "belt-conveyor-ruke-deviation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1991", "fault": "belt-conveyor-ruke-deviation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1992", "fault": "belt-conveyor-ruke-deviation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1993", "fault": "belt-conveyor-ruke-deviation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t1994", "fault": "belt-conveyor-ruke-deviation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t1995", "fault": "belt-conveyor-ruke-slip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1996", "fault": "belt-conveyor-ruke-slip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1997", "fault": "belt-conveyor-ruke-slip", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1998", "fault": "belt-conveyor-ruke-slip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t1999", "fault": "belt-conveyor-ruke-slip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2000", "fault": "belt-conveyor-ruke-slip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2001", "fault": "belt-conveyor-ruke-belt-tear", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2002", "fault": "belt-conveyor-ruke-belt-tear", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2003", "fault": "belt-conveyor-ruke-belt-tear", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2004", "fault": "belt-conveyor-ruke-belt-tear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2005", "fault": "belt-conveyor-ruke-belt-tear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2006", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2007", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2008", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2009", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2010", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2011", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2012", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2013", "fault": "belt-conveyor-ruke-belt-break", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}

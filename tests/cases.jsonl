@@ -487,3 +487,7 @@
 {"id": "c487", "kind": "diagnose", "text": "川源 SAR 表面曝气机不能启动", "expect": "surface-aerator-gsd-no-start"}
 {"id": "c488", "kind": "diagnose", "text": "川源 SAR 表面曝气机过电流", "expect": "surface-aerator-gsd-overcurrent"}
 {"id": "c489", "kind": "diagnose", "text": "川源 SAR 表面曝气机振动噪音", "expect": "surface-aerator-gsd-vibration-noise"}
+{"id": "c490", "kind": "diagnose", "text": "如克 PD-500 皮带输送机胶带跑偏", "expect": "belt-conveyor-ruke-deviation"}
+{"id": "c491", "kind": "diagnose", "text": "如克 PD-500 皮带输送机胶带打滑", "expect": "belt-conveyor-ruke-slip"}
+{"id": "c492", "kind": "diagnose", "text": "如克 PD-500 皮带输送机胶带纵向撕裂", "expect": "belt-conveyor-ruke-belt-tear"}
+{"id": "c493", "kind": "diagnose", "text": "如克 PD-500 皮带输送机断带", "expect": "belt-conveyor-ruke-belt-break"}

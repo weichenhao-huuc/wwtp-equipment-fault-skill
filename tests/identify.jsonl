@@ -310,3 +310,6 @@
 {"id": "i310", "text": "川源表曝机", "expect": "line:surface-aerator-gsd"}
 {"id": "i311", "text": "GSD SAR 表面曝气机", "expect": "line:surface-aerator-gsd"}
 {"id": "i312", "text": "表面曝气机", "expect": "type:surface-aerator"}
+{"id": "i313", "text": "如克 PD-500 皮带输送机", "expect": "line:belt-conveyor-ruke"}
+{"id": "i314", "text": "如克 PD 型皮带输送机", "expect": "line:belt-conveyor-ruke"}
+{"id": "i315", "text": "皮带输送机", "expect": "type:belt-conveyor"}
