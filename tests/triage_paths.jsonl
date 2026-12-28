@@ -1958,3 +1958,14 @@
 {"id": "t1958", "fault": "cooling-tower-sprintf-ct-abnormal-noise", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
 {"id": "t1959", "fault": "cooling-tower-sprintf-ct-cooling-capacity-water-abnormal", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t1960", "fault": "cooling-tower-sprintf-ct-cooling-capacity-water-abnormal", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1961", "fault": "suction-dredger-zcx-drive-no-power", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1962", "fault": "suction-dredger-zcx-drive-no-power", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1963", "fault": "suction-dredger-zcx-drive-no-power", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t1964", "fault": "suction-dredger-zcx-drive-no-power", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t1965", "fault": "suction-dredger-zcx-skimming-abnormal", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1966", "fault": "suction-dredger-zcx-skimming-abnormal", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t1967", "fault": "suction-dredger-zcx-bridge-tilt", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1968", "fault": "suction-dredger-zcx-bridge-tilt", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t1969", "fault": "suction-dredger-zcx-bridge-tilt", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t1970", "fault": "suction-dredger-zcx-suction-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t1971", "fault": "suction-dredger-zcx-suction-low", "answers": {"q1": "b"}, "expect": "other"}
