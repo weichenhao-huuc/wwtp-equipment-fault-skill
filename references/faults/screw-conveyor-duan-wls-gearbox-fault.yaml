@@ -1,0 +1,52 @@
+id: screw-conveyor-duan-wls-gearbox-fault
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机减速机故障
+phenomenon:
+- 减速机故障
+- 减速箱故障
+- 减速机异响
+triage:
+- id: q1
+  ask: 停机断电后盘车/拆检减速机，内部机件是否磨损或损坏？
+  why: 手册对减速机故障仅列内部机件磨损、损坏一项，需由专业人员修理。
+  options:
+  - key: 'yes'
+    text: 是，减速机内部机件磨损或损坏
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电后联系专业维修检查减速机润滑与轴承，禁止带载强行运转。
+causes:
+- id: c1
+  cause: 内部机件磨损、损坏
+  prior: medium
+  confirm: 停机断电后盘车检查减速机内部有无异响、卡滞；必要时由专业人员拆检内部机件磨损或损坏。
+  fix: 专业人员修理后装上
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第13行（5-r13）
+    quote: 内部机件磨损、损坏
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 减速机内部磨损或损坏时应停机断电检修，禁止带负荷运转；拆装由专业人员按说明书进行。

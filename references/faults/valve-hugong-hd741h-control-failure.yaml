@@ -1,0 +1,60 @@
+id: valve-hugong-hd741h-control-failure
+equipment: 上海沪工 HD741H 液动止回蝶阀
+applies_to:
+  brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+  series: HD741H 液动止回蝶阀
+  models:
+  - HD741H-10C
+title: HD741H 电控系统控制失灵
+phenomenon:
+- 控制失灵
+- 阀门控制失灵
+- 电控控制失灵
+triage:
+- id: q1
+  ask: 停机断电后检查，中间继电器/交流接触器触头、行程开关撞块及接线点是否因振动松动？
+  why: 手册首先列出振动导致触头及接线点松动的机械性原因。
+  options:
+  - key: 'yes'
+    text: 是，触头或接线点松动
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 断电验电后检查，电器元件是否动作异常或损坏？
+  why: 排除接线松动后，检查继电器、接触器、行程开关等元件本体。
+  options:
+  - key: 'yes'
+    text: 是，电器元件故障
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列控制失灵原因；请停机断电验电后联系厂家或专业电工检查，禁止带电拨动限位/撞块。
+causes:
+- id: c1
+  cause: 由于振动使触头及接线点松动
+  prior: high
+  confirm: 停机断电后检查中间继电器、交流接触器触头、行程开关撞块及其他触头及接线点是否松动。
+  fix: 检查中间继电器交流接触器的触头，行程开关撞块和其他触头及接线点
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、3 电气部分 表（1） 第1行（7.3-r1）
+    quote: 1、由于振动使触头及接线点松动
+- id: c2
+  cause: 电器元件出现故障
+  prior: medium
+  confirm: 断电验电后检查继电器、接触器、行程开关等电器元件是否动作异常或损坏。
+  fix: 检查电器元件及修理或更换
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、3 电气部分 表（1） 第2行（7.3-r2）
+    quote: 2、电器元件出现故障
+safety:
+- clause: 3.2.5
+  quote: 2 电机发生严重故障；
+  note: 控制失灵时应立即停机/停泵并断电检查电控元件，禁止带电拆端子或带压强行操作阀门。

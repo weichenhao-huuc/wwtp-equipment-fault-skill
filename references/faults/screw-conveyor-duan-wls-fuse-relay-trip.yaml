@@ -1,0 +1,94 @@
+id: screw-conveyor-duan-wls-fuse-relay-trip
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机保险丝熔断或热继电器跳开
+phenomenon:
+- 保险丝熔断或热继电器跳开
+- 保险丝熔断
+- 热继电器跳开
+triage:
+- id: q1
+  ask: 停机断电后检查，电气线路是否存在短路？
+  why: 线路短路会直接造成保险丝熔断或热继电器跳开。
+  options:
+  - key: 'yes'
+    text: 是，电气线路短路
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 断电检查电机绕组及接线，是否存在电机短路？
+  why: 排除线路问题后检查电机本体是否短路。
+  options:
+  - key: 'yes'
+    text: 是，电机短路
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 检查负载、螺旋体和减速箱，电机是否因过载导致保护动作？
+  why: 过载是保护反复跳开/熔断的常见原因，手册要求查清原因后减负荷运行。
+  options:
+  - key: 'yes'
+    text: 是，电机过载
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电挂牌后联系专业电工检查，禁止反复强制复位或更换更大保险丝。
+causes:
+- id: c1
+  cause: 电气线路短路
+  prior: high
+  confirm: 停机断电后检查控制回路和动力线路绝缘及接线有无短路点。
+  fix: 修复线路
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第5行（5-r5）
+    quote: 电气线路短路
+- id: c2
+  cause: 电机短路
+  prior: medium
+  confirm: 断电后检查电机绕组及接线，判断电机是否短路。
+  fix: 专业人员修复或更换
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第6行（5-r6）
+    quote: 电机短路
+- id: c3
+  cause: 电机过载
+  prior: high
+  confirm: 检查设备负载是否过大，螺旋体是否堵塞、减速箱是否异常。
+  fix: 查清原因后减少负荷运行
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第7行（5-r7）
+    quote: 电机过载
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 保险丝熔断或热继电器跳开时应停机断电检查短路与过载，不得反复强制复位或强行开机。

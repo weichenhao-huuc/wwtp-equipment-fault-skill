@@ -1,0 +1,73 @@
+id: screw-conveyor-duan-wls-bushing-loose
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机衬套松开
+phenomenon:
+- 衬套松开
+- 衬套松动
+- 衬套移位
+triage:
+- id: q1
+  ask: 停机断电后检查，衬套连接螺钉是否松动或脱落？
+  why: 连接螺钉松动或脱落是衬套松开的首要原因。
+  options:
+  - key: 'yes'
+    text: 是，连接螺钉松动或脱落
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 打开检查，料槽和螺旋体之间是否粘附、堆积物料？
+  why: 物料粘附堆积会顶挤衬套导致松开，手册要求采用正确的衬套。
+  options:
+  - key: 'yes'
+    text: 是，物料粘附、堆积在料槽和螺旋体之间
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电后联系专业维修检查衬套与螺旋体间隙，禁止带料强行运转。
+causes:
+- id: c1
+  cause: 连接螺钉松动或脱落
+  prior: high
+  confirm: 停机断电后检查衬套连接螺钉是否松动或脱落。
+  fix: 紧固或更换螺钉
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第21行（5-r21）
+    quote: 连接螺钉松动或脱落
+- id: c2
+  cause: 物料粘附、堆积在料槽和螺旋体之间
+  prior: medium
+  confirm: 打开检查料槽和螺旋体之间是否粘附、堆积物料。
+  fix: 采用正确的衬套
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第22行（5-r22）
+    quote: 物料粘附、堆积在料槽和螺旋体之间
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 衬套松开或螺钉松动时应停机断电紧固或更换，防止螺旋体刮磨；禁止在运行中伸手清理。

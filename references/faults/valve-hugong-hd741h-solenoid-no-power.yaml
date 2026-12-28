@@ -1,0 +1,39 @@
+id: valve-hugong-hd741h-solenoid-no-power
+equipment: 上海沪工 HD741H 液动止回蝶阀
+applies_to:
+  brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+  series: HD741H 液动止回蝶阀
+  models:
+  - HD741H-10C
+title: HD741H 电磁铁无电
+phenomenon:
+- 电磁铁无电
+- 电磁阀电磁铁无电
+- 电磁铁没电
+triage:
+- id: q1
+  ask: 停机断电后检查，电磁铁整流回路保险管是否烧坏？
+  why: 手册对电磁铁无电仅列整流回路保险管烧坏一项，排除方法原文与原因同文。
+  options:
+  - key: 'yes'
+    text: 是，整流回路保险管烧坏
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列电磁铁无电原因；请停机断电验电后联系专业电工检查整流回路与电磁铁线圈。
+causes:
+- id: c1
+  cause: 整流回路保险管烧坏
+  prior: high
+  confirm: 停机断电后检查电磁铁整流回路保险管是否熔断（原表排除方法原文照录，疑似笔误）。
+  fix: 整流回路保险管烧坏（原表排除方法原文如此，疑为笔误；现场按电气原理图核对熔断器并更换同规格保险管）
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、3 电气部分 表（1） 第3行（7.3-r3）
+    quote: 整流回路保险管烧坏
+safety:
+- clause: 3.2.5
+  quote: 2 电机发生严重故障；
+  note: 电磁铁无电导致阀门无法动作时，应停机断电检查电控回路，禁止带电拆线或带压手动强掰阀门。

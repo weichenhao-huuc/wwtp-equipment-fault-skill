@@ -1,0 +1,60 @@
+id: valve-hugong-hd741h-oil-leak
+equipment: 上海沪工 HD741H 液动止回蝶阀
+applies_to:
+  brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+  series: HD741H 液动止回蝶阀
+  models:
+  - HD741H-10C
+title: HD741H 液压系统外泄露液压油
+phenomenon:
+- 液压系统外泄露液压油
+- 液压油外漏
+- 液压系统漏油
+triage:
+- id: q1
+  ask: 按原表核对整流回路保险管是否烧坏？（注意：原表此行的原因与排除方法疑似错位）
+  why: 手册液压系统外漏表第一行原因写的是整流回路保险管烧坏，需照录核实并注意疑似错位。
+  options:
+  - key: 'yes'
+    text: 是，整流回路保险管烧坏
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查液压系统外漏点，密封圈是否磨损坏或老化？
+  why: 液压油外漏更常见于密封圈失效，手册排除方法是更换密封圈。
+  options:
+  - key: 'yes'
+    text: 是，密封圈磨损坏或老化
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电泄压并清理外漏点后联系专业维修，禁止带压拆卸液压管路。
+causes:
+- id: c1
+  cause: 整流回路保险管烧坏
+  prior: low
+  confirm: 按原表核对整流回路保险管是否烧坏；原表该行原因与排除方法疑似错位，现场应先找到实际外漏点并核对电气回路。
+  fix: 拧紧各螺钉或螺帽（原表排除方法照录；该行原因与排除疑似错位，检修前先核对实际外漏点）
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、2 液压站系统 表（1） 第9行（7.2-r9）
+    quote: 1、整流回路保险管烧坏
+- id: c2
+  cause: 密封圈磨损坏或老化
+  prior: high
+  confirm: 停机泄压后检查液压系统各连接处和阀件密封圈是否磨损、老化或损坏。
+  fix: 更换密封圈
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、2 液压站系统 表（1） 第10行（7.2-r10）
+    quote: 2、密封圈磨损坏或老化
+safety:
+- clause: 3.2.4
+  quote: 1 应观察各种仪表显示是否正常、稳定；
+  note: 运行中应巡检压力表、油位并检查液压油外漏；大量漏油时立即停机处理，检修前泄压并挂牌上锁。

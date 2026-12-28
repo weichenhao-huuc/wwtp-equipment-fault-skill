@@ -1,0 +1,81 @@
+id: screw-conveyor-duan-wls-bushing-wear
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机衬套磨损
+phenomenon:
+- 衬套磨损
+- 衬板磨损
+- 衬套磨薄
+triage:
+- id: q1
+  ask: 核对当前输送物料（泥饼/栅渣/其他）与订货型号及衬套选型，是否已改变、不符合原设计要求？
+  why: 物料改变会超出原衬套适配范围，手册要求调整或更换相应型号衬套。
+  options:
+  - key: 'yes'
+    text: 是，输送物料改变、不符合原设计要求
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查运行记录，是否存在设备空运转时间过长（无物料或无润滑措施空转）？
+  why: 手册与案例均指向空转时间过长会加剧衬套/螺旋磨损。
+  options:
+  - key: 'yes'
+    text: 是，设备空运转时间过长
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电检查衬套磨损量并联系厂家确认更换周期，严禁空车无润滑运转。
+causes:
+- id: c1
+  cause: 输送物料改变，不符合原来设计要求
+  prior: medium
+  confirm: 核对当前输送物料（N 泥饼/Z 栅渣/其他）与订货型号及衬套选型是否一致。
+  fix: 调整或更换其它型号衬套
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第23行（5-r23）
+    quote: 输送物料改变，不符合原来设计要求
+- id: c2
+  cause: 设备空运转时间过长
+  prior: high
+  confirm: 检查运行制度，是否存在无物料、无润滑措施下空车长时间运转。
+  fix: 防止
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第24行（5-r24）
+    quote: 设备空运转时间过长
+  - type: case
+    case_id: lv-wei-shaftless-screw-idle-wear-2007
+    title: 无轴螺旋输送机运行方式存在的问题及改进措施
+    author: 吕伟
+    year: 2007
+    venue: 《中国设备工程》2007 年第 3 期 44–45 页
+    quote: 在实际运行中，每次输送的渣量非常有限，大部分时间空转，造成衬板及螺旋磨损严重、电力损耗大。
+    note: 跨品牌、无型号、跨设备弱旁证：某污水厂无轴螺旋输送器与细格栅联动空转导致衬板及螺旋磨损；只旁证空转时间过长—衬套磨损机理，不套用原文运行时长、改造周期等数值，不计 WLS 型号级覆盖。
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 衬套磨损应停机断电检查空转时间与物料适配性，按手册调整或更换衬套；检修时切断电源。

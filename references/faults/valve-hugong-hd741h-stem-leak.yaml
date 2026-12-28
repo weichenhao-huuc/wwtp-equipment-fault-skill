@@ -1,0 +1,60 @@
+id: valve-hugong-hd741h-stem-leak
+equipment: 上海沪工 HD741H 液动止回蝶阀
+applies_to:
+  brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+  series: HD741H 液动止回蝶阀
+  models:
+  - HD741H-10C
+title: HD741H 液动止回蝶阀阀轴两端支承渗漏
+phenomenon:
+- 阀轴两端支承渗漏
+- 阀轴渗漏
+- 填料渗漏
+triage:
+- id: q1
+  ask: 停机隔离泄压后，阀轴两端填料压盖螺栓是否松动？
+  why: 先查最易处理的压盖螺栓松动，手册的处置是拧紧压盖螺栓。
+  options:
+  - key: 'yes'
+    text: 是，填料压盖螺栓松动
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查阀轴两端填料或O型密封圈，是否有磨损、老化或损坏？
+  why: 压盖紧固后仍渗漏时，检查填料与O型圈本体是否失效。
+  options:
+  - key: 'yes'
+    text: 是，填料或O型密封圈磨损或损坏
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列阀轴支承渗漏原因；请停机隔离泄压后联系专业维修检查，禁止带压拆填料压盖。
+causes:
+- id: c1
+  cause: 填料压盖螺栓松动
+  prior: high
+  confirm: 停机隔离泄压后检查阀轴两端填料压盖螺栓是否松动。
+  fix: 拧紧填料压盖螺栓
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、1 阀门部分 表（1） 第5行（7.1-r5）
+    quote: 1、填料压盖螺栓松动
+- id: c2
+  cause: 填料或O型密封圈磨损或损坏
+  prior: medium
+  confirm: 检查填料及O型密封圈是否磨损、老化或损坏。
+  fix: 修整或更换填料及O型密封圈
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、1 阀门部分 表（1） 第6行（7.1-r6）
+    quote: 2、填料或O型密封圈磨损或损坏
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀轴支承大量渗漏时立即停机；带压严禁拆填料压盖或轴端密封，检修前隔离泄压并挂牌上锁。

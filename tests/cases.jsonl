@@ -425,3 +425,22 @@
 {"id": "c425", "kind": "diagnose", "text": "天兴刮泥机电机启动，减速机声音过大", "expect": "tianxing-cg7d-reducer-noise"}
 {"id": "c426", "kind": "diagnose", "text": "天兴刮泥机设备运行不稳，有松动", "expect": "tianxing-cg7d-loose-fasteners"}
 {"id": "c427", "kind": "diagnose", "text": "中心传动刮泥机减速机异响", "expect": "tianxing-cg7d-reducer-noise"}
+{"id": "c428", "kind": "diagnose", "text": "上海沪工 HD741H 液动止回蝶阀密封面泄露，密封面夹有泥沙", "expect": "valve-hugong-hd741h-seat-leak"}
+{"id": "c429", "kind": "diagnose", "text": "上海沪工 HD741H 阀轴两端支承渗漏，填料压盖螺栓松动", "expect": "valve-hugong-hd741h-stem-leak"}
+{"id": "c430", "kind": "diagnose", "text": "上海沪工 HD741H 噪声大、系统振动、油中有气泡", "expect": "valve-hugong-hd741h-hydraulic-noise-bubbles"}
+{"id": "c431", "kind": "diagnose", "text": "上海沪工 HD741H 液压站系统无压力", "expect": "valve-hugong-hd741h-no-pressure"}
+{"id": "c432", "kind": "diagnose", "text": "上海沪工 HD741H 液压站油泵噪音太大、系统振动，油中有气泡，严重时油为乳白色及系统无压力", "expect": "valve-hugong-hd741h-pump-noise"}
+{"id": "c433", "kind": "diagnose", "text": "上海沪工 HD741H 保压性能降低，油泵电机启动频繁", "expect": "valve-hugong-hd741h-pressure-drop"}
+{"id": "c434", "kind": "diagnose", "text": "上海沪工 HD741H 液压系统外泄露液压油", "expect": "valve-hugong-hd741h-oil-leak"}
+{"id": "c435", "kind": "diagnose", "text": "上海沪工 HD741H 电控系统控制失灵", "expect": "valve-hugong-hd741h-control-failure"}
+{"id": "c436", "kind": "diagnose", "text": "上海沪工 HD741H 电磁铁无电", "expect": "valve-hugong-hd741h-solenoid-no-power"}
+{"id": "c437", "kind": "diagnose", "text": "杜安 WLS 无轴螺旋输送机电机无法启动", "expect": "screw-conveyor-duan-wls-motor-not-start"}
+{"id": "c438", "kind": "diagnose", "text": "杜安 WLS 电机转向相反", "expect": "screw-conveyor-duan-wls-motor-reverse"}
+{"id": "c439", "kind": "diagnose", "text": "杜安 WLS 保险丝熔断或热继电器跳开", "expect": "screw-conveyor-duan-wls-fuse-relay-trip"}
+{"id": "c440", "kind": "diagnose", "text": "杜安 WLS 电机过载", "expect": "screw-conveyor-duan-wls-motor-overload"}
+{"id": "c441", "kind": "diagnose", "text": "杜安 WLS 减速机故障", "expect": "screw-conveyor-duan-wls-gearbox-fault"}
+{"id": "c442", "kind": "diagnose", "text": "杜安 WLS 安全销切断", "expect": "screw-conveyor-duan-wls-safety-pin-sheared"}
+{"id": "c443", "kind": "diagnose", "text": "杜安 WLS 螺旋输送机堵塞", "expect": "screw-conveyor-duan-wls-blockage"}
+{"id": "c444", "kind": "diagnose", "text": "杜安 WLS 衬套松开", "expect": "screw-conveyor-duan-wls-bushing-loose"}
+{"id": "c445", "kind": "diagnose", "text": "杜安 WLS 衬套磨损", "expect": "screw-conveyor-duan-wls-bushing-wear"}
+{"id": "c446", "kind": "diagnose", "text": "杜安 WLS 不出料或出料过少", "expect": "screw-conveyor-duan-wls-low-output"}

@@ -1,0 +1,136 @@
+id: screw-conveyor-duan-wls-blockage
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机堵塞
+phenomenon:
+- 堵塞
+- 螺旋输送机堵塞
+- 螺旋体堵塞
+triage:
+- id: q1
+  ask: 停机断电打开顶盖检查，螺旋体是否弯曲？
+  why: 螺旋体弯曲会造成刮磨和堵料，应先检查本体形态。
+  options:
+  - key: 'yes'
+    text: 是，螺旋体弯曲
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查进料量/料位，是否物料过多造成堵塞？
+  why: 物料过多是堵塞的直接原因，手册处置为清除多余料。
+  options:
+  - key: 'yes'
+    text: 是，物料过多
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 检查物料是否因低温或停机干涸而冻结、结块？
+  why: 冻结或结块会导致螺旋体卡堵，手册处置为加热熔化。
+  options:
+  - key: 'yes'
+    text: 是，物料冻结
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 检查衬套连接螺钉是否松动/脱落，衬套是否松开移位？
+  why: 衬套松开可能卡住螺旋体并造成堵塞。
+  options:
+  - key: 'yes'
+    text: 是，衬套松开
+    conclude:
+    - c4
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: 检查料槽与衬套之间，是否挤入物料？
+  why: 最后排查间隙挤料造成的卡堵。
+  options:
+  - key: 'yes'
+    text: 是，物料挤入料槽与衬套之间
+    conclude:
+    - c5
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列堵塞原因；请停机断电后清理并联系专业维修，禁止带料强行开机或空转。
+causes:
+- id: c1
+  cause: 螺旋体弯曲
+  prior: medium
+  confirm: 停机断电打开顶盖，检查螺旋体是否弯曲、刮擦衬套。
+  fix: 校直或更换螺旋体
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第16行（5-r16）
+    quote: 螺旋体弯曲
+- id: c2
+  cause: 物料过多
+  prior: high
+  confirm: 检查进料量/料位是否过多导致堆积堵塞。
+  fix: 清除多余料
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第17行（5-r17）
+    quote: 物料过多
+- id: c3
+  cause: 冻结
+  prior: medium
+  confirm: 检查低温或停机后物料是否结冰、干涸结块。
+  fix: 加热熔化
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第18行（5-r18）
+    quote: 冻结
+- id: c4
+  cause: 衬套松开
+  prior: medium
+  confirm: 检查衬套连接螺钉是否松动/脱落、衬套是否移位卡阻螺旋体。
+  fix: 紧固或更换衬套
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第19行（5-r19）
+    quote: 衬套松开
+- id: c5
+  cause: 物料挤入料槽与衬套之间
+  prior: medium
+  confirm: 打开检查料槽与衬套间隙，是否挤入物料造成堵塞。
+  fix: 排除
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第20行（5-r20）
+    quote: 物料挤入料槽与衬套之间
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 堵塞或冻结时应停机断电，按手册清除物料、解冻或校直螺旋体，不得强行开机。

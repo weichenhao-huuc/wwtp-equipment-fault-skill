@@ -1,0 +1,81 @@
+id: valve-hugong-hd741h-no-pressure
+equipment: 上海沪工 HD741H 液动止回蝶阀
+applies_to:
+  brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+  series: HD741H 液动止回蝶阀
+  models:
+  - HD741H-10C
+title: HD741H 液压站系统无压力
+phenomenon:
+- 系统无压力
+- 液压站无压力
+- 液压系统没有压力
+triage:
+- id: q1
+  ask: 点动油泵核对，油泵运转方向是否与要求方向相反？
+  why: 先排除转向错误，避免带压盲目拆检液压元件。
+  options:
+  - key: 'yes'
+    text: 是，油泵运转方向不正确
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 停机泄压后检查，吸油管路上的滤油器是否堵塞？
+  why: 滤油器堵塞会导致吸油不足、系统无压力。
+  options:
+  - key: 'yes'
+    text: 是，吸油管路滤油器堵塞
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 检查溢流阀，压力是否调得太低，或阀芯卡滞/弹簧失效？
+  why: 前两项正常时再检查溢流阀调压与阀件状态。
+  options:
+  - key: 'yes'
+    text: 是，溢流阀压力太低或失效
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列系统无压力原因；请停机断电泄压后联系专业维修，禁止擅自调整液压系统或互锁装置。
+causes:
+- id: c1
+  cause: 油泵运转方向不正确
+  prior: medium
+  confirm: 点动油泵核对电机转向与油泵要求方向是否一致，先确认电源相序。
+  fix: 调整运转方向
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、2 液压站系统 表（1） 第1行（7.2-r1）
+    quote: 1、油泵运转方向不正确
+- id: c2
+  cause: 吸油管路上滤油器堵塞
+  prior: high
+  confirm: 停机泄压后检查吸油管路上的滤油器是否堵塞。
+  fix: 清洗或更换滤油器
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、2 液压站系统 表（1） 第2行（7.2-r2）
+    quote: 2、吸油管路上滤油器堵塞
+- id: c3
+  cause: 溢流阀压力调得太低或失效
+  prior: medium
+  confirm: 检查溢流阀调定压力是否过低，或阀芯卡滞、弹簧失效导致系统无法建压。
+  fix: 调整溢流阀及修理后更换
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、2 液压站系统 表（1） 第3行（7.2-r3）
+    quote: 3、溢流阀压力调得太低或失效
+safety:
+- clause: 3.2.5
+  quote: 2 电机发生严重故障；
+  note: 液压站无压力导致阀门无法启闭时，应停机检查油泵电机、滤油器与溢流阀，避免带压强行操作。

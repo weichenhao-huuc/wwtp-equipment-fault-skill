@@ -916,11 +916,32 @@ categories:
     types:
       - id: screw-conveyor
         name: 螺旋输送机
-        status: planned
+        status: active
         aka: [螺旋输送机, 无轴螺旋, 有轴螺旋, 螺旋输送]
         typical_locations: [格栅后, 脱水机下方]
         traits: [U 型槽体内有螺旋叶片/无轴螺旋, 出口有落料口]
         excludes: [皮带输送机]
+        note: 当前只收杜安环保设备（江苏）有限公司 WLS 型无轴螺旋输送机（screw-conveyor-duan-wls）；皮带输送机、刮板输送机、斗提机、螺旋压榨机、污泥螺杆泵、给料螺旋及其他厂家螺旋输送机未收录，不套用。
+        lines:
+          - id: screw-conveyor-duan-wls
+            brand: 杜安环保设备（江苏）有限公司
+            series: WLS 型无轴螺旋输送机
+            models: [WLS260-N, WLS300-N, WLS320-N, WLS355-N, WLS400-N, WLS420-N, WLS500-N, WLS260-Z, WLS300-Z, WLS320-Z, WLS355-Z, WLS400-Z, WLS420-Z, WLS500-Z]
+            status: active
+            manual: screw-conveyor-duan-wls
+            aliases: [杜安, 杜安环保, 杜安螺旋输送机, 杜安 WLS, WLS 无轴螺旋输送机, WLS型无轴螺旋输送机, WLS260-N, WLS300-N, WLS320-N, WLS355-N, WLS400-N, WLS420-N, WLS500-N, WLS260-Z, WLS300-Z, WLS320-Z, WLS355-Z, WLS400-Z, WLS420-Z, WLS500-Z]
+            note: "主源为杜安环保设备（江苏）有限公司在环保在线/化工仪器网官方账号发布的《WLS无轴螺旋输送机安装使用维护说明书》网页原文（三个页面互证；非 PDF、非独立官网直链，页面无文档编号/版本号/印刷页码；化工仪器网标注生产厂家）；主审接受平台托管的厂家官方发布页作为 active 主源。只收 WLS 型 14 个型号（N 泥饼、Z 栅渣），不并入皮带输送机、刮板机、斗提机、螺旋压榨机、污泥螺杆泵、给料螺旋或其他厂家螺旋输送机。第 6 节故障表 10 个故障情况组、28 条原因行，cause_key 按全表连续编号 5-r1–5-r28，建 10 条条目、28 条原因全覆盖；原文性能指标（Φ200–Φ400、Q=2–6 m³/h、长度≤15m）与型号尺寸表（260–500、最高 21.5 m³/h、长度≤20/30m）矛盾，均按原文保留、不互相修正，不把任一数值写成全系列阈值；材质/壁厚/重量只有 260×5000 单品页参数，不套其他型号。仅 5-r24（设备空运转时间过长）挂跨品牌无型号弱旁证 lv-wei-shaftless-screw-idle-wear-2007；其余 27 个 cause_key 暂无已挂载公开案例，无同品牌同型号公开案例，不计型号级覆盖。"
+            entries:
+              - screw-conveyor-duan-wls-motor-not-start
+              - screw-conveyor-duan-wls-motor-reverse
+              - screw-conveyor-duan-wls-fuse-relay-trip
+              - screw-conveyor-duan-wls-motor-overload
+              - screw-conveyor-duan-wls-gearbox-fault
+              - screw-conveyor-duan-wls-safety-pin-sheared
+              - screw-conveyor-duan-wls-blockage
+              - screw-conveyor-duan-wls-bushing-loose
+              - screw-conveyor-duan-wls-bushing-wear
+              - screw-conveyor-duan-wls-low-output
       - id: belt-conveyor
         name: 皮带输送机
         status: planned
@@ -937,11 +958,31 @@ categories:
     types:
       - id: gate-valve
         name: 阀门（闸阀/蝶阀/止回阀）
-        status: planned
+        status: active
         aka: [闸阀, 蝶阀, 止回阀, 截止阀, 电动阀, 阀门]
         typical_locations: [出水管道, 泵出口, 加药管]
         traits: [阀体在管道中, 有手轮/电动执行器, 止回阀靠介质推开]
         excludes: [渠道闸门/启闭机]
+        note: 当前只收上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）；其他厂家闸阀/蝶阀/止回阀、同厂其他阀型、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
+        lines:
+          - id: valve-hugong-hd741h
+            brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+            series: HD741H 液动止回蝶阀
+            models: [HD741H-10C]
+            status: active
+            manual: valve-hugong-hd741h
+            aliases: [上海沪工, 沪工阀门, 沪工 HD741H, HD741H, HD741H-10C, 液动止回蝶阀, 液控止回蝶阀, 缓闭止回蝶阀, 液动止回阀]
+            note: "主源为上海沪工阀门厂（集团）有限公司官网完整技术说明书单页 HTML《液动止回蝶阀产品使用说明书》（http://www.hgvalve.com/tech/df/1163.html，无版本号/发布日期/页码，非 PDF；主审裁定按完整官方手册口径接受，来源性质如实标注）。主审边界：产品为安装在泵出口的液动缓闭止回蝶阀，只做切断/止回/快关+缓闭，原文明确任意位置锁定不能做调节流量使用，不并入水泵控制阀、penstock、电磁阀、调节阀/减压阀；只收本系列，不并入同厂其他蝶阀/闸阀/止回阀。型号说明仅示例 HD741H-10C，覆盖 DN600～3000 mm、PN0.6～1.6 MPa，手册未给完整型号矩阵、口径-压力对应表、尺寸重量及液压站/电控箱独立型号，具体型号/口径/压力/材质/执行器配置按铭牌和合同核对，不推算其他型号。第 7 章 3 张故障表共 9 类现象、21 条原因行：7.1-r1–7.1-r8、7.2-r1–7.2-r10、7.3-r1–7.3-r3；建 9 条条目，每行原因均落到对应 cause。原文 7.1-r3“污紧定螺钉”、7.2-r9 原因与排除疑似错位、7.3-r3 排除方法同原因、表（1）DN≥1400 快关时间 2.5-3.0 s 异常、蓄能器氮气分档缺 DN600–DN700 均照录并注明，不改写；不把矛盾参数写成全系列阈值；液压站吸空/油泵噪音、液压油外漏、液动执行器及装配过盈量等 unknown-tree 未覆盖项仅在条目内映射，不改树。21 条原因暂无已挂载公开案例（阀门首条仅手册来源），不计型号级覆盖。"
+            entries:
+              - valve-hugong-hd741h-seat-leak
+              - valve-hugong-hd741h-stem-leak
+              - valve-hugong-hd741h-hydraulic-noise-bubbles
+              - valve-hugong-hd741h-no-pressure
+              - valve-hugong-hd741h-pump-noise
+              - valve-hugong-hd741h-pressure-drop
+              - valve-hugong-hd741h-oil-leak
+              - valve-hugong-hd741h-control-failure
+              - valve-hugong-hd741h-solenoid-no-power
       - id: penstock
         name: 闸门与启闭机
         status: planned

@@ -1,0 +1,52 @@
+id: screw-conveyor-duan-wls-motor-reverse
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机电机转向相反
+phenomenon:
+- 电机转向相反
+- 电机反转
+- 螺旋输送机转向反了
+triage:
+- id: q1
+  ask: 点动电机核对，旋转方向是否与要求相反，三相接线相序是否正确？
+  why: 手册将电机转向相反归因于接线相序不正确，处置为变换相位。
+  options:
+  - key: 'yes'
+    text: 是，接线相序不正确导致反转
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电后联系专业电工核对相序，禁止带料反转运行。
+causes:
+- id: c1
+  cause: 接线相序不正确
+  prior: high
+  confirm: 点动电机核对旋转方向是否与螺旋输送要求相反，并检查三相接线相序。
+  fix: 变换相位
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第4行（5-r4）
+    quote: 接线相序不正确
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 发现转向相反应立即停机断电，由专业电工调整相序，禁止带载试转。

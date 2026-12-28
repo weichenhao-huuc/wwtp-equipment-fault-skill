@@ -296,3 +296,5 @@
 {"id": "i296", "text": "唐山天兴CG7D-6000刮泥机", "expect": "line:tianxing-cg7d"}
 {"id": "i297", "text": "天兴刮泥机", "expect": "line:tianxing-cg7d"}
 {"id": "i298", "text": "中心传动刮泥机", "expect": "type:scraper"}
+{"id": "i299", "text": "上海沪工 HD741H 液动止回蝶阀", "expect": "line:valve-hugong-hd741h"}
+{"id": "i300", "text": "杜安环保 WLS300-N 无轴螺旋输送机", "expect": "line:screw-conveyor-duan-wls"}

@@ -1,0 +1,94 @@
+id: screw-conveyor-duan-wls-motor-not-start
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机电机无法启动
+phenomenon:
+- 电机无法启动
+- 电机不能启动
+- 螺旋输送机电机不转
+triage:
+- id: q1
+  ask: 停机断电后检查，保险丝是否熔断？
+  why: 先查最直接的供电保护元件，手册处置为查清原因后更换保险丝。
+  options:
+  - key: 'yes'
+    text: 是，保险丝熔断
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查热继电器是否跳开？
+  why: 热继电器跳开也会导致电机无法启动，需查清过载原因后恢复。
+  options:
+  - key: 'yes'
+    text: 是，热继电器跳开
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 断电后检查三相电源及接线，是否存在缺相运行？
+  why: 缺相会造成电机无法正常启动，需查清原因后修复。
+  options:
+  - key: 'yes'
+    text: 是，缺相运行
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列电机无法启动原因；请停机断电挂牌后联系专业电工检查，禁止带电查线或强行启动。
+causes:
+- id: c1
+  cause: 保险丝熔断
+  prior: high
+  confirm: 停机断电后检查控制回路和主回路保险丝是否熔断。
+  fix: 查清原因更换保险丝
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第1行（5-r1）
+    quote: 保险丝熔断
+- id: c2
+  cause: 热继电器跳开
+  prior: high
+  confirm: 检查热继电器是否动作跳开，并查明过载或缺相原因。
+  fix: 查清原因后恢复
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第2行（5-r2）
+    quote: 热继电器跳开
+- id: c3
+  cause: 缺相运行
+  prior: medium
+  confirm: 断电后检查三相电源及接线是否缺相。
+  fix: 查清原因后修复
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第3行（5-r3）
+    quote: 缺相运行
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 电机无法启动应先停机断电挂牌，检查保险丝、热继电器与三相电源，禁止带电查线或强制启动。

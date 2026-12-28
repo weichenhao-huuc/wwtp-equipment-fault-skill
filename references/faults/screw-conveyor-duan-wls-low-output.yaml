@@ -1,0 +1,116 @@
+id: screw-conveyor-duan-wls-low-output
+equipment: 杜安环保 WLS 无轴螺旋输送机
+applies_to:
+  brand: 杜安环保设备（江苏）有限公司
+  series: WLS 型无轴螺旋输送机
+  models:
+  - WLS260-N
+  - WLS300-N
+  - WLS320-N
+  - WLS355-N
+  - WLS400-N
+  - WLS420-N
+  - WLS500-N
+  - WLS260-Z
+  - WLS300-Z
+  - WLS320-Z
+  - WLS355-Z
+  - WLS400-Z
+  - WLS420-Z
+  - WLS500-Z
+title: WLS 无轴螺旋输送机不出料或出料过少
+phenomenon:
+- 不出料或出料过少
+- 不出料
+- 出料过少
+- 输送量不足
+triage:
+- id: q1
+  ask: 停机断电检查，出料口或螺旋体是否堵塞？
+  why: 堵塞会直接导致不出料或出料过少，应先检查出料口和螺旋体。
+  options:
+  - key: 'yes'
+    text: 是，出料口或螺旋体堵塞
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 打开顶盖检查，螺旋体是否磨损过大？
+  why: 螺旋体磨损会降低输送能力，手册处置为更换螺旋体。
+  options:
+  - key: 'yes'
+    text: 是，螺旋体磨损
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 核对实际安装倾角，是否超过订货/铭牌要求或比原设计增大？
+  why: 倾角过大会降低输送能力，手册要求尽可能减少倾角。
+  options:
+  - key: 'yes'
+    text: 是，设备安装倾角过大
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 检查进料量，是否物料过少或运行班次/单次工作时间与来料量不匹配？
+  why: 物料过少会造成出料少，应调整运行班次及单次工作时间。
+  options:
+  - key: 'yes'
+    text: 是，物料过少
+    conclude:
+    - c4
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电后联系专业维修检查螺旋体、衬套与驱动装置，禁止带料强行启动。
+causes:
+- id: c1
+  cause: 堵塞
+  prior: high
+  confirm: 停机断电检查出料口及螺旋体是否堵塞。
+  fix: 排除
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第25行（5-r25）
+    quote: 不出料或出料过少 | 堵塞 | 排除
+- id: c2
+  cause: 螺旋体磨损
+  prior: medium
+  confirm: 打开顶盖检查螺旋体叶片/螺旋磨损是否过大、输送能力是否下降。
+  fix: 更换螺旋体
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第26行（5-r26）
+    quote: 螺旋体磨损
+- id: c3
+  cause: 设备安装倾角过大
+  prior: medium
+  confirm: 测量实际安装倾角是否超过订货/铭牌要求，核对安装角度是否被改动。
+  fix: 尽可能减少倾角
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第27行（5-r27）
+    quote: 设备安装倾角过大
+- id: c4
+  cause: 物料过少
+  prior: high
+  confirm: 检查进料量是否过少，运行班次及单次工作时间是否与来料量不匹配。
+  fix: 调整运行班次及单次工作时
+  sources:
+  - type: manual
+    doc: screw-conveyor-duan-wls
+    section: 六、故障排除表 第28行（5-r28）
+    quote: 物料过少
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 不出料或出料过少时停机断电检查堵塞、磨损、倾角与进料量，禁止带料强行启动或运行中伸手清理。

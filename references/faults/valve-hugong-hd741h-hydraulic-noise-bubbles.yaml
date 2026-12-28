@@ -1,0 +1,60 @@
+id: valve-hugong-hd741h-hydraulic-noise-bubbles
+equipment: 上海沪工 HD741H 液动止回蝶阀
+applies_to:
+  brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
+  series: HD741H 液动止回蝶阀
+  models:
+  - HD741H-10C
+title: HD741H 阀门部分噪声大、系统振动、油中有气泡
+phenomenon:
+- 噪声大、系统振动、油中有气泡
+- 阀门噪声大
+- 液压系统振动油中有气泡
+triage:
+- id: q1
+  ask: 检查吸油管路有无漏气或堵塞，噪声、振动和油中气泡是否与吸空同时出现？
+  why: 手册将吸空列为本现象首要原因，应先查吸油管漏气或堵塞。
+  options:
+  - key: 'yes'
+    text: 是，吸油管漏气或堵塞、存在吸空
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 查看液压站油位是否偏低，或油温是否过低？
+  why: 排除吸空后，检查油位和油温这两项运行条件。
+  options:
+  - key: 'yes'
+    text: 是，油位低或油温低
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现该项
+    other: 未发现手册所列原因；请停机断电并泄压后联系维修检查液压站，禁止擅自调整液压系统。
+causes:
+- id: c1
+  cause: 吸空引起
+  prior: high
+  confirm: 检查吸油管路有无漏气或堵塞，观察噪声、振动及油中气泡是否随吸空出现。
+  fix: 检查吸油管有无漏气或堵塞，查出原因及时排除
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、1 阀门部分 表（1） 第7行（7.1-r7）
+    quote: 1、吸空引起
+- id: c2
+  cause: 油位低或油温低
+  prior: medium
+  confirm: 查看液压站油位是否偏低、油温是否过低。
+  fix: 加油；油箱升温
+  sources:
+  - type: manual
+    doc: valve-hugong-hd741h
+    section: 七、1 阀门部分 表（1） 第8行（7.1-r8）
+    quote: 2、油位低或油温低
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；
+  note: 液压站或泵组出现异常噪声、振动时，应按规程巡检并立即停机检查，禁止带压拆卸油管。
