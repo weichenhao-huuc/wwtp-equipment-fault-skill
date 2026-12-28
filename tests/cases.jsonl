@@ -477,3 +477,6 @@
 {"id": "c477", "kind": "diagnose", "text": "智拓博 B 系列 转速异常", "expect": "centrifugal-blower-zturbo-b-speed-abnormal"}
 {"id": "c478", "kind": "diagnose", "text": "智拓博 B 系列 请立即更换过滤器", "expect": "centrifugal-blower-zturbo-b-replace-filter-immediately"}
 {"id": "c479", "kind": "diagnose", "text": "智拓博 B 系列 止回阀故障", "expect": "centrifugal-blower-zturbo-b-check-valve-fault"}
+{"id": "c480", "kind": "diagnose", "text": "斯频德冷却塔风机不转或反转", "expect": "cooling-tower-sprintf-ct-fan-not-running-reverse"}
+{"id": "c481", "kind": "diagnose", "text": "斯频德冷却塔异响", "expect": "cooling-tower-sprintf-ct-abnormal-noise"}
+{"id": "c482", "kind": "diagnose", "text": "斯频德冷却塔冷却能力不足", "expect": "cooling-tower-sprintf-ct-cooling-capacity-water-abnormal"}

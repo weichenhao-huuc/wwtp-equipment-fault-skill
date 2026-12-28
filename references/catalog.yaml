@@ -1047,3 +1047,32 @@ categories:
               - penstock-weilian-qld-torque-control-failure
               - penstock-weilian-qld-motor-burnout
               - penstock-weilian-qld-position-indicator-failure
+
+  - id: heat-exchange
+    name: 冷却与换热设备
+    aka: [冷却设备, 冷却塔, 换热设备, 冷却水塔]
+    typical_locations: [冷却塔区, 屋顶, 循环水站, 室外]
+    traits: [塔顶有风机和电机, 塔内有填料或换热盘管, 下部有集水盘, 接循环水进/出水管]
+    types:
+      - id: cooling-tower
+        name: 冷却塔（逆流式/闭式）
+        status: active
+        aka: [冷却塔, 冷却水塔, 凉水塔, 逆流冷却塔, 闭式冷却塔, 螺杆式冷却塔]
+        typical_locations: [冷却塔区, 屋顶, 循环水站, 室外]
+        traits: [塔顶有风机和风筒, 塔内有填料或换热盘管, 下部有集水盘, 接循环水进/出水管]
+        excludes: [冷却水泵（泵类）, 鼓风机, 蒸发式冷凝器]
+        note: 当前只收上海斯频德环境设备有限公司 CT/CTT 系列螺杆式逆流冷却塔（cooling-tower-sprintf-ct）；其他厂家冷却塔、同厂其他系列、横流式/自然通风冷却塔及塔外前级水泵、冷却水循环泵、水处理设备、自控电控柜、远控/变频控制柜、选配过滤器未收录，不套用。
+        lines:
+          - id: cooling-tower-sprintf-ct
+            brand: 上海斯频德环境设备有限公司
+            series: CT、CTT 系列螺杆式逆流冷却塔（使用手册 HT-CT/CTT (1-1) VER1.0）
+            models: ["CT 和 CTT 系列（手册示例 CT-500；原文无完整型号矩阵，具体型号、水量、功率按铭牌与合同）"]
+            status: active
+            manual: cooling-tower-sprintf-ct
+            aliases: [斯频德, 上海斯频德, 斯频德冷却塔, 上海斯频德冷却塔, 斯频德 CT, 斯频德 CTT, CT 冷却塔, CTT 冷却塔, CT-500, CT500, 螺杆式逆流冷却塔]
+            note: >-
+              主源为上海斯频德环境设备有限公司《HT-CT/CTT (1-1) 使用手册》VER1.0（编号 S15-130-A，2025-07-22，18 页中文 PDF）A 岗摘录；原官网链接 http://www.sprintf.com/upload/file/20250912/202509121433522752.pdf 当前失效、域名已显示待售，主审按已有完整摘录口径接受并如实标注，原 PDF 当前无法重新下载复核。只收 CT 逆流式、CTT 逆流闭式冷却塔本体（电机、风机、减速机、换热盘管、集水盘等），不含前级水泵、冷却水循环泵、水处理设备、自控电控柜、远控/变频控制柜及选配过滤器。原文无完整型号矩阵，仅示例 CT-500（500 m³/h）；性能表 HT-CT/CTT 抽取值不作全系列选型表、报警值或阈值；具体型号、水量、功率、电压按铭牌与合同。7.1 故障及排除方法 4 个物理行（风机不转或反转 5、异响 5、冷却能力不足 3、水量异常 1）按原因合并去重为 8 条（7-r1–7-r8），建 3 条条目 / 8 条原因；r6/r7 归入风机不转或反转，r4/r5 归入异响，r8 归入冷却能力不足/水量异常，不把合并去重关系反写成原文逐行编号。原文疑点：GB/T7190.1-2018 标准号疑似缺 .1、铭牌 0.75kW/6.07A/12.75A 与性能表 0.37/0.55 kW 并存、设计压力 1 MPa 与试验压力 1.5 MPa 并存，均照录不统一。手册无传感器、报警整定值、轴承间隙、油脂牌号、振动/温度/电流动作值，不推算。8 条原因均无公开可溯源案例（C 岗多轮检索 0 篇；B1–B9 仅边界，不挂载），不计型号级覆盖。
+            entries:
+              - cooling-tower-sprintf-ct-fan-not-running-reverse
+              - cooling-tower-sprintf-ct-abnormal-noise
+              - cooling-tower-sprintf-ct-cooling-capacity-water-abnormal

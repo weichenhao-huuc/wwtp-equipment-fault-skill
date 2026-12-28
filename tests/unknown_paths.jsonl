@@ -75,3 +75,7 @@
 {"id": "up75", "type": "belt-conveyor", "answers": ["slip", "deviation"], "expect_outcome": "o_deviation", "expect_level": "confirmed"}
 {"id": "up76", "type": "gate-valve", "answers": ["cannot_operate", "stiff", "debris"], "expect_outcome": "o_debris_jam", "expect_level": "confirmed"}
 {"id": "up77", "type": "penstock", "answers": ["position", "sensor"], "expect_outcome": "o_sensor", "expect_level": "confirmed"}
+{"id": "up78", "type": "cooling-tower", "answers": ["fan_not_run", "power"], "expect_outcome": "o_electrical", "expect_level": "confirmed"}
+{"id": "up79", "type": "cooling-tower", "answers": ["noise", "bearing"], "expect_outcome": "o_bearing", "expect_level": "suspected"}
+{"id": "up80", "type": "cooling-tower", "answers": ["cooling_low", "distribution"], "expect_outcome": "o_distribution", "expect_level": "confirmed"}
+{"id": "up81", "type": "cooling-tower", "answers": ["water_abnormal", "drift"], "expect_outcome": "o_drift", "expect_level": "confirmed"}

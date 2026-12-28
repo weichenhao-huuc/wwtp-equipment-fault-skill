@@ -302,3 +302,5 @@
 {"id": "i302", "text": "智拓博 B 系列气悬浮离心鼓风机", "expect": "line:centrifugal-blower-zturbo-b"}
 {"id": "i303", "text": "电动螺杆启闭机", "expect": "type:penstock"}
 {"id": "i304", "text": "离心鼓风机", "expect": "type:centrifugal-blower"}
+{"id": "i305", "text": "上海斯频德 CT-500 冷却塔", "expect": "line:cooling-tower-sprintf-ct"}
+{"id": "i306", "text": "冷却塔", "expect": "type:cooling-tower"}

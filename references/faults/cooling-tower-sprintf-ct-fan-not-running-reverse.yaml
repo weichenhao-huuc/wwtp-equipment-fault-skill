@@ -1,0 +1,127 @@
+id: cooling-tower-sprintf-ct-fan-not-running-reverse
+equipment: 上海斯频德 CT/CTT 系列螺杆式逆流冷却塔（仅冷却塔本体）
+applies_to:
+  brand: 上海斯频德环境设备有限公司
+  series: CT、CTT 系列螺杆式逆流冷却塔（使用手册 HT-CT/CTT (1-1) VER1.0）
+  models:
+  - CT 和 CTT 系列（手册示例 CT-500；原文无完整型号矩阵，具体型号、水量、功率按铭牌与合同）
+title: 上海斯频德 CT/CTT 冷却塔风机不转或反转
+phenomenon:
+- 斯频德冷却塔风机不转
+- 斯频德冷却塔风机反转
+- 上海斯频德 CT/CTT 风机不转或反转
+- 冷却塔风机启动不了
+- 冷却塔风机皮带断了
+- 冷却塔风机叶轮卡住
+- CT-500 冷却塔风机不转
+triage:
+- id: q1
+  ask: 停机断电挂牌后，由合格电工检查：电源接线是否错误、缺相或断电？
+  why: 手册 7.1“风机不转或反转”原因 7-r1 为电源接线错误/缺相/断电，先查供电。
+  options:
+  - key: a
+    text: 是，电源接线错误、缺相或断电
+    conclude:
+    - c1
+  - key: b
+    text: 否：电源接线和三相供电未见异常，继续查保险丝
+    then: q2
+- id: q2
+  ask: 断电检查控制回路保险丝是否烧毁？
+  why: 手册 7-r2 为保险丝烧毁。
+  options:
+  - key: a
+    text: 是，保险丝烧毁
+    conclude:
+    - c2
+  - key: b
+    text: 否：保险丝完好，继续查电机
+    then: q3
+- id: q3
+  ask: 由合格电工检查电机绕组、绝缘、轴承和供电电流，是否确认电机故障？
+  why: 手册 7-r3 为电机故障；绝缘/绕组测试由合格电工执行。
+  options:
+  - key: a
+    text: 是，电机故障
+    conclude:
+    - c3
+  - key: b
+    text: 否：电机未见故障，继续查风机皮带
+    then: q4
+- id: q4
+  ask: 断电并待风机完全停稳后，检查风机皮带是否断开、裂纹或打滑？
+  why: 手册 7-r6 为风机皮带断开、裂纹或打滑。
+  options:
+  - key: a
+    text: 是，风机皮带断开、裂纹或打滑
+    conclude:
+    - c4
+  - key: b
+    text: 否：皮带未见异常，继续查叶轮
+    then: q5
+- id: q5
+  ask: 断电并待风机完全停稳后，检查风机叶轮是否碰壳体或有异物卡阻？
+  why: 手册 7-r7 为风机叶轮碰壳体或异物卡阻。
+  options:
+  - key: a
+    text: 是，叶轮碰壳体或有异物卡阻
+    conclude:
+    - c5
+  - key: b
+    text: 否：手册所列 5 条原因均未发现
+    other: 手册 7.1“风机不转或反转”所列电源/保险丝/电机/皮带/叶轮 5 条原因均未发现；请停机断电挂牌，核对电源相序与转向要求，并联系厂家或授权服务人员处理，不要自行补造缺相、过载、变频器等手册未列原因。
+causes:
+- id: c1
+  cause: 电源接线错误/缺相/断电
+  prior: high
+  confirm: 停机断电挂牌，由合格电工核对电源接线、三相电压/缺相和是否断电，并检查控制回路和保护动作；禁止带电开柜。
+  fix: 按铭牌/接线图更正电源接线，恢复供电或修复缺相回路，点动确认风机转向正确后试运。
+  sources:
+  - type: manual
+    doc: cooling-tower-sprintf-ct
+    section: 7.1 故障及排除方法（7-rr1）
+    quote: 电源接线错误/缺相/断电
+- id: c2
+  cause: 保险丝烧毁
+  prior: high
+  confirm: 断电检查控制回路保险丝是否烧毁，并排查短路/过载原因；不要用铜丝或超规格保险丝代替。
+  fix: 更换同规格保险丝并排除短路/过载原因后试运。
+  sources:
+  - type: manual
+    doc: cooling-tower-sprintf-ct
+    section: 7.1 故障及排除方法（7-rr2）
+    quote: 保险丝烧毁
+- id: c3
+  cause: 电机故障
+  prior: medium
+  confirm: 由合格电工在断电状态下测电机绕组、绝缘、轴承和供电电流，确认是否电机故障；电机拆修由厂家或专业维修处理。
+  fix: 修复或更换损坏电机；具体功率/电压/极数按铭牌与合同，不套用其他型号参数。
+  sources:
+  - type: manual
+    doc: cooling-tower-sprintf-ct
+    section: 7.1 故障及排除方法（7-rr3）
+    quote: 电机故障
+- id: c4
+  cause: 风机皮带断开、裂纹或打滑
+  prior: high
+  confirm: 断电并待风机完全停稳后检查皮带是否断开、裂纹、磨损或打滑，检查带轮对中和张紧；皮带规格按铭牌/随机资料，不推算。
+  fix: 更换同规格风机皮带，调整张紧度和带轮对中，试运确认不打滑、不异响。
+  sources:
+  - type: manual
+    doc: cooling-tower-sprintf-ct
+    section: 7.1 故障及排除方法（7-rr6）
+    quote: 风机皮带断开、裂纹或打滑
+- id: c5
+  cause: 风机叶轮碰壳体或异物卡阻
+  prior: high
+  confirm: 断电并待风机完全停稳后检查叶轮与壳体间隙、叶片是否变形及风筒/进风口有无异物；禁止在风机未停稳时伸手。
+  fix: 清除异物，修复或更换变形/磨损叶轮并校正间隙；风筒/叶轮间隙按随机资料或厂家确认，不推算数值。
+  sources:
+  - type: manual
+    doc: cooling-tower-sprintf-ct
+    section: 7.1 故障及排除方法（7-rr7）
+    quote: 风机叶轮碰壳体或异物卡阻
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本手册 7.1 故障表仅覆盖冷却塔本体（电机、风机、减速机、换热盘管、集水盘等），不含前级水泵、冷却水循环泵、水处理设备、自控电控柜、远控/变频控制柜及选配过滤器；未确认型号前不给出轴承型号、间隙、变频参数等型号级结论。停机断电挂牌并确认风机完全停稳后再检查；塔顶/风筒/湿滑平台按高处作业和防坠落规程，进入塔体/集水盘按有限空间要求；电源、保险丝、电机绝缘由合格电工检查，禁止带电开柜。原 PDF 链接当前失效，条目依据 A 岗已取得手册摘录。

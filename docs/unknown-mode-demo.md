@@ -1,7 +1,7 @@
 # 未知型号模式演示脚本与验收记录
 
 > 用途：面试/答辩时演示“不知道品牌、系列、型号也能先排故，并收敛到明确结论”。
-> 依据：`references/unknown-trees/*.yaml`（21 类型）+ `scripts/unknown_diagnose.py`。
+> 依据：`references/unknown-trees/*.yaml`（22 类型）+ `scripts/unknown_diagnose.py`。
 > 边界：下列结论均为通用物理因果树按现场可观察证据给出的结论，**不引用任何型号级原因、阈值或案例**；需要具体间隙、绝缘值、轴承型号、PLC 参数时统一标“需查型号手册/铭牌/拆检”。
 > 本文件中的输出来自 2026-12-26 实际运行脚本；若后续修改树文案，以脚本实际输出为准。
 
@@ -204,7 +204,7 @@ q_symptom=low_flow → q_running=running → q_valve=open_low_pressure → q_lev
 ```
 无法从描述判断设备类型（未识别设备类型）。
 不要猜类型：请先补充设备所在位置（泵房/格栅渠/脱水机房/阀门井/渠道等）、外观和动作（有没有电机/叶轮/链条/滤布/手轮），或拍铭牌和现场照片。
-也可以用 --list 查看目录 21 类型，再用 --type 指定后重新诊断。
+也可以用 --list 查看目录 22 类型，再用 --type 指定后重新诊断。
 ```
 
 **问答要点**：宁可先问位置和外观，也不乱猜成水泵/搅拌机；补充位置和外观后即可自动识别或手动 `--type` 指定。
@@ -215,10 +215,10 @@ q_symptom=low_flow → q_running=running → q_valve=open_low_pressure → q_lev
 
 | 检查 | 内容 | 结果 |
 |---|---|---|
-| `python scripts/unknown_diagnose.py --check` | 21/21 类型结构、可达性、无环、无品牌名 | 通过 |
-| `python scripts/unknown_diagnose.py --check-paths` | 21 张树共 2259 条根→终点路径全部实跑，覆盖 399 个终点 | 通过 |
-| `python scripts/eval.py` 第 4 节 | `tests/unknown_cases.jsonl`：21 类型自然语言推断 + 3 个泛称 + 2 个未识别 + 2 个安全红线，共 28 项 | 28/28 |
-| `python scripts/eval.py` 第 5 节 | `tests/unknown_paths.jsonl`：21 类型代表路径（四类终点 + 本轮新增类型重点路径），共 77 项 | 77/77 |
+| `python scripts/unknown_diagnose.py --check` | 22/22 类型结构、可达性、无环、无品牌名 | 通过 |
+| `python scripts/unknown_diagnose.py --check-paths` | 22 张树共 2291 条根→终点路径全部实跑，覆盖 425 个终点 | 通过 |
+| `python scripts/eval.py` 第 4 节 | `tests/unknown_cases.jsonl`：22 类型自然语言推断 + 3 个泛称 + 2 个未识别 + 2 个安全红线，共 30 项 | 30/30 |
+| `python scripts/eval.py` 第 5 节 | `tests/unknown_paths.jsonl`：22 类型代表路径（四类终点 + 本轮新增类型重点路径），共 81 项 | 81/81 |
 | `python scripts/validate.py` | 型号级 194 条条目不变 | 194/194 |
 
 复现以上示例：

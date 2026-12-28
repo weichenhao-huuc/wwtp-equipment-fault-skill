@@ -63,6 +63,7 @@ CARD_TO_TYPE = {
     "screen_drum": "drum-screen",
     "blower_roots": "roots-blower",
     "blower_centrifugal": "centrifugal-blower",
+    "cooling_tower": "cooling-tower",
     "surface_aerator": "surface-aerator",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",
@@ -135,7 +136,7 @@ def validate_tree(tree: dict, path: Path, catalog_types: dict[str, dict]) -> lis
     elif tid != path.stem:
         errs.append(f"id({tid}) 与文件名({path.stem})不一致")
     if tid and tid not in catalog_types:
-        errs.append(f"id({tid}) 不在 catalog.yaml 的 21 个类型中")
+        errs.append(f"id({tid}) 不在 catalog.yaml 的类型中")
     if not tree.get("name"):
         errs.append("缺 name")
     if not isinstance(tree.get("safety"), list) or not tree["safety"]:
@@ -439,7 +440,7 @@ def enumerate_paths(tree: dict) -> list[tuple[str, list[str]]]:
 
 
 def check_all_paths(catalog_types: dict[str, dict]) -> tuple[list[str], int, int]:
-    """对 21 张树枚举全部根→终点路径并用 simulate_tree 实跑。"""
+    """对所有类型对应的决策树枚举全部根→终点路径并用 simulate_tree 实跑。"""
     errs, loaded = check_all(catalog_types)
     if errs:
         return errs, 0, 0
@@ -556,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--answers", help="逗号分隔的选项 key/序号，如 yes,no,yes 或 q1=yes,q2=no")
     parser.add_argument("--interactive", action="store_true", help="交互式逐问")
     parser.add_argument("--list", action="store_true", help="列出全部类型")
-    parser.add_argument("--check", action="store_true", help="校验全部决策树与 21 类型覆盖")
+    parser.add_argument("--check", action="store_true", help="校验全部决策树与 catalog 类型覆盖")
     parser.add_argument("--check-paths", action="store_true", help="枚举全部根→终点路径并逐条实跑校验")
     parser.add_argument("--check-type", help="只校验一个类型的决策树")
     args = parser.parse_args(argv)
@@ -586,7 +587,7 @@ def main(argv: list[str] | None = None) -> int:
             if len(errs) > 50:
                 print(f"  ... 共 {len(errs)} 条错误")
             return 1
-        print(f"[ OK ] 未知型号决策树：21/21 类型、{n_paths} 条根→终点路径全部实跑通过，覆盖 {n_outcomes} 个终点")
+        print(f"[ OK ] 未知型号决策树：{len(catalog_types)}/{len(catalog_types)} 类型、{n_paths} 条根→终点路径全部实跑通过，覆盖 {n_outcomes} 个终点")
         return 0
 
     if args.check_type:
@@ -631,7 +632,7 @@ def main(argv: list[str] | None = None) -> int:
         if not tid:
             print(f"无法从描述判断设备类型（{how}）。", file=sys.stderr)
             print("不要猜类型：请先补充设备所在位置（泵房/格栅渠/脱水机房/阀门井/渠道等）、外观和动作（有没有电机/叶轮/链条/滤布/手轮），或拍铭牌和现场照片。", file=sys.stderr)
-            print("也可以用 --list 查看目录 21 类型，再用 --type 指定后重新诊断。", file=sys.stderr)
+            print(f"也可以用 --list 查看目录 {len(catalog_types)} 类型，再用 --type 指定后重新诊断。", file=sys.stderr)
             return 2
         print(f"设备类型推断：{catalog_types.get(tid, {}).get('name', tid)}（{how}）")
 

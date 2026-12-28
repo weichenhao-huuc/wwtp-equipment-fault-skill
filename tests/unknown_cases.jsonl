@@ -26,3 +26,5 @@
 {"id": "un26", "text": "池子上有个东西不转了", "expect": "unknown"}
 {"id": "un27", "text": "潜水泵漏电了，人碰到麻了一下", "expect": "safety-stop"}
 {"id": "un28", "text": "控制柜冒烟还有焦糊味", "expect": "safety-stop"}
+{"id": "un29", "text": "冷却塔风机不转，还有点异响", "expect": "type:cooling-tower"}
+{"id": "un30", "text": "斯频德 CT-500 冷却塔水温降不下来", "expect": "type:cooling-tower"}
