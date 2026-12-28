@@ -236,6 +236,14 @@ causes:
     doc: jingong-jgr
     section: 九 风机常见故障、原因及排除对策
     quote: "加强地基强度"
+  - type: case
+    case_id: jingong-jsme-roots-base-vibration-2024
+    title: Vibration of Belt-driven Roots Blower
+    author: 日本机械学会振动数据库（v_BASE）委员会
+    year: 2024
+    venue: 日本机械学会（JSME）DMC 事例资料（v_BASE 事例 0828）
+    note: 跨品牌、跨行业 B 级弱旁证：三叶罗茨鼓风机 45 kW、4 根 V 带驱动（厂名、行业、品牌、型号未写），公共底座槽钢地脚螺栓悬挑固定在翼缘上，底座刚度不足，33.8 Hz（4 倍皮带频率）与锤击测得 37 Hz 固有频率接近而共振，机体振动 50 μm0-P、机械密封漏油 1 cc/h；槽钢上下翼缘间加筋板并在槽钢下缝隙灌浆填实后固有频率升至 55.2 Hz、振动半幅降至 10 μm0-P、9 天漏油 0 cc。仅作“基础/公共底座刚度不足→异常振动”弱旁证，原文为槽钢公共底座而非 JGR 混凝土基础，不套 33.8/37/55.2 Hz、50/10 μm、1 cc/h 等数值，不计 JGR 型号级覆盖；机械密封漏油不是 JGR oil-leak c1“齿轮油过多”，不挂 oil-leak。
+    quote: "Hammering in the vertical direction of the common base for blower installation resulted in a strong response of a 37Hz natural frequency on the anti-drive side base, which is close to the major component of vibrations of 33.8Hz (4th of belt frequency)."
 - id: c8
   cause: 管道共鸣
   prior: low
