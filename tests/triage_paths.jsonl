@@ -2239,3 +2239,99 @@
 {"id": "t2239", "fault": "plate-filter-jingjin-kzg-puller-reset-chatter", "answers": {"q1": "a", "q2": "b"}, "expect": "conclude:c1"}
 {"id": "t2240", "fault": "plate-filter-jingjin-kzg-puller-reset-chatter", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
 {"id": "t2241", "fault": "plate-filter-jingjin-kzg-puller-reset-chatter", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2242", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2243", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2244", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2245", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2246", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2247", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2248", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2249", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2250", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2251", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2252", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t2253", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t2254", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13"}
+{"id": "t2255", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "a"}, "expect": "conclude:c14"}
+{"id": "t2256", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "a"}, "expect": "conclude:c15"}
+{"id": "t2257", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "a"}, "expect": "conclude:c16"}
+{"id": "t2258", "fault": "screw-pump-seepex-bn-no-suction", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b"}, "expect": "other"}
+{"id": "t2259", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2260", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2261", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2262", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2263", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2264", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2265", "fault": "screw-pump-seepex-bn-uneven-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2266", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2267", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2268", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2269", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2270", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2271", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2272", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2273", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2274", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2275", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2276", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t2277", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12"}
+{"id": "t2278", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13"}
+{"id": "t2279", "fault": "screw-pump-seepex-bn-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b"}, "expect": "other"}
+{"id": "t2280", "fault": "screw-pump-seepex-bn-low-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2281", "fault": "screw-pump-seepex-bn-low-pressure", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2282", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2283", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2284", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2285", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2286", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2287", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2288", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2289", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2290", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2291", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2292", "fault": "screw-pump-seepex-bn-no-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b"}, "expect": "other"}
+{"id": "t2293", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2294", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2295", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2296", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2297", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2298", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2299", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2300", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2301", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2302", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2303", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t2304", "fault": "screw-pump-seepex-bn-stuck", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b"}, "expect": "other"}
+{"id": "t2305", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2306", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2307", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2308", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2309", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2310", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2311", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2312", "fault": "screw-pump-seepex-bn-loud-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t2313", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2314", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2315", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2316", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2317", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2318", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2319", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2320", "fault": "screw-pump-seepex-bn-motor-overheat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t2321", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2322", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2323", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2324", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2325", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2326", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2327", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2328", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2329", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2330", "fault": "screw-pump-seepex-bn-short-stator-life", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t2331", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2332", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2333", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2334", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2335", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2336", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2337", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}

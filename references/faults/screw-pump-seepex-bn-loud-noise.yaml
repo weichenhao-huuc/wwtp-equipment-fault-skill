@@ -1,0 +1,196 @@
+id: screw-pump-seepex-bn-loud-noise
+equipment: 螺杆泵（单螺杆渐进容积泵）
+applies_to:
+  brand: SEEPEX（西派克）
+  series: BN 2-12S–17-12S 单螺杆泵（渐进容积泵）
+  models:
+  - SEEPEX BN 2-12S、5-12S、10-12S、17-12S（手册封面/内页覆盖；具体订单型号、级数、压力、材质、转速、功率、轴封型式按铭牌、commission no.、data sheet 与订货资料核对；不含 35-12S/52-12S/70-12S 及 MD、CS、BTVE、料斗泵等其他系列）
+title: SEEPEX BN 泵运行噪声大（泄漏、吸程、联轴器、转速过高、万向节间隙/磨损、轴承损坏）
+phenomenon:
+- SEEPEX BN 2-12S 泵运行噪声大
+- 西派克 BN 单螺杆泵噪音大
+- SEEPEX BN 10-12S 运行时发出异响
+- SEEPEX BN 单螺杆泵声音大
+- SEEPEX BN 单螺杆泵异响
+triage:
+- id: q1
+  ask: 按 8-r3 核对：吸入管路或轴封处是否有漏气/泄漏？（原表本行未勾 P10 轴封泄漏，照录）
+  why: 手册第 8 章 8-r3 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r3 这一条原因
+  options:
+  - key: a
+    text: 吸入管或轴封处有泄漏
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r4 核对：现场吸程/吸入高度是否超过该台泵数据表允许值，或吸入管截面偏小、过滤器过小、吸入阀未全开？
+  why: 手册第 8 章 8-r4 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r4 这一条原因
+  options:
+  - key: a
+    text: 吸程过大，或吸入管/过滤器/吸入阀条件不足
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r10 核对：联轴器及泵与驱动机相对位置是否异常，检查发现联轴器齿磨损、对中偏差或连接松动？（原表原因栏为操作指令 Check coupling.，照录）
+  why: 手册第 8 章 8-r10 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r10 这一条原因
+  options:
+  - key: a
+    text: 联轴器齿磨损、对中偏差或连接松动（原表原因栏为操作指令，照录）
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r12 核对：实测转速是否高于该台泵数据表/该工况要求？
+  why: 手册第 8 章 8-r12 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r12 这一条原因
+  options:
+  - key: a
+    text: 转速过高
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r13 核对：万向节/连杆衬套间隙是否偏大或衬套安装异常？
+  why: 手册第 8 章 8-r13 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r13 这一条原因
+  options:
+  - key: a
+    text: 万向节间隙过大或连杆衬套安装异常
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 8-r16 核对：万向节零件（销、衬套等）是否磨损？
+  why: 手册第 8 章 8-r16 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r16 这一条原因
+  options:
+  - key: a
+    text: 万向节零件磨损
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来
+    then: q7
+- id: q7
+  ask: 按 8-r24 核对：泵传动箱或驱动装置内轴承是否损坏？（原表同时勾选轴封泄漏 P10，照录）
+  why: 手册第 8 章 8-r24 原表在“泵运行噪声大”现象列勾选，逐项排查；本条只核对 8-r24 这一条原因
+  options:
+  - key: a
+    text: 传动箱或驱动装置内轴承损坏
+    conclude:
+    - c7
+  - key: b
+    text: 未见/不符合
+    other: 原表该现象列出的原因均未对上；请停机断电、泄压后按手册第 8 章核对 data sheet/commission no. 并联系 SEEPEX 售后，不要干转试泵或擅自拆检带压/带电部件。
+  - key: c
+    text: 看不出来
+    other: 原表该现象列出的原因均未对上；请停机断电、泄压后按手册第 8 章核对 data sheet/commission no. 并联系 SEEPEX 售后，不要干转试泵或擅自拆检带压/带电部件。
+causes:
+- id: c1
+  cause: 吸入管或轴封泄漏
+  prior: high
+  confirm: 吸入管路或轴封处有漏气/泄漏，导致吸入不足、流量脉动、噪声或泵不输送；原表本行未勾轴封外部泄漏（P10），照录
+  fix: 消除泄漏。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r3
+    quote: Suction pipe or shaft seal leaking.
+- id: c2
+  cause: 吸入高度（吸程）过大
+  prior: medium
+  confirm: 现场吸程/吸入高度超过该台泵数据表允许值，或吸入管截面偏小、过滤器过小、吸入阀未全开
+  fix: 检查吸程；必要时增大吸入管截面积、使用更大过滤器、全开吸入侧阀门。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r4
+    quote: Suction head too great.
+  - type: case
+    case_id: seepex-bn10-6l-scum-suction-lift-2025
+    title: Analisa Kerusakan Pompa Progressive Cavity Pada Pengoperasian di Kolam Lumpur Scum Dengan Posisi Suction Lift
+    author: Riki Candra Putra、Jamaludin
+    year: 2025
+    venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
+    note: 同上 BN 10-6L 案例：首次投运即出现异常噪声和容量不足，现场吸程 4 m 高于数据表 max 2.5 m；只作 8-r4 吸程过大→P7 噪声跨规格弱旁证，不套数值。
+    quote: Kerusakan awal terlihat saat pertama kali pompa digunakan yaitu timbulnya suara yang tidak normal dan kapasitas yang kurang.
+- id: c3
+  cause: 联轴器需检查（原表原因栏为操作指令 Check coupling.）
+  prior: medium
+  confirm: 检查联轴器及泵与驱动机相对位置，发现联轴器齿磨损、对中偏差或连接松动，表现为运行噪声大或电机过热；原表原因栏是操作指令而非故障原因，照录
+  fix: 必要时相对驱动机移动泵体，检查联轴器齿磨损，必要时重新校正联轴器。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r10
+    quote: Check coupling.
+- id: c4
+  cause: 转速过高
+  prior: medium
+  confirm: 实测转速高于该台泵数据表/该工况要求，高粘度介质下出现吸入不足、流量脉动、噪声或汽蚀风险
+  fix: 对高粘度介质降低转速，注意汽蚀风险。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r12
+    quote: Rotation speed too high.
+- id: c5
+  cause: 万向节间隙过大
+  prior: low
+  confirm: 检查万向节/连杆衬套间隙偏大或衬套安装异常，泵运行噪声大
+  fix: 检查连杆衬套的安装。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r13
+    quote: Joint play too large.
+- id: c6
+  cause: 万向节零件磨损
+  prior: medium
+  confirm: 检查万向节零件（销、衬套等）磨损，伴随吸料不足、能力下降、泵不输送或噪声
+  fix: 更换万向节零件，使用 seepex 销式万向节润滑脂。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r16
+    quote: Joint parts worn.
+- id: c7
+  cause: 泵传动箱或驱动装置内轴承损坏
+  prior: low
+  confirm: 检查传动箱/驱动装置轴承损坏，表现为运行噪声大；原表本行同时勾选轴封泄漏（P10），照录，未见轴封异常时不得只凭轴封泄漏判定轴承损坏
+  fix: 更换轴承。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r24
+    quote: Bearings in pump drive housing or drive unit defective.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修前按手册第 1.7、7.1 节停机、泄压、断开全部能源并防重新启动；严禁干运转，不得超出该台泵技术数据/性能数据运行，拆泵前清除管路余压与物料。手册原文要求：不得在设备未停机、未泄压时作业，断主开关/拔电源插头并防重启，启动前灌泵并确保吸入侧有足够介质（手册正文称干运转保护 TSE、故障表称 DRP，照原文分别引用，不擅自统一为具体型号或参数）；噪声 >C 75 dB(A) 只是耳罩参考线，不是故障阈值；维护时按介质佩戴安全鞋、护目镜、防护手套、耳罩、安全帽、防护服；吊装使用吊装点并注意中心。手册未给 LOTO、有限空间、临水/高处防坠、动火、洗眼器/应急淋浴、化学品围堰、H2S/沼气检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与洗眼器；出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

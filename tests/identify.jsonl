@@ -325,3 +325,8 @@
 {"id": "i325", "text": "景津 KZG-U 压滤机", "expect": "line:plate-filter-jingjin-kzg"}
 {"id": "i326", "text": "景津压滤机", "expect": "line:plate-filter-jingjin-kzg"}
 {"id": "i327", "text": "景津高效快开压滤机", "expect": "line:plate-filter-jingjin-kzg"}
+{"id": "i328", "text": "SEEPEX BN 2-12S 单螺杆泵", "expect": "line:screw-pump-seepex-bn"}
+{"id": "i329", "text": "西派克 BN 5-12S 螺杆泵", "expect": "line:screw-pump-seepex-bn"}
+{"id": "i330", "text": "SEEPEX BN 17-12S 螺杆泵", "expect": "line:screw-pump-seepex-bn"}
+{"id": "i331", "text": "西派克 BN 单螺杆泵", "expect": "line:screw-pump-seepex-bn"}
+{"id": "i332", "text": "SEEPEX MD 0015-24 螺杆泵", "expect": "type:screw-pump"}

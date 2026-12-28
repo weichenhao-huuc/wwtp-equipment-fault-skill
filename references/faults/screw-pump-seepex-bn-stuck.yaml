@@ -1,0 +1,317 @@
+id: screw-pump-seepex-bn-stuck
+equipment: 螺杆泵（单螺杆渐进容积泵）
+applies_to:
+  brand: SEEPEX（西派克）
+  series: BN 2-12S–17-12S 单螺杆泵（渐进容积泵）
+  models:
+  - SEEPEX BN 2-12S、5-12S、10-12S、17-12S（手册封面/内页覆盖；具体订单型号、级数、压力、材质、转速、功率、轴封型式按铭牌、commission no.、data sheet 与订货资料核对；不含 35-12S/52-12S/70-12S 及 MD、CS、BTVE、料斗泵等其他系列）
+title: SEEPEX BN 泵卡死/泵不输送（泄漏、背压、干转、异物、磨损、万向节、堵塞、高温、含固、硬化、溶胀）
+phenomenon:
+- SEEPEX BN 2-12S 泵卡死
+- 西派克 BN 泵不输送
+- SEEPEX BN 单螺杆泵盘不动
+- SEEPEX BN 17-12S 泵堵转/不泵料
+- SEEPEX BN 单螺杆泵不泵料
+- SEEPEX BN 单螺杆泵堵转
+triage:
+- id: q1
+  ask: 按 8-r3 核对：吸入管路或轴封处是否有漏气/泄漏？（原表本行未勾 P10 轴封泄漏，照录）
+  why: 手册第 8 章 8-r3 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r3 这一条原因
+  options:
+  - key: a
+    text: 吸入管或轴封处有泄漏
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r8 核对：用压力表实测压力头/出口压力是否超过该台泵数据表或订货允许值，或排出管过长、管径偏小、弯头多导致背压高？
+  why: 手册第 8 章 8-r8 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r8 这一条原因
+  options:
+  - key: a
+    text: 压力头/出口压力过大或背压高
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r9 核对：吸入侧是否缺料、未灌泵、吸入管未充满或液位过低，导致泵部分/完全干运转？
+  why: 手册第 8 章 8-r9 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r9 这一条原因
+  options:
+  - key: a
+    text: 泵部分或完全干运转
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r14 核对：拆泵检查是否发现抹布、塑料、金属、硬块等异物进入泵腔/定转子之间？
+  why: 手册第 8 章 8-r14 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r14 这一条原因
+  options:
+  - key: a
+    text: 泵内有异物
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r15 核对：拆检是否发现定子橡胶磨损、转子磨损/划伤？
+  why: 手册第 8 章 8-r15 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r15 这一条原因
+  options:
+  - key: a
+    text: 定子/转子磨损
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 8-r16 核对：万向节零件（销、衬套等）是否磨损？
+  why: 手册第 8 章 8-r16 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r16 这一条原因
+  options:
+  - key: a
+    text: 万向节零件磨损
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来
+    then: q7
+- id: q7
+  ask: 按 8-r17 核对：吸入管/过滤器是否堵塞或间歇堵塞？
+  why: 手册第 8 章 8-r17 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r17 这一条原因
+  options:
+  - key: a
+    text: 吸入管堵塞
+    conclude:
+    - c7
+  - key: b
+    text: 未见/不符合
+    then: q8
+  - key: c
+    text: 看不出来
+    then: q8
+- id: q8
+  ask: 按 8-r18 核对：实测介质温度是否超过该台泵数据表/订货允许值？（手册不给统一温度上限，按订单/厂家核对）
+  why: 手册第 8 章 8-r18 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r18 这一条原因
+  options:
+  - key: a
+    text: 输送液体温度过高
+    conclude:
+    - c8
+  - key: b
+    text: 未见/不符合
+    then: q9
+  - key: c
+    text: 看不出来
+    then: q9
+- id: q9
+  ask: 按 8-r20 核对：现场介质含固率或颗粒尺寸是否超过该台泵数据表/选型允许条件？（无统一数值，按订单与现场介质核对）
+  why: 手册第 8 章 8-r20 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r20 这一条原因
+  options:
+  - key: a
+    text: 含固率和/或颗粒尺寸过大
+    conclude:
+    - c9
+  - key: b
+    text: 未见/不符合
+    then: q10
+  - key: c
+    text: 看不出来
+    then: q10
+- id: q10
+  ask: 按 8-r22 核对：环境/介质温度降低后输送介质是否硬化？（手册未给具体温度限值，按介质特性/订单核对）
+  why: 手册第 8 章 8-r22 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r22 这一条原因
+  options:
+  - key: a
+    text: 低温下输送介质硬化
+    conclude:
+    - c10
+  - key: b
+    text: 未见/不符合
+    then: q11
+  - key: c
+    text: 看不出来
+    then: q11
+- id: q11
+  ask: 按 8-r23 核对：拆检是否发现定子溶胀/膨胀，或定子材质不能耐受输送介质？
+  why: 手册第 8 章 8-r23 原表在“泵卡死/不输送”现象列勾选，逐项排查；本条只核对 8-r23 这一条原因
+  options:
+  - key: a
+    text: 定子溶胀且不能耐受输送介质
+    conclude:
+    - c11
+  - key: b
+    text: 未见/不符合
+    other: 原表该现象列出的原因均未对上；请停机断电、泄压后按手册第 8 章核对 data sheet/commission no. 并联系 SEEPEX 售后，不要干转试泵或擅自拆检带压/带电部件。
+  - key: c
+    text: 看不出来
+    other: 原表该现象列出的原因均未对上；请停机断电、泄压后按手册第 8 章核对 data sheet/commission no. 并联系 SEEPEX 售后，不要干转试泵或擅自拆检带压/带电部件。
+causes:
+- id: c1
+  cause: 吸入管或轴封泄漏
+  prior: high
+  confirm: 吸入管路或轴封处有漏气/泄漏，导致吸入不足、流量脉动、噪声或泵不输送；原表本行未勾轴封外部泄漏（P10），照录
+  fix: 消除泄漏。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r3
+    quote: Suction pipe or shaft seal leaking.
+- id: c2
+  cause: 压力头（出口压力）过大
+  prior: medium
+  confirm: 用压力表实测压力头/出口压力超过该台泵数据表或订货允许值，或排出管过长、管径偏小、弯头多导致背压高
+  fix: 用压力表检查压力头；通过增大压力管截面积或缩短压力管降低压力头。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r8
+    quote: Pressure head too great.
+- id: c3
+  cause: 泵部分/完全干运转
+  prior: high
+  confirm: 吸入侧缺料、未灌泵、吸入管未充满或液位过低，泵在部分/完全无介质状态下运行，定子干摩擦/烧毁或密封线受损
+  fix: 检查吸入侧有足够输送介质；设置干运转保护 DRP（手册正文 6.3.1 用 TSE，按原文分别照录，不擅自统一为具体型号或参数）。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r9
+    quote: Pump running partially/ completely dry.
+  - type: case
+    case_id: seepex-bn10-6l-scum-suction-lift-2025
+    title: Analisa Kerusakan Pompa Progressive Cavity Pada Pengoperasian di Kolam Lumpur Scum Dengan Posisi Suction Lift
+    author: Riki Candra Putra、Jamaludin
+    year: 2025
+    venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
+    note: 同上 BN 10-6L 案例：干转后定子侵蚀、密封线受损，最终完全不能吸料建压/不能使用；原文未写“抱死/盘不动”，只按 P6“泵不输送”作低—中置信跨规格弱旁证。
+    quote: Pada akhirnya pompa tidak bisa digunakan lagi karena sudah tidak bisa menghisap dan memberikan tekanan lagi.
+- id: c4
+  cause: 泵内有异物
+  prior: high
+  confirm: 拆泵检查发现抹布、塑料、金属、硬块等异物进入泵腔/定转子之间，造成堵塞、泵不输送、卡死或定子磨损
+  fix: 拆泵清除异物，更换损坏件。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r14
+    quote: Foreign objects in pump.
+  - type: case
+    case_id: shenyang-beibu-pcm-screw-pump-2008
+    title: 城市污水处理厂设备国产化发展途径
+    author: 许书文，石大民（沈阳北部污水处理厂）
+    year: 2008
+    venue: 排水委员会第四届第二次年会论文（2008-05-01）；中国水网论文页收录
+    note: 沈阳北部污水处理厂污泥浓缩泵房 PCM 螺杆泵（非 SEEPEX，无型号）：污泥中大量杂物造成泵堵塞、塑料定子磨损不能使用，后国产转子/定子运行两年多；原文未写“抱死/盘不动”，按 P6“泵不输送/堵塞不能使用”作低—中置信跨品牌弱旁证，不套国产化经验/寿命。
+    quote: 由于污泥中含有大量杂物，造成污泥螺杆泵堵塞，致使泵的定子（塑料材质）磨损，不能使用。
+  - type: case
+    case_id: scotts-valley-wwtp-screw-pump-ragging-2025
+    title: Super Shredder to the Rescue!
+    author: Jane Cooper
+    year: 2025
+    venue: Franklin Miller, Inc. 官网 · Latest News / Case Study（厂商客户案例，带推广性质）
+    note: 美国 Scotts Valley 污水厂浮渣螺杆泵（未写品牌/型号，原文只称 screw pump，未确认单螺杆/PCP）：抹布/湿巾进入泵内缠绕至不能转动，拆泵用大扳手手动转动清除；只作 8-r14 异物→P6 卡死跨泵型低—中置信弱旁证，不把加装破碎机写成 BN 处置步骤。
+    quote: When the pumps ragged up and couldn’t turn, taking them apart was a constant issue.
+- id: c5
+  cause: 定子/转子磨损
+  prior: high
+  confirm: 拆检发现定子橡胶磨损、转子磨损/划伤，伴随吸料不足、流量下降、压力不足、泵不输送
+  fix: 拆泵并更换损坏件。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r15
+    quote: Stator/rotor worn.
+- id: c6
+  cause: 万向节零件磨损
+  prior: medium
+  confirm: 检查万向节零件（销、衬套等）磨损，伴随吸料不足、能力下降、泵不输送或噪声
+  fix: 更换万向节零件，使用 seepex 销式万向节润滑脂。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r16
+    quote: Joint parts worn.
+- id: c7
+  cause: 吸入管堵塞
+  prior: high
+  confirm: 检查吸入管/过滤器堵塞或间歇堵塞，导致吸料不足、能力下降、泵不输送；长期干转可致定子烧毁
+  fix: 清理吸入管。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r17
+    quote: Suction pipe blocked.
+- id: c8
+  cause: 输送液体温度过高
+  prior: medium
+  confirm: 实测介质温度超过该台泵数据表/订货允许值，可伴泵不吸入、不能启动/不输送、电机过热或定子过早磨损；手册不给统一温度上限
+  fix: 检查温度，使用缩小尺寸转子（undersize rotor，尺寸按订单/厂家，不自行换算）。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r18
+    quote: Temperature of pumping liquid too high.
+- id: c9
+  cause: 含固率和/或颗粒尺寸过大
+  prior: medium
+  confirm: 现场介质含固率或颗粒尺寸超过该台泵数据表/选型允许条件（无统一数值），可致吸料不足、启动/输送困难或定子过早磨损
+  fix: 降低泵转速，安装允许网孔的滤网；提高液体比例。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r20
+    quote: Solid content and/or grain size too great.
+- id: c10
+  cause: 温度低于某限值时输送介质硬化
+  prior: medium
+  confirm: 环境/介质温度低于该介质硬化限值，泵不吸入、不能启动/不输送、定子过早磨损或轴封泄漏；手册未给具体温度限值，按介质特性/订单核对
+  fix: 加热泵。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r22
+    quote: Conveying product hardens when the temperature drops below a certain limit.
+- id: c11
+  cause: 定子溶胀且不能耐受输送介质
+  prior: medium
+  confirm: 拆检发现定子溶胀/膨胀（如聚氨酯等材质与介质不相容），导致启动/运转困难、电机电流高、能力下降或定子过早失效
+  fix: 选用合适定子材质；使用缩小尺寸转子（undersize rotor，尺寸按订单/厂家，不自行换算）。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r23
+    quote: Stator swollen and unable to withstand conveying product.
+  - type: case
+    case_id: duwa-biosolids-dryer-stator-swelling-2025
+    title: DOWNRIVER UTILITY WASTEWATER AUTHORITY — JANUARY 9, 2025 MEETING MINUTES
+    author: Downriver Utility Wastewater Authority（DUWA）
+    year: 2025
+    venue: DUWA 官网公开董事会会议纪要 PDF（并引 2023-08、2024-05 纪要背景）
+    note: 同上 DUWA 案例：聚氨酯定子膨胀后仅约 75% 能力，最后连水都不转；只作 8-r23 定子溶胀→P6 泵不输送/不能运转同品牌跨系列弱旁证，原文未写抱死/盘不动，不套数值。
+    quote: These could operate about 75% of where they needed to. Veolia believes that they expanded and noted that they don’t run now even with water in them.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修前按手册第 1.7、7.1 节停机、泄压、断开全部能源并防重新启动；严禁干运转，不得超出该台泵技术数据/性能数据运行，拆泵前清除管路余压与物料。手册原文要求：不得在设备未停机、未泄压时作业，断主开关/拔电源插头并防重启，启动前灌泵并确保吸入侧有足够介质（手册正文称干运转保护 TSE、故障表称 DRP，照原文分别引用，不擅自统一为具体型号或参数）；噪声 >C 75 dB(A) 只是耳罩参考线，不是故障阈值；维护时按介质佩戴安全鞋、护目镜、防护手套、耳罩、安全帽、防护服；吊装使用吊装点并注意中心。手册未给 LOTO、有限空间、临水/高处防坠、动火、洗眼器/应急淋浴、化学品围堰、H2S/沼气检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与洗眼器；出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

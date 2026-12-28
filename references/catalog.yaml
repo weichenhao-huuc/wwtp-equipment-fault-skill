@@ -484,7 +484,7 @@ categories:
         typical_locations: [污泥泵房, 脱水机房, 加药间]
         traits: [有定子和转子（橡胶定子）, 出口脉动小、可输送高粘度污泥, 常配变频]
         excludes: [潜污泵（无定子）]
-        note: 当前只收录 NETZSCH NEMO NM BY 系列单螺杆泵（netzsch-nemo-nm-by）；NEMO NS、BP、SA、BT、MY 等其他系列及其他品牌螺杆泵未收录，不要套用。
+        note: 当前收录 2 个 active 系列：NETZSCH（耐驰）NEMO NM BY 单螺杆泵（netzsch-nemo-nm-by）与 SEEPEX（西派克）BN 2-12S–17-12S 单螺杆泵（screw-pump-seepex-bn）；NEMO NS、BP、SA、BT、MY 等其他系列、SEEPEX MD/CS/BTVE/料斗泵/35-12S 等超范围规格及其他品牌螺杆泵未收录，不要套用。
         lines:
           - id: netzsch-nemo-nm-by
             brand: NETZSCH（耐驰）
@@ -506,6 +506,25 @@ categories:
               - screw-pump-netzsch-nemo-nm-by-short-stator-life
               - screw-pump-netzsch-nemo-nm-by-short-rotor-life
               - screw-pump-netzsch-nemo-nm-by-shaft-seal-leak
+          - id: screw-pump-seepex-bn
+            brand: SEEPEX（西派克）
+            series: BN 2-12S–17-12S 单螺杆泵（渐进容积泵）
+            models: ["SEEPEX BN 2-12S、5-12S、10-12S、17-12S（手册封面/内页覆盖；具体订单型号、级数、压力、材质、转速、功率、轴封型式按铭牌、commission no.、data sheet 与订货资料核对；不含 35-12S/52-12S/70-12S 及 MD、CS、BTVE、料斗泵等其他系列）"]
+            status: active
+            manual: screw-pump-seepex-bn
+            aliases: ["SEEPEX BN", "西派克 BN", "SEEPEX BN 2-12S", "SEEPEX BN 5-12S", "SEEPEX BN 10-12S", "SEEPEX BN 17-12S", "西派克 BN 2-12S", "西派克 BN 5-12S", "西派克 BN 10-12S", "西派克 BN 17-12S", "BN 2-12S", "BN 5-12S", "BN 10-12S", "BN 17-12S", "2-12S", "5-12S", "10-12S", "17-12S", "西派克 2-12S", "西派克 5-12S", "西派克 10-12S", "西派克 17-12S", "SEEPEX BN 2-12S–17-12S"]
+            note: "主源为 SEEPEX 原厂英文《Not Binding Operating and Assembly Instruction — Progressive Cavity Pump》Type BN 2-12S up to 17-12S，封面 Issue 26.06.2017，PDF 86 页，无统一总文档号、各章页脚分文件号；官方内容管理 CDN 直链（seepex.com 多次 429 后改用官方 azure-na-assets.contentstack.com 资产链接：https://azure-na-assets.contentstack.com/v3/assets/bltea0920168e0f3423/blt439738853b80573a/68541e84c70c918878b91478/bn-2-12s-up-to-17-12s-en.pdf）；任务单原给链接实际为 MD 0015-24–012-24（163 页），主审裁定不采用、改以官方 CDN 的 BN 2-12S–17-12S 为本 line 主源并如实标注。只收封面/内页 4 个规格 2-12S、5-12S、10-12S、17-12S；第 5.2.1 节表另现 35-12S/52-12S/70-12S 超封面范围，主审裁定不扩覆盖；不含 SEEPEX MD、CS、BTVE、料斗泵、SCT 其他型号段及 NETZSCH 等其他品牌。第 8 章故障表 10 现象列 P1–P10 × 25 原因行 8-r1–8-r25 共 86 个 X（35+51），按现象列拆 10 条条目、86 条原因记录（跨现象列重复 cause 保留各条目本地 c1…；25 行全覆盖、无重漏）。原表异常照录：8-r7 原因栏空白（仅纠正栏 Avoid air bubbles in the conveying product.），B 写“原表原因栏空白”不补造；8-r10 原因栏为操作指令 Check coupling.，照录；8-r1/8-r24 原表同时勾 P10、8-r3 未勾 P10，均照录并加注；r18/r23 undersize rotor 无尺寸/温度值，按订单/厂家不换算；TSE 与 DRP 分别照原文不统一具体型号；75 dB(A) 仅耳罩参考线非故障阈值。技术数据全部 commission-specific，无统一流量/压力/温度/粘度/含固率/颗粒/转速/功率/防护/噪声阈值，不套 NETZSCH NM BY、BN 10-6L、BN 52-6LS 等数值。C 岗采纳 12 篇跨品牌/跨规格/跨系列弱旁证、26 次引用：seepex-bn10-6l（同品牌 BN 10-6L 不同规格，8-r4/5/9）、gelsenkirchen（BN 52-6LS→35-6LAS 不同规格，8-r15）、duwa（SEEPEX 品牌系列未明，8-r23）、terneuzen（跨品牌，8-r8）、leiden（跨泵型，8-r5/17）、fotang（跨品牌，8-r9）、urumqi（跨品牌耐驰无型号，8-r9）、anqing（跨品牌，8-r15）、tongxiang（跨品牌，8-r15）、shenyang（跨品牌 PCM，8-r14）、scotts-valley（跨泵型未确认 PCP，8-r14）、weicun（跨品牌，8-r25）；覆盖 9/10 条目、21/86 原因、26 次引用，零案例 65 原因、整条零案例 1 条（uneven-flow 6 原因）；覆盖 9 条原因行（r4、r5、r8、r9、r14、r15、r17、r23、r25），其余 16 行零结果；wusong 只有对策无处置结果、qiantang 仅检索片段且未见目标现象列结果，均按主审裁决降 C3 边界不挂；同品牌同型号 BN 2-12S–17-12S 四要素案例 0 篇，不计型号级覆盖。"
+            entries:
+              - screw-pump-seepex-bn-no-start
+              - screw-pump-seepex-bn-no-suction
+              - screw-pump-seepex-bn-low-flow
+              - screw-pump-seepex-bn-low-pressure
+              - screw-pump-seepex-bn-uneven-flow
+              - screw-pump-seepex-bn-loud-noise
+              - screw-pump-seepex-bn-stuck
+              - screw-pump-seepex-bn-motor-overheat
+              - screw-pump-seepex-bn-short-stator-life
+              - screw-pump-seepex-bn-shaft-seal-leak
       - id: dosing-pump
         name: 计量泵/加药泵
         status: active

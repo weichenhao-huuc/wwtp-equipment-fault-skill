@@ -1,0 +1,172 @@
+id: screw-pump-seepex-bn-shaft-seal-leak
+equipment: 螺杆泵（单螺杆渐进容积泵）
+applies_to:
+  brand: SEEPEX（西派克）
+  series: BN 2-12S–17-12S 单螺杆泵（渐进容积泵）
+  models:
+  - SEEPEX BN 2-12S、5-12S、10-12S、17-12S（手册封面/内页覆盖；具体订单型号、级数、压力、材质、转速、功率、轴封型式按铭牌、commission no.、data sheet 与订货资料核对；不含 35-12S/52-12S/70-12S 及 MD、CS、BTVE、料斗泵等其他系列）
+title: SEEPEX BN 轴封泄漏（静摩擦、填料、沉积、硬化、轴承损坏、机械密封损坏）
+phenomenon:
+- SEEPEX BN 2-12S 轴封泄漏
+- 西派克 BN 单螺杆泵轴封漏料
+- SEEPEX BN 17-12S 机械密封漏泥
+- SEEPEX BN 单螺杆泵填料处漏液
+- SEEPEX BN 单螺杆泵轴封漏液
+triage:
+- id: q1
+  ask: 按 8-r1 核对：泵停机一段时间后定子/转子间静摩擦是否过大，导致启动困难或电机发热？（原表本行同时勾选轴封泄漏 P10，照录）
+  why: 手册第 8 章 8-r1 原表在“轴封泄漏”现象列勾选，逐项排查；本条只核对 8-r1 这一条原因
+  options:
+  - key: a
+    text: 定/转子间静摩擦过大，启动困难或电机发热
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r19 核对（仅装填料函的配置）：填料压盖是否过紧，或填料是否磨损？
+  why: 手册第 8 章 8-r19 原表在“轴封泄漏”现象列勾选，逐项排查；本条只核对 8-r19 这一条原因
+  options:
+  - key: a
+    text: 填料函过紧或填料磨损
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r21 核对：泵静止期间介质中固体是否沉积、结胶，导致再启动时吸料/启动异常或轴封泄漏？（原表同时勾选 P10，照录）
+  why: 手册第 8 章 8-r21 原表在“轴封泄漏”现象列勾选，逐项排查；本条只核对 8-r21 这一条原因
+  options:
+  - key: a
+    text: 泵静止时固体沉积或结胶
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r22 核对：环境/介质温度降低后输送介质是否硬化？（手册未给具体温度限值，按介质特性/订单核对）
+  why: 手册第 8 章 8-r22 原表在“轴封泄漏”现象列勾选，逐项排查；本条只核对 8-r22 这一条原因
+  options:
+  - key: a
+    text: 低温下输送介质硬化
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r24 核对：泵传动箱或驱动装置内轴承是否损坏？（原表同时勾选轴封泄漏 P10，照录）
+  why: 手册第 8 章 8-r24 原表在“轴封泄漏”现象列勾选，逐项排查；本条只核对 8-r24 这一条原因
+  options:
+  - key: a
+    text: 传动箱或驱动装置内轴承损坏
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 8-r25 核对（仅装机械密封的配置）：机械密封的密封环/O 形圈是否磨损、损坏或失去作用，轴封处是否泄漏？
+  why: 手册第 8 章 8-r25 原表在“轴封泄漏”现象列勾选，逐项排查；本条只核对 8-r25 这一条原因
+  options:
+  - key: a
+    text: 机械密封损坏
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    other: 原表该现象列出的原因均未对上；请停机断电、泄压后按手册第 8 章核对 data sheet/commission no. 并联系 SEEPEX 售后，不要干转试泵或擅自拆检带压/带电部件。
+  - key: c
+    text: 看不出来
+    other: 原表该现象列出的原因均未对上；请停机断电、泄压后按手册第 8 章核对 data sheet/commission no. 并联系 SEEPEX 售后，不要干转试泵或擅自拆检带压/带电部件。
+causes:
+- id: c1
+  cause: 定子/转子间静摩擦过大
+  prior: medium
+  confirm: 泵停机后定/转子间静摩擦过大，启动困难或电机发热；原表本行同时勾选轴封泄漏（P10），照录，不据此单独判定轴封损坏
+  fix: 在定子与转子之间施加润滑剂（液体皂）。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r1
+    quote: Static friction between stator/rotor too great.
+- id: c2
+  cause: 填料函过紧或填料磨损
+  prior: medium
+  confirm: 仅适用于装填料函的配置：检查填料函压盖过紧或填料磨损；轴封处可泄漏，也可因阻力导致吸料不足、能力下降、启动困难或电机过热
+  fix: 松开或收紧填料压盖；更换不可用填料环。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r19
+    quote: Gland packing too firm/ worn.
+- id: c3
+  cause: 泵静止时固体沉积/结胶
+  prior: medium
+  confirm: 泵停机后介质中固体沉积、结胶，再启动时泵不吸入、不能启动、定子过早磨损或轴封泄漏；原表同时勾选轴封泄漏（P10），照录
+  fix: 立即冲洗并清理泵。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r21
+    quote: Sedimentation/gumming of solids when pump stationary.
+- id: c4
+  cause: 温度低于某限值时输送介质硬化
+  prior: medium
+  confirm: 环境/介质温度低于该介质硬化限值，泵不吸入、不能启动/不输送、定子过早磨损或轴封泄漏；手册未给具体温度限值，按介质特性/订单核对
+  fix: 加热泵。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r22
+    quote: Conveying product hardens when the temperature drops below a certain limit.
+- id: c5
+  cause: 泵传动箱或驱动装置内轴承损坏
+  prior: low
+  confirm: 检查传动箱/驱动装置轴承损坏，表现为运行噪声大；原表本行同时勾选轴封泄漏（P10），照录，未见轴封异常时不得只凭轴封泄漏判定轴承损坏
+  fix: 更换轴承。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r24
+    quote: Bearings in pump drive housing or drive unit defective.
+- id: c6
+  cause: 机械密封损坏
+  prior: high
+  confirm: 仅适用于装机械密封的配置：检查机械密封动环/静环/密封环或 O 形圈磨损、损坏或失去作用，轴封处泄漏
+  fix: 检查密封环（原文 sliprings）与 O 形圈的磨损/耐介质性，必要时更换。
+  sources:
+  - type: manual
+    doc: screw-pump-seepex-bn
+    section: 8-r25
+    quote: Mechanical seal defective.
+  - type: case
+    case_id: weicun-waterworks-screw-pump-seal-2024
+    title: 《精细在心，责任在肩，快速修复污泥螺杆泵》/《奋战在一线的最美抢修人——脱泥机房螺杆泵维修》
+    author: 无个人署名；署“来源：常州通用自来水有限公司”
+    year: 2024
+    venue: 常州网（cz001.com.cn，常州广播电视台）转载中吴网（供水企业供稿）
+    note: 常州魏村水厂污泥螺杆泵（未写品牌/型号，非 SEEPEX BN）：销子磨损滑落致机械密封拉松失去作用、动轴偏移、泥浆大量泄漏，更换机械密封后恢复；原文未写动环/配对环端面磨损，只作 8-r25 机械密封失效→P10 跨品牌低—中置信弱旁证，不挂 r19/r3/r16。
+    quote: 销子磨损滑落从而导致作用力将机械密封拉松失去作用
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修前按手册第 1.7、7.1 节停机、泄压、断开全部能源并防重新启动；严禁干运转，不得超出该台泵技术数据/性能数据运行，拆泵前清除管路余压与物料。手册原文要求：不得在设备未停机、未泄压时作业，断主开关/拔电源插头并防重启，启动前灌泵并确保吸入侧有足够介质（手册正文称干运转保护 TSE、故障表称 DRP，照原文分别引用，不擅自统一为具体型号或参数）；噪声 >C 75 dB(A) 只是耳罩参考线，不是故障阈值；维护时按介质佩戴安全鞋、护目镜、防护手套、耳罩、安全帽、防护服；吊装使用吊装点并注意中心。手册未给 LOTO、有限空间、临水/高处防坠、动火、洗眼器/应急淋浴、化学品围堰、H2S/沼气检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与洗眼器；出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。
