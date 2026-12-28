@@ -1,0 +1,155 @@
+id: plate-filter-jingjin-kzg-pressure-hold-loss
+equipment: 板框压滤机
+applies_to:
+  brand: 景津压滤机集团有限公司
+  series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+  models:
+  - 景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）
+title: 景津 KZG-U 压滤机保压不灵（活塞密封圈/油路泄漏/液控单向阀失灵）
+phenomenon:
+- 景津 KZG-U 压滤机保压不灵
+- 景津压滤机保不住压
+- 景津压滤机压紧后掉压
+- 景津压滤机保压时压力持续下降
+- 板框压滤机保压不灵
+- 压滤机保不住压
+- 压滤机泄压
+triage:
+- id: q1
+  ask: 压紧后看压力表并检查液压管路：油管、接头、阀块处有没有明显外部泄漏？
+  why: 原表 9-r2 第 2 条原因为油路泄漏，先做外部目视检查
+  options:
+  - key: a
+    text: 油管、接头或阀块处有明显外部泄漏
+    conclude:
+    - c2
+  - key: b
+    text: 外部无明显泄漏
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 断电泄压后检查油缸活塞密封：活塞密封圈是否磨损、内部串油，保压时压力持续下降？
+  why: 原表 9-r2 第 1 条原因为活塞密封圈磨损
+  options:
+  - key: a
+    text: 活塞密封圈磨损或油缸内部串油
+    conclude:
+    - c1
+  - key: b
+    text: 活塞密封未见异常
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 检查液控单向阀：是否失灵、关闭不严、密封损坏或堵塞，导致保不住压？
+  why: 原表 9-r2 第 3 条原因为液控单向阀失灵
+  options:
+  - key: a
+    text: 液控单向阀失灵、关闭不严或堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 液控单向阀无明显异常或判断不出
+    other: 原表“保压不灵”列出活塞密封圈磨损、油路泄漏、液控单向阀失灵三类原因均未对上；请停机断电、泄压后联系景津售后检查，不要擅自调整压力表上下限或拆卸带压管路。
+causes:
+- id: c1
+  cause: 活塞密封圈磨损
+  prior: high
+  confirm: 压紧后保压时压力持续下降，检查油缸活塞密封圈磨损或内部串油
+  fix: 更换密封圈。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r2
+    quote: 活塞密封圈磨损
+  - type: case
+    case_id: xinshao-chenzhou-1a-filter-press-pressure-2026
+    title: 湖南矿产集团新龙矿业新邵辰州：隐患不过夜 抢修保稳产
+    author: 曾颖、朱燕君
+    year: 2026
+    venue: 湖南省国资融媒体中心（湖南民生网移动端页面转载）
+    note: 新邵辰州压滤车间 1A 压滤机（原文未写品牌/型号，非景津 KZG-U，矿山金精矿压滤）：压力持续回落并间断“咔嗒”异响，确认液压缸密封圈损毁、密封圈严重破损，更换密封圈后稳压恢复；原文只写“液压缸密封圈”，未写“活塞”，只作保压不灵/密封圈损坏跨品牌、跨行业弱旁证，不套用 25 MPa/30 min/60 L/4 套/15 块等数值。
+    quote: 确认故障为液压缸密封圈损毁
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢大型污水处理站 XMK560-1500-U 全自动厢式板框压滤机（未写品牌，非景津 KZG-U）：2.2 写压紧板压力不足或不能保压，原因含“主油缸密封损坏或板框主梁架变形造成油缸活塞杆密封磨损失效”，只作油缸活塞杆密封磨损跨品牌弱旁证，原文另含主梁变形，不套用 0.6/8.0 MPa、3~5 mm 等数值。
+    quote: 主油缸密封损坏或板框主梁架变形造成油缸活塞杆密封磨损失效
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.2 保压失灵段要求检查油路、活塞密封圈是否泄漏；只作活塞密封圈泄漏跨品牌弱旁证，原文同时列液控单向阀，已分开挂 c3，不套用 300 m²/8–18 MPa 等数值。
+    quote: 检查油路、活塞密封圈是否泄漏
+- id: c2
+  cause: 油路泄漏
+  prior: high
+  confirm: 停机泄压后检查油管、接头或阀块处有明显外部泄漏
+  fix: 检修油路。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r2
+    quote: 油路泄漏
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.4.1 列“管路外泄漏（修补或更换）”；只作油路外部泄漏跨品牌弱旁证，原文未特指阀块/接头，不套数值。
+    quote: 管路外泄漏（修补或更换）
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤直接液化项目催化剂装置 4 台 ANDRITZ 隔膜压滤机（跨品牌/跨行业/跨型号，非景津 KZG-U）：3.2 液压系统故障原因含“液压系统泄漏”，为综合运行故障分析、非单次事件；只作油路泄漏致保压失灵跨品牌弱旁证，不套用 2000×2000/35 MPa/1.5 MPa/50℃ 等数值。
+    quote: 液压系统泄漏或高压段安全卸压阀设定太低、油缸的密封件损坏
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.2 保压失灵段要求检查油路是否泄漏；只作油路泄漏跨品牌弱旁证，不套数值。
+    quote: 检查油路、活塞密封圈是否泄漏
+- id: c3
+  cause: 液控单向阀失灵
+  prior: medium
+  confirm: 检查液控单向阀发现失灵、关闭不严、密封损坏或堵塞，导致保不住压
+  fix: 清洗或更换。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r2
+    quote: 液控单向阀失灵
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.4.1 明列“液控单向阀失灵（更换）”；只作液控单向阀失灵跨品牌弱旁证，不套数值。
+    quote: 液控单向阀失灵（更换）
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.2 保压失灵段要求“更换液控单向阀密封圈、清洗液控单向阀体”，只作液控单向阀失灵/密封泄漏跨品牌弱旁证，不套数值。
+    quote: 更换液控单向阀密封圈、清洗液控单向阀体
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修液压系统前必须卸压并确认压力表回零；压紧或拉板时严禁将手伸入滤板之间整理滤布或清渣。手册原文要求：严禁缺滤板运行、压榨前物料必须充满滤室、工作时禁止维护或打开保护罩、启动前确认附近无人员和滤板间无异物、更换配板/隔膜板必须切断电源、带压不允许拆卸液压管路及元件、工作结束切断电源；手册原文未见 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，按项目补充停机断电挂牌上锁、清场监护、安全帽/护目镜/长袖工作服、临边系安全带、吊装/有限空间/动火专项审批。出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

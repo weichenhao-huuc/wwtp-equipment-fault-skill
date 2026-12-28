@@ -1,0 +1,171 @@
+id: plate-filter-jingjin-kzg-plate-break
+equipment: 板框压滤机
+applies_to:
+  brand: 景津压滤机集团有限公司
+  series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+  models:
+  - 景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）
+title: 景津 KZG-U 压滤机滤板破裂（滤布破损/滤饼未充满就压榨/进料太快/进料孔堵塞/出液口堵塞）
+phenomenon:
+- 景津 KZG-U 压滤机滤板破裂
+- 景津压滤机滤板开裂
+- 景津压滤机隔膜板破裂
+- 景津压滤机压榨时滤板损坏
+- 板框压滤机滤板破裂
+- 压滤机滤板开裂
+- 压滤机隔膜板破裂
+triage:
+- id: q1
+  ask: 停机断电泄压后检查滤布：是否有破损、破洞或撕裂？
+  why: 原表 9-r4 第 1 条原因为滤布破损
+  options:
+  - key: a
+    text: 滤布破损、有破洞或撕裂
+    conclude:
+    - c1
+  - key: b
+    text: 滤布完好
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 压榨前滤饼是否充满滤室（进料是否完成、滤室是否已满）？
+  why: 原表 9-r4 第 2 条原因为滤饼未充满滤室就进行压榨
+  options:
+  - key: a
+    text: 滤饼未充满滤室就压榨
+    conclude:
+    - c2
+  - key: b
+    text: 压榨前滤室已充满
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 回想或查看进料操作：进料速度是否太快？
+  why: 原表 9-r4 第 3 条原因为进料速度太快
+  options:
+  - key: a
+    text: 进料速度太快
+    conclude:
+    - c3
+  - key: b
+    text: 进料速度正常
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 停机泄压后检查滤板、隔膜板进料孔：是否堵塞、有结块或杂物？
+  why: 原表 9-r4 第 4 条原因为滤板隔膜板进料孔堵塞
+  options:
+  - key: a
+    text: 进料孔堵塞
+    conclude:
+    - c4
+  - key: b
+    text: 进料孔畅通
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 检查出液口/排液孔：是否被滤饼或杂物堵塞？
+  why: 原表 9-r4 第 5 条原因为出液口堵塞
+  options:
+  - key: a
+    text: 出液口堵塞
+    conclude:
+    - c5
+  - key: b
+    text: 出液口畅通或上述五类均未对上
+    other: 原表“滤板破裂”列出滤布破损、滤饼未充满滤室就压榨、进料速度太快、滤板隔膜板进料孔堵塞、出液口堵塞五类原因均未对上；请停机断电、泄压后联系景津售后检查，不要擅自提高压紧压力或压榨压力，不要继续带病压榨。
+causes:
+- id: c1
+  cause: 滤布破损
+  prior: high
+  confirm: 停机泄压后发现滤布破损、破洞或撕裂，并出现滤板破裂/异常受压
+  fix: 及时更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r4
+    quote: 滤布破损
+- id: c2
+  cause: 滤饼未充满滤室就进行压榨
+  prior: high
+  confirm: 压榨前滤室/滤饼未充满，提前压榨导致隔膜滤板受力异常或损坏
+  fix: 滤饼充满滤室后进行压榨。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r4
+    quote: 滤饼未充满滤室就进行压榨
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（跨品牌/跨行业/跨型号，非景津 KZG-U）：3.1 滤板损坏原因含供料不足使滤板局部受力破损，3.3 明确空腔或未进满料腔体不允许压榨；为综合运行分析、非单次事件，只作滤室未充满/供料不足导致滤板损坏的跨品牌弱旁证，不套 2000×2000/35 MPa/1.5 MPa/50℃ 等数值。
+    quote: 隔膜压滤机的供料不足或料液中含有固体颗粒，同样会使滤板的局部受力形成破损
+- id: c3
+  cause: 进料速度太快
+  prior: medium
+  confirm: 进料速度过快导致滤板受力冲击/破裂
+  fix: 降低进料速度。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r4
+    quote: 进料速度太快
+- id: c4
+  cause: 滤板隔膜板进料孔堵塞
+  prior: high
+  confirm: 停机泄压后检查进料孔堵塞、结块或杂物，造成各滤室进料不均/受压差
+  fix: 清理进料孔。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r4
+    quote: 滤板隔膜板进料孔堵塞
+  - type: case
+    case_id: yuanjiacun-vpa2050-plate-fracture-2024
+    title: VPA2050压滤机板框破裂成因探索及对策
+    author: 董临明
+    year: 2024
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：太钢集团岚县矿业有限公司球团部）
+    note: 太钢袁家村铁矿 VPA2050 压滤机（铁矿石行业、跨品牌/跨型号，非景津 KZG-U）：注矿颈圈严重变形、注矿通道变小或夹矿堵塞，两侧注矿量/压力不同形成压力差，导致板框下部破裂，处置为更换变形颈圈、疏通喷嘴/注矿通道、冲洗滤板；原文用“注矿颈圈/注矿通道”术语，与“进料孔”机理相近但不完全同名；综合专题分析、非单次工单，不套用 4 个月/220 bar/26 块/25 块/413 个/浓度 ppm 等数值。
+    quote: 破裂板框间悬挂滤布的注矿颈圈存在严重变形，注矿通道变小或夹矿堵塞
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（跨品牌/跨行业/跨型号，非景津 KZG-U）：3.1 写催化剂料浆沉淀于中心进料孔、下次供料时中心孔堵塞，滤板间无介质仅受液压系统压力而损坏；为综合运行分析、非单次事件，只作进料孔堵塞跨品牌弱旁证，不套数值。
+    quote: 催化剂料浆沉淀于中心进料孔，导致下次供料时中心孔堵塞
+- id: c5
+  cause: 出液口堵塞
+  prior: medium
+  confirm: 停机泄压后检查出液口/排液孔被滤饼或杂物堵塞，滤板内压力异常
+  fix: 清理干净。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r4
+    quote: 出液口堵塞
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（跨品牌/跨行业/跨型号，非景津 KZG-U）：3.1 写流出口被固体颗粒堵塞、压力无处外泄使滤板损坏；为综合运行分析、非单次事件，只作出液口堵塞跨品牌弱旁证，不套数值。
+    quote: 若流出口被固体颗粒堵塞或是压滤机在启动过程中关闭了供料阀或出水阀，压力无处外泄，使得滤板造成损坏
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修液压系统前必须卸压并确认压力表回零；压紧或拉板时严禁将手伸入滤板之间整理滤布或清渣。手册原文要求：严禁缺滤板运行、压榨前物料必须充满滤室、工作时禁止维护或打开保护罩、启动前确认附近无人员和滤板间无异物、更换配板/隔膜板必须切断电源、带压不允许拆卸液压管路及元件、滤板或隔膜板损坏应及时更换否则引起其它滤板损坏、工作结束切断电源；手册原文未见 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，按项目补充停机断电挂牌上锁、清场监护、安全帽/护目镜/长袖工作服、临边系安全带、吊装/有限空间/动火专项审批。出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

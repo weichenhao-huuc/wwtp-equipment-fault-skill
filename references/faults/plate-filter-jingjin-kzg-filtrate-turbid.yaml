@@ -1,0 +1,123 @@
+id: plate-filter-jingjin-kzg-filtrate-turbid
+equipment: 板框压滤机
+applies_to:
+  brand: 景津压滤机集团有限公司
+  series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+  models:
+  - 景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）
+title: 景津 KZG-U 压滤机滤液不清（滤布破裂/滤布选择不当/滤布开孔过大/滤布缝合处开线）
+phenomenon:
+- 景津 KZG-U 压滤机滤液不清
+- 景津压滤机滤液浑浊
+- 景津压滤机出水带泥
+- 景津压滤机水嘴出浑液
+- 板框压滤机滤液不清
+- 压滤机滤液浑浊
+- 压滤机滤液跑泥
+triage:
+- id: q1
+  ask: 观察水嘴出口滤液并停机断电、卸压后检查滤布：滤布是否有破裂、破洞（出浑液水嘴附近的滤布）？
+  why: 原表 9-r6 第 1 条原因为滤布破裂；手册注意事项第 7 条要求发现滤液持续浑浊应在本循环完成后切断电源换已损滤布
+  options:
+  - key: a
+    text: 滤布破裂或有破洞
+    conclude:
+    - c1
+  - key: b
+    text: 滤布无破裂
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 核对滤布选型：是否与现场物料/工艺不匹配、选择不当？
+  why: 原表 9-r6 第 2 条原因为滤布选择不当
+  options:
+  - key: a
+    text: 滤布选择不当或与物料不匹配
+    conclude:
+    - c2
+  - key: b
+    text: 滤布选型无明显不当
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 检查滤布孔径：开孔是否过大？
+  why: 原表 9-r6 第 3 条原因为滤布开孔过大
+  options:
+  - key: a
+    text: 滤布开孔过大
+    conclude:
+    - c3
+  - key: b
+    text: 滤布开孔未见异常
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 检查滤布缝合处：是否开线、脱线？
+  why: 原表 9-r6 第 4 条原因为滤布缝合处开线
+  options:
+  - key: a
+    text: 滤布缝合处开线
+    conclude:
+    - c4
+  - key: b
+    text: 缝合处完好或上述四类均未对上
+    other: 原表“滤液不清”列出滤布破裂、滤布选择不当、滤布开孔过大、滤布缝合处开线四类原因均未对上；请在本工作循环完成后切断电源检查，必要时联系景津售后，不要带电处理滤布。
+causes:
+- id: c1
+  cause: 滤布破裂
+  prior: high
+  confirm: 滤液持续浑浊，检查出浑液水嘴附近滤布破裂/有破洞
+  fix: 更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r6
+    quote: 滤布破裂
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.3 写滤布破损、泄漏可使滤液浑浊；只作滤布破损致滤液浑（原文用“浑浊”）跨品牌弱旁证，不套用 300 m²/1360×1360×65 等数值。
+    quote: 滤布破损、泄漏可使滤液浑浊
+- id: c2
+  cause: 滤布选择不当
+  prior: medium
+  confirm: 核对滤布选型，确认与物料/工艺不匹配或选择不当
+  fix: 重新试验，更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r6
+    quote: 滤布选择不当
+- id: c3
+  cause: 滤布开孔过大
+  prior: medium
+  confirm: 检查滤布发现开孔过大，滤液带泥
+  fix: 更换滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r6
+    quote: 滤布开孔过大
+- id: c4
+  cause: 滤布缝合处开线
+  prior: medium
+  confirm: 检查滤布缝合处发现开线、脱线
+  fix: 重新缝合。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r6
+    quote: 滤布缝合处开线
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修液压系统前必须卸压并确认压力表回零；压紧或拉板时严禁将手伸入滤板之间整理滤布或清渣。手册原文要求：严禁缺滤板运行、压榨前物料必须充满滤室、工作时禁止维护或打开保护罩、启动前确认附近无人员和滤板间无异物、更换配板/隔膜板必须切断电源、带压不允许拆卸液压管路及元件、工作结束切断电源；手册原文另写发现滤液持续浑浊应在当前循环完成后切断电源更换已损滤布、冲洗滤板时不要让水溅到液压站或电控柜。手册原文未见 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，按项目补充停机断电挂牌上锁、清场监护、安全帽/护目镜/长袖工作服、临边系安全带、吊装/有限空间/动火专项审批。出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

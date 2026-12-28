@@ -571,3 +571,35 @@
 {"id": "c571", "kind": "diagnose", "text": "Marley NC 冷却塔减速器噪音：齿轮", "expect": "cooling-tower-marley-nc-reducer-noise"}
 {"id": "c572", "kind": "diagnose", "text": "Marley NC 冷却塔水循环系统中存在水垢和杂物：排污不充分", "expect": "cooling-tower-marley-nc-water-system-scale-debris"}
 {"id": "c573", "kind": "diagnose", "text": "Marley NC 冷却塔水循环系统中存在水垢和杂物：水处理存在缺陷", "expect": "cooling-tower-marley-nc-water-system-scale-debris"}
+{"id": "c574", "kind": "diagnose", "text": "景津KZG-U压滤机油压不足：溢流阀损坏", "expect": "plate-filter-jingjin-kzg-oil-pressure-low"}
+{"id": "c575", "kind": "diagnose", "text": "景津KZG-U压滤机油压不足：油位不够", "expect": "plate-filter-jingjin-kzg-oil-pressure-low"}
+{"id": "c576", "kind": "diagnose", "text": "景津KZG-U压滤机油压不足：油泵损坏", "expect": "plate-filter-jingjin-kzg-oil-pressure-low"}
+{"id": "c577", "kind": "diagnose", "text": "景津KZG-U压滤机油压不足：阀块和接头处泄漏", "expect": "plate-filter-jingjin-kzg-oil-pressure-low"}
+{"id": "c578", "kind": "diagnose", "text": "景津KZG-U压滤机油压不足：油缸密封圈磨损", "expect": "plate-filter-jingjin-kzg-oil-pressure-low"}
+{"id": "c579", "kind": "diagnose", "text": "景津KZG-U压滤机油压不足：阀内漏油", "expect": "plate-filter-jingjin-kzg-oil-pressure-low"}
+{"id": "c580", "kind": "diagnose", "text": "景津KZG-U压滤机保压不灵：活塞密封圈磨损", "expect": "plate-filter-jingjin-kzg-pressure-hold-loss"}
+{"id": "c581", "kind": "diagnose", "text": "景津KZG-U压滤机保压不灵：油路泄漏", "expect": "plate-filter-jingjin-kzg-pressure-hold-loss"}
+{"id": "c582", "kind": "diagnose", "text": "景津KZG-U压滤机保压不灵：液控单向阀失灵", "expect": "plate-filter-jingjin-kzg-pressure-hold-loss"}
+{"id": "c583", "kind": "diagnose", "text": "景津KZG-U压滤机滤板隔膜板之间漏料：料泵压力流量超高", "expect": "plate-filter-jingjin-kzg-plate-leak"}
+{"id": "c584", "kind": "diagnose", "text": "景津KZG-U压滤机滤板隔膜板之间漏料：滤板隔膜板密封面夹有杂物", "expect": "plate-filter-jingjin-kzg-plate-leak"}
+{"id": "c585", "kind": "diagnose", "text": "景津KZG-U压滤机滤板隔膜板之间漏料：滤布不平整，有折叠", "expect": "plate-filter-jingjin-kzg-plate-leak"}
+{"id": "c586", "kind": "diagnose", "text": "景津KZG-U压滤机滤板隔膜板之间漏料：油压不足", "expect": "plate-filter-jingjin-kzg-plate-leak"}
+{"id": "c587", "kind": "diagnose", "text": "景津KZG-U压滤机滤板破裂：滤布破损", "expect": "plate-filter-jingjin-kzg-plate-break"}
+{"id": "c588", "kind": "diagnose", "text": "景津KZG-U压滤机滤板破裂：滤饼未充满滤室就进行压榨", "expect": "plate-filter-jingjin-kzg-plate-break"}
+{"id": "c589", "kind": "diagnose", "text": "景津KZG-U压滤机滤板破裂：进料速度太快", "expect": "plate-filter-jingjin-kzg-plate-break"}
+{"id": "c590", "kind": "diagnose", "text": "景津KZG-U压滤机滤板破裂：滤板隔膜板进料孔堵塞", "expect": "plate-filter-jingjin-kzg-plate-break"}
+{"id": "c591", "kind": "diagnose", "text": "景津KZG-U压滤机滤板破裂：出液口堵塞", "expect": "plate-filter-jingjin-kzg-plate-break"}
+{"id": "c592", "kind": "diagnose", "text": "景津KZG-U压滤机滤板向上抬起：安装基础不准", "expect": "plate-filter-jingjin-kzg-plate-lift"}
+{"id": "c593", "kind": "diagnose", "text": "景津KZG-U压滤机滤板向上抬起：滤板下部除渣不净", "expect": "plate-filter-jingjin-kzg-plate-lift"}
+{"id": "c594", "kind": "diagnose", "text": "景津KZG-U压滤机滤液不清：滤布破裂", "expect": "plate-filter-jingjin-kzg-filtrate-turbid"}
+{"id": "c595", "kind": "diagnose", "text": "景津KZG-U压滤机滤液不清：滤布选择不当", "expect": "plate-filter-jingjin-kzg-filtrate-turbid"}
+{"id": "c596", "kind": "diagnose", "text": "景津KZG-U压滤机滤液不清：滤布开孔过大", "expect": "plate-filter-jingjin-kzg-filtrate-turbid"}
+{"id": "c597", "kind": "diagnose", "text": "景津KZG-U压滤机滤液不清：滤布缝合处开线", "expect": "plate-filter-jingjin-kzg-filtrate-turbid"}
+{"id": "c598", "kind": "diagnose", "text": "景津KZG-U压滤机液压系统有噪声：吸入空气", "expect": "plate-filter-jingjin-kzg-hydraulic-noise"}
+{"id": "c599", "kind": "diagnose", "text": "景津KZG-U压滤机液压系统有噪声：紧固件松动", "expect": "plate-filter-jingjin-kzg-hydraulic-noise"}
+{"id": "c600", "kind": "diagnose", "text": "景津KZG-U压滤机液压系统有噪声：液压油粘度过大", "expect": "plate-filter-jingjin-kzg-hydraulic-noise"}
+{"id": "c601", "kind": "diagnose", "text": "景津KZG-U压滤机主梁弯曲：油缸端地基粗糙自由度不够", "expect": "plate-filter-jingjin-kzg-beam-bend"}
+{"id": "c602", "kind": "diagnose", "text": "景津KZG-U压滤机主梁弯曲：滤板排列不齐", "expect": "plate-filter-jingjin-kzg-beam-bend"}
+{"id": "c603", "kind": "diagnose", "text": "景津KZG-U压滤机拉板小车碰到把手后不反转取板：变频器 T222 继电器输出幅度偏大", "expect": "plate-filter-jingjin-kzg-puller-no-reverse"}
+{"id": "c604", "kind": "diagnose", "text": "景津KZG-U压滤机拉板完毕小车到达初始位置反复蹿动：复位接近开关损坏", "expect": "plate-filter-jingjin-kzg-puller-reset-chatter"}
+{"id": "c605", "kind": "diagnose", "text": "景津KZG-U压滤机拉板完毕小车到达初始位置反复蹿动：复位接近开关调整距离偏大", "expect": "plate-filter-jingjin-kzg-puller-reset-chatter"}

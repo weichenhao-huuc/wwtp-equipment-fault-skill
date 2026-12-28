@@ -903,6 +903,25 @@ categories:
               - plate-filter-jinkaidi-beam-bend
               - plate-filter-jinkaidi-poor-filtration
               - plate-filter-jinkaidi-plate-unhook
+          - id: plate-filter-jingjin-kzg
+            brand: 景津压滤机集团有限公司
+            series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+            models: ["景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）"]
+            status: active
+            manual: plate-filter-jingjin-kzg
+            aliases: [景津, 景津压滤机, 景津压滤机集团, 景津装备, 景津环保, 景津KZG, 景津KZG-U, 景津高效快开压滤机, KZG-U, 高效快开压滤机]
+            note: 主源为第三方文档站“人人文库”个人认证上传的《景津牌高效快开压滤机 KZG-U》说明书在线全文（https://www.renrendoc.com/paper/198425296.html ，页面题名“景津压滤机说明书(共62页)”、上传时间 2022-02-27、标称 DOC 80 页/2.43MB，正文印刷页至 39，页数口径不一致，原件未取得，来源性质如实标注）；封面落款“景津压滤机集团有限公司”，质量承诺页地址“德州经济开发区晶华路北首”；只收景津 KZG-U 快开式高压隔膜压滤机系列（隔膜滤板+厢式滤板，滤板外框 1500×1500、1600×1600、1500×2000、2000×2000 四类，原表型号 KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U），不并入金凯地 plate-filter-jinkaidi、景津其他隔膜/厢式/快开/立式/带式系列、其他厂家压滤机及进料泵、空压机、清洗/压榨水泵、独立电机、变频器/控制柜内部元件、输送机、搅拌机、加药装置、管道阀门。九、保养与故障排除→2、故障排除表为 10 个物理行（序号 1–10，无印刷行号、无兜底行），按行级 cause_key 9-r1–9-r10 建 10 条条目，行内编号子项拆 32 条原因记录：油压不足 6、保压不灵 3、滤板隔膜板之间漏料 4、滤板破裂 5、滤板板向上抬起 2、滤液不清 4、液压系统有噪声 3、主粱弯曲 2、拉板小车碰到把手后不反转取板 1、拉板完毕小车到达初始位置反复蹿动 2。原文 OCR 空格/错字（`滤板板向上 抬起`、`主粱弯曲`、`T222`、`幅 度`、`蹿动`）照录；压力口径不一致：参数表压紧压力 20 MPa（1500×2000 型 18 MPa），调试段最大不超过 18 MPa、手动压紧 18 MPa 以内；最低过滤温度 OCR 为 55/56/57/5、油温/物料温度连写 1040/1540、`1015 秒`、`0.50.8 MPa`、油缸座支腿 `严禁固定（特殊机型除外）` 等均照录并标疑，具体数值以铭牌/随机资料/厂家确认为准；手册无故障代码表/传感器阈值表，不编造报警码；手册缺 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，条目按项目补充安全门并与手册原文分开。C 岗 5 篇跨品牌/跨型号/跨行业弱旁证案例（新邵辰州 1A、马钢 XMK560-1500-U、袁家村 VPA2050、神华 ANDRITZ、锦邦 FBXY）共 36 次引用，覆盖 6/10 条目、19/32 原因；其中 `xinshao` 仅挂 9-r2 c1（原文液压缸密封圈未写活塞）、`magang` 挂 9-r1 c1–c6、9-r2 c1–c3、9-r3 c1–c3、`yuanjiacun` 仅挂 9-r4 c4、`shenhua` 挂 9-r2 c2、9-r3 c1–c4、9-r4 c2/c4/c5（不挂 9-r7，因原文噪声原因不在本手册 9-r7 三条内）、`jinbang` 挂 9-r1 c1–c5、9-r2 c1–c3、9-r3 c2–c4、9-r6 c1、9-r7 c1/c3（无署名低置信，不挂 9-r9）；13 条原因零案例，整条零案例 4 条（9-r5 2 原因、9-r8 2、9-r9 1、9-r10 2），均不套数值、不计型号级覆盖；景津 KZG-U 同品牌同型号四要素案例 0 篇；安庆首创高压板框机“主液压缸无法退回、震颤”因手册无对应行只列 C3 边界。
+            entries:
+              - plate-filter-jingjin-kzg-oil-pressure-low
+              - plate-filter-jingjin-kzg-pressure-hold-loss
+              - plate-filter-jingjin-kzg-plate-leak
+              - plate-filter-jingjin-kzg-plate-break
+              - plate-filter-jingjin-kzg-plate-lift
+              - plate-filter-jingjin-kzg-filtrate-turbid
+              - plate-filter-jingjin-kzg-hydraulic-noise
+              - plate-filter-jingjin-kzg-beam-bend
+              - plate-filter-jingjin-kzg-puller-no-reverse
+              - plate-filter-jingjin-kzg-puller-reset-chatter
       - id: decanter
         name: 离心脱水机（卧螺沉降离心机）
         status: active

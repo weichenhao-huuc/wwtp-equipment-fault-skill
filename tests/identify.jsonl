@@ -322,3 +322,6 @@
 {"id": "i322", "text": "Marley NC 冷却塔", "expect": "line:cooling-tower-marley-nc"}
 {"id": "i323", "text": "马利 NC 钢结构冷却塔", "expect": "line:cooling-tower-marley-nc"}
 {"id": "i324", "text": "SPX NC 冷却塔", "expect": "line:cooling-tower-marley-nc"}
+{"id": "i325", "text": "景津 KZG-U 压滤机", "expect": "line:plate-filter-jingjin-kzg"}
+{"id": "i326", "text": "景津压滤机", "expect": "line:plate-filter-jingjin-kzg"}
+{"id": "i327", "text": "景津高效快开压滤机", "expect": "line:plate-filter-jingjin-kzg"}

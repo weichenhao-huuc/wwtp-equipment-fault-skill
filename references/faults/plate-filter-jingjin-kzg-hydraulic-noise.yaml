@@ -1,0 +1,106 @@
+id: plate-filter-jingjin-kzg-hydraulic-noise
+equipment: 板框压滤机
+applies_to:
+  brand: 景津压滤机集团有限公司
+  series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+  models:
+  - 景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）
+title: 景津 KZG-U 压滤机液压系统有噪声（吸入空气/紧固件松动/液压油粘度过大）
+phenomenon:
+- 景津 KZG-U 压滤机液压系统有噪声
+- 景津压滤机液压站噪声大
+- 景津压滤机油泵噪声
+- 景津压滤机液压异响
+- 板框压滤机液压系统有噪声
+- 压滤机液压站噪声大
+triage:
+- id: q1
+  ask: 检查液压泵吸油侧/油封/管路：是否有空气吸入（吸油密封不严、油封进气、油位过低吸入空气）？
+  why: 原表 9-r7 第 1 条原因为吸入空气
+  options:
+  - key: a
+    text: 吸入空气或吸油密封不严
+    conclude:
+    - c1
+  - key: b
+    text: 无明显吸入空气
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 停机断电泄压后检查：泵、电机、阀块、管路等紧固件是否松动？
+  why: 原表 9-r7 第 2 条原因为紧固件松动
+  options:
+  - key: a
+    text: 有紧固件松动
+    conclude:
+    - c2
+  - key: b
+    text: 紧固件无明显松动
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 检查液压油：油液粘度是否过大（油温偏低、油品或油液污染等）？
+  why: 原表 9-r7 第 3 条原因为液压油粘度过大
+  options:
+  - key: a
+    text: 液压油粘度过大
+    conclude:
+    - c3
+  - key: b
+    text: 油液粘度正常或上述三类均未对上
+    other: 原表“液压系统有噪声”列出吸入空气、紧固件松动、液压油粘度过大三类原因均未对上；请停机断电、泄压后联系景津售后检查，不要带压拆卸液压管路或元件。
+causes:
+- id: c1
+  cause: 吸入空气
+  prior: high
+  confirm: 检查发现液压泵吸油密封不严、油封处进气或油位过低，泵吸空气产生噪声
+  fix: 打开放气阀放气。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r7
+    quote: 吸入空气
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.5.1 写液压泵吸油密封不严、空气进入产生噪声；只作吸入空气致液压噪声跨品牌弱旁证，原文另列油粘度过大、滤油器堵塞等，不套数值。
+    quote: 液压泵吸油密封不严，空气进入
+- id: c2
+  cause: 紧固件松动
+  prior: medium
+  confirm: 停机断电泄压后检查发现泵、电机、阀块或管路紧固件松动
+  fix: 将紧固件紧固。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r7
+    quote: 紧固件松动
+- id: c3
+  cause: 液压油粘度过大
+  prior: medium
+  confirm: 检查液压油确认粘度过大（油温偏低、油品不符或油液污染等）
+  fix: 降低液压油粘度。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r7
+    quote: 液压油粘度过大
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.5.1 写油液粘度大、流动阻力增加产生噪声；只作油粘度过大跨品牌弱旁证，不套数值。
+    quote: 油液粘度大，流动阻力增加
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修液压系统前必须卸压并确认压力表回零；压紧或拉板时严禁将手伸入滤板之间整理滤布或清渣。手册原文要求：严禁缺滤板运行、压榨前物料必须充满滤室、工作时禁止维护或打开保护罩、启动前确认附近无人员和滤板间无异物、更换配板/隔膜板必须切断电源、带压不允许拆卸液压管路及元件、工作结束切断电源；手册原文未见 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，按项目补充停机断电挂牌上锁、清场监护、安全帽/护目镜/长袖工作服、临边系安全带、吊装/有限空间/动火专项审批。出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

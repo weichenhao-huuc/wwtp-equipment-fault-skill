@@ -1,0 +1,251 @@
+id: plate-filter-jingjin-kzg-oil-pressure-low
+equipment: 板框压滤机
+applies_to:
+  brand: 景津压滤机集团有限公司
+  series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+  models:
+  - 景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）
+title: 景津 KZG-U 压滤机油压不足（溢流阀/油位/油泵/阀块接头泄漏/油缸密封/阀内漏油）
+phenomenon:
+- 景津 KZG-U 压滤机油压不足
+- 景津压滤机压力不足
+- 景津压滤机压力上不去
+- 景津压滤机液压压力低
+- 板框压滤机油压不足
+- 压滤机压力不足
+- 压滤机液压压力低
+triage:
+- id: q1
+  ask: 停机断电并卸压后看液压站油箱油位：油位是否低于油标或油量不够？
+  why: 原表 9-r1 第 2 条原因为油位不够，先做不拆机的油位检查
+  options:
+  - key: a
+    text: 油位低于油标或油量不够
+    conclude:
+    - c2
+  - key: b
+    text: 油位在正常范围
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 检查溢流阀：建压时溢流阀是否损坏、调整不当或卡滞，系统压力上不去？
+  why: 原表 9-r1 第 1 条原因为溢流阀损坏
+  options:
+  - key: a
+    text: 溢流阀损坏、调整不当或卡滞
+    conclude:
+    - c1
+  - key: b
+    text: 溢流阀无明显异常
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 检查油泵：油泵是否损坏、不供油，转动或声音明显异常？
+  why: 原表 9-r1 第 3 条原因为油泵损坏
+  options:
+  - key: a
+    text: 油泵损坏或不供油
+    conclude:
+    - c3
+  - key: b
+    text: 油泵无明显异常
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 外部目视阀块、油管接头：有没有明显外部漏油？
+  why: 原表 9-r1 第 4 条原因为阀块和接头处泄漏
+  options:
+  - key: a
+    text: 阀块或接头处有明显外部泄漏
+    conclude:
+    - c4
+  - key: b
+    text: 外部无明显泄漏
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 外部无明显泄漏时查油缸：油缸密封圈是否磨损、内部串油，建压或保压时压力不足？
+  why: 原表 9-r1 第 5 条原因为油缸密封圈磨损
+  options:
+  - key: a
+    text: 油缸密封圈磨损或内部串油
+    conclude:
+    - c5
+  - key: b
+    text: 油缸密封未见异常
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 外部无明显漏油、油泵和溢流阀无异常时，是否判断为阀内部漏油？
+  why: 原表 9-r1 第 6 条原因为阀内漏油
+  options:
+  - key: a
+    text: 判断为阀内漏油
+    conclude:
+    - c6
+  - key: b
+    text: 判断不出或上述六类均未对上
+    other: 原表“油压不足”列出溢流阀、油位、油泵、阀块和接头泄漏、油缸密封圈磨损、阀内漏油六类原因均未对上；请停机断电、泄压后联系景津售后检查，不要擅自调整压力表或溢流阀设定值。
+causes:
+- id: c1
+  cause: 溢流阀损坏
+  prior: high
+  confirm: 建压时检查溢流阀，发现溢流阀损坏、调整不当或卡滞，系统压力上不去
+  fix: 维修或更换。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r1
+    quote: 溢流阀损坏
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢大型污水处理站 XMK560-1500-U 全自动厢式板框压滤机（未写品牌/型号级，非景津 KZG-U）：2.4.1 明列“溢流阀调整不当或损坏”，只作溢流阀故障致油压不足的跨品牌弱旁证，不套用 0.6 MPa/8.0 MPa/3~5 mm 等数值。
+    quote: 溢流阀调整不当或损坏、阀内漏油（调整或更换）
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 5 台 FBXY 厢式压滤机（无署名、来源可信度低，非景津 KZG-U）：3.1/3.5.3 写溢流阀失灵、溢流阀故障致系统无压力或压力不足；只作阀件故障跨品牌弱旁证，不套用 300 m²/1360×1360×65/8–18 MPa/30 MPa 等数值。
+    quote: 溢流阀失灵
+- id: c2
+  cause: 油位不够
+  prior: high
+  confirm: 停机后看油箱液位计或油标，油位低于正常油位或油量不足
+  fix: 补充液压油。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r1
+    quote: 油位不够
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.4.1 列“油位不够油路有泄漏（加油及检修油路）”，只作油位不够致油压不足的跨品牌弱旁证，不套数值。
+    quote: 油位不够油路有泄漏（加油及检修油路）
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.1 写“油位下降，油量不够”致活动压板不能压紧和拉开；只作油位不够跨品牌弱旁证，不套数值。
+    quote: 活动压板不能压紧和拉开的原因有液压缸油油位下降，油量不够
+- id: c3
+  cause: 油泵损坏
+  prior: high
+  confirm: 启动油泵后油泵不供油、异响或确认损坏
+  fix: 更换油泵。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r1
+    quote: 油泵损坏
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.4.1 列“油泵损坏（更换）”；只作油泵损坏致油压不足跨品牌弱旁证，不套数值。
+    quote: 油泵损坏（更换）
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.1 列“柱塞油泵已坏”致压板不能压紧/回程；只作油泵损坏跨品牌弱旁证，原文为柱塞油泵，不套用 5 台/5.5 kW 等数值。
+    quote: 柱塞油泵已坏
+- id: c4
+  cause: 阀块和接头处泄漏
+  prior: medium
+  confirm: 停电泄压后检查阀块、油管接头处有明显外部渗漏
+  fix: 拧紧或更换 O 型圈。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r1
+    quote: 阀块和接头处泄漏
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.4.1 写“管路外泄漏（修补或更换）”，原文未特指“阀块和接头”，仅作外部管路泄漏跨品牌弱旁证，不套数值。
+    quote: 管路外泄漏（修补或更换）
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.2 写“各阀油路泄漏严重”，原文未特指接头；只作阀/油路泄漏跨品牌弱旁证，不套数值。
+    quote: 各阀油路泄漏严重
+- id: c5
+  cause: 油缸密封圈磨损
+  prior: medium
+  confirm: 检查油缸密封圈磨损或油缸内部串油，建压/保压时压力不足
+  fix: 更换密封圈。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r1
+    quote: 油缸密封圈磨损
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.2 写“主油缸密封损坏或板框主梁架变形造成油缸活塞杆密封磨损失效”，2.4.1 另列“油缸密封圈磨损（更换密封圈）”；只作油缸密封损坏跨品牌弱旁证，原文另含主梁变形，不把主梁变形套入景津 KZG，不套数值。
+    quote: 主油缸密封损坏或板框主梁架变形造成油缸活塞杆密封磨损失效
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.5.3 写系统压力不足含“油缸等元件磨损严重、密封元件损坏”；只作油缸/密封元件磨损跨品牌弱旁证，不套数值。
+    quote: 液压泵、阀、油缸等元件磨损严重、密封元件损坏
+- id: c6
+  cause: 阀内漏油
+  prior: medium
+  confirm: 外部无明显漏油，但阀内部泄漏导致系统压力不足
+  fix: 调整或更换。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r1
+    quote: 阀内漏油
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.4.1 明列“阀内漏油（调整或更换）”；只作阀内漏油致油压不足的跨品牌弱旁证，不套数值。
+    quote: 阀内漏油（调整或更换）
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修液压系统前必须卸压并确认压力表回零；压紧或拉板时严禁将手伸入滤板之间整理滤布或清渣。手册原文要求：严禁缺滤板运行、压榨前物料必须充满滤室、工作时禁止维护或打开保护罩、启动前确认附近无人员和滤板间无异物、更换配板/隔膜板必须切断电源、带压不允许拆卸液压管路及元件、工作结束切断电源；手册原文未见 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，按项目补充停机断电挂牌上锁、清场监护、安全帽/护目镜/长袖工作服、临边系安全带、吊装/有限空间/动火专项审批。出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。

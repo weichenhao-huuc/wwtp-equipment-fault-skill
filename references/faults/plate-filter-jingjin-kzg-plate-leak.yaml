@@ -1,0 +1,195 @@
+id: plate-filter-jingjin-kzg-plate-leak
+equipment: 板框压滤机
+applies_to:
+  brand: 景津压滤机集团有限公司
+  series: 景津牌高效快开压滤机 KZG-U（快开式高压隔膜压滤机）
+  models:
+  - 景津牌 KZG-U 系列（KZG100 400/1500-U、KZG200 450/1600-U、KZG250 500/1500×2000-U、KZG400 650/2000-U；滤板外框 1500×1500、1600×1600、1500×2000、2000×2000；具体配置按铭牌与合同）
+title: 景津 KZG-U 压滤机滤板隔膜板之间漏料（料泵压力流量/密封面杂物/滤布折叠/油压不足）
+phenomenon:
+- 景津 KZG-U 压滤机滤板隔膜板之间漏料
+- 景津压滤机滤板之间漏料
+- 景津压滤机滤板间喷料
+- 景津压滤机压紧后漏泥
+- 板框压滤机滤板之间漏料
+- 压滤机滤板间喷料
+- 压滤机漏料
+triage:
+- id: q1
+  ask: 看进料压力/流量：料泵压力和流量是否超过正常设定（手册要求自动保压进料压力不可超过 0.8 MPa，具体以铭牌/随机资料为准）？
+  why: 原表 9-r3 第 1 条原因为料泵压力流量超高
+  options:
+  - key: a
+    text: 进料压力或流量明显超高
+    conclude:
+    - c1
+  - key: b
+    text: 进料压力/流量在正常范围
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 停机卸压后看滤板和隔膜板密封面：是否夹有泥饼、杂物或结块？
+  why: 原表 9-r3 第 2 条原因为滤板隔膜板密封面夹有杂物
+  options:
+  - key: a
+    text: 密封面夹有泥饼、杂物或结块
+    conclude:
+    - c2
+  - key: b
+    text: 密封面干净
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 看滤布是否平整：是否有折叠、起皱、偏斜？
+  why: 原表 9-r3 第 3 条原因为滤布不平整，有折叠
+  options:
+  - key: a
+    text: 滤布有折叠、起皱或偏斜
+    conclude:
+    - c3
+  - key: b
+    text: 滤布平整
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 看压紧时压力表：油压是否不足或保不住压？
+  why: 原表 9-r3 第 4 条原因为油压不足
+  options:
+  - key: a
+    text: 油压不足或保不住压
+    conclude:
+    - c4
+  - key: b
+    text: 油压正常或上述四类均未对上
+    other: 原表“滤板隔膜板之间漏料”列出料泵压力流量超高、密封面夹有杂物、滤布不平整有折叠、油压不足四类原因均未对上；请停机断电、泄压后联系景津售后检查，不要带压拆卸滤板或油管。
+causes:
+- id: c1
+  cause: 料泵压力流量超高
+  prior: high
+  confirm: 进料时看压力表/流量，料泵压力或流量超过正常设定，滤板间漏料
+  fix: 重新调整。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r3
+    quote: 料泵压力流量超高
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.1 进料喷料原因写“进料压力过大（＞0.6MPa）”，只作进料压力过高跨品牌弱旁证；原文未写流量超高，不套用 0.6 MPa 阈值。
+    quote: 喷料处滤板结合面变形或有异物、滤布出现褶皱、破损;进料压力过大（＞0.6MPa）。
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（跨品牌/跨行业/跨型号，非景津 KZG-U）：3.4 滤板间漏料原因含“进料压力过高”，只作进料压力过高跨品牌弱旁证，原文未写流量、不套数值。
+    quote: 进料压力过高，导致料液的穿滤率过高
+- id: c2
+  cause: 滤板隔膜板密封面夹有杂物
+  prior: high
+  confirm: 停机卸压后检查，滤板或隔膜板密封面夹有泥饼、杂物、结块
+  fix: 清理干净。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r3
+    quote: 滤板隔膜板密封面夹有杂物
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.1 写滤板结合面有异物可致喷料；只作密封面异物跨品牌弱旁证，不套数值。
+    quote: 喷料处滤板结合面变形或有异物、滤布出现褶皱、破损
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（非景津 KZG-U）：3.4 滤板间漏料原因含“密封表面有块状物”；只作密封面杂物跨品牌弱旁证，不套数值。
+    quote: 滤布褶皱和滤布上有空洞或是密封表面有块状物
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.3 写板面夹有电石渣或杂物可使滤板间喷流电石渣浆；只作密封面杂物跨品牌弱旁证，不套数值。
+    quote: 板面夹有电石渣或杂物
+- id: c3
+  cause: 滤布不平整，有折叠
+  prior: high
+  confirm: 停机泄压后看滤布，滤布有折叠、起皱或偏斜
+  fix: 整理滤布。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r3
+    quote: 滤布不平整，有折叠
+  - type: case
+    case_id: magang-xmk560-filter-press-pressure-2022
+    title: 全自动厢式板框压滤机常见机械故障诊断及处理
+    author: 未署名
+    year: 2022
+    venue: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    note: 马钢 XMK560-1500-U 压滤机（非景津 KZG-U）：2.1 写滤布出现褶皱、破损可致喷料；只作滤布褶皱跨品牌弱旁证，不套数值。
+    quote: 喷料处滤板结合面变形或有异物、滤布出现褶皱、破损
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（非景津 KZG-U）：3.4 滤板间漏料原因含“滤布褶皱”；只作滤布折叠/褶皱跨品牌弱旁证，不套数值。
+    quote: 滤布褶皱和滤布上有空洞或是密封表面有块状物
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.3 写滤布折皱、厚度不均可使滤板间喷流；只作滤布折皱跨品牌弱旁证，不套数值。
+    quote: 滤布折皱和滤布厚度不均
+- id: c4
+  cause: 油压不足
+  prior: medium
+  confirm: 压紧时看压力表，油压不足或保不住压，滤板间漏料
+  fix: 调整油压。
+  sources:
+  - type: manual
+    doc: plate-filter-jingjin-kzg
+    section: 9-r3
+    quote: 油压不足
+  - type: case
+    case_id: shenhua-coal-liquefaction-andritz-filter-press-2022
+    title: 探究隔膜压滤机在煤直接液化催化剂制备中的应用
+    author: 杜文进
+    year: 2022
+    venue: 期刊网（chinaqikan.com）论文页面（作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司）
+    note: 神华煤液化 4 台 ANDRITZ 隔膜压滤机（非景津 KZG-U）：3.4 滤板间漏料原因含“液压系统的液压低”，只作液压低跨品牌弱旁证，不套 35 MPa/1.5 MPa 等数值。
+    quote: 液压系统的液压低
+  - type: case
+    case_id: jinbang-chemical-fbxy-filter-press-2023
+    title: 厢式压滤机常见故障分析与解决方法
+    author: 未署名
+    year: 2023
+    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
+    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.2 保压失灵段写压紧油压下降后进料压滤漏料；只作油压下降漏料跨品牌弱旁证，不套数值。
+    quote: 压紧油压下降进料压滤漏料
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；检修液压系统前必须卸压并确认压力表回零；压紧或拉板时严禁将手伸入滤板之间整理滤布或清渣。手册原文要求：严禁缺滤板运行、压榨前物料必须充满滤室、工作时禁止维护或打开保护罩、启动前确认附近无人员和滤板间无异物、更换配板/隔膜板必须切断电源、带压不允许拆卸液压管路及元件、工作结束切断电源；手册原文未见 LOTO、有限空间、临水/高处防坠、吊装专项、动火许可、滤板夹伤联锁门禁，按项目补充停机断电挂牌上锁、清场监护、安全帽/护目镜/长袖工作服、临边系安全带、吊装/有限空间/动火专项审批。出现异常声响/振动、大量泄漏、泵/电机严重故障立即停机。
