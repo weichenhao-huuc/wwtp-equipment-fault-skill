@@ -103,6 +103,22 @@ causes:
         doc: flygt-3171
         section: "7.6"
         quote: "El impulsor gira en la dirección errónea."
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌 A 级弱旁证（行业汇总）：QW 潜污泵首次使用或拆线检修后可能反转，倒换任意两相即可；原文未写泵站/机号，只作反转→流量不足旁证，不套数值，不计型号级覆盖。"
+        quote: "⑥首次使用和拆线检修后的泵易出现反转。倒换动力电揽的任意两相即可。"
+      - type: case
+        case_id: "yuanling-waterworks-phase-reversal-2023"
+        title: "沅陵县自来水有限公司：助企“心贴心” 纾困“水务行”"
+        author: "曹玉芹（湖南日报·新湖南客户端通讯员）"
+        year: 2023
+        venue: "湖南日报·新湖南客户端（省级党媒新闻）"
+        note: "跨行业/跨泵型 C 级弱旁证：供水泵房外部电路整改致供电相序改变→电机反转→供水不畅；非污水厂、非潜污泵，只作相序改变→反转机理旁证，不套数值，不计型号级覆盖。"
+        quote: "经判定，此次水压不足系外部电路整改造成泵房内线路供电相序改变，从而引起电机反转，出现设备故障，造成供水不畅。"
   - id: c2
     cause: 一个或多个阀门处于错误位置。
     prior: high
@@ -113,6 +129,22 @@ causes:
         doc: flygt-3171
         section: "7.6"
         quote: "Una o más válvulas están en la posición incorrecta."
+      - type: case
+        case_id: "shenyang-xinwuai-pump-station-closed-gate-2017"
+        title: "沈阳市新五爱泵站“6·19”电气设备淹溺停运较大事故调查报告"
+        author: "沈阳市新五爱泵站“6·19”事故联合调查组（报告未署名个人）"
+        year: 2019
+        venue: "沈阳市应急管理局事故调查报告（安全管理网全文转载，2019-09-12）"
+        note: "跨品牌 B 级弱旁证：沈阳新五爱泵站雨水泵自动启动时出水池 3 个闸门均关闭→无法排出、污水从压力盖板溢出；原文未写泵型/品牌型号，只作出口阀门/闸门未开→排水受阻旁证，不套事故损失/管理责任，不计型号级覆盖。"
+        quote: "１.在水位因降雨快速上升时，未及时启动手动污水泵的情况下，由于雨水出水池3个闸门均处于关闭状态，在雨水泵自动启动后，导致污水从雨水池压力盖板处溢出。"
+      - type: case
+        case_id: "luoyang-drainage-qw-pump-faults"
+        title: "QW系列潜污泵的故障分析及处理"
+        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
+        year: "未标注（页面未显示原期刊名、年份）"
+        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
+        note: "跨品牌 A 级弱旁证（行业汇总）：QW 潜污泵出水管阀门未完全打开或阀轴缠绕纤维→出水不畅，应排除管道障碍保证出口畅通；原文是阀门未全开/缠纤维，不是阀门位置装反，不套数值，不计型号级覆盖。"
+        quote: "①出水管上的阀门没有完全打开、阀门轴上缠绕长纤维太多或其他原因造成的出水不出畅。此时应着力消除管道障碍，保证出口畅通。"
   - id: c3
     cause: 用手转动叶轮很困难。
     prior: high
@@ -141,6 +173,14 @@ causes:
         doc: flygt-3171
         section: "7.6"
         quote: "Las tuberías están obstruidas."
+      - type: case
+        case_id: "flygt-3127-guangze-wenchang-blockage-2023"
+        title: "垃圾堵塞泵站，紧急清淤抢修！"
+        author: "光泽县城管局（南平市城市管理局网站发布，未署名）"
+        year: 2023
+        venue: "南平市城市管理局官网（2023-12-15，来源：光泽县城管局）"
+        note: "跨品牌 B 级弱旁证（部分满足）：光泽文昌泵房前池淤泥、垃圾堵塞抽水泵下方及前池管涵→污水出水量小，清淤后管涵恢复通畅、泵站恢复正常；堵塞部位不是泵后压力出水管，未写泵型/品牌型号，只作堵塞→出水量小旁证，不套数值，不计型号级覆盖。"
+        quote: "清淤抢修后的泵站前池恢复干净，管涵恢复通畅，经测试，文昌泵站恢复到了正常运行状态。"
   - id: c5
     cause: 管道和接头漏液。
     prior: medium
@@ -151,6 +191,22 @@ causes:
         doc: flygt-3171
         section: "7.6"
         quote: "Las tuberías y juntas pierden líquido."
+      - type: case
+        case_id: "flygt-3127-wenzhou-feiyun-pipe-repair"
+        title: "全力抢修保民生，飞云1号泵站焕新启航"
+        author: "温州公用集团（公众号文章，页面未署名）"
+        year: "未标注（页面未显示发布日期）"
+        venue: "温州公用集团网站/公众号（水务国企官方现场报道）"
+        note: "跨品牌 B 级弱旁证（部分满足）：瑞安飞云 1 号泵站 3 台潜水泵出水管破损→污水输送处理效率大幅下降，更换出水管道并维护后恢复平稳；原文是管体破损换整管，未写破口/焊缝/接头，未写泵品牌型号，不套数值，不计型号级覆盖。"
+        quote: "此前，工作人员在日常巡查中发现，泵站的3台潜水泵出水管出现破损，导致污水输送和处理效率大幅下降。"
+      - type: case
+        case_id: "nanchang-metro-submersible-pump-faults-2015"
+        title: "地铁潜水排污泵的故障分析及对策"
+        author: "帅品格（南昌轨道交通地铁运营有限公司）"
+        year: 2015
+        venue: "《机电信息》2015 年第 24 期，25–26 页"
+        note: "跨行业/跨品牌 B 级弱旁证：地铁区间废水泵房潜水排污泵因振动等导致与自耦装置连接处错位漏水→排水功能大打折扣甚至丧失；原文是自耦连接错位漏水，不是普通管道/法兰接头，结构不能直接等同 3171，不套数值，不计型号级覆盖。"
+        quote: "造成潜水排污泵与自耦装置连接处的错位,导致漏水的发生。"
   - id: c6
     cause: 叶轮、泵和泵壳出现磨损迹象。
     prior: medium
@@ -161,6 +217,22 @@ causes:
         doc: flygt-3171
         section: "7.6"
         quote: "Hay muestras de desgaste en el impulsor, la bomba y la carcasa."
+      - type: case
+        case_id: "tongxiang-lift-pump-impeller-2021"
+        title: "华南区域 | 敢想激发潜能，敢拼创造实效"
+        author: "周沈平"
+        year: 2021
+        venue: "联合水务官网水务企业新闻（来源：桐乡申和水务）"
+        note: "跨品牌 A 级弱旁证：桐乡申和水务进水泵房 ABS 潜水提升泵使用多年叶轮磨损→水泵流量偏小，换同型号备用泵后流量正常；原文未写具体型号/泵壳磨损/数值，只作叶轮磨损→流量偏小旁证，不套数值，不计型号级覆盖。"
+        quote: "仓库有一台同型号的备用水泵，电机等方面也没有问题，但使用多年叶轮磨损，水泵流量偏小，即便安装到位后，对水量输送还是有一定的影响。"
+      - type: case
+        case_id: "mount-clemens-wwtp-pump-wear-2019"
+        title: "Expert Pump Repair Eases Pain for Mount Clemens WWTP"
+        author: "Kennedy Industries（项目报告，未署名作者）"
+        year: 2019
+        venue: "Kennedy Industries 官网项目报告（2019-06）"
+        note: "跨品牌/跨结构 B 级弱旁证（部分满足）：美国 Mount Clemens 污水厂三台主泵蜗壳/耐磨板/口环磨损或间隙偏大→容量仅约半并频繁堵塞，修复后流量提高近 50%；原文未写泵壳腐蚀、泵型/品牌型号，只作磨损/间隙→流量下降旁证，不套数值，不计型号级覆盖。"
+        quote: "The volute and wear plate contributed to the reduction in efficiency. Registers of volute and wear ring are oversized by ½”.”"
   - id: c7
     cause: 液位过低。
     prior: medium
@@ -171,6 +243,22 @@ causes:
         doc: flygt-3171
         section: "7.6"
         quote: "El nivel del líquido es demasiado bajo."
+      - type: case
+        case_id: "anqing-shouchuang-sludge-pump-air-entrainment-2022"
+        title: "迎高温 战酷暑 协力抢修保生产"
+        author: "张道胜（摄影：杨积胜）"
+        year: 2022
+        venue: "安庆市城市管理局官网（政府网站工作简讯）"
+        note: "跨泵型 B 级弱旁证：安庆首创二期剩余污泥泵因污泥泵房液位偏低、进水管夹气→进水量不足、出泥量小、电流异常，拆泵排气后恢复；原文为剩余污泥泵、未写是否潜污泵/品牌型号、未写液位设定或引水措施，只作低液位夹气→出力不足旁证，不套数值，不计型号级覆盖。"
+        quote: "终于发现污泥泵房液位偏低进水管夹气，导致进水量不足，运行电流达不到正常值。"
+      - type: case
+        case_id: "rose-creek-voltage-imbalance-2016"
+        title: "One small box saves the day - twice - in pump system solution"
+        author: "Grundfos（官方案例，未署名个人）"
+        year: 2016
+        venue: "Grundfos Ireland Cases（厂商案例）"
+        note: "跨品牌 A 级弱旁证（四要素不完整）：Rose Creek 污水厂 6 台 Grundfos 潜水泵 MP204 欠载报警，判断为未抽送液体、液位设定过低；未写调整后液位/流量数值或恢复结果，只作液位设定过低→欠载报警旁证，不套 12.9%/1–2% 数值，不计型号级覆盖。"
+        quote: "That tells us right away that we're not pumping any liquid - we had our levels set too low."
 safety:
   - clause: "3.2.5"
     quote: "水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。"
