@@ -170,6 +170,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第16行（8-r16）；第37页同行 Remedy
     quote: The stator is worn out, or temperature of liquid is too low.
+  - type: case
+    case_id: "netzsch-nemo-coating-wwtp-rotor-stator-wear-2018"
+    title: "涂装废水处理站的工程改造及调试运行"
+    author: "王宏岩、张欣欣"
+    year: 2018
+    venue: "《中国给水排水》2018年第14期115-119页"
+    note: "B 级跨品牌弱旁证（《中国给水排水》2018年第14期115-119页，上海某汽车塑料零配件公司匿名涂装废水站板框进泥螺杆泵，未写品牌/型号，非 NETZSCH NEMO NM BY）：运行近四个月出现泵声音异常、进泥压力 0.6→0.4 MPa、进泥量减小，拆检碳钢转子与橡胶定子均严重磨损并出现多处较深沟痕，更换新转子及定子后恢复正常。只作“定子磨损→运行噪声大”的组合磨损弱旁证：转子与定子同时磨损并同时更换，无法单独归因于定子；原文未测噪声值、未分析磨损根因，厂名匿名；不套用 0.6/0.4 MPa、近 4 个月等数值，不把碳钢/橡胶当 NM BY 材质，不计型号级覆盖。"
+    quote: "螺杆泵作为板框压滤机的进泥泵，正常运行时进泥管压力维持在 0.6 MPa 左右，运行近四个月时，进泥管压力下降至 0.4 MPa，且泵声音异常，板框压滤机进泥量减小。拆开泵体，发现螺杆泵的碳钢转子与橡胶定子均磨损严重，出现多处较深的沟痕，更换新的转子及定子后，螺杆泵的使用恢复正常。螺杆泵需定期维检。"
 - id: c4
   cause: The stator material is brittle.
   prior: medium
@@ -190,6 +198,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第18行（8-r18）；第37页同行 Remedy
     quote: The rotor is worn out.
+  - type: case
+    case_id: "netzsch-nemo-coating-wwtp-rotor-stator-wear-2018"
+    title: "涂装废水处理站的工程改造及调试运行"
+    author: "王宏岩、张欣欣"
+    year: 2018
+    venue: "《中国给水排水》2018年第14期115-119页"
+    note: "B 级跨品牌弱旁证（同上，上海某汽车塑料零配件公司匿名涂装废水站板框进泥螺杆泵，未写品牌/型号，非 NETZSCH NEMO NM BY）：拆检碳钢转子严重磨损、多处较深沟痕，同时定子也严重磨损；更换新转子和定子后泵声音异常消失、进泥压力/进泥量恢复正常。只作“转子磨损→运行噪声大”的组合磨损弱旁证，置信度弱于 c3：转子和定子同时磨损并同时更换，无法排除噪声主要由定子磨损或二者共同造成；原文未测噪声值、未分析磨损根因；不套用 0.6/0.4 MPa、近 4 个月等数值，不把碳钢/橡胶当 NM BY 材质，不计型号级覆盖。"
+    quote: "螺杆泵作为板框压滤机的进泥泵，正常运行时进泥管压力维持在 0.6 MPa 左右，运行近四个月时，进泥管压力下降至 0.4 MPa，且泵声音异常，板框压滤机进泥量减小。拆开泵体，发现螺杆泵的碳钢转子与橡胶定子均磨损严重，出现多处较深的沟痕，更换新的转子及定子后，螺杆泵的使用恢复正常。螺杆泵需定期维检。"
 - id: c6
   cause: The joints are worn out.
   prior: medium
