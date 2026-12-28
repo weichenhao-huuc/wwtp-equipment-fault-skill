@@ -58,6 +58,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.5"
         quote: "出口阀门关闭或阻塞。"
+      - type: case
+        case_id: "shenyang-xinwuai-pump-station-closed-gate-2017"
+        title: "沈阳市新五爱泵站“6·19”电气设备淹溺停运较大事故调查报告"
+        author: "沈阳市新五爱泵站“6·19”事故联合调查组（报告未署名个人）"
+        year: 2019
+        venue: "沈阳市应急管理局事故调查报告（安全管理网全文转载，2019-09-12）"
+        note: "沈阳新五爱污雨水合建泵站（未写泵品牌/型号/泵型，非 SL1/SLV）：2017-06-19 雨水泵自动启动时出水池 3 个闸门均关闭，水无法排出并从压力盖板溢出；只作“出口闸门关闭→泵已启动但无法排出/达不到工况”的跨品牌弱旁证，原文是闸门而非 SL1/SLV 手册的出口阀门，未测流量/扬程，不套事故损失数值，不计型号级覆盖。"
+        quote: "直接原因：１.在水位因降雨快速上升时，未及时启动手动污水泵的情况下，由于雨水出水池3个闸门均处于关闭状态，在雨水泵自动启动后，导致污水从雨水池压力盖板处溢出。"
   - id: c2
     cause: 止回阀堵塞。
     prior: medium
@@ -68,6 +76,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.5"
         quote: "止回阀堵塞。"
+      - type: case
+        case_id: "sheboygan-indiana-lift-station-check-valve-2009"
+        title: "Facility Focuses on Motors to Prevent Energy Waste"
+        author: "Adam Krug（Eaton）"
+        year: 2009
+        venue: "Control Engineering 项目报道（工业媒体）"
+        note: "Sheboygan Regional Wastewater 印第安纳大道提升泵站三台 60 hp 泵（原文未写泵品牌型号、泵型未写明，非 SL1/SLV）：运行中无流量或仅部分流量，检查发现出口侧止回阀堵塞并拆除堵塞物。只支持出口侧止回阀堵塞→无流量/部分流量方向，原文未写堵塞物材质和流量值，不套用 60 hp/115% FLA；跨品牌弱旁证，不计型号级覆盖。"
+        quote: "Maintenance personnel investigated, and found and removed a blockage in the check valve. Without Motor Insight, this issue would not have been detected until the next week when staff looked at the flow charts and realized that, when the pump was running, there was either no flow or only a partial flow."
   - id: c3
     cause: 泵内进气。
     prior: medium

@@ -89,6 +89,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.1"
         quote: "电源故障；短路；电缆或电机绕组接地漏电故障。"
+      - type: case
+        case_id: "rose-creek-voltage-imbalance-2016"
+        title: "One small box saves the day - twice - in pump system solution"
+        author: "Grundfos（官方案例，未署名个人）"
+        year: 2016
+        venue: "Grundfos Ireland Cases（厂商案例）"
+        note: "Rose Creek 污水厂 6 台 Grundfos 潜水污水泵（未写型号，非 SL1/SLV）：多台泵尝试启动即触发 MP204 电机保护单元报警停机；切至发电机后报警消失，确认外部供电不良，修复变电站故障稳压器后恢复。只支持“电源供电故障→启动即报警停机”方向，原文未写保险丝熔断、断路器立即跳闸、短路或电缆/绕组接地漏电；跨型号 C 级弱旁证，不套 12.9%/1–2% 等数值，不计型号级覆盖。"
+        quote: "So he went down to the influent station and tried starting one pump. It went into alarm and shut off. He started a second pump. Alarm, shut off. He went to a third pump - alarm, shut off."
   - id: c2
     cause: 保险丝类型错误。
     prior: medium
@@ -127,6 +135,14 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.1"
         quote: "液位计、浮子开关或电极失调或故障。"
+      - type: case
+        case_id: "wuhan-zoo-float-switch-failure-2026"
+        title: "水位异常偏高引起排水队警觉，排除地下隐患保障汉阳路面无结冰"
+        author: "秦璟"
+        year: 2026
+        venue: "长江日报/长江网（地方官方媒体）新闻报道（2026-01-20）"
+        note: "武汉市汉阳区武汉动物园片区一处自动运行一体化泵站（未写泵品牌/型号/泵型，非 SL1/SLV）：前池水位异常偏高，检查发现一个智控浮球故障、不能及时检测水位，导致泵机无法自动启动抽排；更换同型号浮球并修复损坏线路后恢复。仅作“浮球开关故障→泵机无法自动启动”的跨品牌弱旁证，原文称“智控浮球”未写“浮球开关”完整术语，抢修同时修复线路，不把全部原因只归浮球；不套抢修时长等数值，不计型号级覆盖。"
+        quote: "原来是泵站内一个智控浮球出现故障，不能及时检测水位情况，导致泵机无法自动启动抽排。"
   - id: c5
     cause: 定子外壳中潮湿(报警)。 IO 113 中断电源电压。
     prior: medium
