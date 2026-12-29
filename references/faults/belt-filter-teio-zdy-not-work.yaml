@@ -1,0 +1,196 @@
+id: belt-filter-teio-zdy-not-work
+equipment: 带式压滤机（ZDY 型带式压滤机）
+applies_to:
+  brand: YIXING TEIO INTERNATIONAL TRADE CO.,LTD.（TEIO）
+  series: ZDY 型带式压滤机（ZDY type belt filter press）
+  models:
+  - ZDY type（具体带宽、型号、功率、电压按铭牌与合同）
+title: TEIO ZDY 带式压滤机整机不工作（主电源/漏电断路器跳闸或损坏、气压未达设定值或压力设定开关损坏、气压泄压阀未打开、滤布驱动电机电控继电器跳闸或损坏、滤布跑偏触及安全限位报警、保险丝熔断）
+phenomenon:
+- TEIO ZDY 带式压滤机整机不工作
+- TEIO ZDY 带式压滤机不能启动
+- TEIO ZDY 带式压滤机无法开机
+- TEIO ZDY 压滤机整机不工作
+- TEIO 带式压滤机不工作
+triage:
+- id: q1
+  ask: 按 6.1-r1 核对：是否确认「主电源开关（漏电断路器）跳闸或损坏」？
+  why: 手册第 6 章 6.1-r1（The main power switch (leakage circuit breaker) is tripped or damaged.）第 1 条原因与处置按同序号配对；本条只核对 6.1-r1 这一条原因
+  options:
+  - key: a
+    text: 确认：主电源开关（漏电断路器）跳闸或损坏
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 6.1-r2 核对：是否确认「气压未达设定值（一般约 3–5 kg/cm2）或压力设定开关损坏」？
+  why: 手册第 6 章 6.1-r2（The air pressure does not reach the set value (generally about 3-5 kg/cm2), or the pressure setting switch is damaged.）第 2 条原因与处置按同序号配对；本条只核对 6.1-r2 这一条原因
+  options:
+  - key: a
+    text: 确认：气压未达设定值（一般约 3–5 kg/cm2）或压力设定开关损坏
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 6.1-r3 核对：是否确认「气压泄压阀未打开（气动三联件前端蓝色拉环）」？
+  why: 手册第 6 章 6.1-r3（The air pressure relief valve (the blue pull ring at the front end of the pneumatic FRL) is not open.）第 3 条原因与处置按同序号配对；本条只核对 6.1-r3 这一条原因
+  options:
+  - key: a
+    text: 确认：气压泄压阀未打开（气动三联件前端蓝色拉环）
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 6.1-r4 核对：是否确认「滤布驱动电机电控继电器跳闸或损坏」？
+  why: 手册第 6 章 6.1-r4（The electric control relay of the filter cloth drive motor is tripped or damaged.）第 4 条原因与处置按同序号配对；本条只核对 6.1-r4 这一条原因
+  options:
+  - key: a
+    text: 确认：滤布驱动电机电控继电器跳闸或损坏
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 6.1-r5 核对：是否确认「滤布异常跑偏触及安全限位开关并报警」？
+  why: 手册第 6 章 6.1-r5（The filter cloth deviates abnormally and touches the safety limit switch, the alarm sounds.）第 5 条原因与处置按同序号配对；本条只核对 6.1-r5 这一条原因
+  options:
+  - key: a
+    text: 确认：滤布异常跑偏触及安全限位开关并报警
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 6.1-r6 核对：是否确认「保险丝熔断」？
+  why: 手册第 6 章 6.1-r6（The fuse burns out.）第 6 条原因与处置按同序号配对；本条只核对 6.1-r6 这一条原因
+  options:
+  - key: a
+    text: 确认：保险丝熔断
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    other: 原手册第 6 章本节对照原因均未对上；请按安全门停机断电、挂牌上锁并确认滤布/辊筒/气缸停稳后，核对手册第 6 章本节及随机资料，联系 TEIO 售后；不要带电拆检，不要把手、工具或身体伸入滤布与辊筒夹口、气缸、链条等运动区域；手册未给数值阈值，不要套用其他带式压滤机参数。
+  - key: c
+    text: 看不出来
+    other: 原手册第 6 章本节对照原因均未对上；请按安全门停机断电、挂牌上锁并确认滤布/辊筒/气缸停稳后，核对手册第 6 章本节及随机资料，联系 TEIO 售后；不要带电拆检，不要把手、工具或身体伸入滤布与辊筒夹口、气缸、链条等运动区域；手册未给数值阈值，不要套用其他带式压滤机参数。
+causes:
+- id: c1
+  cause: 主电源开关（漏电断路器）跳闸或损坏
+  prior: high
+  confirm: 检查主电源开关（漏电断路器）是否跳闸或损坏
+  fix: 修理或更换开关
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r1
+    quote: Repair the switch or replace with a new one.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r1
+    quote: 6.1.1(1) ↔ 6.1.2(1)
+- id: c2
+  cause: 气压未达设定值（一般约 3–5 kg/cm2）或压力设定开关损坏
+  prior: high
+  confirm: 检查气压表是否达到设定值（一般约 3–5 kg/cm2），并检查压力设定开关是否损坏
+  fix: 等待气压达到设定值后再启动带式压滤机；压力设定开关损坏时更换新开关
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r2
+    quote: Wait until the air pressure reaches the set value before starting the belt filter press. If the switch is damaged, replace with a new switch.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r2
+    quote: 6.1.1(2) ↔ 6.1.2(2)
+  - type: case
+    case_id: xiangban-belt-filter-2002
+    title: 带式压滤机运行中遇到的问题及处理措施
+    author: 何修光
+    year: 2002
+    venue: 《工业用水与废水》2002 年第 5 期 48–49 页
+    note: 跨品牌/同结构弱旁证，非 TEIO ZDY 型号级；福州市祥坂污水处理厂芬兰 SLAMEX CP2300FⅡ 带式压滤机：气路接口/阀门漏气及气动元件堵塞导致达不到设定气压、压滤机不能正常运转，处置为对气路及气动元件检查维修/更换；只对应 6.1-r2“气压未达设定值”的机制，不能证明压力设定开关损坏，不套用带宽/电机/处理量等数值。
+    quote: 然而实际运行时气路常有漏气和气动元件堵塞现象，导致压滤机运行时，满足不了设定的气压值，压滤机也就不能正常运转。
+- id: c3
+  cause: 气压泄压阀未打开（气动三联件前端蓝色拉环）
+  prior: high
+  confirm: 检查气动三联件前端蓝色拉环式气压泄压阀是否未打开
+  fix: 手动向上拉起泄压阀完成打开；管道接通后压力表显示压力，达到设定值后方可启动
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r3
+    quote: Manually pull the pressure relief valve upward to complete the opening action. After the pipeline is connected, the pressure gauge will display the pressure value. After reaching the set value, it can be started.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r3
+    quote: 6.1.1(3) ↔ 6.1.2(3)
+- id: c4
+  cause: 滤布驱动电机电控继电器跳闸或损坏
+  prior: medium
+  confirm: 检查滤布驱动电机电控继电器是否跳闸或损坏
+  fix: 修理或更换控制继电器
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r4
+    quote: Repair the control relay or replace with a new one.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r4
+    quote: 6.1.1(4) ↔ 6.1.2(4)
+- id: c5
+  cause: 滤布异常跑偏触及安全限位开关并报警
+  prior: high
+  confirm: 检查滤布是否异常跑偏并触及安全限位开关（报警响）
+  fix: 查明跑偏原因并排除故障；按手册 2.3 滤布异常跑偏触及安全限位时电源会迅速切断，排查须断电停机
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r5
+    quote: Check and find out the cause of the fault and eliminate it.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r5
+    quote: 6.1.1(5) ↔ 6.1.2(5)
+- id: c6
+  cause: 保险丝熔断
+  prior: high
+  confirm: 检查保险丝是否熔断
+  fix: 更换新保险丝
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r6
+    quote: Replace with a new fuse.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.1-r6
+    quote: 6.1.1(6) ↔ 6.1.2(6)
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；按手册：操作前阅读本手册（Read this manual before operation）；滤布异常跑偏触及安全限位开关时电源迅速切断；所有联锁开关由气压设定开关控制，气压未达设定值时除絮凝混合装置及泵外机器不能启动；滤布异常跑偏触及安全限位后按强制驱动按钮，机器停止、滤布被强制慢慢回到正常位置，松开后再做后续维护；出现电机严重故障、异常声响/振动、电流异常或大量漏水时立即停机；手动模式不受液位计自动控制，到下限水位不会自动停机，须注意污泥箱/絮凝剂箱液位；清洗水用自来水/地下水/清水；不得用水枪或工具冲喷机器，不得喷电气元件/控制柜。手册未给停机断电挂牌上锁（LOTO）、检修断电验电、机械挤压/卷入防护罩、急停按钮、化学品 MSDS/护目镜/洗眼器、临水/有限空间/H2S、高处防坠、吊装、动火等条款，按项目安全门补充；拆装滤布、纠偏辊、刮板、轴承、气缸、喷嘴或清理堵塞前必须停机断电挂牌上锁并确认传动部件停稳；严禁把手、工具或身体伸入滤布与辊筒夹口、气缸、链条等运动部位；异常立即停机断电并联系专业人员。

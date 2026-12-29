@@ -714,3 +714,13 @@
 {"id":"c714","kind":"diagnose","text":"WASTEX RDS 转鼓格栅处理量减少","expect":"drum-screen-wastex-rds-capacity-reduced"}
 {"id":"c715","kind":"diagnose","text":"WASTEX RDS 转鼓格栅轴不转","expect":"drum-screen-wastex-rds-shaft-not-rotate"}
 {"id":"c716","kind":"diagnose","text":"WASTEX RDS 转鼓格栅异常噪声","expect":"drum-screen-wastex-rds-abnormal-noise"}
+{"id":"c717","kind":"diagnose","text":"TEIO ZDY 带式压滤机整机不工作","expect":"belt-filter-teio-zdy-not-work"}
+{"id":"c718","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布驱动电机不工作","expect":"belt-filter-teio-zdy-drive-motor-mixer-drum-not-work"}
+{"id":"c719","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布跑偏","expect":"belt-filter-teio-zdy-cloth-deviation"}
+{"id":"c720","kind":"diagnose","text":"TEIO ZDY 带式压滤机纠偏辊不工作","expect":"belt-filter-teio-zdy-rectification-roller-not-work"}
+{"id":"c721","kind":"diagnose","text":"TEIO ZDY 带式压滤机纠偏辊异响","expect":"belt-filter-teio-zdy-rectification-roller-noise"}
+{"id":"c722","kind":"diagnose","text":"TEIO ZDY 带式压滤机泥饼刮不干净","expect":"belt-filter-teio-zdy-cake-not-scraped"}
+{"id":"c723","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布不能使用","expect":"belt-filter-teio-zdy-cloth-unusable"}
+{"id":"c724","kind":"diagnose","text":"TEIO ZDY 带式压滤机转鼓浓缩机内网不能使用","expect":"belt-filter-teio-zdy-drum-mesh-unusable"}
+{"id":"c725","kind":"diagnose","text":"TEIO ZDY 带式压滤机排水管堵塞","expect":"belt-filter-teio-zdy-drain-blockage-overflow"}
+{"id":"c726","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布清洗不彻底","expect":"belt-filter-teio-zdy-cloth-not-cleaned"}

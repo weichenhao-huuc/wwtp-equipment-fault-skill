@@ -1,0 +1,168 @@
+id: belt-filter-teio-zdy-rectification-roller-not-work
+equipment: 带式压滤机（ZDY 型带式压滤机）
+applies_to:
+  brand: YIXING TEIO INTERNATIONAL TRADE CO.,LTD.（TEIO）
+  series: ZDY 型带式压滤机（ZDY type belt filter press）
+  models:
+  - ZDY type（具体带宽、型号、功率、电压按铭牌与合同）
+title: TEIO ZDY 带式压滤机纠偏辊不工作（支撑轴承损坏、气缸 O 形圈磨损漏气、气缸外表面氧化/生锈/腐蚀、方向控制阀传感器故障、气压管破损或泄漏）
+phenomenon:
+- TEIO ZDY 带式压滤机纠偏辊不工作
+- TEIO ZDY 压滤机纠偏辊不转
+- TEIO ZDY 带式压滤机纠偏辊不动
+- TEIO ZDY 纠偏辊失灵
+- TEIO ZDY 带式压滤机纠偏辊不动作
+triage:
+- id: q1
+  ask: 按 6.4-r1 核对：是否确认「纠偏辊支撑轴承损坏」？
+  why: 手册第 6 章 6.4-r1（The support bearing of the roller is damaged.）第 1 条原因与处置按同序号配对；本条只核对 6.4-r1 这一条原因
+  options:
+  - key: a
+    text: 确认：纠偏辊支撑轴承损坏
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 6.4-r2 核对：是否确认「气缸内 O 形圈磨损导致漏气」？
+  why: 手册第 6 章 6.4-r2（The O-ring inside the air cylinder is worn, causing air leakage.）第 2 条原因与处置按同序号配对；本条只核对 6.4-r2 这一条原因
+  options:
+  - key: a
+    text: 确认：气缸内 O 形圈磨损导致漏气
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 6.4-r3 核对：是否确认「气缸外表面氧化、生锈、腐蚀等」？
+  why: 手册第 6 章 6.4-r3（The outer surface of the air cylinder is oxidized, rusted, corroded, etc.）第 3 条原因与处置按同序号配对；本条只核对 6.4-r3 这一条原因
+  options:
+  - key: a
+    text: 确认：气缸外表面氧化、生锈、腐蚀等
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 6.4-r4 核对：是否确认「方向控制阀传感器故障或损坏」？
+  why: 手册第 6 章 6.4-r4（The directional control valve sensor is faulty or damaged.）第 4 条原因与处置按同序号配对；本条只核对 6.4-r4 这一条原因
+  options:
+  - key: a
+    text: 确认：方向控制阀传感器故障或损坏
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 6.4-r5 核对：是否确认「气压管破损或泄漏」？
+  why: 手册第 6 章 6.4-r5（Air pressure pipe is damaged or leaked.）第 5 条原因与处置按同序号配对；本条只核对 6.4-r5 这一条原因
+  options:
+  - key: a
+    text: 确认：气压管破损或泄漏
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    other: 原手册第 6 章本节对照原因均未对上；请按安全门停机断电、挂牌上锁并确认滤布/辊筒/气缸停稳后，核对手册第 6 章本节及随机资料，联系 TEIO 售后；不要带电拆检，不要把手、工具或身体伸入滤布与辊筒夹口、气缸、链条等运动区域；手册未给数值阈值，不要套用其他带式压滤机参数。
+  - key: c
+    text: 看不出来
+    other: 原手册第 6 章本节对照原因均未对上；请按安全门停机断电、挂牌上锁并确认滤布/辊筒/气缸停稳后，核对手册第 6 章本节及随机资料，联系 TEIO 售后；不要带电拆检，不要把手、工具或身体伸入滤布与辊筒夹口、气缸、链条等运动区域；手册未给数值阈值，不要套用其他带式压滤机参数。
+causes:
+- id: c1
+  cause: 纠偏辊支撑轴承损坏
+  prior: high
+  confirm: 检查纠偏辊支撑轴承是否损坏
+  fix: 更换新轴承
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r1
+    quote: Replace with a new bearing.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r1
+    quote: 6.4.1(1) ↔ 6.4.2(1)
+  - type: case
+    case_id: eastman-belt-filter-2000
+    title: Improving Belt Filter Press Performance Using Reliability Centered Maintenance
+    author: C. Michael Bullard、John B. Barber
+    year: 2000
+    venue: WEFTEC 2000 会议论文
+    note: 跨品牌/同结构弱旁证，非 TEIO ZDY 型号级；美国 Eastman Chemical 田纳西州 Kingsport 工业污水处理厂 7 台 1.5 m + 2 台 2.0 m 带宽带式压滤机：高带速+高带张力→辊/轴承转速升高、轴承过早失效，轴承失效-卡死为多数辊等失效根因；原文未特指纠偏辊、无单台“纠偏辊不工作→换轴承”记录，只作“轴承损坏→辊不工作”机制弱旁证，不套用 95→32 次/年等数值。
+    quote: The higher rotational speed, combined with the increased belt tension, was determined to be a primary cause of premature bearing failure.
+- id: c2
+  cause: 气缸内 O 形圈磨损导致漏气
+  prior: medium
+  confirm: 检查纠偏气缸是否漏气、内部 O 形圈是否磨损
+  fix: 更换新 O 形圈
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r2
+    quote: Replace with a new O-ring.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r2
+    quote: 6.4.1(2) ↔ 6.4.2(2)
+- id: c3
+  cause: 气缸外表面氧化、生锈、腐蚀等
+  prior: medium
+  confirm: 检查纠偏气缸外表面是否氧化、生锈、腐蚀
+  fix: 拆开气缸，用最细砂纸清理、润滑后重装；仍不动作则更换新气缸（原文原因与处置照录）
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r3
+    quote: Disassemble the cylinder and clean it with the finest sandpaper, lubricate it and reinstall it. If the cylinder still does not work, replace with a new cylinder.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r3
+    quote: 6.4.1(3) ↔ 6.4.2(3)
+- id: c4
+  cause: 方向控制阀传感器故障或损坏
+  prior: medium
+  confirm: 检查方向控制阀传感器是否故障或损坏
+  fix: 修理或更换方向控制阀
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r4
+    quote: Repair the directional control valve or replace with a new one.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r4
+    quote: 6.4.1(4) ↔ 6.4.2(4)
+- id: c5
+  cause: 气压管破损或泄漏
+  prior: medium
+  confirm: 检查气压管是否破损或泄漏
+  fix: 更换新气压管
+  sources:
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r5
+    quote: Replace with a new air pressure pipe.
+  - type: manual
+    doc: belt-filter-teio-zdy
+    section: 6.4-r5
+    quote: 6.4.1(5) ↔ 6.4.2(5)
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；按手册：操作前阅读本手册（Read this manual before operation）；滤布异常跑偏触及安全限位开关时电源迅速切断；所有联锁开关由气压设定开关控制，气压未达设定值时除絮凝混合装置及泵外机器不能启动；滤布异常跑偏触及安全限位后按强制驱动按钮，机器停止、滤布被强制慢慢回到正常位置，松开后再做后续维护；出现电机严重故障、异常声响/振动、电流异常或大量漏水时立即停机；手动模式不受液位计自动控制，到下限水位不会自动停机，须注意污泥箱/絮凝剂箱液位；清洗水用自来水/地下水/清水；不得用水枪或工具冲喷机器，不得喷电气元件/控制柜。手册未给停机断电挂牌上锁（LOTO）、检修断电验电、机械挤压/卷入防护罩、急停按钮、化学品 MSDS/护目镜/洗眼器、临水/有限空间/H2S、高处防坠、吊装、动火等条款，按项目安全门补充；拆装滤布、纠偏辊、刮板、轴承、气缸、喷嘴或清理堵塞前必须停机断电挂牌上锁并确认传动部件停稳；严禁把手、工具或身体伸入滤布与辊筒夹口、气缸、链条等运动部位；异常立即停机断电并联系专业人员。

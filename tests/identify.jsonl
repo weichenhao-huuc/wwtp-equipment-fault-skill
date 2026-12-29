@@ -353,3 +353,11 @@
 {"id":"i353","text":"WASTEX IRDS 内进流转鼓格栅","expect":"type:drum-screen"}
 {"id":"i354","text":"如克 RZGS 转鼓格栅","expect":"line:ruke-drum-screen"}
 {"id":"i355","text":"转鼓格栅处理量减少","expect":"type:drum-screen"}
+{"id":"i356","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i357","text":"TEIO ZDY 型带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i358","text":"YIXING TEIO ZDY 压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i359","text":"帝王 ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i360","text":"TEIO HTE3 带式浓缩脱水机","expect":"type:belt-filter"}
+{"id":"i361","text":"龙粤 DYJ2000P1 带式压滤机","expect":"line:longyue-belt-filter"}
+{"id":"i362","text":"TEIO ZDY 带式压滤机滤布跑偏","expect":"line:belt-filter-teio-zdy"}
+{"id":"i363","text":"带式浓缩脱水机滤布跑偏","expect":"type:belt-filter"}
