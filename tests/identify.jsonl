@@ -380,3 +380,5 @@
 {"id": "i380", "text": "马丁皮带输送机改向滚筒积料", "expect": "line:belt-conveyor-martin"}
 {"id": "i381", "text": "Chemineer GTA 顶入式涡轮搅拌机噪音异常", "expect": "line:mixer-chemineer-gta-gtl-gtnt"}
 {"id": "i382", "text": "Chemineer GTNT 搅拌机泄漏", "expect": "line:mixer-chemineer-gta-gtl-gtnt"}
+{"id": "i383", "text": "Aqua-Jet 表面曝气机电机热保护跳闸", "expect": "line:surface-aerator-aqua-jet"}
+{"id": "i384", "text": "Aqua-Aerobic 表曝机喷雾减小", "expect": "line:surface-aerator-aqua-jet"}

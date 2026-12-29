@@ -2858,3 +2858,22 @@
 {"id": "t2858", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t2859", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t2860", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2861", "fault": "surface-aerator-aqua-jet-fails-to-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2862", "fault": "surface-aerator-aqua-jet-fails-to-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2863", "fault": "surface-aerator-aqua-jet-fails-to-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2864", "fault": "surface-aerator-aqua-jet-fails-to-start", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2865", "fault": "surface-aerator-aqua-jet-reduced-or-no-spray", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2866", "fault": "surface-aerator-aqua-jet-reduced-or-no-spray", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2867", "fault": "surface-aerator-aqua-jet-reduced-or-no-spray", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2868", "fault": "surface-aerator-aqua-jet-reduced-or-no-spray", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2869", "fault": "surface-aerator-aqua-jet-heater-trips", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2870", "fault": "surface-aerator-aqua-jet-heater-trips", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2871", "fault": "surface-aerator-aqua-jet-heater-trips", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2872", "fault": "surface-aerator-aqua-jet-heater-trips", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2873", "fault": "surface-aerator-aqua-jet-heater-trips", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2874", "fault": "surface-aerator-aqua-jet-heater-trips", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2875", "fault": "surface-aerator-aqua-jet-not-floating-level", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2876", "fault": "surface-aerator-aqua-jet-not-floating-level", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2877", "fault": "surface-aerator-aqua-jet-not-floating-level", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2878", "fault": "surface-aerator-aqua-jet-moving-location", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2879", "fault": "surface-aerator-aqua-jet-moving-location", "answers": {"q1": "b"}, "expect": "other"}

@@ -1,0 +1,66 @@
+id: surface-aerator-aqua-jet-not-floating-level
+equipment: Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator 浮筒式机械表面曝气机（仅曝气机本体及随机控制回路）
+applies_to:
+  brand: Aqua-Aerobic Systems, Inc.（AASI，A Metawater Company）
+  series: Aqua-Jet® Surface Mechanical Aerator
+  models:
+  - Aqua-Jet（系列级；功率/电压/配置按铭牌，手册无固定型号表）
+title: Aqua-Jet 表面曝气机浮筒不水平（Unit not floating level）
+phenomenon:
+- Aqua-Jet 表面曝气机浮筒不水平
+- Aqua-Jet 表曝机浮筒倾斜
+- Aqua-Jet 表面曝气机机体倾斜
+- Aqua Jet 表曝机浮筒歪斜
+- Aqua-Jet 表面曝气机浮不水平
+- 浮筒式表面曝气机浮筒倾斜
+triage:
+- id: q1
+  ask: 从岸边或稳定平台观察（未靠近运行中的螺旋桨），各根系泊缆索是否张紧不均、机组明显偏向一侧？（10181-r12）
+  why: EP-10181-001 p1 Problem 4“Unit not floating level.” 原因 1“Uneven tension on mooring cables.”
+  options:
+  - key: a
+    text: 是：系泊缆索张力不均
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查动力电缆是否被拉得过紧、对机组形成额外侧向牵引（电缆自重/走向不当）？（10181-r13）
+  why: EP-10181-001 p1 Problem 4 原因 2“Unnecessary pull on power cable.”
+  options:
+  - key: a
+    text: 是：动力电缆受不必要拉力
+    conclude:
+    - c2
+  - key: b
+    text: 否：以上各项均未发现
+    other: EP-10181-001 Problem 4 所列 2 条原因（系泊缆索张力不均、动力电缆额外拉力）均未发现；保持停机断电挂牌，核对浮筒是否破损/进水、支架/硬件是否松动或腐蚀，联系 Aqua-Aerobic 技术支持；不补造浮筒浮力、重量或风速阈值。
+causes:
+- id: c1
+  cause: 系泊缆索张力不均
+  prior: high
+  confirm: 在停机断电挂牌并确认安全后，从岸边/稳定平台目视检查各系泊缆索松紧与受力是否均匀、浮筒是否倾斜，不得登上浮筒检查。
+  fix: 按原表调整系泊缆索，使所有缆索均匀张紧；系泊线张力以手动调整至“just snug—not taut”（贴合但不过度绷紧）为准；调整时穿救生衣、两人以上、使用稳定平台，不单人作业。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Unit not floating level / 系泊缆索张力不均（10181-r12）
+    quote: Uneven tension on mooring cables.
+- id: c2
+  cause: 动力电缆受不必要拉力
+  prior: high
+  confirm: 停机断电挂牌后，检查动力电缆走向、余量和是否被绷紧并拖拽机组，确认电缆无磨损/绝缘破损。
+  fix: 按需要调整电缆位置以减小拉力；如因电缆自重造成过大拉力，按手册安装电缆浮子（cable floats）分担重量；电缆破损或接线检查由持证电工处理。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Unit not floating level / 动力电缆受不必要拉力（10181-r13）
+    quote: Unnecessary pull on power cable.
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。

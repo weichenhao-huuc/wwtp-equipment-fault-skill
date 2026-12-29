@@ -1,0 +1,45 @@
+id: surface-aerator-aqua-jet-moving-location
+equipment: Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator 浮筒式机械表面曝气机（仅曝气机本体及随机控制回路）
+applies_to:
+  brand: Aqua-Aerobic Systems, Inc.（AASI，A Metawater Company）
+  series: Aqua-Jet® Surface Mechanical Aerator
+  models:
+  - Aqua-Jet（系列级；功率/电压/配置按铭牌，手册无固定型号表）
+title: Aqua-Jet 表面曝气机位置漂移（Unit moving around in its location）
+phenomenon:
+- Aqua-Jet 表面曝气机位置漂移
+- Aqua-Jet 表曝机漂移
+- Aqua-Jet 表面曝气机机组移位
+- Aqua Jet 表曝机位置移动
+- Aqua-Jet 表面曝气机随风或水流移动
+- 浮筒式表面曝气机系泊松动
+triage:
+- id: q1
+  ask: 从岸边或稳定平台观察，系泊线是否明显松弛、机组是否随水流/风偏离原位置？（10181-r14）
+  why: EP-10181-001 p1 Problem 5“Unit moving around in its location.” 原因 1“Mooring line too loose.”
+  options:
+  - key: a
+    text: 是：系泊线过松
+    conclude:
+    - c1
+  - key: b
+    text: 否：以上各项均未发现
+    other: EP-10181-001 Problem 5 所列唯一原因（系泊线过松）未发现或调整后仍漂移；保持停机断电挂牌，检查系泊锚点、缆索、卸扣和浮筒连接件是否损坏/腐蚀，联系 Aqua-Aerobic 技术支持；不补造风浪、流速或张力数值。
+causes:
+- id: c1
+  cause: 系泊线过松
+  prior: high
+  confirm: 停机断电挂牌并在安全距离观察，检查系泊线是否松弛、系泊点/卸扣/浮筒连接处是否松动或磨损；不得单人/无救生装备靠近运行中的机组。
+  fix: 按原表将系泊线调整至适当张力（just snug—not taut，贴合但不过度绷紧）；检查并紧固系泊硬件，磨损件按随机资料更换；无法安全靠近时联系厂家或专业水上作业队伍。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Unit moving around in its location / 系泊线过松（10181-r14）
+    quote: Mooring line too loose.
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。

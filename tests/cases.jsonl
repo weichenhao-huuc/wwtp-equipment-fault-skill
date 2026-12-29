@@ -784,3 +784,8 @@
 {"id": "c784", "kind": "diagnose", "text": "Chemineer GTA 搅拌机噪音异常（Noisy Operation）", "expect": "mixer-chemineer-gta-gtl-gtnt-noisy-operation"}
 {"id": "c785", "kind": "diagnose", "text": "Chemineer GTL 搅拌机异常发热（Abnormal Heating）", "expect": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating"}
 {"id": "c786", "kind": "diagnose", "text": "Chemineer GTNT 搅拌机泄漏（Leaking）", "expect": "mixer-chemineer-gta-gtl-gtnt-leaking"}
+{"id": "c787", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机无法启动", "expect": "surface-aerator-aqua-jet-fails-to-start"}
+{"id": "c788", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机喷雾减小或无喷雾", "expect": "surface-aerator-aqua-jet-reduced-or-no-spray"}
+{"id": "c789", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机电机热保护跳闸", "expect": "surface-aerator-aqua-jet-heater-trips"}
+{"id": "c790", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机浮筒不水平", "expect": "surface-aerator-aqua-jet-not-floating-level"}
+{"id": "c791", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机位置漂移", "expect": "surface-aerator-aqua-jet-moving-location"}

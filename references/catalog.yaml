@@ -841,6 +841,20 @@ categories:
               - surface-aerator-gsd-no-start
               - surface-aerator-gsd-overcurrent
               - surface-aerator-gsd-vibration-noise
+          - id: surface-aerator-aqua-jet
+            brand: Aqua-Aerobic Systems, Inc.（AASI，A Metawater Company）
+            series: Aqua-Jet® Surface Mechanical Aerator
+            models: [Aqua-Jet（系列级；功率/电压/配置按铭牌，手册无固定型号表）]
+            status: active
+            manual: surface-aerator-aqua-jet
+            aliases: [Aqua-Jet, Aqua Jet, Aqua-Jet 表曝机, Aqua-Jet 表面曝气机, Aqua-Jet 表面机械曝气机, Aqua-Aerobic 表曝机, Aqua-Aerobic 表面曝气机, AASI 表曝机, AASI Aqua-Jet, 浮筒式机械表面曝气机, surface-aerator-aqua-jet]
+            note: "主源为 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator 原版 O&M 手册包，来自美国特拉华州 DNREC 公开许可听证档案（2019-07-18 ANSRWRF O&M Plan Appendix F.1 Equipment O&M Manuals），非 aqua-aerobic.com 官网直链；文档自带版权页/文档号/日期/页码，主审接受为可溯源原厂完整公开手册包并如实标注来源性质。Section 3 PDF p33–p54 为 EP-10452 STD AquaJet AERATOR O-M Manual.doc（22 页，2017-12-11），PDF p55 为 Troubleshooting Guide EP-10181-001（1 of 1，2017-01-30）；另含 Section 1 General Information 49 页、Section 2 Assembly/Installation/Start-Up 27 页、Section 3 Maintenance/Troubleshooting 55 页、Section 4 Component Information 25 页，共 4 节 156 PDF 页。故障表 5 现象 14 原因：Problem 1 Unit fails to start 3（10181-r1–r3）、Problem 2 reduced or no spray pattern 3（r4–r6）、Problem 3 Motor heater trips out 5（r7–r11）、Problem 4 Unit not floating level 2（r12–r13）、Problem 5 Unit moving around in its location 1（r14），建 5 条条目/14 条原因；quote 逐字录 POSSIBLE CAUSE 英文原文，fix 按 SUGGESTED PROCEDURE 译文，不加数值。只收 Aqua-Jet 浮筒式机械表面曝气机本体及随机控制回路；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表无数值阈值，不把样本 0.3 in/s、润滑周期、扭矩、熔断器/热继电器规格写成报警/停机定值；具体功率、电压、配置按铭牌。原文安全门：EP-10181-001 CAUTION 要求持证电工、切断全部电源并挂牌/上锁；Section 1 p20 断开并锁定所有电源、穿救生衣、不得单独作业、曝气机不能作为人员支撑；Section 3 p4/p9 临水穿救生衣、不单独作业、就地润滑执行 LOTO/安全绳/两人以上；CJJ 60-2011 3.1.5-条文说明/3.1.6 为条目引文，防坠/吊装/防化/有限空间为项目补充。C 岗同品牌同型号四要素公开案例 0 篇，未新增案例文件；Aqua-Jet 公司样本/成功案例仅边界不挂。"
+            entries:
+              - surface-aerator-aqua-jet-fails-to-start
+              - surface-aerator-aqua-jet-reduced-or-no-spray
+              - surface-aerator-aqua-jet-heater-trips
+              - surface-aerator-aqua-jet-not-floating-level
+              - surface-aerator-aqua-jet-moving-location
 
   - id: sludge-scraper
     name: 排泥/刮泥设备

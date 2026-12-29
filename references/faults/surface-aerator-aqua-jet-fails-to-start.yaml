@@ -1,0 +1,88 @@
+id: surface-aerator-aqua-jet-fails-to-start
+equipment: Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator 浮筒式机械表面曝气机（仅曝气机本体及随机控制回路）
+applies_to:
+  brand: Aqua-Aerobic Systems, Inc.（AASI，A Metawater Company）
+  series: Aqua-Jet® Surface Mechanical Aerator
+  models:
+  - Aqua-Jet（系列级；功率/电压/配置按铭牌，手册无固定型号表）
+title: Aqua-Jet 表面曝气机无法启动（Unit fails to start）
+phenomenon:
+- Aqua-Jet 表面曝气机无法启动
+- Aqua-Jet 表曝机无法启动
+- Aqua Jet 表面曝气机无法启动
+- Aqua-Jet 表面曝气机不能启动
+- Aqua-Jet 表曝机启动不了
+- Aqua-Aerobic 表曝机无法启动
+- 浮筒式表面曝气机无法启动
+triage:
+- id: q1
+  ask: 停机执行 LOTO、切断并锁定全部电源并由持证电工验电后，按电机铭牌接线图核对电机接线盒内接线与连接器，是否存在接线错误或连接松动？（10181-r1）
+  why: EP-10181-001 p1 Problem 1 Unit fails to start 原因 1“Faulty wiring at motor junction box or loose connections.”
+  options:
+  - key: a
+    text: 是：电机接线盒接线错误或连接松动
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 在确认断电挂牌并由持证电工检查控制柜时，控制柜内接线是否存在错误或连接松动？（10181-r2）
+  why: EP-10181-001 p1 Problem 1 原因 2“Faulty wiring at control panel or loose connections.”
+  options:
+  - key: a
+    text: 是：控制柜接线错误或连接松动
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 由持证电工核对熔断器与热继电器（heater，过载发热元件）规格是否与启动器/电机匹配，是否存在规格不符？（10181-r3）
+  why: EP-10181-001 p1 Problem 1 原因 3“Improper fuses or heaters.”
+  options:
+  - key: a
+    text: 是：熔断器或热继电器规格不符
+    conclude:
+    - c3
+  - key: b
+    text: 否：以上各项均未发现
+    other: EP-10181-001 Problem 1 所列 3 条原因（电机接线盒接线/连接、控制柜接线/连接、熔断器或热继电器规格）均未发现；保持停机、LOTO 和验电，由持证电工按随机电气图纸检查供电电压、启动器/控制回路或联系 Aqua-Aerobic 技术支持，不自行补造缺相、电压、线圈等原因或整定值。
+causes:
+- id: c1
+  cause: 电机接线盒接线错误或连接松动
+  prior: high
+  confirm: 停机执行 LOTO、切断并锁定全部电源、验电后，由持证电工按电机铭牌接线图核对电机接线盒内接线与连接器是否有错接、松脱、烧蚀。
+  fix: 按电机铭牌接线图更正接线并紧固连接器；端子号、电压、接地按铭牌和接线图，不套其他系列；恢复送电前检查绝缘/接地并确认护罩齐全。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Unit fails to start / 电机接线盒接线错误或连接松动（10181-r1）
+    quote: Faulty wiring at motor junction box or loose connections.
+- id: c2
+  cause: 控制柜接线错误或连接松动
+  prior: medium
+  confirm: 停机执行 LOTO、验电后，由持证电工检查控制柜内接线、端子及连接器是否松动、错接或烧蚀。
+  fix: 按控制柜电气图紧固/更正控制柜接线；控制柜内部元件/整定值按随机资料，禁止带电开柜，不自行改控制逻辑。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Unit fails to start / 控制柜接线错误或连接松动（10181-r2）
+    quote: Faulty wiring at control panel or loose connections.
+- id: c3
+  cause: 熔断器或热继电器规格不符
+  prior: medium
+  confirm: 停机执行 LOTO、验电后，由持证电工核对熔断器与启动器内热继电器（heater）的规格/编号是否与电机铭牌和控制柜设计匹配。
+  fix: 按电机铭牌、启动器/控制柜资料更换为正确规格的熔断器或热继电器；具体规格由随机资料/厂家确认，不套用其他功率或品牌数值，不短接/加大熔断器。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Unit fails to start / 熔断器或热继电器规格不符（10181-r3）
+    quote: Improper fuses or heaters.
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。

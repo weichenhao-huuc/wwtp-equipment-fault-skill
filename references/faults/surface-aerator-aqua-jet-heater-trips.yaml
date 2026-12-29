@@ -1,0 +1,129 @@
+id: surface-aerator-aqua-jet-heater-trips
+equipment: Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator 浮筒式机械表面曝气机（仅曝气机本体及随机控制回路）
+applies_to:
+  brand: Aqua-Aerobic Systems, Inc.（AASI，A Metawater Company）
+  series: Aqua-Jet® Surface Mechanical Aerator
+  models:
+  - Aqua-Jet（系列级；功率/电压/配置按铭牌，手册无固定型号表）
+title: Aqua-Jet 表面曝气机电机热保护跳闸（Motor heater trips out）
+phenomenon:
+- Aqua-Jet 表面曝气机电机热保护跳闸
+- Aqua-Jet 表曝机热继电器跳闸
+- Aqua-Jet 表面曝气机热继电器跳闸
+- Aqua-Jet 表曝机过载热保护跳闸
+- Aqua Jet 表曝机电机热保护动作
+- Aqua-Jet 表面曝气机电机过热跳闸
+triage:
+- id: q1
+  ask: 停机执行 LOTO、验电后，由持证电工检查全部接线是否存在短路或连接松动？（10181-r7）
+  why: EP-10181-001 p1 Problem 3“Motor heater trips out.” 原因 1“Faulty wiring.”
+  options:
+  - key: a
+    text: 是：接线短路或连接松动
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 由持证电工检查启动器内热继电器（heaters）规格是否匹配、是否装错？（10181-r8）
+  why: EP-10181-001 p1 Problem 3 原因 2“Wrong heaters in starter.”
+  options:
+  - key: a
+    text: 是：启动器内热继电器规格不符
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 停机断电挂牌并待螺旋桨停稳后，检查螺旋桨是否被杂物缠绕或卡阻？（10181-r9）
+  why: EP-10181-001 p1 Problem 3 原因 3“Debris affecting propeller.”
+  options:
+  - key: a
+    text: 是：杂物影响螺旋桨
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 检查控制柜是否通风不良、环境温度过高或受阳光直射？（10181-r10）
+  why: EP-10181-001 p1 Problem 3 原因 4“Overheated control panel.”
+  options:
+  - key: a
+    text: 是：控制柜过热
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: 由合格维修人员检查电机轴承是否磨损/损坏（有异常噪声、卡滞、温升异常等）？（10181-r11）
+  why: EP-10181-001 p1 Problem 3 原因 5“Bearing going bad.”
+  options:
+  - key: a
+    text: 是：电机轴承损坏
+    conclude:
+    - c5
+  - key: b
+    text: 否：以上各项均未发现
+    other: EP-10181-001 Problem 3 所列 5 条原因（接线短路/松动、热继电器规格不符、杂物影响螺旋桨、控制柜过热、电机轴承损坏）均未发现；保持停机断电挂牌，核对运行电流、电压与铭牌及控制柜保护整定/散热条件，联系 Aqua-Aerobic 技术支持；不补造电压、绝缘、轴承温度或电流阈值。
+causes:
+- id: c1
+  cause: 接线短路或连接松动
+  prior: high
+  confirm: 停机执行 LOTO、验电后，由持证电工检查电机、动力电缆和控制柜全部接线是否有短路、绝缘破损、松动或烧蚀。
+  fix: 按电气图修复/紧固接线，修复前不得送电；电缆/端子按随机资料，不自行改线或加大保护定值。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Motor heater trips out / 接线短路或连接松动（10181-r7）
+    quote: Faulty wiring.
+- id: c2
+  cause: 启动器内热继电器规格不符
+  prior: high
+  confirm: 停机执行 LOTO、验电后，由持证电工核对启动器内热继电器（heaters）型号/规格是否与电机铭牌及启动器设计匹配。
+  fix: 按电机铭牌、启动器和控制柜资料更换为正确规格的热继电器；规格由随机资料/厂家确认，不套其他功率数值、不人为加大定值。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Motor heater trips out / 启动器内热继电器规格不符（10181-r8）
+    quote: Wrong heaters in starter.
+- id: c3
+  cause: 杂物影响螺旋桨
+  prior: medium
+  confirm: 停机执行 LOTO、验电并待螺旋桨完全停稳后，检查螺旋桨、进水锥和出水口是否有垃圾、纤维、塑料等杂物缠绕或堵塞。
+  fix: 按前一节方法物理检查并清除杂物；保持池内清洁、无杂物；禁止运行中靠近螺旋桨，进入池体执行受限空间/临水许可。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Motor heater trips out / 杂物影响螺旋桨（10181-r9）
+    quote: Debris affecting propeller.
+- id: c4
+  cause: 控制柜过热
+  prior: medium
+  confirm: 停机断电挂牌后，检查控制柜是否通风不良、环境温度过高、柜内积尘或受阳光直射；由持证电工确认控制柜温升异常。
+  fix: 按原表采用环境温度补偿型热继电器（ambient compensating heaters，具体按控制柜资料/厂家）并加强控制柜通风；避免控制柜在通风不良处受阳光直射；不得用水直接冷却带电控制柜。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Motor heater trips out / 控制柜过热（10181-r10）
+    quote: Overheated control panel.
+- id: c5
+  cause: 电机轴承损坏
+  prior: low
+  confirm: 停机执行 LOTO、验电并待设备完全停稳后，由合格维修人员检查电机轴承是否有异常噪声、卡滞、温升或磨损迹象；拆检由厂家授权电机维修执行。
+  fix: 按手册 Repair and Service 联系 Aqua-Aerobic 或授权电机维修店检修/更换电机轴承；轴承型号、间隙、润滑脂和装配扭矩按随机资料，不推算、不套其他系列数值。
+  sources:
+  - type: manual
+    doc: surface-aerator-aqua-jet
+    section: Troubleshooting Guide EP-10181-001 p1, Motor heater trips out / 电机轴承损坏（10181-r11）
+    quote: Bearing going bad.
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Aqua-Aerobic Systems, Inc.（AASI）Aqua-Jet® Surface Mechanical Aerator（浮筒式机械表面曝气机）本体及其随机控制回路，主源为 Section 3 PDF p55《Aqua-Jet® Surface Mechanical Aerator Troubleshooting Guide》EP-10181-001（1 of 1，2017-01-30）与 EP-10452 O&M Manual（22 页，2017-12-11）；不并入川源 GSD SAR（surface-aerator-gsd）、Aqua-Jet II Contained Flow Aerator、AquaDDM 搅拌机、倒伞/转刷/转碟、潜水/射流曝气机、鼓风机、独立控制柜内部元件/变频器/PLC/上游配电。故障表 5 现象 14 原因，本条目仅覆盖其中一组；故障表无数值阈值，不把 0.3 in/s 样本值、润滑周期、扭矩、熔断器/热继电器规格等写成报警/停机整定值；具体功率、电压、转向、过载/熔断器规格按铭牌、控制柜设计与随机资料。原文安全门：EP-10181-001 CAUTION 要求高压电气服务由有经验持证电工执行，检修前切断全部电源并挂牌/上锁（tagged or locked out）；Section 1 p20 要求维修前断开并锁定所有电源、穿海岸警卫队认可救生衣、不得独自一人在曝气池上作业、曝气机不能作为人员支撑平台；Section 3 p4/p9 要求临水作业穿救生衣、不得单独作业、就地润滑执行 LOTO、安全绳和两人以上作业；项目补充防坠/吊装/防化学喷溅/有限空间等。
