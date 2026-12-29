@@ -91,6 +91,22 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r3
     quote: 螺栓和帽螺栓松动
+  - type: case
+    case_id: "hanaro-cooling-fan-vibration-2007"
+    title: "The Results of a Site Repair after a High Vibration Trip of a Secondary Cooling Fan in HANARO"
+    author: "Yong-Chul Park、Yang-Gon Kim、Yong-Sub Lee、Hawn-Seong Jung、In-Cheol Lim"
+    year: 2007
+    venue: "Transactions of the Korean Nuclear Society Spring Meeting, Jeju, Korea"
+    note: "跨品牌、无型号、跨行业弱旁证：HANARO 研究堆二次冷却塔风机减速器固定螺栓紧固力不足、减速器歪斜约5°，振动高跳闸；更换高强螺栓后振动低于限值；只作“减速器固定螺栓紧固不足→振动”机理旁证，不套角度/振动值。"
+    quote: "When we checked the installation status of each gear reducer, we found that each gear reducer was distorted by an angle of about five degree in the same direction as the fan rotation"
+  - type: case
+    case_id: "jingong-nitrogen-test-2018"
+    title: "罗茨风机氮气循环改造实验"
+    author: "山东锦工有限公司"
+    year: 2018
+    venue: "山东锦工有限公司网站"
+    note: "跨行业、跨型号（型号未确认）弱旁证：罗茨风机试车时电机地脚螺栓两处虚脚（垫铁间隙）、共用钢底座变形、电机轴承及对中超标，调整/更换后振动下降；只作“地脚螺栓虚脚/松动→机组振动偏高”机理旁证，不套振动值。"
+    quote: "电机地脚螺栓有两处虚脚"
 - id: c2
   cause: 传动轴失衡或者轴联器磨损
   prior: high
@@ -101,6 +117,22 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r4
     quote: 传动轴失衡或者轴联器磨损
+  - type: case
+    case_id: "allied-marley-27t-driveshaft-2018"
+    title: "Case Study: Marley Model 27T Cooling Tower Fans"
+    author: "ALLIED Reliability"
+    year: 2018
+    venue: "ALLIED Reliability 公开案例 PDF"
+    note: "同品牌 Marley、跨型号 27T（非 NC）、现场匿名弱旁证：传动轴与轮毂是工厂平衡匹配组件，轮毂匹配标记错装导致 1X 电机转频振动偏高，重新匹配并对中后峰值大幅下降/消失；原文联轴器与轴无损伤，不写成磨损，不套数值/转速。"
+    quote: "the hubs were improperly matched"
+  - type: case
+    case_id: "hanaro-cooling-fan-vibration-2007"
+    title: "The Results of a Site Repair after a High Vibration Trip of a Secondary Cooling Fan in HANARO"
+    author: "Yong-Chul Park、Yang-Gon Kim、Yong-Sub Lee、Hawn-Seong Jung、In-Cheol Lim"
+    year: 2007
+    venue: "Transactions of the Korean Nuclear Society Spring Meeting, Jeju, Korea"
+    note: "跨品牌、无型号弱旁证：冷却塔风机轴联器不对中、橡胶缓冲套损坏、连接螺栓孔磨损，复紧减速器并重新找正后振动下降；只作“联轴器不对中/缓冲件损坏→振动”机理旁证，不套振动值或不对中角度。"
+    quote: "Each shaft coupling was misaligned and the rubber bushings for the shaft coupling were damaged."
 - id: c3
   cause: 风扇
   prior: medium
@@ -111,6 +143,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r5
     quote: 风扇
+  - type: case
+    case_id: "anyang-steel-oxygen-cooling-tower-blade-shroud-2014"
+    title: "冷却塔风机故障分析及其处理"
+    author: "岳海文"
+    year: 2014
+    venue: "《风机技术》2014年第56卷第5期"
+    note: "扩展既有跨品牌、跨结构弱旁证（该案例旧备注只写挂31-r9）：冷却塔风机叶片腐蚀断裂、弯曲变形并碰擦风筒，原文“轮毂的平衡受到严重破坏，减速器振动急剧增大，底座振动加大”；只作“叶片损坏/轮毂失衡→振动”机理旁证，不写成电机失衡或叶片夹紧螺栓松动，不套数值。"
+    quote: "轮毂的平衡受到严重破坏，减速器振动急剧增大，底座振动加大"
 - id: c4
   cause: 减速器轴承磨损
   prior: medium

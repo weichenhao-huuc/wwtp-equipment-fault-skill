@@ -102,6 +102,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r7
     quote: 马达单相运行
+  - type: case
+    case_id: "tahsis-lift-station-single-phase-2024"
+    title: "Minutes of the Regular Council Meeting held June 4, 2024"
+    author: "Village of Tahsis"
+    year: 2024
+    venue: "Village of Tahsis 官网会议纪要"
+    note: "跨品牌、跨型号弱旁证：Tahsis 1 号提升泵站 Flygt 3153.095 电机单相运行、定子烧毁；原文只写 single phased 与烧毁，未写“噪音大”，仅作“单相运行→电机异常/损坏”的机理旁证，症状缺口明显，低置信，不套数值。"
+    quote: "The statorwas single phased."
 - id: c2
   cause: 马达接线错误
   prior: high
@@ -112,6 +120,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r8
     quote: 马达接线错误
+  - type: case
+    case_id: "huangbeng-shaanxi-reverse-wiring-2022"
+    title: "单螺杆泵无流量问题解析之电机接线错误"
+    author: "黄山黄泵单螺杆泵有限公司"
+    year: 2022
+    venue: "黄山黄泵单螺杆泵有限公司官网"
+    note: "跨品牌、跨型号弱旁证：现场电机接线错误导致 4 台设备反转、明显异响且无流量；只作“电机接线错误→明显异响（伴反转）”机理旁证，注意原文那 1 台无法启动是电机进水，不是接线错误，不套数值。"
+    quote: "4台设备有明显异响且无流量"
 - id: c3
   cause: 轴承损坏
   prior: medium
@@ -150,6 +166,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r11
     quote: 空气间隙不均匀
+  - type: case
+    case_id: "aux-sable-cooling-tower-motor-reducer-bearing-2008"
+    title: "Cooling Tower Application Study"
+    author: "Peter Eitnier、Ron Peterson"
+    year: 2022
+    venue: "Wilcoxon Sensing Technologies 应用案例 PDF"
+    note: "扩展既有跨品牌、无型号弱旁证（该案例旧备注只写挂 30-r9/31-r6）：冷却塔电机拆检发现“转子/定子有碰擦痕迹”及轴承与机座配合不当、机座磨出沟槽，可旁证“空气间隙不均匀”；原文未测气隙值，不写成 Marley NC 实测，不套数值。"
+    quote: "There were marks indicating the rotor had contacted the stator."
 - id: c6
   cause: 转子失衡
   prior: medium

@@ -47,6 +47,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r1
     quote: 减速器轴承
+  - type: case
+    case_id: "petrorabigh-cooling-tower-gearbox-2010"
+    title: "PetroRabigh Cooling Tower Gearboxes Failures Study & Reliability Upgrades"
+    author: "Abdulrahman AlKhowaiter"
+    year: 2010
+    venue: "CSD Saudi Aramco Report（pdfcoffee 转载）"
+    note: "跨品牌、跨型号弱旁证：PetroRabigh 冷却塔 Sumitomo SFC-070 齿轮箱因内部噪音、振动、小齿轮背隙过大拆下，拆检确认中间轴顶部小推力滚子轴承严重损坏；只作“减速器轴承损坏→减速器内部噪音”机理旁证，不套数值、不计 Marley NC 型号级覆盖。"
+    quote: "six gearboxes have been removed due to high internal noise, vibration, and excess pinion backlash."
 - id: c2
   cause: 齿轮
   prior: high

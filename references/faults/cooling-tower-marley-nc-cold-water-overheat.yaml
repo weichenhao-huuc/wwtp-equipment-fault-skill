@@ -80,6 +80,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r13
     quote: 进塔湿球温度超过设计值
+  - type: case
+    case_id: "wayang-windu-cooling-tower-recirculation-2019"
+    title: "Modification of Unit 1 Cooling Tower (CT) to Improve the CT Performance in Star Energy Geothermal (Wayang Windu) Ltd"
+    author: "Amri Zein、Mahendra Kuntoaji"
+    year: 2019
+    venue: "Proceedings 41st New Zealand Geothermal Workshop, Auckland"
+    note: "跨品牌、跨结构（地热电站机械通风冷却塔）弱旁证：山区乱风把冷却塔排出的热羽流压回塔内形成回流，使进塔湿球温度升高、冷却性能下降；加高风筒后逼近温度下降；只作“排风回流→进塔湿球温度超过设计值→出水温度偏高”机理旁证，原文1号塔品牌型号未写，不认定Marley NC，不套数值。"
+    quote: "it may be drawn back into the CT which increases the entering wet bulb temperature"
 - id: c2
   cause: 设计的湿球温度过低。
   prior: high
@@ -120,6 +128,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r17
     quote: 塔内风量不足
+  - type: case
+    case_id: "novovoronezh-npp-cooling-tower-deposits-2020"
+    title: "Operating of the service water supply system at the Novovoronezh NPP II"
+    author: "Vladimir P. Povarov、Dmitry B. Statsura、Dmitry Ye. Usachev"
+    year: 2020
+    venue: "Nuclear Energy and Technology 6(4): 253–260"
+    note: "跨品牌、跨结构（自然通风冷却塔）低置信弱旁证：填料沉积增大气动阻力、损害空气通透性，冷却水温度超设计值；只作“填料沉积/堵塞→通风受阻→冷却水温度偏高”机理旁证；原文为自然通风塔，未测风机电流/风量，不写成机械通风塔风量不足实测。"
+    quote: "The deposits on the cooling tower filler negatively affect its aerodynamic resistance, impairing its air permeability."
 safety:
 - clause: 3.2.4
   quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。

@@ -179,6 +179,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r15
     quote: 过负荷
+  - type: case
+    case_id: "zhuhai-xinqing-lift-pump-overheat-2020"
+    title: "致敬！用扳手战“疫”的他们……"
+    author: "陈荷"
+    year: 2020
+    venue: "广东水协网"
+    note: "跨品牌、跨设备、无型号弱旁证：提升泵吸入大量垃圾，原文称“叶轮线圈堵塞后过热停运”，抢修清理缠绕物、拆检电机后恢复；只作“叶轮/线圈被杂物堵塞→过热停运”机理旁证，原文“叶轮线圈堵塞”措辞不标准，不写成冷却塔叶片卡杂物实测。"
+    quote: "提升泵吸入大量垃圾，导致叶轮线圈堵塞后过热停运"
 - id: c3
   cause: 马达转速错误
   prior: medium
@@ -199,6 +207,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r17
     quote: 轴承过度润滑
+  - type: case
+    case_id: "watts-bar-crd-fan-overgrease-2005"
+    title: "Reducing Motor Bearing Failures – Modified Lubrication Procedures Improve Reliability at TVA"
+    author: "Jerry Honeycutt（Tennessee Valley Authority）"
+    year: 2005
+    venue: "Pulsarlube GmbH 公开 PDF（Issue 200503）"
+    note: "跨设备、跨行业弱旁证：TVA/Watts Bar 控制棒驱动机构风扇电机因轴承过度加脂、轴承腔过压，轴承护盖被压入滚珠保持架造成保持架失效，过量脂还会进入绕组致电机失效；只作“轴承过度润滑→轴承/电机过热损坏”的机理旁证，不套加脂量或时间。"
+    quote: "The bearing experienced a ball cage failure due to the bearing shield (Figure 2) being pushed down on the ball cage due to overpressurization of the grease cavity."
 - id: c5
   cause: 错用轴承润滑油
   prior: medium
@@ -209,6 +225,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r18
     quote: 错用轴承润滑油
+  - type: case
+    case_id: "vogtle-containment-cooler-fan-grease-1986"
+    title: "Evaluation of a Potentially Reportable Condition Containment Cooler Bearing Cavity Lubricant"
+    author: "Georgia Power Company / P. D. Rice（USNRC Region II）"
+    year: 1986
+    venue: "U.S. NRC 公开函件 ML20215C544"
+    note: "跨行业、跨设备弱旁证：Vogtle 安全壳冷却风机电机轴承未按要求使用手册推荐 Chevron SRI #2、5 台还混用其他润滑脂，工程评估认为会导致轴承磨损/腐蚀、过热乃至电机失效，并预防性更换轴承；只作“错用/混用轴承润滑油→轴承过热风险”机理旁证，原文未记录已发生电机过热，不套牌号。"
+    quote: "the bearings on five fans contained other greases in addition to Chevron SRI #2"
 - id: c6
   cause: 一相开路
   prior: medium
@@ -219,6 +243,22 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r19
     quote: 一相开路
+  - type: case
+    case_id: "wunan-wwtp-open-phase-2015"
+    title: "关于污水处理厂水泵维护与其故障处理探索"
+    author: "未署名"
+    year: 2015
+    venue: "安全管理网转载技术文章"
+    note: "跨品牌、无型号弱旁证：潜污泵电机拆检“一相绕组断开，电缆接线上存在水珠，定子烧毁”，只作“电机内部一相绕组断开→定子烧毁/过热”机理旁证；原文未写冷却塔、未写三相电流不平衡或温度值，不写成外部缺相。"
+    quote: "一相绕组断开，电缆接线上存在水珠，定子烧毁"
+  - type: case
+    case_id: "tulln-wwtp-highwater-pump-2026"
+    title: "Kläranlage Tulln: 37 kW Hochwasserpumpe erfolgreich instandgesetzt"
+    author: "MOLL-MOTOR 官网"
+    year: 2026
+    venue: "MOLL-MOTOR 官方案例报道"
+    note: "跨品牌、跨型号弱旁证：Tulln 污水厂潜水防洪泵保护开关损坏导致两相运行，电机绕组热过载、绝缘损坏，重新绕组后恢复；只作“两相运行/缺相→电机绕组热损坏”机理旁证，原文未写冷却塔、未写温度值，不套数值。"
+    quote: "Der daraus resultierende 2-Phasen-Lauf führte zu erheblichen Schäden an der Motorwicklung."
 - id: c7
   cause: 通风不良
   prior: medium
@@ -229,6 +269,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r20
     quote: 通风不良
+  - type: case
+    case_id: "bkw-shandong-wwtp-noise-2000"
+    title: "污水处理厂罗茨风机噪声的综合治理"
+    author: "周兆驹、孙良、姜向东"
+    year: 2000
+    venue: "《中国给水排水》2000年第11期"
+    note: "跨设备、跨型号弱旁证：罗茨风机隔声罩通风散热不足，夏季隔声罩门不能关否则高温跳闸；改善进排风后夏季可关门运行；只作“通风散热不足→环境高温→保护跳闸”的跨设备旁证，不写成冷却塔电机热保护动作值。"
+    quote: "隔声罩门不能关闭，否则跳闸，罗茨风机不能正常工作"
 - id: c8
   cause: 线圈绕组错误
   prior: medium
@@ -259,6 +307,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r23
     quote: 润滑油不足
+  - type: case
+    case_id: "westfalia-ucc450-motor-failure-2021"
+    title: "离心脱水机系列故障及原因探析"
+    author: "未署名"
+    year: 2021
+    venue: "江苏华铖宝亿机械有限公司网站"
+    note: "跨品牌、跨型号弱旁证：离心脱水机主电机轴承内没有润滑油、轴承抱死，巡检见主电机发烫并有烧焦糊味；只作“轴承无润滑油→发热/损坏”的机理旁证，原文是轴承润滑缺失而非冷却塔电机水路堵塞，不套数值。"
+    quote: "轴承内没有润滑油"
 - id: c11
   cause: 启动或变速过于频繁
   prior: medium
@@ -279,6 +335,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r25
     quote: 润滑油变质或带有杂质
+  - type: case
+    case_id: "yangzi-petrochemical-830-bearing-2017"
+    title: "“微创手术”治顽疾"
+    author: "王伟、陶炎"
+    year: 2017
+    venue: "《工人日报》2017-01-21 第03版"
+    note: "跨品牌、无型号弱旁证：排江泵机械密封冷却水排水孔堵塞，冷却水漫入轴承座，润滑脂乳化、失去润滑降温作用，导致轴承损坏；只作“润滑油乳化/变质→润滑失效→轴承损坏发热”机理旁证，不套数值。"
+    quote: "润滑脂乳化，起不到润滑和降温作用，导致轴承损坏"
 - id: c13
   cause: 轴承损坏
   prior: medium
@@ -289,6 +353,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r26
     quote: 轴承损坏
+  - type: case
+    case_id: "westfalia-ucc450-motor-failure-2021"
+    title: "离心脱水机系列故障及原因探析"
+    author: "未署名"
+    year: 2021
+    venue: "江苏华铖宝亿机械有限公司网站"
+    note: "跨品牌、跨型号弱旁证：离心脱水机主电机轴承无润滑油、抱死，显示“转鼓主机失效”报警，主电机发烫并有烧焦糊味；只作“轴承润滑缺失→主电机过热/失效”机理旁证，不写成 Marley NC 电机保护动作。"
+    quote: "主电机发烫并有烧焦糊味"
 safety:
 - clause: 3.2.4
   quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。

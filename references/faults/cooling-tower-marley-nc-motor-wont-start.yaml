@@ -91,6 +91,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r1
     quote: 马达终端没有电源
+  - type: case
+    case_id: "keqiao-zhanglou-pump-station-power-outage-2026"
+    title: "日夜兼程抢修泵站配电故障 守护区域污水输送安全"
+    author: "沈潇"
+    year: 2026
+    venue: "柯桥传媒微博（新浪新闻同步转载）"
+    note: "跨品牌、跨行业、无型号弱旁证：上级变电所环网柜开关跳闸→张溇泵站停电，排查确认进线损坏；原文未写泵启动尝试或马达终端测量，只作“外部供电中断→设备失去电源”的机理旁证，不套数值、不计型号级覆盖。"
+    quote: "张溇泵站因上级变电所环网柜开关跳闸发生停电故障"
 - id: c2
   cause: 错误接线
   prior: high
@@ -111,6 +119,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r3
     quote: 电压过低
+  - type: case
+    case_id: "hebei-flood-pump-voltage-drop-2017"
+    title: "水泵不启动故障一例"
+    author: "未署名（河北技校网）"
+    year: 2017
+    venue: "河北技校网"
+    note: "跨行业、跨品牌、无型号弱旁证：线路过远且负荷增加，启动时电压表降到 300 V 以下、角接触器无法保持吸合，停掉新增负荷后一次启动成功；只作“线路压降过大→启动失败”机理旁证，不把 300 V 写成 Marley NC 阈值。"
+    quote: "电压表降到300以下"
 - id: c4
   cause: 马达线圈绕组开路
   prior: medium
@@ -121,6 +137,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r4
     quote: 马达线圈绕组开路
+  - type: case
+    case_id: "wunan-wwtp-open-phase-2015"
+    title: "关于污水处理厂水泵维护与其故障处理探索"
+    author: "未署名"
+    year: 2015
+    venue: "安全管理网转载技术文章"
+    note: "跨品牌、跨行业、无型号弱旁证：电机一相绕组断开、定子烧毁，根因压缩空气含水；原文未写“无法启动/合不上闸”，只作“电机一相绕组断开→电机不能正常运行”的弱旁证，不写成外部电源缺相。"
+    quote: "一相绕组断开，电缆接线上存在水珠，定子烧毁"
 - id: c5
   cause: 马达或风扇传动轴卡住
   prior: medium
@@ -131,6 +155,22 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r5
     quote: 马达或风扇传动轴卡住
+  - type: case
+    case_id: "westfalia-ucc450-motor-failure-2021"
+    title: "离心脱水机系列故障及原因探析"
+    author: "未署名"
+    year: 2021
+    venue: "江苏华铖宝亿机械有限公司网站"
+    note: "跨品牌、跨型号弱旁证：离心脱水机主电机轴承抱死、无润滑油，巡检“主电机抱轴，盘车不动”，随后无法启动；只作“电机轴承抱死→盘车不动/无法启动”的机理旁证，原文未写冷却塔，不套数值。"
+    quote: "主电机抱轴，盘车不动"
+  - type: case
+    case_id: "huang-gang-xinqiaojie-2026"
+    title: "及时排查设备隐患 保障泵站平稳运行"
+    author: "周子博"
+    year: 2026
+    venue: "黄冈市自来水有限公司网站"
+    note: "跨品牌、无型号弱旁证（原文未明确电机轴承）：新桥街泵站两台潜污泵突发停机、无法正常启动运转，拆检发现“设备内部轴承破损、零部件损坏”；只作“内部轴承破损→无法启动”的低置信旁证，不写成电机轴承或转子故障。"
+    quote: "无法正常启动运转"
 - id: c6
   cause: 转子故障
   prior: medium

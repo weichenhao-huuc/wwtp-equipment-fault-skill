@@ -58,6 +58,14 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r12
     quote: 水处理存在缺陷
+  - type: case
+    case_id: "novovoronezh-npp-cooling-tower-deposits-2020"
+    title: "Operating of the service water supply system at the Novovoronezh NPP II"
+    author: "Vladimir P. Povarov、Dmitry B. Statsura、Dmitry Ye. Usachev"
+    year: 2020
+    venue: "Nuclear Energy and Technology 6(4): 253–260"
+    note: "跨品牌、跨结构（自然通风冷却塔）弱旁证：水化学指标偏差→冷却塔配水系统/填料碳酸盐沉积→冷却水温度超设计值；只作“水处理缺陷→结垢沉积→冷却性能下降”机理旁证，不写成排污不充分，不套数值。"
+    quote: "the formation of carbonate deposits on the water distribution system of the cooling tower due to deviations in the indicators of the water chemistry conditions"
 safety:
 - clause: 3.2.4
   quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。

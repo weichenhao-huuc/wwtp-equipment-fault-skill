@@ -65,6 +65,22 @@ causes:
     doc: cooling-tower-marley-nc
     section: p31 故障检查及修理 31-r10
     quote: 叶片的夹紧螺栓松动
+  - type: case
+    case_id: "jilin-petrochemical-cooling-tower-fan-bolt-2022"
+    title: "一次精细巡检，避免一场潜在事故"
+    author: "彭冰、车玉花"
+    year: 2022
+    venue: "工人日报客户端（今日头条转载）"
+    note: "跨品牌、无型号弱旁证：吉林石化大循环水塔 L1--2 变频风机叶片根部 U 型固定螺栓断裂、脱落，导致运转声音异常，更换螺栓后正常；只作“叶片固定螺栓失效→异常声音”机理旁证，原文是断裂/脱落非单纯松动，不套设备尺寸/时间。"
+    quote: "一个风机叶片根部的两个U型固定螺栓中的一个断裂、脱落，导致运转声音异常"
+  - type: case
+    case_id: "waterford3-dry-cooling-tower-fan-bolt-1988"
+    title: "LP&L Response to Violation No. 8725-01（NRC Inspection Report 87-25）"
+    author: "R. F. Burski（Louisiana Power and Light Company）"
+    year: 1988
+    venue: "U.S. NRC 公开检查报告 ML20148R237"
+    note: "跨品牌、跨结构（干式冷却塔 Hudson 风机）弱旁证：部分螺纹螺栓安装不当导致叶片固定螺栓松动、随后叶片失效，更换全螺纹螺栓并加锁紧垫圈；原文未写风扇噪音，且不是 Marley NC，仅作“叶片固定螺栓松动→失效”极低置信机理旁证，不套数值。"
+    quote: "the loosening of the bolts and subsequent fan failure"
 safety:
 - clause: 3.2.4
   quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
