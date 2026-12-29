@@ -1,0 +1,114 @@
+id: screw-conveyor-ls-ramsey-gearbox-overheat
+equipment: 泰默（原拉姆齐）LS 型螺旋输送机
+applies_to:
+  brand: 徐州泰默机械设备有限公司（原徐州拉姆齐机械）
+  series: LS 型螺旋输送机
+  models:
+  - LS100
+  - LS160
+  - LS200
+  - LS250
+  - LS315
+  - LS400
+  - LS500
+  - LS630
+  - LS800
+  - LS1000
+  - LS1250
+title: LS 螺旋输送机减速器油温过高
+phenomenon:
+- LS 螺旋输送机减速器油温过高
+- LS 螺旋输送机减速机油温高
+- 有轴螺旋输送机减速器油温过高
+- 有轴螺旋输送机减速器发烫
+- 螺旋输送机齿轮箱温度高
+triage:
+- id: q1
+  ask: 核对减速器润滑油牌号并检查油液是否洁净，是否牌号不合格或油液脏污？
+  why: 油品牌号或清洁度不合格会降低润滑散热能力，先查油品。
+  options:
+  - key: 'yes'
+    text: 是，润滑油牌号不合格或不干净
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：油品牌号与油质正常，继续查下一项
+    then: q2
+- id: q2
+  ask: 通过油标/油尺检查，减速器内润滑油是否加得过多？
+  why: 油量过多会增加搅油发热。
+  options:
+  - key: 'yes'
+    text: 是，润滑油过多
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：油位正常，继续查下一项
+    then: q3
+- id: q3
+  ask: 停机断电后检查减速器轴承是否损坏、发热或卡滞？
+  why: 轴承损坏是油温升高的机械原因。
+  options:
+  - key: 'yes'
+    text: 是，轴承损坏
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：轴承未见损坏，继续查下一项
+    then: q4
+- id: q4
+  ask: 检查减速器箱体外部是否被杂物或煤粉覆盖、散热受阻？
+  why: 外部散热被覆盖会推高油温；外部可观察。
+  options:
+  - key: 'yes'
+    text: 是，箱体外部被杂物或煤粉覆盖
+    conclude:
+    - c4
+  - key: 'no'
+    text: 否：未发现手册所列原因
+    other: 未发现手册所列减速器油温过高原因；请停机断电后联系专业维修检查，禁止带高温开盖或强行运转。
+causes:
+- id: c1
+  cause: 润滑油牌号不合格或润滑油不干净
+  prior: high
+  confirm: 核对说明书要求的油品牌号，检查油液是否变黑、乳化或含杂质。
+  fix: 按规定更换新润滑油
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第17行（5-r17）
+    quote: 润滑油牌号不合格或润滑油不干净
+- id: c2
+  cause: 润滑油过多
+  prior: medium
+  confirm: 停机断电静置后检查油位是否高于规定油标。
+  fix: 去掉多余润滑油
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第18行（5-r18）
+    quote: 润滑油过多
+- id: c3
+  cause: 轴承损坏
+  prior: high
+  confirm: 停机断电后检查减速器轴承是否异响、卡滞、滚珠/滚道损坏。
+  fix: 更换轴承
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第19行（5-r19）
+    quote: 轴承损坏
+- id: c4
+  cause: 箱体外部被杂物或煤粉覆盖
+  prior: medium
+  confirm: 检查减速器箱体外部是否积灰、被杂物或煤粉覆盖，散热空间是否受阻。
+  fix: 清除减速器周围煤粉及杂物
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第20行（5-r20）
+    quote: 箱体外部被杂物或煤粉覆盖
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 减速器油温过高时应停机断电，待冷却后再查油品、油位、轴承和外部积尘；禁止高温开盖、运行中放油或强制运转。

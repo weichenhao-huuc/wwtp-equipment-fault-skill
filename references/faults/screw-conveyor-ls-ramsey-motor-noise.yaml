@@ -1,0 +1,72 @@
+id: screw-conveyor-ls-ramsey-motor-noise
+equipment: 泰默（原拉姆齐）LS 型螺旋输送机
+applies_to:
+  brand: 徐州泰默机械设备有限公司（原徐州拉姆齐机械）
+  series: LS 型螺旋输送机
+  models:
+  - LS100
+  - LS160
+  - LS200
+  - LS250
+  - LS315
+  - LS400
+  - LS500
+  - LS630
+  - LS800
+  - LS1000
+  - LS1250
+title: LS 螺旋输送机电动机声音不正常
+phenomenon:
+- LS 螺旋输送机电机声音不正常
+- LS 螺旋输送机电动机异响
+- 有轴螺旋输送机电动机声音不正常
+- 有轴螺旋输送机电机嗡嗡声
+- 螺旋输送机电机声音异常
+triage:
+- id: q1
+  ask: 停机断电后用钳形表分别测三相电流，是否缺相/单相运转？
+  why: 单相运转会使电机发出异常电磁声并发热，先查三相电源。
+  options:
+  - key: 'yes'
+    text: 是，单相运转
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：三相平衡，继续查下一项
+    then: q2
+- id: q2
+  ask: 断电后检查电机接线柱/接线头是否松动、氧化或接触不牢？
+  why: 接线头不牢会造成接触不良和声音异常。
+  options:
+  - key: 'yes'
+    text: 是，接线头不牢
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现手册所列原因
+    other: 未发现手册所列电机声音异常原因；请停机断电后联系专业电工/维修检查，禁止带电紧固接线。
+causes:
+- id: c1
+  cause: 单相运转
+  prior: high
+  confirm: 停机断电后检查三相电源和接触器，运行前核对三相电流是否缺相。
+  fix: 查单相原因
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第8行（5-r8）
+    quote: 单相运转
+- id: c2
+  cause: 接线头不牢
+  prior: medium
+  confirm: 断电检查电机接线柱、接线头是否松动、氧化或压接不牢。
+  fix: 查接线柱
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第9行（5-r9）
+    quote: 接线头不牢
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 电机声音异常时应先停机断电，再由专业电工查缺相和接线柱；禁止带电查线、带载强行运转。

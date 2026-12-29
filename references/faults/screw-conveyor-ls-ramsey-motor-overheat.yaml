@@ -1,0 +1,114 @@
+id: screw-conveyor-ls-ramsey-motor-overheat
+equipment: 泰默（原拉姆齐）LS 型螺旋输送机
+applies_to:
+  brand: 徐州泰默机械设备有限公司（原徐州拉姆齐机械）
+  series: LS 型螺旋输送机
+  models:
+  - LS100
+  - LS160
+  - LS200
+  - LS250
+  - LS315
+  - LS400
+  - LS500
+  - LS630
+  - LS800
+  - LS1000
+  - LS1250
+title: LS 螺旋输送机电动机发热
+phenomenon:
+- LS 螺旋输送机电机发热
+- LS 螺旋输送机电动机发烫
+- LS螺旋输送机电动机发热
+- 有轴螺旋输送机电机温度高
+- 螺旋输送机电机过热
+triage:
+- id: q1
+  ask: 查看运行/启停记录，电机是否启动过于频繁？
+  why: 频繁启动会使绕组反复承受启动电流，先查运行记录这一便宜项。
+  options:
+  - key: 'yes'
+    text: 是，启动过于频繁
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：启动次数正常，继续查下一项
+    then: q2
+- id: q2
+  ask: 观察运行电流和进料量，是否长时间超负荷运转？
+  why: 超负荷运行时间过长会使电机持续过流发热。
+  options:
+  - key: 'yes'
+    text: 是，超负荷运转时间太长
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未长时间超负荷，继续查下一项
+    then: q3
+- id: q3
+  ask: 停机检查电机散热片/风道/风扇及冷却水（如为水冷）是否堵塞、散热状况不好？
+  why: 散热受阻会导致电机温度升高，先查外部散热条件。
+  options:
+  - key: 'yes'
+    text: 是，电动机散热状况不好
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：散热条件正常，继续查下一项
+    then: q4
+- id: q4
+  ask: 停机断电后检查电机轴承是否缺油、干磨或已损坏？
+  why: 最后排查电机本体轴承缺油或损坏引起的发热。
+  options:
+  - key: 'yes'
+    text: 是，轴承缺油或损坏
+    conclude:
+    - c4
+  - key: 'no'
+    text: 否：未发现手册所列原因
+    other: 未发现手册所列电机发热原因；请停机断电后联系专业维修检查，禁止带病运行或随意加大保护定值。
+causes:
+- id: c1
+  cause: 启动过于频繁
+  prior: medium
+  confirm: 查看运行/启停记录，电机是否短时间反复启动。
+  fix: 减少启动次数，待各部位故障消除后再启动
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第4行（5-r4）
+    quote: 启动过于频繁
+- id: c2
+  cause: 超负荷运转时间太长
+  prior: high
+  confirm: 观察运行电流与进料量，是否长时间超过额定负荷。
+  fix: 减轻负荷，缩短超负荷运转时间
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第5行（5-r5）
+    quote: 超负荷运转时间太长
+- id: c3
+  cause: 电动机散热状况不好
+  prior: high
+  confirm: 停机检查电机散热片、风道、风扇及冷却水（水冷电机）是否堵塞或断流。
+  fix: 检查电动机冷却水是否畅通，调节水压达到要求值，消除电机上的杂物
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第6行（5-r6）
+    quote: 电动机散热状况不好
+- id: c4
+  cause: 轴承缺油或损坏
+  prior: medium
+  confirm: 停机断电后转动电机轴，检查轴承是否缺油、干磨、卡滞或异响。
+  fix: 给轴承加油或更换轴承
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第7行（5-r7）
+    quote: 轴承缺油或损坏
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 电机发热时应停机断电检修，先查启动频次、负荷、散热与轴承；禁止带电拆线或带病强行运转。水冷电机才检查冷却水与水压，风冷电机按随机资料核对。

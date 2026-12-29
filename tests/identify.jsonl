@@ -367,3 +367,5 @@
 {"id":"i367","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
 {"id":"i368","text":"Fudi 卧螺离心机无法启动","expect":"line:decanter-fudi"}
 {"id":"i369","text":"济南福的卧螺离心机振动大","expect":"line:decanter-fudi"}
+{"id":"i370","text":"泰默 LS 型螺旋输送机减速器漏油","expect":"line:screw-conveyor-ls-ramsey"}
+{"id":"i371","text":"拉姆齐 LS 有轴螺旋输送机电机发热","expect":"line:screw-conveyor-ls-ramsey"}

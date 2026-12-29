@@ -1,0 +1,93 @@
+id: screw-conveyor-ls-ramsey-motor-not-start
+equipment: 泰默（原拉姆齐）LS 型螺旋输送机
+applies_to:
+  brand: 徐州泰默机械设备有限公司（原徐州拉姆齐机械）
+  series: LS 型螺旋输送机
+  models:
+  - LS100
+  - LS160
+  - LS200
+  - LS250
+  - LS315
+  - LS400
+  - LS500
+  - LS630
+  - LS800
+  - LS1000
+  - LS1250
+title: LS 螺旋输送机电动机启动不起来或启动后缓缓停转
+phenomenon:
+- LS 螺旋输送机不能启动
+- LS 螺旋输送机启动后缓缓停转
+- LS螺旋输送机电动机启动不起来
+- 有轴螺旋输送机电动机启动不起来
+- 螺旋输送机电机不转
+triage:
+- id: q1
+  ask: 用万用表测量进线电压，是否明显低于电机铭牌额定电压、供电电压太低？
+  why: 先排除最便宜的外部电源原因；手册把供电电压太低列为第一项。
+  options:
+  - key: 'yes'
+    text: 是，供电电压太低
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：供电电压正常，继续查下一项
+    then: q2
+- id: q2
+  ask: 停机断电后打开机盖检查，壳内物料是否过多、螺旋被物料压住导致负荷太大？
+  why: 负荷太大是启动困难的直接机械原因，手册处置为卸下一部分物料。
+  options:
+  - key: 'yes'
+    text: 是，壳内物料积压、负荷太大
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：壳内物料不多，继续查下一项
+    then: q3
+- id: q3
+  ask: 检查控制回路继电器/接触器触点是否烧蚀、吸合不良或接触有故障？
+  why: 最后排查电气接触故障；手册对应检查继电器。
+  options:
+  - key: 'yes'
+    text: 是，继电器或接触有故障
+    conclude:
+    - c3
+  - key: 'no'
+    text: 否：未发现手册所列原因
+    other: 未发现手册所列启动故障原因；请停机断电后联系专业电工/维修检查，禁止带料强行启动。
+causes:
+- id: c1
+  cause: 供电电压太低
+  prior: high
+  confirm: 测量进线电压并与电机铭牌额定电压核对，是否明显偏低。
+  fix: 提高供电电压
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第1行（5-r1）
+    quote: 供电电压太低
+- id: c2
+  cause: 负荷太大
+  prior: high
+  confirm: 停机断电后打开机盖，检查壳内是否积料过多、螺旋是否被物料压住。
+  fix: 减轻负荷，将壳内的物料卸下一部分
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第2行（5-r2）
+    quote: 负荷太大
+- id: c3
+  cause: 接触有故障
+  prior: medium
+  confirm: 断电检查继电器/接触器触点是否烧蚀、吸合不良或接线松动。
+  fix: 检查继电器
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第3行（5-r3）
+    quote: 接触有故障
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 电机启动不起来或启动后缓缓停转时应停机断电挂牌，先查供电、积料和继电器；禁止带电查线、带料强行启动或反复点动。手册另要求运转中发生不正常现象应检查消除，不得强行运转。

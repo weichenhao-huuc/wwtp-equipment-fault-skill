@@ -1,0 +1,72 @@
+id: screw-conveyor-ls-ramsey-shaft-temp-high
+equipment: 泰默（原拉姆齐）LS 型螺旋输送机
+applies_to:
+  brand: 徐州泰默机械设备有限公司（原徐州拉姆齐机械）
+  series: LS 型螺旋输送机
+  models:
+  - LS100
+  - LS160
+  - LS200
+  - LS250
+  - LS315
+  - LS400
+  - LS500
+  - LS630
+  - LS800
+  - LS1000
+  - LS1250
+title: LS 螺旋输送机轴组温度过高
+phenomenon:
+- LS 螺旋输送机轴组温度过高
+- 有轴螺旋输送机轴组温度过高
+- 有轴螺旋输送机轴承发烫
+- 螺旋输送机吊轴承温度高
+- 螺旋输送机轴端轴承温度高
+triage:
+- id: q1
+  ask: 停机断电后检查轴组/悬吊轴承油杯并加油，润滑油是否注油不足？
+  why: 轴组润滑不足最先导致温升，先查油杯和注油量。
+  options:
+  - key: 'yes'
+    text: 是，润滑油注油不足
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：润滑充足，继续查下一项
+    then: q2
+- id: q2
+  ask: 停机断电后检查轴组轴承是否损坏、卡滞、滚道变色或异响？
+  why: 润滑正常仍过热时，需排查轴承损坏。
+  options:
+  - key: 'yes'
+    text: 是，轴承损坏
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现手册所列原因
+    other: 未发现手册所列轴组温度过高原因；请停机断电后联系专业维修检查，禁止在运行中加油或伸手触碰轴组。
+causes:
+- id: c1
+  cause: 润滑油注油不足
+  prior: high
+  confirm: 停机断电后检查两端轴承箱及悬吊轴承油杯是否缺油、油路是否堵塞。
+  fix: 按要求加足润滑油
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第21行（5-r21）
+    quote: 润滑油注油不足
+- id: c2
+  cause: 轴承损坏
+  prior: high
+  confirm: 停机断电后检查轴组轴承是否卡滞、异响、滚道变色或损坏。
+  fix: 更换轴承
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第22行（5-r22）
+    quote: 轴承损坏
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 轴组温度过高时应停机断电挂牌，按手册检查油杯注油与轴承；禁止运行中加油、伸手触碰轴组或带病运转。

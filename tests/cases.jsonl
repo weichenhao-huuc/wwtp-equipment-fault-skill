@@ -734,3 +734,10 @@
 {"id":"c734","kind":"diagnose","text":"Fudi 卧螺离心机扭矩过大停机","expect":"decanter-fudi-torque-high-stop"}
 {"id":"c735","kind":"diagnose","text":"Fudi 卧螺离心机主电机电流大过热","expect":"decanter-fudi-main-motor-overcurrent"}
 {"id":"c736","kind":"diagnose","text":"Fudi 卧螺离心机无法启动","expect":"decanter-fudi-unable-start"}
+{"id":"c737","kind":"diagnose","text":"泰默 LS 螺旋输送机电动机启动不起来","expect":"screw-conveyor-ls-ramsey-motor-not-start"}
+{"id":"c738","kind":"diagnose","text":"拉姆齐 LS 螺旋输送机电动机发热","expect":"screw-conveyor-ls-ramsey-motor-overheat"}
+{"id":"c739","kind":"diagnose","text":"LS 有轴螺旋输送机电动机声音不正常","expect":"screw-conveyor-ls-ramsey-motor-noise"}
+{"id":"c740","kind":"diagnose","text":"泰默 LS 螺旋输送机减速器漏油","expect":"screw-conveyor-ls-ramsey-gearbox-leak"}
+{"id":"c741","kind":"diagnose","text":"LS 型螺旋输送机减速器声音不正常","expect":"screw-conveyor-ls-ramsey-gearbox-noise"}
+{"id":"c742","kind":"diagnose","text":"泰默 LS 螺旋输送机减速器油温过高","expect":"screw-conveyor-ls-ramsey-gearbox-overheat"}
+{"id":"c743","kind":"diagnose","text":"LS 有轴螺旋输送机轴组温度过高","expect":"screw-conveyor-ls-ramsey-shaft-temp-high"}

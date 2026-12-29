@@ -1,0 +1,72 @@
+id: screw-conveyor-ls-ramsey-gearbox-leak
+equipment: 泰默（原拉姆齐）LS 型螺旋输送机
+applies_to:
+  brand: 徐州泰默机械设备有限公司（原徐州拉姆齐机械）
+  series: LS 型螺旋输送机
+  models:
+  - LS100
+  - LS160
+  - LS200
+  - LS250
+  - LS315
+  - LS400
+  - LS500
+  - LS630
+  - LS800
+  - LS1000
+  - LS1250
+title: LS 螺旋输送机减速器漏油
+phenomenon:
+- LS 螺旋输送机减速器漏油
+- LS 螺旋输送机减速机渗油
+- 有轴螺旋输送机减速器漏油
+- 有轴螺旋输送机齿轮箱漏油
+- 螺旋输送机减速器漏机油
+triage:
+- id: q1
+  ask: 擦净油迹后观察，漏油是否来自轴端油封/密封件处且密封件破损？
+  why: 先查常见的密封件损坏；外观可见、无需拆机。
+  options:
+  - key: 'yes'
+    text: 是，密封件损坏
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否：密封件未见破损，继续查下一项
+    then: q2
+- id: q2
+  ask: 检查减速器箱体结合面及各轴承盖螺栓是否松动、结合面渗油？
+  why: 箱体结合面不严或螺栓未拧紧会造成结合面漏油。
+  options:
+  - key: 'yes'
+    text: 是，箱体结合面不严或轴承盖螺栓不紧
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否：未发现手册所列原因
+    other: 未发现手册所列减速器漏油原因；请停机断电清理油迹后联系专业维修检查，禁止在运行中紧固或拆盖。
+causes:
+- id: c1
+  cause: 密封件损坏
+  prior: high
+  confirm: 停机断电擦净漏油处，检查轴端油封/密封件是否破损、老化或渗漏。
+  fix: 换损坏的密封件
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第10行（5-r10）
+    quote: 密封件损坏
+- id: c2
+  cause: 减速器箱体结合面不严，各轴承盖螺栓拧的不紧
+  prior: high
+  confirm: 检查箱体结合面、轴承盖处油迹及螺栓是否松动。
+  fix: 拧紧结合面及各轴承盖处的螺栓，严禁在合箱面加垫。
+  sources:
+  - type: manual
+    doc: screw-conveyor-ls-ramsey
+    section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第11行（5-r11）
+    quote: 减速器箱体结合面不严，各轴承盖螺栓拧的不紧
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 减速器漏油应停机断电并清理油迹后检查密封件与螺栓；禁止运行中伸手紧固、拆盖或带油污检修。
