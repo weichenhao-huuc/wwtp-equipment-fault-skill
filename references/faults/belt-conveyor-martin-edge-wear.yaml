@@ -104,6 +104,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #26（印刷 p73–74）；对应 TABLE 1 第 72-r13 行（印刷 p72）'
     quote: Side Loading
+  - type: case
+    case_id: "brelko-samancor-doornbosch-side-loading-edge-damage"
+    title: "Samancor Doorn Bosch Plant – Mpumalanga (Steelpoort)"
+    author: "Brelko Conveyor Products（未署个人）"
+    year: "未标注"
+    venue: "Brelko 项目案例页（未标发布时间）"
+    note: "跨行业、跨品牌、无型号弱旁证（南非铬选厂 CV-10 带机，非 Martin 系列）；原文侧向给料与损坏/歪斜托辊架共同造成严重跑偏和边缘损伤，安装上下纠偏系统并校正托辊架后跑偏与边缘损伤消失，支持侧向给料致边缘磨损；原文同时列托辊架问题，不归因于单一侧向给料；不套 6 m/8 m 间距等数值，不计型号级覆盖。 【审计边界：有条件套用】铬选厂→污水厂散料输送，C 级跨行业；多因素，低置信"
+    quote: "Severe conveyor belt misalignment and conveyor belt edge damage that originated from side loading of material through the load chute as well as damaged and misaligned idler frame sets."
 - id: c2
   cause: 胶带单侧受拉
   cause_key: 72-r13-c4
@@ -175,6 +183,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #21（印刷 p73–74）；对应 TABLE 1 第 72-r13 行（印刷 p72）'
     quote: Material build-up
+  - type: case
+    case_id: "martin-luling-coal-misalignment-edge-wear"
+    title: "Belt Misalignment Causing Structural and Belt Damage"
+    author: "Martin Engineering（未署个人）"
+    year: "未标注"
+    venue: "Martin Engineering 客户案例页（淮北矿业芦岭矿选煤厂）"
+    note: "跨行业、跨品牌、无型号弱旁证（淮北矿业芦岭选煤厂 50 m 输煤带机，非 Martin 自家带式输送机）；原文胶带变松跑偏、物料粘在纠偏滚筒上，造成边缘磨损、寿命下降及撒料，装 Tracker 后对中、边缘不再磨损、撒料消失，支持“物料粘结积料”致边缘磨损；原文把胶带松弛与滚筒粘料并列，未给粘料厚度；不套 50 m、50%、75% 等数值，不计型号级覆盖。 【审计边界：有条件套用】选煤厂输煤→污水厂散料输送，C 级跨行业；不套寿命/工时百分比"
+    quote: "The belt became loose, ran askew and material was adhering to the corrective roller. This misalignment caused the belt edges to wear, reduced the life of the belt and increased spillage along the conveyor."
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。

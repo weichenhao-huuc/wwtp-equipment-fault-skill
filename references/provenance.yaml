@@ -2998,3 +2998,63 @@ cases:
     excerpt_date: '2026-12-29'
     extra_urls:
     - https://max.book118.com/html/2016/0603/44707249.shtm
+  brelko-samancor-doornbosch-side-loading-edge-damage:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.brelko.com/en/project/samancor-doornbosch/
+    note: 输送设备服务商 Brelko 项目案例页（Samancor Doorn Bosch 铬选厂 CV-10）；页面未标发布时间；跨行业、无型号低置信案例
+    excerpt_date: '2026-12-29'
+  martin-luling-coal-misalignment-edge-wear:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.martin-eng.com/content/case_study/523/light
+    note: Martin Engineering 厂商案例页（淮北矿业芦岭矿选煤厂输煤带机）；页面未标发布时间；跨行业、无型号低置信案例
+    excerpt_date: '2026-12-29'
+  hami-power-plant-tail-loading-runoff-2024:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/8367003
+    note: 期刊网（chinaqikan.com）技术文章页面，署名黄德华（中煤哈密发电有限公司设备维护部），页面时间 2024-06-14；未显示正式刊名/卷期，按第三方收录页登记
+    excerpt_date: '2026-12-29'
+  tata-steel-jamshedpur-pipe-conveyor-breaker:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://asqrrd.org/wp-content/uploads/2023/02/ASQ-Case-Study-of-failure-of-pipe-conveyor-belt.pdf
+    note: 企业/行业协会公开案例研究幻灯片（Tata Steel India，ASQ/ASQRD 网站托管，PDF 路径 2023-02，未标会议日期）；跨行业、跨带型低置信材料
+    excerpt_date: '2026-12-29'
+  namakwa-sands-dcc-drive-overload-splice-2015:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://beltcon.org.za/wp-content/uploads/2024/12/B18-06-Spiggs-The-Namakwa-Sands-Conveyor-Rev-5-gs-.pdf
+    note: Beltcon 18 国际散料输送会议论文（2015-08-05/06，Johannesburg，论文 B18-06，Graham Spriggs/LSL Tekpro，14 页）；跨行业、跨带型低置信材料
+    excerpt_date: '2026-12-29'
+  minera-spence-cv004-belt-stretch-fire-2023:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://repositorioacademico.uda.cl/bitstream/handle/20.500.12740/16831/bib30008.pdf?sequence=1
+    note: 智利阿塔卡马大学（Universidad de Atacama）机构库公开发布的工程学位论文（Camila Acuña Guzmán，2023），非期刊；跨行业、跨带型低置信材料
+    excerpt_date: '2026-12-29'
+  rtc-luka-leget-slip-idler-buildup-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://scispace.com/pdf/problems-and-solutions-in-the-operation-of-belt-conveyors-in-v26sayh9wg.pdf
+    note: IMK-14 – Research & Development in Heavy Machinery 27(2021)1, EN 1–8 公开期刊论文（Dragan Živanić、Atila Zelić、Mirko Katona）；跨行业、无型号低置信材料
+    excerpt_date: '2026-12-29'
+  martin-marietta-hunter-cement-b06-gouging-2014:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://cementurk.com.tr/en/konveyor-transfer-noktalarinda-hasarin-ve-dokulmenin-onlenmesi/
+    note: 行业杂志 CemenTürk 英文版转载 Martin Engineering 案例研究（事件 2014，页面更新时间 2022-12-30）；跨行业、无型号低置信材料
+    excerpt_date: '2026-12-29'
+  msha-fairfax-no3-spillage-switch-2002:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://arlweb.msha.gov/fatals/2002/fairfax/nftl02fairfax.htm
+    note: 美国矿山安全与健康监察局（MSHA）官方非伤亡矿井火灾事故调查报告（Fairfax Mining Co., Inc. #3 Mine，2002-09-16）；跨行业、无型号低置信材料
+    excerpt_date: '2026-12-29'
+  msha-jim-walter-no7-spillage-switch-2004:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://arlweb.msha.gov/FATALS/2004/FTL04C08.HTM
+    note: 美国矿山安全与健康监察局（MSHA）官方死亡事故调查报告（Jim Walter Resources No.7 Mine，Fatality #8，2004-04-22）；跨行业、无型号低置信材料
+    excerpt_date: '2026-12-29'

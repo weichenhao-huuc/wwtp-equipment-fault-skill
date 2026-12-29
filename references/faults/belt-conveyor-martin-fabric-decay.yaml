@@ -138,6 +138,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #5（印刷 p73–74）；对应 TABLE 1 第 72-r19 行（印刷 p72）'
     quote: Breaker strip missing or inadequate
+  - type: case
+    case_id: "tata-steel-jamshedpur-pipe-conveyor-breaker"
+    title: "Case Study: Pellet Pipe Conveyor Belt (ST1800) Frequent Cord Breakage"
+    author: "Kaushal Kumar Singh（Tata Steel India）"
+    year: "未标注"
+    venue: "ASQ/ASQRD 公开案例研究幻灯片/PDF（25 页；网站路径 2023-02，未标会议日期）"
+    note: "跨行业、跨品牌、跨带型弱旁证（Tata Steel Jamshedpur ST1800 钢丝绳芯管带机，非 Martin CEMA 槽型带机）；原文所有断股处上覆盖胶开裂且其下织物缓冲层（breaker）中断，水汽经裂缝进入致钢绳腐蚀断股，新带改连续 breaker 后 24 个月无异常，支持“缓冲层缺失或不足”致芯体劣化；原文是钢绳芯管带、未写织物层霉变/软化，且另有过渡段短/高模量因素；不套 ST1800/ST1400、13.8/23.1 m、1500 mm、24 个月等数值，不计型号级覆盖。 【审计边界：有条件套用】管带机/钢绳芯→CEMA 散料带机，C 级跨带型；仅 breaker 机理旁证"
+    quote: "In all the cases of cord breakage, the top cover found cracked and the fabric breaker under the top cover was found discontinued at the crack location."
 - id: c4
   cause: 驱动选型带强不足（under-belted）
   cause_key: 72-r19-c10

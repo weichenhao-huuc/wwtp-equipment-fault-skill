@@ -106,6 +106,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #21（印刷 p73–74）；对应 TABLE 1 第 72-r5 行（印刷 p72）'
     quote: Material build-up
+  - type: case
+    case_id: "rtc-luka-leget-slip-idler-buildup-2021"
+    title: "Problems and Solutions in the Operation of Belt Conveyors in the River Port RTC Luka Leget"
+    author: "Dragan Živanić、Atila Zelić、Mirko Katona"
+    year: 2021
+    venue: "IMK-14 – Research & Development in Heavy Machinery 27(2021)1, EN 1–8"
+    note: "跨行业、跨品牌、无型号弱旁证（塞尔维亚河港 3 条砾石带机，非 Martin 系列）；原文回程未清带、物料粘在托辊上且粘附不均，导致胶带横向移动，支持“物料粘结积料”致局部托辊处跑偏；原文描述 3 条带机整体横向移动，未定位到单个特定托辊，且并列托辊转阻不一致/缺纠偏托辊等因素；不套 55.5 m、1.63 m/s 等数值，不计型号级覆盖。 【审计边界：有条件套用】河港砾石转运→污水厂散料输送，C 级跨行业；未定位单托辊，低置信"
+    quote: "The lack of cleaning of the belt on the return side is a big problem because the material sticks to return idlers. The material does not stick evenly to idlers, which additionally causes the belt to move sideways. Figure 18."
 - id: c4
   cause: 应急抢修或临时处置不当
   cause_key: 72-r5-c34

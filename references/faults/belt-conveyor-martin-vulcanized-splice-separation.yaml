@@ -98,6 +98,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #13（印刷 p73–74）；对应 TABLE 1 第 72-r10 行（印刷 p72）'
     quote: Excessive tension
+  - type: case
+    case_id: "namakwa-sands-dcc-drive-overload-splice-2015"
+    title: "THE NAMAKWA SANDS DUAL CARRY CONVEYOR (DCC) WHAT WE HAVE LEARNED FROM 13 YEARS OF OPERATION"
+    author: "Graham Spriggs（LSL Tekpro）"
+    year: 2015
+    venue: "Beltcon 18 会议论文 B18-06（Johannesburg，2015-08-05/06，14 页）"
+    note: "跨行业、跨品牌、跨带型弱旁证（南非 Namakwa Sands DCC 双向载料钢丝绳芯带，非 Martin CEMA 带机）；原文满载时 A/B 驱动过载、带体过应力，导致胶带接头反复失效，支持“张力过大”致硫化接头失效；原文为多驱动 DCC、未给张力/接头形式，且改造后结果未报告；不套 3.5/4.7/6.3 km、ST1250/ST1600、1050 mm 等数值，不计型号级覆盖。 【审计边界：有条件套用】矿砂 DCC→污水厂散料输送，C 级跨行业；无改造后结果"
+    quote: "Because of the above, when the conveyor is fully loaded with ROM as well as tails, drives A and B at the plant end are overloaded, and consequently over-stress the belt. This has caused belt splice failures, despite there being adequate safety factor for being started as originally specified."
 - id: c2
   cause: 滚筒直径过小
   cause_key: 72-r10-c23

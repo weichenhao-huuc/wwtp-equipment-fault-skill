@@ -182,6 +182,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #20（印刷 p73–74）；对应 TABLE 1 第 72-r12 行（印刷 p72）'
     quote: Material between belt and pulley
+  - type: case
+    case_id: "martin-marietta-hunter-cement-b06-gouging-2014"
+    title: "KONVEYÖR TRANSFER NOKTALARINDA HASARIN VE DÖKÜLMENİN ÖNLENMESİ（Martin Engineering 案例，CemenTürk 转载）"
+    author: "Martin Engineering / CemenTürk（未署个人）"
+    year: 2014
+    venue: "CemenTürk 行业杂志英文版转载厂商案例（事件 2014，页面更新 2022-12-30）"
+    note: "跨行业、跨品牌、无型号弱旁证（美国水泥厂石灰石 B-06 带机，非 Martin 自家带式输送机）；原文回程路径粘料夹入胶带与尾轮之间并同时咬伤两者、反复带回合继续损伤，改造后无胶带损伤/非计划停机，支持“胶带与滚筒之间夹料”致咬伤；原文未明写 bottom cover，按回程带面夹入尾轮机理旁证；不套 42 in、350–400 tph、380 fpm、20 ft 等数值，不计型号级覆盖。 【审计边界：有条件套用】水泥厂石灰石输送→污水厂散料输送，C 级跨行业；未明写底覆盖胶"
+    quote: "The material would get caught in between the belt and tail pulley, gouging both, only to be thrown back onto the belt to make several more trips through, inflicting further damage."
 - id: c6
   cause: 滚筒包胶磨损
   cause_key: 72-r12-c22

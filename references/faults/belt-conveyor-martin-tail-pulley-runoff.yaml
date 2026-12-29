@@ -147,6 +147,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #17（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
     quote: Improper loading, spillage
+  - type: case
+    case_id: "hami-power-plant-tail-loading-runoff-2024"
+    title: "输煤长距离带式输送机皮带跑偏治理"
+    author: "黄德华（中煤哈密发电有限公司设备维护部）"
+    year: 2024
+    venue: "chinaqikan.com 期刊网技术文章（2024-06-14，未显示正式刊名/卷期）"
+    note: "跨行业、跨品牌、无型号弱旁证（中煤哈密发电 1 号输煤带机，非 Martin 系列）；原文尾部落煤点不正、煤湿粘落煤管壁使尾部跑偏严重，加装纠偏器后称彻底解决，支持“给料不当、撒料”致尾轮处跑偏；不套用 2 km、B1200、ST2500、2.8 m/s、1200 t/h、150 m、12 组等数值，不计型号级覆盖。 【审计边界：有条件套用】燃煤电厂长距离输煤带机→污水厂散料输送，C 级跨行业；不套带宽/带速/输送量"
+    quote: "能源公司的煤多数时候煤湿，粘结在落煤管壁上导致落煤点不正，皮带跑偏严重。"
 - id: c5
   cause: 物料粘结积料
   cause_key: 72-r1-c21

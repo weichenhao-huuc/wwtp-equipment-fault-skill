@@ -98,6 +98,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #26（印刷 p73–74）；对应 TABLE 1 第 72-r2 行（印刷 p72）'
     quote: Side Loading
+  - type: case
+    case_id: "brelko-samancor-doornbosch-side-loading-edge-damage"
+    title: "Samancor Doorn Bosch Plant – Mpumalanga (Steelpoort)"
+    author: "Brelko Conveyor Products（未署个人）"
+    year: "未标注"
+    venue: "Brelko 项目案例页（未标发布时间）"
+    note: "跨行业、跨品牌、无型号弱旁证（南非铬选厂 CV-10 带机，非 Martin 系列）；原文经落料溜槽侧向给料与损坏/歪斜托辊架共同造成严重跑偏，安装上下纠偏系统并校正托辊架后胶带运行居中成直线，支持侧向给料致整机/长段跑偏；原文未给跑偏量，且并存托辊架问题，不写单一原因；不套 6 m/8 m 间距等数值，不计型号级覆盖。 【审计边界：有条件套用】铬选厂→污水厂散料输送，C 级跨行业；多因素，低置信"
+    quote: "Severe conveyor belt misalignment and conveyor belt edge damage that originated from side loading of material through the load chute as well as damaged and misaligned idler frame sets."
 - id: c2
   cause: 给料不当、撒料
   cause_key: 72-r2-c17

@@ -421,3 +421,27 @@
 - **任务 115 一致性核对**：当前库内任务 115 已是 `huang-jie-2001` 的 `pump-flygt-3312/3356/3306-trip` c5 各 1 条（期刊论文跨品牌弱旁证），未发现 `chengdu-xiaojiache-np3315-overload-2025` 引用或该案例文件；无需再回退任务 115。
 - **文件改动**：上述 2 个 fault YAML、2 篇 case 边界标注、`references/provenance.yaml`、`references/catalog.yaml`、`CHANGELOG.md`、`docs/audits/cross-brand-audit.md`、`docs/STATUS.md`（`stats.py --write` 刷新）、共享施工单 117。
 - **校验**：`validate.py` 511/511、`eval.py --series netzsch-nemo-nm-by` 144/144、全量 `eval.py` 4165/4165、`stats.py --check`、`git diff --check` 通过。
+
+---
+
+## 2026-12-29 任务 119 Martin 散料带式输送机剩余零案例回补
+
+- **范围**：`belt-conveyor-martin` 原 78 条零原因（25 条条目 / 115 条原因，其中 6 条整条零案例 / 22 条原因）；只做 Martin CEMA 散料带式输送机，不并入其他厂家、轻型物流线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜；不回改任务 113 已覆盖的 37 条原因；全部不套数值、不计型号级覆盖。
+- **既有案例复用审查**：通读该 line 既有案例及 34 篇重点候选，0 篇可新增复用：`lijialou-main-incline-start-slip-2018` 为液压张紧低致启动打滑，不能证明配重过轻，不挂 `slip-on-starting` c1；`thuddungra-ps25-chute-blockage-2023` 是清堵作业伤人，不能反证“应急抢修造成溜槽堵塞”，且既有已挂打滑/夹料；`songzao-9-27-conveyor-fire-2021` 是撒煤掩埋卡死托辊摩擦起火，未写给料不当/缓冲层缺失/相对速度过大，不挂 `excessive-belt-wear`；其余 31 篇无对应零原因落点。
+- **新增案例（10 篇，均 B 级低置信跨品牌/跨行业/无型号机理旁证）**：
+  - `brelko-samancor-doornbosch-side-loading-edge-damage`（Brelko 项目案例页，Samancor Doorn Bosch 铬选厂 CV-10 侧向给料导致胶带边缘损伤，页面无日期）：`edge-wear` 72-r13-c26（侧向给料）、`whole-line-runoff` 72-r2-c26（侧向给料）；
+  - `martin-luling-coal-misalignment-edge-wear`（Martin Engineering 案例页，淮北矿业芦岭矿选煤厂输煤带机，物料粘结积料致跑偏、边缘磨损，页面无日期）：`edge-wear` 72-r13-c21（物料粘结积料）；
+  - `hami-power-plant-tail-loading-runoff-2024`（黄德华，中煤哈密发电设备维护部，期刊网 2024-06-14 技术文章，未显示正式刊名/卷期）：`tail-pulley-runoff` 72-r1-c17（给料不当、撒料）；
+  - `tata-steel-jamshedpur-pipe-conveyor-breaker`（Tata Steel India，ASQ/ASQRD 公开案例研究 PDF，路径 2023-02，管带机 breaker 中断）：`fabric-decay` 72-r19-c5（缓冲层缺失/不足）；
+  - `namakwa-sands-dcc-drive-overload-splice-2015`（Beltcon 18 会议论文 B18-06，2015-08，Graham Spriggs/LSL Tekpro）：`vulcanized-splice-separation` 72-r10-c13（张力过大）；
+  - `minera-spence-cv004-belt-stretch-fire-2023`（智利阿塔卡马大学 2023 工程学位论文，Camila Acuña Guzmán）：`excessive-stretch` 72-r8-c10（驱动选型带强不足/under-belted；注意论文对“配重触地”写未能核实、保护响应迟滞为直接原因，note 已保留）；
+  - `rtc-luka-leget-slip-idler-buildup-2021`（IMK-14 27(2021)1 论文，Dragan Živanić 等）：`belt-slip` 72-r6-c7（配重过轻）、`specific-idlers-runoff` 72-r5-c21（物料粘结积料）；
+  - `martin-marietta-hunter-cement-b06-gouging-2014`（CemenTürk 英文版转载 Martin Engineering 案例研究，事件 2014，页面更新 2022-12-30）：`top-cover-grooving` 72-r17-c12（物料或接头受冲击过大）、`bottom-cover-wear` 72-r12-c20（胶带与滚筒之间夹料）；
+  - `msha-fairfax-no3-spillage-switch-2002`（MSHA 官方非伤亡矿井火灾事故报告，Fairfax Mining Co. #3 Mine，2002-09-16）：`lumps-spillage` 72-r23-c35（监测装置失效）；
+  - `msha-jim-walter-no7-spillage-switch-2004`（MSHA 官方死亡事故报告，Jim Walter Resources No.7 Mine，Fatality #8，2004-04-22）：`lumps-spillage` 72-r23-c35（同一原零原因第二案例，仅用于监测开关停用，不写“大块煤”）。
+- **挂载结果（12 条原因 / 13 次新引用）**：`edge-wear` 72-r13-c26 ← brelko；`edge-wear` 72-r13-c21 ← luling；`whole-line-runoff` 72-r2-c26 ← brelko；`tail-pulley-runoff` 72-r1-c17 ← hami；`fabric-decay` 72-r19-c5 ← tata；`vulcanized-splice-separation` 72-r10-c13 ← namakwa；`excessive-stretch` 72-r8-c10 ← spence；`belt-slip` 72-r6-c7 ← rtc；`specific-idlers-runoff` 72-r5-c21 ← rtc；`top-cover-grooving` 72-r17-c12 ← hunter；`bottom-cover-wear` 72-r12-c20 ← hunter；`lumps-spillage` 72-r23-c35 ← fairfax、jim-walter。
+- **仍零原因（66 条）**：整条零案例 3 条 7 原因（`accessory-damage` 3、`bottom-cover-grooving` 3、`cover-swells` 1）；部分覆盖条目剩余 59 条原因。全部维持零结果，未硬挂。
+- **8 类渠道留痕**：①中国水协 site:cuwa.org.cn → 无 Martin 本轮原因案例；②开放期刊官网（选煤技术、煤炭科学技术、煤炭加工与综合利用、中国给水排水、给水排水、工业水处理等）→ 仅通用/非四要素或非本轮原因，只 C3；③水务/国资委/住建/水务局/城投及国企官网 → 仅边界材料；④机械/环保/煤炭行业协会与学会 → 无具名四要素；⑤厂商技术文/维修商/服务商（Martin、Brelko、Kinder、ASGCO 等）→ 采纳 brelko、luling 2 篇，其余匿名或非单起只 C3；⑥会议/学位/专业书 → 采纳 Beltcon 18 Namakwa、阿塔卡马大学 Spence、Tata Steel/ASQ 案例研究、IMK-14 RTC 4 篇；⑦GitHub → 无公开具名维修案例；⑧全网多轮中英文检索（side loading edge damage、material buildup misalignment、tail loading spillage、fabric decay/carcass damage、splice separation tension、belt stretch under-belted、slip counterweight too light、idler buildup runoff、top cover gouging impact、bottom cover trapped material、spillage switch monitoring failure 及中文对应词）→ 采纳 Hami、2 篇 MSHA 等，其余零结果或 C3 边界。
+- **C3 边界与近失候选**：Fairfield Quarry RSHQ 2018（给料槽过充满，未证明胶带过载）、Martin Witbank（客户匿名）、Pooley/NIBA 配重过重（匿名 plant+行业通讯）、IJRASET EP-UHR belt joint（无厂名）、Beltcon B18-05（陶瓷包胶缺片无具名单一事故）、B21-03（东非匿名水泥厂）、B8-02 runback（损坏驱动部件非附件/撒料）、首阳山发电（未定位机头滚筒）、Fenner Northern Star（未定位特定托辊）、Martin Brennand Cimentos（偏载非侧向给料）、Tata Steel Joda East（未归因侧向给料/单侧受拉）、ASGCO Southwest（匿名）等均不挂载。
+- **文件改动**：新增上述 10 篇 `references/cases/*.md`；修改 11 个 `references/faults/belt-conveyor-martin-*.yaml`；`references/provenance.yaml` 登记 10 条；同步 `references/catalog.yaml`（Martin note）、`CHANGELOG.md`、`docs/audits/cross-brand-audit.md`、`docs/STATUS.md`（按干净基线 `stats.py --write` 生成）、共享施工单 119 C 区/主审区。工作区另有未提交 Fudi 旧改动，不纳入本次提交。
+- **任务 119 单独增量与校验**：案例 394→404（已引用 338→348、未挂载 56），引用 1049→1062；有案例条目 359→362/511、原因 825→837/2121；零原因 1284、整条零案例 149；Martin 22/25 条条目、49/115 条原因有案例、75 次引用（去重 44 篇）、66 条零原因、3 条整条零案例（7 原因）。`validate.py` 511/511、`eval.py --series belt-conveyor-martin` 174/174、`stats.py --check`、`git diff --check` 通过；同品牌同型号 Martin 四要素公开案例 0 篇，均不套数值、不计型号级覆盖。

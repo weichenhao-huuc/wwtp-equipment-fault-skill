@@ -115,6 +115,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #12（印刷 p73–74）；对应 TABLE 1 第 72-r17 行（印刷 p72）'
     quote: Excessive impact of material on belt or fasteners
+  - type: case
+    case_id: "martin-marietta-hunter-cement-b06-gouging-2014"
+    title: "KONVEYÖR TRANSFER NOKTALARINDA HASARIN VE DÖKÜLMENİN ÖNLENMESİ（Martin Engineering 案例，CemenTürk 转载）"
+    author: "Martin Engineering / CemenTürk（未署个人）"
+    year: 2014
+    venue: "CemenTürk 行业杂志英文版转载厂商案例（事件 2014，页面更新 2022-12-30）"
+    note: "跨行业、跨品牌、无型号弱旁证（美国水泥厂石灰石 B-06 带机，非 Martin 自家带式输送机）；原文破碎机出料 8-in 超过输送机 4-in 设计，20 ft 落差冲击打坏托辊并咬伤胶带，改造后无胶带损伤/非计划停机，支持“物料或接头受冲击过大”致胶带咬伤；原文未明写 top cover，按落料冲击咬伤机理挂 top-cover-grooving，属低置信；不套 42 in、350–400 tph、380 fpm、20 ft 等数值，不计型号级覆盖。 【审计边界：有条件套用】水泥厂石灰石输送→污水厂散料输送，C 级跨行业；未明写覆盖胶层位"
+    quote: "The impact from the 20 foot drop blew out idlers and gouged the belt, causing misalignment and extensive spillage."
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。

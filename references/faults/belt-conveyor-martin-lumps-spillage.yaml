@@ -139,6 +139,22 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #35（印刷 p73–74）；对应 TABLE 1 第 72-r23 行（印刷 p72）'
     quote: Monitoring devices inoperable
+  - type: case
+    case_id: "msha-fairfax-no3-spillage-switch-2002"
+    title: "Underground Coal Mine Non-Injury Mine Fire Accident Report"
+    author: "美国矿山安全与健康监察局（MSHA）"
+    year: 2002
+    venue: "MSHA 官方事故调查报告（Fairfax Mining Co., Inc. #3 Mine，事故 2002-09-16）"
+    note: "跨行业、跨品牌、无型号弱旁证（美国煤矿井下 #2-3NW 带机，非 Martin CEMA 地面带机）；原文打滑/顺序开关置于 Set-Up 停用，受料带停机后上游带继续落煤造成转运点撒煤堆积并摩擦起火，支持“监测装置失效/停用”致撒料堆积；原文只写 coal/spillage 未分块度，不能写大块煤；不套保护整定值/法规条款，不计型号级覆盖。 【审计边界：有条件套用】煤矿井下带机→CEMA 散料带机，C 级跨行业；未分块度"
+    quote: "Slippage and sequence switches were installed on the #2-3NW Belt, as required by 30 CFR 75.1102, but were disabled at the time of the accident (both switches were in the Set-Up position)."
+  - type: case
+    case_id: "msha-jim-walter-no7-spillage-switch-2004"
+    title: "Coal Mine Fatal Accident Investigation Report, Fatality #8"
+    author: "美国矿山安全与健康监察局（MSHA）"
+    year: 2004
+    venue: "MSHA 官方死亡事故调查报告（Jim Walter Resources, Inc. No. 7 Mine，事故 2004-04-22）"
+    note: "跨行业、跨品牌、无型号弱旁证（美国煤矿井下 North Main 带机，非 Martin CEMA 地面带机）；原文 land-mine/spillage 开关设计用于过量撒料停带，但矿工用石块压住开关或 CO 室要求将其移开以维持运行，North Main 头轮区大量撒煤仍持续，支持“监测装置失效/停用”致撒料；原文只写 large spills/spillage 未分块度，不能写大块煤；不套管理/处分细节与数值，不计型号级覆盖。 【审计边界：有条件套用】煤矿井下带机→CEMA 散料带机，C 级跨行业；未分块度"
+    quote: "The land mine switch is monitored by the CO room and is designed to shut off power to the assigned conveyor belt when excessive spillage occurs."
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。

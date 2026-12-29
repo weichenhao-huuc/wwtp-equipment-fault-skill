@@ -116,6 +116,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #7（印刷 p73–74）；对应 TABLE 1 第 72-r6 行（印刷 p72）'
     quote: Counterweight too light
+  - type: case
+    case_id: "rtc-luka-leget-slip-idler-buildup-2021"
+    title: "Problems and Solutions in the Operation of Belt Conveyors in the River Port RTC Luka Leget"
+    author: "Dragan Živanić、Atila Zelić、Mirko Katona"
+    year: 2021
+    venue: "IMK-14 – Research & Development in Heavy Machinery 27(2021)1, EN 1–8"
+    note: "跨行业、跨品牌、无型号弱旁证（塞尔维亚河港 3 条砾石带机，非 Martin 系列）；原文经计算倾斜带机需配重 1450 kg，现场仅 700 kg，判定驱动滚筒打滑原因为配重过轻、需加 750 kg，支持“配重过轻”致打滑；原文为设计计算+现场称重，未报告改造后复测；不套 55.5 m、20°、11.2 kN、700/750/1450 kg 等数值，不计型号级覆盖。 【审计边界：有条件套用】河港砾石转运→污水厂散料输送，C 级跨行业；无改造后结果"
+    quote: "As a weight of 700 kg was placed on the inclined conveyor, it was determined that the cause of the belt slip on the drive pulley was a light weight and that it was necessary to add concrete plates with a total mass of 750 kg in order for the conveyor tensile force to be at the required level."
 - id: c3
   cause: 物料粘结积料
   cause_key: 72-r6-c21
