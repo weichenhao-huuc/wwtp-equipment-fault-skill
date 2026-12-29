@@ -1,0 +1,121 @@
+id: mixer-chemineer-gta-gtl-gtnt-noisy-operation
+equipment: Chemineer, Inc.（NOV）GTA / GTL / GTNT Style 顶入式涡轮搅拌机（仅搅拌机本体）
+applies_to:
+  brand: Chemineer, Inc.（NOV）
+  series: GTA / GTL / GTNT Style Turbine Agitators
+  models:
+  - GTA / GTL / GTNT（Style 级；具体配置按铭牌/总装图）
+title: Chemineer GTA/GTL/GTNT 搅拌机噪音异常（Noisy Operation）
+phenomenon:
+- Chemineer 搅拌机噪音异常（Noisy Operation）
+- Chemineer 搅拌机噪音异常
+- Chemineer GTA 搅拌机噪音异常（Noisy Operation）
+- Chemineer GTA 搅拌机噪音异常
+- Chemineer GTL 搅拌机噪音异常（Noisy Operation）
+- Chemineer GTL 搅拌机噪音异常
+- Chemineer GTNT 搅拌机噪音异常（Noisy Operation）
+- Chemineer GTNT 搅拌机噪音异常
+triage:
+- id: q1
+  ask: 停机执行 LOTO、切断电源、泄压容器并确认完全停稳后，检查是否存在：轴承或齿轮磨损/损坏？（Chemineer Table 13 50-r1）
+  why: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION “噪音异常” 的 POSSIBLE CAUSE 原文为“Worn or damaged parts”。
+  options:
+  - key: a
+    text: 是，存在/可确认：轴承或齿轮磨损/损坏
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: 停机执行 LOTO、切断电源、泄压容器并确认完全停稳后，检查是否存在：过载？（Chemineer Table 13 50-r2）
+  why: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION “噪音异常” 的 POSSIBLE CAUSE 原文为“Overloading”。
+  options:
+  - key: a
+    text: 是，存在/可确认：过载
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: 停机执行 LOTO、切断电源、泄压容器并确认完全停稳后，检查是否存在：柔性联轴器磨损或安装不当？（Chemineer Table 13 50-r3）
+  why: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION “噪音异常” 的 POSSIBLE CAUSE 原文为“Worn or improperly installed flexible couplings”。
+  options:
+  - key: a
+    text: 是，存在/可确认：柔性联轴器磨损或安装不当
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: 停机执行 LOTO、切断电源、泄压容器并确认完全停稳后，检查是否存在：结构振动与噪声放大？（Chemineer Table 13 50-r4）
+  why: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION “噪音异常” 的 POSSIBLE CAUSE 原文为“Structural vibration and sound amplification”。
+  options:
+  - key: a
+    text: 是，存在/可确认：结构振动与噪声放大
+    conclude:
+    - c4
+  - key: b
+    text: 否：以上各项均未发现
+    other: Table 13 的“噪音异常（Noisy Operation）”列出的 4 项可能原因均未发现；请保持停机断电挂牌并泄压，核对铭牌、总装图和随机资料，联系 Chemineer/NOV 或专业维修检查。不要因本条目未列油温、振动、电流阈值而自行补造原因或拆修步骤。
+causes:
+- id: c1
+  cause: 轴承或齿轮磨损/损坏
+  cause_key: 50-r1
+  prior: high
+  confirm: 停机并执行 LOTO、切断齿轮驱动电机及所有可选设备电源、泄压容器并确认搅拌轴/叶轮完全停止后，检查是否存在“轴承或齿轮磨损/损坏”；具体检查方法、油品牌号、油位、温度与零件号按随机手册/铭牌/总装图，不套其他系列。
+  fix: 检查轴承和齿轮是否过度磨损，更换磨损件并查找磨损原因；检查油中是否进水/磨料、是否过载、转向错误或冲击过大等。 由培训合格人员在 LOTO、泄压、容器可进入许可（如需进入）落实后按随机资料执行，不运行中处理。
+  sources:
+  - type: manual
+    doc: mixer-chemineer-gta-gtl-gtnt
+    section: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION 对应行 / 轴承或齿轮磨损/损坏
+    quote: Worn or damaged parts
+- id: c2
+  cause: 过载
+  cause_key: 50-r2
+  prior: medium
+  confirm: 停机并执行 LOTO、切断齿轮驱动电机及所有可选设备电源、泄压容器并确认搅拌轴/叶轮完全停止后，检查是否存在“过载”；具体检查方法、油品牌号、油位、温度与零件号按随机手册/铭牌/总装图，不套其他系列。
+  fix: 检查工艺介质比重/粘度与设计条件，核对搅拌转速和叶轮直径与总装图是否一致；确认是否存在过载。 由培训合格人员在 LOTO、泄压、容器可进入许可（如需进入）落实后按随机资料执行，不运行中处理。
+  sources:
+  - type: manual
+    doc: mixer-chemineer-gta-gtl-gtnt
+    section: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION 对应行 / 过载
+    quote: Overloading
+- id: c3
+  cause: 柔性联轴器磨损或安装不当
+  cause_key: 50-r3
+  prior: low
+  confirm: 停机并执行 LOTO、切断齿轮驱动电机及所有可选设备电源、泄压容器并确认搅拌轴/叶轮完全停止后，检查是否存在“柔性联轴器磨损或安装不当”；具体检查方法、油品牌号、油位、温度与零件号按随机手册/铭牌/总装图，不套其他系列。
+  fix: 联轴器会产生看似来自齿轮箱的噪声；检查联轴器磨损件及安装状态。 由培训合格人员在 LOTO、泄压、容器可进入许可（如需进入）落实后按随机资料执行，不运行中处理。
+  sources:
+  - type: manual
+    doc: mixer-chemineer-gta-gtl-gtnt
+    section: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION 对应行 / 柔性联轴器磨损或安装不当
+    quote: Worn or improperly installed flexible couplings
+- id: c4
+  cause: 结构振动与噪声放大
+  cause_key: 50-r4
+  prior: low
+  confirm: 停机并执行 LOTO、切断齿轮驱动电机及所有可选设备电源、泄压容器并确认搅拌轴/叶轮完全停止后，检查是否存在“结构振动与噪声放大”；具体检查方法、油品牌号、油位、温度与零件号按随机手册/铭牌/总装图，不套其他系列。
+  fix: 钢制安装结构会把正常噪声放大；增加结构刚度或加装隔声/阻尼材料。 由培训合格人员在 LOTO、泄压、容器可进入许可（如需进入）落实后按随机资料执行，不运行中处理。
+  sources:
+  - type: manual
+    doc: mixer-chemineer-gta-gtl-gtnt
+    section: TROUBLE-SHOOTING TABLE 13（印刷 p50）OBSERVATION 对应行 / 结构振动与噪声放大
+    quote: Structural vibration and sound amplification
+  - type: case
+    case_id: nov-blue-plains-chemineer-23gtp15-structure-vibration-2022
+    title: 'Case Study — Certified Vibration Analysis: Vibration analysis identifies structural issues at the world’s largest wastewater treatment plant'
+    author: NOV Fluid Motion Solutions / Chemineer
+    year: 2022
+    venue: NOV Chemineer 官网服务案例 PDF（JIG 23-CAPS-FMS-0075）
+    quote: The impact test determined that the natural frequency of the C-Channel structure decreased in a few weeks due to the loosening or weakening of the mounting bolting, which allowed the agitator to sway.
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Chemineer, Inc.（NOV）GTA/GTL/GTNT Turbine Agitators（Manual 416.01，IOM Manual February 2004，PDF 69 页、印刷页 i–iv+1–63，故障表印刷 p50 Table 13）的“噪音异常（Noisy Operation）”现象及该组 4 条可能原因；不并入恒丰泰 mixer-hengfengtai、Chemineer GTD/GTP/GTN/GTNC/GTNS/HTD/HTP/DT/XPress 便携式、KSB Amaprop/Amamix、ABS RW、侧入/底入/卧式/皮带驱动搅拌机、框式/耙式/锚式、表面曝气机、加药泵/刮泥机/螺旋输送机或独立控制柜/电机内部件。手册 125–175°F（52–80°C）为正常运行表面温度、190°F（88°C）为检查提示非报警/停机整定值；GTNT 机械密封 150 psig/250°F/155 RPM、GTA 填料 100 psig/400°C、轴封调整 15 min 间隔、齿轮油/电机脂周期、螺栓扭矩、磨损极限、轴跳动等均只按原文适用条件引用，不写成通用故障阈值；无传感器/PLC 故障代码，不推算油温/振动/电流阈值。安全门引 CJJ 60-2011 3.1.5-条文说明/3.1.6；手册 p56 要求 LOTO、切断所有电源并泄压容器，steady bearing 不得在未浸没时运行，条目另补有限空间/防化/防坠/吊装/动火等为项目补充。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Chemineer, Inc.（NOV）GTA/GTL/GTNT Turbine Agitators（Manual 416.01，IOM Manual February 2004，PDF 69 页、印刷页 i–iv+1–63，故障表印刷 p50 Table 13）的“噪音异常（Noisy Operation）”现象及该组 4 条可能原因；不并入恒丰泰 mixer-hengfengtai、Chemineer GTD/GTP/GTN/GTNC/GTNS/HTD/HTP/DT/XPress 便携式、KSB Amaprop/Amamix、ABS RW、侧入/底入/卧式/皮带驱动搅拌机、框式/耙式/锚式、表面曝气机、加药泵/刮泥机/螺旋输送机或独立控制柜/电机内部件。手册 125–175°F（52–80°C）为正常运行表面温度、190°F（88°C）为检查提示非报警/停机整定值；GTNT 机械密封 150 psig/250°F/155 RPM、GTA 填料 100 psig/400°C、轴封调整 15 min 间隔、齿轮油/电机脂周期、螺栓扭矩、磨损极限、轴跳动等均只按原文适用条件引用，不写成通用故障阈值；无传感器/PLC 故障代码，不推算油温/振动/电流阈值。安全门引 CJJ 60-2011 3.1.5-条文说明/3.1.6；手册 p56 要求 LOTO、切断所有电源并泄压容器，steady bearing 不得在未浸没时运行，条目另补有限空间/防化/防坠/吊装/动火等为项目补充。

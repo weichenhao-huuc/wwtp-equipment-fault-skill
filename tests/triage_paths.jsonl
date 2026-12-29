@@ -2843,3 +2843,18 @@
 {"id": "t2843", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
 {"id": "t2844", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
 {"id": "t2845", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2846", "fault": "mixer-chemineer-gta-gtl-gtnt-noisy-operation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2847", "fault": "mixer-chemineer-gta-gtl-gtnt-noisy-operation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2848", "fault": "mixer-chemineer-gta-gtl-gtnt-noisy-operation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2849", "fault": "mixer-chemineer-gta-gtl-gtnt-noisy-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2850", "fault": "mixer-chemineer-gta-gtl-gtnt-noisy-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2851", "fault": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2852", "fault": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2853", "fault": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2854", "fault": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2855", "fault": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2856", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2857", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2858", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2859", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2860", "fault": "mixer-chemineer-gta-gtl-gtnt-leaking", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}

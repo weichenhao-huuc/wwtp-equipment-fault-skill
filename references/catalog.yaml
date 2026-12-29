@@ -1164,7 +1164,7 @@ categories:
         typical_locations: [溶药池, 混合池, 反应池, 沉淀池]
         traits: [电机在池顶/平台上, 长轴伸入池内带桨叶]
         excludes: [潜水搅拌器（整机在水下）, 管线式/管道混合器, 磁力搅拌器]
-        note: 当前只收恒丰泰精密机械股份有限公司（HENG FENG TAI）《搅拌装置操作手册》图 1 所示顶入式立式搅拌装置（mixer-hengfengtai，按合同定制，无编号系列/型号表）；侧入/底入/卧式、皮带驱动、框式/耙式/锚式/涡轮式、潜水搅拌器/推流器、槽钢梁/桥架/平台安装、计量泵/加药泵、刮泥机、螺旋输送机、表面曝气机、鼓风机及独立控制柜内部元件未收录，不套用。
+        note: 当前收 2 个 active 系列：①恒丰泰精密机械股份有限公司（HENG FENG TAI）《搅拌装置操作手册》图 1 所示顶入式立式搅拌装置（mixer-hengfengtai，按合同定制、无编号系列/型号表，11 现象/35 原因）；②Chemineer, Inc.（NOV）GTA / GTL / GTNT Style Turbine Agitators（mixer-chemineer-gta-gtl-gtnt，Manual 416.01，3 现象/12 原因）。侧入/底入/卧式、皮带驱动、框式/耙式/锚式、潜水搅拌器/推流器、槽钢梁/桥架/平台安装、计量泵/加药泵、刮泥机、螺旋输送机、表面曝气机、鼓风机及独立控制柜内部元件未收录，不套用。
         lines:
           - id: mixer-hengfengtai
             brand: 恒丰泰精密机械股份有限公司（HENG FENG TAI）
@@ -1186,6 +1186,18 @@ categories:
               - mixer-hengfengtai-current-overload
               - mixer-hengfengtai-whole-vibration
               - mixer-hengfengtai-frame-noise
+          - id: mixer-chemineer-gta-gtl-gtnt
+            brand: Chemineer, Inc.（NOV）
+            series: GTA / GTL / GTNT Style Turbine Agitators
+            models: ["GTA / GTL / GTNT（Style 级；具体配置按铭牌/总装图）"]
+            status: active
+            manual: mixer-chemineer-gta-gtl-gtnt
+            aliases: [Chemineer 搅拌机, Chemineer 顶入式搅拌机, Chemineer 涡轮搅拌机, Chemineer GTA, Chemineer GTL, Chemineer GTNT, GTA 搅拌机, GTL 搅拌机, GTNT 搅拌机, GTA Style Agitator, GTL Style Agitator, GTNT Style Agitator, GTA/GTL/GTNT, mixer-chemineer-gta-gtl-gtnt]
+            note: "主源为 Chemineer, Inc.（NOV）官网直链英文《GTA/GTL/GTNT Turbine Agitators — Installation, Operation Maintenance Manual》Manual 416.01（IOM Manual, Chemineer Inc., February 2004，PDF 69 页，印刷页 i–iv + 1–63 + 封底；PDF p55 = 印刷 p50），任务单预读页数 58 与逐页核对不符，按实际 69 页登记。只收 GTA/GTL/GTNT 三 Style 顶入式涡轮搅拌机；不并入 Chemineer GTD/GTP、GTN/GTNC/GTNS、HTD/HTP、DT、XPress、恒丰泰 mixer-hengfengtai、KSB Amaprop/Amamix、ABS RW、侧入/底入/卧式/皮带驱动、框式/耙式/锚式、表面曝气机、加药泵/刮泥机/螺旋输送机或独立控制柜；具体齿轮箱、电机、叶轮、轴长、密封、法兰尺寸按铭牌/总装图/订货资料。OPERATION 章 Table 13（印刷 p50）3 现象 12 原因：Noisy Operation 50-r1–r4、Abnormal Heating 50-r5–r8、Leaking 50-r9–r12，建 3 条条目/12 条原因；quote 使用 POSSIBLE CAUSE 英文原文，fix 按 ACTION 译文整理，不加数值。190°F（88°C）为检查提示非报警/停机阈值；GTNT 机械密封 150 psig/250°F/155 RPM、GTA 六圈填料 100 psig/400°F、轴封 15 min 分次调整、油品/脂周期、扭矩、磨损极限等只按原文适用条件；无故障代码/报警整定值。安全门引 CJJ 60-2011 3.1.5-条文说明/3.1.6，p56 要求 LOTO、切断电源、泄压容器，steady bearing 不得未浸没运行，有限空间/防化/防坠/吊装/动火为项目补充。C 岗补充检索同品牌同型号四要素公开案例 0 篇；仅收 1 篇同品牌不同型号弱旁证 nov-blue-plains-chemineer-23gtp15-structure-vibration-2022（Chemineer 23GTP-15，Blue Plains 污水厂，安装结构松动/梁挠度过大→高振动与摆动，NOV 官方服务案例），只挂 50-r4、不计型号级覆盖、不套 23GTP-15/61 in. RL-3/振动值/转速数值；50-r1–r3、50-r5–r12 零案例，3 条条目中 noisy-operation 有 1 条弱旁证、另 2 条整条零案例。"
+            entries:
+              - mixer-chemineer-gta-gtl-gtnt-noisy-operation
+              - mixer-chemineer-gta-gtl-gtnt-abnormal-heating
+              - mixer-chemineer-gta-gtl-gtnt-leaking
 
   - id: conveying
     name: 输送设备

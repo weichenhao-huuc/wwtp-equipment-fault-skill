@@ -781,3 +781,6 @@
 {"id": "c781", "kind": "diagnose", "text": "Martin 皮带输送机胶带上面胶纵向沟槽或开裂", "expect": "belt-conveyor-martin-top-cover-grooving"}
 {"id": "c782", "kind": "diagnose", "text": "Martin 皮带输送机硫化接头开胶分离", "expect": "belt-conveyor-martin-vulcanized-splice-separation"}
 {"id": "c783", "kind": "diagnose", "text": "Martin 皮带输送机全线各点胶带跑偏", "expect": "belt-conveyor-martin-whole-line-runoff"}
+{"id": "c784", "kind": "diagnose", "text": "Chemineer GTA 搅拌机噪音异常（Noisy Operation）", "expect": "mixer-chemineer-gta-gtl-gtnt-noisy-operation"}
+{"id": "c785", "kind": "diagnose", "text": "Chemineer GTL 搅拌机异常发热（Abnormal Heating）", "expect": "mixer-chemineer-gta-gtl-gtnt-abnormal-heating"}
+{"id": "c786", "kind": "diagnose", "text": "Chemineer GTNT 搅拌机泄漏（Leaking）", "expect": "mixer-chemineer-gta-gtl-gtnt-leaking"}
