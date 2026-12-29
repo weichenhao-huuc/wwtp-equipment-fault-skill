@@ -70,6 +70,30 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #35（印刷 p73–74）；对应 TABLE 1 第 72-r24 行（印刷 p72）'
     quote: Monitoring devices inoperable
+  - type: case
+    case_id: "baowu-zhongnan-c201-level-sensor-fault-2023"
+    title: "巧妙改变接线方式，助力降本增效"
+    author: "刘良玉"
+    year: 2023
+    venue: "中国冶金报-中国钢铁新闻网（2023-01-20）"
+    note: "跨品牌、无型号弱旁证（焦化厂焦炭带式输送机溜槽，非 Martin 系列）；原文料位计接线盒渗入焦粉+熄焦水短路损坏，直接支持“监测装置失效”导致堵料监测失效；未给动作阈值或堵料时长，不套用接线改造做法和数值，不计型号级覆盖。"
+    quote: "C201、C105皮带溜槽料位计接线端在溜槽下方，焦炭粉+水熄焦水分从接线部位缝隙渗入接线盒，焦炭粉与电源接线端子/金属外壳导通短路损坏"
+  - type: case
+    case_id: "shougang-shuigang-s101-chute-plug-detector-2026"
+    title: "“土方子”治好“老毛病”"
+    author: "杨薇薇"
+    year: 2026
+    venue: "中国冶金报-中国钢铁新闻网（2026-07-23）"
+    note: "跨品牌、无型号弱旁证（钢厂带式输送机溜槽，非 Martin 系列）；原文旧式堵料器活动挡板间隙被细碎料/杂物卡住不动、动作失灵，直接支持“监测装置失效”；未给挡板间隙或触发时间，不套用改造尺寸数值，不计型号级覆盖。"
+    quote: "旧式堵料器采用溜槽开孔+活动挡板，间隙调小细碎料/杂物卡住挡板不动，调大则粉尘散料撒漏"
+  - type: case
+    case_id: "thuddungra-ps25-chute-blockage-2023"
+    title: "Investigation report - serious injury of a worker at Thuddungra Mine"
+    author: "NSW Resources（新南威尔士州资源监管局）"
+    year: 2023
+    venue: "NSW Resources 事故调查报告（2023-05，事故 2021-08-10）"
+    note: "跨品牌、跨行业（菱镁矿）、无型号弱旁证（PS25带式输送机，非 Martin 系列）；调查报告原文皮带速度传感器未编入PLC，电机运行而皮带不动时无法联锁停机，直接支持“监测装置失效”；未给传感器型号或联锁参数，不套用数值，不计型号级覆盖。"
+    quote: "At the time of the incident, the sensor on the conveyor was not programmed into the PLC."
 - id: c2
   cause: 散料物料性质发生变化
   cause_key: 72-r24-c33
@@ -81,6 +105,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #33（印刷 p73–74）；对应 TABLE 1 第 72-r24 行（印刷 p72）'
     quote: Bulk material properties have changed
+  - type: case
+    case_id: "thuddungra-ps25-chute-blockage-2023"
+    title: "Investigation report - serious injury of a worker at Thuddungra Mine"
+    author: "NSW Resources（新南威尔士州资源监管局）"
+    year: 2023
+    venue: "NSW Resources 事故调查报告（2023-05，事故 2021-08-10）"
+    note: "跨品牌、跨行业（菱镁矿）、无型号弱旁证（PS25带式输送机，非 Martin 系列）；NSW监管调查报告原文持续降雨使物料变湿变粘并导致溜槽堵塞，直接支持“散料物料性质发生变化”造成堵槽；不套用矿种、含水率或处理量数值，不计型号级覆盖。"
+    quote: "Continued production during wet periods caused product processed in the plant to become sticky - leading to blockages."
 - id: c3
   cause: 应急抢修或临时处置不当
   cause_key: 72-r24-c34

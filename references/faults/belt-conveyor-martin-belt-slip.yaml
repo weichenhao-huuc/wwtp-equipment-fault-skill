@@ -81,6 +81,30 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #19（印刷 p73–74）；对应 TABLE 1 第 72-r6 行（印刷 p72）'
     quote: Insufficient traction between belt and pulley
+  - type: case
+    case_id: "guqiao-209-210-pulley-lagging-slip-2012"
+    title: "滚筒现场冷硫化包胶技术在顾桥选煤厂的应用"
+    author: "未署个人作者（《洁净煤技术》2012年论文）"
+    year: 2012
+    venue: "《洁净煤技术》2012年第5期"
+    note: "跨品牌、无型号弱旁证（选煤厂原煤带式输送机，非 Martin 系列）；原文驱动滚筒包胶磨损使摩擦系数降低、摩擦力减小，引起启动或运行中打滑，直接支持“胶带与滚筒间摩擦力不足”；不套用1150万t/a、4a等数值，不计型号级覆盖。"
+    quote: "驱动滚筒胶面会出现严重磨损……摩擦系数降低、摩擦力减小，引起皮带机在启动或者运行中出现打滑"
+  - type: case
+    case_id: "lanhua-bofang-washer-slip-runoff"
+    title: "洗煤厂运输设备的改善"
+    author: "王建荣、商宏霞（伯方煤矿分公司）"
+    year: "未标注"
+    venue: "山西兰花科技创业股份有限公司官网技术文章（未署发布日期）"
+    note: "跨品牌、无型号弱旁证（洗煤厂TD75精煤带式输送机，非 Martin 系列）；原文煤泥水随滤饼流至改向/驱动滚筒并侵入滚筒与胶带接触面、降低摩擦力，易打滑，直接支持“胶带与滚筒间摩擦力不足”；不套用35%水分、TD75等数值/型号，不计型号级覆盖。"
+    quote: "滚筒与胶带接触面侵入泥水/煤泥，降低摩擦力，易打滑、跑偏"
+  - type: case
+    case_id: "thuddungra-ps25-chute-blockage-2023"
+    title: "Investigation report - serious injury of a worker at Thuddungra Mine"
+    author: "NSW Resources（新南威尔士州资源监管局）"
+    year: 2023
+    venue: "NSW Resources 事故调查报告（2023-05，事故 2021-08-10）"
+    note: "跨品牌、跨行业（菱镁矿）、无型号弱旁证（PS25带式输送机，非 Martin 系列）；调查报告原文物料变湿变重变粘时常见皮带与头轮间打滑，支持湿粘→头轮处牵引力不足打滑；未测摩擦系数或张力，不套用数值，不计型号级覆盖。"
+    quote: "In addition to the weight of the product, it was common for the belt to stop moving as a result of: • material becoming caught between the tail pulley and the inside of the belt, and • slippage occurring between the belt and head pulley. This was most common when the product was wet, making it heavier and stickier."
 - id: c2
   cause: 配重过轻
   cause_key: 72-r6-c7
@@ -103,6 +127,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #21（印刷 p73–74）；对应 TABLE 1 第 72-r6 行（印刷 p72）'
     quote: Material build-up
+  - type: case
+    case_id: "guohua-ningdian-belt-slip-2021"
+    title: "浅谈如何避免和减少输煤皮带打滑故障"
+    author: "未署名"
+    year: 2021
+    venue: "中国期刊网技术文章（2021-05-06，原刊未标注）"
+    note: "跨品牌、无型号弱旁证（燃煤电厂输煤皮带机，非 Martin 系列）；原文托辊表面积煤严重、增加运行阻力引起打滑，支持“物料粘结积料”致打滑；未给积煤厚度或阻力值，不套用39条、35℃等数值，不计型号级覆盖。"
+    quote: "托辊表面积煤严重或托辊轴承损坏不转，运行阻力增大引起打滑"
 - id: c4
   cause: 托辊卡死
   cause_key: 72-r6-c14
@@ -114,6 +146,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #14（印刷 p73–74）；对应 TABLE 1 第 72-r6 行（印刷 p72）'
     quote: Frozen idlers
+  - type: case
+    case_id: "guohua-ningdian-belt-slip-2021"
+    title: "浅谈如何避免和减少输煤皮带打滑故障"
+    author: "未署名"
+    year: 2021
+    venue: "中国期刊网技术文章（2021-05-06，原刊未标注）"
+    note: "跨品牌、无型号弱旁证（燃煤电厂输煤皮带机，非 Martin 系列）；原文托辊轴承损坏不转、运行阻力增大引起打滑，支持“托辊卡死”致打滑；不套用39条、35℃等数值，不计型号级覆盖。"
+    quote: "托辊表面积煤严重或托辊轴承损坏不转，运行阻力增大引起打滑"
 - id: c5
   cause: 滚筒包胶磨损
   cause_key: 72-r6-c22
@@ -125,6 +165,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #22（印刷 p73–74）；对应 TABLE 1 第 72-r6 行（印刷 p72）'
     quote: Pulley lagging worn
+  - type: case
+    case_id: "guqiao-209-210-pulley-lagging-slip-2012"
+    title: "滚筒现场冷硫化包胶技术在顾桥选煤厂的应用"
+    author: "未署个人作者（《洁净煤技术》2012年论文）"
+    year: 2012
+    venue: "《洁净煤技术》2012年第5期"
+    note: "跨品牌、无型号弱旁证（选煤厂原煤带式输送机，非 Martin 系列）；原文驱动滚筒包胶磨损后继发输送带打滑，直接支持“滚筒包胶磨损”作为打滑原因；不套用原煤运量、投运年限等数值，不计型号级覆盖。"
+    quote: "在投入运行了 4 a 后，从 2010 年下半年开始，这 2 条输送机的驱动滚筒相继出现滚筒包胶磨损，输送带打滑的现象"
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。

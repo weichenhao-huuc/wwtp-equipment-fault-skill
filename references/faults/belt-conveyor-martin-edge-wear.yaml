@@ -126,6 +126,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #17（印刷 p73–74）；对应 TABLE 1 第 72-r13 行（印刷 p72）'
     quote: Improper loading, spillage
+  - type: case
+    case_id: "daliu-1403-conveyor-edge-wear-2015"
+    title: "华亭煤业集团有限责任公司大柳煤矿“11·27”机电伤亡事故调查报告（带式输送机胶带磨窄、托辊卡死、积煤摩擦）"
+    author: "国家矿山安全监察局甘肃局（未署个人作者）"
+    year: 2016
+    venue: "国家矿山安全监察局甘肃局官网（2016-01-13，事故 2015-11-27）"
+    note: "跨品牌、无型号弱旁证（煤矿可伸缩带式输送机，非 Martin 系列）；原文胶带跑偏、洒煤严重且两边缘参差不齐、多处裂口，支持撒煤/跑偏导致边缘磨损加剧；未给边缘磨损速率，不套用800mm/430mm/46%等数值，不计型号级覆盖。"
+    quote: "宽度430~800mm，两边缘参差不齐、多处裂口；胶带跑偏、磨损、洒煤严重"
 - id: c4
   cause: 磨料、酸、化学品、热、霉、油造成损伤
   cause_key: 72-r13-c8
@@ -137,6 +145,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #8（印刷 p73–74）；对应 TABLE 1 第 72-r13 行（印刷 p72）'
     quote: Damage by abrasives, acid, chemicals, heat, mildew, oil
+  - type: case
+    case_id: "jisan-conveyor-chute-wear-2015"
+    title: "济三煤矿带式输送机技术改造实践"
+    author: "于德芳、刘锋、荀桂华"
+    year: 2015
+    venue: "《选煤技术》2015年第4期"
+    note: "跨品牌、无型号弱旁证（煤矿带式输送机，非 Martin 系列）；原文落料处两侧挡煤皮直接磨损胶带两侧，支持磨料/机械磨蚀造成边缘损伤，非酸/热/油等化学损伤；未给边缘磨损量，不套用3～5倍等数值，不计型号级覆盖。"
+    quote: "落料处两侧的挡煤皮直接磨损胶带两侧，导致胶带使用寿命缩短"
 - id: c5
   cause: 胶带拱弯
   cause_key: 72-r13-c1

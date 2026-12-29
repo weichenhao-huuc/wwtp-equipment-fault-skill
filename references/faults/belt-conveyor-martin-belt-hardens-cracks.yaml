@@ -88,6 +88,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #8（印刷 p73–74）；对应 TABLE 1 第 72-r15 行（印刷 p72）'
     quote: Damage by abrasives, acid, chemicals, heat, mildew, oil
+  - type: case
+    case_id: "changshun-tail-belt-age-hardening-2026"
+    title: "常顺煤业公司：煤炭运输“大动脉”换上“新血管”"
+    author: "武文超"
+    year: 2026
+    venue: "晋能控股集团网站（2026-11-12）"
+    note: "跨品牌、无型号弱旁证（煤矿筒仓至管状皮带输送系统，非 Martin 系列）；原文长期落煤冲击/物料摩擦/高负荷使橡胶表层逐步老化硬化并局部磨薄，支持磨料/老化造成胶带硬化损伤；未明确单一热/化学因子，属低置信；不套用145℃/45min等硫化参数，不计型号级覆盖。"
+    quote: "皮带长期承受落煤冲击、物料摩擦，持续高负荷运转，橡胶表层逐步老化硬化，局部磨损变薄"
 - id: c2
   cause: 滚筒直径过小
   cause_key: 72-r15-c23

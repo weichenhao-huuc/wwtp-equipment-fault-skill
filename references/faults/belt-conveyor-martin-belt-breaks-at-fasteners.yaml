@@ -122,6 +122,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #2（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
     quote: Belt improperly spliced or wrong fasteners
+  - type: case
+    case_id: "wanli-no1-mine-conveyor-belt-break-2011"
+    title: "万利一矿西胶运胶带机断带事故"
+    author: "安厦系统科技有限责任公司事故案例库（未标原作者）"
+    year: 2011
+    venue: "安厦系统科技有限责任公司事故案例库（页面 2016-03-26，事故 2011-02-22）"
+    note: "跨品牌、无型号弱旁证（煤矿钢丝绳芯带式输送机，非 Martin 系列）；原文接头起包后未及时发现处理、运行到机尾受力过大造成接头拉断，支持接头缺陷/接头不良导致接头处拉断；本案为硫化接头起包而非金属卡子型号错误，属低置信；不套用6832m、225m、45h等数值，不计型号级覆盖。"
+    quote: "万利一矿运转队日常维护检查不到位，皮带接头检查标准和要求不完善，导致皮带接头处起包后没有及时发现处理，使皮带在运行到机尾时由于受力过大造成接头拉断，是造成此次事故的主要原因。"
 - id: c2
   cause: 滚筒直径过小
   cause_key: 72-r9-c23

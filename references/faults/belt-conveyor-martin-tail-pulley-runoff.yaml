@@ -109,6 +109,22 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #15（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
     quote: Idlers or pulleys out-of square with centerline of conveyor
+  - type: case
+    case_id: "longgang-6-takeup-misalignment-2018"
+    title: "火电厂输煤系统带式输送机跑偏个例分析"
+    author: "未署作者"
+    year: 2018
+    venue: "期刊网技术文章（2018-12-22，原刊未标注）"
+    note: "跨品牌、无型号弱旁证（电厂可逆带式输送机，非 Martin 系列）；原文拉紧小车两侧钢丝绳受力不均、较短一侧受力大，尾部拉紧滚筒轻微偏斜，支持“滚筒与输送机中心线不垂直/不正”导致尾轮处跑偏；不套用233m、1200mm、1000t/h等数值，不计型号级覆盖。"
+    quote: "2018年8月发现拉紧小车两侧钢丝绳受力不均，较短一侧受力大，尾部滚筒轻微偏斜"
+  - type: case
+    case_id: "qinhuangdao-b2dq-bidirectional-runoff-2026"
+    title: "秦皇岛港职工巧解皮带双向跑偏难题"
+    author: "河北工会/工人日报（未署个人作者）"
+    year: 2026
+    venue: "工人日报/河北工会（2026-06-16）"
+    note: "跨品牌、无型号弱旁证（港口可逆尾车带式输送机，非 Martin 系列）；原文对首尾两端配重滚筒校正轴线与皮带运行方向夹角，支持尾端配重滚筒轴线偏斜/与中心线不正导致尾轮处跑偏；未单列尾部测量值，属低置信；不套用数值，不计型号级覆盖。"
+    quote: "测量滚筒轴线偏移量，多向牵引，钢丝绳对首尾两端配重滚筒多角度施力，校正滚筒轴线与皮带运行方向夹角，双向自动居中"
 - id: c3
   cause: 托辊卡死
   cause_key: 72-r1-c14
@@ -142,6 +158,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #21（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
     quote: Material build-up
+  - type: case
+    case_id: "suzhou-1-belt-tail-pulley-buildup-2025"
+    title: "宿州检修项目部输煤专业高效完成双系统联动检修"
+    author: "中国能源建设集团安徽电力建设第二工程有限公司（未署个人作者）"
+    year: 2025
+    venue: "中国能建安徽电建二公司官网（2025-04-30）"
+    note: "跨品牌、无型号弱旁证（电厂输煤带式输送机，非 Martin 系列）；原文#1皮带机尾部滚筒积煤严重并存在皮带跑偏风险，支持“物料粘结积料”为尾轮跑偏隐患；原文为风险排查而非已发生跑偏，属低置信；2.5吨仅作原文陈述不作阈值或清理周期，不套用数值，不计型号级覆盖。"
+    quote: "#1皮带机尾部滚筒积煤严重，堆积量达2.5吨，存在皮带跑偏风险"
 - id: c6
   cause: 应急抢修或临时处置不当
   cause_key: 72-r1-c34

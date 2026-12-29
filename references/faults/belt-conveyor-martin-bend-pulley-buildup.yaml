@@ -82,6 +82,38 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #32（印刷 p73–74）；对应 TABLE 1 第 72-r21 行（印刷 p72）'
     quote: Insufficient number of belt cleaners or lack of maintenance
+  - type: case
+    case_id: "ansteel-slag-conveyor-cleaner-2014"
+    title: "安钢1号、2号高炉水渣皮带机的改进"
+    author: "许乃燕、康永飞、刘俊刚"
+    year: 2014
+    venue: "《山西冶金》2014年第3期（总第149期）"
+    note: "跨品牌、无型号弱旁证（炼铁高炉水渣带式输送机，非 Martin 系列）；原文为机头风管/刮板清扫器位置设计安装不合理且回头料清理不及时，归入“清扫器数量不足或维护不到位”中的维护/布置不到位，非数量不足；不套用水渣腐蚀性、带宽等参数，不计型号级覆盖。"
+    quote: "高炉水渣黏性和腐蚀性较强，皮带机机头的风管清扫器和刮板清扫器的位置又设计安装得不合理"
+  - type: case
+    case_id: "shendong-meizhiyou-cleaner-2023"
+    title: "神东煤制油选煤厂清扫器优化设计与实践"
+    author: "庞建军"
+    year: 2023
+    venue: "《洁净煤技术》2023,29(S1):99-103"
+    note: "跨品牌、无型号弱旁证（选煤厂胶带机，非 Martin 系列）；原文下清带器与下溜槽间距不合理、积料清理不到位并加重改向滚筒磨损，支持清扫器布置/维护不到位导致改向滚筒积料；不套用301C、间距等数值，不计型号级覆盖。"
+    quote: "积料严重，下清带器与下溜槽间距不合理，积料清理不到位，加重改向滚筒磨损"
+  - type: case
+    case_id: "wulanmulun-702-cleaner-2026"
+    title: "神东乌兰木伦选煤厂：给胶带机装上“智能清洁卫士”"
+    author: "国家能源集团报（未署个人作者）"
+    year: 2026
+    venue: "国家能源集团报（2026-03-04）"
+    note: "跨品牌、无型号弱旁证（选煤厂矸石胶带机，非 Martin 系列）；原文原单道清扫器与高矸石物料不匹配、矸石泥积存并回流至滚筒/托辊附近，支持清扫器数量/形式不足导致积料；未给清扫器尺寸，不套用四级清扫器配置，不计型号级覆盖。"
+    quote: "原单道清扫器与高矸石物料不匹配，矸石泥积存、物料回流"
+  - type: case
+    case_id: "xilinhaote-m102-frozen-coal-buildup-2012"
+    title: "胜利东二号露天煤矿 M102 带式输送机冬季防冻粘改造"
+    author: "任月龙等"
+    year: 2012
+    venue: "《煤炭科学技术》2012年（中国煤炭学会转载）"
+    note: "跨品牌、无型号弱旁证（露天煤矿带式输送机，非 Martin 系列）；原文冬季冻粘煤使清扫器无法有效清除改向滚筒表面粘煤，支持清扫器维护/能力不足导致滚筒积料；不套用40mm、M102等数值/型号，不计型号级覆盖。"
+    quote: "物料性质变化，清扫器无法有效清除滚筒表面冻粘煤"
 - id: c2
   cause: 散料物料性质发生变化
   cause_key: 72-r21-c33
@@ -93,6 +125,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #33（印刷 p73–74）；对应 TABLE 1 第 72-r21 行（印刷 p72）'
     quote: Bulk material properties have changed
+  - type: case
+    case_id: "xilinhaote-m102-frozen-coal-buildup-2012"
+    title: "胜利东二号露天煤矿 M102 带式输送机冬季防冻粘改造"
+    author: "任月龙等"
+    year: 2012
+    venue: "《煤炭科学技术》2012年（中国煤炭学会转载）"
+    note: "跨品牌、无型号弱旁证（露天煤矿带式输送机，非 Martin 系列）；原文冬季低温使煤冻结、黏性增大并在改向滚筒表面冻结黏结，支持“散料物料性质发生变化”导致改向滚筒积料；不套用40mm、M102等数值/型号，不计型号级覆盖。"
+    quote: "冬季煤在改向滚筒表面冻结、黏结，积煤厚度可达40mm"
 - id: c3
   cause: 磨料、酸、化学品、热、霉、油造成损伤
   cause_key: 72-r21-c8
@@ -115,6 +155,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #22（印刷 p73–74）；对应 TABLE 1 第 72-r21 行（印刷 p72）'
     quote: Pulley lagging worn
+  - type: case
+    case_id: "shaoguan-3200-slag-pulley-lagging-2020"
+    title: "韶钢3200高炉水渣系统改向辊筒改造"
+    author: "周维训、邹林"
+    year: 2020
+    venue: "冶金信息装备网/《冶金信息装备》（2020-07-16）"
+    note: "跨品牌、无型号弱旁证（高炉水渣系统改向辊筒，非 Martin 系列）；原文改向辊筒橡胶包胶使用不到3个月即磨损脱落，支持改向滚筒包胶磨损（磨蚀性物料/带水工况）；原文未提皮带打滑，不挂 belt-slip，不套用φ500×1400、3个月等数值，不计型号级覆盖。"
+    quote: "原橡胶包胶使用不到3个月即磨损脱落，频繁更换"
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。
