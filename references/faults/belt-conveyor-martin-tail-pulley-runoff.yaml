@@ -1,0 +1,162 @@
+id: belt-conveyor-martin-tail-pulley-runoff
+equipment: Martin Sprocket & Gear, Inc. CEMA 散料带式输送机（按项目配置，无固定型号表；仅输送机本体）
+applies_to:
+  brand: Martin Sprocket & Gear, Inc.
+  series: CEMA 散料带式输送机（Bulk Belt Conveyor）
+  models:
+  - CEMA 散料带式输送机（按项目配置，无固定型号表）
+title: Martin 皮带输送机尾轮处胶带跑偏
+phenomenon:
+- Martin 皮带输送机尾轮处胶带跑偏
+- Martin 皮带输送机尾轮处跑偏
+- 马丁皮带输送机尾轮处胶带跑偏
+- 马丁皮带输送机尾轮处跑偏
+- Martin 散料带式输送机尾轮处胶带跑偏
+- Martin 散料带式输送机尾轮处跑偏
+- Martin 带式输送机尾轮处胶带跑偏
+- Martin 带式输送机尾轮处跑偏
+- 马丁 CEMA 皮带机尾轮处胶带跑偏
+- 马丁 CEMA 皮带机尾轮处跑偏
+- Martin Sprocket 皮带机尾轮处胶带跑偏
+- Martin Sprocket 皮带机尾轮处跑偏
+triage:
+- id: q1
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：配重过轻？（Martin Table 2 #7）'
+  why: 'Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出原因代码 7（按发生概率排序）；Table 2 #7 原文为“Counterweight too light”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：配重过轻
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：托辊或滚筒与输送机中心线不垂直/不正？（Martin Table 2 #15）'
+  why: 'Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出原因代码 15（按发生概率排序）；Table 2 #15 原文为“Idlers or pulleys out-of square with centerline of conveyor”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：托辊或滚筒与输送机中心线不垂直/不正
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：托辊卡死？（Martin Table 2 #14）'
+  why: 'Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出原因代码 14（按发生概率排序）；Table 2 #14 原文为“Frozen idlers”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：托辊卡死
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：给料不当、撒料？（Martin Table 2 #17）'
+  why: 'Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出原因代码 17（按发生概率排序）；Table 2 #17 原文为“Improper loading, spillage”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：给料不当、撒料
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：物料粘结积料？（Martin Table 2 #21）'
+  why: 'Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出原因代码 21（按发生概率排序）；Table 2 #21 原文为“Material build-up”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：物料粘结积料
+    conclude:
+    - c5
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q6
+- id: q6
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：应急抢修或临时处置不当？（Martin Table 2 #34）'
+  why: 'Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出原因代码 34（按发生概率排序）；Table 2 #34 原文为“Emergency repairs or actions”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：应急抢修或临时处置不当
+    conclude:
+    - c6
+  - key: b
+    text: 否：以上各项均未发现
+    other: Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”列出的 6 项原因（Table 2 代码 7、15、14、17、21、34）均未发现；请保持停机断电挂牌，核对项目图纸、铭牌、随机资料和胶带/托辊/滚筒/张紧/清扫器实际状态，联系厂家或专业维修检查。不要自行补造手册未列的原因、阈值或拆修步骤。
+causes:
+- id: c1
+  cause: 配重过轻
+  cause_key: 72-r1-c7
+  prior: high
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“配重过轻”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 重新计算所需配重并调整；螺杆张紧式应增加张力。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #7（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
+    quote: Counterweight too light
+- id: c2
+  cause: 托辊或滚筒与输送机中心线不垂直/不正
+  cause_key: 72-r1-c15
+  prior: high
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“托辊或滚筒与输送机中心线不垂直/不正”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 重新找正；为安全可加装限位开关。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #15（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
+    quote: Idlers or pulleys out-of square with centerline of conveyor
+- id: c3
+  cause: 托辊卡死
+  cause_key: 72-r1-c14
+  prior: medium
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“托辊卡死”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 校正或更换卡死托辊；可再润滑托辊按厂家要求润滑，改善维护，禁止过量润滑。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #14（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
+    quote: Frozen idlers
+- id: c4
+  cause: 给料不当、撒料
+  cause_key: 72-r1-c17
+  prior: medium
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“给料不当、撒料”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 给料方向应与带速一致、速度匹配并对中；用给料机、溜槽和导料槽控制料流。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #17（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
+    quote: Improper loading, spillage
+- id: c5
+  cause: 物料粘结积料
+  cause_key: 72-r1-c21
+  prior: low
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“物料粘结积料”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 清除积料，安装清扫器和 V 形犁清器，改善现场清洁。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #21（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
+    quote: Material build-up
+- id: c6
+  cause: 应急抢修或临时处置不当
+  cause_key: 72-r1-c34
+  prior: low
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“应急抢修或临时处置不当”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 把临时修补改为永久修复；加装可自动动作的附件；避免对溜槽和部件加热或锤击。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #34（印刷 p73–74）；对应 TABLE 1 第 72-r1 行（印刷 p72）'
+    quote: Emergency repairs or actions
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Martin Sprocket & Gear 官网英文 IOM（PDF 15 页、印刷 p61–75，无文档号/版本/日期）Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”及 Table 2 对应 6 项原因；按项目配置的 CEMA 散料带式输送机通用手册，无固定型号表，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流皮带线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。手册未给带宽/带速/张紧力/托辊间距/温度/振动/噪声/保护整定值，均按项目图纸、铭牌与随机资料，不套如克 PD-500 或其他厂家；LOTO 能量隔离、等待胶带完全停稳、禁止运行中伸手或清理夹点、临水/有限空间/高处防坠/吊装/动火等为项目补充安全门，手册原文另见印刷 p69 与 p75。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Martin Sprocket & Gear 官网英文 IOM（PDF 15 页、印刷 p61–75，无文档号/版本/日期）Troubleshooting Table 1 第 72-r1 行“Belt runs off at tail pulley”及 Table 2 对应 6 项原因；按项目配置的 CEMA 散料带式输送机通用手册，无固定型号表，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流皮带线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。手册未给带宽/带速/张紧力/托辊间距/温度/振动/噪声/保护整定值，均按项目图纸、铭牌与随机资料，不套如克 PD-500 或其他厂家；LOTO 能量隔离、等待胶带完全停稳、禁止运行中伸手或清理夹点、临水/有限空间/高处防坠/吊装/动火等为项目补充安全门，手册原文另见印刷 p69 与 p75。

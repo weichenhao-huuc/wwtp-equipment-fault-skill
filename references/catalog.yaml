@@ -1242,9 +1242,9 @@ categories:
         status: active
         aka: [皮带输送机, 皮带机, 输送带, 胶带输送机]
         typical_locations: [泥饼堆棚, 栅渣外运]
-        traits: [有环形皮带、滚筒和托辊, 表面输送泥饼或栅渣]
+        traits: [有环形皮带、滚筒和托辊, 表面输送泥饼、栅渣或散料, 可含张紧/清扫/导料/护罩等附件]
         excludes: [螺旋输送机]
-        note: 当前只收江苏如克环保设备有限公司（如克）官网《皮带输送机安装 使用 维护说明书》所列 PD 型皮带输送机 PD-500 单型号（belt-conveyor-ruke），仅固定式通用带式（胶带）输送机本体；移动式/挡边式/大倾角/可逆式、杜安或其他厂家 PD 系列（含 PD-400/650/800/1000）、螺旋输送机、带式压滤机滤带、刮板/链斗/斗提/辊道/振动输送机、独立电机/减速机/控制柜均未收录，不套用。
+        note: 当前收 2 个 active 系列：①江苏如克环保设备有限公司（如克）PD-500 单型号（belt-conveyor-ruke），固定式通用带式（胶带）输送机本体，厂家官网网页版 4 组 21 原因；②Martin Sprocket & Gear CEMA 散料带式输送机通用 IOM（belt-conveyor-martin），按项目配置、无固定型号表，25 现象 115 原因。两者均只收输送机本体；移动式/挡边式/大倾角/可逆式专用机、杜安或其他厂家 PD 系列（含 PD-400/650/800/1000）、轻型物流皮带线、螺旋输送机、带式压滤机滤带、刮板/链斗/斗提/辊道/振动输送机、独立电机/减速机/控制柜均未收录，不套用。
         lines:
           - id: belt-conveyor-ruke
             brand: 江苏如克环保设备有限公司（如克）
@@ -1259,6 +1259,41 @@ categories:
               - belt-conveyor-ruke-slip
               - belt-conveyor-ruke-belt-tear
               - belt-conveyor-ruke-belt-break
+
+          - id: belt-conveyor-martin
+            brand: Martin Sprocket & Gear, Inc.
+            series: CEMA 散料带式输送机（Bulk Belt Conveyor）
+            models: ["CEMA 散料带式输送机（按项目配置，无固定型号表）"]
+            status: active
+            manual: belt-conveyor-martin
+            aliases: [Martin 皮带输送机, 马丁皮带输送机, Martin 皮带机, 马丁皮带机, Martin 带式输送机, 马丁带式输送机, Martin 散料带式输送机, Martin CEMA 带式输送机, Martin CEMA 皮带机, Martin Sprocket 皮带输送机, Martin Sprocket & Gear 皮带输送机, belt-conveyor-martin]
+            note: "主源为 Martin Sprocket & Gear 官网直链英文 IOM（INSTALLATION, OPERATION AND MAINTENANCE MANUAL / BELT CONVEYOR，PDF 15 页，印刷 p61–75，无文档号/版本/发布日期；URL https://www.martinsprocket.com/docs//safety/material%20handling/7_belt%20conveyor%20%20safety%20&%20installation%20instructions/belt-conveyor-iom.pdf），按项目配置供货、无固定型号表，models 仅登记“CEMA 散料带式输送机（按项目配置，无固定型号表）”、不是厂家型号编码，具体配置按项目图纸/铭牌/随机资料，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。Troubleshooting Table 1（印刷 p72 / PDF p12）25 个现象行按 72-r1–72-r25 建 25 条条目；Table 2（印刷 p73–74 / PDF p13–14）35 个原因代码逐条展开为条目本地 cause，cause_key=72-rN-c<code>，共 115 条原因（单行 1～6 项）。quote 使用 Table 2 CAUSE 英文原文；fix/confirm 依据 SOLUTION 译文整理，不增数值或拆修步骤。手册未给带宽/带速/输送量/功率/电压/防护/绝缘/润滑脂/温度/振动/噪声/保护整定值，均按项目图纸与随机资料；安装/试车数值（支腿 ±1′-0″、悬伸 5′-0″、螺杆张紧 3″、重力张紧 1′-0″、24 h 跑合、2° 前倾等）只作安装维护提示，不作阈值。安全门引 CJJ 60-2011 3.1.5-条文说明/3.1.6；手册 p69/p75 明确 LOTO、禁止运行中检修、人体不得接触运动部件、防逆止器拆卸意外动作，条目另补临水/有限空间/高处/吊装/动火为项目补充。C 岗同品牌同型号四要素公开维修案例 0 篇、未新增或修改 references/cases/，跨品牌/无型号/未确认 Martin Sprocket 或为 Martin Engineering 的候选仅列 C3 边界；25 条条目 / 115 条原因全部零案例、25 条整条零案例，不计型号级覆盖。"
+            entries:
+              - belt-conveyor-martin-accessory-damage
+              - belt-conveyor-martin-belt-breaks-at-fasteners
+              - belt-conveyor-martin-belt-hardens-cracks
+              - belt-conveyor-martin-belt-slip
+              - belt-conveyor-martin-bend-pulley-buildup
+              - belt-conveyor-martin-bottom-cover-grooving
+              - belt-conveyor-martin-bottom-cover-wear
+              - belt-conveyor-martin-cover-checked-brittle
+              - belt-conveyor-martin-cover-swells
+              - belt-conveyor-martin-edge-wear
+              - belt-conveyor-martin-excessive-belt-wear
+              - belt-conveyor-martin-excessive-stretch
+              - belt-conveyor-martin-fabric-decay
+              - belt-conveyor-martin-fines-spillage
+              - belt-conveyor-martin-head-pulley-runoff
+              - belt-conveyor-martin-lumps-spillage
+              - belt-conveyor-martin-plugged-chutes
+              - belt-conveyor-martin-ply-separation
+              - belt-conveyor-martin-section-runoff
+              - belt-conveyor-martin-slip-on-starting
+              - belt-conveyor-martin-specific-idlers-runoff
+              - belt-conveyor-martin-tail-pulley-runoff
+              - belt-conveyor-martin-top-cover-grooving
+              - belt-conveyor-martin-vulcanized-splice-separation
+              - belt-conveyor-martin-whole-line-runoff
 
   - id: valve-gate
     name: 阀门与闸门

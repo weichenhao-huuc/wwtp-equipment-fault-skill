@@ -1,0 +1,186 @@
+id: belt-conveyor-martin-belt-breaks-at-fasteners
+equipment: Martin Sprocket & Gear, Inc. CEMA 散料带式输送机（按项目配置，无固定型号表；仅输送机本体）
+applies_to:
+  brand: Martin Sprocket & Gear, Inc.
+  series: CEMA 散料带式输送机（Bulk Belt Conveyor）
+  models:
+  - CEMA 散料带式输送机（按项目配置，无固定型号表）
+title: Martin 皮带输送机胶带在接头处或接头后方断裂、接头撕裂松脱
+phenomenon:
+- Martin 皮带输送机胶带在接头处或接头后方断裂、接头撕裂松脱
+- Martin 皮带输送机胶带在接头处或接头后方断裂
+- Martin 皮带输送机胶带在接头处
+- Martin 皮带输送机在接头处或接头后方断裂、接头撕裂松脱
+- Martin 皮带输送机胶带接头处断裂
+- Martin 皮带输送机接头撕裂松脱
+- 马丁皮带输送机胶带在接头处或接头后方断裂、接头撕裂松脱
+- 马丁皮带输送机胶带在接头处或接头后方断裂
+- 马丁皮带输送机胶带在接头处
+- 马丁皮带输送机在接头处或接头后方断裂、接头撕裂松脱
+- 马丁皮带输送机胶带接头处断裂
+- 马丁皮带输送机接头撕裂松脱
+- Martin 散料带式输送机胶带在接头处或接头后方断裂、接头撕裂松脱
+- Martin 散料带式输送机胶带在接头处或接头后方断裂
+- Martin 散料带式输送机胶带在接头处
+- Martin 散料带式输送机在接头处或接头后方断裂、接头撕裂松脱
+- Martin 散料带式输送机胶带接头处断裂
+- Martin 散料带式输送机接头撕裂松脱
+- Martin 带式输送机胶带在接头处或接头后方断裂、接头撕裂松脱
+- Martin 带式输送机胶带在接头处或接头后方断裂
+- Martin 带式输送机胶带在接头处
+- Martin 带式输送机在接头处或接头后方断裂、接头撕裂松脱
+- Martin 带式输送机胶带接头处断裂
+- Martin 带式输送机接头撕裂松脱
+- 马丁 CEMA 皮带机胶带在接头处或接头后方断裂、接头撕裂松脱
+- 马丁 CEMA 皮带机胶带在接头处或接头后方断裂
+- 马丁 CEMA 皮带机胶带在接头处
+- 马丁 CEMA 皮带机在接头处或接头后方断裂、接头撕裂松脱
+- 马丁 CEMA 皮带机胶带接头处断裂
+- 马丁 CEMA 皮带机接头撕裂松脱
+- Martin Sprocket 皮带机胶带在接头处或接头后方断裂、接头撕裂松脱
+- Martin Sprocket 皮带机胶带在接头处或接头后方断裂
+- Martin Sprocket 皮带机胶带在接头处
+- Martin Sprocket 皮带机在接头处或接头后方断裂、接头撕裂松脱
+- Martin Sprocket 皮带机胶带接头处断裂
+- Martin Sprocket 皮带机接头撕裂松脱
+triage:
+- id: q1
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：胶带接头不良或卡子型号错误？（Martin Table 2 #2）'
+  why: 'Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出原因代码 2（按发生概率排序）；Table 2 #2 原文为“Belt improperly spliced or wrong fasteners”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：胶带接头不良或卡子型号错误
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q2
+- id: q2
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：滚筒直径过小？（Martin Table 2 #23）'
+  why: 'Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出原因代码 23（按发生概率排序）；Table 2 #23 原文为“Pulleys too small”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：滚筒直径过小
+    conclude:
+    - c2
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q3
+- id: q3
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：张力过大？（Martin Table 2 #13）'
+  why: 'Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出原因代码 13（按发生概率排序）；Table 2 #13 原文为“Excessive tension”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：张力过大
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q4
+- id: q4
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：滚筒包胶磨损？（Martin Table 2 #22）'
+  why: 'Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出原因代码 22（按发生概率排序）；Table 2 #22 原文为“Pulley lagging worn”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：滚筒包胶磨损
+    conclude:
+    - c4
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q5
+- id: q5
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：胶带与滚筒之间夹料？（Martin Table 2 #20）'
+  why: 'Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出原因代码 20（按发生概率排序）；Table 2 #20 原文为“Material between belt and pulley”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：胶带与滚筒之间夹料
+    conclude:
+    - c5
+  - key: b
+    text: 否：未发现该项，继续查下一项
+    then: q6
+- id: q6
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：驱动选型带强不足（under-belted）？（Martin Table 2 #10）'
+  why: 'Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出原因代码 10（按发生概率排序）；Table 2 #10 原文为“Drive under-belted”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：驱动选型带强不足（under-belted）
+    conclude:
+    - c6
+  - key: b
+    text: 否：以上各项均未发现
+    other: Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”列出的 6 项原因（Table 2 代码 2、23、13、22、20、10）均未发现；请保持停机断电挂牌，核对项目图纸、铭牌、随机资料和胶带/托辊/滚筒/张紧/清扫器实际状态，联系厂家或专业维修检查。不要自行补造手册未列的原因、阈值或拆修步骤。
+causes:
+- id: c1
+  cause: 胶带接头不良或卡子型号错误
+  cause_key: 72-r9-c2
+  prior: high
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“胶带接头不良或卡子型号错误”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 使用正确卡子，短时运行后重新紧固；接头不当应拆除重接，并建立定期检查制度。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #2（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
+    quote: Belt improperly spliced or wrong fasteners
+- id: c2
+  cause: 滚筒直径过小
+  cause_key: 72-r9-c23
+  prior: high
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“滚筒直径过小”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 改用更大直径滚筒。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #23（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
+    quote: Pulleys too small
+- id: c3
+  cause: 张力过大
+  cause_key: 72-r9-c13
+  prior: medium
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“张力过大”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 重新核算并调整张力；在推荐范围内使用硫化接头。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #13（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
+    quote: Excessive tension
+- id: c4
+  cause: 滚筒包胶磨损
+  cause_key: 72-r9-c22
+  prior: medium
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“滚筒包胶磨损”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 更换包胶；潮湿工况用沟槽包胶；紧固松动螺栓。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #22（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
+    quote: Pulley lagging worn
+- id: c5
+  cause: 胶带与滚筒之间夹料
+  cause_key: 72-r9-c20
+  prior: low
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“胶带与滚筒之间夹料”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 正确使用导料槽，清除积料，改善维护。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #20（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
+    quote: Material between belt and pulley
+- id: c6
+  cause: 驱动选型带强不足（under-belted）
+  cause_key: 72-r9-c10
+  prior: low
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“驱动选型带强不足（under-belted）”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 重新核算最大张力并选正确胶带；输送机过长时考虑两段输送加转运点；带芯刚性不足时在换带时改选柔性合适的胶带。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #10（印刷 p73–74）；对应 TABLE 1 第 72-r9 行（印刷 p72）'
+    quote: Drive under-belted
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Martin Sprocket & Gear 官网英文 IOM（PDF 15 页、印刷 p61–75，无文档号/版本/日期）Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”及 Table 2 对应 6 项原因；按项目配置的 CEMA 散料带式输送机通用手册，无固定型号表，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流皮带线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。手册未给带宽/带速/张紧力/托辊间距/温度/振动/噪声/保护整定值，均按项目图纸、铭牌与随机资料，不套如克 PD-500 或其他厂家；LOTO 能量隔离、等待胶带完全停稳、禁止运行中伸手或清理夹点、临水/有限空间/高处防坠/吊装/动火等为项目补充安全门，手册原文另见印刷 p69 与 p75。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Martin Sprocket & Gear 官网英文 IOM（PDF 15 页、印刷 p61–75，无文档号/版本/日期）Troubleshooting Table 1 第 72-r9 行“Belt breaks at or behind fasteners or fasteners tear loose”及 Table 2 对应 6 项原因；按项目配置的 CEMA 散料带式输送机通用手册，无固定型号表，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流皮带线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。手册未给带宽/带速/张紧力/托辊间距/温度/振动/噪声/保护整定值，均按项目图纸、铭牌与随机资料，不套如克 PD-500 或其他厂家；LOTO 能量隔离、等待胶带完全停稳、禁止运行中伸手或清理夹点、临水/有限空间/高处防坠/吊装/动火等为项目补充安全门，手册原文另见印刷 p69 与 p75。

@@ -376,3 +376,5 @@
 {"id":"i376","text":"AVK S36 弹性座封楔式闸阀阀杆漏","expect":"line:valve-avk-s36-s570"}
 {"id":"i377","text":"AVK S570 闸阀操作困难","expect":"line:valve-avk-s36-s570"}
 {"id":"i378","text":"AVK 软密封闸阀法兰连接漏水","expect":"line:valve-avk-s36-s570"}
+{"id": "i379", "text": "Martin 皮带输送机胶带打滑", "expect": "line:belt-conveyor-martin"}
+{"id": "i380", "text": "马丁皮带输送机改向滚筒积料", "expect": "line:belt-conveyor-martin"}

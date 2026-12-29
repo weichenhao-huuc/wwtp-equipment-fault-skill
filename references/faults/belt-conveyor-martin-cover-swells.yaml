@@ -1,0 +1,64 @@
+id: belt-conveyor-martin-cover-swells
+equipment: Martin Sprocket & Gear, Inc. CEMA 散料带式输送机（按项目配置，无固定型号表；仅输送机本体）
+applies_to:
+  brand: Martin Sprocket & Gear, Inc.
+  series: CEMA 散料带式输送机（Bulk Belt Conveyor）
+  models:
+  - CEMA 散料带式输送机（按项目配置，无固定型号表）
+title: Martin 皮带输送机胶带覆盖胶局部鼓包或条状鼓包
+phenomenon:
+- Martin 皮带输送机胶带覆盖胶局部鼓包或条状鼓包
+- Martin 皮带输送机胶带覆盖胶局部鼓包
+- Martin 皮带输送机覆盖胶局部鼓包或条状鼓包
+- Martin 皮带输送机胶带覆盖胶鼓包
+- 马丁皮带输送机胶带覆盖胶局部鼓包或条状鼓包
+- 马丁皮带输送机胶带覆盖胶局部鼓包
+- 马丁皮带输送机覆盖胶局部鼓包或条状鼓包
+- 马丁皮带输送机胶带覆盖胶鼓包
+- Martin 散料带式输送机胶带覆盖胶局部鼓包或条状鼓包
+- Martin 散料带式输送机胶带覆盖胶局部鼓包
+- Martin 散料带式输送机覆盖胶局部鼓包或条状鼓包
+- Martin 散料带式输送机胶带覆盖胶鼓包
+- Martin 带式输送机胶带覆盖胶局部鼓包或条状鼓包
+- Martin 带式输送机胶带覆盖胶局部鼓包
+- Martin 带式输送机覆盖胶局部鼓包或条状鼓包
+- Martin 带式输送机胶带覆盖胶鼓包
+- 马丁 CEMA 皮带机胶带覆盖胶局部鼓包或条状鼓包
+- 马丁 CEMA 皮带机胶带覆盖胶局部鼓包
+- 马丁 CEMA 皮带机覆盖胶局部鼓包或条状鼓包
+- 马丁 CEMA 皮带机胶带覆盖胶鼓包
+- Martin Sprocket 皮带机胶带覆盖胶局部鼓包或条状鼓包
+- Martin Sprocket 皮带机胶带覆盖胶局部鼓包
+- Martin Sprocket 皮带机覆盖胶局部鼓包或条状鼓包
+- Martin Sprocket 皮带机胶带覆盖胶鼓包
+triage:
+- id: q1
+  ask: '停机断电挂牌并确认胶带完全停稳后，检查是否存在：磨料、酸、化学品、热、霉、油造成损伤？（Martin Table 2 #8）'
+  why: 'Troubleshooting Table 1 第 72-r14 行“Belt cover swells in spots or streaks”列出原因代码 8（按发生概率排序）；Table 2 #8 原文为“Damage by abrasives, acid, chemicals, heat, mildew, oil”。'
+  options:
+  - key: a
+    text: 是，存在/可确认：磨料、酸、化学品、热、霉、油造成损伤
+    conclude:
+    - c1
+  - key: b
+    text: 否：以上各项均未发现
+    other: Troubleshooting Table 1 第 72-r14 行“Belt cover swells in spots or streaks”列出的 1 项原因（Table 2 代码 8）均未发现；请保持停机断电挂牌，核对项目图纸、铭牌、随机资料和胶带/托辊/滚筒/张紧/清扫器实际状态，联系厂家或专业维修检查。不要自行补造手册未列的原因、阈值或拆修步骤。
+causes:
+- id: c1
+  cause: 磨料、酸、化学品、热、霉、油造成损伤
+  cause_key: 72-r14-c8
+  prior: high
+  confirm: 停机断电挂牌并确认胶带完全停稳后，按项目图纸/随机资料检查现场是否可观察到“磨料、酸、化学品、热、霉、油造成损伤”对应的状态；具体限值、工具和拆检程度按随机资料与厂家确认，不套其他型号。
+  fix: 按工况选用胶带；磨料进入切口或层间时用冷补或永久补片局部修补，封闭金属卡子或改用硫化阶梯接头，围护胶带线防雨雪日晒，禁止过量润滑。 由培训合格人员按随机资料执行；需要拆修、动火、吊装、临水或进入受限空间时，先落实项目作业许可和安全措施，不运行中处理。
+  sources:
+  - type: manual
+    doc: belt-conveyor-martin
+    section: 'TROUBLESHOOTING TABLE 2 #8（印刷 p73–74）；对应 TABLE 1 第 72-r14 行（印刷 p72）'
+    quote: Damage by abrasives, acid, chemicals, heat, mildew, oil
+safety:
+- clause: 3.1.5-条文说明
+  quote: 应停机进行检修，不得强行开机。
+  note: 本条目只覆盖 Martin Sprocket & Gear 官网英文 IOM（PDF 15 页、印刷 p61–75，无文档号/版本/日期）Troubleshooting Table 1 第 72-r14 行“Belt cover swells in spots or streaks”及 Table 2 对应 1 项原因；按项目配置的 CEMA 散料带式输送机通用手册，无固定型号表，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流皮带线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。手册未给带宽/带速/张紧力/托辊间距/温度/振动/噪声/保护整定值，均按项目图纸、铭牌与随机资料，不套如克 PD-500 或其他厂家；LOTO 能量隔离、等待胶带完全停稳、禁止运行中伸手或清理夹点、临水/有限空间/高处防坠/吊装/动火等为项目补充安全门，手册原文另见印刷 p69 与 p75。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本条目只覆盖 Martin Sprocket & Gear 官网英文 IOM（PDF 15 页、印刷 p61–75，无文档号/版本/日期）Troubleshooting Table 1 第 72-r14 行“Belt cover swells in spots or streaks”及 Table 2 对应 1 项原因；按项目配置的 CEMA 散料带式输送机通用手册，无固定型号表，不并入如克 PD-500/杜安/其他厂家 PD、轻型物流皮带线、滤带、螺旋/刮板/斗提/辊道输送机或独立控制柜。手册未给带宽/带速/张紧力/托辊间距/温度/振动/噪声/保护整定值，均按项目图纸、铭牌与随机资料，不套如克 PD-500 或其他厂家；LOTO 能量隔离、等待胶带完全停稳、禁止运行中伸手或清理夹点、临水/有限空间/高处防坠/吊装/动火等为项目补充安全门，手册原文另见印刷 p69 与 p75。

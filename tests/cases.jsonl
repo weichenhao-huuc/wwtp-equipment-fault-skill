@@ -756,3 +756,28 @@
 {"id":"c756","kind":"diagnose","text":"AVK S570 法兰连接漏水","expect":"valve-avk-s36-s570-pipe-connection-leak"}
 {"id":"c757","kind":"diagnose","text":"AVK S570 插口漏水","expect":"valve-avk-s36-s570-socket-spigot-leak"}
 {"id":"c758","kind":"diagnose","text":"AVK S570 闸阀操作困难","expect":"valve-avk-s36-s570-hard-to-operate"}
+{"id": "c759", "kind": "diagnose", "text": "Martin 皮带输送机与胶带接触的附件损坏", "expect": "belt-conveyor-martin-accessory-damage"}
+{"id": "c760", "kind": "diagnose", "text": "Martin 皮带输送机胶带在接头处或接头后方断裂、接头撕裂松脱", "expect": "belt-conveyor-martin-belt-breaks-at-fasteners"}
+{"id": "c761", "kind": "diagnose", "text": "Martin 皮带输送机胶带硬化或开裂", "expect": "belt-conveyor-martin-belt-hardens-cracks"}
+{"id": "c762", "kind": "diagnose", "text": "Martin 皮带输送机胶带打滑", "expect": "belt-conveyor-martin-belt-slip"}
+{"id": "c763", "kind": "diagnose", "text": "Martin 皮带输送机改向滚筒和回程托辊粘结积料", "expect": "belt-conveyor-martin-bend-pulley-buildup"}
+{"id": "c764", "kind": "diagnose", "text": "Martin 皮带输送机胶带下面胶纵向沟槽或开裂", "expect": "belt-conveyor-martin-bottom-cover-grooving"}
+{"id": "c765", "kind": "diagnose", "text": "Martin 皮带输送机胶带下覆盖胶过度磨损", "expect": "belt-conveyor-martin-bottom-cover-wear"}
+{"id": "c766", "kind": "diagnose", "text": "Martin 皮带输送机胶带覆盖胶龟裂或变脆", "expect": "belt-conveyor-martin-cover-checked-brittle"}
+{"id": "c767", "kind": "diagnose", "text": "Martin 皮带输送机胶带覆盖胶局部鼓包或条状鼓包", "expect": "belt-conveyor-martin-cover-swells"}
+{"id": "c768", "kind": "diagnose", "text": "Martin 皮带输送机胶带边缘过度磨损、边缘破损", "expect": "belt-conveyor-martin-edge-wear"}
+{"id": "c769", "kind": "diagnose", "text": "Martin 皮带输送机胶带过度磨损（含撕裂、割伤、破裂、撕破）", "expect": "belt-conveyor-martin-excessive-belt-wear"}
+{"id": "c770", "kind": "diagnose", "text": "Martin 皮带输送机胶带过度伸长", "expect": "belt-conveyor-martin-excessive-stretch"}
+{"id": "c771", "kind": "diagnose", "text": "Martin 皮带输送机胶带布层老化、带芯开裂破裂割伤（胶带软斑）", "expect": "belt-conveyor-martin-fabric-decay"}
+{"id": "c772", "kind": "diagnose", "text": "Martin 皮带输送机受料区细粉和小颗粒撒料", "expect": "belt-conveyor-martin-fines-spillage"}
+{"id": "c773", "kind": "diagnose", "text": "Martin 皮带输送机头轮处胶带跑偏", "expect": "belt-conveyor-martin-head-pulley-runoff"}
+{"id": "c774", "kind": "diagnose", "text": "Martin 皮带输送机沿输送机撒落大颗粒和块料", "expect": "belt-conveyor-martin-lumps-spillage"}
+{"id": "c775", "kind": "diagnose", "text": "Martin 皮带输送机溜槽堵塞", "expect": "belt-conveyor-martin-plugged-chutes"}
+{"id": "c776", "kind": "diagnose", "text": "Martin 皮带输送机胶带层间分离", "expect": "belt-conveyor-martin-ply-separation"}
+{"id": "c777", "kind": "diagnose", "text": "Martin 皮带输送机某一段胶带全线各点跑偏", "expect": "belt-conveyor-martin-section-runoff"}
+{"id": "c778", "kind": "diagnose", "text": "Martin 皮带输送机启动时胶带打滑", "expect": "belt-conveyor-martin-slip-on-starting"}
+{"id": "c779", "kind": "diagnose", "text": "Martin 皮带输送机特定托辊处整段胶带偏向一侧", "expect": "belt-conveyor-martin-specific-idlers-runoff"}
+{"id": "c780", "kind": "diagnose", "text": "Martin 皮带输送机尾轮处胶带跑偏", "expect": "belt-conveyor-martin-tail-pulley-runoff"}
+{"id": "c781", "kind": "diagnose", "text": "Martin 皮带输送机胶带上面胶纵向沟槽或开裂", "expect": "belt-conveyor-martin-top-cover-grooving"}
+{"id": "c782", "kind": "diagnose", "text": "Martin 皮带输送机硫化接头开胶分离", "expect": "belt-conveyor-martin-vulcanized-splice-separation"}
+{"id": "c783", "kind": "diagnose", "text": "Martin 皮带输送机全线各点胶带跑偏", "expect": "belt-conveyor-martin-whole-line-runoff"}

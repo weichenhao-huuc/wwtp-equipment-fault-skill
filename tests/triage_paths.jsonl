@@ -2703,3 +2703,143 @@
 {"id":"t2703","fault":"valve-avk-s36-s570-hard-to-operate","answers":{"q1":"yes"},"expect":"conclude:c2"}
 {"id":"t2704","fault":"valve-avk-s36-s570-hard-to-operate","answers":{"q1":"no","q2":"yes"},"expect":"conclude:c1"}
 {"id":"t2705","fault":"valve-avk-s36-s570-hard-to-operate","answers":{"q1":"no","q2":"no"},"expect":"other"}
+{"id": "t2706", "fault": "belt-conveyor-martin-accessory-damage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2707", "fault": "belt-conveyor-martin-accessory-damage", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2708", "fault": "belt-conveyor-martin-accessory-damage", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2709", "fault": "belt-conveyor-martin-accessory-damage", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2710", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2711", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2712", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2713", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2714", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2715", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2716", "fault": "belt-conveyor-martin-belt-breaks-at-fasteners", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2717", "fault": "belt-conveyor-martin-belt-hardens-cracks", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2718", "fault": "belt-conveyor-martin-belt-hardens-cracks", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2719", "fault": "belt-conveyor-martin-belt-hardens-cracks", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2720", "fault": "belt-conveyor-martin-belt-hardens-cracks", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2721", "fault": "belt-conveyor-martin-belt-hardens-cracks", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2722", "fault": "belt-conveyor-martin-belt-slip", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2723", "fault": "belt-conveyor-martin-belt-slip", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2724", "fault": "belt-conveyor-martin-belt-slip", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2725", "fault": "belt-conveyor-martin-belt-slip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2726", "fault": "belt-conveyor-martin-belt-slip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2727", "fault": "belt-conveyor-martin-belt-slip", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2728", "fault": "belt-conveyor-martin-bend-pulley-buildup", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2729", "fault": "belt-conveyor-martin-bend-pulley-buildup", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2730", "fault": "belt-conveyor-martin-bend-pulley-buildup", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2731", "fault": "belt-conveyor-martin-bend-pulley-buildup", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2732", "fault": "belt-conveyor-martin-bend-pulley-buildup", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2733", "fault": "belt-conveyor-martin-bottom-cover-grooving", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2734", "fault": "belt-conveyor-martin-bottom-cover-grooving", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2735", "fault": "belt-conveyor-martin-bottom-cover-grooving", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2736", "fault": "belt-conveyor-martin-bottom-cover-grooving", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2737", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2738", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2739", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2740", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2741", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2742", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2743", "fault": "belt-conveyor-martin-bottom-cover-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2744", "fault": "belt-conveyor-martin-cover-checked-brittle", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2745", "fault": "belt-conveyor-martin-cover-checked-brittle", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2746", "fault": "belt-conveyor-martin-cover-checked-brittle", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2747", "fault": "belt-conveyor-martin-cover-swells", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2748", "fault": "belt-conveyor-martin-cover-swells", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2749", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2750", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2751", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2752", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2753", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2754", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2755", "fault": "belt-conveyor-martin-edge-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2756", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2757", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2758", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2759", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2760", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2761", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2762", "fault": "belt-conveyor-martin-excessive-belt-wear", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2763", "fault": "belt-conveyor-martin-excessive-stretch", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2764", "fault": "belt-conveyor-martin-excessive-stretch", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2765", "fault": "belt-conveyor-martin-excessive-stretch", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2766", "fault": "belt-conveyor-martin-excessive-stretch", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2767", "fault": "belt-conveyor-martin-excessive-stretch", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2768", "fault": "belt-conveyor-martin-excessive-stretch", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2769", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2770", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2771", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2772", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2773", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2774", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2775", "fault": "belt-conveyor-martin-fabric-decay", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2776", "fault": "belt-conveyor-martin-fines-spillage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2777", "fault": "belt-conveyor-martin-fines-spillage", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2778", "fault": "belt-conveyor-martin-fines-spillage", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2779", "fault": "belt-conveyor-martin-fines-spillage", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2780", "fault": "belt-conveyor-martin-fines-spillage", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2781", "fault": "belt-conveyor-martin-fines-spillage", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2782", "fault": "belt-conveyor-martin-head-pulley-runoff", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2783", "fault": "belt-conveyor-martin-head-pulley-runoff", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2784", "fault": "belt-conveyor-martin-head-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2785", "fault": "belt-conveyor-martin-head-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2786", "fault": "belt-conveyor-martin-head-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2787", "fault": "belt-conveyor-martin-head-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2788", "fault": "belt-conveyor-martin-lumps-spillage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2789", "fault": "belt-conveyor-martin-lumps-spillage", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2790", "fault": "belt-conveyor-martin-lumps-spillage", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2791", "fault": "belt-conveyor-martin-lumps-spillage", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2792", "fault": "belt-conveyor-martin-lumps-spillage", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2793", "fault": "belt-conveyor-martin-lumps-spillage", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2794", "fault": "belt-conveyor-martin-plugged-chutes", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2795", "fault": "belt-conveyor-martin-plugged-chutes", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2796", "fault": "belt-conveyor-martin-plugged-chutes", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2797", "fault": "belt-conveyor-martin-plugged-chutes", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2798", "fault": "belt-conveyor-martin-plugged-chutes", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2799", "fault": "belt-conveyor-martin-ply-separation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2800", "fault": "belt-conveyor-martin-ply-separation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2801", "fault": "belt-conveyor-martin-ply-separation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2802", "fault": "belt-conveyor-martin-ply-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2803", "fault": "belt-conveyor-martin-ply-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2804", "fault": "belt-conveyor-martin-ply-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2805", "fault": "belt-conveyor-martin-section-runoff", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2806", "fault": "belt-conveyor-martin-section-runoff", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2807", "fault": "belt-conveyor-martin-section-runoff", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2808", "fault": "belt-conveyor-martin-section-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2809", "fault": "belt-conveyor-martin-section-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2810", "fault": "belt-conveyor-martin-slip-on-starting", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2811", "fault": "belt-conveyor-martin-slip-on-starting", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2812", "fault": "belt-conveyor-martin-slip-on-starting", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2813", "fault": "belt-conveyor-martin-slip-on-starting", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2814", "fault": "belt-conveyor-martin-slip-on-starting", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2815", "fault": "belt-conveyor-martin-specific-idlers-runoff", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2816", "fault": "belt-conveyor-martin-specific-idlers-runoff", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2817", "fault": "belt-conveyor-martin-specific-idlers-runoff", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2818", "fault": "belt-conveyor-martin-specific-idlers-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2819", "fault": "belt-conveyor-martin-specific-idlers-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2820", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2821", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2822", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2823", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2824", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2825", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2826", "fault": "belt-conveyor-martin-tail-pulley-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2827", "fault": "belt-conveyor-martin-top-cover-grooving", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2828", "fault": "belt-conveyor-martin-top-cover-grooving", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2829", "fault": "belt-conveyor-martin-top-cover-grooving", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2830", "fault": "belt-conveyor-martin-top-cover-grooving", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2831", "fault": "belt-conveyor-martin-top-cover-grooving", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2832", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2833", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2834", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2835", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2836", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2837", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2838", "fault": "belt-conveyor-martin-vulcanized-splice-separation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2839", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2840", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2841", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2842", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2843", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2844", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2845", "fault": "belt-conveyor-martin-whole-line-runoff", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
