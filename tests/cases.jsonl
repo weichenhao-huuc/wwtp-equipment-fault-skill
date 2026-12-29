@@ -741,3 +741,7 @@
 {"id":"c741","kind":"diagnose","text":"LS 型螺旋输送机减速器声音不正常","expect":"screw-conveyor-ls-ramsey-gearbox-noise"}
 {"id":"c742","kind":"diagnose","text":"泰默 LS 螺旋输送机减速器油温过高","expect":"screw-conveyor-ls-ramsey-gearbox-overheat"}
 {"id":"c743","kind":"diagnose","text":"LS 有轴螺旋输送机轴组温度过高","expect":"screw-conveyor-ls-ramsey-shaft-temp-high"}
+{"id":"c744","kind":"diagnose","text":"KSB Amaprop 潜水搅拌机不出流","expect":"mixer-ksb-amaprop-no-flow"}
+{"id":"c745","kind":"diagnose","text":"Amaprop 潜水搅拌器推流不足","expect":"mixer-ksb-amaprop-insufficient-flow"}
+{"id":"c746","kind":"diagnose","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"mixer-ksb-amaprop-overcurrent"}
+{"id":"c747","kind":"diagnose","text":"KSB Amaprop 潜水搅拌机振动大","expect":"mixer-ksb-amaprop-vibration-noise"}

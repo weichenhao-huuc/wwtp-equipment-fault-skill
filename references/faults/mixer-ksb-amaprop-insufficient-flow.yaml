@@ -1,0 +1,144 @@
+id: mixer-ksb-amaprop-insufficient-flow
+equipment: 潜水搅拌器（潜水推流/搅拌设备）
+applies_to:
+  brand: KSB（凯士比）
+  series: Amaprop 潜水搅拌机
+  models:
+  - KSB Amaprop 潜水搅拌机（2021 IOM Mat. No. 01070280 表 5 设计代号覆盖 ØD 1000/1200/1400/1600/1800/1801/2000/2200/2500 mm；电机规格 11/15/22（Amaprop 1000）、1/2/3/4/5/7（Amaprop 1200–2500）；4 极；叶轮 V 复合材料；UP 非防爆 / YP 防爆 II2G Ex db h IIB T4 Gb；壳体 G 灰铸铁；效率等级空白或 IE3；具体功率、电压、频率、转速、电流、重量按铭牌；不含 2024 年新一代 IE5 等 2021 手册未列规格、Amamix、Amaline、AmaRoc、AmaPorter、恒丰泰及 Sulzer ABS RW 等其他厂家潜水搅拌器/推流器）
+title: KSB Amaprop 潜水搅拌机流量不足（安装不利、叶轮损坏、转向错误、星三角仅星形运行、液位过低）
+phenomenon:
+- KSB Amaprop 潜水搅拌机流量不足
+- Amaprop 潜水搅拌器推流不足
+- 凯士比 Amaprop 潜水搅拌机出流小
+- Amaprop 推流器水流不够
+- KSB Amaprop 2500 搅拌器推流不足
+triage:
+- id: q1
+  ask: 按 8-r1 核对：安装位置是否不利，进出流区域是否有障碍物（未按流向/墙距/池内布置要求安装或流道受阻）？
+  why: 手册第 8 章 Table 16 的 8-r1 原表在 B“Insufficient flow”现象列勾选，逐项排查；本条只核对 8-r1 这一条原因
+  options:
+  - key: a
+    text: 安装位置不利或进出流区域有障碍物
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r3 核对：叶轮是否损坏（外观检查或拆检发现叶片破损、变形等）？
+  why: 手册第 8 章 Table 16 的 8-r3 原表在 B“Insufficient flow”现象列勾选，逐项排查；本条只核对 8-r3 这一条原因
+  options:
+  - key: a
+    text: 叶轮损坏
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r4 核对：转向是否错误（从电机端看叶轮是否与壳体转向箭头不一致，未顺时针旋转）？
+  why: 手册第 8 章 Table 16 的 8-r4 原表在 B“Insufficient flow”现象列勾选，逐项排查；本条只核对 8-r4 这一条原因
+  options:
+  - key: a
+    text: 转向错误（与壳体箭头不一致）
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r9 核对：是否采用星三角启动配置且电机仅在星形接法下运行（检查星三角接触器/切换是否正常）？
+  why: 手册第 8 章 Table 16 的 8-r9 原表在 B“Insufficient flow”现象列勾选，逐项排查；本条只核对 8-r9 这一条原因
+  options:
+  - key: a
+    text: 星三角配置下电机仅星形运行
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r10 核对：池内液位是否过低（按具体型号/现场液位计与数据表确认，不得把手册算例 3.18 m 当作全系列阈值）？
+  why: 手册第 8 章 Table 16 的 8-r10 原表在 B“Insufficient flow”现象列勾选，逐项排查；本条只核对 8-r10 这一条原因
+  options:
+  - key: a
+    text: 池内液位过低
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    other: 原表 B“流量不足”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章 Table 16 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+  - key: c
+    text: 看不出来
+    other: 原表 B“流量不足”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章 Table 16 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+causes:
+- id: c1
+  cause: 潜水搅拌机安装位置不利
+  prior: high
+  confirm: 检查安装位置、进出流区域及流道，确认安装位置不利或进出流区域存在障碍物，导致推流不足
+  fix: 检查安装——检查流动区域并清除障碍物。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amaprop
+    section: 8-r1
+    quote: Unfavourable installation of submersible mixer
+- id: c2
+  cause: 叶轮损坏
+  prior: high
+  confirm: 外观检查或拆检发现叶轮叶片破损、变形等损坏，推流能力下降
+  fix: 更换叶轮。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amaprop
+    section: 8-r3
+    quote: Propeller damaged
+- id: c3
+  cause: 转向错误
+  prior: high
+  confirm: 核对壳体转向箭头，确认叶轮转向与箭头不一致（未顺时针旋转），导致流量不足；转向检查须在液外短时进行（最长 1 分钟），严禁检查时下放入液体
+  fix: 若转向错误，检查潜水搅拌机的电气连接，必要时检查控制系统。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amaprop
+    section: 8-r4
+    quote: Wrong direction of rotation
+  - type: manual
+    doc: mixer-ksb-amaprop
+    section: 5.5
+    quote: Propeller rotation must be clockwise (see rotation arrow on housing).
+- id: c4
+  cause: 星三角配置下电机仅以星形运行
+  prior: high
+  confirm: 核对星三角启动配置及接触器切换，确认电机仅星形接法运行、未切换至运行接法，导致流量不足/电流异常
+  fix: 检查星三角接触器。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amaprop
+    section: 8-r9
+    quote: "In case of star-delta configuration: motor running in star configuration only"
+- id: c5
+  cause: 池内液位过低
+  prior: high
+  confirm: 核对现场液位计与具体型号/数据表要求，确认池内液位低于潜水搅拌机要求（不得把手册算例 3.18 m 当全系列阈值），导致流量不足
+  fix: 检查液位控制设备。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amaprop
+    section: 8-r10
+    quote: Liquid level in the tank is too low.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；按手册 §5.1 严禁在池内有人时启动潜水搅拌器，入池前必须断开或电气禁用搅拌器，严禁将手、身体部位或异物伸入叶轮或进水区；按 §6.3.1 作业前断开电气连接并防止误启动；按 §6.1.2 严禁在液面外运行、必须保持最低液位要求、叶轮完全停转前不得重新启动、严禁反转启动；按 §5.5 检查转向仅允许液外短时运行（最长 1 分钟）且不得在检查时下放入液体；按 §7.1 防爆型维护只能在非爆炸性环境进行，使用吊耳/吊环起吊，严禁用电缆悬吊，防爆型改装须先咨询厂家；按 §7.2.1.2 接地电阻小于 1 Ω，接地导体损坏时严禁合闸；不得在无温度监控装置的情况下运行。手册最低液位表 7 与同页算例不一致（算例 3.18 m 不得当全系列阈值），应按具体型号/数据表核对；手册未给 LOTO、有限空间、临水/高处防坠、吊装专项、动火、气体检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与沼气/气体检测；出现异常声响/振动、大量泄漏、电机严重故障立即停机。

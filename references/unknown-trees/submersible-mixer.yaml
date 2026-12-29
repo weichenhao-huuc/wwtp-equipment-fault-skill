@@ -2,7 +2,7 @@ schema_version: 1
 id: submersible-mixer
 name: 潜水搅拌器（推流器）
 category: dosing-mixing
-catalog_status: planned
+catalog_status: active
 safety:
   - 潜水设备带电，检查叶轮/提拉必须先断电挂牌，拉开现场隔离开关；严禁带电吊起或触碰叶轮。
   - 吊装、提升导轨/浮筒作业使用合格吊具和人员配合，池边注意防滑防坠落，有限空间按现场要求执行。

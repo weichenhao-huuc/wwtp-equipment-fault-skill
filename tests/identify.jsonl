@@ -336,7 +336,7 @@
 {"id": "i336", "text": "KSB Amamix 200", "expect": "line:mixer-ksb-amamix"}
 {"id": "i337", "text": "Amamix 600", "expect": "line:mixer-ksb-amamix"}
 {"id": "i338", "text": "Amamix direct 潜水搅拌器", "expect": "type:submersible-mixer"}
-{"id": "i339", "text": "Amaprop 推流器", "expect": "type:submersible-mixer"}
+{"id": "i339", "text": "Amaprop 推流器", "expect": "line:mixer-ksb-amaprop"}
 {"id": "i340", "text": "同臣 TECH 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
 {"id": "i341", "text": "上海同臣环保 TECHASE 叠螺机", "expect": "line:screw-press-techase-tech"}
 {"id": "i342", "text": "TECH-101 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
@@ -369,3 +369,5 @@
 {"id":"i369","text":"济南福的卧螺离心机振动大","expect":"line:decanter-fudi"}
 {"id":"i370","text":"泰默 LS 型螺旋输送机减速器漏油","expect":"line:screw-conveyor-ls-ramsey"}
 {"id":"i371","text":"拉姆齐 LS 有轴螺旋输送机电机发热","expect":"line:screw-conveyor-ls-ramsey"}
+{"id":"i372","text":"KSB Amaprop 潜水搅拌机不出流","expect":"line:mixer-ksb-amaprop"}
+{"id":"i373","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"line:mixer-ksb-amaprop"}

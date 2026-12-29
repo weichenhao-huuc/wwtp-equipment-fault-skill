@@ -2,7 +2,7 @@ schema_version: 1
 id: mixer
 name: 立式/桨式搅拌机
 category: dosing-mixing
-catalog_status: planned
+catalog_status: active
 safety:
   - 搅拌轴和桨叶旋转时有卷入/打击风险，检查、清理或紧固桨叶必须停机断电挂牌；严禁在运行中伸手或工具入罐。
   - 上罐/平台作业注意护栏、防滑、防坠落；接触药液或污泥按现场防护要求执行。

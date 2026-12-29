@@ -1103,7 +1103,7 @@ categories:
         typical_locations: [调节池, 厌氧池, 缺氧池]
         traits: [整机浸没在水中, 有导杆/吊链固定, 叶轮是桨叶式, 推动池内水流]
         excludes: [潜水排污泵（出口接管道）]
-        note: 当前收录 2 个 active 系列：Sulzer（苏尔寿）ABS RW 400 / RW 650 [NG] 潜水搅拌器（abs-rw400-650-ng）与 KSB（凯士比）Amamix 潜水搅拌器（mixer-ksb-amamix）；其他品牌潜水搅拌器/推流器及 Sulzer XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW、RCP 400/500 回流泵、SB-KA 推流器、KSB Amamix direct、Amaprop、Amaprop 1000、Amarex 未收录，不要套用。
+        note: 当前收录 3 个 active 系列：Sulzer（苏尔寿）ABS RW 400 / RW 650 [NG] 潜水搅拌器（abs-rw400-650-ng）、KSB（凯士比）Amamix 潜水搅拌器（mixer-ksb-amamix）与 KSB Amaprop 潜水搅拌机（mixer-ksb-amaprop）；其他品牌潜水搅拌器/推流器及 Sulzer XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW、RCP 400/500 回流泵、SB-KA 推流器、KSB Amamix direct、Amaprop 2024 新一代、Amarex 未收录，不要套用。
         lines:
           - id: abs-rw400-650-ng
             brand: Sulzer（苏尔寿）ABS
@@ -1128,6 +1128,19 @@ categories:
               - mixer-ksb-amamix-insufficient-flow
               - mixer-ksb-amamix-overcurrent
               - mixer-ksb-amamix-vibration-noise
+          - id: mixer-ksb-amaprop
+            brand: KSB（凯士比）
+            series: Amaprop 潜水搅拌机
+            models: ["KSB Amaprop 潜水搅拌机（2021 IOM Mat. No. 01070280 表 5 设计代号覆盖 ØD 1000/1200/1400/1600/1800/1801/2000/2200/2500 mm；电机规格 11/15/22（Amaprop 1000）、1/2/3/4/5/7（Amaprop 1200–2500）；4 极；叶轮 V 复合材料；UP 非防爆 / YP 防爆 II2G Ex db h IIB T4 Gb；壳体 G 灰铸铁；效率等级空白或 IE3；具体功率、电压、频率、转速、电流、重量按铭牌；不含 2024 年新一代 IE5 等 2021 手册未列规格、Amamix、Amaline、AmaRoc、AmaPorter、恒丰泰及 Sulzer ABS RW 等其他厂家潜水搅拌器/推流器）"]
+            status: active
+            manual: mixer-ksb-amaprop
+            aliases: [KSB Amaprop, 凯士比 Amaprop, KSB Amaprop 潜水搅拌机, KSB Amaprop 潜水搅拌器, KSB Amaprop 推流器, Amaprop 潜水搅拌机, Amaprop 潜水搅拌器, Amaprop 推流器, Amaprop, mixer-ksb-amaprop]
+            note: "主审裁定：按设备实际归入 submersible-mixer（潜水搅拌器/推流器）第三 active 系列，不放入 mixer（立式/桨式搅拌机）；line id 沿用任务单与既有 KSB 潜水搅拌机命名惯例 mixer-ksb-amaprop，手册文件名保持 references/manuals/mixer-ksb-amaprop.md。主源为 KSB SE & Co. KGaA 英文《Submersible Mixer Amaprop — Installation/Operating Manual》Mat. No. 01070280（版权 © KSB SE & Co. KGaA, Frankenthal 08/03/2021，页脚 1592.89/14-EN，66 页，第 8 章 Table 16 第 51 页）；主审接受土耳其经销商 Bluetec 站点托管的 KSB 原版完整手册 PDF，来源性质如实标注为非 ksb.com 官网直链；2013 Ver. Goodnal STP vendor manual（60 页，ManualsLib 镜像）仅做版本差异核对，不作 quote。只按 2021 手册表 5 设计代号覆盖 ØD 1000/1200/1400/1600/1800/1801/2000/2200/2500 mm、电机规格 11/15/22（Amaprop 1000）与 1/2/3/4/5/7（Amaprop 1200–2500）、4 极、V 复合材料叶轮、UP 非防爆/YP 防爆 II2G Ex db h IIB T4 Gb、G 灰铸铁壳体、空白或 IE3；不并入 2024 新一代 IE5 等 2021 手册未列规格、Amamix、Amaline、AmaRoc、AmaPorter、恒丰泰 mixer-hengfengtai、Sulzer ABS RW 及其他厂家潜水搅拌器/推流器；具体功率/电压/频率/转速/电流/重量按铭牌。第 8 章 Table 16 为 A/B/C/D 四现象列 × 13 条原因行 8-r1–8-r13（A 不出流 5、B 流量不足 5、C 电流/功率输入过大 4、D 运行振动噪声 5，共 19 条现象-原因记录），建 4 条条目、19 条原因记录、13 条原因行全覆盖，无数字故障代码。r4/r9 多列勾选只各算一行原因；r2 同一行并列“叶轮被固体覆盖；介质密度过高”不拆行；r8 只写 Defective rolling element bearing，未限定电机或齿轮箱轴承，不写成单一部位；r11/r12/r13 原因分别是绕组温度、电机泄漏、机械密封泄漏监控动作，处置相同但不合并。表 7 最低液位公式与同页 3.18 m 算例不一致，3.18 m 不作全系列阈值；普通型 ±10%/防爆型 ±5% 与 8,000/16,000 h 等只作运行/维护限值，不写死为故障跳闸阈值；无齿轮磨损/断齿/堵转、机械密封损坏直接条目、故障代码，不补造。主审接受 C 岗同品牌同型号四要素公开 L2 案例 0 篇、未新增案例、未挂载任何弱旁证；19 条原因记录/13 条原因行全部零案例、4 条条目全部整条零案例，采购/中标公告与匿名维修规程仅列 C3 边界。手册缺 LOTO、有限空间许可、临水/高处防坠、吊装专项、动火许可、气体检测，4 条条目均已按项目补充安全门。"
+            entries:
+              - mixer-ksb-amaprop-no-flow
+              - mixer-ksb-amaprop-insufficient-flow
+              - mixer-ksb-amaprop-overcurrent
+              - mixer-ksb-amaprop-vibration-noise
       - id: mixer
         name: 搅拌机（立式/桨式）
         status: active
