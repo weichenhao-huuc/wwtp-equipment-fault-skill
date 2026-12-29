@@ -128,6 +128,30 @@ causes:
     doc: mixer-ksb-amaprop
     section: 8-r8
     quote: Defective rolling element bearing
+  - type: case
+    case_id: shaoxing-wwtp-imported-mixer-stator-overtemp-2012
+    title: 绍兴污水处理厂进口潜水搅拌器应用与维修
+    author: 蔡芝斌、姚斌、邹华
+    year: 2012
+    venue: 《给水排水》2012年第38卷第2期，93–95页
+    note: 进口潜水搅拌器（未写品牌/型号），跨品牌低置信弱旁证：轴承运行时间长后磨损→运行振动加大、电机线圈温度上升；原文未限定滚动轴承或电机/齿轮箱部位；不套 1–2 年、500/2500 mm 等数值，不计型号级覆盖。
+    quote: 轴承运行时间长后磨损，导致潜水搅拌器运行时的振动加大
+  - type: case
+    case_id: jiangmen-wenchangsha-mixer-seal-bearing-2004
+    title: 潜水搅拌器的技术改造
+    author: 霍大为
+    year: 2004
+    venue: 《沈阳大学学报》2004年第2期，57–58页，DOI 10.3969/j.issn.1008-9225.2004.02.020（维普题录/摘要+检索片段，未见原刊全文）
+    note: 高校学报论文检索片段（未获原刊全文；无品牌/型号），跨品牌低置信弱旁证：杂物随轴旋转增加轴承负荷、加速磨损、前轴承磨损严重/轴颈磨损；原文未限定滚动轴承或部位、未写振动实测；不套数值，不计型号级覆盖。
+    quote: 垃圾随轴一起旋转，产生离心力，增加轴承负荷，加速其磨损，尤其是前轴承磨损严重，出现轴颈磨损.
+  - type: case
+    case_id: sulzer-crispijana-rw6533-bearing-burnout-2019
+    title: Sulzer mixers designed to tackle digested sludge
+    author: Sulzer Ltd（官方案例，未署个人作者）
+    year: 2019
+    venue: Sulzer 官网 Case Study 12/2019（官方 PDF A10289 en 12.2019）
+    note: Sulzer 官方客户案例（ABS RW 6533 A100/12，跨品牌跨型号）：高浓度污泥工况出现 frequent bearing failures；原文未写 rolling element、未限定轴承部位、未写振动/噪声实测；仅作轴承损坏机理弱旁证；不套数值，不计型号级覆盖。
+    quote: all mixers started experiencing frequent bearing failures and motor burnouts
 - id: c5
   cause: 池内液位过低
   prior: high

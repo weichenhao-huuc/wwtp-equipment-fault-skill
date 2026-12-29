@@ -94,6 +94,14 @@ causes:
     doc: mixer-ksb-amaprop
     section: 8-r1
     quote: Unfavourable installation of submersible mixer
+  - type: case
+    case_id: carrousel-ditch-flowmaker-layout-2022
+    title: 某污水处理厂提标工程中的氧化沟改造实践
+    author: 戴杨叶、张大鹏、伍林芳、程志辉、洪士杰
+    year: 2022
+    venue: 《中国给水排水》2022年第38卷第24期，92–96页，DOI 10.19853/j.zgjsps.1000-4602.2022.24.017
+    note: 匿名厂期刊案例，无品牌型号，跨品牌跨结构低置信弱旁证：原文明确推流器安装位置不合理、设备间距过长，增加流场死区率；未写 Amaprop 品牌/型号/叶轮/转速；仅挂 8-r1（B 流量不足），不挂 8-r3（原文“可能磨损、开裂”无拆检）；不套 65 m/32 m/0.1 m/s/4500 m³ 等数值，不计型号级覆盖。
+    quote: 推流器安装位置不合理，设备间距过长，增加流场死区率
 - id: c2
   cause: 叶轮损坏
   prior: high
@@ -104,6 +112,14 @@ causes:
     doc: mixer-ksb-amaprop
     section: 8-r3
     quote: Propeller damaged
+  - type: case
+    case_id: sulzer-jiangxinzhou-rw6553-propeller-break-2006
+    title: 潜水搅拌器叶片断裂原因分析及技术改造措施
+    author: 张庆五
+    year: 2006
+    venue: 《中国给水排水》2006 年第 18 期 21–23 页
+    note: Sulzer ABS RW 6553A100/12EC 旧型号，与 KSB 跨品牌且跨型号，低置信弱旁证：原文明确叶片运行不到半年陆续断裂；原文未写 B 流量不足实测、未获原刊全文；不套 470 r/min、229 kg、3 mm、45° 等数值，不计型号级覆盖。
+    quote: 叶片在运行不到半年的时间里陆续发生了断裂
 - id: c3
   cause: 转向错误
   prior: high
@@ -118,6 +134,14 @@ causes:
     doc: mixer-ksb-amaprop
     section: 5.5
     quote: Propeller rotation must be clockwise (see rotation arrow on housing).
+  - type: case
+    case_id: xinfeng-no2-wwtp-flowmaker-reverse-2023
+    title: 新丰县第二污水处理厂工艺调试实例分析
+    author: 曹文龙
+    year: 2023
+    venue: 期刊网（chinaqikan.com）论文页面，2023-12-06（页面未显示刊名/卷期/DOI，按行业技术文献）
+    note: 无品牌型号期刊网文献，跨品牌跨结构低置信弱旁证：5 台潜水推流器叶轮反转，重新接线；仅作 B 流量不足（浮泥/推流不足）转向错误弱旁证，不挂 C/D（无电流/振动实测）；不套 14 台/0.7/1.5 kW 等数值，不计型号级覆盖。
+    quote: 在我方的组织下，汇合厂家、安装单位对推流器逐一检查，发现有5台推流器叶轮反转。
 - id: c4
   cause: 星三角配置下电机仅以星形运行
   prior: high
