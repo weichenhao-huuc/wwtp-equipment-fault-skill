@@ -69,6 +69,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.2.6 汽蚀警告 第1行（9.2.6-r1，p34）
     quote: 吸入线路堵塞、收缩或遭受挤压。
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体的厂商技术文，2016-05-24）
+    note: "跨品牌、无型号、泵型未详细写弱旁证（复用既有案例，未改旧文件）：英国 Thames Water Maple Lodge 污水处理厂硫酸铁加药系统原用隔膜计量泵，原文明确“Clogging occurred in the pump suction line and valves”，吸入管线与阀件经常堵塞、泵拆开清洗，属吸入线路堵塞的机理旁证；原文未写 DDA-FC/FCM 或汽蚀警告字样，只按吸入侧堵塞机理低置信挂 9.2.6-r1（汽蚀警告—吸入线路堵塞、收缩或遭受挤压），不套用 2 m、60 m³、150 L/h、20 psi 等数值，不计型号级覆盖。 【审计边界：有条件套用】厂商技术文、跨品牌无型号；原文写 nuisance alarms/关机与吸入侧压力变化，未写 DDA 汽蚀警告名称"
+    quote: Clogging occurred in the pump suction line and valves, especially when the levels in the facility’s three 60-cubic-meter tanks were low. The pumps had to be taken apart and cleaned.
 - id: c2
   cause: 吸入阀堵塞或收缩。
   prior: high
@@ -79,6 +87,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.2.6 汽蚀警告 第2行（9.2.6-r2，p34）
     quote: 吸入阀堵塞或收缩。
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体的厂商技术文，2016-05-24）
+    note: "同一案例按吸入阀堵塞机理复用（未改旧文件）：原文“Clogging occurred in the pump suction line and valves”并说明隔膜泵吸入侧与排出侧单向阀在含颗粒硫酸铁中均易堵塞，属吸入阀堵塞的机理旁证；原文未写 DDA-FC/FCM 或汽蚀警告字样，跨品牌无型号、泵型未详细写，只作 9.2.6-r2（汽蚀警告—吸入阀堵塞或收缩）C 级弱旁证；不套用 2 m、60 m³、150 L/h 等数值，不计型号级覆盖。 【审计边界：有条件套用】厂商技术文、跨品牌无型号；原文阀件为吸/排两侧泛指，未单列吸入阀拆检结果"
+    quote: The check valves in a diaphragm pump’s suction and discharge sides are prone to clogging when the fluid contains particles, such as ferric sulfate.
 - id: c3
   cause: 吸程过高。
   prior: medium
@@ -89,6 +105,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.2.6 汽蚀警告 第3行（9.2.6-r3，p34）
     quote: 吸程过高。
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体的厂商技术文，2016-05-24）
+    note: "同一案例按吸程过高机理复用（未改旧文件）：原文明确泵吸入口高于储罐底部约 2 m，罐位低于 2 m 时泵需提升介质并触发报警/堵塞，属吸程过高的直接机理旁证；原文未写 DDA-FC/FCM 或汽蚀警告字样，跨品牌无型号、泵型未详细写，只作 9.2.6-r3（汽蚀警告—吸程过高）C 级弱旁证；不套用 2 m、60 m³、150 L/h、20 psi 等数值，不计型号级覆盖。 【审计边界：有条件套用】厂商技术文、跨品牌无型号；原文未写汽蚀或气蚀警告"
+    quote: The pump suction inlet elevation was about 2 meters above the bottom of the 60-cubic-meter tanks. The pumps worked well when the tank level was above 2 meters — this is known as flooded suction. However, alarms activated and clogging occurred when the tank level fell below 2 meters and the pumps needed to lift the more concentrated ferric.
 - id: c4
   cause: 计量介质的粘度过高。
   prior: medium

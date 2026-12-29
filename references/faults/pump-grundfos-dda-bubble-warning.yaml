@@ -68,6 +68,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.2.5 气泡警告 第2行（9.2.5-r2，p34）
     quote: 对计量介质充分脱气。
+  - type: case
+    case_id: mt-buller-chlorine-dosing-gas-lock-2021
+    title: Annual Report 2020-21 Drinking Water Supply Mt Buller and Mt Stirling Alpine Resorts
+    author: Mount Buller and Mount Stirling Alpine Resort Management Board（RMB）
+    year: 2021
+    venue: Alpine Resorts Victoria 官网公开年度报告（2021-05-09 发布）
+    note: "跨品牌、无型号、泵型未写弱旁证（新增）：澳大利亚 Mount Buller / Mt Stirling 饮用水系统 2021-01 大肠杆菌事件调查认定根因是氯加药泵气锁（gas lock），随后提高脱气设定（degas setting）降低复发；原文明确泵内气锁且处理为加强脱气，按“介质脱气不足→泵内气锁”机理低置信挂 9.2.5-r2（气泡警告—对计量介质充分脱气）；原文未写“气泡警告”字样、未写 DDA-FC/FCM 报警、未写品牌型号，不挂 9.2.5-r1/r3、不挂 9.2.6；不套用 E. coli 12 org/100 mL、余氯、75 m、5 kL 等数值，不计型号级覆盖。 【审计边界：有条件套用】政府公开年度报告、跨品牌无型号；原文未写气泡警告或 DDA 计量头，仅写氯加药泵气锁+提高脱气设定"
+    quote: "In depth investigations were undertaken as according to Appendix 1: Guidelines for the investigation and reporting of E. coli detections. This found that the root cause was a gas lock in the chlorine dosing pump, and the degas setting was increased to reduce the likelihood of a recurrence."
 - id: c3
   cause: 计量水箱为空。
   prior: high

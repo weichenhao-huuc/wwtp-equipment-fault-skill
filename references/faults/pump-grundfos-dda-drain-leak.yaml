@@ -36,6 +36,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.4 排水口泄漏液体 第1行（9.1.4-r1，p32–33）
     quote: 计量隔膜损坏。
+  - type: case
+    case_id: pangnirtung-wwtp-diaphragm-leak-2024
+    title: Pangnirtung WWTP Site Visit – Summary Report（Project No. FRE-00232735-A5）
+    author: EXP Services Inc.（现场报告 Chris Keung；Nunavut Water Board 公共登记册）
+    year: 2024
+    venue: Nunavut Water Board 公共登记册（第三方工程顾问现场报告，2024-02-06；现场访问 2023-09-19 至 09-28）
+    note: "跨品牌、无型号、泵型未写弱旁证（新增）：加拿大 Pangnirtung 污水处理厂加药泵老旧，原文明确“the dosing pump is old and has an intermittent leak behind the pump diaphragm (leakage hole)”，即隔膜后方排漏孔间歇漏液，直接对应排水口泄漏液体/隔膜损坏；原文未拆机说明隔膜破裂形态、未写 DDA-FC/FCM 或报警，只作 9.1.4-r1（排水口泄漏液体—计量隔膜损坏）C 级弱旁证；不挂 9.1.5 外部漏液（未写计量头螺丝/阀门松动）、不挂 9.2.4/9.2.5/9.2.6 电子报警；不套用报告日期/维修包等数值，不计型号级覆盖。 【审计边界：有条件套用】第三方现场报告、跨品牌无型号；原文写隔膜后漏液（排漏孔），未拆机确认隔膜破裂形态"
+    quote: The dosing pump is old and has an intermittent leak behind the pump diaphragm (leakage hole).
 safety:
 - clause: 3.2.4
   quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。

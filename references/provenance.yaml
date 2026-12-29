@@ -1587,6 +1587,12 @@ cases:
     source_url: https://mccmeetingspublic.blob.core.usgovcloudapi.net/mswdca-meet-281bd0c2509a4956a40997adfaf9d558/ITEM-Attachment-001-e567ce6327a54c18af75634ba91b4dd6.pdf
     note: 美国加州 Mission Springs Water District 董事会公开材料（地方供水机构月报，含现场运行记录）
     excerpt_date: '2026-12-27'
+  mt-buller-chlorine-dosing-gas-lock-2021:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.alpineresorts.vic.gov.au/__data/assets/pdf_file/0030/680169/Mt-Buller-Mt-Stirling-2020-21-Drinking-Water-Report.pdf
+    note: Mount Buller and Mount Stirling Alpine Resort Management Board 饮用水年度报告（Alpine Resorts Victoria 官网公开 PDF，2021-05-09 发布）
+    excerpt_date: '2026-12-29'
   nalinhe-2-coal-prep-filter-press-2020:
     source_tier: journal_article
     verified_at: '2026-12-29'
@@ -1670,6 +1676,12 @@ cases:
     verified_at: '2026-12-29'
     source_url: https://www.chinaqikan.com/thesis/view/2963477
     note: 中文技术文章（期刊网收录）；不是污水处理厂案例，也不是 NETZSCH 产品；原文只称“电脱螺杆泵”，**未写明为单螺杆泵、双螺杆泵或三螺杆泵，也未写品牌/型号**。
+  pangnirtung-wwtp-diaphragm-leak-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://public.nwb-oen.ca/registry/3%20MUNICIPAL/3A/3AM%20-%20Municipality/3AM-PAN1828/3%20TECH/B%20GENERAL/2%20ANNUAL%20RPT/2023/240625%203AM-PAN1828%20WWTP%20Summary%20Report%202023-IMLE.pdf
+    note: 加拿大 Nunavut Water Board 公共登记册公开的第三方工程顾问（EXP）Pangnirtung WWTP 现场访问总结报告（2024-02-06，现场访问 2023-09-19 至 09-28）
+    excerpt_date: '2026-12-29'
   petrorabigh-cooling-tower-gearbox-2010:
     source_tier: third_party_copy
     verified_at: '2026-12-29'
