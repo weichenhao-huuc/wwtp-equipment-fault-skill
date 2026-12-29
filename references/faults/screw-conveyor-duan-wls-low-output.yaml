@@ -80,6 +80,14 @@ causes:
     doc: screw-conveyor-duan-wls
     section: 六、故障排除表 第25行（5-r25）
     quote: 不出料或出料过少 | 堵塞 | 排除
+  - type: case
+    case_id: jiujiang-longyuan-shaftless-screw-jam-2025
+    title: 龙源环保九江公司奋战清淤保掺烧
+    author: 李贝
+    year: 2025
+    venue: 龙源环保官网 2025-07-16
+    quote: 当黏稠的污泥经螺旋输送机多次搅拌输送时，极易在螺旋叶片和下料口形成“挂壁”堆积，短短两小时就可能造成彻底堵塞。
+    note: 跨行业、跨品牌、同型（双向无轴螺旋输送机）低置信弱旁证（电力污泥掺烧，非污水厂杜安 WLS 单轴；跨现象：原文为下料口堵泥、设备不通，未逐字写“不出料或出料过少”）；只按“堵塞”原因低置信引用，不推出料量下降比例，不套用 2 小时/清理频次等数值，不计型号级覆盖。
 - id: c2
   cause: 螺旋体磨损
   prior: medium
