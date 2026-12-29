@@ -121,6 +121,14 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第6行（8-r6）；第37页同行 Remedy；Remedy 原文末尾两个句点“..”照录
     quote: The stator has swollen, the elastomer is not compatible with the medium.
+  - type: case
+    case_id: "qingcheng-shale-espcp-stator-swelling-jam-2024"
+    title: "庆城页岩油水平井电潜螺杆泵举升工艺改进及矿场应用"
+    author: "阎荣辉、黄战卫、刘环宇、刘小欢、郑刚、张鑫、王一航"
+    year: 2024
+    venue: "《钻采工艺》2024,47(6):44-52（中文核心期刊；全文经公开转载页与万方题录核对）"
+    note: "跨行业、跨机型 B 级弱旁证：庆城油田页岩油水平井群电潜螺杆泵（无单井号/型号，非 NETZSCH NEMO NM BY）因高气油比及采出液芳香烃致定子橡胶过度溶胀，出现频繁卡阻；改用高丙烯腈橡胶作主体定子橡胶后称消除了过度溶胀导致的卡阻。只作“弹性体与介质不相容→溶胀→卡阻/堵转”的机理旁证，不套数值、不计型号级覆盖。原文将砂粒卡阻归因于定转子间隙过小，未测含固率，故不挂 c4/8-r7。【跨品牌分级：B】"
+    quote: "页岩油高气油比及其中的芳香烃易导致橡胶溶胀，高丙烯腈橡胶渗透性低，耐气性更好，具有较低的溶胀率；通过优选高丙烯腈橡胶作为主体定子橡胶进行配套，消除了橡胶过度溶胀导致的卡阻问题。"
 - id: c4
   cause: The solids content of the medium is too high and leads to blockages.
   prior: high

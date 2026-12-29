@@ -1,6 +1,6 @@
 # 跨品牌/跨类案例全库复核（2026-12-28）
 
-> **2026-12-29 证据可套用性审计整改说明**：本轮已完成 P0 撤挂 64 条“不可套用”挂载、P1 高频案例收敛（去掉 326 条 audit 基线内挂载，涉及 128 条故障条目）并合并 6 组 7 篇同源重复案例、P2 为保留挂载的 `note` 补齐审计边界与跨品牌 A/B/C 分级。当前全库统计以 `docs/STATUS.md` 为单一真源（**389 篇案例，已引用 335 / 未挂载 54，共 1039 次引用**）；本表及其中“N 次引用”是 2026-12-28 历史复核记录，未逐行重算。整改明细与 6 组旧→新案例 ID 映射见 [`evidence-usability-audit-2026-12-29.md`](evidence-usability-audit-2026-12-29.md)，变更记录见 `CHANGELOG.md`。
+> **2026-12-29 证据可套用性审计整改说明**：本轮已完成 P0 撤挂 64 条“不可套用”挂载、P1 高频案例收敛（去掉 326 条 audit 基线内挂载，涉及 128 条故障条目）并合并 6 组 7 篇同源重复案例、P2 为保留挂载的 `note` 补齐审计边界与跨品牌 A/B/C 分级。当前全库统计以 `docs/STATUS.md` 为单一真源（截至任务 117：**394 篇案例，已引用 340 / 未挂载 54，共 1051 次引用**）；本表及其中“N 次引用”是 2026-12-28 历史复核记录，未逐行重算。整改明细与 6 组旧→新案例 ID 映射见 [`evidence-usability-audit-2026-12-29.md`](evidence-usability-audit-2026-12-29.md)，变更记录见 `CHANGELOG.md`。
 >
 > 旧→新 case_id 映射：`anqing-shouchuang-sludge-pump-air-entrainment-2022`、`flygt-3127-anqing-low-level-air-2022` → `anqing-sludge-pump-2022`；`hua-dong-wwtp-2019` → `jin-gong-jgr125-2021`；`yu-ming-2012` → `fsr-panzhihua-qt3l64wc-2012`；`zhou-zhaoju-pipe-noise-2000` → `bkw-shandong-wwtp-noise-2000`；`urumqi-petrochemical-decanter-bearing-2021` → `zhikai-urumqi-ptadiff-temperature-2021`；`luohe-shabei-coarse-screen-jam-2025` → `luohe-shanan-aeration-motor-overheat-2025`。下表历史行中的旧 case ID 不再单独存在，引用时按此映射归并。
 
@@ -404,3 +404,17 @@
 - **8 类渠道留痕**：①中国水协 site:cuwa.org.cn 及省级水协 → 无命中；②开放期刊官网（净水技术 jsjs1982.com、中国给水排水、给水排水、工业水处理、水处理技术等）→ 仅设计/设备配置文，无故障四要素；③水务/国资委/住建/水务局/城投及水务集团官网 → 晋阳污水厂（隐患）、曹寨水厂（改造概述）只 C3；④机械/环保/煤炭行业协会与学会（cgmia 泵业分会、sbwx 等）→ 仅产品/知识合集；⑤厂商技术文/维修商/服务商（Grundfos、Blue-White、SINOCONVE、Pumps & Systems 等）→ 通用技术文/FAQ 只 C3；⑥会议/学位/专业书 → 无具名四要素；⑦GitHub → 无 DDA 公开故障记录/工厂数据；⑧全网多轮中英文检索（Grundfos DDA alarm/troubleshooting/E-Box/motor blocked/flow deviation/calibration/pressure sensor/4-20mA/fieldbus/bubble warning/cavitation/maintenance due；diaphragm metering pump diaphragm rupture leak/overpressure/airlock/low differential/suction valve leak/discharge valve leak；中文：DDA 计量泵 报警/隔膜破损/排水口漏液/计量头螺丝/阀门泄漏/缺药/气泡/汽蚀/低差压/过压/校准/压力传感器/电机堵转/总线/E-Box/维护到期；另查 DWQR、EPA Ireland、Alpine Resorts Victoria、Nunavut Water Board 等公开监管/水务档案）→ 新增 2 篇（Pangnirtung、Mt Buller）+ 复用 1 篇（Maple Lodge），其余零结果或 C3 边界。
 - **文件改动**：新增 `references/cases/pangnirtung-wwtp-diaphragm-leak-2024.md`、`references/cases/mt-buller-chlorine-dosing-gas-lock-2021.md`；修改 `references/faults/pump-grundfos-dda-cavitation-warning.yaml`（c1/c2/c3 加 Maple Lodge 复用）、`pump-grundfos-dda-drain-leak.yaml`（c1 加 Pangnirtung）、`pump-grundfos-dda-bubble-warning.yaml`（c2 加 Mt Buller）；`references/provenance.yaml` 登记 2 篇新案例；同步 `references/catalog.yaml`（DDA note）、`CHANGELOG.md`、`docs/audits/cross-brand-audit.md`、`docs/STATUS.md`（`stats.py --write` 生成）、共享施工单 114 C 区/主审区。
 - **任务 114 单独增量与校验**：案例 390→392（已引用 336→338、未挂载 54），引用 1041→1046；有案例条目 353→356/511、原因 817→822/2121；零原因 1304→1299、整条零案例 158→155；DDA 21 条条目、18/60 条原因有案例、24 次引用（去重 13 篇）、42 条零原因、12 条整条零案例（26 条原因）。`validate.py` 21/21 + catalog + provenance、`eval.py --series dosing-pump-grundfos-dda` 133/133、`stats.py --check` 已过；同品牌同型号 DDA 四要素公开案例仍 0 篇，均不套数值、不计型号级覆盖。
+
+---
+
+## 任务 117 NETZSCH NEMO NM BY 跨行业/跨机型弱旁证补录（2026-12-29）
+
+- **新增 2 篇 B 级弱旁证、2 次引用（均非 NETZSCH NEMO NM BY，不套数值、不计型号级覆盖）**：
+  - `qingcheng-shale-espcp-stator-swelling-jam-2024`（《钻采工艺》2024,47(6):44-52，庆城油田页岩油水平井群电潜螺杆泵，油田级多井汇总，无单井号/型号）：高气油比及采出液芳香烃致定子橡胶过度溶胀卡阻，改用高丙烯腈橡胶后称消除过度溶胀卡阻；挂 `screw-pump-netzsch-nemo-nm-by-stuck` c3/8-r6（The stator has swollen, the elastomer is not compatible with the medium.）。原文将砂粒卡阻归因于定转子间隙过小、未测含固率，不挂 `stuck` c4/8-r7，不挂其他条目。
+  - `daqing-glb200-stator-swelling-current-2016`（陈海林，大庆油田第六采油厂第三油矿305采油队，2016-02-19 公开技术交流 PPT，第三方文档站副本）：一口 GLB-200 井下采油螺杆泵（未给井号/品牌），检泵前正常电流 8~9 A，检泵后第一天 10 A、随后升至 11~12 A，产量无明显变化、抽压正常，判断定子橡胶溶胀；挂 `screw-pump-netzsch-nemo-nm-by-drive-overload` c6/8-r6。原文无额定电流、无过载跳闸/电机过热及整改后复测，不写成过载停机，不挂 `stuck`、`no-start`、`short-stator-life` 等其他条目。
+- **挂载结果（2 条原因 / 2 次新引用）**：
+  - `screw-pump-netzsch-nemo-nm-by-stuck` c3/8-r6 ← `qingcheng-shale-espcp-stator-swelling-jam-2024`（新增）；
+  - `screw-pump-netzsch-nemo-nm-by-drive-overload` c6/8-r6 ← `daqing-glb200-stator-swelling-current-2016`（新增）。
+- **NETZSCH 系列现状**：11 条条目 / 90 条原因中 29 条有案例、41 次引用（去重 25 篇）、61 条零原因、1 条整条零案例（`unstable-flow`，4 原因）；既有 23 篇案例逐篇复核无可新增复用。其余 61 条零原因维持零结果；四川 H8 井 PCM 螺杆泵溶胀卡阻（无型号/无整改结果）、海拉尔贝12-B52-51 井 GLB75-50（高温溶胀但主症状扭矩波动非过载）、NETZSCH 官方 Pirate Stator 匿名仿制定子不启动、印尼乳品厂 BN 10-6L 匿名案例、江油 NM076BY01L06V 维护规程（非事件记录）、某化工环氧树脂 NBR 定子溶胀厂商营销文等均只入 C3 边界。
+- **文件改动**：新增 `references/cases/qingcheng-shale-espcp-stator-swelling-jam-2024.md`、`references/cases/daqing-glb200-stator-swelling-current-2016.md`；修改 `references/faults/screw-pump-netzsch-nemo-nm-by-stuck.yaml`（c3）、`references/faults/screw-pump-netzsch-nemo-nm-by-drive-overload.yaml`（c6）；`references/provenance.yaml` 新增 2 条；同步 `references/catalog.yaml`、`CHANGELOG.md`、`docs/audits/cross-brand-audit.md`、`docs/STATUS.md`、共享施工单 117。
+- **校验**：`validate.py` 511/511、`eval.py --series netzsch-nemo-nm-by` 144/144、全量 `eval.py` 4165/4165、`stats.py --check`、`git diff --check` 通过。
