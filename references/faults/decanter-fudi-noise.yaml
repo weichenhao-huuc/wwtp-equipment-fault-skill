@@ -214,6 +214,14 @@ causes:
     doc: decanter-fudi
     section: 7-r56
     quote: 轴承润滑不正确
+  - type: case
+    case_id: "tangshan-sanyou-lubricant-temp-2026"
+    title: "离心机专用润滑油脂的分析研究"
+    author: "吴皓"
+    year: 2026
+    venue: "期刊网（chinaqikan.com）发布论文（页面未标注期刊名、卷期页，原刊待核）"
+    note: "唐山三友氯碱聚合一车间卧式沉降离心机（原文未写品牌型号，跨品牌、非型号级弱旁证）：原文螺旋轴承润滑脂遇水汽液化稀释→轴承润滑出现问题→运行振动加剧、噪音增大，改用专用耐水脂后改善；直接对应‘轴承润滑不正确→噪音增大’，原文未给噪声dB或振动烈度数值，不套用90℃、2650/310 mg/kg等数值。"
+    quote: "原有的润滑油脂一旦接触水汽就会发生液化并被稀释，致使轴承润滑出现问题，导致离心机在运行时振动加剧、噪音增大。"
 - id: c7
   cause: 排出口敞开
   prior: medium
