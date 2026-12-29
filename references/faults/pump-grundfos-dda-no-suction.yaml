@@ -59,6 +59,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.6 水泵不吸入液体 第1行（9.1.6-r1，p33）
     quote: 吸程过高。
+  - type: case
+    case_id: south-uist-wtw-hypochlorite-airlock-2021
+    title: South Uist WTW Disinfection Failure（DWQR 事件 11456）
+    author: Drinking Water Quality Regulator for Scotland（DWQR）
+    year: 2021
+    venue: DWQR 官方事件评估报告（2021-01-04 事件）
+    note: 监管机构官方事件报告，跨品牌、无型号、泵型未写弱旁证：加药泵安装高于药箱底部，液位下降后进气并气锁、不投加；原文未用“吸程过高”措辞、未写“不吸入液体”，只按“泵位高于液面＋低液位进气→吸程/吸入条件恶化→不投加”机理弱挂，不套用 50 L/100 L/114 分钟等数值，不计型号级覆盖。
+    quote: The dosing pumps on the hypochlorite day tank are mounted higher than the base of the tank, which is usually kept more than 50% full. However due to demand and local bursts the level dropped which may have allowed air into the system and caused the hypo dosing pumps to airlock.
 - id: c2
   cause: 背压过高。
   prior: medium
