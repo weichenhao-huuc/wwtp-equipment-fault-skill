@@ -180,6 +180,14 @@ causes:
     doc: decanter-fudi
     section: 7-r23
     quote: 絮凝剂投加量变小
+  - type: case
+    case_id: monsanto-antwerp-decanter-polymer-dosing-2011
+    title: "Polyelectrolyte Flocculation of Waste Activated Sludge in Decanter Centrifuge Applications: Lab Evaluation by a Centrifugal Compaction Test"
+    author: "Bart Peeters、Raf Dewil、Jan F. Van Impe、Luc Vernimmen、Walter Meeusen、Ilse Y. Smets"
+    year: 2011
+    venue: "*Environmental Engineering Science* 2011, 28(11): 765-773（DOI: 10.1089/ees.2010.0377）"
+    note: "比利时Monsanto Antwerp污水厂工业污泥卧螺离心脱水-闪蒸干燥系统（原文未写离心机品牌/型号；跨行业、跨品牌弱旁证）：全尺寸试验降低聚合物投加量后清液质量明显恶化，提高投加量后恢复；直接支持“絮凝剂投加量变小→清液变浑”弱旁证；原文同时提到振动升高，但Fudi振动原因表无“聚合物投加量低”，不挂振动；不套用17 kg a.s./ton DS等数值，不计型号级覆盖。"
+    quote: "Also a clear deterioration in centrate quality was observed, accompanied by an increased vibrational level of the decanter centrifuge (results not shown), which was resolved by increasing the polymer dosing again."
 - id: c5
   cause: 絮凝剂型号变化
   prior: medium
@@ -210,6 +218,14 @@ causes:
     doc: decanter-fudi
     section: 7-r26
     quote: 差转速过大
+  - type: case
+    case_id: lugouqiao-decanter-operation-2006
+    title: 卧螺离心脱水机的运行经验总结
+    author: 高琼、杨士安、吴春江
+    year: 2006
+    venue: "《中国给水排水》2006年第22期（第22卷）92-95页（人人文库公开副本/转载全文核对）"
+    note: "北京卢沟桥污水处理厂卧螺离心机（原文未写品牌/型号；跨品牌、非型号级弱旁证）：滤液比较混浊、差速比较高（8.5r/min左右）；改用低差速（1.2r/min）等参数后有效解决不出泥。原文同时调整高转速和低进泥量，不能把改善全部归因于降低差速，且另有污泥松散、颗粒小因素；只支持“差转速过大→清液变浑”弱旁证，不套用8.5/1.2r/min、7.0kN·m等数值，不计型号级覆盖。"
+    quote: "但出现不出泥现象，滤液比较混浊，差速比较高（8.5r/min左右），扭矩也较高（达7.0kN·m左右），无异响，无振动"
 - id: c8
   cause: 溢流板高度发生变化
   prior: high

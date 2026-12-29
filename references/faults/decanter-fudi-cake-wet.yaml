@@ -153,6 +153,14 @@ causes:
     doc: decanter-fudi
     section: 7-r10
     quote: 物料含固率下降
+  - type: case
+    case_id: lugouqiao-decanter-operation-2006
+    title: 卧螺离心脱水机的运行经验总结
+    author: 高琼、杨士安、吴春江
+    year: 2006
+    venue: "《中国给水排水》2006年第22期（第22卷）92-95页（人人文库公开副本/转载全文核对）"
+    note: "北京卢沟桥污水处理厂卧螺离心机（原文未写品牌/型号；跨品牌、非型号级弱旁证）：进泥浓度较低且污泥松散→絮凝效果差、不易脱水/不出泥；原文处置为高转速、低差速、低进泥量，并非直接提高进料含固率，且同时存在差速高等多因素；只支持“进料含固率下降→脱水困难/不出泥”弱旁证，不套用2600r/min、1.2r/min、35m³/h等数值，不计型号级覆盖。"
+    quote: "在进泥浓度较低且污泥松散的情况下，采用高转速（2600r/min左右）、低差速（1.2r/min）和低进泥量（35m³/h）运行能够有效解决不出泥的问题"
 - id: c2
   cause: 物料的有机物含量增大，无机物降低。
   prior: medium
@@ -183,6 +191,14 @@ causes:
     doc: decanter-fudi
     section: 7-r13
     quote: 絮凝剂投加量过小
+  - type: case
+    case_id: monsanto-antwerp-decanter-polymer-dosing-2011
+    title: "Polyelectrolyte Flocculation of Waste Activated Sludge in Decanter Centrifuge Applications: Lab Evaluation by a Centrifugal Compaction Test"
+    author: "Bart Peeters、Raf Dewil、Jan F. Van Impe、Luc Vernimmen、Walter Meeusen、Ilse Y. Smets"
+    year: 2011
+    venue: "*Environmental Engineering Science* 2011, 28(11): 765-773（DOI: 10.1089/ees.2010.0377）"
+    note: "比利时Monsanto Antwerp污水厂工业污泥卧螺离心脱水-闪蒸干燥系统（原文未写离心机品牌/型号；跨行业、跨品牌弱旁证）：全尺寸试验聚合物投加量降至17 kg a.s./ton DS以下时，离心机出口泥饼干度陡降、最终干化产品干度下降；提高投加量后恢复。现场无法直接取离心机泥饼样，原文以最终干化产品干度替代；只支持“絮凝剂投加量过小→泥饼太湿”弱旁证，不套用17/23/13 kg a.s./ton DS等数值，不计型号级覆盖。"
+    quote: "a steep decline in final product dryness was observed when a dose below 17 kg a.s./ton DS was applied. At that moment, the dryness of the cake leaving the decanter centrifuge, immediately entering the initial stage of the flash dryer, drops significantly, which cannot be compensated by the dryer capacity, yielding the significantly lower final dryness."
 - id: c5
   cause: 人为改变过离心机的差转速和扭矩
   prior: high

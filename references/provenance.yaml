@@ -2998,6 +2998,22 @@ cases:
     excerpt_date: '2026-12-29'
     extra_urls:
     - https://max.book118.com/html/2016/0603/44707249.shtm
+  zhongshan-jingshui-no2-centrifuge-polymer-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://en.hcbyjx.com/jishuzhici/1241.html
+    note: 《中国给水排水》2012年第28卷第9期97–100页（维普题录核对；江苏华铖宝亿机械有限公司网站转载全文核对，原刊PDF未取）。对象为中山市污水处理有限公司净水二厂2台阿法拉伐G2-60型卧螺沉降离心机；跨品牌、非型号级弱旁证，仅用于Fudi絮凝剂用量变大（物料流速过大、絮凝剂型号变化）两条零原因。
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=41695678
+  monsanto-antwerp-decanter-polymer-dosing-2011:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://journals.sagepub.com/doi/full/10.1089/ees.2010.0377
+    note: Environmental Engineering Science 2011, 28(11):765–773, DOI 10.1089/ees.2010.0377。比利时Monsanto Antwerp污水处理厂工业污泥离心脱水-闪蒸干燥系统全尺寸试验，原文未写离心机品牌/型号；跨行业、跨品牌弱旁证，仅用于Fudi泥饼太湿（絮凝剂投加量过小）与清液变浑（絮凝剂投加量变小）两条零原因。
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://doi.org/10.1089/ees.2010.0377
   brelko-samancor-doornbosch-side-loading-edge-damage:
     source_tier: manufacturer_article
     verified_at: '2026-12-29'
