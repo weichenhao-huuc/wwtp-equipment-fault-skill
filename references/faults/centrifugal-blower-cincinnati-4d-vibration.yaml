@@ -1,0 +1,256 @@
+id: centrifugal-blower-cincinnati-4d-vibration
+equipment: Cincinnati Fan Arrangement 4D 离心鼓风机（PB/PBS/SPB/LM）
+applies_to:
+  brand: Cincinnati Fan（SPX Engineered Air Movement）
+  series: Arrangement 4D 离心鼓风机（Models PB/PBS/SPB/LM，CF-23-IOM-24）
+  models:
+  - PB 系列
+  - PBS 系列
+  - SPB 系列
+  - LM 系列
+title: Cincinnati Fan Arrangement 4D 离心鼓风机 Excessive Vibration（振动过大）
+phenomenon:
+- Cincinnati Fan 4D 鼓风机振动大
+- Cincinnati Fan 4D 离心鼓风机振动大
+- Cincinnati Fan Arrangement 4D 振动
+- 辛辛那提 4D 鼓风机振动大
+- 辛辛那提 4D 离心鼓风机异常振动
+- 4D 鼓风机振动大
+- 4D 离心鼓风机振动大
+- Cincinnati Fan 鼓风机振动大
+triage:
+- id: q1
+  ask: 停机断电、验电挂牌上锁，等叶轮完全停转并做好防“风车”转动措施后，检查地脚螺栓、叶轮 set screws 或 taper-lock 轮毂是否松动、缺失或未紧固。是否发现松动、缺失或未紧固？
+  why: 先查最便宜、最常见的紧固件松动；对应 19-r1。
+  options:
+  - key: a
+    text: 有松动、缺失或未紧固
+    conclude:
+    - c1
+  - key: b
+    text: 紧固件未见异常
+    then: q2
+  - key: c
+    text: 看不到或不确定
+    then: q2
+- id: q2
+  ask: 检查叶轮叶片：是否积附物料、粉尘或异物（积料）？
+  why: 区分叶轮积料与叶轮本体磨损腐蚀；对应 19-r3。
+  options:
+  - key: a
+    text: 叶轮明显积料
+    conclude:
+    - c3
+  - key: b
+    text: 未见积料
+    then: q3
+  - key: c
+    text: 看不到或不确定
+    then: q3
+- id: q3
+  ask: 清除积料并检查叶轮本体：叶片是否有明显腐蚀、磨损、开裂或缺损？
+  why: 对应 19-r2 叶轮磨损或腐蚀；积料已由上问单独区分。
+  options:
+  - key: a
+    text: 叶轮腐蚀、磨损、开裂或缺损
+    conclude:
+    - c2
+  - key: b
+    text: 叶轮本体未见异常
+    then: q4
+  - key: c
+    text: 看不到或不确定
+    then: q4
+- id: q4
+  ask: 检查基础和底板：基础是否不平、开裂、明显沉降，或灌浆空鼓、与底板接触不实？
+  why: 先排基础不平/开裂/沉降这一类地基问题；对应 19-r10。
+  options:
+  - key: a
+    text: 基础不平、开裂、沉降或空鼓
+    conclude:
+    - c10
+  - key: b
+    text: 基础外观未见异常
+    then: q5
+  - key: c
+    text: 不确定
+    then: q5
+- id: q5
+  ask: 检查支撑结构：是否明显单薄、变形或承载不足，或缺少交叉支撑、运行时有侧向摆动？
+  why: 区分支撑结构承载不足（19-r7）和缺少交叉支撑/侧向摆动（19-r8）。
+  options:
+  - key: a
+    text: 支撑明显单薄、变形或承载不足
+    conclude:
+    - c7
+  - key: b
+    text: 缺少交叉支撑或运行时侧向摆动明显
+    conclude:
+    - c8
+  - key: c
+    text: 支撑外观未见异常
+    then: q6
+  - key: d
+    text: 不确定
+    then: q6
+- id: q6
+  ask: 现场做变转速或隔振对比、敲击/加载检查：是否确认基础薄弱或共振（接近固有频率，改变转速或隔离基础后振动明显改善）？
+  why: 排除紧固件、叶轮、基础不平和支撑问题后，再区分薄弱/共振基础；对应 19-r9。不得擅自超过最大安全转速。
+  options:
+  - key: a
+    text: 确认基础薄弱或共振
+    conclude:
+    - c9
+  - key: b
+    text: 未确认薄弱或共振
+    then: q7
+  - key: c
+    text: 无法判断
+    then: q7
+- id: q7
+  ask: 由维修人员停机断电后检查电机轴承：是否松旷、卡滞、有明显异响或过热等磨损迹象？
+  why: 基础/支撑排除后，检查电机轴承是否磨损（Arrangement 4D 直联，故障表只列 motor bearings）；对应 19-r5。
+  options:
+  - key: a
+    text: 电机轴承磨损、松旷、卡滞或有异响/过热
+    conclude:
+    - c5
+  - key: b
+    text: 电机轴承未见异常
+    then: q8
+  - key: c
+    text: 做不了或不确定
+    then: q8
+- id: q8
+  ask: 用百分表或拆检检查电机轴是否弯曲？
+  why: 区分电机轴弯曲（19-r4）与电机不平衡（19-r6）。
+  options:
+  - key: a
+    text: 电机轴弯曲
+    conclude:
+    - c4
+  - key: b
+    text: 电机轴未见弯曲
+    then: q9
+  - key: c
+    text: 做不了或不确定
+    then: q9
+- id: q9
+  ask: 排除轴弯和轴承后，做振动分析或动平衡检查：是否判定电机不平衡（电机转子/叶轮动平衡超差）？
+  why: 最后检查 19-r6 电机不平衡；仍对不上就交厂家，不另造原因。
+  options:
+  - key: a
+    text: 判定电机不平衡
+    conclude:
+    - c6
+  - key: b
+    text: 未发现电机不平衡
+    other: 手册 Excessive Vibration 列出的 10 条原因均未对上；请停机断电、等叶轮完全停转并防“风车”后，复测振动并联系 Cincinnati Fan 或授权服务人员；不要自行拆解高速旋转部件，不要套用智拓博 B 系列或其他厂家的振动阈值。
+  - key: c
+    text: 做不了或不确定
+    other: 手册 Excessive Vibration 列出的 10 条原因尚未能全部排除；请按手册检查基础、支撑和叶轮后复测振动，仍不能解决联系 Cincinnati Fan；不要自行拆解或套用其他系列阈值。
+causes:
+- id: c1
+  cause: Loose mounting bolts, wheel set screws or taper-lock hubs（地脚螺栓、叶轮 set screws 或 taper-lock 轮毂松动）
+  prior: high
+  confirm: 停机断电挂牌、等叶轮停稳并防“风车”后，发现地脚螺栓、叶轮 set screws 或 taper-lock 轮毂松动、缺失或未按 Table 1/2 紧固；运行时伴振动过大。
+  fix: 按手册 Table 1/2 检查并按扭矩重新紧固地脚螺栓、叶轮 set screws 或 taper-lock 轮毂；拆松或损坏的 set screw 必须换新（knurled, cup-point, nylon locking patch），不得复用；复测振动（正文限值：刚性安装 ≤0.40 in/s、隔振安装 ≤0.65 in/s，filter out；Figure 4 标注与正文有差异，以正文为准并核对原件）。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r1（Excessive Vibration）
+    quote: Loose mounting bolts, wheel set screws or taper-lock hubs
+- id: c2
+  cause: Worn or corroded blower wheel（叶轮磨损或腐蚀）
+  prior: high
+  confirm: 检查或拆检发现叶轮叶片腐蚀、磨损、开裂或缺损；运行时伴振动过大。
+  fix: 检查叶轮腐蚀/磨损；严重、开裂、缺叶片或过度磨损的叶轮必须更换；更换/清洁后按手册做平衡并在电机轴上 trim balance；具体叶轮规格/间隙按铭牌序列号联系 Cincinnati Fan，不推算。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r2（Excessive Vibration）
+    quote: Worn or corroded blower wheel
+- id: c3
+  cause: Accumulation of foreign material on blower wheel（叶轮积料/异物附着）
+  prior: high
+  confirm: 检查叶轮发现物料、粉尘或异物积附在叶片上；运行时伴振动过大。
+  fix: 停机断电挂牌、等叶轮停稳并防“风车”后清除叶轮积料，检查有无腐蚀或磨损；清洁后按手册重新平衡并 trim balance，复测振动；输送易积料介质时按手册定期停机上锁检查叶轮积料/磨损。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r3（Excessive Vibration）
+    quote: Accumulation of foreign material on blower wheel
+- id: c4
+  cause: Bent motor shaft（电机轴弯曲）
+  prior: low
+  confirm: 用百分表或拆检确认电机轴弯曲；运行时伴振动过大，且叶轮积料/腐蚀、紧固件松动等外部原因已排除。
+  fix: 联系 Cincinnati Fan 或合格电机维修人员检查/更换电机轴或电机；不自行校直，不输出轴径、轴承型号或扭矩；装复后按手册复测振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r4（Excessive Vibration）
+    quote: Bent motor shaft
+- id: c5
+  cause: Worn motor bearings（电机轴承磨损）
+  prior: medium
+  confirm: 停机断电后检查/听诊电机轴承，发现松旷、卡滞、明显异响或过热等磨损迹象；运行时伴振动过大。
+  fix: 按电机制造厂要求检查/更换电机轴承；密封终身润滑轴承不加油，可再润滑轴承按电机厂家说明执行；不输出轴承型号或更换扭矩；装复后按手册复测振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r5（Excessive Vibration）
+    quote: Worn motor bearings
+- id: c6
+  cause: Motor out of balance（电机不平衡）
+  prior: low
+  confirm: 排除叶轮积料/磨损、轴弯和轴承后，振动分析或动平衡检查判定电机转子/叶轮不平衡。
+  fix: 先检查叶轮积料/磨损并清洁或更换；仍不平衡时联系厂家或做现场动平衡/trim balance；不自行加配重，不套用其他系列动平衡限值。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r6（Excessive Vibration）
+    quote: Motor out of balance
+- id: c7
+  cause: Inadequate structural support（支撑结构承载不足）
+  prior: medium
+  confirm: 检查发现支撑结构明显单薄、变形或承载不足；手册要求高架支撑能承受整套鼓风机/电机重量至少 3 倍，支撑不足或变形会造成振动。
+  fix: 按手册检查并加固支撑结构（承载至少 3 倍整套重量、节点满焊、充分支撑并加交叉支撑防侧摆）；修复/加固后复测振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r7（Excessive Vibration）
+    quote: Inadequate structural support
+- id: c8
+  cause: Support structure not sufficiently cross braced（支撑结构交叉支撑不足）
+  prior: medium
+  confirm: 检查发现高架支撑缺少交叉支撑或运行时有明显侧向摆动；手册要求支撑结构充分支撑以防 side sway。
+  fix: 按手册在支撑结构增设充分交叉支撑，检查连接节点焊缝和紧固件；处理后再测振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r8（Excessive Vibration）
+    quote: Support structure not sufficiently cross braced
+- id: c9
+  cause: Weak or resonant foundation（基础薄弱或共振）
+  prior: medium
+  confirm: 排除紧固件、叶轮、基础不平和支撑问题后，变转速/隔振对比或敲击加载检查确认基础薄弱或共振（接近固有频率，隔离或改变转速后振动明显改善）。
+  fix: 按手册检查基础/台架刚性，必要时与厂家或结构工程师核实共振与基础设计；可做隔振/变转速对比，禁止超过数据表 Maximum Safe Fan RPM；不要仅靠加减振垫应付。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r9（Excessive Vibration）
+    quote: Weak or resonant foundation
+- id: c10
+  cause: Foundation not flat and level（基础不平或不水平）
+  prior: medium
+  confirm: 检查基础和底板发现基础不平、开裂、明显沉降或灌浆空鼓/底板接触不实；运行时伴振动过大。
+  fix: 按手册重新找平基础、加垫片调平并灌浆，使底板与基础接触实在；落地基础应按整套重量 2–3 倍、比底座大至少 6 in 的要求核查；处理后复测振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r10（Excessive Vibration）
+    quote: Foundation not flat and level
+safety:
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 按手册先停机断电、验电并挂牌上锁（LOTO）；按 p5 等叶轮完全停转并采取机械止转/楔垫防止气流驱动的“windmill”转动后，才可打开检修门或触及可能转动部件；严禁运行中打开检修门、拆防护罩、伸手进入进出口或清理叶轮；所有防护罩（进出口、旋转件、高温件）必须齐全，缺失/损坏立即断电挂牌；电气检查、绝缘测试、拆接线、换熔断器/断路器仅由持证电工执行；自动热保护电机冷却后可能自启，LOTO 前不得检查；高温壳体/排风管防烫；噪声区域护耳；高架平台按防坠落，吊装按方案且不得吊法兰/轴/电机吊环；防爆等级和现场分区按铭牌/现场核实。手册 p16 的“若可能运行中加脂”不作为通用步骤，优先停机断电挂牌；不套用智拓博 B 系列的变频器/传感器/喘振阈值。

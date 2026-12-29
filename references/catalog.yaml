@@ -762,9 +762,9 @@ categories:
         status: active
         aka: [离心风机, 离心鼓风机, 空气悬浮风机, 磁悬浮风机, 单级高速]
         typical_locations: [鼓风机房]
-        traits: [蜗壳式, 转速高, 常带变频器和轴承温度/振动监测]
+        traits: [蜗壳式, 转速高, 部分机型带变频器和轴承温度/振动监测，部分为常规直联电机＋叶轮]
         excludes: [罗茨鼓风机（容积式、皮带传动）]
-        note: 当前只收智拓博（ZTURBO，北京智拓博科技有限公司）B 系列气悬浮离心鼓风机（centrifugal-blower-zturbo-b）；其他厂家离心/空气悬浮/磁悬浮鼓风机、智拓博官网现展示的 JX 系列与其他系列未收录，不套用。
+        note: 当前收两条 active：智拓博（ZTURBO，北京智拓博科技有限公司）B 系列气悬浮离心鼓风机（centrifugal-blower-zturbo-b）与 Cincinnati Fan（SPX Engineered Air Movement）Arrangement 4D 离心鼓风机 PB/PBS/SPB/LM（centrifugal-blower-cincinnati-4d，工业/商用通用离心鼓风机，非曝气专用）；其他厂家离心/空气悬浮/磁悬浮鼓风机、智拓博官网现展示的 JX 系列与其他系列未收录，不套用。
         lines:
           - id: centrifugal-blower-zturbo-b
             brand: 智拓博（ZTURBO，北京智拓博科技有限公司）
@@ -805,6 +805,22 @@ categories:
               - centrifugal-blower-zturbo-b-speed-abnormal
               - centrifugal-blower-zturbo-b-replace-filter-immediately
               - centrifugal-blower-zturbo-b-check-valve-fault
+          - id: centrifugal-blower-cincinnati-4d
+            brand: Cincinnati Fan（SPX Engineered Air Movement）
+            series: Arrangement 4D 离心鼓风机（Models PB/PBS/SPB/LM，CF-23-IOM-24）
+            models: [PB 系列, PBS 系列, SPB 系列, LM 系列]
+            status: active
+            manual: centrifugal-blower-cincinnati-4d
+            aliases: [Cincinnati Fan, Cincinnati Fan 4D, 辛辛那提, 辛辛那提 4D, Arrangement 4D, 4D 离心鼓风机, 4D 鼓风机, CF-23-IOM-24]
+            note: >-
+              主源为 Cincinnati Fan 官网直链原版《Arrangement 4D centrifugal blower — Models PB - PBS - SPB - LM — INSTALLATION - OPERATION - MAINTENANCE》CF-23-IOM-24，ISSUED 05/2024，英文，PDF 28 页（URL 文件名 CF-23-IOM-2490.pdf 与文内号不同，以文内号为准；p26–27 空白；p25 说明官网手册不含零件图、第 2 页完整规格为空，具体配置凭铭牌序列号向厂家索取）。主审口径：本手册为工业/商用通用离心鼓风机 IOM，未声明污水厂曝气专用，不含曝气池/生化池配套参数；本 line 只按鼓风机房常见离心鼓风机设备本体排故收录，不包装成“曝气专用/空气悬浮/磁悬浮”，与 zturbo-b 为不同厂家、不同结构（Arrangement 4D 直联常规电机、无气悬浮轴承/变频器/PLC 报警代码），不得互套型号、阈值、报警代码、故障代码、维护周期或案例。只收 Arrangement 4D 的 PB/PBS/SPB/LM，不含 Arrangement 1/2/4/4HM/8/9、LMF、HP I/HP II/RBE/RTE/HDBC/HDBI/HDAF/HPBC、SQBI/SQAF、智拓博 JX/ZTURBO B、罗茨、空气悬浮/磁悬浮、多级离心及其他厂家鼓风机；具体型号/叶轮直径/功率/电压/频率/转速按铭牌和随机数据表，不推算。故障章节 Troubleshooting 在 p19–p20，原章无编号，按表起始页记 19-r1～19-r46（p19 r1–r29，p20 r30–r46）；6 组现象 46 条原因：Excessive Vibration 10、Airflow (CFM) Too Low 10、Airflow (CFM) Too High 4、Motor Overheating 5、Excessive Noise 12、Fan Doesn’t Operate 5；原表仅 Trouble/Cause 两列，无 Cure/Remedy 列，fix 为依据手册安装/维护/安全章节写的检查/纠正方向，不冒充原表处置；重复原因按现象各保留，不合并、不改拼写（Motor speed (RPM) to low 两处、Power turned of elsewhere 的 of 照录）。主审裁定手册通用句“misalignment of the belts and/or sheaves”及 Figure 2 “BLOWER SHEAVE”为通用模板残留：本 line 按 Arrangement 4D 直联口径登记，不写皮带/皮带轮/独立风机轴承条目，现场按铭牌 Arrangement 确认。正文振动限值刚性安装 ≤0.40 in/s、隔振安装 ≤0.65 in/s（filter out，突然增大立即停机；振动读数最多每 12 个月复测）；Figure 4 图面文字出现 0.50/0.75 与正文冲突，条目不采用 0.50/0.75 作阈值并注明需核对原件。174°F(79°C) 仅为满载开启式电机正常温度说明，不作报警/停机阈值；热风 >150°F(65°C) 升降温 ≤15°F/min(8°C/min)；基础落地 2–3 倍整套重量、高架支撑≥3 倍、基础比底座大 ≥6 in、管弯距≥2 倍叶轮直径、无风管入口距墙≥1 倍叶轮直径、防雨罩后端 ≥3 in；电机轴承脂 1–2 shots、手动枪≤40 PSI（密封轴承不加油）；叶轮 set screw 扭矩 Table 1 65/165/228/348/504/1104 in·lbƒ，taper-lock Table 2 H95/B192/P192/Q350/R350 in·lbƒ；存放 ≥50°F(10°C)、每月叶轮/电机轴转≥10 转；无油位/油压/轴承温度/振动报警整定值/变频器/传感器故障代码，不得从 zturbo-b 借用。安全门按 LOTO、等叶轮完全停转并防 windmill、防护罩齐全、电气持证电工；p16“若可能运行中给电机轴承加脂”不作为通用步骤，优先停机断电挂牌。同品牌同型号公开 L2 案例 0 篇，46 条原因全部零案例，销售/维修商通用页只作边界；未新增案例。
+            entries:
+              - centrifugal-blower-cincinnati-4d-vibration
+              - centrifugal-blower-cincinnati-4d-low-airflow
+              - centrifugal-blower-cincinnati-4d-high-airflow
+              - centrifugal-blower-cincinnati-4d-motor-overheating
+              - centrifugal-blower-cincinnati-4d-excessive-noise
+              - centrifugal-blower-cincinnati-4d-fan-not-operate
       - id: surface-aerator
         name: 表面曝气机
         status: active

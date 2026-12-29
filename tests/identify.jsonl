@@ -371,6 +371,8 @@
 {"id":"i371","text":"拉姆齐 LS 有轴螺旋输送机电机发热","expect":"line:screw-conveyor-ls-ramsey"}
 {"id":"i372","text":"KSB Amaprop 潜水搅拌机不出流","expect":"line:mixer-ksb-amaprop"}
 {"id":"i373","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"line:mixer-ksb-amaprop"}
+{"id":"i374","text":"Cincinnati Fan Arrangement 4D 离心鼓风机振动大","expect":"line:centrifugal-blower-cincinnati-4d"}
+{"id":"i375","text":"辛辛那提 4D 鼓风机风量不足","expect":"line:centrifugal-blower-cincinnati-4d"}
 {"id":"i376","text":"AVK S36 弹性座封楔式闸阀阀杆漏","expect":"line:valve-avk-s36-s570"}
 {"id":"i377","text":"AVK S570 闸阀操作困难","expect":"line:valve-avk-s36-s570"}
 {"id":"i378","text":"AVK 软密封闸阀法兰连接漏水","expect":"line:valve-avk-s36-s570"}

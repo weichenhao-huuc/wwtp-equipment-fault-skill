@@ -1,0 +1,256 @@
+id: centrifugal-blower-cincinnati-4d-low-airflow
+equipment: Cincinnati Fan Arrangement 4D 离心鼓风机（PB/PBS/SPB/LM）
+applies_to:
+  brand: Cincinnati Fan（SPX Engineered Air Movement）
+  series: Arrangement 4D 离心鼓风机（Models PB/PBS/SPB/LM，CF-23-IOM-24）
+  models:
+  - PB 系列
+  - PBS 系列
+  - SPB 系列
+  - LM 系列
+title: Cincinnati Fan Arrangement 4D 离心鼓风机 Airflow (CFM) Too Low（风量过低）
+phenomenon:
+- Cincinnati Fan 4D 鼓风机风量小
+- Cincinnati Fan 4D 离心鼓风机风量不足
+- Cincinnati Fan Arrangement 4D 风量低
+- 辛辛那提 4D 鼓风机风量不足
+- 辛辛那提 4D 离心鼓风机风量小
+- 4D 鼓风机风量不足
+- 4D 离心鼓风机风量低
+- Cincinnati Fan 鼓风机风量小
+triage:
+- id: q1
+  ask: 先点动确认转向：按手册从电机侧（不是入口侧）观察，叶轮转向是否与铭牌/数据表要求相反？
+  why: 先查最便宜的转向问题（19-r11）；点动时必须装好防护罩，禁止开罩观察。
+  options:
+  - key: a
+    text: 转向相反或与要求不一致
+    conclude:
+    - c1
+  - key: b
+    text: 转向正常
+    then: q2
+  - key: c
+    text: 看不清或不确定
+    then: q2
+- id: q2
+  ask: 检查风管、法兰和阀门：有无明显漏气，或管道/阀门内堵塞、异物遮挡？
+  why: 对应 19-r15 风管泄漏或堵塞；先外观/听漏检查，不拆机。
+  options:
+  - key: a
+    text: 有明显漏气或管道/阀门堵塞
+    conclude:
+    - c5
+  - key: b
+    text: 未见漏气或堵塞
+    then: q3
+  - key: c
+    text: 不确定
+    then: q3
+- id: q3
+  ask: 检查系统过滤器（如配置）：是否明显脏堵？
+  why: 对应 19-r16 过滤器脏堵；是否配置过滤器按现场确认，不假设 4D 标配。
+  options:
+  - key: a
+    text: 过滤器明显脏堵
+    conclude:
+    - c6
+  - key: b
+    text: 过滤器不脏或现场未配过滤器
+    then: q4
+  - key: c
+    text: 不确定
+    then: q4
+- id: q4
+  ask: 检查进出口防护罩：是否被粉尘、纤维或杂物堵塞？
+  why: 对应 19-r17 进出口防护罩堵塞；必须停机断电挂牌后检查。
+  options:
+  - key: a
+    text: 防护罩明显堵塞
+    conclude:
+    - c7
+  - key: b
+    text: 防护罩未见堵塞
+    then: q5
+  - key: c
+    text: 不确定
+    then: q5
+- id: q5
+  ask: 检查阻尼器/阀门开度：是否未按设计调整、阀门未全开或旁通阀开启？
+  why: 对应 19-r14 阻尼器/阀门未调整；观察开度与阀位，不拆机。
+  options:
+  - key: a
+    text: 阻尼器/阀门开度不对或旁通开启
+    conclude:
+    - c4
+  - key: b
+    text: 开度正常
+    then: q6
+  - key: c
+    text: 不确定
+    then: q6
+- id: q6
+  ask: 核对运行转速与随机数据表/铭牌上的 Fan RPM：实际转速是否明显低于要求？
+  why: 对应 19-r13 电机转速过低；应以铭牌/数据表为准，不套其他型号转速。
+  options:
+  - key: a
+    text: 实际转速明显偏低
+    conclude:
+    - c3
+  - key: b
+    text: 转速与数据表相符
+    then: q7
+  - key: c
+    text: 无法测量或不确定
+    then: q7
+- id: q7
+  ask: 检查进出口管道布置：弯头是否离鼓风机进出口过近（手册要求至少 2 倍叶轮直径）？
+  why: 对应 19-r18 弯头离进出口过近；属于安装布置检查。
+  options:
+  - key: a
+    text: 弯头过近
+    conclude:
+    - c8
+  - key: b
+    text: 距离符合要求
+    then: q8
+  - key: c
+    text: 不确定
+    then: q8
+- id: q8
+  ask: 对照随机数据表核对：是实测系统静压/阻力明显高于预期，还是风管设计本身明显不当（管径过小、弯头/变径/过滤过多）？
+  why: 区分 19-r12 实际系统静压高于预期与 19-r19 风管设计不当；两者都属系统侧原因。
+  options:
+  - key: a
+    text: 实测系统静压/阻力高于预期
+    conclude:
+    - c2
+  - key: b
+    text: 风管设计明显不当
+    conclude:
+    - c9
+  - key: c
+    text: 两者均不明显
+    then: q9
+  - key: d
+    text: 不确定
+    then: q9
+- id: q9
+  ask: 若为 LM 系列，检查叶轮相对进口钟罩位置是否偏离或未到位（非 LM 选不适用；不得自行给间隙值）。
+  why: 对应 19-r20，原表只标注 LM models；最后检查这一 LM 专有条目。
+  options:
+  - key: a
+    text: LM 叶轮相对进口钟罩位置偏离或未到位
+    conclude:
+    - c10
+  - key: b
+    text: 位置正常或本机不是 LM 系列
+    other: 手册 Airflow (CFM) Too Low 列出的 10 条原因均未对上；请停机断电挂牌后复测风量/静压/电流，核对铭牌与随机数据表，仍不能解决联系 Cincinnati Fan；不要套用智拓博 B 系列或其他厂家鼓风机的风量/转速/喘振阈值。
+  - key: c
+    text: 看不清或不确定
+    other: 手册 Airflow (CFM) Too Low 列出的原因尚未能全部排除；请按手册检查风管、阀门、过滤器、转速及 LM 叶轮位置后复测，仍不能解决联系 Cincinnati Fan；不要自行拆机或套用其他系列数据。
+causes:
+- id: c1
+  cause: Blower wheel turning in wrong direction (rotation)（叶轮转向错误）
+  prior: high
+  confirm: 按手册从电机侧（不是入口侧）点动观察，叶轮转向与铭牌/数据表要求相反或与 Figure 2 要求不一致；运行时风量低。
+  fix: 停机断电挂牌，由持证电工按电机接线图调整电机接线，重新点动确认转向；观察时防护罩必须齐全，叶轮未停稳不得反转/重启；不得从入口侧判断转向。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r11（Airflow (CFM) Too Low）
+    quote: Blower wheel turning in wrong direction (rotation)
+- id: c2
+  cause: Actual system static pressure (SP) is higher than expected（实际系统静压高于预期）
+  prior: medium
+  confirm: 用压力表/系统测量对照随机数据表，实际系统静压/阻力明显高于设计/预期，风量偏低。
+  fix: 按手册核对系统静压/阻力与数据表，检查风管、过滤器、阀门和下游是否额外阻力；按厂家确认运行点，不要擅自超过数据表 Maximum Safe Fan RPM；手册无具体 SP/CFM 数值，不套用其他系列。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r12（Airflow (CFM) Too Low）
+    quote: Actual system static pressure (SP) is higher than expected
+- id: c3
+  cause: Motor speed (RPM) to low（电机转速过低，原文如此）
+  prior: high
+  confirm: 核对实际运行转速明显低于随机数据表/铭牌 Fan RPM；原文写 “to low”，照录；不得改写成 “too low” 或套其他型号转速。
+  fix: 核对电源频率/电压、电机和调速器设置（如有）与铭牌/数据表；由持证电工检查供电和接线；Arrangement 4D 为直联电机驱动，不给变频器参数或转速整定值。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r13（Airflow (CFM) Too Low）
+    quote: Motor speed (RPM) to low
+- id: c4
+  cause: Dampers or valves not adjusted properly（阻尼器或阀门未调整好）
+  prior: high
+  confirm: 检查发现阻尼器/阀门未按设计调整、阀门未全开或旁通阀开启；运行时风量低。
+  fix: 按系统设计调整阻尼器/阀门开度，确认全行程动作无卡阻、旁通关闭；调整后复测风量/静压/电流，安全门按停机断电挂牌执行。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r14（Airflow (CFM) Too Low）
+    quote: Dampers or valves not adjusted properly
+- id: c5
+  cause: Leaks or obstructions in duct work.（风管泄漏或堵塞，原文含句点）
+  prior: high
+  confirm: 检查风管/法兰/阀门发现明显漏气或管道/阀门内堵塞、异物遮挡；运行时风量低。
+  fix: 停机断电挂牌后检查并封堵风管/法兰漏点，清除管道/阀门内堵塞或异物（进入风管按受限空间/作业许可）；恢复后复测风量。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r15（Airflow (CFM) Too Low）
+    quote: Leaks or obstructions in duct work.
+- id: c6
+  cause: Filters dirty（过滤器脏堵）
+  prior: high
+  confirm: 现场配置的过滤器明显脏堵；是否配过滤器按现场/随机资料确认，不假设 Arrangement 4D 标配过滤器。
+  fix: 停机断电后按过滤器/附件厂家说明清理或更换滤芯；记录/检查压差（如配置），复测风量/电流；不给过滤面积或压差整定值。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r16（Airflow (CFM) Too Low）
+    quote: Filters dirty
+- id: c7
+  cause: Inlet and/or discharge guards are clogged（进出口防护罩堵塞）
+  prior: high
+  confirm: 检查发现进出口防护罩被粉尘、纤维或杂物堵塞；运行时风量低。
+  fix: 停机断电挂牌、等叶轮完全停转并防“windmill”后清除进出口防护罩积尘/杂物，检查叶轮积料；恢复防护罩并复测风量。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r17（Airflow (CFM) Too Low）
+    quote: Inlet and/or discharge guards are clogged
+- id: c8
+  cause: Duct elbow too close to blower inlet and/or discharge（弯头离风机进出口过近）
+  prior: medium
+  confirm: 检查进出口管道，弯头离鼓风机进出口小于手册要求的 2 倍叶轮直径；靠近出口的弯头未按叶轮旋转方向布置。
+  fix: 按手册检查进出口弯头，至少离鼓风机进出口 2 倍叶轮直径，靠近出口的弯头应与叶轮转向一致；按厂家/设计整改风管后复测。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r18（Airflow (CFM) Too Low）
+    quote: Duct elbow too close to blower inlet and/or discharge
+- id: c9
+  cause: Improperly designed duct work（风管设计不当）
+  prior: low
+  confirm: 现场核对/设计核查发现风管设计明显不当（管径过小、弯头/变径/过滤过多、未独立支撑等），与数据表系统阻力不符。
+  fix: 联系 Cincinnati Fan 或设计按手册核对风管（管径、弯头、变径、独立支撑、flexible connectors），按设计整改后复测；不自行给管道尺寸或系统曲线数值。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r19（Airflow (CFM) Too Low）
+    quote: Improperly designed duct work
+- id: c10
+  cause: Blower wheel not properly located relative to the inlet bell (LM models)（LM 系列叶轮相对进口钟罩位置不当）
+  prior: low
+  confirm: 仅 LM 系列：检查发现叶轮相对进口钟罩位置偏离或未到位；原表只标注 LM models，非 LM 不得套用。
+  fix: 联系 Cincinnati Fan 按手册检查 LM 叶轮相对进口钟罩位置；重装后保持 proper wheel-to-inlet clearance（手册未给数值，不得自行输出间隙值），复测风量/静压。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r20（Airflow (CFM) Too Low）
+    quote: Blower wheel not properly located relative to the inlet bell (LM models)
+safety:
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 按手册先停机断电、验电并挂牌上锁（LOTO）；按 p5 等叶轮完全停转并采取机械止转/楔垫防止气流驱动的“windmill”转动后，才可打开检修门或触及可能转动部件；严禁运行中打开检修门、拆防护罩、伸手进入进出口或清理叶轮；所有防护罩（进出口、旋转件、高温件）必须齐全，缺失/损坏立即断电挂牌；电气检查、绝缘测试、拆接线、换熔断器/断路器仅由持证电工执行；自动热保护电机冷却后可能自启，LOTO 前不得检查；高温壳体/排风管防烫；噪声区域护耳；高架平台按防坠落，吊装按方案且不得吊法兰/轴/电机吊环；防爆等级和现场分区按铭牌/现场核实。手册 p16 的“若可能运行中加脂”不作为通用步骤，优先停机断电挂牌；不套用智拓博 B 系列的变频器/传感器/喘振阈值。

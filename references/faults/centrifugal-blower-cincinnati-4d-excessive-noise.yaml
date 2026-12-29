@@ -1,0 +1,294 @@
+id: centrifugal-blower-cincinnati-4d-excessive-noise
+equipment: Cincinnati Fan Arrangement 4D 离心鼓风机（PB/PBS/SPB/LM）
+applies_to:
+  brand: Cincinnati Fan（SPX Engineered Air Movement）
+  series: Arrangement 4D 离心鼓风机（Models PB/PBS/SPB/LM，CF-23-IOM-24）
+  models:
+  - PB 系列
+  - PBS 系列
+  - SPB 系列
+  - LM 系列
+title: Cincinnati Fan Arrangement 4D 离心鼓风机 Excessive Noise（噪声过大）
+phenomenon:
+- Cincinnati Fan 4D 鼓风机噪声大
+- Cincinnati Fan 4D 离心鼓风机噪音大
+- Cincinnati Fan Arrangement 4D 异响
+- 辛辛那提 4D 鼓风机噪声大
+- 辛辛那提 4D 离心鼓风机噪音大
+- 4D 鼓风机噪声大
+- 4D 离心鼓风机噪音大
+- Cincinnati Fan 鼓风机噪声大
+triage:
+- id: q1
+  ask: 停机断电、验电挂牌上锁，等叶轮完全停转并做好防“风车”转动措施后，检查地脚螺栓、叶轮 set screws 或 taper-lock 轮毂是否松动？
+  why: 先查紧固件松动（19-r33），与 Excessive Vibration 的紧固件检查共用同一判据；对应噪声组 19-r33。
+  options:
+  - key: a
+    text: 紧固件松动、缺失或未紧固
+    conclude:
+    - c4
+  - key: b
+    text: 紧固件未见异常
+    then: q2
+  - key: c
+    text: 看不到或不确定
+    then: q2
+- id: q2
+  ask: 检查叶轮与壳体：手动盘车或查看是否有摩擦、碰擦、擦痕或明显变形？
+  why: 对应 19-r30 叶轮在壳体内摩擦；先做不拆机外观/盘车检查。
+  options:
+  - key: a
+    text: 叶轮与壳体有摩擦/碰擦痕迹
+    conclude:
+    - c1
+  - key: b
+    text: 无碰擦痕迹
+    then: q3
+  - key: c
+    text: 看不到或不确定
+    then: q3
+- id: q3
+  ask: 检查叶轮外观：先看是否积附物料、粉尘或异物，再看是否腐蚀、磨损、开裂或缺损（按明显者如实选择）。
+  why: 区分 19-r32 叶轮积料与 19-r31 叶轮磨损/腐蚀；同一节点可分别落到两条原因。
+  options:
+  - key: a
+    text: 叶轮积料/异物附着明显
+    conclude:
+    - c3
+  - key: b
+    text: 叶轮腐蚀、磨损、开裂或缺损
+    conclude:
+    - c2
+  - key: c
+    text: 叶轮本体外观未见异常
+    then: q4
+  - key: d
+    text: 看不到或不确定
+    then: q4
+- id: q4
+  ask: 检查支撑结构：是否明显单薄、变形、设计不当，或缺少足够支撑/交叉支撑？
+  why: 对应 19-r40 支撑结构设计不当或故障；先外观/结构检查。
+  options:
+  - key: a
+    text: 支撑结构明显单薄、变形或设计不当
+    conclude:
+    - c11
+  - key: b
+    text: 支撑结构未见异常
+    then: q5
+  - key: c
+    text: 不确定
+    then: q5
+- id: q5
+  ask: 运行时观察压力/气流/噪声是否呈周期性波动，改变转速（不超过最大安全转速）、阀门开度或隔离基础后噪声是否明显变化，从而确认系统共振或压力脉动？
+  why: 对应 19-r39 系统共振或脉动；用运行观察/对比判断，不拆机。
+  options:
+  - key: a
+    text: 确认系统共振或压力脉动
+    conclude:
+    - c10
+  - key: b
+    text: 未见明显共振/脉动
+    then: q6
+  - key: c
+    text: 无法判断
+    then: q6
+- id: q6
+  ask: 检查系统其他设备/管路：噪声或振动是否来自风管、支架或其他设备（比较其他设备启停/隔离前后）？
+  why: 对应 19-r38 振动源来自系统其他部位；先区分外部振源。
+  options:
+  - key: a
+    text: 确认振动/噪声源在系统其他设备或管路
+    conclude:
+    - c9
+  - key: b
+    text: 未发现外部振源
+    then: q7
+  - key: c
+    text: 不确定
+    then: q7
+- id: q7
+  ask: 结合系统设计与安装检查：是否因系统阻力过高、阀门关小、风管弯头/变径布置不当等使鼓风机接近失速工况（噪声/振动随阻力增大而加重）？
+  why: 对应 19-r41 风机接近失速；按手册系统设计与安装条件判断，不靠猜。
+  options:
+  - key: a
+    text: 确认接近失速工况（系统设计/安装不当）
+    conclude:
+    - c12
+  - key: b
+    text: 未发现失速迹象
+    then: q8
+  - key: c
+    text: 不确定
+    then: q8
+- id: q8
+  ask: 检查电机轴承润滑/状态：带 grease fittings 的电机是否缺润滑；若为密封终身润滑轴承则选“不适用/已排除”（不得给密封轴承加脂）。
+  why: 区分 19-r37 电机轴承需润滑（仅可再润滑电机）与 19-r35 电机轴承磨损；Arrangement 4D 直联，只查电机轴承。
+  options:
+  - key: a
+    text: 带 grease fittings 的电机轴承缺润滑
+    conclude:
+    - c8
+  - key: b
+    text: 电机轴承已润滑或为密封终身润滑轴承
+    then: q9
+  - key: c
+    text: 电机轴承有明显磨损/松旷/卡滞/异响
+    conclude:
+    - c6
+  - key: d
+    text: 不确定
+    then: q9
+- id: q9
+  ask: 用百分表或拆检检查电机轴是否弯曲？
+  why: 对应 19-r34 电机轴弯曲；与电机不平衡分开检查。
+  options:
+  - key: a
+    text: 电机轴弯曲
+    conclude:
+    - c5
+  - key: b
+    text: 电机轴未见弯曲
+    then: q10
+  - key: c
+    text: 做不了或不确定
+    then: q10
+- id: q10
+  ask: 排除叶轮积料/磨损、轴弯和轴承后，做振动分析或动平衡检查：是否判定电机不平衡（电机转子/叶轮动平衡超差）？
+  why: 最后查 19-r36 电机不平衡；仍对不上交厂家，不另造原因。
+  options:
+  - key: a
+    text: 判定电机不平衡
+    conclude:
+    - c7
+  - key: b
+    text: 未发现电机不平衡
+    other: 手册 Excessive Noise 列出的 12 条原因均未对上；请停机断电、等叶轮完全停转并防“风车”后，复测噪声/振动并联系 Cincinnati Fan 或授权服务人员；不要自行拆解高速旋转部件，不要套用智拓博 B 系列或其他厂家噪声/振动阈值。
+  - key: c
+    text: 做不了或不确定
+    other: 手册 Excessive Noise 列出的 12 条原因尚未能全部排除；请按手册检查紧固件、叶轮、支撑、系统共振/失速和电机后复测噪声，仍不能解决联系 Cincinnati Fan；不要自行拆机或套用其他系列阈值。
+causes:
+- id: c1
+  cause: Wheel rubbing inside of housing（叶轮在壳体内摩擦/碰擦）
+  prior: high
+  confirm: 停机断电挂牌、等叶轮停稳并防“风车”后，手动盘车或查看发现叶轮与壳体摩擦、碰擦、擦痕或明显变形；运行时噪声大。
+  fix: 停机断电挂牌后检查叶轮与壳体擦痕、松动/变形/积料；联系厂家按 proper wheel-to-inlet clearance 处理（手册未给间隙值，不自行输出）；恢复后手转确认无碰擦再试运行。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r30（Excessive Noise）
+    quote: Wheel rubbing inside of housing
+- id: c2
+  cause: Worn or corroded blower wheel（叶轮磨损或腐蚀）
+  prior: high
+  confirm: 检查或拆检发现叶轮叶片腐蚀、磨损、开裂或缺损；运行时噪声大。
+  fix: 检查叶轮磨损/腐蚀；严重、开裂、缺叶片或过度磨损的叶轮必须更换；更换/清洁后按手册做平衡并在电机轴上 trim balance；具体规格联系 Cincinnati Fan，不推算。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r31（Excessive Noise）
+    quote: Worn or corroded blower wheel
+- id: c3
+  cause: Accumulation of foreign material on blower wheel（叶轮积料/异物附着）
+  prior: high
+  confirm: 检查叶轮发现物料、粉尘或异物积附在叶片上；运行时噪声大。
+  fix: 停机断电挂牌、等叶轮停稳并防“风车”后清除叶轮积料，检查有无腐蚀/磨损；清洁后按手册重新平衡并 trim balance，复测噪声/振动；易积料介质按手册定期停机上锁检查。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r32（Excessive Noise）
+    quote: Accumulation of foreign material on blower wheel
+- id: c4
+  cause: Loose mounting bolts, set screws or taper-lock hubs（地脚螺栓、set screws 或 taper-lock 轮毂松动）
+  prior: high
+  confirm: 停机断电挂牌、等叶轮停稳并防“风车”后发现地脚螺栓、叶轮 set screws 或 taper-lock 轮毂松动、缺失或未紧固；运行时噪声大。
+  fix: 按手册 Table 1/2 检查并按扭矩重新紧固地脚螺栓、叶轮 set screws 或 taper-lock 轮毂；拆松或损坏的 set screw 必须换新（knurled, cup-point, nylon locking patch），不得复用；复测噪声/振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r33（Excessive Noise）
+    quote: Loose mounting bolts, set screws or taper-lock hubs
+- id: c5
+  cause: Bent motor shaft（电机轴弯曲）
+  prior: low
+  confirm: 用百分表或拆检确认电机轴弯曲；运行时噪声大，且叶轮积料/腐蚀、紧固件松动等外部原因已排除。
+  fix: 联系 Cincinnati Fan 或合格电机维修人员检查/更换电机轴或电机；不自行校直，不输出轴径、轴承型号或扭矩；装复后按手册复测噪声/振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r34（Excessive Noise）
+    quote: Bent motor shaft
+- id: c6
+  cause: Worn motor bearings（电机轴承磨损）
+  prior: medium
+  confirm: 停机断电后检查/听诊电机轴承，发现松旷、卡滞、明显异响或过热等磨损迹象；运行时噪声大。
+  fix: 按电机制造厂要求检查/更换电机轴承；密封终身润滑轴承不加油，可再润滑轴承按电机厂家说明执行；不输出轴承型号或更换扭矩；装复后复测噪声/振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r35（Excessive Noise）
+    quote: Worn motor bearings
+- id: c7
+  cause: Motor out of balance（电机不平衡）
+  prior: low
+  confirm: 排除叶轮积料/磨损、轴弯和轴承后，振动分析或动平衡检查判定电机转子/叶轮不平衡；运行时噪声大。
+  fix: 先检查叶轮积料/磨损并清洁或更换；仍不平衡时联系厂家或做现场动平衡/trim balance；不自行加配重，不套用其他系列动平衡限值。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r36（Excessive Noise）
+    quote: Motor out of balance
+- id: c8
+  cause: Motor bearings need lubrication（电机轴承需要润滑，仅限带 grease fittings 的电机）
+  prior: medium
+  confirm: 仅带 grease fittings 的电机：检查发现电机轴承缺润滑/润滑脂干涸；密封终身润滑轴承不适用，不得按本条给密封轴承加脂。
+  fix: 按电机制造厂要求加脂：一般 1–2 shots、手动枪不超过 40 PSI，勿过量，使用相容润滑脂；密封终身润滑轴承不加油；优先停机断电挂牌，若厂家允许运行中加脂须有防护和风险评估；加脂后仍有噪声按轴承磨损继续查。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r37（Excessive Noise）
+    quote: Motor bearings need lubrication
+- id: c9
+  cause: Vibration originating elsewhere in system（振动源来自系统其他部位）
+  prior: low
+  confirm: 比较其他设备启停/隔离前后，确认风机噪声/振动来自风管、支架或其他设备，而非风机本体。
+  fix: 检查系统其他设备/管道振动源，处理外部振源或管路支撑；不把外部振动写成电机/叶轮故障。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r38（Excessive Noise）
+    quote: Vibration originating elsewhere in system
+- id: c10
+  cause: System resonance or pulsation（系统共振或压力脉动）
+  prior: low
+  confirm: 运行时压力/气流/噪声呈周期性波动，改变转速（不超过最大安全转速）、阀门开度或隔离基础后噪声明显变化，确认系统共振或脉动。
+  fix: 按手册联系厂家/设计核对系统共振与压力脉动（检查管道支撑、阀门/阻尼器、运行点）；不得擅自超过数据表 Maximum Safe Fan RPM，不编造共振频率或脉动阈值。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r39（Excessive Noise）
+    quote: System resonance or pulsation
+- id: c11
+  cause: Inadequate or faulty design of blower support structure（鼓风机支撑结构设计不当或故障）
+  prior: medium
+  confirm: 检查发现支撑结构明显单薄、变形、设计不当，或缺少足够支撑/交叉支撑；运行时噪声大。
+  fix: 按手册核查支撑结构承载至少 3 倍整套鼓风机/电机重量、节点满焊、充分支撑并加交叉支撑防侧摆；加固后复测噪声/振动。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r40（Excessive Noise）
+    quote: Inadequate or faulty design of blower support structure
+- id: c12
+  cause: Blower operating near stall condition due to incorrect system design or installation（系统设计或安装不当导致鼓风机接近失速）
+  prior: medium
+  confirm: 结合系统设计与安装检查，因系统阻力过高、阀门关小、风管弯头/变径布置不当等使鼓风机接近失速，噪声/振动随阻力增大而加重。
+  fix: 按手册检查系统设计与安装（风管弯头距、变径、阀门/过滤器/下游阻力、叶轮位置）；联系厂家确认运行点，严禁擅自超最大安全转速或关小阀门憋压；按厂家意见整改后复测。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p20 / 19-r41（Excessive Noise）
+    quote: Blower operating near stall condition due to incorrect system design or installation
+safety:
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 按手册先停机断电、验电并挂牌上锁（LOTO）；按 p5 等叶轮完全停转并采取机械止转/楔垫防止气流驱动的“windmill”转动后，才可打开检修门或触及可能转动部件；严禁运行中打开检修门、拆防护罩、伸手进入进出口或清理叶轮；所有防护罩（进出口、旋转件、高温件）必须齐全，缺失/损坏立即断电挂牌；电气检查、绝缘测试、拆接线、换熔断器/断路器仅由持证电工执行；自动热保护电机冷却后可能自启，LOTO 前不得检查；高温壳体/排风管防烫；噪声区域护耳；高架平台按防坠落，吊装按方案且不得吊法兰/轴/电机吊环；防爆等级和现场分区按铭牌/现场核实。手册 p16 的“若可能运行中加脂”不作为通用步骤，优先停机断电挂牌；不套用智拓博 B 系列的变频器/传感器/喘振阈值。

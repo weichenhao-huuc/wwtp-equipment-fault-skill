@@ -1,0 +1,125 @@
+id: centrifugal-blower-cincinnati-4d-high-airflow
+equipment: Cincinnati Fan Arrangement 4D 离心鼓风机（PB/PBS/SPB/LM）
+applies_to:
+  brand: Cincinnati Fan（SPX Engineered Air Movement）
+  series: Arrangement 4D 离心鼓风机（Models PB/PBS/SPB/LM，CF-23-IOM-24）
+  models:
+  - PB 系列
+  - PBS 系列
+  - SPB 系列
+  - LM 系列
+title: Cincinnati Fan Arrangement 4D 离心鼓风机 Airflow (CFM) Too High（风量过高）
+phenomenon:
+- Cincinnati Fan 4D 鼓风机风量过大
+- Cincinnati Fan 4D 离心鼓风机风量太大
+- Cincinnati Fan Arrangement 4D 风量高
+- Cincinnati Fan Arrangement 4D 离心鼓风机风量过大
+- Cincinnati Fan Arrangement 4D 离心鼓风机风量太大
+- Cincinnati Fan Arrangement 4D 离心鼓风机风量高
+- 辛辛那提 4D 鼓风机风量过大
+- 辛辛那提 4D 离心鼓风机风量高
+- 4D 鼓风机风量过大
+- 4D 离心鼓风机风量太大
+- Cincinnati Fan 鼓风机风量高
+triage:
+- id: q1
+  ask: 检查系统过滤器（如配置/设计有）：是否缺失或未安装到位？
+  why: 先查最直观的过滤器缺失（19-r23）；是否配置过滤器按现场/设计确认。
+  options:
+  - key: a
+    text: 过滤器缺失或未装到位
+    conclude:
+    - c3
+  - key: b
+    text: 过滤器已安装到位，或现场无过滤器
+    then: q2
+  - key: c
+    text: 不确定
+    then: q2
+- id: q2
+  ask: 检查阻尼器/阀门开度：是否开度过大、未按设计调整或旁通阀开启？
+  why: 对应 19-r24 阻尼器/阀门未调整；先看阀位。
+  options:
+  - key: a
+    text: 开度过大、未调整或旁通开启
+    conclude:
+    - c4
+  - key: b
+    text: 开度正常
+    then: q3
+  - key: c
+    text: 不确定
+    then: q3
+- id: q3
+  ask: 核对实际运行转速与铭牌/数据表：实际转速是否偏低或与数据表不符（原表此组写 Motor speed (RPM) to low，照录；现场以实测和数据表对照为准）？
+  why: 对应 19-r22；原文在 Too High 组写 “to low”，照录不改写，现场只核对实际转速是否异常。
+  options:
+  - key: a
+    text: 实际转速异常偏低或与数据表不符
+    conclude:
+    - c2
+  - key: b
+    text: 转速与数据表相符
+    then: q4
+  - key: c
+    text: 无法测量或不确定
+    then: q4
+- id: q4
+  ask: 用风量/静压测量对照随机数据表：实际系统静压/阻力是否明显低于预期（如旁通、管路短路、系统阻力小、阀门内漏）？
+  why: 最后查 19-r21 实际静压低于预期；仍对不上交厂家，不另造原因。
+  options:
+  - key: a
+    text: 实际系统静压/阻力明显低于预期
+    conclude:
+    - c1
+  - key: b
+    text: 实际静压与数据表相符或无明显异常
+    other: 手册 Airflow (CFM) Too High 列出的 4 条原因均未对上；请停机断电挂牌后复测风量/静压/电流，核对铭牌与随机数据表，仍不能解决联系 Cincinnati Fan；不要套用智拓博 B 系列或其他厂家鼓风机数据。
+  - key: c
+    text: 不确定
+    other: 手册 Airflow (CFM) Too High 列出的 4 条原因尚未能全部排除；请按手册检查过滤器、阻尼器/阀门、实际转速和系统静压后联系 Cincinnati Fan；不要自行拆机或超最大安全转速调整。
+causes:
+- id: c1
+  cause: Actual system static pressure (SP) is lower than expected（实际系统静压低于预期）
+  prior: medium
+  confirm: 用风量/静压测量对照数据表，实际系统静压/阻力明显低于设计/预期（系统阻力小、旁通、阀门内漏或管路短路），风量偏高。
+  fix: 核对实际系统静压/阻力与数据表，检查旁通、阀门内漏和管道短路；按系统设计调整或联系厂家确认运行点；不自行给 SP 阈值，不超过数据表 Maximum Safe Fan RPM。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r21（Airflow (CFM) Too High）
+    quote: Actual system static pressure (SP) is lower than expected
+- id: c2
+  cause: Motor speed (RPM) to low（原文如此；在 Airflow (CFM) Too High 组照录）
+  prior: medium
+  confirm: 原表 Airflow (CFM) Too High 组写 “Motor speed (RPM) to low”，照录原文；现场以实测转速是否异常偏低/与数据表不符为准，不擅自改写为“转速过高”，也不套用其他系列转速值。
+  fix: 现场核对电机实际转速、电源频率/电压与铭牌/数据表；由持证电工/厂家检查电机或调速设置（如有）；原文未给整定值，不自行改写成“提高/降低转速”的通用指令。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r22（Airflow (CFM) Too High）
+    quote: Motor speed (RPM) to low
+- id: c3
+  cause: Filter not in place（过滤器未安装/未就位）
+  prior: high
+  confirm: 按现场/设计应配置过滤器的系统，检查发现过滤器缺失或未安装到位；风量偏高。
+  fix: 停机断电后按系统设计安装/复位过滤器（具体型式/规格按现场配置，不假设 4D 标配），确认无旁通后复测风量/电流。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r23（Airflow (CFM) Too High）
+    quote: Filter not in place
+- id: c4
+  cause: Dampers or valves not adjusted properly（阻尼器或阀门未调整好）
+  prior: high
+  confirm: 检查发现阻尼器/阀门开度过大、未按设计调整或旁通阀开启；运行时风量偏高。
+  fix: 按系统设计调整阻尼器/阀门开度，确认全行程动作无卡阻、旁通关闭；调整后复测风量/静压/电流。
+  sources:
+  - type: manual
+    doc: centrifugal-blower-cincinnati-4d
+    section: Troubleshooting p19 / 19-r24（Airflow (CFM) Too High）
+    quote: Dampers or valves not adjusted properly
+safety:
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 按手册先停机断电、验电并挂牌上锁（LOTO）；按 p5 等叶轮完全停转并采取机械止转/楔垫防止气流驱动的“windmill”转动后，才可打开检修门或触及可能转动部件；严禁运行中打开检修门、拆防护罩、伸手进入进出口或清理叶轮；所有防护罩（进出口、旋转件、高温件）必须齐全，缺失/损坏立即断电挂牌；电气检查、绝缘测试、拆接线、换熔断器/断路器仅由持证电工执行；自动热保护电机冷却后可能自启，LOTO 前不得检查；高温壳体/排风管防烫；噪声区域护耳；高架平台按防坠落，吊装按方案且不得吊法兰/轴/电机吊环；防爆等级和现场分区按铭牌/现场核实。手册 p16 的“若可能运行中加脂”不作为通用步骤，优先停机断电挂牌；不套用智拓博 B 系列的变频器/传感器/喘振阈值。

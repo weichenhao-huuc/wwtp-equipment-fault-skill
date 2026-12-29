@@ -745,6 +745,12 @@
 {"id":"c745","kind":"diagnose","text":"Amaprop 潜水搅拌器推流不足","expect":"mixer-ksb-amaprop-insufficient-flow"}
 {"id":"c746","kind":"diagnose","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"mixer-ksb-amaprop-overcurrent"}
 {"id":"c747","kind":"diagnose","text":"KSB Amaprop 潜水搅拌机振动大","expect":"mixer-ksb-amaprop-vibration-noise"}
+{"id":"c748","kind":"diagnose","text":"Cincinnati Fan 4D 离心鼓风机振动大","expect":"centrifugal-blower-cincinnati-4d-vibration"}
+{"id":"c749","kind":"diagnose","text":"辛辛那提 4D 鼓风机风量不足","expect":"centrifugal-blower-cincinnati-4d-low-airflow"}
+{"id":"c750","kind":"diagnose","text":"Cincinnati Fan Arrangement 4D 离心鼓风机风量过大","expect":"centrifugal-blower-cincinnati-4d-high-airflow"}
+{"id":"c751","kind":"diagnose","text":"辛辛那提 4D 离心鼓风机电机过热","expect":"centrifugal-blower-cincinnati-4d-motor-overheating"}
+{"id":"c752","kind":"diagnose","text":"Cincinnati Fan 4D 鼓风机噪声大","expect":"centrifugal-blower-cincinnati-4d-excessive-noise"}
+{"id":"c753","kind":"diagnose","text":"Cincinnati Fan Arrangement 4D 鼓风机启动不了","expect":"centrifugal-blower-cincinnati-4d-fan-not-operate"}
 {"id":"c754","kind":"diagnose","text":"AVK S36 闸阀阀杆漏","expect":"valve-avk-s36-s570-stem-leak"}
 {"id":"c755","kind":"diagnose","text":"AVK S570 阀盖结合面漏","expect":"valve-avk-s36-s570-bonnet-leak"}
 {"id":"c756","kind":"diagnose","text":"AVK S570 法兰连接漏水","expect":"valve-avk-s36-s570-pipe-connection-leak"}

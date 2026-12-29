@@ -72,11 +72,11 @@ catalog 是**全库总目录**：`validate.py` 会检查每个故障条目恰好
 | `scripts/resolve.py` | 未知设备定位（4 类结果：系列 / 子类 / 大类 / 没认出） |
 | `scripts/lookup.py` | 按 scope 过滤后的条目检索；匹配词由 `catalog.line_tokens` 统一生成：`aliases` 按 `/` 拆同义写法，`series` 只拆括号外 `/` 并过滤子类泛称，`models` 整段保留不拆单位/选项 |
 | `scripts/validate.py` | 原有校验 + catalog 完整性/一致性校验（条目必登记、models 对齐、别称不跨子类重复） |
-| `tests/identify.jsonl` | 设备定位测试（373 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德 BK、BKW/锦工/丰源/连成/Wilo/EBARA/龙粤带式压滤机/TEIO ZDY 带式压滤机/江苏如克转鼓格栅/GOT CORP/WASTEX RDS 外进流转鼓格栅/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/江苏蔚联 QLD 启闭机/智拓博 B 系列离心鼓风机/上海斯频德冷却塔/Marley NC 冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机/恒丰泰搅拌装置/格兰富 DDA 计量泵/景津 KZG-U 压滤机/SEEPEX BN 螺杆泵/同臣 TECH 叠螺脱水机/Fudi 卧螺离心机/泰默 LS 螺旋输送机/KSB Amaprop 潜水搅拌机 系列） |
-| `tests/cases.jsonl` | 检索分类测试（747 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/EBARA DL W/C/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/Wilo-Rexa PRO-S03/Wilo-Rexa MINI3-S/连成 WQX/兰江格栅/江苏如克转鼓格栅/GOT CORP/WASTEX RDS 外进流转鼓格栅/华东风机 HDSR/百事德 BK/百事德 BKW/锦工 JGR/丰源 FSR/龙粤带式压滤机/TEIO ZDY 带式压滤机/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/上海斯频德冷却塔/Marley NC 冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机/恒丰泰搅拌装置/Grundfos DDA 计量泵/景津 KZG-U 压滤机/SEEPEX BN 螺杆泵/同臣 TECH 叠螺脱水机/Fudi 卧螺离心机/泰默 LS 螺旋输送机/KSB Amaprop 潜水搅拌机 正例、6 条歧义、超范围、模糊） |
-| `tests/triage_paths.jsonl` | 追问树路径测试（2640 条，覆盖全部 467 条故障条目；本轮新增 KSB Amaprop 4 条条目 / 19 条原因 conclude 与 4 条 other，共 23 条） |
+| `tests/identify.jsonl` | 设备定位测试（378 条：型号、子类、大类、planned、未认出、多系列歧义、多设备拆句、格兰富/KSB/Flygt/华东风机/百事德 BK、BKW/锦工/丰源/连成/Wilo/EBARA/龙粤带式压滤机/TEIO ZDY 带式压滤机/江苏如克转鼓格栅/GOT CORP/WASTEX RDS 外进流转鼓格栅/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/江苏蔚联 QLD 启闭机/智拓博 B 系列离心鼓风机/Cincinnati Fan 4D 离心鼓风机/上海斯频德冷却塔/Marley NC 冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机/恒丰泰搅拌装置/格兰富 DDA 计量泵/景津 KZG-U 压滤机/SEEPEX BN 螺杆泵/同臣 TECH 叠螺脱水机/Fudi 卧螺离心机/泰默 LS 螺旋输送机/KSB Amaprop 潜水搅拌机 系列） |
+| `tests/cases.jsonl` | 检索分类测试（758 条：Sulzer/DESMI/格兰富 SL1–SLV/格兰富 SE–SL 9–30 kW/KSB Amarex N/KSB Amarex KRT/KSB Amarex N S 32-160/Flygt 3102/3127/3085/3069/3171/3202/3301/3231/3306/3312/3315/3356/3400/3531/3153/ABS XFP PE1–PE3/EBARA DKEU–DKEXU/EBARA DL W/C/南方泵业 WQ–WQF–WQ(JY)–WQ-QG/上海连成 WQ(II)/Wilo-Rexa PRO-S04/Wilo-Rexa PRO-S03/Wilo-Rexa MINI3-S/连成 WQX/兰江格栅/江苏如克转鼓格栅/GOT CORP/WASTEX RDS 外进流转鼓格栅/华东风机 HDSR/百事德 BK/百事德 BKW/锦工 JGR/丰源 FSR/龙粤带式压滤机/TEIO ZDY 带式压滤机/金凯地板框压滤机/智楷卧螺离心机/唐山天兴刮泥机/上海斯频德冷却塔/Marley NC 冷却塔/川源 SAR 表面曝气机/如克 PD-500 皮带输送机/恒丰泰搅拌装置/Grundfos DDA 计量泵/景津 KZG-U 压滤机/SEEPEX BN 螺杆泵/同臣 TECH 叠螺脱水机/Fudi 卧螺离心机/泰默 LS 螺旋输送机/KSB Amaprop 潜水搅拌机 正例、6 条歧义、超范围、模糊） |
+| `tests/triage_paths.jsonl` | 追问树路径测试（2705 条，覆盖全部 478 条故障条目；本轮新增 Cincinnati Fan 4D 6 条条目 / 46 条原因 52 条、AVK 5 条条目 / 6 条原因 13 条） |
 
-`python scripts/eval.py` 现在跑五块：检索分类 747 + 设备定位 373 + 追问树 2640 + 未知型号推断 30 + 未知型号诊断路径 81 = 3871 项。
+`python scripts/eval.py` 现在跑五块：检索分类 758 + 设备定位 378 + 追问树 2705 + 未知型号推断 30 + 未知型号诊断路径 81 = 3952 项。
 
 ## 以后怎么加新设备/新案例
 
