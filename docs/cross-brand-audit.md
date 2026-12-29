@@ -279,3 +279,14 @@
 - **C3 边界**：采购/招标公告（晋阳污水处理厂、石柱污水处理厂、广州净水猎德、镇江征润洲等）只作边界不挂，其中石柱采购公告虽有“内螺旋磨损严重、衬板磨穿”近失信息，但属采购公告不采用；鸡西污水处理厂污泥间无轴螺旋绞龙断裂、岳阳长炼水务二污 J2616 螺旋断裂均未对应“弯曲/磨损/堵塞”等原因代码，不挂；锦州女儿河北控水务、烟台辛安河等未注明无轴，不挂；辽宁/浙江/江苏等水利生态页面及英文监管报告未给出具体无轴螺旋案例，采购公告/论坛/UGC/厂商匿名案例不入。
 - **文件改动**：新增 3 个 `references/cases/*.md`；修改 `references/faults/screw-conveyor-duan-wls-blockage.yaml`、`-bushing-loose.yaml`、`-low-output.yaml`；同步 `README.md`、`SKILL.md`、`references/catalog.yaml`、`docs/cross-brand-audit.md`。
 - **合并后全库统计**：案例 359 篇（已引用 312、未挂载 47），引用 1308 次；有案例条目 379/511、原因 943/2121；零原因 1178、整条零案例 132；`validate.py` 511/511、`eval.py` 4165/4165 全过。
+
+## 2026-12-29 任务 105 上海沪工 HD741H 液动止回蝶阀零案例回补
+
+- **范围**：`valve-hugong-hd741h` 的 9 条整条零案例条目 / 21 条原因（7.1-r1–7.1-r8、7.2-r1–7.2-r10、7.3-r1–7.3-r3）；只收上海沪工 HD741H 液动止回蝶阀，不并入电动/手动蝶阀、闸阀、其他止回阀型号、其他厂家/执行机构，不套数值、不计型号级覆盖。
+- **新增案例**：6 篇跨品牌/跨型号/跨行业低置信弱旁证——`leizhou-1000mw-hydraulic-check-butterfly-valve-2021`（雷州电厂 DN2400 全液控止回蝶阀，油缸密封外漏、滤芯碎屑堵节流阀/溢流阀等）、`xizhijiang-pump-station-hydraulic-butterfly-valve-2006`（西枝江泵站 DN1400 液压缓闭蝶阀，调节阀堵塞、PST 继电器线圈烧毁、O 形圈漏油）、`xianan-pump-station-hydraulic-check-butterfly-valve-2015`（峡南泵站 DX7K41X-10，吸油滤油器堵塞、溢流阀未调定、油位低、油泵平键/滑靴损坏、阀内杂物致频繁打压）、`yulong-waterworks-filter-valve-leak-2021`（玉龙水厂电动蝶阀盘根磨损渗漏）、`luoyang-hongxing-cooling-water-butterfly-valve-2024`（洛阳炼化宏达蝶阀填料压盖螺栓锈蚀断裂）、`jtekt-hydraulic-pump-reverse-rotation-2026`（JTEKT 匿名客户液压泵电机配线相反→反转不吸油无压力）。同品牌同型号 HD741H 四要素公开案例 0 篇。
+- **复用既有案例**：`shanghai-xinghuo-centrifuge-solenoid-leak`（7.1-r1）、`hangzhou-xiaoshan-airport-gate-valve-2025`（7.1-r2）、`jinbang-chemical-fbxy-filter-press-2023`（7.1-r7/r8、7.2-r3/r5/r6）、`zhongtai-coking-quick-open-filter-press-2018`（7.1-r7、7.2-r5/r6）、`qingxi-top-cover-drainage-fuse-2002`（7.3-r2/r3）、`rutherglen-ksb-pump-station-contactor-2026`（7.3-r2），旧文件未改。
+- **挂载结果**：28 次引用 / 12 篇去重案例，覆盖 18/21 条原因、9/9 条条目脱离整条零案例——seat-leak c1/c2/c4；stem-leak c1/c2；hydraulic-noise c1/c2；no-pressure c1/c2/c3；pump-noise c1/c2/c3/c4；pressure-drop c1；oil-leak c2；control-failure c2；solenoid-no-power c1。均为跨品牌/跨型号/跨行业低置信旁证（如雷州/西枝江仅支持“关闭不到位”状态而非限位螺栓；洛阳螺栓为断裂非松动；青溪为控制电源保险/中间继电器整流二极管而非电磁阀整流回路），不套数值、不计型号级覆盖。
+- **仍零案例原因**：7.1-r3（密封面过盈量太小/紧定螺钉松动）、7.2-r9（手册该行“外漏—整流回路保险管烧坏”原因/排除疑错位）、7.3-r1（振动致触头及接线松动→控制失灵）。8 类渠道实检未见四要素案例，通用产品页/维护手册/培训文只作边界；既有同类阀门案例（yibin-check-valve 阀芯脱落、太原汾东/Sheboygan 逆止阀堵塞等）不满足本轮具体原因，未挂。
+- **C3 边界**：绍兴柯桥柯西泵站止回阀漏水（换密封圈无效后改造）缺明确检查原因，只记边界；德国莱克/维替液控蝶阀故障表与 HD741H 手册表格同源，不属公开维修案例；采购公告、论坛 UGC、通用阀门故障表不入。
+- **文件改动**：新增 6 个 `references/cases/*.md`；修改 9 个 `references/faults/valve-hugong-hd741h-*.yaml`（seat-leak、stem-leak、hydraulic-noise-bubbles、no-pressure、pump-noise、pressure-drop、oil-leak、control-failure、solenoid-no-power）；同步 `README.md`、`SKILL.md`、`references/catalog.yaml`、`docs/cross-brand-audit.md`。
+- **合并后全库统计**：案例 365 篇（已引用 318、未挂载 47），引用 1336 次；有案例条目 388/511、原因 961/2121；零原因 1160、整条零案例 123；`validate.py` 511/511、`eval.py` 4165/4165 全过。
