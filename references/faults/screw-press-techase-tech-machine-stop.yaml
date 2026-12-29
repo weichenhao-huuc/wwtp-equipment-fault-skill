@@ -65,6 +65,23 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r13
     quote: ① 污泥堵塞
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、同机型机理旁证：眉山 SC-303 叠螺机曾发生2次堵塞故障，因长期未冲洗动/静环造成环间堵塞或纤维缠绕螺旋轴；仅佐证污泥/纤维堵塞，原文现象为处理量减小而非整机停机，不套数值、不计型号级覆盖。
+    quote: 长时间未对动、静环冲洗，造成环与环之间堵塞
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型极弱旁证：上海某自来水厂叠螺机因高浊度排泥、环片间隙过小和螺旋轴磨损出现污泥堵塞/出泥端堵轴；仅佐证污泥堵塞可影响运行，原文未写整机停机，不套数值、不计型号级覆盖。
+    quote: 出泥端出现堵轴情况，泥无法及时排除
+
 - id: c2
   cause: 驱动电机故障
   prior: high
@@ -75,6 +92,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r14
     quote: ② 驱动电机故障
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、同机型机理旁证：眉山 SC-303 叠螺机2台主机电机烧毁，一台过载、一台缺项；仅佐证驱动电机故障→停机，不套电流/保护参数数值、不计型号级覆盖。
+    quote: 其中一台电机因过载烧毁，另一台因缺项烧毁
+
 - id: c3
   cause: 变频器故障
   prior: high
@@ -85,6 +111,23 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r15
     quote: ③ 变频器故障
+  - type: case
+    case_id: shaoxing-phase2-centrifuge-2020
+    title: 绍兴污泥处理二期工程进口离心机稳定运行措施
+    author: 姚斌、蔡芝斌
+    year: 2020
+    venue: 《中国给水排水》2020年第2期（第36卷），119–122页
+    note: 跨品牌、跨设备弱旁证：绍兴污泥二期进口离心机控制柜变频器、程序模块老化严重，控制系统故障率高，经常性报警停机；仅佐证变频器故障→报警停机，原文为离心机，不套运行参数、不计型号级覆盖。
+    quote: 离心机的控制柜变频器、程序模块老化严重，控制系统故障率高， 造成离心机经常性报警停机
+  - type: case
+    case_id: lanzhou-petrochemical-wwtp-centrifuge-instrument-faults-2010
+    title: 卧螺离心机的维护保养与常见故障处理
+    author: 程浩、杜志鹏
+    year: 2010
+    venue: 《甘肃科技》2010年第23期，77–78、178页
+    note: 跨品牌、跨行业极弱旁证：兰州石化污水厂离心机变频器故障报警，显示过载、外部设备故障、功率模块故障等，晃电/粉尘散热不畅为原因；仅佐证变频器故障可报警，原文未逐字写停机，不套数值、不计型号级覆盖。
+    quote: 显示故障信息主要有变频器过载、外部设备故障、功率模块故障等
+
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

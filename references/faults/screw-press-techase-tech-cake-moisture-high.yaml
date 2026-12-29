@@ -79,6 +79,23 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r16
     quote: ① 背压板未旋紧，间隙增大
+  - type: case
+    case_id: luzhou-luth-screw-press-2024
+    title: 叠螺污泥脱水装置运行总结
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站转载；2024-04-30
+    note: 跨品牌、同机型机理旁证：泸天化叠螺机12次含水率偏高统计中“背压板松动”2次，出口泥饼含水率高达86%、泥饼未成形；仅佐证背压板松动与含水率偏高，原文未写固定螺丝松动/拧紧处置，不套数值、不计型号级覆盖。
+    quote: 背压板松动
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型弱旁证：上海某自来水厂叠螺机出泥口压板间隙过大，背压板处内压无法增强，滤饼含固量受影响、含水率偏高；原文未写背压板固定螺丝松动，仅佐证间隙过大→含水率高，不套开度数值、不计型号级覆盖。
+    quote: 叠螺机出泥口压板间隙过大。在出口处背压板的作用下，内压无法逐渐增强
+
 - id: c2
   cause: 螺旋轴转速不当
   prior: medium
@@ -89,6 +106,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r17
     quote: ② 螺旋轴转速不当
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型机理旁证：上海某自来水厂叠螺机运行频率过高、螺旋轴转速偏高、超负荷运行，导致处理效果不稳定、含水率偏高；仅佐证转速不当与脱水效果，不把50/37Hz当同臣参数、不计型号级覆盖。
+    quote: 螺旋轴转速偏高，未在合理运行工况工作，叠螺机超负荷运行，导致处理效果不稳定
+
 - id: c3
   cause: 絮凝剂量不适
   prior: medium
@@ -99,6 +125,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r18
     quote: ③ 絮凝剂量不适
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型弱旁证：上海某自来水厂高浊度进水时原有药剂量无法满足，导致絮凝效果不好、处理负荷高、含水率偏高；仅佐证絮凝剂量不足→效果差/含水率高，不套药量/浓度数值、不计型号级覆盖。
+    quote: 之前的投加的药剂量无法满足，导致絮凝效果不好
+
 - id: c4
   cause: 污泥进液量过大
   prior: medium
@@ -109,6 +144,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r19
     quote: ④ 污泥进液量过大
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、同机型机理旁证：眉山 SC-303 叠螺机进泥泵与主机不匹配，18Hz时进泥量有时仍大于设备处理能力，造成混凝搅拌桶污泥溢流；仅佐证进液量过大/超过处理能力，原文未写含水率升高，不套流量/频率数值、不计型号级覆盖。
+    quote: 变频调至18Hz时，进泥量有时仍大于设备处理能力，造成混凝搅拌桶污泥溢流
+
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

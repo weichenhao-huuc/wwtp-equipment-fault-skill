@@ -79,6 +79,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r6
     quote: ①反应槽进入滤体管道被堵塞
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型极弱旁证：上海某自来水厂叠螺机出泥端堵轴、泥无法及时排除；仅佐证滤体出泥端堵塞→滤饼排不出，原文未写“反应槽进入滤体管道”堵塞，不套轴径/频率数值、不计型号级覆盖。
+    quote: 叠螺机出泥端出现堵轴情况，泥无法及时排除
+
 - id: c2
   cause: 絮凝反应槽内的矾花不良
   prior: medium
@@ -89,6 +98,23 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r7
     quote: ② 絮凝反应槽内的矾花不良
+  - type: case
+    case_id: luzhou-luth-screw-press-2024
+    title: 叠螺污泥脱水装置运行总结
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站转载；2024-04-30
+    note: 跨品牌、同机型机理旁证：泸天化叠螺机12次含水率偏高统计中“混合槽矾花效果不好”8次，根因含PAM加药过滤网堵塞、污泥槽无搅拌；仅佐证矾花不良，不把原因写成“药注量不适”，不套数值、不计型号级覆盖。
+    quote: 叠螺机混合槽矾花效果不好
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型弱旁证：上海某自来水厂叠螺机试运行污泥无法成团聚集、絮凝效果不好，PAM离子匹配差；仅佐证矾花不良，原文未写滤饼完全不出，不套数值、不计型号级覆盖。
+    quote: 脱水污泥絮体成团效果较差
+
 - id: c3
   cause: 调压板关得过死
   prior: medium
@@ -109,6 +135,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r9
     quote: ④ 驱动电机没运转
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、同机型机理旁证：眉山 SC-303 叠螺机两台主机电机烧毁（过载/缺项），电机无法正常转动；仅佐证驱动电机故障/烧毁可致不运转、不出泥，不套电流/参数数值、不计型号级覆盖。
+    quote: 2台主机电机烧毁
+
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

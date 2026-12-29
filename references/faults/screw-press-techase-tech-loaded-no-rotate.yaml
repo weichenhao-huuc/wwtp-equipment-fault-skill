@@ -65,6 +65,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.2-r7
     quote: 电压不足
+  - type: case
+    case_id: hebei-flood-pump-voltage-drop-2017
+    title: 水泵不启动故障一例
+    author: 未署名
+    year: 2017
+    venue: 河北技校网“学习园地”技术案例
+    note: 跨行业、跨设备弱旁证：河北某选矿车间防汛泵启动时电压表降到300以下，角接触器不能保持吸合，切除新增负荷后启动成功；仅佐证线路电压降过大可致启动失败，未写叠螺机，不把300 V当同臣阈值、不计型号级覆盖。
+    quote: 角接触器吸合的瞬间电流表到顶电压表降到300以下
+
 - id: c2
   cause: 齿轮磨损过大
   prior: medium
@@ -75,6 +84,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.2-r8
     quote: 齿轮磨损过大
+  - type: case
+    case_id: sinopec-shanghai-ethylene-sl98-reducer-gear-2012
+    title: 冷却塔轴流风机断油故障原因分析及改进
+    author: 顾翼
+    year: 2012
+    venue: 《石油化工技术与经济》2012年第28卷第6期，40–42页
+    note: 跨品牌、跨设备弱旁证：上海石化冷却塔 SL98 风机减速箱因润滑油缺失，拆检见弧齿轮/中间齿轮齿面损伤、轴承滚珠发热粘结；仅佐证齿轮磨损/损伤，原文为冷却塔减速箱，不套间隙/油温数值、不计型号级覆盖。
+    quote: 中间轴上安装的弧齿轮和中间齿轮齿面均有损伤痕迹
+
 - id: c3
   cause: 过载运行
   prior: high
@@ -85,6 +103,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.2-r9
     quote: 过载运行
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、同机型机理旁证：眉山 SC-303 叠螺机停机后内腔污泥膨胀干化，再启动阻力增大数倍、电机无法转动、电流升高而过载烧毁；仅作过载运行→负载转不动的跨品牌 L2 弱旁证，不套电流/时间数值、不计型号级覆盖。
+    quote: 当再次启动主机时，阻力增大数倍，电机无法正常转动，电流不断升高
+
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

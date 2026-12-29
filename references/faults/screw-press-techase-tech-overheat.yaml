@@ -79,6 +79,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.2-r10
     quote: 过载运行
+  - type: case
+    case_id: jin-gong-jgr125-2021
+    title: 污水处理站曝气罗茨风机过载停车改造
+    author: 山东锦工有限公司
+    year: 2021
+    venue: 山东锦工有限公司网站；2021
+    note: 跨品牌、跨设备弱旁证：某污水站 JGR-125 罗茨风机因出口压力高频繁电机过载停车，电机端盖温度达83℃；仅佐证过载运行与电机温度升高，原文为罗茨风机，不把83℃当同臣阈值、不计型号级覆盖。
+    quote: 电动机端盖温度达83℃
+
 - id: c2
   cause: 起动、停止的频度太高
   prior: medium
@@ -89,6 +98,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.2-r11
     quote: 起动、停止的频度太高
+  - type: case
+    case_id: process-paifang-pump-overheat-2024
+    title: 闭式循环冷却潜污泵和变频调速控制在排涝泵站的联合运用
+    author: 石海燕
+    year: 2024
+    venue: PROCESS《流程工业》2024年第03期；流程工业网 2024-03-25
+    note: 跨品牌、跨设备弱旁证：某排涝泵站潜污泵因进水池容积小、液位低、浮球频繁起动，叠加冷却不利，直接导致电动机发热并触发超温报警；仅佐证起停频度高→电机发热，原文为潜污泵，不套功率/流量数值、不计型号级覆盖。
+    quote: 电动机换热冷却不理想，加上浮球的频繁起动，所以直接导致了电动机发热，触发故障报警
+
 - id: c3
   cause: 轴承不良
   prior: medium
@@ -99,6 +117,15 @@ causes:
     doc: screw-press-techase-tech
     section: 5.2-r12
     quote: 轴承不良
+  - type: case
+    case_id: shida-shenghe-hwd100-40-bearing-gear-noise-2008
+    title: HWD100-40型双螺杆泵轴承、同步齿轮故障原因分析
+    author: 李旭光
+    year: 2008
+    venue: 《化工装备技术》2008年第29卷第2期，71–73页
+    note: 跨品牌、跨设备弱旁证：胜华 HWD100-40 双螺杆泵运行28天后轴承处温度上升，拆检见一对轴承保持架破裂/滚动体脱落、另一只游隙变大；仅佐证轴承损坏伴温度升高，原文为双螺杆泵，不套温度/天数数值、不计型号级覆盖。
+    quote: 轴承处的温度有所上升，两天后杂音变大
+
 - id: c4
   cause: 电压太高或太低
   prior: high

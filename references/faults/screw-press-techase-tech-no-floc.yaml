@@ -51,6 +51,23 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r22
     quote: ① 药剂未注入
+  - type: case
+    case_id: anqing-no2-waterworks-dosing-2022
+    title: 二水厂紧急维修次氯酸钠加药系统
+    author: 胡书涛
+    year: 2022
+    venue: 安庆水务集团有限公司官网；2022-03-18
+    note: 跨品牌、跨设备弱旁证：安庆二水厂次氯酸钠2#加药泵报警停运，背压阀损坏致药液无法正常排出；仅佐证加药泵停运→药剂未排出/未投加，原文为次氯酸钠加药，不套压力/时间数值、不计型号级覆盖。
+    quote: 发现净化车间次氯酸钠2#加药泵报警并停止运行
+  - type: case
+    case_id: south-uist-wtw-hypochlorite-airlock-2021
+    title: South Uist WTW Disinfection Failure
+    author: Drinking Water Quality Regulator for Scotland
+    year: 2021
+    venue: DWQR 官方事件评估报告；2021
+    note: 跨品牌、跨行业弱旁证：苏格兰 South Uist 水厂次氯酸钠加药系统因日药箱低液位进气气锁，流量开关显示有流量但实际并未投加；仅佐证“药剂未注入/未投加”结果，原文为饮用水加药，不套液位/时长数值、不计型号级覆盖。
+    quote: it was not dosing
+
 - id: c2
   cause: 药剂量不当
   prior: medium
@@ -61,6 +78,23 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r23
     quote: ② 药剂量不当
+  - type: case
+    case_id: miao-ping-2023
+    title: 自来水排泥水处理出泥效果分析及应对措施研究
+    author: 缪平
+    year: 2023
+    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
+    note: 跨品牌、同机型弱旁证：上海某自来水厂高浊度进水时原有药剂量无法满足，絮凝效果不好、污泥无法成团聚集；仅佐证药剂量不足→絮凝差，原文未写“没有矾花”，不套药量/浓度数值、不计型号级覆盖。
+    quote: 污泥无法成团聚集，池内浑浊，效果不好
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、同机型极弱旁证：眉山 SC-303 叠螺机观察滤液清澈但粘手，说明絮凝剂投加量过大；仅佐证药剂量不当（过量），原文未写没有矾花，不套数值、不计型号级覆盖。
+    quote: 若滤液清澈但有粘手现象，说明絮凝剂投加量过大
+
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
