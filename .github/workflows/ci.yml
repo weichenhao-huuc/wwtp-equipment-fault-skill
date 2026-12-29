@@ -13,11 +13,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml
+      - name: 校验统计单一真源（docs/STATUS.md）
+        run: python scripts/stats.py --check
       - name: 校验条目与引文溯源
         run: python scripts/validate.py
-      - name: 校验未知型号通用诊断树（21/21）
+      - name: 校验未知型号通用诊断树（全覆盖/可达/无环）
         run: python scripts/unknown_diagnose.py --check
-      - name: 实跑未知型号诊断树全部路径（2259 条）
+      - name: 实跑未知型号诊断树全部根→终点路径
         run: python scripts/unknown_diagnose.py --check-paths
       - name: 跑种子测试集
         run: python scripts/eval.py

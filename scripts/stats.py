@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""生成并校验 docs/STATUS.md（仓库统计单一真源）。
+
+用法：
+  python scripts/stats.py            # 打印当前统计 Markdown
+  python scripts/stats.py --write    # 重写 docs/STATUS.md
+  python scripts/stats.py --check    # 校验 docs/STATUS.md 是否与当前仓库一致
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_yaml(path: Path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def compute() -> dict:
+    catalog = _load_yaml(ROOT / "references" / "catalog.yaml")
+    categories = catalog.get("categories", [])
+    n_types = 0
+    n_active = 0
+    n_planned = 0
+    for cat in categories:
+        for typ in cat.get("types", []):
+            n_types += 1
+            for line in typ.get("lines", []):
+                if line.get("status") == "active":
+                    n_active += 1
+                elif line.get("status") == "planned":
+                    n_planned += 1
+
+    fault_files = sorted((ROOT / "references" / "faults").glob("*.yaml"))
+    entries = 0
+    covered_entries = 0
+    causes = 0
+    covered_causes = 0
+    citations: list[str] = []
+    for path in fault_files:
+        data = _load_yaml(path)
+        entries += 1
+        entry_covered = False
+        for cause in data.get("causes", []) or []:
+            causes += 1
+            case_ids = [
+                src.get("case_id")
+                for src in (cause.get("sources") or [])
+                if src.get("type") == "case" and src.get("case_id")
+            ]
+            if case_ids:
+                covered_causes += 1
+                entry_covered = True
+                citations.extend(case_ids)
+        if entry_covered:
+            covered_entries += 1
+
+    case_files = sorted((ROOT / "references" / "cases").glob("*.md"))
+    cited_unique = sorted(set(citations))
+    uncited = len(case_files) - len(cited_unique)
+
+    manuals = len(list((ROOT / "references" / "manuals").glob("*.md")))
+    unknown_trees = len(list((ROOT / "references" / "unknown-trees").glob("*.yaml")))
+
+    test_files = [
+        "cases.jsonl",
+        "identify.jsonl",
+        "triage_paths.jsonl",
+        "unknown_cases.jsonl",
+        "unknown_paths.jsonl",
+    ]
+    test_counts = {}
+    for name in test_files:
+        p = ROOT / "tests" / name
+        test_counts[name] = sum(
+            1 for line in p.read_text(encoding="utf-8").splitlines() if line.strip()
+        )
+
+    return {
+        "categories": len(categories),
+        "types": n_types,
+        "active_lines": n_active,
+        "planned_lines": n_planned,
+        "entries": entries,
+        "covered_entries": covered_entries,
+        "zero_entries": entries - covered_entries,
+        "causes": causes,
+        "covered_causes": covered_causes,
+        "zero_causes": causes - covered_causes,
+        "cases": len(case_files),
+        "cited_cases": len(cited_unique),
+        "uncited_cases": uncited,
+        "citations": len(citations),
+        "manuals": manuals,
+        "unknown_trees": unknown_trees,
+        "tests_total": sum(test_counts.values()),
+        "test_counts": test_counts,
+    }
+
+
+def render(s: dict) -> str:
+    t = s["test_counts"]
+    return (
+        "# 仓库状态（自动生成）\n\n"
+        "> 本文件由 `python scripts/stats.py --write` 根据当前仓库内容生成，**不要手改**；"
+        "CI 通过 `python scripts/stats.py --check` 校验其与仓库现状一致。\n\n"
+        "## 目录与知识量\n\n"
+        f"- 设备目录：**{s['categories']} 大类 / {s['types']} 类型 / "
+        f"{s['active_lines']} 个 active 系列 + {s['planned_lines']} 个 planned 系列**\n"
+        f"- 故障条目：**{s['entries']} 条**（{s['covered_entries']} 条至少挂 1 条案例旁证，"
+        f"{s['zero_entries']} 条整条零案例）\n"
+        f"- 原因记录：**{s['causes']} 条**（{s['covered_causes']} 条至少挂 1 条案例旁证，"
+        f"{s['zero_causes']} 条零案例）\n"
+        f"- 维修案例：**{s['cases']} 篇**（已引用 {s['cited_cases']} 篇，未挂载 {s['uncited_cases']} 篇；"
+        f"共 {s['citations']} 次引用）\n"
+        f"- 手册摘录：**{s['manuals']} 份**\n"
+        f"- 未知型号通用诊断树：**{s['unknown_trees']} 张**\n\n"
+        "## 种子测试集（`scripts/eval.py`）\n\n"
+        f"- 合计：**{s['tests_total']} 项**\n"
+        f"  - `tests/cases.jsonl`：{t['cases.jsonl']}\n"
+        f"  - `tests/identify.jsonl`：{t['identify.jsonl']}\n"
+        f"  - `tests/triage_paths.jsonl`：{t['triage_paths.jsonl']}\n"
+        f"  - `tests/unknown_cases.jsonl`：{t['unknown_cases.jsonl']}\n"
+        f"  - `tests/unknown_paths.jsonl`：{t['unknown_paths.jsonl']}\n\n"
+        "## 校验入口\n\n"
+        "- `python scripts/stats.py --check`：本文件与仓库现状一致\n"
+        "- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性\n"
+        "- `python scripts/unknown_diagnose.py --check`：通用树全覆盖、可达性、无环、无品牌名\n"
+        "- `python scripts/unknown_diagnose.py --check-paths`：全部根→终点路径逐条实跑\n"
+        "- `python scripts/eval.py`：全量种子测试集\n"
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--write", action="store_true", help="重写 docs/STATUS.md")
+    group.add_argument("--check", action="store_true", help="校验 docs/STATUS.md")
+    args = parser.parse_args()
+
+    rendered = render(compute())
+    target = ROOT / "docs" / "STATUS.md"
+    if args.write:
+        target.write_text(rendered, encoding="utf-8")
+        print(f"已写入 {target}")
+        return 0
+    if args.check:
+        existing = target.read_text(encoding="utf-8") if target.exists() else ""
+        if existing != rendered:
+            print("docs/STATUS.md 与仓库现状不一致；请运行 python scripts/stats.py --write", file=sys.stderr)
+            return 1
+        print("docs/STATUS.md 与仓库现状一致")
+        return 0
+    print(rendered)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
