@@ -1,0 +1,2970 @@
+schema_version: 1
+verified_at: '2026-12-29'
+tiers:
+  official_pdf: 原厂/官方公开 PDF（含政府档案托管的原厂原件）
+  official_web: 厂商官网/企业标准平台等公开网页
+  journal_article: 期刊/会议论文（含索引页或转载页，原刊核对程度见 note）
+  official_public: 政府/水务/国企/协会等官方公开材料
+  manufacturer_article: 厂商/服务商技术文章或官方案例
+  industry_media: 行业媒体/报纸/门户/自媒体文章
+  community_ugc: 论坛/社区等用户生成内容（UGC）
+  third_party_copy: 第三方文库/文档站托管副本或无明确出处转载页
+  book_excerpt: 专业书/案例集摘录
+  standard: 法规/标准原文（regulation 来源）
+manuals:
+  abs-rw400-650-ng:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/en/-/media/files/products/submersible-mixers/submersible-mixer-type-abs-rw/manuals/rw400_650_ng_rcp400_500_ng_installation_and_operating_instructions.pdf
+    note: Sulzer 官网公开 PDF（原厂 Original Instructions，完整 42 页 IOM）
+    excerpt_date: '2026-12-26'
+  abs-xfp-pe1-pe3:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/-/media/files/products/pumps/submersible-pumps/product-information/submersible-heavy-duty-pumps/submersible-sewage-pump-type-abs-xfp/manuals/xfp_pe1_pe3_installation_operating_and_maintenance_instructions.pdf?sc_lang=en
+    note: Sulzer 官网公开 PDF（原厂 Original Instructions）；另有 Detroit Pump 托管的 2019-02、28 页、60 Hz 旧版副本，仅用于版本对照，本摘录以 Sulzer 官网 2026 英文版为准。本地副本：`C:\Users\31315\AppData\Local\Temp\abs_xfp_pe1_pe3\en_full.pdf`。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://www.sulzer.com/zh-cn/-/media/files/products/pumps/submersible-pumps/product-information/submersible-heavy-duty-pumps/submersible-sewage-pump-type-abs-xfp/manuals/xfp_pe1_pe3_installation_operating_and_maintenance_instructions.pdf?sc_lang=zh-cn
+  baishide-bk:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.renrendoc.com/paper/184711763.html
+    note: 第三方文档站人人文库托管的厂家说明书全文副本（页面标注 17 页、DOCX、上传于 2022-01-13），不是百事德官网直链；本机通过网页抓取读到该副本全文（含封面、目录、第一至第十五部分），未取得独立 PDF 文件。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - https://m.book118.com/html/2016/1017/59674378.shtm
+  baishide-bkw:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.manuallib.com/download/manuals/CD311298625A281A8BB0887AB9BE2C73.pdf
+    note: 第三方文档站 Manual Library 托管的厂家说明书 PDF（14 页）。本机直接下载该直链返回 403，本摘录依据 2026-12-24 通过网页抓取读取到的 PDF 全文；不是厂家官网直链，文档未标版本号，末尾自注“本说明书为代用，不详之处请与我公司联系！”。豆丁、人人文库、原创力文档上的同名文件只用于交叉核对文本，未作为独立来源。
+    excerpt_date: '2026-12-24'
+  belt-conveyor-martin:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.martinsprocket.com/docs//safety/material%20handling/7_belt%20conveyor%20%20safety%20&%20installation%20instructions/belt-conveyor-iom.pdf
+    note: 厂家官网 martinsprocket.com 直链原版 PDF
+    excerpt_date: '2026-12-29'
+  belt-conveyor-ruke:
+    source_tier: official_web
+    verified_at: '2026-12-29'
+    source_url: http://www.rkqsjbj.com/Article-3436358.html
+    note: '**厂家官网技术文章（完整网页版说明书正文，非 PDF、非第三方文档站）**；无印刷页码、无版本号、无文档编号。'
+  belt-filter-teio-zdy:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://manuals.plus/teio/zdy-type-light-belt-filter-press-manual
+    note: '**第三方手册镜像站 Manuals+ 托管的原厂英文说明书 PDF，不是 TEIO 官网直链**；Manuals+ 页面标题为 `TEIO ZDY type Light Belt Filter Press Instruction Manual`，页面注明 `Published: December 30, 2024`。已用 `site:yxteio.com` 与官网首页核对：官网当前产品菜单未见带式压滤机/ZDY 说明书入口，未取得 T'
+    extra_urls:
+    - https://manuals.plus/m/024c41851dcd1b610b9ee54dff8a4dfc01bb89228c1e7d4beab96704013491ca_optim.pdf
+    - https://zh-cn.manuals.plus/teio/zdy-type-light-belt-filter-press-manual
+  centrifugal-blower-cincinnati-4d:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.cincinnatifan.com/wp-content/uploads/2024/05/CF-23-IOM-2490.pdf
+    note: Cincinnati Fan 官网 `cincinnatifan.com` 直链公开原版英文 PDF（官方原件）
+  centrifugal-blower-zturbo-b:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.manuallib.com/download/2023-10-30/%E6%B0%94%E6%82%AC%E6%B5%AE%E7%A6%BB%E5%BF%83%E9%BC%93%E9%A3%8E%E6%9C%BA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C.pdf
+    note: 第三方手册库 Manual Library 托管的原厂说明书全文（内页署名北京智拓博科技有限公司、www.zturbo.com、全国服务电话 400-616-8996；封面标“高效、无油、长寿命、低噪音、智能控制、维护简单”）；非厂家官网直链 PDF，官网产品页仅保留手册名称
+    extra_urls:
+    - https://zturbo.com/products/blower/
+  cnp-wq:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.nbpump.cn/uploads/attach/20261211/6b1b9ecbdd8bb.pdf
+    note: 杭州南泵流体机械有限公司官网公开 PDF；**产品综合样本 / 使用说明书**（含企业简介、产品概述、使用条件、技术说明、安装方式、安装使用说明、潜水电缆线连接、常见故障及解决方法、技术数据与型谱），不是独立成册 IOM，也不是单纯参数单页。按任务线索，其第 44 页“常见故障及解决方法”系本轮主源。
+    excerpt_date: '2026-12-25'
+  cooling-tower-marley-nc:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://manualzz.com/doc/10412956/marley-nc-%E9%92%A2%E7%BB%93%E6%9E%84%E5%86%B7%E5%8D%B4%E5%A1%94-%E5%86%B7%E5%8D%B4%E5%A1%94-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C
+    note: 第三方文档站托管的原厂用户手册 PDF；封面/页眉/页脚署名 SPX Cooling Technologies / Marley，文档号与版本齐全，全文 32 页无缺页，含完整“故障检查及修理”表（p30–31）。不是厂家官网直链，链接可达性可能随 Manualzz 变动。
+  cooling-tower-sprintf-ct:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: http://www.sprintf.com/upload/file/20250912/202509121433522752.pdf
+    note: 厂家官网原 PDF（A 岗已取得全文；当前链接失效，主审按“已有完整手册摘录”口径接受，并在 catalog note 中标注链接现状）。
+  decanter-fudi:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://www.fudizao.com
+    note: 公司在第三方 B2B 平台企业商铺“资料下载”栏目公开的**厂家自编操作使用手册 PDF**，由平台 CDN 托管；不是 `fudizao.com` 官网直链。手册页脚来源写 `http://www.fudizao.com`；本次尝试打开该域名失败，未能直接核对官网页面，只以公司商铺页面、产品页与 PDF 落款为来源依据。
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://www.a-bm.cn/st17777/Info_7359.html
+    - https://www.a-bm.cn/st17777/DownLoadFile_7359_F.html
+    - https://img51.a-bm.cn/5/20130828/635133059857763321579.pdf
+  decanter-zhikai:
+    source_tier: official_web
+    verified_at: '2026-12-29'
+    source_url: https://www.zkseparation.com/manual/decanter/op.html
+    note: 厂商官网在线操作指南网页，**不是正式 PDF 产品说明书**，无文档号/版本号/发布日期
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.zkseparation.com/manual/
+  desmi-xp:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.desmi.com/media/wy0jxqnh/t1743cn.pdf
+    note: 仅摘录排故用到的第 7 节故障诊断表、第 6.3 节转向、第 8.2 节绝缘/密封环/油室相关原文，非全文。
+    excerpt_date: '2026-12-24'
+  dosing-pump-grundfos-dda:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://api.grundfos.com/literature/Grundfosliterature-5616518.pdf
+    note: 格兰富官方文献库 `api.grundfos.com` 官方直链，厂家完整《安装和使用说明书》PDF；非产品页、样本、报价单、经销商页或第三方文档站
+  drum-screen-wastex-rds:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.wastex.co.th/uploadfile/files/product/26b2bb1b51a11e5d7e2dcf247e6729c4.pdf
+    note: '**厂家官网 `wastex.co.th` 直链公开 PDF**（同一说明书亦在 `gotcorp.co.th` 目录托管）；非第三方文档站。'
+    extra_urls:
+    - https://www.gotcorp.co.th/uploadfile/catalogue/202512275FCT6KYH.pdf
+  ebara-dkeu-dkexu:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.pumpsebara.com/wp-content/uploads/DKEU-DKEXU_iom.pdf
+    note: EBARA Pumps Americas 官网公开 PDF（厂家 IOM）；本地副本 `C:\Users\31315\AppData\Local\Temp\ebara_dkeu\DKEU-DKEXU_iom.pdf`。
+    excerpt_date: '2026-12-25'
+  ebara-dlwc:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/daa7a47e791500a126eb0cf3f08ae0ba6ebca7be.pdf/Manuale%20istruzioni%20DL-DLW-C-DML-DMLV-DS-DVS.pdf
+    note: '**EBARA Pumps Europe 官网 DL W/C 产品页 `Technical documentation` 的官方直链 IOM**（`DL-DLW-C-DML-DMLV-DS-DVS instruction manual`），官方完整说明书，满足主源条件。本地副本：`C:\Users\31315\AppData\Local\Temp\ebara_dlwc\manuale.pdf`（26,136,349 字节）。'
+    excerpt_date: '2026-12-25'
+  fengyuan-fsr:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://www.shbenke.com/UploadPict/xinwen/%E7%AB%A0%E4%B8%98%E4%B8%B0%E6%BA%90%E9%A3%8E%E6%9C%BA%E6%96%B0%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf
+    note: 第三方环保公司网站（shbenke.com）托管的厂家说明书 PDF，非厂家官网直链；说明书未标版本号/发布日期，本机已下载 PDF 核对全文。
+    excerpt_date: '2026-12-24'
+  flygt-3069:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://ilpa.com.tr/admin/PICS/webfiles/885842_250_en_US_2024_08_IOM3069.pdf
+    note: 第三方水处理公司网站托管的 Xylem Flygt 英文 PDF 全文；不是 Xylem 官网链接，下载日期 2026-12-25。
+    excerpt_date: '2026-12-25'
+  flygt-3085:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.pompdirect-producten.nl/uploads/downloads/flygt-n3085-handleiding.pdf
+    note: 原文为英文。本文件保留第 7 章 Troubleshooting 的英文原文，并附项目中文翻译；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用英文原文。
+    excerpt_date: '2026-12-24'
+  flygt-3102:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://brownbros.com.au/files/Operating_Manuals/MANUAL_Flgyt_3102_Series_BBE.pdf
+    note: 原文为英文。本文件保留第 7 章 Troubleshooting 的英文原文，并附项目中文翻译；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用英文原文。
+    excerpt_date: '2026-12-24'
+  flygt-3127:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://brownbros.com.au/files/Operating_Manuals/MANUAL_Flgyt_3127_Series_BBE.pdf
+    note: 原文为英文。本文件保留第 7 章 Troubleshooting 的英文原文，并附项目中文翻译；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用英文原文。
+    excerpt_date: '2026-12-24'
+  flygt-3153:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: http://documentlibrary.xylemappliedwater.com/wp-content/blogs.dir/22/files/2012/11/flygt-3153-iom.pdf
+    note: 原文为德文。本文件保留第 7 章 Fehlerbehebung（PDF 第 68–72 页 / 手册第 66–70 页）的德文原文，并附项目中文翻译；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用德文原文。
+    excerpt_date: '2026-12-24'
+  flygt-3171:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hidrasrl.com.ar/fichas/(M7)%20NP%203171.pdf
+    note: 阿根廷水利工程公司 Hidra SRL 网站托管的 Xylem 原版 PDF 全文（封面加印 Hidra 联系横幅）；不是 Xylem 官网链接，下载日期 2026-12-25。
+    excerpt_date: '2026-12-25'
+  flygt-3202:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.manualslib.com/manual/1307031/Flygt-3202.html
+    note: 原文为英文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用英文原文。
+    excerpt_date: '2026-12-25'
+  flygt-3231:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hydrounit.ru/wp-content/uploads/IOM.N3001-2.pdf
+    note: 原文为俄文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用俄文原文。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://hydrounit.ru/wp-content/uploads/TS.N3001-2.pdf
+  flygt-3301:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hidrasrl.com.ar/fichas/(M9)%203301.180.pdf
+    note: 原文为西班牙文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用西班牙文原文。
+    excerpt_date: '2026-12-25'
+  flygt-3306:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hydrounit.ru/wp-content/uploads/IOM.N3001-2.pdf
+    note: 原文为俄文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用俄文原文。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://hydrounit.ru/wp-content/uploads/TS.N3001-2.pdf
+  flygt-3312:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hydrounit.ru/wp-content/uploads/IOM.N3001-2.pdf
+    note: 原文为俄文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用俄文原文。
+    excerpt_date: '2026-12-25'
+  flygt-3315:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hidrasrl.com.ar/fichas/(M10)%203315.180.pdf
+    note: 原文为西班牙文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用西班牙文原文。
+    excerpt_date: '2026-12-25'
+  flygt-3356:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hydrounit.ru/wp-content/uploads/IOM.N3001-2.pdf
+    note: 原文为俄文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用俄文原文。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://hydrounit.ru/produkty/flygt-n-3356/
+    - https://hydrounit.ru/wp-content/uploads/TS.N3001-2.pdf
+  flygt-3400:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://hydrounit.ru/wp-content/uploads/IOM.N3001-2.pdf
+    note: 原文为俄文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用俄文原文。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://hydrounit.ru/produkty/flygt-n-3400/
+    - https://hydrounit.ru/wp-content/uploads/TS.N3001-2.pdf
+    - https://www.xylem.com/en-vi/products--services/pumps-packaged-pump-systems/pumps/submersible-pumps/wastewater-pumps/n-technology-pumps/n-3400/
+  flygt-3531:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://xylrus.com/upload/medialibrary/99f/dm1xm0ec6bkf38diapbp828v1vd7vhrr/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D1%83%20%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20Flygt%203531.pdf
+    note: 原文为俄文。本文件只摘录项目会引用的条文，非全文；中文翻译不是 Xylem 官方中文版，仅用于中文检索、追问和条目字段。`validate.py` 校验的 `quote` 一律使用俄文原文。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://xylrus.com/docs/instruktsii/
+    - https://www.lenntech.com/Data-sheets/Flygt-N-3001-L.pdf
+    - https://www.xylem.com/en-ph/products--services/pumps-packaged-pump-systems/pumps/submersible-pumps/wastewater-pumps/n-technology-pumps/n-3531/
+  grundfos-se-sl:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: http://net.grundfos.com/qr/i/98142266
+    note: 格兰富官方文献库公开的完整《安装和操作说明书》（独立成册 IOM，含第 9 章故障排除 6 组 31 条、技术参数、Ex 认证与维护说明）；满足主源条件。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://api.grundfos.com/literature/Grundfosliterature-4324852.pdf
+  grundfos-sl1-slv:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://api.grundfos.com/literature/Grundfosliterature-3379449.pdf
+    note: 仅摘录本条收录引用到的原文段落和故障查找表，非全文；型号范围以封面「SL1 and SLV pumps 1.1-11 kW, 50/60 Hz DIN」及第 2.1 节型号表为准。
+    excerpt_date: '2026-12-24'
+  huadong-hdsr:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://img.jdzj.com/UserDocument/2015b/huadong0001/Document/20150919152839.pdf
+    note: 仅摘录本项目用到的型号、参数、安全注意事项与第九章“风机常见故障、原因、排除措施”表，非全文。
+    excerpt_date: '2026-12-24'
+  jingong-jgr:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.sevnz.com/storage/6414/files/20181120/20181120153318_24509.pdf
+    note: 厂家官网域名 sevnz.com 直接托管的正式 PDF 说明书；说明书未标版本号/发布日期，本摘录逐字核对 PDF 全文（本机已下载原 PDF 核对）。
+    excerpt_date: '2026-12-24'
+  ksb-amarex-krt:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://inter-pumps.ru/files/ksb/amarex-krt/amarex-krt-dn-40-300-rukovodstvo.pdf
+    note: '**KSB 原版俄文 IOM，第三方托管副本**。文件正文、排版、版权页与 KSB 一致，封面标 `Руководство по эксплуатации/монтажу` 和 `Оригинальное руководство по эксплуатации`，但托管站点为俄罗斯 InterPumps（inter-pumps.ru），非 KSB 官网直链。本地全文副本：`C:\Users\31315\AppData\Local\Tem'
+    excerpt_date: '2026-12-25'
+  ksb-amarex-n:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&documentType=YTO&documentNumber=2563.81&documentPart=ZH&documentVersion=18&checksum=aad76574888418a2030c302395503e687499240d167516d896bc36425577ee1f&extension=PDF&mimetype=application/pdf&obsolete=true
+    note: 仅摘录本条收录引用到的原文段落和表 27，非全文；型号范围以封面及 1.1 节表 1 为准。
+    excerpt_date: '2026-12-24'
+    extra_urls:
+    - https://www.ksb.com/zh-cn/lc/-/beng/qianshuibeng/amarex-ns/A31A
+  ksb-amarex-ns:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&documentType=YTO&documentNumber=2563.86&documentPart=ZH&documentVersion=06&checksum=95bd3a455a453b519c37378cf3a73e124b220067abb8adf02baf894475557c69&extension=PDF&mimetype=application/pdf&obsolete=true
+    note: 仅摘录本条收录引用到的原文段落和表 22，非全文；型号范围以封面及 1.1 节表 1 为准。本手册与 Amarex N 手册 2563.81 是两份不同手册，不得互套。
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://www.ksb.com/zh-cn/lc/%e4%ba%a7%e5%93%81/b%c3%a8ng/qi%c3%a1nshu%c7%90b%c3%a8ng/amarex-ns/A31A
+  lanjiang-rotary-screen:
+    source_tier: official_web
+    verified_at: '2026-12-29'
+    source_url: http://www.njlanjiang.com/lanjiang2013-Article-1619138/
+    note: 厂商官网技术文章（网页），**不是正式 PDF 产品说明书**
+    excerpt_date: '2026-12-24'
+  liancheng-wq2:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.lianchengpumps.com/uploads/5e2d5285.pdf
+    note: 上海连成（集团）有限公司官网公开 PDF；**产品样本 / 使用说明书**（含概述、产品特点、用途、型号意义、使用条件、旋转方向、结构说明、结构图、性能参数、安装方式、安装尺寸表、自动耦合尺寸表、使用/检查/维修、故障原因及排除方法、管路损耗参考表），不是独立成册 IOM；含完整故障表与维护说明，按任务线索选为主源，请主审确认接受该来源性质。
+    excerpt_date: '2026-12-25'
+  liancheng-wqx:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.lianchengpumps.com/uploads/77af1dad.pdf
+    note: 仅摘录排故用到的“故障原因及排除方法”表、使用条件、旋转方向与定期检查原文，非全文；说明书未标版本号。
+    excerpt_date: '2026-12-24'
+  lifeng-mds410:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://www.dewater123.com
+    note: '**厂商使用说明书 PDF，第三方 B2B 平台谷瀑（img2.goepe.com）托管，不是官网直链**；文件为完整 33 页中文使用说明书，非产品页、样本、报价单或第三方摘要。'
+    extra_urls:
+    - https://img2.goepe.com/2016111/2_1478229288_7939.pdf
+  longyue-belt-filter:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://www.gzlydyj.com
+    note: '**厂商使用说明书 PDF，第三方 B2B 平台机电之家（img.jdzj.com）托管，不是龙粤官网直链**；取得 16 页完整 PDF（1,097,444 bytes），非产品页、样本、报价单或搜索摘要。'
+    extra_urls:
+    - https://img.jdzj.com/UserDocument/2015c/8longyue8/Document/20160721100058.pdf
+  mixer-chemineer-gta-gtl-gtnt:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.nov.com/-/media/nov/files/products/caps/fluid-motion-solutions/iom-manuals/manual-41601-gta-gtl-gtnt-style-agitators.pdf
+    note: NOV 官网直链厂家原版 PDF；语言：英文
+  mixer-hengfengtai:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.hannovermesse.de/apollo/hannover_messe_2025/obs/Binary/A1408504/BS.pdf
+    note: 汉诺威工业博览会 2025 参展商官方资料库（厂家自行上传的展会 PDF；非经销商页面、非文档分享站）
+    excerpt_date: '2026-12-28'
+  mixer-ksb-amamix:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.ksb.com/en-cl/lc/products/mixer/special/amamix/A09A
+    note: KSB 官网公开 PDF（原厂完整 58 页 Installation/Operating Manual，非经销商副本/文档分享站）
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?documentNumber=1592.82&documentPart=EN&documentVersion=17&checksum=21cc7a744a11ccd6fcc7e6648034fea1db8712f2b0a1c8c42c5c241fd6056e4e&salesOrg=5099&documentType=YTO&extension=PDF
+  mixer-ksb-amaprop:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.bluetec.com.tr/wp-content/uploads/2024/03/KSB-Amaprop-Isletme-Talimati.pdf
+    note: KSB 土耳其经销商 Bluetec Endüstri 站点公开托管的 PDF，非 `ksb.com` 官网直链；文件为 KSB 原版 2021 手册（含 KSB 页眉/页脚、Mat. No.、版权与完整章节），未取得 KSB 官网正式文档库直链。A1 需主审按“厂家手册的经销商托管副本”口径确认。
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://www.manualslib.com/manual/2317796/Ksb-Amaprop-Gdstp-24130-Man-0004-P1.html
+  netzsch-nemo-nm-by:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.ewprocess.com/wp-content/uploads/Netzsch-BY-Manual.pdf
+    note: '**厂商说明书 PDF，由第三方 E.W. Process 网站托管**（封面/页眉/页脚署名为 NETZSCH Pumps North America, LLC，但不是 netzsch.com 官网直链；未找到官方当前可下载链接）。PDF 是完整 60 页操作与维护说明书，不是产品页、样本、报价单或摘要。'
+  penstock-weilian-qld:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=4174518320
+    note: 第三方文档站托管（豆丁网），文档正文署名为江苏蔚联机械股份有限公司；非厂家官网直链，非 PDF 原件。两份副本正文一致；官网域名 http://www.jiangsuwljx.com 当前已无法作为该说明书来源使用，未引用为手册来源。
+    extra_urls:
+    - https://www.docin.com/touch_new/preview_new.do?id=4237258344
+    - http://www.jiangsuwljx.com
+  plate-filter-jingjin-kzg:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.renrendoc.com/paper/198425296.html
+    note: '**第三方文档站“人人文库”个人认证上传的完整在线正文（非厂家官网直链、非厂家官方账号发布）**；正文封面落款为景津压滤机集团有限公司，含厂家地址/服务热线、型号参数表、故障排除表与易损件明细表，来源性质按“第三方文档站托管（个人上传）”如实记录，待主审裁定是否接受为 active 主源。'
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://m.renrendoc.com/paper/182655449.html
+    - https://www.docin.com/touch_new/preview_new.do?id=2707962345
+    - https://www.docin.com/touch_new/preview_new.do?id=2246077280
+  plate-filter-jinkaidi:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: http://www.jkd-hjgc.com/uploads/soft/191020/Product%20instructions.pdf
+    note: '**金凯地官网域名 `www.jkd-hjgc.com` 托管的厂商 PDF**（官网首页标题为“污泥压滤机_泥沙处理_泥浆脱水_隔膜压滤机_压滤机厂家—金凯地环保工程”，页面展示“金凯地”品牌及压滤机产品；本 PDF 封面/封底署名为“佛山市金凯地过滤设备有限公司”，地址与官网一致；**官网站点品牌名“金凯地环保工程”与 PDF 封面公司名“佛山市金凯地过滤设备有限公司”不一致，二者更名/关联关系未在本 PDF 中说明**；来源性质按'
+  prominent-sigma2-s2ba:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.prominent.ch/resources/OperatingInstructions/English/9543/985908-BA-SI-088-01-19-EN-Motorpump-Sigma-2-S2Ba-EN.pdf
+    note: ProMinent 官方完整操作说明书（Original operating instructions），非产品页、样本、报价单或第三方摘要。主源 2019 英文版来自 ProMinent 瑞士站（prominent.ch）官方说明书库，PDF 元数据与正文均标 `ProMinent`；2014 英文版来自 ProMinent 官方站（prominent.com）；2022 中文版来自 ProMinent 德国站（prominent.d
+    extra_urls:
+    - https://www.prominent.com/resources/OperatingInstructions/English/9543/985908-BA-SI-063-01-14-EN-Motorpumpe-Sigma-2-S2Ba-EN.pdf
+    - https://www.prominent.de/resources/OperatingInstructions/Chinese/14773/984282-BA-SI-025-07-22-ZH-Sigma-2-Basis-ZH.pdf
+  ruke-drum-screen:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.hbzhan.com/st46116/article_1198707.html
+    note: 厂商在环保在线“技术文章”发布的网页资料，**不是正式 PDF 产品说明书**，无文档号/版本号
+    excerpt_date: '2026-12-27'
+  screw-conveyor-duan-wls:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.hbzhan.com/st660722/article_1610082.html
+    note: 杜安环保设备（江苏）有限公司在环保在线、化工仪器网的官方账号（化工仪器网标注“生产厂家”）发布的《WLS无轴螺旋输送机使用说明书》网页原文摘录，非 PDF、非厂家独立官网直链；页面无文档编号、无版本号、无印刷页码。三个页面内容互相印证，故障表与型号尺寸表取自来源链接 2（化工仪器网 2026-09-03 产品说明书页），安装/维护条目以来源链接 1、2 为主。原文小标题编号、表格合并单元格、错别字与前后矛盾均按原样保留，不改写、不总结；
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://m.chem17.com/product/detail/40192107.html
+    - https://m.chem17.com/tech_news/detail/4237885.html
+  screw-conveyor-ls-ramsey:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: http://www.xzramsey.com/public/upload/temp/2026/10-09/49f613bd5d6777c73f4836565f52e7cc.PDF
+    note: 厂家官网公开技术文档 PDF 直链；PDF 本身无厂家落款、无地址/电话、无文档编号、无版本号、无发布日期，仅封面标题“LS型螺旋输送机 使用说明书”。文件为扫描版，正文共 6 个 PDF 页（封面 1、目录 1、两页并排版式正文 3、单页故障表 1；印刷页 1–7）。本文件仅摘录引用条文与表格，不是全文 PDF；原文错别字、前后矛盾、煤矿/井下用语均按原样保留，不改写、不总结。
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - http://xzramsey.com/articleList/14.html
+  screw-press-techase-tech:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://max.book118.com/html/2021/1005/7060121053004015.shtm
+    note: '**第三方文档站“原创力文档”托管的厂商操作说明书 PDF，不是同臣官网直链**；站点免费预览 9 页（封面、目录、正文第 3–9 页），第 10 页以后未付费下载。2016-12-10 的 17 页 DOCX 旧版在原创力文档移动页可读全文（`https://m.book118.com/html/2016/1206/68785325.shtm`），正文条款与 2021 版可核对部分一致、页码整体少 1 页左右，仅用于第 10–17 页'
+    extra_urls:
+    - https://m.book118.com/html/2021/1005/7060121053004015.shtm
+    - https://m.book118.com/html/2016/1206/68785325.shtm
+  screw-pump-seepex-bn:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://azure-na-assets.contentstack.com/v3/assets/bltea0920168e0f3423/blt439738853b80573a/68541e84c70c918878b91478/bn-2-12s-up-to-17-12s-en.pdf
+    note: '**SEEPEX 原厂完整操作与装配说明书 PDF，托管于 SEEPEX 内容管理 CDN（azure-na-assets.contentstack.com）**；不是产品样本、报价单或摘要，也不是第三方转载。`seepex.com` 直链在本轮多次返回 429，故改用其官方发布资产 CDN 直链下载成功。'
+  suction-dredger-zcx:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.renrendoc.com/paper/196318385.html
+    note: 第三方文档站托管（上传者匿名；文档未署名制造厂，非厂家官网 PDF）
+    extra_urls:
+    - https://m.book118.com/html/2024/1218/7000121032010011.shtm
+  sulzer-j-series:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/zh-cn/-/media/files/products/pumps/drainage-pumps/product-information/manuals/starting-and-operating-instructions-j4_j7_js4_js7_js8_.pdf
+    note: 仅摘录本项目引用到的段落与表格，供 `scripts/validate.py` 做引文逐字比对，**不是全文**。现场使用请以原厂说明书为准。
+    excerpt_date: '2026-12-24'
+  surface-aerator-aqua-jet:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2019-P-W-0016/2019%2007%2018%2020190717%20ANSRWRF%20OM%20Plan%20Section%201.pdf
+    note: '**政府公开许可听证档案（DNREC）中托管的厂家原版 O&M 手册包**，不是 aqua-aerobic.com 官网直链；文档自带 Aqua-Aerobic 版权页、文档号、日期与页码，Section 3 PDF p33–p54 为 EP-10452 完整 22 页，PDF p55 为 EP-10181-001 完整 1 页。检索 aqua-aerobic.com 仅见产品样本/宣传页，未见公开 O&M 手册直链；本手册包是本次能找'
+    extra_urls:
+    - https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2019-P-W-0016/2019%2007%2018%2020190717%20ANSRWRF%20OM%20Plan%20Section%202.pdf
+    - https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2019-P-W-0016/2019%2007%2018%2020190717%20ANSRWRF%20OM%20Plan%20Section%203.pdf
+    - https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2019-P-W-0016/2019%2007%2018%2020190717%20ANSRWRF%20OM%20Plan%20Section%204.pdf
+  surface-aerator-gsd:
+    source_tier: official_web
+    verified_at: '2026-12-29'
+    source_url: https://static1.tianyancha.com/czd_file/fs/c172980c-7286-4a9b-a2a7-70bc390343b4.pdf
+    note: '- 主源为川源（中国）机械有限公司发布的企业标准，PDF 页眉/页脚印有“Q/CY 003-2021”“公开 2021年04月30日 14点53分”“企业标准信息公共服务平台”水印；当前通过天眼查静态文件镜像取得，页面未缺页。'
+    extra_urls:
+    - https://www.gsd.net.cn/data/upload/file/20200927/1601184965454085.pdf
+    - https://www.gsd.net.cn/data/upload/file/20180727/1532656732914909.pdf
+    - https://www.gsd.net.cn/bbs/forum.php?mod=viewthread&tid=461
+  tianxing-cg7d:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.renrendoc.com/paper/104863829.html
+    note: 第三方文档站（人人文库）在线预览的 8 页 DOC 全文副本，**非厂家官网 PDF**；网页显示“第 1 页 / 共 8 页”至“第 5 页 / 共 8 页”，并提示“已阅读 5 页，还剩 3 页未读”；页面“文档描述”给出第 1–8 页的连续文字（含第 6 章故障表、第 7 章标准、第 8 章附图标题与落款）
+    excerpt_date: '2026-12-27'
+  valve-avk-s36-s570:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://files.avkvalves.com/updated-ftp/downloads/avk%20gate%20valves%20s36_s570_iom%20manual_448445.pdf
+    note: AVK 官方文档站 `files.avkvalves.com` 直链的原版 PDF（非第三方文库/样本/报价单）
+    excerpt_date: '2026-12-29'
+  valve-hugong-hd741h:
+    source_tier: official_web
+    verified_at: '2026-12-29'
+    source_url: http://www.hgvalve.com/tech/df/1163.html
+    note: 厂家官网直链（上海沪工阀门厂（集团）有限公司官网“技术白皮书 / 蝶阀文章”）
+  wilo-rexa-mini3-s:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://cms.media.wilo.com/dcidocpfinder/wilo680011/9050867/wilo680011.pdf
+    note: WILO SE 官方文档服务器公开的完整《安装及操作说明》（含安全、产品说明及功能、技术数据、应用、安装及电气连接、试运行、停止运行、拆卸、清洁、保养、第 11 章故障表、备件、废弃处置），属独立成册的完整 IOM，满足主源条件；不是节选样本或广告页。
+    excerpt_date: '2026-12-25'
+  wilo-rexa-pro-s03:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://cms.media.wilo.com/dcidocpfinder/wilo791325/11861277/wilo791325.pdf
+    note: WILO SE 官方文档服务器公开的完整《安装及操作说明》（含应用、产品说明、安装、电气连接、试运行、维护维修、第 10 章故障表、备件、废弃、附件和防爆认证），属独立成册 IOM，满足主源条件。
+    excerpt_date: '2026-12-25'
+  wilo-rexa-pro-s04:
+    source_tier: official_pdf
+    verified_at: '2026-12-29'
+    source_url: https://cms.media.wilo.com/dcidocpfinder/wilo791393/11798381/wilo791393.pdf
+    note: WILO SE 官方文档服务器公开的完整《安装及操作说明》（含产品说明、安装、电气连接、试运行、维护维修、第 10 章故障表、备件、附件、防爆认证），属独立成册 IOM，满足主源条件。
+    excerpt_date: '2026-12-25'
+cases:
+  allied-marley-27t-driveshaft-2018:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://cdn2.hubspot.net/hubfs/2515281/Resources/ALLIED~1.pdf
+    note: 第三方可靠性/振动检测服务商应用案例（企业技术案例，非期刊、非业主公开报告；现场业主名称未写）
+    excerpt_date: '2026-12-29'
+  anqing-erchang-screw-pump-wear-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.aqwater.com/web/?news_10/76866.html
+    note: 供水企业官网公开新闻，不是期刊论文、不是独立第三方检测报告。
+    excerpt_date: '2026-12-26'
+  anqing-no2-waterworks-dosing-2022:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.aqwater.com/web/?news_10/71054.html
+    note: 安庆水务集团有限公司官网（水司官网）
+    excerpt_date: '2026-12-26'
+  anqing-no3-waterworks-pac-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.aqwater.com/web/?news_10/77371.html
+    note: 安庆水务集团有限公司官网（水司官网）
+    excerpt_date: '2026-12-26'
+  anqing-san-shuichang-vertical-mixer-motor-bearing-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.aqwater.com/web/?news_10/72894.html
+    note: 水务国有企业官方网站新闻（水厂现场检修报道）；非厂商宣传稿、非采购公告、非论坛 UGC
+    excerpt_date: '2026-12-28'
+  anqing-sludge-pump-2022:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://cgj.anqing.gov.cn/xxfb/gzdt/cgyw/2002235951.html
+    note: 安庆市城市管理局官网（政府/水务企业新闻），2022-07-20
+    excerpt_date: '2026-12-25'
+  ansteel-slag-conveyor-cleaner-2014:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.gtjia.com/editor/uploadfile/%E5%AE%89%E9%92%A21%E5%8F%B7_2%E5%8F%B7%E9%AB%98%E7%82%89%E6%B0%B4%E6%B8%A3%E7%9A%AE%E5%B8%A6%E6%9C%BA%E7%9A%84%E6%94%B9%E8%BF%9B.pdf
+    note: 中文科技期刊（《山西冶金》）
+    excerpt_date: '2026-12-29'
+  anyang-steel-oxygen-cooling-tower-blade-shroud-2014:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/e1b88e6b69b0359f2a5f19539b4a255f0
+    note: 《风机技术》2014 年第 56 卷第 5 期，93–96 页；文章编号 1006-8155(2014)05-0093-04
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://bbs.co188.com/thread-9143259-1-1.html
+    - https://m.renrendoc.com/paper/200364503.html
+  aux-sable-cooling-tower-motor-reducer-bearing-2008:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://wilcoxon.com/wp-content/uploads/2022/08/Cooling-Tower-Vibration-Monitoring-case-study-Aux-Sable-v2.pdf
+    note: Wilcoxon Sensing Technologies 应用案例 PDF（2022 年 7 月，落款原文 “Juy 2022”）
+    excerpt_date: '2026-12-28'
+  bahar-gaza-3312-775-2024:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://pdfs.semanticscholar.org/25da/ce77eb47fad9389ce31aec9fdda05b9acce4.pdf
+    note: 'Passer Journal of Basic and Applied Sciences, 2024, 6(Special Issue): 266-288（DOI: 10.24271/psr.2024.188571）'
+    excerpt_date: '2026-12-26'
+  baijiacheng-basement-pump-noise-2012:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://www.yzjbf.cn/wap/contents.asp?tid=561
+    note: 厂商官网技术文章 / 物业改造实践案例（文末注明“技术文章由扬子江泵业有限公司提供”）
+    excerpt_date: '2026-12-27'
+  baimiao-waterworks-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://cuwa.org.cn/category/zonghexinwen/51151.html
+    note: '**行业协会官网 / 会员单位供稿的新闻简讯**，不是技术论文或独立检测报告；同稿见中原网 2026-12-11、郑州日报客户端 2026-12-11、郑州市城市管理局转载等。'
+    excerpt_date: '2026-12-27'
+  baode-coal-prep-andritz-filter-press-2016:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=669976386
+    note: 中文技术期刊论文；维普题录可佐证作者/单位/篇名/期刊/年期，全文为行业网站转载，未取得原刊 PDF，转载页是否与期刊逐字一致未核。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.xiaoxianmi.cn/8968.html
+  baowu-zhongnan-c201-level-sensor-fault-2023:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://www.csteelnews.com/qypd/scjy/202301/t20230120_70880.html
+    note: 行业报纸/企业新闻报道
+    excerpt_date: '2026-12-29'
+  baoyuan-7-27-belt-rollback-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://yjglj.wulanchabu.gov.cn/yjdctj/1704645.html
+    note: 地方应急管理部门事故调查报告（政府公开）
+    excerpt_date: '2026-12-29'
+  beijing-no9-waterworks-weir-2019:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://huanbao.bjx.com.cn/news/20191015/1013160.shtml
+    note: 行业期刊文章转载（原刊为《给水排水》，转载页注明作者王超；原刊 PDF 未取得）
+    excerpt_date: '2026-12-27'
+  beikouquan-oilfield-sludge-decanter-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/71.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具名油田站场、型号和运行结果）
+    excerpt_date: '2026-12-27'
+  benxi-cold-rolling-filter-press-2013:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=738806731
+    note: 中文技术期刊论文；豆丁网页面保留《辽宁科技学院学报》第 15 卷页眉、作者单位、文章编号与参考文献，收到日期 2013-06-07，未取得期刊官网 PDF 逐页核对。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://m.gongbaike.com/jixiexueshu/gongyi/510537.html
+  bestech-grease-level-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.bestech.com.au/case-study/non-fouling-level-transmitter-lift-station-grease/
+    note: Bestech Australia 官网（仪表厂商案例），2026-09-21
+    excerpt_date: '2026-12-25'
+  biogas-top-entry-mixer-overload-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.jxyj1978.com/cn/article/pdf/preview/67cda4e9-474f-4f8c-a2e8-62e642474646.pdf
+    note: 公开学术期刊在线预览（行业技术论文，含 3 个现场工程案例；沼气工程厌氧发酵罐，非市政污水处理厂）
+    excerpt_date: '2026-12-29'
+  bjwsa-point-south-dda-vapor-lock-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.grundfos.com/us/about-us/cases/solving-vapour-lock-issues-at-us-wastewater-treatment-plant
+    note: Grundfos 官网 “Cases”
+    excerpt_date: '2026-12-28'
+  bkw-changyuanxing-belt-slip-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://m.sohu.com/a/444179878_120896732
+    note: 厂商自媒体客户服务记录（厂商自述，客户未具名，未写工厂/地点；文中未配现场诊断图片，只有一张罗茨风机外观图）
+    excerpt_date: '2026-12-28'
+  bkw-shandong-wwtp-noise-2000:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.h2o-china.com/paper/2517.html
+    note: 开放获取期刊论文（《中国给水排水》）
+    excerpt_date: '2026-12-28'
+  bkw-wulongkou-ventilation-retrofit:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.bestblower.com/archives/3887.html
+    note: 风机厂商官网转载的污水处理厂运行人员技改总结（厂名、运行年限、3 台鼓风机为文中自述；作者姓名、发布日期、设备品牌/型号均未写）
+    excerpt_date: '2026-12-28'
+  bluesprings-wwtp-3356-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/168965ed5906df6f31f7b1b0512da704
+    note: 布卢明斯普林斯市议会 2024-05-20 会议材料包（附件含市议会信息表、决议全文与 JCI 报价/拆检范围；市议会于 2024-05-20 通过，见会议纪要）；检索索引公开副本
+    excerpt_date: '2026-12-25'
+  bo-tuo-bang-bk5006-2020:
+    source_tier: community_ugc
+    verified_at: '2026-12-29'
+    source_url: https://bbs.wtbworld.com/thread-1442-1-1.html
+    note: 污托邦社区“机械设备”版块，2020-05-28 发帖，2020-06-12 楼主回帖结案
+    excerpt_date: '2026-12-25'
+  ca-carbonate-paper-machine-screw-pump-hardening-seal-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.othcn.com/technical/378.html
+    note: 《中华纸业》2021 年第 16 期，36–39 页
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://zhzy.juqk.net/sell/itemid-152660.shtml
+  caledonia-flygt-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://caledonia-environmental.co.uk/flygt-pump-repair-dundee/
+    note: Caledonia Environmental 维修案例页（维修企业自述），2026-05-12
+    excerpt_date: '2026-12-25'
+  carrousel-ditch-flowmaker-layout-2022:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://zggsps.paperonce.org/Upload/PaperUpLoad/b168b9e0-ce17-483a-bd81-8e73e057cbac.pdf
+    note: 中文核心期刊《中国给水排水》工程设计改造案例论文（非厂商宣传、非采购公告）
+    excerpt_date: '2026-12-29'
+  cayuga-heights-wwtp-pump-noise-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://cms.media.wilo.com/cdndoc/wilo725822/11895213/wilo725822.pdf
+    note: Wilo USA 官方案例 PDF（厂商案例，引述运营方与渠道商人员）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://cayugaheights.gov/the-wwtp-is-recognized-by-w2o/
+  centrifugal-blower-angang-air-suspension-surge-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://d.wanfangdata.com.cn/periodical/yjsbglywx202505009
+    note: 公开学术期刊（万方摘要页；非厂家宣传稿、非采购公告）
+    excerpt_date: '2026-12-28'
+  changqing-drilling-lw600-centrifuge-faults-2018:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://en.hcbyjx.com/jishuzhici/180.html
+    note: 行业期刊维修案例（油田钻井固控离心机，非市政污水厂；万方/维普题录与转载全文核对）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://wanfangdata.com.cn/details/detail.do?_type=perio&id=sbglywx201801033
+  changshun-tail-belt-age-hardening-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.jnkgjtnews.com/info/1013/52478.htm
+    note: 企业集团官网新闻
+    excerpt_date: '2026-12-29'
+  chemical-plant-nm063by-mech-seal-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=4556607273
+    note: 中文技术期刊论文；作者单位为兰州石化维达公司；全文经道客（docin）上传文档读取（页面显示 8 页、上传时间 2023-11-30，非期刊官网 PDF），期刊目录页可佐证篇名、作者、期号与页码。**作者单位不是事故厂名**：原文只写“某化工厂水汽车间污水预处理装置”，不得把“某化工厂”推断为兰州石化。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - http://sbglywx.juqk.net/sell/itemid-273830.shtml
+  chen-lin-qiong-2018:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://image.bearing.cn/cnbearing/zylw_pic/lw-1062.pdf
+    note: 工业、生产，2018 年第 4 期（页面页码显示 1）
+    excerpt_date: '2026-12-24'
+  chengzhuang-coal-prep-beam-bend-2003:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=7388081
+    note: 中文技术期刊论文；维普题录可佐证作者/单位/篇名/期刊/年期/页码；维普摘要只给“3 台 XMZ1060/2000 型板框式压滤机”与变形主题，详细受力分析句来自检索返回的维普正文片段，未取得原刊 PDF 逐页核对。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://ksjx.cbpt.cnki.net/WKD/WebPublication/wkTextContent.aspx?colType=4&st=01&yt=2003
+  courtry-float-jam-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.prosocius-assainissement.com/blog/realisations/courtry-depannage-reparation-pompe-relevage-reseau-eaux-pluviales-maison/
+    note: 排水维修企业官方项目案例（Prosocius Assainissement）
+    excerpt_date: '2026-12-27'
+  cqswjt-wulong-np3171-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.cqswjt.cn/cms/channel/xmgg2xj/26676.htm
+    note: 重庆水务集团电子商务平台（采购公告 / 询比价），2025-04-03
+    excerpt_date: '2026-12-25'
+  cross-irondequoit-wwtp-vibration-2006:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://d3pcsg2wjq9izr.cloudfront.net/files/5306/articles/8987/171.pdf
+    note: WEFTEC 2006 会议论文（Copyright ©2006 Water Environment Foundation）
+    excerpt_date: '2026-12-27'
+  daliu-1403-conveyor-edge-wear-2015:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://gs.chinamine-safety.gov.cn/web/searchInfo.shtml?infoid=1365558023540060&channelid=1242016602317333
+    note: 政府矿山安全监察机构事故调查报告
+    excerpt_date: '2026-12-29'
+  daliuta-wwtp-lw350-centrifuge-debug-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://www.sxkeda.com/?c_id=7&id=1413&lanmu=3&p=news_show
+    note: 企业网站技术文章（原刊及作者未标注；含具名污水厂、具体设备型号、现场调试现象与处置，非学术期刊）
+    excerpt_date: '2026-12-27'
+  danfoss-vlt2822-apartment-booster-black-screen-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://servoeng.tistory.com/167
+    note: 变频器维修商现场维修案例（公寓地下机械室供水增压泵控制柜，未写公寓/小区名称；变频器型号、故障现象、检查原因和处置结果明确）
+    excerpt_date: '2026-12-29'
+  daqing-acrylic-filter-press-hydraulic-2006:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=21209512
+    note: 中文技术期刊论文；维普题录可佐证作者/篇名/期刊/年期/页码，全文来自行业网站转载，未取得期刊官网 PDF 逐页核对。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.xiaoxianmi.cn/en/3827.html
+  daqing-dongcheng-belt-thickener-2005:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://files.h2o-china.com/paper/200801/232191201101560.pdf
+    note: 中文技术期刊论文（《中国给水排水》），作者单位为大庆市东城区污水处理厂与大庆联谊集团；中国水网转载 PDF 全文。
+    excerpt_date: '2026-12-29'
+  datang-binchang-104-spillage-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.china-cdt.com/dtwz/xwzx/sdbd/2026/5/I1501539586478702592.html
+    note: 发电企业集团官网新闻（现场技改）
+    excerpt_date: '2026-12-29'
+  dongguan-fifth-waterworks-timer-relay-2015:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/2743554
+    note: 期刊网收录的技术论文（作者单位明确；原刊未标注）
+    excerpt_date: '2026-12-29'
+  dongtan-east-belt-idler-retrofit-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.mycoal.cn/news/202508/1095605.html
+    note: 企业新闻/行业媒体转载（现场技师技改）
+    excerpt_date: '2026-12-29'
+  dresden-nuclear-valve-motor-overvoltage-1976:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.nrc.gov/docs/ML1725/ML17252A195.pdf
+    note: 美国政府核监管机构公开异常事件补充报告（Dresden Nuclear Power Station 2/3 号机组）；对象为 LPCI 电动阀门电机（原文 440V、2.95A、1 hp Reliance Electric 电机，非转鼓格栅）
+    excerpt_date: '2026-12-29'
+  dushanzi-petrochemical-sludge-centrifuge-vibration-2023:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=4563673016
+    note: 企业技术人员论文/运行总结（豆丁网转载，原刊待核；石化企业含油污泥离心脱水，非市政污水厂）
+    excerpt_date: '2026-12-27'
+  duwa-biosolids-dryer-stator-swelling-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://duwauthority.org/wp-content/uploads/2025/02/DUWA-Meeting-Minutes-20250109_Final.pdf
+    note: 公用事业管理机构官网公开会议纪要（官方原始记录，非期刊、非厂商宣传）。
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://duwauthority.org/2023/09/aug2023/
+    - https://duwauthority.org/2024/07/may2024/
+  eastman-belt-filter-2000:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://dacemirror.sci-hub.st/journal-article/30b53a021ff439d634d2e5ef91eb9257/bullard2000.pdf
+    note: WEFTEC 2000 会议论文；RCM 项目总结，作者之一来自 Eastman Chemical Company，属企业参与的项目报告，非独立第三方。
+    excerpt_date: '2026-12-27'
+  englewood-mclellan-pump-noise-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.pumps.org/2021/06/15/sometimes-old-pumps-dont-just-sound-old/
+    note: Pumps.org（PSM Newsletter / Blogs）
+    excerpt_date: '2026-12-27'
+  flygt-3127-dura-prison-blockage:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.durapump.co.uk/technical-support-resources/case-studies/tackling-costly-sewage-blockages-at-a-category-b-mens-prison/
+    note: 水泵及污水系统服务商官方项目案例（商业案例页，推荐其安装的 Landia 切割泵）
+    excerpt_date: '2026-12-28'
+  flygt-3127-guangze-wenchang-blockage-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://csglj.np.gov.cn/cms/html/npscsglxzzfj/2023-12-15/2076331133.html
+    note: 城市管理/市政主管部门官方现场报道（具体泵房、具体现象和清淤处置）
+    excerpt_date: '2026-12-28'
+  flygt-3127-suzhou-bicester-thermal-relay-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://sh-bengzhan.com/M/html/1567392336.html
+    note: 泵站控制柜设备厂商官方售后记录（商业服务案例，具体项目、具体服务过程和结果）
+    excerpt_date: '2026-12-28'
+  flygt-3127-wenzhou-feiyun-pipe-repair:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.wzgytz.com/wap/art/art_1409511454875648/art_1427705677094912.html
+    note: 水务国企官方现场报道（具体泵站、具体设备缺陷、具体抢修和试运行结果）
+    excerpt_date: '2026-12-28'
+  flygt-3153-riverside-wwtp-wear-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.riversideiowa.gov/files/meetings/2023-04-17_packet_7841.pdf
+    note: 地方政府官网市议会会议材料/决议/支出清单（含维修商报价单与月度运行报告；非期刊、非厂商宣传）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://www.riversideiowa.gov/files/meetings/2023-05-15_packet_8388.pdf
+    - https://www.riversideiowa.gov/files/meetings/2023-06-05_packet_7523.pdf
+    - https://www.riversideiowa.gov/files/meetings/2023-09-05_packet_4648.pdf
+  fotang-wwtp-sludge-pump-dry-run-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://zyjyyhb.juqk.net/sell/itemid-161130.shtml
+    note: 公开期刊论文（《资源节约与环保》2020 年第 9 期，目录页可核对作者与页码）；三畅仪表网站为全文转载，仅作原文获取渠道。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - http://www.sanchang168.com/hangye/1492.html
+  fsr-chifeng-wl32-gear-2004:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://m.doc88.com/p-3045973979109.html
+    note: 《毛纺科技》2004年第2期，37页（ISSN 1003-1456；《中国设备工程》2004年第8期30页另有同名题录，正文未逐字比对）
+    excerpt_date: '2026-12-28'
+  fsr-daqing-jas145-cooling-2010:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=35032524
+    note: 《炼油与化工》2010年第4期，35–37页（ISSN 1671-4962）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://www.shturl.cc/e57edeaee340ebd5274572d640685c6a
+  fsr-panzhihua-qt3l64wc-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.renrendoc.com/paper/216187759.html
+    note: 《风机技术》2012年第54卷第2期，75–77页（ISSN 1006-8155）
+    excerpt_date: '2026-12-28'
+  fsr-tancheng-d60-backflow-2000:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=388918885
+    note: 《化肥设计》2000年第38卷第4期，33–34页（ISSN 1004-9932）
+    excerpt_date: '2026-12-28'
+  fsr-tongxiang-guoyuanqiao-2007:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.h2o-china.com/paper/9184.html
+    note: 中国水网论文，发表日期 2007-12-01，论文类型“其他”（收稿日期 2007-09-30）
+    excerpt_date: '2026-12-28'
+  fushilan-gearbox-joint-2022:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://m.sohu.com/a/573343612_554575/
+    note: 搜狐号（材料厂商宣传案例），2022-08-01
+    excerpt_date: '2026-12-25'
+  ganhe-3-3-splice-vulcanization-2012:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://new.isa-hsse.com/index.php?a=show&catid=210&id=22535
+    note: 安全培训机构事故案例库整理/转载
+    excerpt_date: '2026-12-29'
+  ganquanpu-industrial-park-sludge-pump-head-2016:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.renrendoc.com/paper/343872680.html
+    note: 项目工程优化改造方案文档预览（人人文库，非正式期刊/政府文件；正文落款 2016 年 6 月，上传日期 2024-08-23）
+    excerpt_date: '2026-12-27'
+  gelsenkirchen-picksmuehlenbach-bn-wear:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.zakany.com/SEEPEX/assets/pdf/digitalizalodik-a-varosi-szennyvizkezeles-csee-sctaa-picksmu-73.pdf
+    note: '**SEEPEX 原厂技术升级案例（营销性案例研究）**，由经销商/区域网站镜像；不是独立第三方检测报告，也不是完整故障维修记录。'
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://www.seepex.com/en-nam/products/pump-systems/sct-autoadjust/
+  gengche-wwtp-center-tube-suction-dredger-stop-2019:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-sqwater.com/Article.aspx?id=7832
+    note: 水务公司官网（供水/水务企业官网公开运行讨论稿，非厂家宣传、非采购公告）
+    excerpt_date: '2026-12-28'
+  greifswald-wwtp-pipeline-vibration-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.wateronline.com/doc/how-to-bring-quiet-to-pump-and-pipeline-systems-0001
+    note: Water Online（Guest Column），2025-12-10
+    excerpt_date: '2026-12-26'
+  grundfos-dda-crossmolina-chlorine-pump-low-diff-pressure-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/mayo/Crossmolina-Audit-Report-04.12.2023.pdf
+    note: 爱尔兰环境保护署（EPA）饮用水审计报告（官方监管 PDF）
+    excerpt_date: '2026-12-29'
+  grundfos-dda-fethard-pac-foot-valve-2022:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/tipperary/Fethard-Regional-Audit-13-07-22.pdf
+    note: 爱尔兰环境保护署（EPA）饮用水审计报告（官方监管 PDF）
+    excerpt_date: '2026-12-29'
+  grundfos-kxg034-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.grundfos.com/my/about-us/cases/mitigating-persistent-clogging-challenges-at-plant-kxg-034
+    note: Grundfos 官方案例（厂商案例），2024-07-08
+    excerpt_date: '2026-12-25'
+  grundfos-townsville-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.grundfos.com/au/about-us/cases/Open-S-tube-impeller-eliminates-clogging-at-wastewater-station
+    note: Grundfos 官方案例（厂商案例），2024-08-01
+    excerpt_date: '2026-12-25'
+  guangming-dairy-motor-fan-2011:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.dyzv-bearing.com/knowledgeshow.php?titleid=2771&pid=&name=%E8%BD%B4%E6%89%BF%E7%9F%A5%E8%AF%86
+    note: 企业设备故障分析/改善案例（DYZV 官网轴承知识栏目收录，页面题注“光明乳业股份有限公司”）；对象为乳品工厂冷却泵电机（20 吨/h、50 米扬程，原文未写泵/电机品牌、型号，非转鼓格栅）
+    excerpt_date: '2026-12-29'
+  guanlan-xikeng-waterworks-sludge-screw-buildup-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.jsjs1982.com/upload/portal/20230213/f2e85f96ef432fda2ea0e1b4cae43459.pdf
+    note: 中文科技核心期刊论文（《净水技术》官网开放获取）；对象为深圳市观澜茜坑水厂污泥处理系统原“推送式”无轴螺旋输送机（自来水厂排泥，原文未写输送机品牌、型号，非转鼓格栅）
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://www.jsjs1982.com/portal/article/index.html?id=588
+  gumi-dogae-drum-screen-gear-wear-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.dkitnews.com/529362
+    note: 韩国地方新闻（非工程技术期刊）；报道 구미도시공사（九美城市公社）원평하수처리팀 的现场改进与专利，含设施名、故障现象、原因、改造和试运行结果
+    excerpt_date: '2026-12-27'
+  guo-lin-song-2022:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://dianda.cqvip.com/Qikan/Article/Detail?id=7107019490
+    note: 中国给水排水
+    excerpt_date: '2026-12-24'
+  guo-liyu-2022-water-source-heat-pump-seal-binding:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://iopscience.iop.org/article/10.1088/1742-6596/2174/1/012084
+    note: IOP 开放获取会议论文
+    excerpt_date: '2026-12-27'
+  guohua-ningdian-belt-slip-2021:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2021/2918108.html
+    note: 技术分析文章（中国期刊网收录，原刊未标注）
+    excerpt_date: '2026-12-29'
+  guowang-manao-irrigation-contactor-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.sc.sgcc.com.cn/html/main/col37/2025-12/29/20251229144211043116019_1.html
+    note: 国家电网系统官方媒体报道（省级电力公司官网转载《国家电网报》）；对象为四川省南充市蓬安县罗家镇马脑村提灌站 30 kW 机井水泵（原文未写泵/电机品牌、型号，非转鼓格栅）
+    excerpt_date: '2026-12-29'
+  guqiao-209-210-pulley-lagging-slip-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.jjmjs.com.cn/cn/article/pdf/preview/10.13226/j.issn.1006-6772.2012.05.033.pdf
+    note: 中文科技期刊（《洁净煤技术》）
+    excerpt_date: '2026-12-29'
+  h2o-china-branch-in-impeller-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.h2o-china.com/news/365905.html
+    note: 中国水网（行业媒体）转引设备监测服务商“易新智维”案例，非独立第三方政府/学术报告
+    excerpt_date: '2026-12-27'
+  han-chuan-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://www.whglhb.com/wap_news_detail/id/1467.html
+    note: 武汉格林环保污水处理公司网站，维修日期 2025-02-27
+    excerpt_date: '2026-12-25'
+  hanaro-cooling-fan-vibration-2007:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.kns.org/files/pre_paper/14/616%EB%B0%95%EC%9A%A9%EC%B2%A0.pdf
+    note: 学术会议论文（韩国核学会春季会议，2 页会议论文；公开 PDF）
+    excerpt_date: '2026-12-29'
+  hangzhou-xiangfu-waterworks-low-turbidity-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/hangyexinwen/290.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具名水厂及运行参数）
+    excerpt_date: '2026-12-27'
+  hangzhou-xiaoshan-airport-gate-valve-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.hzairport.com/party/detail/id/6365.html
+    note: 企业官网工作报道；对象为机场隧道西一体化泵站潜污泵出水压力管 DN200 手动闸阀 3 台、止回阀 3 套（未写泵品牌、型号，非 EBARA DL W/C）
+    excerpt_date: '2026-12-27'
+  haohua-pvc-puller-proximity-2020:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://chinaccm.cn/30/20200925/3005_6629610.shtml
+    note: 行业媒体/企业供稿简讯（未署名、无期刊/会议题录，不是故障调查报告）
+    excerpt_date: '2026-12-29'
+  hardenberg-de-aak-pump-vibration-2020:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-us/making-waves/water-utilities-news/xylem-solves-vibration-problem-in-wastewater-pumping-station/
+    note: 设备制造商 Xylem 官网应用案例（厂商客户案例，引述 municipality 管理人员）
+    excerpt_date: '2026-12-27'
+  hebei-chengde-filter-press-cloth-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://www.yejinzb.com/gangchang/show-2847.html
+    note: 行业网站企业技术人员署名技术文（非正式期刊论文）；作者单位明确，页面给出发布日期与正文，未注明是否经同行评议/会议发表。
+    excerpt_date: '2026-12-27'
+  hebei-flood-pump-voltage-drop-2017:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://www.hebjxw.com/ShowInfo_xxyd.asp?id=1185
+    note: 职业教育门户网站技术案例（个人经验叙述，非期刊、事故调查报告或政府文件）
+    excerpt_date: '2026-12-27'
+  hebei-shenghua-lw720a-pvc-overload-2009:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/189.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注；含具名企业、具体设备型号、故障检查与改造结果，非学术期刊）
+    excerpt_date: '2026-12-27'
+  hefei-zhuzhuanjing-wwtp-filter-press-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://wap.cinn.cn/p/W020210809546548075208.pdf
+    note: 中文技术期刊论文；PDF 可直接获取，含刊期/页码/作者单位，未另查期刊官网目录。
+    excerpt_date: '2026-12-27'
+  henderson-segler-wrf-mixer-moisture-2012:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://empoweringpumps.com/mixing-wastewater-into-cash-mixer-replacement-project/
+    note: 行业媒体客户改造案例（KSB Amamix 替换导向；非同行评议论文、非采购公告）
+    excerpt_date: '2026-12-29'
+  hu-kai-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://indtechcase.jgcm.ac.cn/article/pdf/first/e4fd175d-a4cf-4889-a535-4c1ad27f7dda.pdf
+    note: 人工归类
+    excerpt_date: '2026-12-24'
+  huadong-motor-burn-2019:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://m.sohu.com/a/349524920_100076188/
+    note: 搜狐号（厂商客户咨询记录），2019-10-25
+    excerpt_date: '2026-12-25'
+  huaneng-jingyuan-coal-conveyor-slip-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/5470029
+    note: 行业技术论文（第三方论文页面；页面未标期刊名、卷期；作者单位明确）
+    excerpt_date: '2026-12-28'
+  huang-gang-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.hbhgwater.com/news/gongshui/2025-03-05/1672.html
+    note: 黄冈市自来水有限公司网站，2025-02-28
+    excerpt_date: '2026-12-24'
+  huang-gang-xinqiaojie-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.hbhgwater.com/news/gongshui/3069.html
+    note: 人工归类
+    excerpt_date: '2026-12-26'
+  huang-jie-2001:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/359b20c2138d19fb74b5ec95519f43630
+    note: 水泵技术
+    excerpt_date: '2026-12-24'
+  huangbeng-harbin-leachate-priming-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1092.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“哈尔滨某能源有限公司”，未具名**；未写具体型号，仅给 4 台渗滤液输送泵、20m³/h、0.2MPa。非 NETZSCH NEMO NM BY，跨品牌、非型号级，**不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-hunan-wwtp-dry-run-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1096.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“湖南某污水处理厂”，未具名**；设备为黄泵 HDNE095S2A10K1 板框脱泥进料泵，非 NETZSCH NEMO NM BY。跨品牌、跨系列，**不是型号级覆盖，不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-jiangsu-wwtp-dry-run-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1164.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“江苏某污水处理厂”，未具名**；设备为黄泵 HDN038ZNS4 螺杆泵，非 NETZSCH NEMO NM BY。跨品牌、跨系列，**不是型号级覆盖，不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-ningxia-energy-crystal-blockage-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1107.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“宁夏某能源公司”，未具名**；项目为污水处理及中水回用，65 台黄泵单螺杆泵（加药间 33 台等），未写具体型号。非 NETZSCH NEMO NM BY，跨品牌、非型号级，**不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-shaanxi-reverse-wiring-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1095.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“陕西某现场”，未具名**；设备为黄泵 HDLE105S1 排泥泵与 HDLZ095S1 板框进料泵，非 NETZSCH NEMO NM BY。跨品牌、跨系列，**不是型号级覆盖，不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-shandong-idle-hardening-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1087.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“山东某科技有限公司”，未具名**；设备为黄泵 HDNE085S2A10K15 与 HDLN38S1A10K1 单螺杆泵，非 NETZSCH NEMO NM BY。跨品牌、跨系列，**不是型号级覆盖，不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-shandong-wwtp-noise-dry-run-2023:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1106.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“山东某环保公司”，未具名**；设备为黄泵 HDLN063S1C10K14 浓缩池排泥泵，非 NETZSCH NEMO NM BY。跨品牌、跨系列，**不是型号级覆盖，不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-shandong-wwtp-stator-carbonized-2020:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1080.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“山东某污水处理厂”，未具名**；未写具体型号，仅说明 2 台单螺杆泵中 1 台为带式压滤机干污泥泵。非 NETZSCH NEMO NM BY，跨品牌、非型号级，**不套用案例数值**。
+    excerpt_date: '2026-12-27'
+  huangbeng-shanxi-wwtp-pressure-joint-2020:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.huangbengdlg.com/fuwuxiaotieshi/1076.html
+    note: 厂商官网技术服务案例（黄泵单螺杆泵）；**厂名仅写“山西某市政污水厂”，未具名**；未写具体泵型号，仅说明为黄泵单螺杆泵（板框进料泵）。非 NETZSCH NEMO NM BY，跨品牌、非型号级，**不套用案例数值**。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://huangbeng.com/xinwenzhongxin/331.html
+  huanggang-no2-waterworks-butterfly-valve-gland-bolt-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.hbhgwater.com/news/gongshui/74.html
+    note: 供水企业官网工作报道（具体水厂、机组、阀门、故障、处置和结果齐全）
+    excerpt_date: '2026-12-29'
+  huanghua-bq11-splice-bulge-2020:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ceic.com/gjnyjtww/chnyxfc/202005/05d43bda16c14b41865beaa8c91dbfdc.shtml
+    note: 企业集团官网新闻（现场检修）
+    excerpt_date: '2026-12-29'
+  huangling-hr280-oil-leak-2019:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/2502856
+    note: 企业技术人员论文（页面标注作者单位与作者简介；未标注期刊名、卷期页，原刊待核；电力行业，不是市政污水厂）
+    excerpt_date: '2026-12-27'
+  huichuan-md300-vfd-panel-cable-loose-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://wap.app17.com/c156788/products/d11968355.html
+    note: 变频器维修商产品页附带的技术案例（维修台架/维修经验；型号明确，未写使用现场厂名）
+    excerpt_date: '2026-12-29'
+  huizhou-tonghu-water-plant-impeller-fracture-2018:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.huizhouwater.cn/default.aspx?id=225&pageType=detail&pageid=3
+    note: 水务国有企业官方网站新闻（水厂现场抢修报道）；非厂商宣传稿、非采购公告、非论坛 UGC
+    excerpt_date: '2026-12-28'
+  hulunbuir-jinxin-diff-bearing-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://hcbyjx.com/jishuzhici/1253.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具名企业、设备型号、故障统计和技改结果）
+    excerpt_date: '2026-12-27'
+  jiande-civil-defense-pump-discharge-pipe-fracture-2022:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://rf.hangzhou.gov.cn/art/2022/3/24/art_1615419_58826864.html
+    note: 杭州市人民政府官网（杭州市人防办）工作动态，政府官网
+    excerpt_date: '2026-12-27'
+  jiangmen-wenchangsha-mixer-seal-bearing-2004:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=1001066389
+    note: 中文高校学报现场技术改造论文（作者单位为污水厂；非厂商宣传、非采购公告）
+    excerpt_date: '2026-12-29'
+  jiangsu-water-screen-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://sl.jiangsu.gov.cn/art/2025/9/22/art_85834_11647986.html
+    note: 江苏水利，2025年第8期
+    excerpt_date: '2026-12-25'
+  jiangxi-hongcheng-daosan-aerator-bearing-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.jxhchb.com/contents/35/20861.html
+    note: 地方国有水务企业官方网站新闻（现场抢修报道）；非厂商宣传稿、非采购公告、非论坛 UGC
+    excerpt_date: '2026-12-28'
+  jiaqing-feed-pump-motor-oil-leak-2022:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://hnhu.cbpt.cnki.net/WKD/WebPublication/wkTextContent.aspx?colType=4&st=05&yt=2022
+    note: 《河南化工》2022 年第 5 期“生产与实践”，38–39 页；CNKI 期刊目录页确认作者、题名、页码
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://www.shturl.cc/356fa4e062a0069e9e685b134a38d77b
+  jilin-petrochemical-cooling-tower-fan-bolt-2022:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://m.toutiao.com/group/7086402599867548168/
+    note: 中央媒体客户端现场新闻报道（今日头条转载；具体企业、车间、设备、时间、检查与处置过程）
+    excerpt_date: '2026-12-29'
+  jin-gong-jgr125-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.bestblower.com/archives/10444.html
+    note: 山东锦工有限公司网站，2021（同文另见 rotary-blower.com 2021-11-12；同一案例 2019-11-18 亦见“山东华东风机”搜狐号，属同一案例转载，不是第二独立来源）
+    excerpt_date: '2026-12-25'
+  jinbang-chemical-fbxy-filter-press-2023:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.renrendoc.com/paper/239003226.html
+    note: 人人文库（renrendoc.com）个人上传 DOCX（8 页），上传时间 2023-01-29，上传人 `b***`、IP 属地天津
+    excerpt_date: '2026-12-28'
+  jingdezhen-boom-conveyor-spillage-2021:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2021/2756131.html
+    note: 技术文章（中国期刊网收录，原刊未标注）
+    excerpt_date: '2026-12-29'
+  jingong-baosi-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.rotary-blower.com/24666.html
+    note: 锦工风机官网（厂商技术文章/客户案例），2021-09-17
+    excerpt_date: '2026-12-25'
+  jingong-jgr-oil-leak-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.rotary-blower.com/25664.html
+    note: 山东锦工有限公司官网，2021-10-08
+    excerpt_date: '2026-12-26'
+  jingong-jsme-roots-base-vibration-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.jsme.or.jp/dmc/uploads/sites/40/2024/04/828_E_final_HP.pdf
+    note: 日本机械学会（JSME）DMC 事例资料 PDF（URL 路径 /2024/04/；PDF 内未印年份、会议全称与页码）
+    excerpt_date: '2026-12-28'
+  jingong-nitrogen-test-2018:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.bestblower.com/archives/10554.html
+    note: 山东锦工有限公司网站（厂商官网自述实验/试车报告）
+    excerpt_date: '2026-12-27'
+  jinyang-wwtp-diaphragm-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://cuwa.org.cn/category/zonghexinwen/48016.html
+    note: 中国城镇供水排水协会官网“综合新闻”（行业协会官网 / 会员单位供稿，不是期刊）
+    excerpt_date: '2026-12-26'
+  jinyun-shuangtan-waterworks-valve-body-rupture-2021:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://jsj.lishui.gov.cn/art/2021/8/20/art_1229219406_58987080.html
+    note: 地方住建局官网工作报道（具体水厂、阀门、故障现象、检查处置和结果齐全）
+    excerpt_date: '2026-12-29'
+  jisan-conveyor-chute-wear-2015:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://xuanmeijishu.com/cn/article/pdf/preview/10.16447/j.cnki.cpt.2015.04.017.pdf
+    note: 中文科技期刊（《选煤技术》）
+    excerpt_date: '2026-12-29'
+  jiujiang-longyuan-shaftless-screw-jam-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.lyhb.cn/lyhbww/aqsc/202507/ff1bdfec942546f98fcc56a997e74946.shtml
+    note: 企业官网新闻（国能龙源环保官网）
+    excerpt_date: '2026-12-29'
+  jiulishan-coal-prep-plate-break-2006:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=46591778
+    note: 中文技术期刊“事故案例分析”；维普题录可佐证篇名/作者/期刊/年期/页码，全文为第三方文库合集转载，未保留原刊版式。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.360wenmi.com/f/cnkeyd6fwx6j.html
+  jiuquhe-lift-pump-impeller-wear-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://sbglywx.juqk.net/sell/itemid-273832.shtml
+    note: 中文技术期刊论文（原刊《设备管理与维修》2020 年第 21 期，59-60 页；全文经豆丁网副本核对，原刊题录见期刊目录页）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.docin.com/touch_new/preview_new.do?id=4492434314
+  jtekt-hydraulic-pump-reverse-rotation-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.jtekt-fluid.co.jp/blog/2026032411531816.html
+    note: 液压元件厂商技术博客（匿名客户咨询案例）
+    excerpt_date: '2026-12-29'
+  kang-ning-2016:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.oydbearing.com/news/knowledgePage/7860
+    note: 中国高新技术企业，2016 年第 2 期（转载页标注“来源：《中国高新技术企业》2016年第2期”）
+    excerpt_date: '2026-12-24'
+  kaopu-bkw-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.kaopu369.com/6495.html
+    note: 靠谱精工，2026-08-24
+    excerpt_date: '2026-12-25'
+  kaopu-wwtp-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://kaopu369.com/news/24
+    note: 靠谱精工网站，2026-08-21
+    excerpt_date: '2026-12-25'
+  kasukabe-water-pump-bearing-noise-2020:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://industrial-motor-maintenance.com/case/317/
+    note: industrial-motor-maintenance.com（モーターメンテナンス.com「メンテナンス・修理事例」）
+    excerpt_date: '2026-12-27'
+  kelamayi-petrochemical-filter-press-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.yeyaziyuan.com/public/uploads/journal/ercdoxgeyqq.pdf
+    note: 中文技术期刊论文；全文经“液压资源网”上传 PDF 读取（非期刊官网 PDF），维普题录可佐证篇名、作者、单位和页码。PDF 末页夹杂另一篇关于镇海炼化双螺杆泵的补白文字，与本案例无关，未采用。
+    excerpt_date: '2026-12-27'
+  keqiao-zhanglou-pump-station-power-outage-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://m.weibo.cn/detail/5379318973992276
+    note: 地方融媒体官方微博报道；对象为绍兴柯桥排水有限公司华舍街道张溇泵站（污水泵站，未写泵品牌、型号、台数）
+    excerpt_date: '2026-12-27'
+  ksb-altenstadt-wwtp-vibration-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.ksb.com/fi-fi/magazine/news-on-applications/pumpingstation-altenstadt
+    note: 设备制造商 KSB 官网应用案例（官方案例报道，引述项目事实）
+    excerpt_date: '2026-12-27'
+  ksb-amarex-krt-shaft-break-2018:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.ksb.com/pt-pt/empresa/imprensa/arquivo/arquivo-2018/consultorio-bomba-submersivel-parte-o-veio
+    note: KSB 葡萄牙官网 企业 > 新闻 > 2018 档案（厂商官方技术问答）
+    excerpt_date: '2026-12-26'
+  ksb-bengang-krtk150-2005:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.cqvip.com/doc/conference/00090EGM55507JP1MFDO3JP1MNDO7J1Z
+    note: 会议论文。论文正文写该厂使用 4 台 KSB 自藕式潜污泵，型号为 KRTK150-401/654UG-368（属 KSB Amarex KRT 系列）；原文用字为“自藕式”。文中只写叶轮等部件腐蚀与磨损，未给磨损前后流量/扬程数值，不作阈值引用。
+    excerpt_date: '2026-12-26'
+  ksb-krt-yandong-wwtp-internal-wear-overcurrent-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2021/2856225.html
+    note: 中文科技期刊论文（中国期刊网公开页）；对象为宁波北仑岩东水务有限公司所辖岩东污水处理厂进水泵房 6 台 160 kW 潜水泵，原文未写泵品牌、具体型号和叶轮型式。
+    excerpt_date: '2026-12-28'
+  ksb-pukekohe-krt-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.ksb.com/en-us/know-how/magazine/news-on-applications/pukekohe
+    note: KSB 官网 Know-how > Magazine > News on Applications（厂商应用案例 / 厂商资料）
+    excerpt_date: '2026-12-25'
+  kunming-main-city-sludge-centrate-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://hcbyjx.com/hangyexinwen/860.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具名项目和调试数据）
+    excerpt_date: '2026-12-27'
+  lake-george-oversized-pump-vibration-2008:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.waterworld.com/home/article/16189776/pumps-provide-lifecycle-energy-savings-for-resort-town
+    note: WaterWorld
+    excerpt_date: '2026-12-27'
+  lanhua-bofang-washer-slip-runoff:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.chinalanhua.cn/lhkjwz/%E6%B4%97%E7%85%A4%E5%8E%82%E8%BF%90%E8%BE%93%E8%AE%BE%E5%A4%87%E7%9A%84%E6%94%B9%E5%96%84.pdf
+    note: 企业官网技术文章（PDF，原刊未标注）
+    excerpt_date: '2026-12-29'
+  lanzhou-petrochemical-carbonate-pump-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2020/2639292.html
+    note: 《基层建设》2020 年第 20 期（中国期刊网全文）
+    excerpt_date: '2026-12-26'
+  lanzhou-petrochemical-wwtp-centrifuge-instrument-faults-2010:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=36660124
+    note: 行业期刊运行维护总结（石化企业污水处理厂，非市政污水厂；转载页附全文）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://m.chem17.com/tech_news/detail/3530580.html
+  league-city-swrf-step-screen-gearbox-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://galvestonislandnews.com/public-works-week-in-review-for-april-24-2025-for-league-city/
+    note: 地方媒体转载/发布市政公共工程周报（非期刊）
+    excerpt_date: '2026-12-27'
+  leiden-noord-wwtp-sludge-viscosity-2009:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://processengineering.co.uk/article/1309975/pumping-primary-sludge-under-difficult-circumstances
+    note: 行业期刊/网站 Process Engineering（含 Delfland 水务局与 Verderflex 人员受访内容）
+    excerpt_date: '2026-12-27'
+  leigang-sinter-conveyor-wear-2008:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.cechina.cn/upload/article//18c10868-1f11-4f43-99c2-e46745dbddeb.pdf
+    note: 企业技术人员技术文章（控制工程网收录，原刊未标注）
+    excerpt_date: '2026-12-29'
+  leizhou-1000mw-hydraulic-check-butterfly-valve-2021:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/5702906
+    note: 企业技术人员论文（期刊网收录，原刊未标注）
+    excerpt_date: '2026-12-29'
+  li-lin-wwtp-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.hzzk.gov.cn/bmpd/cxjshzhzfj/tzgg/content/post_5805192.html
+    note: 惠州仲恺高新技术产业开发区管委会官网，2026-07-06
+    excerpt_date: '2026-12-25'
+  liang-duo-lan-2009:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/300a5d3dc81fc883d995abb733b2809b0
+    note: 河南化工，2009，26(6)：35–36（CNKI 目次：2009 年 06 期 v.26;No.299）
+    excerpt_date: '2026-12-24'
+    extra_urls:
+    - https://www.hnhu.cbpt.cnki.net/WKD/WebPublication/wkTextContent.aspx?colType=4&st=06&yt=2009
+  lijialou-main-incline-start-slip-2018:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.coale.com.cn/CN/10.11799/ce201801006
+    note: 中文科技期刊（《煤炭工程》）
+    excerpt_date: '2026-12-29'
+  liu-xiangbin-wwtp-grating:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://xueshu.qikan.com.cn/preview/1/228/4589986
+    note: 期刊网（xueshu.qikan.com.cn）收录，荣县供排水服务中心，未标注
+    excerpt_date: '2026-12-25'
+  longgang-6-takeup-misalignment-2018:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/4095278
+    note: 技术分析文章（期刊网收录，原刊未标注）
+    excerpt_date: '2026-12-29'
+  lugouqiao-decanter-operation-2006:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://m.renrendoc.com/free-down/7154063141000054.pdf
+    note: 中文核心期刊运行经验总结（原文可溯源；本条摘录经人人文库公开副本核对，并与江苏华铖宝亿机械有限公司技术文章转载本对照）
+    excerpt_date: '2026-12-27'
+  luohe-shanan-aeration-motor-overheat-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.hnlhct.com/NewsView.Asp?ID=778401100
+    note: 地方国企官网新闻（非期刊）
+    excerpt_date: '2026-12-27'
+  luoyang-drainage-qw-pump-faults:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://m.doc88.com/p-7708313698423.html
+    note: 市政排水泵站管理所现场技术总结（行业技术文章文档预览，题录不全）；对象为该所管理的洛阳市 10 座雨、污水泵站 40 余台 QW 型水泵，未列具体泵站名、机号、品牌型号
+    excerpt_date: '2026-12-27'
+  luoyang-hongxing-cooling-water-butterfly-valve-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.lhhd.net/Index/NewsInfoDetails.aspx?NewsID=22cda28aa9db4dc39e06888b9200296d
+    note: 企业官网工作报道（石化企业保运中心）
+    excerpt_date: '2026-12-29'
+  luzhou-erdaoxi-pump-2024:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://luzhou.scol.com.cn/m/sj/202410/82628564.html
+    note: 四川在线泸州频道（兴泸水务集团稿件），2024-10-15
+    excerpt_date: '2026-12-26'
+  luzhou-luth-screw-press-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/1222.html
+    note: 江苏华铖宝亿机械有限公司网站“技术支持”页（第三方叠螺机厂商网站全文转载；页面标注 `2024-04-30`；原刊、作者、卷期页未核对）
+    excerpt_date: '2026-12-26'
+  lv-wei-shaftless-screw-idle-wear-2007:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=23994935
+    note: 中文技术期刊运维改造案例（维普期刊官网题录确认作者、单位、刊期与页码；原刊 PDF 未取得，全文用仪器信息网 2007-06-20 转载本核对）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.cncal.com/article/108913
+  madiliang-5012-start-slip-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://kananhui8.baijite.net/a/redianxinwen/20260908/57977.html
+    note: 媒体报道（企业技改）
+    excerpt_date: '2026-12-29'
+  magang-xmk560-filter-press-pressure-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xiaoxianmi.cn/4919.html
+    note: 苏东压滤机厂家网站（xiaoxianmi.cn）“维护保养”栏目技术文章
+    excerpt_date: '2026-12-28'
+  maple-lodge-stp-ferric-dosing-clogging-2016:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.pumpsandsystems.com/peristaltic-pumps-solve-ferric-sulfate-clogging-problems
+    note: Pumps & Systems（行业媒体的厂商技术文，2016-05-24）
+    excerpt_date: '2026-12-29'
+  matou-coal-prep-filtrate-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: ''
+    note: 中文技术期刊论文；《煤矿机电》期刊目次页可佐证篇名、作者、期号和页码；全文页为第三方文档站转载，摘录依据检索返回的正文片段，未取得期刊官网 PDF 全文（仅片段，未逐页核对）。
+    excerpt_date: '2026-12-27'
+    no_url_reason: 原文链接已失效/未保留可访问链接（见该案例文件原文与题录说明）
+  meishan-sc303-screw-press-2016:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/63.html
+    note: 《给水排水》2016 年（第三方学术检索页标注 `2016-01-01`；原刊卷期页未核对）；全文转载于江苏华铖宝亿机械有限公司网站“技术支持”页（2021-12-02，注：转载方为其他叠螺机厂商，不是原刊官网）
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - http://www.shturl.cc/da769a85d94f5da0cb2826b201dd7f3e1
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=664966018
+    - https://www.hcbyjx.com/hangyexinwen/755.html
+  miao-ping-2023:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.oajrc.org/FileUpload/PdfFile/ff592bd1c9e0464da4184d31b72e23c7.pdf
+    note: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI `10.12208/j.aes.20230003`；收稿日期 2023-01-26，出刊日期 2023-03-16；刊名、卷期、页码未核对
+    excerpt_date: '2026-12-26'
+  mount-clemens-wwtp-pump-wear-2019:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://kennedyind.com/projects/pumps/Project_June2019_MtClemens_WWTP.pdf
+    note: 泵维修服务商 Kennedy Industries 官网项目报告（服务商自述维修项目）
+    excerpt_date: '2026-12-27'
+  mswd-vista-booster-airlock-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://mccmeetingspublic.blob.core.usgovcloudapi.net/mswdca-meet-281bd0c2509a4956a40997adfaf9d558/ITEM-Attachment-001-e567ce6327a54c18af75634ba91b4dd6.pdf
+    note: 美国加州 Mission Springs Water District 董事会公开材料（地方供水机构月报，含现场运行记录）
+    excerpt_date: '2026-12-27'
+  nalinhe-2-coal-prep-filter-press-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://mtjg.cbpt.cnki.net/WKB2/WebPublication/wkTextContent.aspx?colType=4&yt=2020&st=07
+    note: 中文技术期刊论文；期刊目次可佐证篇名/作者/年期/页码，正文为第三方检索快照，未取得期刊官网 PDF 逐页核对
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - http://www.shturl.cc/55ab6dc6c1f2118ddda3e61b855fb4f73
+  nanchang-metro-submersible-pump-faults-2015:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=665883230
+    note: 中文期刊论文（维普题录核对作者、刊名、年期页码；全文经豆丁网副本核对）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.docin.com/touch_new/preview_new.do?id=4725707896
+  nanjing-flygt-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.njbyg.com/news/2919.html
+    note: 南京水泵维修网，2021-07-08
+    excerpt_date: '2026-12-25'
+  nanxun-power-plant-air-solenoid-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ceic.com/gjnyjtww/chnyxfc/202505/ec1f0ae164794499b79bcff90ac6fc01.shtml
+    note: 国家能源集团官网“一线风采”（来源：浙江公司）
+    excerpt_date: '2026-12-27'
+  netzsch-nemo-coating-wwtp-rotor-stator-wear-2018:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://zggsps.paperonce.org/OA/pdfdow.aspx?Sid=201814028
+    note: 中文科技期刊论文（《中国给水排水》官网开放获取全文）；项目对象为“上海某汽车塑料零配件有限公司”废水处理站，原文只写“某汽车塑料零配件有限公司”，厂名匿名；作者单位只作来源信息，不推断为事故厂名。
+    excerpt_date: '2026-12-28'
+  netzsch-nemo-leesburg-vfd-start-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://woodequip.com/products/case-study-town-of-leesburg-va-water-treatment-plant/
+    note: '**泵经销商（NETZSCH 弗吉尼亚州经销商）发布的公开案例文章**，不是期刊论文、不是 NETZSCH 官方客户案例 PDF、不是第三方检测报告；文中未给出检测报告、故障件照片或维修记录编号可独立复核。'
+    excerpt_date: '2026-12-26'
+  netzsch-nemo-steel-wwtp-vfd-overcurrent-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/5139700
+    note: 作者为钢铁企业水处理现场设备维护人员，文章自述“本人所在水处理现场”的变频器故障汇总与处理经验；发表页面为行业文章平台，非同行评议期刊、非厂商产品页、非采购公告；无原文 PDF 或检测报告可独立复核。
+    excerpt_date: '2026-12-28'
+  ningbo-zhongjin-petrochemical-decanter-2019:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://flyjk.ghs.cn/c/2020-10-16/491099.shtml
+    note: 中文科技期刊应用总结（原文经《肥料与健康》官网存档全文与维普题录核对）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=7001860679
+  ningxia-sinopec-centrifuge-liner-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.cciac.org.cn/m/html/article/2023-3/25025.html
+    note: 行业协会官网会员单位供稿/新闻（不是期刊）
+    excerpt_date: '2026-12-27'
+  northumbrian-seaham-drum-screen-overload-2019:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://waterprojectsonline.com/wp-content/uploads/case_studies/2019/Northumbrian-Seaham-Inlet-2019.pdf
+    note: 英国水务项目案例库公开项目案例（公用事业公司 Northumbrian Water 项目，非学术期刊）
+    excerpt_date: '2026-12-27'
+  nov-blue-plains-chemineer-23gtp15-structure-vibration-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://edge.sitecorecloud.io/nationaloilc616-novinc-qa-27ab/media/-/media/nov/files/products/caps/fluid-motion-solutions/fluid-motion-solutions-service-and-aftermarket-offerings/certified-vibration-analysis-case-study.pdf
+    note: 厂家官方服务案例（不是期刊论文、不是业主公开通报）
+    excerpt_date: '2026-12-29'
+  novovoronezh-npp-cooling-tower-deposits-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://zenodo.org/records/4294451/files/NUCET_article_60461.pdf?download=1
+    note: 公开同行评议期刊论文（Nuclear Energy and Technology，开放获取；Zenodo 存缴 PDF）
+    excerpt_date: '2026-12-29'
+  offshore-115-dehydration-screw-pump-bearing-seal-2018:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/2963477
+    note: 中文技术文章（期刊网收录）；不是污水处理厂案例，也不是 NETZSCH 产品；原文只称“电脱螺杆泵”，**未写明为单螺杆泵、双螺杆泵或三螺杆泵，也未写品牌/型号**。
+  petrorabigh-cooling-tower-gearbox-2010:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://pdfcoffee.com/failure-analisys-pdf-free.html
+    note: 企业技术报告（沙特阿美 CSD 报告，署名作者；第三方文档站 pdfcoffee 公开转载；非期刊、非同行评议）
+    excerpt_date: '2026-12-29'
+  pingzhuang-yuanlutu-231-conveyor-runoff:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ceic.com/gjnyjtww/chnxgdt/202008/3ecd2d22cfbd4dddb0e269e6fcb67858.shtml
+    note: 企业集团官网新闻（现场技改报道）
+    excerpt_date: '2026-12-29'
+  plant-city-wilo-mixer-seal-moisture-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://wilo.com/us/en_us/About-Wilo/Case-Studies/The-City-of-Plant-City-Water-Reclamation-Facility/
+    note: Wilo USA 官方案例页 `The City of Plant City Water Reclamation Facility — Oxidation Ditch Mixer Replacement & Installation`
+    excerpt_date: '2026-12-29'
+  process-paifang-pump-overheat-2024:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://chem.jgvogel.cn/c1384221.shtml
+    note: 公开技术文章（作者供职于泵企，文中含 WQN 内循环冷却泵选型推荐，带产品宣传性质），不是独立第三方事故调查报告。
+    excerpt_date: '2026-12-26'
+  puyang-wwtp-flygt-cycling-2014:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/p-1073030105.html
+    note: 《电技术》2014 年第 2 期，62–63 页（豆丁网转载；文章编号 1672-4801(2014)02-062-02）
+    excerpt_date: '2026-12-26'
+  puyang-wwtp-flygt-leakage-2013:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://keji.hebust.edu.cn/hbgykj/article/issue/2013_30_5
+    note: '中文科技期刊《河北工业科技》2013, 30(5): 364-366（作者单位为濮阳市污水处理厂，现场运行经验总结；DOI: 10.7535/hbgykj.2013yx0513）'
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.docin.com/p-801476541.html
+  qi-jie-2024:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://jssl.paperopen.com/OA/pdfdow.aspx?Sid=202403012
+    note: 《江苏水利》2024 年（论文编号 202403012），2024
+    excerpt_date: '2026-12-25'
+  qiantang-wwtp-screw-pump-pressure-2011:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=36358599
+    note: 公开期刊论文（《给水排水》2011 年 37(1):93–96，题录可核对）；全文片段来自上海图书馆《全国报刊索引》平台检索结果，未取得完整 PDF 全文。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - http://www.shturl.cc/7d5084c79ee3e3a5242b7aa2346bfceb0
+  qige-3rd-drum-screen-ragging-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://zggsps.paperonce.org/OA/pdfdow.aspx?Sid=202016025
+    note: 中文核心期刊《中国给水排水》官网 OA 全文 PDF
+    excerpt_date: '2026-12-29'
+  qingxi-top-cover-drainage-fuse-2002:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=1360587164
+    note: 中文技术期刊论文（《广东电力》2002 年第 2 期；文库 PDF 预览）
+    excerpt_date: '2026-12-27'
+  qinhuangdao-b2dq-bidirectional-runoff-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://hebei.workercn.cn/c/2026-06-16/8826276.shtml
+    note: 工人日报/地方工会媒体报道（现场技改）
+    excerpt_date: '2026-12-29'
+  rathangan-wtp-chlorine-dosing-line-split-2020:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/kildare/Rathangan-Audit-Report.pdf
+    note: EPA 官方饮用水审计报告（PDF）
+    excerpt_date: '2026-12-29'
+  rde-3400-835-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://rdegroup.ru/news/kapitalnyy-remont-nasosa-flygt-3400-835-v-servisnom-tsentre-rde-inzhiniring-/
+    note: РДЭ Инжиниринг 官网新闻（rdegroup.ru/news/），2024-02-28
+    excerpt_date: '2026-12-25'
+  rde-3531-835-overhaul-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://rdegroup.ru/news/v-servisnom-tsentre-rde-inzhiniring-byl-osushchestvlyen-kapitalnyy-remont-nasosa-flygt-3531-835-/
+    note: РДЭ Инжиниринг 公司官网新闻页（rdegroup.ru）
+    excerpt_date: '2026-12-25'
+  rde-gatchina-3531-865-overhaul-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://rdegroup.ru/news/servisnye-spetsialisty-rde-inzhiniring-otremontirovali-krupnogabaritnyy-nasos-flygt/
+    note: РДЭ Инжиниринг 公司官网新闻页（rdegroup.ru）
+    excerpt_date: '2026-12-25'
+  rde-korolev-3400-805-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://rde24.ru/
+    note: РДЭ Инжиниринг 公司官网首页（rde24.ru）客户案例栏
+    excerpt_date: '2026-12-25'
+  rde-mineralnye-vody-3400-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://rdegroup.ru/news/montazh-sistemy-kontrolya-i-zashchity-proizvodstva-rde-inzhiniring-ustanovlen-na-gkns-v-mineralnykh-/
+    note: РДЭ Инжиниринг 官网新闻（rdegroup.ru/news/），2023-10-11
+    excerpt_date: '2026-12-25'
+  rde-stavropol-3400-monitoring:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://rdegroup.ru/projects/montazh-sistemy-kontrolya-i-zashchity-na-nasos-flygt-/
+    note: РДЭ Инжиниринг 官网项目页（rdegroup.ru/projects/），无发布日期
+    excerpt_date: '2026-12-25'
+  rde-veshnyaki-vladychino-nz3531-project:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://rdegroup.ru/projects/kns-veshnyaki-vladychino/
+    note: РДЭ Инжиниринг 公司官网项目页（rdegroup.ru）
+    excerpt_date: '2026-12-25'
+  rexa-s03-xiajiagang-thermal-relay-2011:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=1464242378
+    note: 公开期刊论文（《江苏水利》2011 年第 12 期，第 28、31 页；省级水利行业期刊；豆丁网作者修改稿全文预览，高校图书馆联盟平台题录核验）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://yalu-lib.ynu.edu.cn/article/detail.aspx?id=40542071
+  rose-creek-voltage-imbalance-2016:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.grundfos.com/ie/about-us/cases/one-small-box-saves-the-day-twice-in-pump-system-solution
+    note: Grundfos Ireland Cases（厂商案例）
+    excerpt_date: '2026-12-27'
+  rutherglen-ksb-pump-station-contactor-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://caledonia-environmental.co.uk/ksb-pump-station-repair-glasgow/
+    note: 维修服务商官方项目案例（Caledonia Environmental）
+    excerpt_date: '2026-12-27'
+  saarland-intake-pumps-wear-2016:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://news.eggerpumps.com/increasing-the-availability-of-intake-pump-stations-case-study/
+    note: news.eggerpumps.com（厂商案例/技术文）
+    excerpt_date: '2026-12-27'
+  safehoo-dingpai-pump-2019:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.safehoo.com/Case/Case/Machine/201903/1555643.shtml
+    note: 安全管理网（事故案例），2019-03（事故日期 2014-04-09）
+    excerpt_date: '2026-12-25'
+  sandashuitang-belt-filter-2013:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://m.gongbaike.com/jixiexueshu/sheji/519827.html
+    note: 中文技术期刊论文；第三方文档站“工百科”转载全文页面（页面标注 PDF 327.81 KB），非期刊官网；期刊目次可佐证篇名、作者、期号与起页；网页文本为 OCR，存在断字/错字（如“-级”“第-代”“-旦”），摘录照录。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - http://cn21.com.cn/mag_24/hqyfz.html
+  sanhe-waterworks-diaphragm-pump-vent-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.hnstjt.com.cn/detail?id=6251
+    note: 河南水利投资集团有限公司官网（省属水务集团官网）
+    excerpt_date: '2026-12-28'
+  santacruz-caleta-olivia-3315-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos/cortes-de-energia-y-trabajos-de-reparacion-en-santa-cruz-debido-al-temporal-de-viento
+    note: 圣克鲁斯省政府官网（Prensa Santa Cruz），SPSE（省属公共服务公司）通报
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos/la-planta-de-osmosis-de-caleta-olivia-se-encuentra-en-funcionamiento-tras-tareas-de-mantenimiento
+  santacruz-puerto-deseado-3301-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos/servicios-publicos-realizo-trabajos-de-mantenimiento-en-la-planta-impulsora-y-del-suministro-electrico-en-zona-norte
+    note: 阿根廷圣克鲁斯省政府官网（Prensa Santa Cruz）；文中单位 Servicios Públicos Sociedad del Estado（SPSE）
+    excerpt_date: '2026-12-25'
+  scotts-valley-wwtp-screw-pump-ragging-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.franklinmiller.com/latest-news/super-shredder-rescue
+    note: '**固废破碎设备厂商 Franklin Miller 自行发布的客户案例**（带推广性质，不是独立第三方拆检报告或期刊论文）；文中引语署名为 City of Scotts Valley 污水处理部门经理 Troy Adams。'
+    excerpt_date: '2026-12-26'
+  screw-conveyor-jinzhou-beikong-blade-break-2017:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://sthj.ln.gov.cn/sthj/hjgl/swrfz/lyskz/2E5D979CEF554B5CB76FF3D6A6A69078/index.shtml
+    note: 政府主管部门官网公开信息（辽宁省生态环境厅）
+    excerpt_date: '2026-12-28'
+  screw-conveyor-yyclj-j2616-fracture-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://www.yycljd.com/OASubCompany/informationdetails?id=4136
+    note: 维修企业官网自述抢修案例（非期刊/政府文件）
+    excerpt_date: '2026-12-28'
+  sdblower-safety-valve-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.sdblower.com/archives/25716.html
+    note: 锦工风机官网（厂商技术文章/客户问答），2021-04-27
+    excerpt_date: '2026-12-25'
+  seepex-bn10-6l-scum-suction-lift-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://jurnal.umt.ac.id/index.php/mjtm/article/download/14794/pdf/43999
+    note: 印度尼西亚开放获取机械工程期刊现场案例论文（非厂商宣传、非采购公告）。
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://jurnal.umt.ac.id/index.php/mjtm/article/view/14794
+  shanghai-minhang-waterworks-differential-test:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/hangyexinwen/809.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；只作运行试验旁证）
+    excerpt_date: '2026-12-27'
+  shanghai-waterworks-screw-wear-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.jsjs1982.com/portal/article/index.html?id=3704
+    note: 《净水技术》2025 年第 44 卷第 12 期，198–205 页；DOI `10.15890/j.cnki.jsjs.2025.12.023`；文章编号 `1009-0177(2025)12-0198-08`
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - https://jsjs1982.com/upload/portal/20260122/5c0e05dfebc439476d2127b9d58ac003.pdf
+  shanghai-xinghuo-centrifuge-solenoid-leak:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.shsparkwater.com/newsitem/277982760
+    note: 上海星火中法供水有限公司官网“公司动态”（原创）
+    excerpt_date: '2026-12-27'
+  shanghai-xinghuo-sludge-valve:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.shsparkwater.com/newsitem/276808286
+    note: 上海星火中法供水有限公司官网“公司动态”（水司官网）
+    excerpt_date: '2026-12-26'
+  shangjingtao-scraper-bolt-derail-2013:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://dianda.cqvip.com/Qikan/Article/Detail?id=7111546642
+    note: 中文技术期刊运维维修案例（题录经维普引文《中心传动管式吸泥机调试问题分析及解决方法》参考文献及豆丁网 2013-12-14 上传全文预览核对；原刊 PDF 未取得）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.docin.com/touch_new/preview_new.do?id=740249591
+  shangwan-coal-mine-belt-filter-2018:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ceic.com/gjnyjtww/chnxgdt/201809/ffba879785344e06b34bb79960b6a15c.shtml
+    note: '**央企官网新闻简讯 / 神东煤炭集团供稿**，不是技术论文、设备厂家报告或独立第三方检测报告；两篇稿为同一改造事件的前后重复报道，文字略有差异（前者“挡泥板、刮泥板磨损严重、变形”“气阀气缸等关键部件损坏”；后者“挡泥板、刮泥板磨损，严重变形”“发出异响，震动大”）。'
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://www.ceic.com/gjnyjtww/chnxgdt/201810/63265e8a60ff43158d93be0cf51661b3.shtml
+  shanxi-jianlong-cooling-tower-drift-retrofit-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://yc.sxrb.com/content/202607/27/c214752.html
+    note: 山西新闻网运城频道（2026-07-27）
+    excerpt_date: '2026-12-28'
+  shaoguan-3200-slag-pulley-lagging-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.yejinzb.com/jishuwenxian/show-14127.html
+    note: 行业技术网站/期刊文章转载
+    excerpt_date: '2026-12-29'
+  shaoxing-centrifuge-retrofit-2014:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=49273825
+    note: 中文核心期刊工程调试与改造案例（本条仅摘录维普期刊官网公开摘要及第 2.3 节公开片段，未取得全文 PDF）
+    excerpt_date: '2026-12-27'
+  shaoxing-phase2-centrifuge-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://en.hcbyjx.com/jishuzhici/1163.html
+    note: 中文核心期刊运行改造案例（本条摘录经江苏华铖宝亿机械有限公司官网技术文章转载本全文核对；原刊题录经中国给水排水 2020 年第 02 期目录核对）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://www.water8848.com/news/202012/04/125944.html
+  shaoxing-wwtp-imported-mixer-stator-overtemp-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=40720784
+    note: 中文核心期刊《给水排水》现场应用与维修总结论文（非厂商宣传、非采购公告）
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - http://www.koovin.com/?a=downloadpdf&id=3043787&file_name=EE117D55E5DEE9276B207C06FF7C5A40&doaction=download
+  shaoxing-wwtp-truss-suction-dredger-upgrade-2016:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=669051152
+    note: 公开学术期刊（《给水排水》；摘要与部分正文可见，未见完整 PDF 全文）
+    excerpt_date: '2026-12-28'
+  sheboygan-indiana-lift-station-check-valve-2009:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.controleng.com/facility-focuses-on-motors-to-prevent-energy-waste/
+    note: 工业媒体 Control Engineering 项目报道（引述 Sheboygan Regional Wastewater 人员）
+    excerpt_date: '2026-12-27'
+  shendong-meizhiyou-cleaner-2023:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.jjmjs.com.cn/cn/article/pdf/preview/491050.pdf
+    note: 中文科技期刊（《洁净煤技术》）
+    excerpt_date: '2026-12-29'
+  shendong-upper-conveyor-impact-wear-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinacaj.net/SBMT/201203/266671.pdf
+    note: 中文科技期刊（PDF）
+    excerpt_date: '2026-12-29'
+  shengli-offshore-sand-pump-50hz-on-60hz-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://hysy.shopc.com.cn/cn/article/doi/10.3969/j.issn.1008-2336.2025.01.098
+    note: 中文技术期刊论文（《海洋石油》）
+    excerpt_date: '2026-12-27'
+  shenhua-coal-liquefaction-andritz-filter-press-2022:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/6077752
+    note: 期刊网（chinaqikan.com）论文页面；作者单位：中国神华煤制油化工有限公司鄂尔多斯煤制油分公司
+    excerpt_date: '2026-12-28'
+  shenyang-beibu-pcm-screw-pump-2008:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.h2o-china.com/paper/9876.html
+    note: 会议论文（中国水网论文页全文），作者来自沈阳北部污水处理厂；不是厂商宣传稿或论坛帖。
+    excerpt_date: '2026-12-26'
+  shenyang-shengyuan-wwtp-blockage-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/1297.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具名水厂、设备型号和整改数据）
+    excerpt_date: '2026-12-27'
+  shenyang-xinwuai-pump-station-closed-gate-2017:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.safehoo.com/Case/Case/Drowned/201909/1577632.shtml
+    note: 地方政府事故调查报告（安全管理网全文转载；原官方发布为沈阳市应急管理局，2019-09-12）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://yjj.shenyang.gov.cn/html/YJGLJ/155304363988669/155304363988669/160931316803186/6398866919332271.html
+  shenzhen-guanlan-shaftless-screw-bend-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://jsjs1982.com/upload/portal/20230213/f2e85f96ef432fda2ea0e1b4cae43459.pdf
+    note: 中文科技期刊（《净水技术》）
+    excerpt_date: '2026-12-29'
+  shi-yong-2021:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/5325490
+    note: 期刊网（chinaqikan.com），原刊未标注
+    excerpt_date: '2026-12-24'
+  shicaocun-101-curved-chute-2023:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.gkzdh.cn/cn/article/pdf/preview/50a72db8-f973-49f7-826c-081106375b3c.pdf
+    note: 中文科技期刊（《工矿自动化》）
+    excerpt_date: '2026-12-29'
+  shida-shenghe-hwd100-40-bearing-gear-noise-2008:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.dyzv-bearing.com/knowledgeshow.php?titleid=9665&pid=6
+    note: 《化工装备技术》2008 年第 29 卷第 2 期（2008 年 02 期，总第 170 期），71–73 页
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://hgzb.cbpt.cnki.net/WKB/WebPublication/wkTextContent.aspx?colType=4&st=02&yt=2008
+  shijiazhuang-fiber-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.gxqgps.com/html/news/gsdt/3629.html
+    note: 石家庄高新区供水排水公司官网（水务企业新闻），2021-07-30（事件 2021-07-20）
+    excerpt_date: '2026-12-25'
+  shijiazhuang-gxq-wwtp-pipe-leak:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://gxqgps.com/html/qydj/ztlm/5099.html
+    note: 水务企业官网现场报道（具体污水处理厂、具体抢修对象、具体处置和试运行结果）
+    excerpt_date: '2026-12-27'
+  shougang-shuigang-s101-chute-plug-detector-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://www.csteelnews.cn/xwzx/yhhy/202607/t20260722_111669.html
+    note: 行业报纸/企业新闻报道
+    excerpt_date: '2026-12-29'
+  shuifu-yuntianhua-plate-filter-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://yttv.yyth.com.cn/cnMb/yxkx/77463.html
+    note: 云南水富云天化有限公司官网（企业官网“一线快讯”）
+    excerpt_date: '2026-12-26'
+  siemens-m430-pump-vfd-parameter-mismatch-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://xuxingda.com/newsShow.asp?nID=6017
+    note: 变频器维修商官网技术案例（未写水厂名称；变频器型号、电机功率、故障现象、检查原因和处置结果明确）
+    excerpt_date: '2026-12-29'
+  sinopec-shanghai-ethylene-sl98-reducer-gear-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.oydbearing.com/news/knowledgePage/8728
+    note: 《石油化工技术与经济》2012 年 12 月第 28 卷第 6 期，40–42 页；文章编号 1674-1099(2012)06-0040-03
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://m.book118.com/html/2015/0817/23576505.shtm
+    - http://www.koovin.com/?a=downloadpdf&id=14283797&file_name=F65E28A880C8C575DCF90905E8473561&doaction=download
+  skinner-belt-filter-1992:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://sci-hub.st/downloads/2020-07-26/c4/johnson1992.pdf
+    note: 同行评议英文技术期刊论文（Journal AWWA）；美国加州大都会水务局（Metropolitan Water District of Southern California, MWD）Robert A. Skinner Filtration Plant 的全规模带式压滤优化试验。
+    excerpt_date: '2026-12-27'
+  smear-wtp-gowna-coagulant-line-failure-2021:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/longford/Smear-WTP-(Gowna-PWS)-Audit-Report--14.05.21.pdf
+    note: EPA 官方饮用水审计报告（PDF）
+    excerpt_date: '2026-12-29'
+  sohu-blower-reverse-2019:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://m.sohu.com/a/356884136_120007688/
+    note: 搜狐号“锦工罗茨风机”（厂商自媒体），2019-11-27
+    excerpt_date: '2026-12-25'
+  songyuan-jiangbei-wwtp-scraper-bracket-bolt-2018:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.jlsy.gov.cn/xxgk/gzbm/gysyj/gkml/201812/t20181228_305674.html
+    note: 政府主管部门（市公用事业局）官网工作动态（非期刊）
+    excerpt_date: '2026-12-27'
+  songzao-9-27-conveyor-fire-2021:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/sgcc/sgalks/202107/t20210723_392765.shtml
+    note: 国家矿山安全监察局事故调查报告（政府公开）
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://jjc.cq.gov.cn/web/aritcle/web/content_1455445909111635968.html
+  south-uist-wtw-hypochlorite-airlock-2021:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://dwqr.scot/media/mwpfbhi3/dwqr-incident-assesment-south-uist-wtw-11456-january-2021.pdf
+    note: DWQR 官方事件评估报告（PDF）
+    excerpt_date: '2026-12-28'
+  sulzer-crispijana-rw6533-bearing-burnout-2019:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/en/shared/case-studies/sulzer-mixers-designed-to-tackle-digested-sludge
+    note: Sulzer 官网 Case Studies / 官方 PDF 案例 A10289 en 12.2019（CASE STUDY 12/2019，Copyright © Sulzer Ltd 2019）
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - https://www.sulzer.com/en/-/media/files/products/submersible-mixers/case-studies/sulzer_mixers_designed_to_tackle_digested_sludge_a10289.pdf
+  sulzer-jiangxinzhou-rw6553-propeller-break-2006:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=22823661
+    note: 期刊论文；维普期刊官网页面公开展示摘要与正文片段，未取得原刊 PDF 全文，以下摘录仅限维普页面可见文字，不冒充全文。
+    excerpt_date: '2026-12-26'
+  sulzer-kaimai-xfp100e-2013:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/germany/-/media/files/products/pumps/submersible-pumps/case-studies/blockagefrequencydrops_a10145.pdf?sc_lang=en&la=en
+    note: Sulzer Case Study `A10145 en 6.2025`（Copyright © Sulzer Ltd 2025）
+    excerpt_date: '2026-12-25'
+  sulzer-winslow-xfp100g-xfp150e-2014:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/en/shared/case-studies/reduce-downtime-at-water-utility
+    note: Sulzer 官网 Case Study（页面）与 Case Study PDF `A10140`（未标发布日期）；同类叙述亦见 Sulzer Annual Report 2014
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://www.sulzer.com/norway/-/media/files/products/pumps/submersible-pumps/case-studies/sulzerpumpsreducedowntime_a10140.pdf?sc_lang=en
+  sulzer-xfp-downtime-contrablock-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.sulzer.com/en/shared/case-studies
+    note: Sulzer 官网 Case Studies（https://www.sulzer.com/en/shared/case-studies）
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - https://www.sulzer.com/en/shared/case-studies/cutting-pump-downtime
+  suolei-drum-screen-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://blog.sina.cn/dpool/blog/s/blog_13165eb7a0102zd4e.html
+    note: 新浪博客“索雷工业”（维修企业博客/宣传），2025-11-25
+    excerpt_date: '2026-12-25'
+  suqian-2nd-waterworks-scraper-anchor-bolt-2014:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-sqwater.com/Article.aspx?id=3396
+    note: 水务公司官网工作动态（非期刊）
+    excerpt_date: '2026-12-27'
+  suqian-2nd-waterworks-scraper-bolt-loose-2015:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-sqwater.com/Article.aspx?id=4135
+    note: 水务公司官网工作动态（非期刊）
+    excerpt_date: '2026-12-27'
+  suqian-no1-waterworks-plate-filter-2016:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-sqwater.com/Article.aspx?id=5340
+    note: 江苏联合水务科技股份有限公司宿迁供水公司官网（水司官网“工作点滴”）
+    excerpt_date: '2026-12-26'
+  suqian-no2-waterworks-plate-filter-2015:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-sqwater.com/news_detail.aspx?id=4711&item=001003002
+    note: 江苏联合水务科技股份有限公司宿迁供水公司官网（水司官网“工作点滴”）
+    excerpt_date: '2026-12-26'
+  suzhou-1-belt-tail-pulley-buildup-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.apcc2.ceec.net.cn/art/2025/4/30/art_8427_2521791.html
+    note: 施工企业官网新闻（检修报道）
+    excerpt_date: '2026-12-29'
+  tahsis-lift-station-single-phase-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://villageoftahsis.com/wp-content/uploads/2024/05/June-42024-Regular-Council-Meeting-Minutes.pdf
+    note: 地方政府官网会议纪要/市政报告（含维修商报价单“Summary of Findings”）
+    excerpt_date: '2026-12-27'
+  tai-yuan-wwtp-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://m.toutiao.com/group/7720081660544401970/
+    note: 太原广播电视台法制（今日头条），2026-12-17；文末注明来源：太原市城市排水管理中心
+    excerpt_date: '2026-12-25'
+  taihe-wwtp-pump-coupling-loose-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.waternc.com/NewsCenter/Detail/872828412271068/2463500557239660
+    note: 国有水务企业官网基层动态（引述具体污水处理厂抢修事实）
+    excerpt_date: '2026-12-27'
+  taiping-splice-vulcanization-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://hj.chncgri.cn/cn/article/pdf/preview/0cc2c95f-0869-4b0b-bd0d-772059f49911.pdf
+    note: 中文科技期刊（《黄金》）
+    excerpt_date: '2026-12-29'
+  taishan-crf-pump-overload-2023:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/7564199
+    note: 期刊网（chinaqikan.com）论文全文页面，页面分类“建筑科学 > 建筑技术科学”，发表时间 2023-09-08（页面未显示期刊名、卷期、页码）
+    excerpt_date: '2026-12-26'
+  taiyuan-fendong-check-valve-reverse-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://m.toutiao.com/group/7559431200964739611/
+    note: 地方水务管理单位供稿，经地方媒体账号转载（引述具体污水厂抢修事实）
+    excerpt_date: '2026-12-27'
+  taiyuan-fendong-impeller-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://m.toutiao.com/group/7680406109126967854/
+    note: 今日头条“太原广播电视台法制”（转引太原市城市排水管理中心）；2026 年（页面未显示发布日期，任务记录为 2026-09-01）
+    excerpt_date: '2026-12-26'
+  taiyuan-jinyang-grit-pump-sand-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://m.toutiao.com/group/7701240416084525595/
+    note: 城市排水管理单位官方供稿（今日头条转载）
+    excerpt_date: '2026-12-27'
+  taiyuan-longcheng-no1-pump-trip-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://m.toutiao.com/group/7537974905317458458/
+    note: 地方水务管理单位供稿，经地方媒体账号转载（引述具体泵站抢修事实）
+    excerpt_date: '2026-12-27'
+  tang-jian-2011:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/f7ae87c3cc02f4856bf98520190eccc80
+    note: 冶金动力，2011 年第 5 期（总第 147 期）：25–26
+    excerpt_date: '2026-12-24'
+  tangshan-runtao-blower-bearing-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.tscfjt.com/news/792.html
+    note: 唐山城发集团官网“新闻中心”（水务集团 / 城投官网）
+    excerpt_date: '2026-12-26'
+  tangshan-sanyou-lubricant-temp-2026:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/9942472
+    note: 企业技术人员论文（页面标注作者单位和作者简介；未标注期刊名、卷期页，原刊待核；工业氯碱企业，不是市政污水厂）
+    excerpt_date: '2026-12-27'
+  tangxia-wwtp-aeration-retrofit-2022:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/6542446
+    note: 期刊网公开论文/技术文章（页面标注作者，未标注期刊名、卷期页；原刊待核；市政污水处理厂）
+    excerpt_date: '2026-12-27'
+  tapu-bay-pump-station-riser-2005:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.tasman.govt.nz:443/document/serve/Report%20Failure%20of%20Reticulation%20Systems%20Over%20The%20Christmas%20Period.pdf?DocID=16214
+    note: 新西兰 Tasman District Council 给 Engineering Services Committee 的 staff report（地方政府议会公开报告 PDF，2006-01-25）
+    excerpt_date: '2026-12-27'
+  teio-zdy-sichuan-zhongdian-fuxi-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/9041071
+    note: '公开网络论文页（期刊网收录；原刊题录未显示）；作者单位明确，正文为作者所在污水处理厂 #1、#2 带式压滤脱水机 2 月 1 日—2 月 6 日异常现象及处理过程记录，非厂商宣传稿、非采购公告、非论坛 UGC。'
+    excerpt_date: '2026-12-29'
+  terneuzen-wwtp-pcp-backpressure:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.watson-marlow.com/en-us/water-wastewater/case-studies/long-life-bredel-hose-pumps-thickened-sludge/
+    note: '**流体设备厂商（Bredel 软管泵制造商 Watson-Marlow）自行发布的客户案例**，带宣传性质；不是独立第三方检测报告或期刊论文。文中有 Scheldestromen 水务局工作人员 Dimitry Loof（Work Planner）与 Gertjan Dijkers（Process Operator）的署名引语。'
+    excerpt_date: '2026-12-26'
+  thief-river-falls-lift-station-bearing-2013:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.pumpsandsystems.com/replacement-submersible-pumps-increase-lift-station-efficiency
+    note: 泵行业媒体 Pumps & Systems 项目报道（引述市政水务主管 Wayne Johnson）
+    excerpt_date: '2026-12-27'
+  thuddungra-ps25-chute-blockage-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.resources.nsw.gov.au/sites/default/files/2023-05/investigation-report-into-the-serious-injury-of-a-worker-at-thuddungra-mine.pdf
+    note: 政府矿业安全监管机构事故调查报告
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://www.resources.nsw.gov.au/sites/default/files/2021-11/DOC21-800084-IIR-Worker-suffers-serious-injuries-after-falling-into-conveyor-chute_F.pdf
+  tianhong-coking-plate-leak-2008:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=46591778
+    note: 中文技术期刊“事故案例分析”文章；维普题录可佐证篇名/作者/期刊/年期/页码，全文为第三方文库合集转载，未保留原刊版式，未取得期刊官方 PDF。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.360wenmi.com/f/cnkeyd6fwx6j.html
+    - https://www.360wenmi.com/f/fileon37835v.html
+  tianzhuang-coal-prep-filter-press-2013:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://xuanmeijishu.com/cn/article/pdf/preview/10.16447/j.cnki.cpt.2013.04.011.pdf
+    note: 中文技术期刊论文，期刊官网提供题录与 PDF 预览（《选煤技术》官网，非第三方文库）；作者单位为田庄选煤厂。
+    excerpt_date: '2026-12-27'
+  tomich-wtw-hypochlorite-siphon-overdose-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://dwqr.scot/media/gkxhdhfn/dwqr-incident-assessment-for-incident-number-13368-at-tomich-wtw-in-april-2023.pdf
+    note: DWQR 官方事件评估报告（PDF，2023-04-28）
+    excerpt_date: '2026-12-29'
+  tongliao-jinmei-filter-cloth-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.mhgz.chinajournal.net.cn/WKB2/WebPublication/wkTextContent.aspx?colType=4&st=01&yt=2020
+    note: 中文技术期刊论文；期刊目次可佐证篇名/年期/页码，全文为行业网站转载，未取得期刊官网 PDF 逐页核对。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.dowater.com/jishu/2021-01-15/1558745.html
+  tongliao-pump-station-2020:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://yjglj.tongliao.gov.cn/xwzx/tzgg/202309/t20230918_762863.html?slb=true
+    note: 通辽市应急管理局官网（政府事故调查报告），2020-05-13
+    excerpt_date: '2026-12-25'
+  tongling-copper-sulfuric-cooling-tower-drift-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/f02acb8f37ee3ec81a420ec108a51611
+    note: 《世界有色金属》2021 年第 14 期，138–139 页；文章编号 1002-5065(2021)14-0138-2
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://m.qikan.cqvip.com/Article/ArticleDetail?id=7105820268
+    - https://yalu-lib.ynu.edu.cn/article/detail.aspx?id=21278813
+  tongxiang-lift-pump-impeller-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://www.united-water.com/news_details/864.html
+    note: 联合水务官网水务企业新闻（来源：桐乡申和水务）
+    excerpt_date: '2026-12-27'
+  tongxiang-shenhe-screw-pump-wear-2021:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-water.com/news_details/839.html
+    note: 水务公司官网公开新闻（会员/集团内部供稿），不是期刊论文、不是独立第三方检测报告。
+    excerpt_date: '2026-12-26'
+  toronto-trunk-sewer-bypass-air-entrapment:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.aquatechpumping.com/case-study/trunk-sewer-bypass-with-vertical-turbine-pumps
+    note: 厂商官方案例（施工旁通泵系统故障评估与改造）
+    excerpt_date: '2026-12-27'
+  tulln-wwtp-highwater-pump-2026:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://mollmotor.at/klaeranlage-tulln-37-kw-hochwasserpumpe-erfolgreich-instandgesetzt/
+    note: 电机/泵维修企业 MOLL-MOTOR 官方案例报道（维修服务商自述项目事实）
+    excerpt_date: '2026-12-27'
+  urumqi-chengbei-wwtp-netzsch-screw-pump-blockage-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://cnww1985.com/news/show-3373.aspx
+    note: 行业期刊官网“发明专利应用报道”（专利权人供稿，兼列专利号、发明人和专利运用情况）；不是独立第三方故障调查或同行评议实验论文，且没有具体泵型号/系列。
+  villagecreek-belt-filter-2014:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.kemira.com/company/media/newsroom/news/vast-improvement-in-sludge-dewatering-through-chemistry-and-smart-technology/
+    note: '**供应商（Kemira）官网客户案例 / 新闻稿**，非独立第三方论文或政府报告；其中引述了运营方 Renda Environmental 的项目背景与结果，但仍属供应商视角，证据等级低。'
+    excerpt_date: '2026-12-27'
+  villagecreek-wwtp-cavitation-sludge-pumps:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://discflo.com/resources/plug-free-sludge-pumping-how-village-creek-eliminated-clogs-and-cut-maintenance-with-discflo/
+    note: 泵制造商官方客户案例（Discflo 官网；页面未标发布日期）
+    excerpt_date: '2026-12-27'
+  vogtle-containment-cooler-fan-grease-1986:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.nrc.gov/docs/ML2021/ML20215C544.pdf
+    note: 核监管机构公开函件/持证者评估报告（官方文件；具体电厂、设备、润滑脂检查与纠正措施）
+    excerpt_date: '2026-12-29'
+  wang-youjun:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://img64.bf35.com/5/20140305/635296266294198421508.pdf
+    note: 网络收录 PDF（原刊未标注，上传日期 2014-03-05；摘录时如实标注）
+    excerpt_date: '2026-12-24'
+  wanli-no1-mine-conveyor-belt-break-2011:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.isa-hsse.com/index.php?a=show&catid=210&id=23067
+    note: 安全培训机构事故案例库整理/转载（页面未标原始事故调查报告文号；事故单位为万利一矿，神东煤炭公司）
+    excerpt_date: '2026-12-28'
+  waterford3-dry-cooling-tower-fan-bolt-1988:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.nrc.gov/docs/ML2014/ML20148R237.pdf
+    note: 核监管机构公开检查报告/持证者回复（官方文件；具体电厂、风机编号、螺栓缺陷与纠正措施）
+    excerpt_date: '2026-12-29'
+  watts-bar-crd-fan-overgrease-2005:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://pulsarlube.de/html/_skin/seil/files/Reducing%20Motor%20Bearing%20failure.pdf
+    note: 电力企业技术人员技术文章（Pulsarlube 网站公开 PDF，Issue 200503；非期刊、非同行评议；作者署名 TVA）
+    excerpt_date: '2026-12-29'
+  wayang-windu-cooling-tower-recirculation-2019:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://worldgeothermal.org/pdf/IGAstandard/NZGW/2019/008.pdf
+    note: 行业学术会议论文（新西兰地热研讨会，公开 PDF）
+    excerpt_date: '2026-12-29'
+  weicun-waterworks-screw-pump-seal-2024:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.cz001.com.cn/article/127953
+    note: 地方供水企业供稿、地方新闻网站转载；不是期刊论文、不是独立第三方拆检报告；无作者署名、无维修记录编号。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - https://www.cz001.com.cn/article/134916
+  weihui-tangzhuang-surface-aerator-motor-burn-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.hnstjt.com.cn/detail?id=7665
+    note: 国有企业官方网站新闻（集团/子公司现场抢修报道）；非厂商宣传稿、非采购公告、非论坛 UGC
+    excerpt_date: '2026-12-28'
+  wenjiang-tech-park-wwtp-feed-optimization-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://en.hcbyjx.com/jishuzhici/1243.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具体厂名和调试数据）
+    excerpt_date: '2026-12-27'
+  wenzhou-central-wwtp-overload-noise-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/hangyexinwen/819.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具名污水厂、故障现象和改造结果）
+    excerpt_date: '2026-12-27'
+  wenzhou-dongpian-sludge-screw-bending-2017:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://zggsps.paperonce.org/OA/pdfdow.aspx?Sid=201702017
+    note: 中文工程期刊论文（《中国给水排水》官网开放获取 PDF）；对象为温州市东片污水厂 240 t/d 污泥集中干化焚烧项目干污泥输送系统的双轴无轴螺旋输送机（原文未写该螺旋输送机品牌、型号，非转鼓格栅）
+    excerpt_date: '2026-12-29'
+  wenzhou-sludge-shaftless-screw-bend-2017:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://zggsps.paperonce.org/OA/pdfdow.aspx?Sid=201702017
+    note: 中文科技期刊（《中国给水排水》）
+    excerpt_date: '2026-12-29'
+  westfalia-ucc450-motor-failure-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/124.html
+    note: 厂商/维修企业网站转载技术文章（原刊及作者未标注，未取得期刊原文；含具体品牌型号和四次故障过程，厂名未给）
+    excerpt_date: '2026-12-27'
+  williams-monaco-wwtp-bearing-wear-2012:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.waterworld.com/wastewater/article/16193033/pump-upgrade-resolves-shaking-leaking-seal-problems
+    note: 水行业媒体 WaterWorld 项目报道（引述 South Adams County Water and Sanitation District 项目情况）
+    excerpt_date: '2026-12-27'
+  wuhan-yingwuhu-screen-overload-2018:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://swj.wuhan.gov.cn/tzdt/gzdt/202004/t20200426_1126681.html
+    note: 政府主管部门官网工作动态（水务局官网，非期刊）
+    excerpt_date: '2026-12-27'
+  wuhan-zoo-float-switch-failure-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://news.cjn.cn/whpd/yw_19947/202601/t5256397.htm
+    note: 长江日报/长江网（地方官方媒体）新闻报道
+    excerpt_date: '2026-12-27'
+  wuhu-haichuang-flyash-lw580-feedpipe-2023:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/7269337
+    note: 企业技术人员论文（官网页面标注作者、单位及摘要；飞灰水洗行业，非市政污水厂）
+    excerpt_date: '2026-12-27'
+  wulanmulun-702-cleaner-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://epaper.ceic.com/pad/content/202603/04/content_20541.html
+    note: 企业集团报新闻报道
+    excerpt_date: '2026-12-29'
+  wulumuqi-ganquanbao-clarifier-mixer-motor-bearing-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.cuwa.org.cn/category/zonghexinwen/16901.html
+    note: 行业协会官网 / 会员单位供稿（新疆水协供稿，水务企业现场检修报道）；非厂商宣传稿、非采购公告、非论坛 UGC
+    excerpt_date: '2026-12-28'
+  wulumuqi-ganquanbao-pac-mixer-reducer-bearing-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.cuwa.org.cn/category/zonghexinwen/23266.html
+    note: 行业协会官网 / 会员单位供稿（新疆水协供稿，水务企业现场维修报道）；非厂商宣传稿、非采购公告、非论坛 UGC
+    excerpt_date: '2026-12-28'
+  wunan-wwtp-open-phase-2015:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.safehoo.com/Env/Tech/water/201501/379157_2.shtml
+    note: 行业网站转载技术文章（原期刊题录未显示）；对象为“武南厂”进水潜污泵（原文未写地点、公司全称、泵品牌型号）
+    excerpt_date: '2026-12-27'
+  wusong-wwtp-screw-pump-1998:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=3226339
+    note: 公开期刊论文（《中国市政工程》1998 年第 4 期，作者陈学聚，题录可见）；不是厂商宣传稿或论坛帖。
+    excerpt_date: '2026-12-26'
+    extra_urls:
+    - http://www.shturl.cc/5833bc861c4e85a8633d5b2e33771b170
+  wuyang-surface-waterworks-centrifuge-blockage-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://gygongshui.com/content/?1795.html
+    note: 县级供水企业官网公司新闻（具名水厂、具名维修班组作业；不是期刊）
+    excerpt_date: '2026-12-27'
+  wwdmag-flygt-james-island-2015:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.wwdmag.com/collection-systems/article/10933384/flygt-a-xylem-brand-pumps-pumps-help-south-carolina-district-go-from-rags-to-riches
+    note: Wastewater Digest（行业媒体，Flygt/Xylem 产品导向），2015-12-10
+    excerpt_date: '2026-12-25'
+  wwdmag-flygt-ottawa-2020:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.wwdmag.com/collection-systems/article/10994018/flygt-a-xylem-brand-no-compromise-on-reliability-a-wwtp-turns-on-a-dime
+    note: Wastewater Digest（行业媒体，Flygt/Xylem 赞助内容），2020-09-09
+    excerpt_date: '2026-12-25'
+  wwdmag-grundfos-2015:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.wwdmag.com/wastewater-treatment/article/10940325/solving-clogging-issues-in-wastewater-pumps
+    note: Wastewater Digest，2015-10-02
+    excerpt_date: '2026-12-25'
+  xauat-grb125-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://zwc.xauat.edu.cn/__local/F/15/90/CE2868915EE4D6A4000ECA0C0B0_B7986DCB_2D5CC.pdf
+    note: 西安建筑科技大学总务处官网采购公告 PDF，2024-08-12
+    excerpt_date: '2026-12-25'
+  xi-feng-hang-2026:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://sx.qianlima.com/zbcontent-588267942.html
+    note: 千里马招标网（山西分站）公开询比价结果，2026-04-10；询价截止 2026-04-07
+    excerpt_date: '2026-12-25'
+  xian-14th-reclaimed-water-plant-screw-press-clog-2025:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/1569596482
+    note: 行业技术文章网页（作者单位明确，非正式期刊官网全文）
+    excerpt_date: '2026-12-27'
+  xian-jingfa-hypochlorite-gas-lock-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2021/2870641.html
+    note: 《工程管理前沿》2021 年第 2 期（中国期刊网全文）
+    excerpt_date: '2026-12-28'
+  xian-ning-2020:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.united-xnwater.com/gsxw/2223.jhtml
+    note: 咸宁联合水务有限公司网站，2020-06-09
+    excerpt_date: '2026-12-24'
+  xian-qujiang-waterworks-scraper-washer-2014:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.xazls.com/html/wenhuashenghuo/648.html
+    note: 水务公司官网员工随笔（非期刊，但含具体厂、设备编号、故障现象、检查原因和修复结果）
+    excerpt_date: '2026-12-27'
+  xianan-pump-station-hydraulic-check-butterfly-valve-2015:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=1155149476
+    note: 水务管理单位技术人员文章（豆丁网，原刊未标注）
+    excerpt_date: '2026-12-29'
+  xiangban-belt-filter-2002:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.h2o-china.com/paper/4315.html
+    note: 中文技术期刊论文；中国水网（h2o-china）论文页转载全文。
+    excerpt_date: '2026-12-27'
+  xiangyang-mawangmiao-pump-screw-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: http://www.xiangyangwater.com/publish/cbnews/202406/26/cb4459_1.shtml
+    note: 襄阳中环水务有限公司官网“新闻动态”（水司官网）
+    excerpt_date: '2026-12-26'
+  xiannvhe-waterworks-inverter-parameter-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://www.nybsweb.com/shny/20251118/html/content_20251118003006.htm
+    note: 企业报/行业报纸新闻报道（具名水厂、具名班组，不是期刊）
+    excerpt_date: '2026-12-27'
+  xiaolan-waterworks-b353p-pac-2019:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.jsjs1982.com/portal/article/index.html?id=1452
+    note: 《净水技术》2019 年第 38 卷第 10 期，139–142 页（中国科技核心期刊官方网站）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://www.waysources.com.cn/mobile/news/show.php?itemid=2551
+  xilinhaote-m102-frozen-coal-buildup-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://mtkxjs.com.cn/cn/article/pdf/preview/35d43b83-7bcd-4ee9-97ac-c6251925d36f.pdf
+    note: 中文科技期刊（《煤炭科学技术》）及学会转载
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - http://www.chinacs.org.cn/about/a2894.html
+  xinfeng-no2-wwtp-flowmaker-reverse-2023:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/7862727
+    note: 行业技术/期刊网公开全文（作者自述负责安装调试；**页面未显示刊名、卷期、DOI，是否为同行评议期刊无法核实，按行业技术文献处理**）
+    excerpt_date: '2026-12-29'
+  xingtai-coal-prep-kx200-proximity:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=4161479478
+    note: 企业技术人员署名技术文，第三方文库上传；未取得正式期刊版/原刊页
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://m.book118.com/html/2019/1127/8115002075002065.shtm
+    - https://max.book118.com/html/2017/0624/117647171.shtm
+  xingye-hailuo-1004-belt-tear-2010:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://p.safehoo.com/Case/Case/Other/201806/1524962.shtml
+    note: 安全管理网事故案例转载（页面未标原作者/原始事故通报文号，事故单位与时间明确）
+    excerpt_date: '2026-12-28'
+  xinjiang-huatai-filter-press-2012:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=536047132
+    note: 中文技术期刊论文；豆丁网页面可见刊名页眉、作者及单位、页码“2012年6月（上）”“131”“142”及参考文献，未取得期刊官网 PDF 逐页核对。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://m.doc88.com/p-7058078239069.html
+  xinjiang-huatai-filter-press-fault-analysis:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://m.doc88.com/p-3982166818414.html
+    note: 行业期刊网站页面（页眉显示中国化工贸易网站）/道客巴巴上传页；页面显示作者、单位、摘要和故障表，但**年卷期未在页面显示，待核**；未取得原刊 PDF。是否为正式期刊论文、具体年份/期号需主审核实后才能作为强来源。
+    excerpt_date: '2026-12-27'
+  xinshao-chenzhou-1a-filter-press-pressure-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://m.hnmsw.com/show_articlemobile.php?articleID=299421
+    note: 湖南省国资融媒体中心（湖南民生网移动端页面转载）
+    excerpt_date: '2026-12-28'
+  xizhijiang-pump-station-hydraulic-butterfly-valve-2006:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=805228036
+    note: 期刊论文（豆丁网 OCR 全文）
+    excerpt_date: '2026-12-29'
+  xu-jia-jian-2001:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.shturl.cc/93e34bf6d933fb8529917893e3581ca61
+    note: 水泥工程，2001 年第 1 期：25–28
+    excerpt_date: '2026-12-24'
+  xuchang-longgang-sampling-belt-frozen-idler-2024:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.china-cdt.com/dtwz/xwzx/fddtr/2024/12/I1321798156941262848.html
+    note: 发电企业集团官网新闻（现场抢修）
+    excerpt_date: '2026-12-29'
+  xylem-bromstensstaden-3301:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-uk/resources/case-studies/xylem-as-turnkey-contractor-bromstensstaden/
+    note: Xylem 官网 Case Study 页面 + 同页 PDF（`Bromstensstaden-Case-Study-EN.pdf`，厂商宣传案例；客户为 Stockholm Vatten AB）
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://amp.xylem.com/m/2c41c7e1419b771e/original/Bromstensstaden-Case-Study-EN.pdf
+  xylem-columbia-n3312-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/siteassets/support/case-studies/case-studies-pdf/xylem-rental-solutions_electric-pump-provides-server-bypass-solution_columbia-tn_case-study.pdf
+    note: Xylem 官网 Case Study PDF（Xylem Rental Solutions，Columbia, TN；PDF 页脚 `Xylem Rental Solutions Columbia, TN • 3/2021 • ACT`，末页 `© 2021 Xylem`）
+    excerpt_date: '2026-12-25'
+  xylem-columbus-oars-np3306-715-2017:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-us/resources/case-studies/flygt-columbus-oh-case-study/
+    note: Xylem 官网 Case Studies（xylem.com/en-us/resources/case-studies/flygt-columbus-oh-case-study/）；同稿见行业媒体 Wastewater Digest（wwdmag.com，2018-03-10）
+    excerpt_date: '2026-12-25'
+    extra_urls:
+    - https://www.wwdmag.com/collection-systems/article/10936549/wet-well-wonder
+  xylem-kearny-3306-3312-2017:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/siteassets/support/case-studies/case-studies-pdf/fcs264_flygt_kearny_nj_case_story_sm.pdf
+    note: Xylem/Flygt 官方客户案例 PDF（FCS264，2018-05）及 Xylem 案例页；Wastewater Digest 2020-09-09 转载
+    excerpt_date: '2026-12-26'
+  xylem-los-angeles-3531-bypass-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/siteassets/about-xylem/newsroom/events/weftec/2020/case-stories/docs/xrscs009_la_bypass_2020.pdf
+    note: Xylem 官网 WEFTEC 2020 案例故事 PDF（xylem.com/siteassets/about-xylem/newsroom/events/weftec/2020/case-stories/docs/xrscs009_la_bypass_2020.pdf）
+    excerpt_date: '2026-12-25'
+  xylem-north-carolina-3231-2020:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-us/resources/case-studies/xylems-quick-response-restores-critical-water-supply-to-north-carolina-community-during-covid-19-outbreak/
+    note: Xylem US 官方客户案例页及同案例 PDF（xrscs010_nc_city_covid-19_2020.pdf），2020
+    excerpt_date: '2026-12-26'
+  xylem-northumbrian-n3202:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/siteassets/support/case-studies/case-studies-pdf/bringing-pumping-efficiency-beyond-par-847.pdf
+    note: Xylem 官网 Case Study PDF（编号 847，厂商宣传案例；客户为英国 Northumbrian Water Ltd）
+    excerpt_date: '2026-12-25'
+  xylem-onondaga-n3312-2018:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-us/resources/case-studies/usa-new-york-flygt-godwin-bypass-system-at-onondaga-county-pump-station/
+    note: Xylem 官网 Case Study 页面（客户：Onondaga County，美国纽约州 Syracuse；承包商 C.O. Falter Construction）
+    excerpt_date: '2026-12-25'
+  xylem-rome-vatican-3315-2024:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-kw/resources/blog-posts/making-waves/historic-project-linking-rome-and-vatican-city-uses-advanced-technology-to-keep-water-flowing/
+    note: Xylem 官网 Making Waves（Rental / Municipal Water & Wastewater / Wastewater bypass），2024-03-25
+    excerpt_date: '2026-12-25'
+  xylem-scottish-water-3400-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/en-vi/resources/case-studies/rented-pump-system-supports-major-scottish-water-refurbishment/
+    note: Xylem 官网 Case Studies（Rental / Wastewater Collection and Pumping），页面未标发布日
+    excerpt_date: '2026-12-25'
+  xylem-swan-river-3171-2015:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: https://www.xylem.com/zh-cn/resources/case-studies/flygt-horizontal-dry-pit-manitoba-ab/
+    note: Xylem 官网案例研究（厂商宣传案例，加拿大 Swan River 项目），页面时间线标注 2015
+    excerpt_date: '2026-12-25'
+  yang-honghui-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/5429153
+    note: 《工程管理前沿》2021 年（期刊网收录，2021-08-13），2021-08-13
+    excerpt_date: '2026-12-25'
+  yanghui-plc-filter-press-proximity-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2020/2708528.html
+    note: 中文技术期刊论文（第三方期刊网站全文页；未取得原刊 PDF 逐页核对）
+    excerpt_date: '2026-12-29'
+  yangzhou-laiyinyuan-garage-pump-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://yzzjj.yangzhou.gov.cn/swyglzx/xwzx/qyxw/art/2026/art_504097d407c8423ca6024adee732d873.html
+    note: 扬州市住房和城乡建设局网站子栏目“企业新闻”转载物业公司项目通讯
+    excerpt_date: '2026-12-27'
+  yangzhou-no1-waterworks-solenoid-microswitch-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://gzw.yangzhou.gov.cn/ywzx/qydt/art/2026/art_d997cf003ea04ea7a3258ce3b9bddccd.html
+    note: 地方国资委官网工作报道（具体水厂、设备、故障、检查、处置和结果齐全）
+    excerpt_date: '2026-12-29'
+  yangzi-petrochemical-830-bearing-2017:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.workercn.cn/papers/grrb/2017/01/21/3/news-3.html
+    note: 《工人日报》2017-01-21 第 03 版（中工网）
+    excerpt_date: '2026-12-26'
+  yibin-4th-waterworks-scraper-motor-line-2017:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ybqysw.com/show-8-2340-1.html
+    note: 水务集团官网基层动态（非期刊）
+    excerpt_date: '2026-12-27'
+  yibin-check-valve-2015:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ybqysw.com/show-8-1527-1.html
+    note: 宜宾市清源水务集团官网（水务企业新闻），2015-11-23
+    excerpt_date: '2026-12-25'
+  yibin-qingyuan-no5-waterworks-solenoid-valve-2023:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.ybqysw.com/show-8-6512-1.html
+    note: 水务集团官网工作报道（具体水厂、设备、故障、检查、技改和结果齐全）
+    excerpt_date: '2026-12-29'
+  yiyang-zilongjun-2025:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.yiyang.gov.cn/yycg/2747/2748/content_2141322.html
+    note: 益阳市人民政府网站（市城市管理和综合执法局，政府网站新闻），2025-12-26
+    excerpt_date: '2026-12-26'
+  yongdingzhuang-34-head-pulley-offset-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.jnkgjtnews.com/info/1013/48603.htm
+    note: 企业集团官网新闻（现场技改报道）
+    excerpt_date: '2026-12-29'
+  yuan-bao-guo-2023:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/7764700
+    note: 期刊网（chinaqikan.com），原刊未标注
+    excerpt_date: '2026-12-24'
+  yuanjiacun-vpa2050-plate-fracture-2024:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.chinaqikan.com/thesis/view/8220279
+    note: 期刊网（chinaqikan.com）论文页面；作者单位：太钢集团岚县矿业有限公司球团部
+    excerpt_date: '2026-12-28'
+  yuanling-waterworks-phase-reversal-2023:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://www.hunantoday.cn/news/xhn/202310/18835535.html
+    note: 省级党媒客户端新闻报道；对象为沅陵县山能环保科技有限公司泵房内水泵电机等供水设备（未写泵品牌、型号，非污水厂、非切割型潜污泵、非 EBARA DL W/C）
+    excerpt_date: '2026-12-27'
+  yuhuan-qianshui-typhoon-inlet-pump-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: http://cs.zjol.com.cn/kzl/202610/t20261005_31949477.shtml
+    note: 省级新闻媒体报道；对象为玉环市钱水水务有限公司坎门污水处理厂进水泵（未写泵品牌、型号、台数，非 EBARA DL W/C）
+    excerpt_date: '2026-12-27'
+  yulong-waterworks-filter-valve-leak-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.chinaqking.com/yc/2021/3203366.html
+    note: 期刊论文（水厂技术人员）
+    excerpt_date: '2026-12-29'
+  zhaner-shenyang:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-29'
+    source_url: http://www.zhanerfengji.com/news/hangye/840.html
+    note: 山东战尔机械有限公司官网（厂商技术文章），未标注
+    excerpt_date: '2026-12-25'
+  zhang-hui-2024:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.ceeia.com/ewebeditor/uploadfile/2024122309440966317.pdf
+    note: 电器工业
+    excerpt_date: '2026-12-24'
+  zhang-shuhong-2004:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.h2o-china.com/paper/6096.html
+    note: 《工业用水与废水》2004 年第 5 期，77–78 页；中国水网收录，2004-10-01
+    excerpt_date: '2026-12-25'
+  zhengzhou-xinqu-wwtp-tob52-commissioning-2024:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://dianda.cqvip.com/Qikan/Article/Detail?id=7111546642
+    note: 公开学术期刊（《机电信息》；摘要与部分正文可见，未见完整 PDF 全文）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - https://max.book118.com/html/2025/1127/6204053041012020.shtm
+  zhikai-chinalco-lw530-separation-2009:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://te2011.goootech.com/applications/detail/74005309.html
+    note: 中文技术期刊应用与运行调试文章（题录经维普核对；原文经谷腾环保网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=30761320
+  zhikai-jianghan-lw450-clearance-vibration-2017:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/1194.html
+    note: 中文技术期刊故障分析与维修文章（题录经维普核对；原文经江苏华铖宝亿机械有限公司官网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=672399206
+  zhikai-jinzhou-lw355-soft-joint-2011:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/145.html
+    note: 中文技术期刊故障分析与改造文章（题录经维普核对；原文经江苏华铖宝亿机械有限公司官网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=38573892
+  zhikai-lianyungang-lw760-bearing-noise-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/hangyexinwen/564.html
+    note: 中文技术期刊应用与故障处理文章（题录经维普核对；原文经江苏华铖宝亿机械有限公司官网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=7104307028
+  zhikai-shenhua-lw760-differential-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/1154.html
+    note: 中文技术期刊工业运行与改造文章（题录经检索平台核对；原文经江苏华铖宝亿机械有限公司官网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+  zhikai-urumqi-ptadiff-temperature-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.hcbyjx.com/jishuzhici/1144.html
+    note: 中文技术期刊故障分析文章（题录经检索平台核对；原文经江苏华铖宝亿机械有限公司官网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+  zhikai-zibo-wwtp-lw420-housing-buildup-2004:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://www.labbase.net/News/ShowNewsDetails-4-31-83C0BEC7130ADA90.html
+    note: 中文核心期刊技术应用文章（题录经百度学术检索核对；原文经蓝色力量网技术长廊全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-28'
+    extra_urls:
+    - http://www.shturl.cc/68fb416def0a4887a5d5a2685b7e2c450
+  zhongtai-coking-quick-open-filter-press-2018:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=675278276
+    note: 中文技术期刊论文；维普题录可佐证作者/单位/期刊/年期/页码，全文为第三方文库转载，未取得期刊官网 PDF 逐页核对。
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - https://www.docin.com/touch_new/preview_new.do?id=4554739628
+    - http://www.shturl.cc/9df55445cd5f740a62b08bd668ccba5a0
+    - http://www.jkd-hjgc.com/news/hyxw/752.html
+  zhongtian-wwtp-2026:
+    source_tier: third_party_copy
+    verified_at: '2026-12-29'
+    source_url: http://m.zk71.com/nw50131227/product/237809468.html
+    note: 中科商务网（供应商发布页），更新时间 2026-11-15
+    excerpt_date: '2026-12-25'
+  zhongyuan-dahua-bird-sc4-01-faults-2004:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: http://qikan.cqvip.com/Qikan/Article/Detail?id=10572937
+    note: 行业期刊运行总结（化工企业三聚氰胺料浆，非市政/环保；转载页附全文）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://www.shturl.cc/2dbd3a0593502803cacc1c489900b5b10
+    - https://en.hcbyjx.com/jishuzhici/1348.html
+  zhuhai-xinqing-lift-pump-overheat-2020:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://www.gdwsa.cn:2053/Item/13030.aspx
+    note: 行业协会官网 / 会员单位供稿（人物通讯，含具体厂、泵房、故障处置过程）
+    excerpt_date: '2026-12-27'
+  zhuyingchun-andritz-d5lx-2022:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://en.hcbyjx.com/jishuzhici/1223.html
+    note: 中文技术期刊故障分析文章（原刊题录经《设备管理与维修》2022年第14期目录页核对；本条原文经江苏华铖宝亿机械有限公司官网全文转载本核对，原刊 PDF 未取得）
+    excerpt_date: '2026-12-27'
+    extra_urls:
+    - http://sbglywx.juqk.net/sell/itemid-273879.shtml
+  zouxian-power-plant-sludge-centrifuge-diff-low-2009:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://www.docin.com/touch_new/preview_new.do?id=188945390
+    note: 会议论文/企业运行分析（电厂中水处理污泥脱水，非市政污水厂）
+    excerpt_date: '2026-12-27'
+  zxhn-bk5006-2026:
+    source_tier: official_public
+    verified_at: '2026-12-29'
+    source_url: https://zcpt.citicenvirotech.com/cms/webfile/ebi_bulletin/2026-11-16/109584.html
+    note: 中信环境技术招标采购电子交易平台，2026-11-16（变更公告 2026-11-18）
+    excerpt_date: '2026-12-25'

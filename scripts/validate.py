@@ -12,7 +12,11 @@
    - case：case_id 对应 references/cases/<case_id>.md，quote 逐字出自该文件（去空白后子串）；
      同时写题录 title / author / year / venue
    - experience：必须写 url，quote 非空
-4. safety 每条引用 CJJ 60 条文：clause 在摘录中，quote 逐字出自该条（去空白后子串）。
+4. safety 每条引用 CJJ 60 条文：clause 在摘录中，quote 逐字出自该条（去空白后子串）；
+5. 来源分层：references/provenance.yaml 必须覆盖全部手册摘录与案例文件（一一对应，无缺无多），
+   每条写明 source_tier / verified_at / source_url（无链接时写 no_url_reason）/ note；fault 里的
+   manual/case 来源必须能在 provenance 中找到对应条目；
+6. catalog 一致性：条目登记、applies_to 与 line 对应。
 
 用法：
   python scripts/validate.py                  # 全量校验（提交前 / CI）
@@ -25,11 +29,13 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import yaml
 
 from catalog import CATALOG, entry_index, find_line, iter_lines, iter_types, load_catalog
+from provenance import PATH as PROVENANCE_PATH, TIER_LABELS, load as load_provenance
 
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
@@ -117,7 +123,8 @@ class ManualCache:
 
 
 def check_source(s, excerpts, manuals, errs: list[str], where: str,
-                 entry_id: str | None = None, cause_id: str | None = None) -> None:
+                 entry_id: str | None = None, cause_id: str | None = None,
+                 provenance: dict | None = None) -> None:
     if not isinstance(s, dict):
         errs.append(f"{where}: 不是映射")
         return
@@ -139,6 +146,10 @@ def check_source(s, excerpts, manuals, errs: list[str], where: str,
             errs.append(f"{where}: 手册摘录 references/manuals/{doc}.md 不存在")
         elif norm(quote) not in txt:
             errs.append(f"{where}: quote 与手册 {doc} 摘录对不上（需逐字抄录）")
+        if provenance is not None:
+            entry = (provenance.get("manuals") or {}).get(str(doc))
+            if not isinstance(entry, dict):
+                errs.append(f"{where}: 手册 {doc} 未在 references/provenance.yaml 登记来源层级")
     elif st == "regulation":
         clause = str(s.get("clause") or "")
         base = excerpt_base(clause, excerpts)
@@ -161,6 +172,10 @@ def check_source(s, excerpts, manuals, errs: list[str], where: str,
             if not p.exists():
                 errs.append(f"{where}: 案例摘录 references/cases/{cid}.md 不存在")
             else:
+                if provenance is not None:
+                    entry = (provenance.get("cases") or {}).get(str(cid))
+                    if not isinstance(entry, dict):
+                        errs.append(f"{where}: 案例 {cid} 未在 references/provenance.yaml 登记来源层级")
                 ctext = p.read_text(encoding="utf-8")
                 if norm(quote) not in norm(ctext):
                     errs.append(f"{where}: quote 与案例摘录 {cid} 对不上（需逐字抄录）")
@@ -188,7 +203,8 @@ def check_source(s, excerpts, manuals, errs: list[str], where: str,
             errs.append(f"{where}: experience 来源缺 url")
 
 
-def check_fault(p: Path, data, all_ids: set[str], excerpts, manuals) -> list[str]:
+def check_fault(p: Path, data, all_ids: set[str], excerpts, manuals,
+                provenance: dict | None = None) -> list[str]:
     errs: list[str] = []
     fname = p.name
 
@@ -224,7 +240,7 @@ def check_fault(p: Path, data, all_ids: set[str], excerpts, manuals) -> list[str
             errs.append(f"causes[{i}]({cid}) prior({c.get('prior')}) 不是 high/medium/low")
         for j, s in enumerate(c.get("sources") or []):
             check_source(s, excerpts, manuals, errs, f"causes[{i}]({cid}).sources[{j}]",
-                         entry_id=str(data.get("id")), cause_id=str(cid))
+                         entry_id=str(data.get("id")), cause_id=str(cid), provenance=provenance)
 
     # ---- triage ----
     nodes = data.get("triage") or []
@@ -399,6 +415,59 @@ def check_catalog(loaded: dict[str, tuple[Path, dict]]) -> list[str]:
     return errs
 
 
+def check_provenance(data) -> list[str]:
+    """校验 references/provenance.yaml 的覆盖面与字段完整性。"""
+    errs: list[str] = []
+    if not isinstance(data, dict):
+        return ["provenance.yaml 顶层不是 mapping"]
+    if data.get("schema_version") != 1:
+        errs.append(f"provenance.schema_version 应为 1，实际为 {data.get('schema_version')!r}")
+    for kind, folder in (("manuals", MANUALS), ("cases", CASES)):
+        entries = data.get(kind)
+        if not isinstance(entries, dict):
+            errs.append(f"provenance.{kind} 缺失或不是 mapping")
+            continue
+        files = {p.stem for p in folder.glob("*.md")}
+        keys = set(entries)
+        for k in sorted(files - keys):
+            errs.append(f"provenance.{kind} 缺少 {k}（{folder.name}/{k}.md 未登记来源层级）")
+        for k in sorted(keys - files):
+            errs.append(f"provenance.{kind} 多出 {k}（{folder.name}/{k}.md 不存在）")
+        for k in sorted(keys & files):
+            v = entries[k]
+            if not isinstance(v, dict):
+                errs.append(f"provenance.{kind}.{k} 不是 mapping")
+                continue
+            tier = v.get("source_tier")
+            if tier not in TIER_LABELS:
+                errs.append(f"provenance.{kind}.{k}: source_tier={tier!r} 不在约定枚举内")
+            elif kind == "manuals" and tier not in {"official_pdf", "official_web", "third_party_copy"}:
+                errs.append(f"provenance.manuals.{k}: 手册层级只能用 official_pdf / official_web / third_party_copy，实际为 {tier!r}")
+            va = v.get("verified_at")
+            ok_date = False
+            if isinstance(va, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", va):
+                try:
+                    date.fromisoformat(va)
+                    ok_date = True
+                except ValueError:
+                    ok_date = False
+            if not ok_date:
+                errs.append(f"provenance.{kind}.{k}: verified_at 应为 YYYY-MM-DD 日期，实际为 {va!r}")
+            url = v.get("source_url")
+            if url:
+                if not isinstance(url, str) or not url.startswith(("http://", "https://")):
+                    errs.append(f"provenance.{kind}.{k}: source_url 不是 http(s) URL: {url!r}")
+            elif not str(v.get("no_url_reason") or "").strip():
+                errs.append(f"provenance.{kind}.{k}: 缺 source_url（无链接时必须写 no_url_reason）")
+            if not str(v.get("note") or "").strip():
+                errs.append(f"provenance.{kind}.{k}: 缺 note（来源性质说明）")
+            extra = v.get("extra_urls")
+            if extra is not None and (not isinstance(extra, list) or not all(
+                    isinstance(u, str) and u.startswith(("http://", "https://")) for u in extra)):
+                errs.append(f"provenance.{kind}.{k}: extra_urls 必须是 http(s) URL 列表")
+    return errs
+
+
 def select_entries(args) -> tuple[list[str] | None, str]:
     """按 --series / --category 返回要校验的条目 id；无筛选返回 None。"""
     if not args.series and not args.category:
@@ -434,6 +503,12 @@ def main() -> int:
 
     excerpts = load_excerpts()
     manuals = ManualCache()
+    try:
+        provenance = load_provenance()
+    except Exception as e:  # noqa: BLE001
+        print(f"[FAIL] references/provenance.yaml\n   - 读取/解析失败: {e}")
+        return 1
+    prov_errs = check_provenance(provenance)
     files = sorted(FAULTS.glob("*.yaml"))
     if not files:
         print("没有找到 references/faults/*.yaml")
@@ -469,7 +544,7 @@ def main() -> int:
 
     bad = 0
     for stem, (p, data) in targets:
-        errs = check_fault(p, data, all_ids, excerpts, manuals)
+        errs = check_fault(p, data, all_ids, excerpts, manuals, provenance=provenance)
         if errs:
             bad += 1
             print(f"[FAIL] {p.name}")
@@ -486,9 +561,16 @@ def main() -> int:
             print(f"   - {e}")
     else:
         print("[ OK ] references/catalog.yaml")
+    if prov_errs:
+        print("[FAIL] references/provenance.yaml")
+        for e in prov_errs:
+            print(f"   - {e}")
+    else:
+        print("[ OK ] references/provenance.yaml")
 
-    print(f"\n故障条目 {len(targets)} 条{scope}：通过 {len(targets) - fault_bad} 条，失败 {fault_bad} 条；目录校验：{'失败' if cat_errs else '通过'}")
-    return 1 if (bad or cat_errs) else 0
+    print(f"\n故障条目 {len(targets)} 条{scope}：通过 {len(targets) - fault_bad} 条，失败 {fault_bad} 条；"
+          f"目录校验：{'失败' if cat_errs else '通过'}；来源分层校验：{'失败' if prov_errs else '通过'}")
+    return 1 if (bad or cat_errs or prov_errs) else 0
 
 
 if __name__ == "__main__":

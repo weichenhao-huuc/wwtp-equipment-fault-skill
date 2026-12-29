@@ -20,7 +20,8 @@
 2. 下载原厂中文说明书，**逐字**抄引用到的段落和表格到 `references/manuals/<doc>.md`：
    - 文件头写：文档名、原文链接、摘录日期、说明“仅摘录引用条文，非全文”；
    - 型号范围（3.1 节）、限值（C.W.L.、绝缘电阻、油量）、故障排除表（表 6）都要落进去；
-   - 不改写、不总结——`validate.py` 会拿 `quote` 去这个文件里做去空白后的子串比对。
+   - 不改写、不总结——`validate.py` 会拿 `quote` 去这个文件里做去空白后的子串比对；
+   - 在 `references/provenance.yaml` 的 `manuals.<doc>` 登记 `source_tier`（手册限 `official_pdf` / `official_web` / `third_party_copy`）、`verified_at`、`source_url`、`note`；链接原样照抄，不要截断括号/查询串；无链接写 `no_url_reason`。
 
 ## 2. 建条目（先登记目录，一个现象一个 yaml）
 
@@ -68,7 +69,9 @@
 3. **跨品牌/跨机型的一定写 `note`**（如“案例为 ABS 泵/轴流泵，只作机理旁证”）；
 4. 案例提出手册没列的原因 → 新增一条 cause，`cause` 文本写明“**表 6 未列，案例补充**”，并在 `triage` 里加一问分支；
 5. 题录不全（查不到原刊名）就如实写“原刊未标注”，不编；能补的再补；
+5.5 在 `references/provenance.yaml` 的 `cases.<case_id>` 登记 `source_tier`（`journal_article` / `official_public` / `manufacturer_article` / `industry_media` / `community_ugc` / `third_party_copy` 等）、`verified_at`、`source_url`、`note`；原刊未标注/待核的期刊网页面归 `third_party_copy`，不冒充 `journal_article`；无链接写 `no_url_reason`；
 6. 找不到合适案例就空着、记进 roadmap，**不硬凑**。
+6.5 来源链接巡检用 `python scripts/link_check.py --write` 生成 `docs/audits/link-check-<date>.md`；巡检只反映执行时网络环境，受限/超时不直接判失效，404/410 需人工复核后再决定是否补链或降级。
 
 ## 6. 安全门（safety）
 
@@ -101,6 +104,7 @@
 - [ ] 跨品牌/跨机型案例写 `note` 了吗？题录不全有如实标注吗？
 - [ ] 案例真的记录了本条目的现象与原因吗（不是只共享零件名/原因代码）？跨品牌/跨结构写清“借什么、不借什么”，并按 `docs/audits/cross-brand-audit.md` 标 A/B/C 分级？
 - [ ] `safety` 照原文没弱化？
+- [ ] 新增/修改的手册或案例已在 `references/provenance.yaml` 登记，`source_tier`、`verified_at`、`source_url`/`no_url_reason`、`note` 齐全；没有把第三方文库副本标成原厂 PDF、没有把原刊未标注的期刊网页面标成 `journal_article`？
 - [ ] 条目已登记进 `catalog.yaml`，applies_to 与 line 的 brand/series/models 一致？
 - [ ] 新增节点/分支，`triage_paths.jsonl` 同步了吗？
 - [ ] 新增设备，`identify.jsonl` 加定位用例了吗？
@@ -136,3 +140,5 @@
 | 只凭“都有轴承/都跳闸/原因代码相同”就把案例硬挂到具体原因上（2026-12-29 审计 P0 共撤 64 条） | 先读案例原文是否真的记录本条目现象、原因与处置；跨品牌/跨结构必须写清“借什么、不借什么”并标 A/B/C 分级；`validate.py` 已对 Aqua-Jet 加热器跳闸、ZTURBO B 排故点清单、Martin 撒料三类条目加案例原文语义词闸门，每个 case 来源也必须写 `note` 边界 |
 | 一篇案例被复制到几十个系列充数（审计 Top 10 案例占 365 次挂载） | 每篇案例只保留 2–5 条最贴切挂载（个别专用案例 1 条），其余系列不用该案例凑覆盖；新增挂载前先查该案例在当前条目是否只是“顺带相关” |
 | 同一事件被不同作者/渠道写成多篇案例文件（2026-12-29 合并 6 组） | 同一事件只保留 canonical 文件，其他文件原文并入“同源合并记录”并把 fault 的 `case_id` 全部指向 canonical；共享来源 URL 不等于同源，独立事故/不同页面不合并 |
+| 从正文/文件头用正则抓 URL 时被括号或中文说明截断（2026-12-29 修正 12 条） | URL 原样照抄到 provenance；抓取后检查含非 ASCII、未闭合括号或中文说明尾巴的 URL；链接巡检报告出现 `HEAD ordinal not in range(128)` 或莫名 404 时优先核对原始 URL |
+| 只写文件头来源性质、不登记 provenance | 每个手册/案例文件都必须有对应的 `manuals.<doc>` / `cases.<case_id>` 条目；`validate.py` 会检查覆盖和 fault 引用可查，`stats.py` 按此统计分层 |

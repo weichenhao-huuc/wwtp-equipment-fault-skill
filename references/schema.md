@@ -68,6 +68,54 @@
   quote: 原话
 ```
 
+## 来源分层（`references/provenance.yaml`）
+
+来源的**出处类型与盘点日期**集中登记在 `references/provenance.yaml`，不重复写进每条 fault 的 `sources`：
+
+- 手册摘录以文件名 stem 为 key 挂在 `manuals.<doc>`（对应 `sources[].type: manual` 的 `doc`）；
+- 案例以文件名 stem 为 key 挂在 `cases.<case_id>`（对应 `sources[].type: case` 的 `case_id`）；
+- `type: regulation` 的法规/标准条文固定属 `standard`，不逐条登记；`experience` 属临时经验，仍按来源处 `url` 与 `quote` 校验。
+
+```yaml
+schema_version: 1
+verified_at: '2026-12-29'       # 本次来源盘点日期（YYYY-MM-DD）
+manuals:
+  sulzer-j-series:
+    source_tier: official_pdf   # 见下表
+    verified_at: '2026-12-29'
+    source_url: https://...     # 原文链接；无链接时改填 no_url_reason
+    note: 原厂官网公开 PDF（摘录自...）
+    excerpt_date: '2026-12-24'  # 可选，文件头摘录日期
+    extra_urls: [https://...]   # 可选，对照页/副本页（最多列 3 条）
+cases:
+  huang-jie-2001:
+    source_tier: journal_article
+    verified_at: '2026-12-29'
+    source_url: https://...
+    note: 期刊论文（原刊名/年期照录）
+```
+
+| `source_tier` | 含义 | 典型来源 |
+|---|---|---|
+| `official_pdf` | 原厂/官方公开 PDF | 厂家官网 PDF、政府许可档案托管的原厂 O&M |
+| `official_web` | 厂商/官方公开网页 | 厂家官网技术文章网页（非 PDF） |
+| `journal_article` | 期刊/会议论文 | 有明确刊名/年期/ISSN/DOI 的论文 |
+| `official_public` | 政府/水务/国企/协会等官方公开材料 | 水务局/环保局/水司/议会/协会官网、事故调查报告 |
+| `manufacturer_article` | 厂商/服务商技术文章或案例 | 厂家案例页、维修企业案例、经销商技术文 |
+| `industry_media` | 行业媒体/门户/自媒体 | 行业报纸、门户网站、公众号、地方媒体 |
+| `community_ugc` | 论坛/社区 UGC | 行业论坛帖、社区发帖 |
+| `third_party_copy` | 第三方文库/文档站副本或来源不明转载 | 豆丁/人人文库/道客巴巴/手册镜像站、原刊未标注的期刊网页面 |
+| `book_excerpt` | 专业书/案例集摘录 | 预留枚举 |
+| `standard` | 法规/标准原文 | CJJ 60 等（`type: regulation`） |
+
+登记口径：
+
+1. 来源性质以文件头的「来源性质 / 来源 / 收录方」为准；**否定句不算分类依据**（如“非厂商 / 非期刊 / 不是独立第三方政府报告”）；
+2. 期刊网页面只有“收录”但原刊未标注/待核时，归 `third_party_copy`，不冒充 `journal_article`；
+3. 手册层级只允许 `official_pdf` / `official_web` / `third_party_copy` 三档；
+4. `source_url` 写文件头中的原始 URL（含括号、查询串原样保留），不要从正文里截断；确实没有可访问链接时写 `no_url_reason`（如原文链接已失效/未保留）；
+5. 链接巡检用 `python scripts/link_check.py --write` 生成 `docs/audits/link-check-<date>.md`；巡检结果只反映执行时网络环境（403/419/412 等受限、超时、5xx 不等同于内容失效），不作为直接删源的单一依据。
+
 ## 校验规则（`scripts/validate.py`）
 
 1. 必填字段齐全，`id` = 文件名；`applies_to` 要写全 brand / series / models；`prior` ∈ high/medium/low；
@@ -75,14 +123,15 @@
 3. `manual` 的 quote 必须是 `references/manuals/<doc>.md` 的逐字子串（去空白后比对）；
 4. `regulation` / `safety` 的 clause 必须在 `references/standards/cjj60-excerpts.txt` 中，quote 逐字出自该条；
 5. `case` 的 `case_id` 必须对应 `references/cases/<case_id>.md`，`quote` 逐字出自该摘录；同时写题录 title / author / year / venue（题录不完整的如实标注）；`experience` 必须有 url；
-6. 目录校验：每个条目必须且只能登记在 `references/catalog.yaml` 的一条 active 系列下，`applies_to` 的 brand/series/models 与该系列一致；active 系列必须有条目、planned 系列不得挂条目；别称不能跨子类重复。
+6. 来源分层：`references/provenance.yaml` 必须与 `references/manuals/*.md`、`references/cases/*.md` 一一对应（无缺无多），每条写明 `source_tier`（合法枚举，手册限三档）、`verified_at`（YYYY-MM-DD）、`source_url` 或 `no_url_reason`、`note`；fault 中的 `manual`/`case` 来源必须能在 provenance 查到对应条目；
+7. 目录校验：每个条目必须且只能登记在 `references/catalog.yaml` 的一条 active 系列下，`applies_to` 的 brand/series/models 与该系列一致；active 系列必须有条目、planned 系列不得挂条目；别称不能跨子类重复。
 
 ## 新增一条怎么做
 
 0. **先定目录位置**：在 `references/catalog.yaml` 里确认/新建大类→子类→系列（只建目录不写条目用 planned）；
-1. **再放手册**：把用到的说明书段落/故障表逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期）；
+1. **再放手册**：把用到的说明书段落/故障表逐字抄进 `references/manuals/<doc>.md`（写清文档名、原文链接、摘录日期），并在 `references/provenance.yaml` 的 `manuals.<doc>` 登记 `source_tier / verified_at / source_url / note`；
 2. **再写条目**：`references/faults/<id>.yaml`，`applies_to` 写清型号范围，`triage` 按“先便宜后拆机”排问题，`causes` 的 confirm/fix 照手册原文来；把 id 登记到 catalog 系列的 `entries` 并把系列标 active；
-3. **补案例**（可选，L2）：找到公开可查的期刊/案例库文章，把题录+原句抄进 `references/cases/<case_id>.md`（写清作者/标题/期刊/年份/链接/摘录日期），条目里用 `type: case` 引用；跨品牌/跨机型的要写 `note` 说明；案例里出现手册没列的现场原因，也可以加一条 cause 并写明“表 6 未列，案例补充”；
+3. **补案例**（可选，L2）：找到公开可查的期刊/案例库文章，把题录+原句抄进 `references/cases/<case_id>.md`（写清作者/标题/期刊/年份/链接/摘录日期），并在 `references/provenance.yaml` 的 `cases.<case_id>` 登记来源层级；条目里用 `type: case` 引用；跨品牌/跨机型的要写 `note` 说明；案例里出现手册没列的现场原因，也可以加一条 cause 并写明“表 6 未列，案例补充”；
 4. **补测试**：`tests/identify.jsonl` 加定位用例，`tests/cases.jsonl` 加检索用例，`tests/triage_paths.jsonl` 加路径用例；
 5. 跑 `python scripts/validate.py` 和 `python scripts/eval.py`，全过才提交；顺便核对 README 里的数字。
 

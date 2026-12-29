@@ -10,9 +10,12 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
+
+from provenance import TIER_LABELS, TIER_ORDER, load as load_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,6 +45,7 @@ def compute() -> dict:
     causes = 0
     covered_causes = 0
     citations: list[str] = []
+    manual_citations: list[str] = []
     for path in fault_files:
         data = _load_yaml(path)
         entries += 1
@@ -53,6 +57,11 @@ def compute() -> dict:
                 for src in (cause.get("sources") or [])
                 if src.get("type") == "case" and src.get("case_id")
             ]
+            manual_citations.extend(
+                str(src.get("doc"))
+                for src in (cause.get("sources") or [])
+                if src.get("type") == "manual" and src.get("doc")
+            )
             if case_ids:
                 covered_causes += 1
                 entry_covered = True
@@ -66,6 +75,18 @@ def compute() -> dict:
 
     manuals = len(list((ROOT / "references" / "manuals").glob("*.md")))
     unknown_trees = len(list((ROOT / "references" / "unknown-trees").glob("*.yaml")))
+
+    prov = load_provenance()
+    prov_manuals = prov.get("manuals") or {}
+    prov_cases = prov.get("cases") or {}
+    manual_tiers = Counter(v.get("source_tier") for v in prov_manuals.values())
+    case_tiers = Counter(v.get("source_tier") for v in prov_cases.values())
+    manual_cit_tiers = Counter(
+        (prov_manuals.get(doc) or {}).get("source_tier", "未登记") for doc in manual_citations
+    )
+    case_cit_tiers = Counter(
+        (prov_cases.get(cid) or {}).get("source_tier", "未登记") for cid in citations
+    )
 
     test_files = [
         "cases.jsonl",
@@ -97,10 +118,23 @@ def compute() -> dict:
         "uncited_cases": uncited,
         "citations": len(citations),
         "manuals": manuals,
+        "manual_citations": len(manual_citations),
+        "manual_tiers": dict(manual_tiers),
+        "case_tiers": dict(case_tiers),
+        "manual_cit_tiers": dict(manual_cit_tiers),
+        "case_cit_tiers": dict(case_cit_tiers),
+        "provenance_date": prov.get("verified_at", ""),
         "unknown_trees": unknown_trees,
         "tests_total": sum(test_counts.values()),
         "test_counts": test_counts,
     }
+
+
+def _tier_summary(counts: dict) -> str:
+    parts = [f"{TIER_LABELS[t]} {counts[t]}" for t in TIER_ORDER if counts.get(t)]
+    if counts.get("未登记"):
+        parts.append(f"未登记 {counts['未登记']}")
+    return "、".join(parts) or "无"
 
 
 def render(s: dict) -> str:
@@ -120,6 +154,13 @@ def render(s: dict) -> str:
         f"共 {s['citations']} 次引用）\n"
         f"- 手册摘录：**{s['manuals']} 份**\n"
         f"- 未知型号通用诊断树：**{s['unknown_trees']} 张**\n\n"
+        f"## 来源分层（`references/provenance.yaml`，盘点日 {s['provenance_date']}）\n\n"
+        f"- 手册摘录 **{s['manuals']} 份**：{_tier_summary(s['manual_tiers'])}；"
+        f"直接引文 **{s['manual_citations']} 条**（{_tier_summary(s['manual_cit_tiers'])}）\n"
+        f"- 维修案例 **{s['cases']} 篇**：{_tier_summary(s['case_tiers'])}；"
+        f"案例引文 **{s['citations']} 次**（{_tier_summary(s['case_cit_tiers'])}）\n"
+        "- 分层只说明出处类型，不代表内容真伪已逐条复核；链接巡检用 `python scripts/link_check.py --write`，"
+        f"报告见 `docs/audits/link-check-{s['provenance_date']}.md`（反映执行时网络可达性，不作为来源失效的单独依据）。\n\n"
         "## 种子测试集（`scripts/eval.py`）\n\n"
         f"- 合计：**{s['tests_total']} 项**\n"
         f"  - `tests/cases.jsonl`：{t['cases.jsonl']}\n"
@@ -129,7 +170,8 @@ def render(s: dict) -> str:
         f"  - `tests/unknown_paths.jsonl`：{t['unknown_paths.jsonl']}\n\n"
         "## 校验入口\n\n"
         "- `python scripts/stats.py --check`：本文件与仓库现状一致\n"
-        "- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性\n"
+        "- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性、provenance 来源分层覆盖\n"
+        "- `python scripts/link_check.py`：按 provenance 清单巡检来源链接可达性（独立脚本，不属 CI）\n"
         "- `python scripts/unknown_diagnose.py --check`：通用树全覆盖、可达性、无环、无品牌名\n"
         "- `python scripts/unknown_diagnose.py --check-paths`：全部根→终点路径逐条实跑\n"
         "- `python scripts/eval.py`：全量种子测试集\n"
