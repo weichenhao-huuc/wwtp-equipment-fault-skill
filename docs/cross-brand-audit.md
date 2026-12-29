@@ -260,7 +260,7 @@
 
 - **范围**：`belt-conveyor-martin` 25 条整条零案例条目 / 115 条原因（Table 1 25 个现象 × Table 2 35 个原因代码逐条展开）。
 - **新增案例**：33 篇跨品牌/跨行业、无型号弱旁证（炼铁水渣、焦化、选矿、电厂输煤、煤矿主斜井/可逆/上山/井下、港口可逆尾车、钢厂、烧结、菱镁矿、选煤厂、露天矿等散料带式输送机），均只作机理旁证；复用既有 `wanli-no1-mine-conveyor-belt-break-2011` 2 次（旧文件未改）。合计 64 次引用。
-- **挂载结果**：17/25 条条目、37/115 条原因有案例；8 条条目 / 78 条原因仍整条零案例（accessory-damage、bottom-cover-grooving、cover-checked-brittle、cover-swells、excessive-stretch、fabric-decay、ply-separation、top-cover-grooving）。同品牌同型号四要素公开案例 0 篇。
+- **挂载结果**：17/25 条条目、37/115 条原因有案例；8 条条目整条零案例（合计 29 条原因）、全系列 78 条原因仍零案例（accessory-damage、bottom-cover-grooving、cover-checked-brittle、cover-swells、excessive-stretch、fabric-decay、ply-separation、top-cover-grooving）。同品牌同型号四要素公开案例 0 篇。
 - **未挂载候选（移至 `子agent交接/未挂载候选案例/`）**：`el-brocal-overland-conveyor`、`tata-jamshedpur-st1800-pipe-conveyor`、`ulan-west-conveyor-over-tension-2019` 原网页/PDF 抓取失败，未取得可核对逐字英文原句，不写入仓库、不挂载；`tuke-154-belt-cracking-2025` 原文仅归因“长期高负荷”，未确认磨料/热/化学等具体损伤因子，不硬套 `cover-checked-brittle` 的 cause，只记边界。
 - **机理审查口径**：逐条按具体 cause_key 核对原文，不以“设备同型/症状相似”泛化；仅挂原文明确覆盖的失效链条（如清扫器布置/清理不到位→积料顶带跑偏、滚筒包胶磨损→摩擦不足/启动打滑、料位计/速度传感器/堵料器失效→监测失效、湿粘物料→堵槽、滚筒轴线偏斜→头/尾/全线跑偏、硫化接头施工不良→开胶分离、托辊积煤/卡死→下覆盖胶磨损及打滑、受热/摩擦老化→表层硬化等）。跨现象引用同一原因代码（如 #35 监测装置失效同时挂堵槽与大块撒料）均在 note 标低置信并说明案例未证明另一现象；不套用带宽/带速/输送量/功率/温度/长度/硫化参数等任何数值，不计型号级覆盖。
 - **文件改动**：新增 33 个 `references/cases/*.md`；修改 17 个 `references/faults/belt-conveyor-martin-*.yaml`；同步 `README.md`、`SKILL.md`、`references/catalog.yaml`、`docs/cross-brand-audit.md`。
