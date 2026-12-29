@@ -128,14 +128,6 @@ causes:
         doc: sulzer-j-series
         section: "11.2 运行期间水位"
         quote: "干运转会损坏水泵。"
-      - type: case
-        case_id: hu-kai-2025
-        title: 污水提升装置干转故障及优化
-        author: 胡凯, 于洋
-        year: 2025
-        venue: 工业案例库（机械工业信息研究院）
-        note: 旁证：污水提升装置干转故障报警；该案例的诱因是起停频繁、超出选型工况
-        quote: "通过工程现场污水提升产品故障反馈，客户端的产品出现干转故障报警，经调查分析发现产品使用现场的工况超出当初设计规划，使用时偏离产品许用范围。"
   - id: c5
     cause: 电机异常
     prior: medium

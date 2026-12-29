@@ -79,15 +79,6 @@ causes:
     doc: screw-press-techase-tech
     section: 5.3-r6
     quote: ①反应槽进入滤体管道被堵塞
-  - type: case
-    case_id: miao-ping-2023
-    title: 自来水排泥水处理出泥效果分析及应对措施研究
-    author: 缪平
-    year: 2023
-    venue: 开放获取期刊研究中心（OAJRC）托管 PDF；DOI 10.12208/j.aes.20230003
-    note: 跨品牌、同机型极弱旁证：上海某自来水厂叠螺机出泥端堵轴、泥无法及时排除；仅佐证滤体出泥端堵塞→滤饼排不出，原文未写“反应槽进入滤体管道”堵塞，不套轴径/频率数值、不计型号级覆盖。
-    quote: 叠螺机出泥端出现堵轴情况，泥无法及时排除
-
 - id: c2
   cause: 絮凝反应槽内的矾花不良
   prior: medium

@@ -132,22 +132,6 @@ causes:
     doc: mixer-ksb-amaprop
     section: 8-r12
     quote: Motor has been tripped by leakage monitor.
-  - type: case
-    case_id: henderson-segler-wrf-mixer-moisture-2012
-    title: Mixing Wastewater into Cash – Mixer Replacement Project
-    author: Charli K. Matthews Carruth（Empowering Pumps & Equipment）
-    year: 2012
-    venue: Empowering Pumps & Equipment 行业媒体，页面标注 January 12, 2012
-    note: 行业媒体客户改造案例（原故障机无品牌/型号，替换机 KSB Amamix 非 Amaprop；跨品牌跨结构极弱旁证）：水沿电缆连接/入口渗入电机绕组致反复短路；原文未写泄漏监控传感器/继电器动作，只证明“电机进水”机理；不得写成“泄漏监控跳闸”；不套 23 台/12 hp/480 V 等数值，不计型号级覆盖。
-    quote: As far as the team at Kurt R. Segler WRF could tell, the problem seemed to be that on some units water was somehow breaching the mixer shaft seals; while on others it was wicking its way down the electrical connection and into the motor windings.
-  - type: case
-    case_id: plant-city-wilo-mixer-seal-moisture-2025
-    title: The City of Plant City Water Reclamation Facility — Oxidation Ditch Mixer Replacement & Installation
-    author: Wilo USA（官方案例，未署个人作者）
-    year: 未标注（页面无发布日期，项目为 2025 Design-Build）
-    venue: Wilo USA 官网客户案例（厂商宣传性案例）
-    note: Wilo 官网客户案例（原故障机无品牌/型号，跨品牌跨结构极弱旁证）：机械密封失效→水直接进入电机腔→电机烧毁；原文未写泄漏监控动作/报警，只证明“水进电机腔”机理；不套数值，不计型号级覆盖。
-    quote: In traditional mixer designs, mechanical seal failure often results in water intrusion directly into the motor chamber.
 - id: c5
   cause: 机械密封泄漏监控动作停机
   prior: high
@@ -158,22 +142,6 @@ causes:
     doc: mixer-ksb-amaprop
     section: 8-r13
     quote: Mechanical seal monitor has tripped.
-  - type: case
-    case_id: henderson-segler-wrf-mixer-moisture-2012
-    title: Mixing Wastewater into Cash – Mixer Replacement Project
-    author: Charli K. Matthews Carruth（Empowering Pumps & Equipment）
-    year: 2012
-    venue: Empowering Pumps & Equipment 行业媒体，页面标注 January 12, 2012
-    note: 行业媒体客户改造案例（原故障机无品牌/型号，跨品牌跨结构极弱旁证）：部分机轴封/机械密封被水突破；原文未写机械密封泄漏监控/传感器动作，只证明机械密封泄漏/失效机理；不套数值，不计型号级覆盖。
-    quote: As far as the team at Kurt R. Segler WRF could tell, the problem seemed to be that on some units water was somehow breaching the mixer shaft seals; while on others it was wicking its way down the electrical connection and into the motor windings.
-  - type: case
-    case_id: plant-city-wilo-mixer-seal-moisture-2025
-    title: The City of Plant City Water Reclamation Facility — Oxidation Ditch Mixer Replacement & Installation
-    author: Wilo USA（官方案例，未署个人作者）
-    year: 未标注（页面无发布日期，项目为 2025 Design-Build）
-    venue: Wilo USA 官网客户案例（厂商宣传性案例）
-    note: Wilo 官网客户案例（原故障机无品牌/型号，跨品牌跨结构极弱旁证）：机械密封反复失效并导致水进电机腔；原文未写机械密封泄漏监控动作，只证明机械密封泄漏/失效机理；不套数值，不计型号级覆盖。
-    quote: mechanical seal failure often results in water intrusion directly into the motor chamber
   - type: case
     case_id: shaoxing-wwtp-imported-mixer-stator-overtemp-2012
     title: 绍兴污水处理厂进口潜水搅拌器应用与维修
