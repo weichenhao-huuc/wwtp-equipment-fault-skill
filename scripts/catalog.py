@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -18,6 +19,64 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "references" / "catalog.yaml"
+
+_PUNCT = r"[\s，。、；：！？,.;:!?（）()\[\]\"'“”‘’\-—/]"
+
+
+def norm(text: str) -> str:
+    return re.sub(_PUNCT, "", str(text)).lower()
+
+
+def _split_outside_parens(text: str) -> list[str]:
+    """按括号外的 / 拆分；括号里的 / 往往是单位、型号后缀或说明书编号，不能切。"""
+    parts, buf, depth = [], [], 0
+    for ch in str(text):
+        if ch in "（(":
+            depth += 1
+        elif ch in "）)":
+            depth = max(0, depth - 1)
+        if ch == "/" and depth == 0:
+            parts.append("".join(buf)); buf = []
+        else:
+            buf.append(ch)
+    parts.append("".join(buf))
+    return parts
+
+
+def generic_type_terms(cat: dict) -> set[str]:
+    """子类通用名（aka/name）的归一化集合；这些词只该定位到 type，不能靠 line 的 series 碎片抢先命中。"""
+    out = set()
+    for _, t in iter_types(cat):
+        for x in (t.get("aka") or []) + [t.get("name", "")]:
+            n = norm(x)
+            if n:
+                out.add(n)
+    return out
+
+
+def line_tokens(line: dict, generic_terms: set[str] | None = None) -> list[str]:
+    """line 级匹配词：aliases 按 / 拆同义写法；series 只拆括号外 /；models 整段保留，绝不拆单位/选项。
+
+    同时过滤与子类通用名完全相同的词（如 series 里的“带式压滤机”），避免泛称被某个 line 抢占。
+    """
+    generic = generic_terms or set()
+    out: list[str] = []
+
+    def add(part: str, skip_generic: bool = False) -> None:
+        part = part.strip()
+        n = norm(part)
+        if len(n) >= 2 and not (skip_generic and n in generic):
+            out.append(part)
+
+    for item in line.get("aliases") or []:
+        for part in str(item).split("/"):
+            add(part)
+    # 只有 series 碎片才过滤“带式压滤机”这类子类泛称；aliases/models 里的词本身是明确线索
+    for part in _split_outside_parens(line.get("series", "")):
+        add(part, skip_generic=True)
+    for item in line.get("models") or []:
+        add(str(item))
+    return out
 
 
 @lru_cache(maxsize=1)

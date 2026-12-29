@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from catalog import entry_index, iter_lines, iter_types, load_catalog
+from catalog import entry_index, generic_type_terms, iter_lines, iter_types, line_tokens, load_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
@@ -58,9 +58,10 @@ def scope(text: str) -> dict:
     """返回 {kind: active|planned|planned_type|ambiguous|none, ...}。"""
     cat = load_catalog()
     nt = norm(text)
+    generic = generic_type_terms(cat)
     hits = []
     for c, t, line in iter_lines(cat):
-        toks = _tokens(line.get("aliases"), line.get("models"), [line.get("series", "")])
+        toks = line_tokens(line, generic)
         matched = [norm(tok) for tok in toks if norm(tok) in nt]
         if matched:
             hits.append((max(matched, key=len), c, t, line))

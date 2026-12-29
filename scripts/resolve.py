@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 import sys
 
-from catalog import iter_lines, iter_types, load_catalog
+from catalog import generic_type_terms, iter_lines, iter_types, line_tokens, load_catalog
 
 _PUNCT = r"[\s，。、；：！？,.;:!?（）()\[\]\"'“”‘’\-—/]"
 
@@ -41,11 +41,12 @@ def identify(text: str) -> dict:
     """返回 {kind: line|lines|type|category|unknown, ...}，不打印。"""
     cat = load_catalog()
     nt = norm(text)
+    generic = generic_type_terms(cat)
 
     # 1) 系列/型号命中
     line_hits = []
     for c, t, line in iter_lines(cat):
-        toks = _tokens(line.get("aliases"), line.get("models"), [line.get("series", "")])
+        toks = line_tokens(line, generic)
         matched = [norm(tok) for tok in toks if norm(tok) in nt]
         if matched:
             line_hits.append((max(matched, key=len), c, t, line))

@@ -724,3 +724,4 @@
 {"id":"c724","kind":"diagnose","text":"TEIO ZDY 带式压滤机转鼓浓缩机内网不能使用","expect":"belt-filter-teio-zdy-drum-mesh-unusable"}
 {"id":"c725","kind":"diagnose","text":"TEIO ZDY 带式压滤机排水管堵塞","expect":"belt-filter-teio-zdy-drain-blockage-overflow"}
 {"id":"c726","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布清洗不彻底","expect":"belt-filter-teio-zdy-cloth-not-cleaned"}
+{"id":"c727","kind":"diagnose","text":"KSB Amarex KRT 功率消耗过大","expect":"pump-ksb-amarex-krt-overcurrent"}
