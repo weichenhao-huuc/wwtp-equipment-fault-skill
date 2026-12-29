@@ -112,6 +112,14 @@ causes:
     doc: mixer-hengfengtai
     section: 五.5.1 减速机故障排除（无负载状态下，电机不转）（5.1-r1）
     quote: 停电
+  - type: case
+    case_id: "keqiao-zhanglou-pump-station-power-outage-2026"
+    title: "日夜兼程抢修泵站配电故障 守护区域污水输送安全"
+    author: "沈潇"
+    year: "2026"
+    venue: "柯桥传媒微博（新浪新闻同步转载）"
+    note: "跨品牌/跨设备弱旁证（污水泵站整体配电停电，未写搅拌机或单台设备启动尝试）：上级变电所环网柜开关跳闸→泵站停电→应急发电车临时供电、修复后恢复；只作“停电/电源断电→设备不能运行”的机理弱旁证，不套用数值、不计型号级覆盖。"
+    quote: "张溇泵站因上级变电所环网柜开关跳闸发生停电故障"
 - id: c2
   cause: 连接线断裂
   prior: high
@@ -132,6 +140,14 @@ causes:
     doc: mixer-hengfengtai
     section: 五.5.1 减速机故障排除（无负载状态下，电机不转）（5.1-r3）
     quote: 开关接触不良
+  - type: case
+    case_id: "rutherglen-ksb-pump-station-contactor-2026"
+    title: "KSB Sewage Pump Station Repair – Rutherglen, Glasgow"
+    author: "未署名（Caledonia Environmental 维修服务商案例）"
+    year: "2026"
+    venue: "Caledonia Environmental 维修服务商官网"
+    note: "跨品牌/跨设备弱旁证（单泵污水泵站，KSB 潜污泵控制柜接触器故障，未写搅拌机/电机无法启动）：控制柜接触器损坏，临时修复后恢复运行；只作“控制柜开关/接触器接触不良或故障→设备不能可靠运行”的机理弱旁证，不套用数值、不计型号级覆盖。"
+    quote: "Further fault finding identified a defective contactor inside the existing control panel."
 - id: c4
   cause: 电线线圈烧断
   prior: high
@@ -142,6 +158,14 @@ causes:
     doc: mixer-hengfengtai
     section: 五.5.1 减速机故障排除（无负载状态下，电机不转）（5.1-r4）
     quote: 电线线圈烧断
+  - type: case
+    case_id: "wunan-wwtp-open-phase-2015"
+    title: "关于污水处理厂水泵维护与其故障处理探索"
+    author: "未署名"
+    year: "2015"
+    venue: "安全管理网转载技术文章"
+    note: "跨品牌/跨设备弱旁证（进水潜污泵，未写品牌型号）：拆解发现一相绕组断开、电缆接线有水珠、定子烧毁；只作“电机线圈/绕组烧断或损坏→电机不能运行”的机理弱旁证，原文未写搅拌机、未写启动尝试，不套用数值、不计型号级覆盖。"
+    quote: "发现一相绕组断开，电缆接线上存在水珠，定子烧毁"
 - id: c5
   cause: 三相电机接单相电压
   prior: medium
@@ -152,6 +176,14 @@ causes:
     doc: mixer-hengfengtai
     section: 五.5.1 减速机故障排除（无负载状态下，电机不转）（5.1-r5）
     quote: 三相电机接单相电压
+  - type: case
+    case_id: "tahsis-lift-station-single-phase-2024"
+    title: "Minutes of the Regular Council Meeting held June 4, 2024"
+    author: "Village of Tahsis（加拿大不列颠哥伦比亚省 Tahsis 村政府）"
+    year: "2024"
+    venue: "地方政府官网会议纪要/市政报告"
+    note: "跨品牌/跨设备弱旁证（Flygt 3153.095 潜污泵，230 V/3~/60 Hz）：维修报价单检查发现定子烧毁、单相运行；只作“三相电机单相运行→定子烧毁→停用”的机理弱旁证，不套用功率/电压/叶轮数值，不计型号级覆盖。"
+    quote: "Blown stator. The statorwas single phased."
 - id: c6
   cause: 单相电机未接电容器
   prior: medium
@@ -182,6 +214,14 @@ causes:
     doc: mixer-hengfengtai
     section: 五.5.1 减速机故障排除（无负载状态下，电机不转）（5.1-r8）
     quote: 轴承损坏
+  - type: case
+    case_id: "zhengzhou-xinqu-wwtp-tob52-commissioning-2024"
+    title: "中心传动管式吸泥机调试问题分析及解决方法"
+    author: "冯浩起、秦登毅"
+    year: "2024"
+    venue: "《机电信息》2024年第5期（总第725期），63-66页"
+    note: "跨型号/跨设备弱旁证（中心传动管式吸泥机，TOB52-RF-CD）：1#、4#、6# 池电机轴承卡死，启动保护跳闸，设备不能正常启动或正常运转；只作“轴承损坏卡死→不能启动/启动保护跳闸”的机理弱旁证，不套用型号/直径/功率数值，不计型号级覆盖。"
+    quote: "电机轴承卡死，启动保护跳闸，会使设备不能正常启动或正常运转"
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。

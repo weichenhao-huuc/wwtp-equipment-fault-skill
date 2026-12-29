@@ -160,6 +160,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r1（Excessive Vibration）
     quote: Loose mounting bolts, wheel set screws or taper-lock hubs
+  - type: case
+    case_id: "jingong-nitrogen-test-2018"
+    title: "罗茨风机氮气循环改造实验"
+    author: "山东锦工有限公司"
+    year: "2018"
+    venue: "山东锦工有限公司网站（厂商实验/试车报告）"
+    note: "跨行业/跨系列弱旁证（锦工实验现场改型罗茨鼓风机，非污水厂、型号未写）：试车时电机地脚螺栓两处虚脚，垫片调整、垫实并处理联轴器对中后振动下降；只作“地脚螺栓/垫片松动或虚脚→振动偏高”的弱旁证，不套用振动值、不计型号级覆盖。"
+    quote: "电机地脚螺栓有两处虚脚，用塞尺检查，间隙分别为0.10mm、0.15mm"
 - id: c2
   cause: Worn or corroded blower wheel（叶轮磨损或腐蚀）
   prior: high
@@ -170,6 +178,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r2（Excessive Vibration）
     quote: Worn or corroded blower wheel
+  - type: case
+    case_id: "zhongtian-wwtp-2026"
+    title: "污水处理厂罗茨风机维修保养，中天嘉源承接风机转子修复及换件"
+    author: "北京中天嘉源机电设备有限公司"
+    year: "2026"
+    venue: "中科商务网（供应商发布页）"
+    note: "跨品牌弱旁证：拆检见叶轮表面点蚀与积垢、两端轴承滚道磨损，震动超标；点蚀支持“叶轮磨损或腐蚀”，原文未给振动值/运行时长，不套用数值、不计型号级覆盖。"
+    quote: "转子叶轮表面出现点蚀与积垢"
 - id: c3
   cause: Accumulation of foreign material on blower wheel（叶轮积料/异物附着）
   prior: high
@@ -180,6 +196,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r3（Excessive Vibration）
     quote: Accumulation of foreign material on blower wheel
+  - type: case
+    case_id: "zhongtian-wwtp-2026"
+    title: "污水处理厂罗茨风机维修保养，中天嘉源承接风机转子修复及换件"
+    author: "北京中天嘉源机电设备有限公司"
+    year: "2026"
+    venue: "中科商务网（供应商发布页）"
+    note: "跨品牌弱旁证：拆检见叶轮表面点蚀与积垢、两端轴承滚道磨损，震动超标；积垢支持“叶轮积料/异物附着”，原文未给振动值/积料成分，不套用数值、不计型号级覆盖。"
+    quote: "两端轴承滚道磨损引发震动超标"
 - id: c4
   cause: Bent motor shaft（电机轴弯曲）
   prior: low
@@ -200,6 +224,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r5（Excessive Vibration）
     quote: Worn motor bearings
+  - type: case
+    case_id: "jingong-nitrogen-test-2018"
+    title: "罗茨风机氮气循环改造实验"
+    author: "山东锦工有限公司"
+    year: "2018"
+    venue: "山东锦工有限公司网站（厂商实验/试车报告）"
+    note: "跨行业/跨系列弱旁证：试车中电机轴承存在问题，送修更换轴承后电机振动由 5.3 mm/s 降至 1.2 mm/s；只作“电机轴承磨损→振动偏高”的弱旁证，不套用振动值、不计型号级覆盖。"
+    quote: "经维修电机，更换轴承，其振动值下降至1.2mm/s，合格"
 - id: c6
   cause: Motor out of balance（电机不平衡）
   prior: low
@@ -240,6 +272,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r9（Excessive Vibration）
     quote: Weak or resonant foundation
+  - type: case
+    case_id: "jingong-jsme-roots-base-vibration-2024"
+    title: "Vibration of Belt-driven Roots Blower（事例编号 0828）"
+    author: "日本机械学会振动数据库（v_BASE）委员会"
+    year: "2024"
+    venue: "日本机械学会（JSME）DMC 事例资料 PDF"
+    note: "跨品牌/跨行业弱旁证（三叶罗茨鼓风机，未写厂名/行业/型号）：锤击公共底座测得 37 Hz 固有频率，接近振动主频 33.8 Hz（皮带频率 4 倍频）；底座加筋、灌浆后固有频率提高到 55.2 Hz、振动下降；只作“基础/公共底座薄弱或共振→振动大”的弱旁证，不套用频率/振幅数值、不计型号级覆盖。"
+    quote: "Hammering in the vertical direction of the common base for blower installation resulted in a strong response of a 37Hz natural frequency on the anti-drive side base, which is close to the major component of vibrations of 33.8Hz (4th of belt frequency)."
 - id: c10
   cause: Foundation not flat and level（基础不平或不水平）
   prior: medium

@@ -210,6 +210,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r16（Airflow (CFM) Too Low）
     quote: Filters dirty
+  - type: case
+    case_id: "tai-yuan-wwtp-2026"
+    title: "维保做在前 运行稳在线——太原市城市排水管理中心城南污水处理厂开展罗茨风机专项维保"
+    author: "太原市城市排水管理中心"
+    year: "2026"
+    venue: "太原广播电视台法制（今日头条，文末注明来源）"
+    note: "跨品牌弱旁证（官方排水单位专项预防性维保，非突发故障；未写品牌型号和风量数值）：维保更换堵塞滤棉，并称消除进气不畅、保养后风量充足；只作“滤棉堵塞→进气不畅/风量下降”的弱旁证，不套用数值、不计型号级覆盖。"
+    quote: "更换磨损轴承、堵塞滤棉和变质润滑油，同步紧固连接部位、核查密封与管路，消除设备异响、震动和进气不畅等隐患"
 - id: c7
   cause: Inlet and/or discharge guards are clogged（进出口防护罩堵塞）
   prior: high
@@ -240,6 +248,14 @@ causes:
     doc: centrifugal-blower-cincinnati-4d
     section: Troubleshooting p19 / 19-r19（Airflow (CFM) Too Low）
     quote: Improperly designed duct work
+  - type: case
+    case_id: "bkw-wulongkou-ventilation-retrofit"
+    title: "污水处理厂罗茨鼓风机房综合技改方案"
+    author: "原五龙口污水处理厂运行人员（未署名）"
+    year: "未标注"
+    venue: "山东锦工有限公司官网转载（运行人员技改总结）"
+    note: "跨品牌弱旁证（污水厂罗茨鼓风机房进风道改造；未写品牌型号/发布日期）：进风口面积过小→进气量不足、进风口紊流喘振；只作“风道/进气设计不当→进气不足”的弱旁证，原文主要现象为振动/喘振而非风量实测，不套用面积/振动数值、不计型号级覆盖。"
+    quote: "因为进风口面积过小引起罗茨鼓风机进气量的不足，大大影响了罗茨鼓风机的空气吸入量"
 - id: c10
   cause: Blower wheel not properly located relative to the inlet bell (LM models)（LM 系列叶轮相对进口钟罩位置不当）
   prior: low
