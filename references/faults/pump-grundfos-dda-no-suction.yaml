@@ -87,6 +87,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.6 水泵不吸入液体 第3行（9.1.6-r3，p33）
     quote: 阀门脏污。
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体/厂商技术文，2016-05-24）
+    note: 行业媒体/厂商技术文，跨品牌、无型号、隔膜泵细节未写弱旁证：英国 Thames Water Maple Lodge 污水厂硫酸铁加药泵吸入管与阀件经常堵塞，低罐位更严重，需拆泵清洗并频繁报警停机；原文写“Clogging occurred in the pump suction line and valves”，未用“阀门脏污”或“不吸入液体”，只按“阀件被硫酸铁颗粒堵塞→泵吸液失效/停机”的机理跨现象低置信挂 9.1.6-r3；不挂9.1.2-r8粘度（原文写浓度变化未写粘度）、不挂9.2.4压差低报警，不套用2 m、60 m³、150 L/h、20 psi等数值，不计型号级覆盖。
+    quote: Clogging occurred in the pump suction line and valves
 safety:
 - clause: 3.2.4
   quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。

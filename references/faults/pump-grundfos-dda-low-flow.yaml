@@ -196,6 +196,22 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.2 计量流量过低或者为零 第3行（9.1.2-r3，p32）
     quote: 计量管线泄漏或损坏。
+  - type: case
+    case_id: rathangan-wtp-chlorine-dosing-line-split-2020
+    title: Site Visit Report — Rathangan（Site Visit Ref SV20409）
+    author: 爱尔兰环境保护署（EPA Ireland）
+    year: 2020
+    venue: EPA 官方饮用水审计报告（2020-08-18）
+    note: 监管机构官方审计报告，跨品牌、无型号、泵型未写弱旁证：加氯管线腐蚀接头开裂、氯液漏入围堰并导致备用泵不能正常投氯；原文未写泵品牌/型号，只作“计量管线泄漏/损坏→投氯不足/低余氯”的机理旁证，不挂9.1.2-r2隔膜损坏（值班泵隔膜问题已有旧挂载，不改）、不挂DDA报警（原文低氯报警设定值被改0与PLC模拟卡维护不是DDA报警），不套用2303 m³/d、6558人、16天、0.5/0.3 mg/L等数值，不计型号级覆盖。
+    quote: a corroded fitting caused a split on the dosing line which resulted in chlorine spilling into the bund
+  - type: case
+    case_id: smear-wtp-gowna-coagulant-line-failure-2021
+    title: Site Visit Report — Smear WTP (Gowna PWS), County Longford（Site Visit Ref SV22417）
+    author: 爱尔兰环境保护署（EPA Ireland）
+    year: 2021
+    venue: EPA 官方饮用水审计报告（2021-05-26）
+    note: 监管机构官方审计报告，跨品牌、无型号、泵型未写弱旁证：混凝剂储罐至加药泵之间的临时黄铜接头腐蚀断裂，混凝剂泄漏、加药泵无流量致全厂自动停机；原文未写泵品牌/型号，只作“计量管线泄漏/损坏→加药无流量”的机理旁证；漏点在储罐至泵管线而非DDA泵头/阀门，不挂9.1.5、不挂9.1.2-r6堵塞、不挂DDA报警，不套用2.4 m³、90分钟等数值，不计型号级覆盖。
+    quote: the brass connection corroded and snapped leading to a leak of coagulant from one of the bulk tanks
 - id: c4
   cause: 阀门泄漏或者堵塞。
   prior: high
@@ -242,6 +258,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.2 计量流量过低或者为零 第6行（9.1.2-r6，p32）
     quote: 吸入管线堵塞。
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体/厂商技术文，2016-05-24）
+    note: 行业媒体/厂商技术文，跨品牌、无型号、隔膜泵细节未写弱旁证：英国 Thames Water Maple Lodge 污水厂硫酸铁加药泵吸入管与阀件经常堵塞，低罐位更严重，需拆泵清洗并频繁报警停机；原文直接写“Clogging occurred in the pump suction line and valves”，只作“吸入管线堵塞→加药泵停机/吸液受阻”的机理旁证；作者为 Blue-White 人员、来源非监管机构，不挂9.1.2-r8粘度（原文写浓度变化未写粘度）、不挂9.2.4压差低报警（原文仅写吸气侧压力变化报警）、不挂9.2.1缺水，不套用2 m、60 m³、150 L/h、20 psi等数值，不计型号级覆盖。
+    quote: Clogging occurred in the pump suction line and valves
 - id: c7
   cause: 吸程过高。
   prior: medium
@@ -252,6 +276,22 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.2 计量流量过低或者为零 第7行（9.1.2-r7，p32）
     quote: 吸程过高。
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体/厂商技术文，2016-05-24）
+    note: 行业媒体/厂商技术文，跨品牌、无型号、隔膜泵细节未写弱旁证：英国 Thames Water Maple Lodge 污水厂硫酸铁加药泵吸入口高于罐底约2 m，罐位高于2 m时为淹没吸入、低于2 m时需提升更浓药液并出现报警与堵塞；原文未用“吸程过高”措辞，只作“吸入口高于液面→吸程条件恶化→加药泵报警/停机”的机理旁证，不挂9.1.2-r8粘度（原文写浓度变化未写粘度）、不挂9.2.4压差低报警，不套用2 m、60 m³、150 L/h、20 psi等数值，不计型号级覆盖。
+    quote: The pump suction inlet elevation was about 2 meters above the bottom of the 60-cubic-meter tanks.
+  - type: case
+    case_id: south-uist-wtw-hypochlorite-airlock-2021
+    title: South Uist WTW Disinfection Failure（DWQR 事件 11456）
+    author: Drinking Water Quality Regulator for Scotland（DWQR）
+    year: 2021
+    venue: DWQR 官方事件评估报告（2021-01-04 事件）
+    note: 监管机构官方事件报告，跨品牌、无型号、泵型未写弱旁证（复用既有案例）：加药泵安装高于药箱底部，液位下降后进气并气锁、不投加；原文未用“吸程过高”措辞、未写“流量过低”，只按“泵位高于液面＋低液位进气→吸程/吸入条件恶化→不投加”机理跨现象低置信复用挂 low-flow 9.1.2-r7（同一“吸程过高”原因，既挂 9.1.6-r1），不改旧文件；不套用50 L/100 L/114分钟等数值，不计型号级覆盖。
+    quote: The dosing pumps on the hypochlorite day tank are mounted higher than the base of the tank, which is usually kept more than 50% full. However due to demand and local bursts the level dropped which may have allowed air into the system and caused the hypo dosing pumps to airlock.
 - id: c8
   cause: 粘度过高。
   prior: medium
