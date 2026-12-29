@@ -1,0 +1,163 @@
+id: screw-press-techase-tech-idle-no-rotate
+equipment: 叠螺式污泥脱水机（叠螺脱水机）
+applies_to:
+  brand: 上海同臣环保股份有限公司（同臣环保/TECHASE）
+  series: TECH 系列叠螺式污泥脱水机
+  models:
+  - 上海同臣环保股份有限公司 TECH 系列叠螺式污泥脱水机（手册 2.5 表列 TECH-101、TECH-102、TECH-103、TECH-104、TECH-201、TECH-202、TECH-203、TECH-204、TECH-301、TECH-302、TECH-303、TECH-304、TECH-401、TECH-402、TECH-403、TECH-404 共 16 型；具体型号、功率、电压、材质按铭牌/合同；不含 TECH-131、TECH-132、TECH-251、TECH-252、TECH-253 等官网选型页型号，不含 TECW 无磨损系列、行业专用机、立丰 MDS410 及其他厂家叠螺机）
+title: 同臣 TECH 叠螺脱水机驱动减速电机空载时不旋转（无电、接线断裂、接触开关不良、固定子线圈断裂、三相接成单相、齿轮/轴/轴系损坏）
+phenomenon:
+- 同臣 TECH 叠螺脱水机空载时不旋转
+- 同臣 TECH 驱动减速电机空载不转
+- 同臣 TECH 叠螺机空载不转
+- 同臣 TECH 叠螺脱水机驱动电机不转
+triage:
+- id: q1
+  ask: 按 5.2-r1 核对：是否确认「驱动减速电机无电」？
+  why: 手册 5.2 故障表「空载时不旋转」第 1 条原因（5.2-r1），逐项排查；本条只核对 5.2-r1 这一条原因
+  options:
+  - key: a
+    text: 确认：驱动减速电机无电
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 5.2-r2 核对：是否确认「接线断裂」？
+  why: 手册 5.2 故障表「空载时不旋转」第 2 条原因（5.2-r2），逐项排查；本条只核对 5.2-r2 这一条原因
+  options:
+  - key: a
+    text: 确认：接线断裂
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 5.2-r3 核对：是否确认「接触开关接触不良」？
+  why: 手册 5.2 故障表「空载时不旋转」第 3 条原因（5.2-r3），逐项排查；本条只核对 5.2-r3 这一条原因
+  options:
+  - key: a
+    text: 确认：接触开关接触不良
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 5.2-r4 核对：是否确认「固定子线圈断裂（原文用字）」？
+  why: 手册 5.2 故障表「空载时不旋转」第 4 条原因（5.2-r4），逐项排查；本条只核对 5.2-r4 这一条原因
+  options:
+  - key: a
+    text: 确认：固定子线圈断裂（原文用字）
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 5.2-r5 核对：是否确认「三相电源接成了单相」？
+  why: 手册 5.2 故障表「空载时不旋转」第 5 条原因（5.2-r5），逐项排查；本条只核对 5.2-r5 这一条原因
+  options:
+  - key: a
+    text: 确认：三相电源接成了单相
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 5.2-r6 核对：是否确认「齿轮、轴或轴系损坏」？
+  why: 手册 5.2 故障表「空载时不旋转」第 6 条原因（5.2-r6），逐项排查；本条只核对 5.2-r6 这一条原因
+  options:
+  - key: a
+    text: 确认：齿轮、轴或轴系损坏
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    other: 原表 5.2「空载时不旋转」列出的原因均未对上；请按安全门停机断电、切断动力并采取防误启动措施后，核对手册 5.2/5.3 表及随机资料，联系同臣环保售后；不要带电拆检，不要把手、工具或塑料管伸入絮凝反应槽或污泥进入口，不要运转中调压板间隙。
+  - key: c
+    text: 看不出来
+    other: 原表 5.2「空载时不旋转」列出的原因均未对上；请按安全门停机断电、切断动力并采取防误启动措施后，核对手册 5.2/5.3 表及随机资料，联系同臣环保售后；不要带电拆检，不要把手、工具或塑料管伸入絮凝反应槽或污泥进入口，不要运转中调压板间隙。
+causes:
+- id: c1
+  cause: 驱动减速电机无电
+  prior: high
+  confirm: 检查主电源及控制回路，确认驱动减速电机无电、空载不旋转
+  fix: 检查电源，与值班电气联系。
+  sources:
+  - type: manual
+    doc: screw-press-techase-tech
+    section: 5.2-r1
+    quote: 无电
+- id: c2
+  cause: 接线断裂
+  prior: high
+  confirm: 检查回路，确认接线断裂导致电机空载不旋转
+  fix: 检查回路。
+  sources:
+  - type: manual
+    doc: screw-press-techase-tech
+    section: 5.2-r2
+    quote: 接线断裂
+- id: c3
+  cause: 接触开关接触不良
+  prior: medium
+  confirm: 检查接触开关，确认接触不良导致电机空载不旋转
+  fix: 修理或更换。
+  sources:
+  - type: manual
+    doc: screw-press-techase-tech
+    section: 5.2-r3
+    quote: 接触开关的接触不良
+- id: c4
+  cause: 固定子线圈断裂（原文用字）
+  prior: high
+  confirm: 由专业修理厂检查确认固定子线圈断裂（原文“固定子线圈断裂”）导致电机空载不旋转
+  fix: 送专业修理厂修理。
+  sources:
+  - type: manual
+    doc: screw-press-techase-tech
+    section: 5.2-r4
+    quote: 固定子线圈断裂
+- id: c5
+  cause: 三相电源接成了单相
+  prior: high
+  confirm: 检查端电压，确认三相电源接成了单相导致电机空载不旋转
+  fix: 检查端电压。
+  sources:
+  - type: manual
+    doc: screw-press-techase-tech
+    section: 5.2-r5
+    quote: 三相电源接成了单相
+- id: c6
+  cause: 齿轮、轴或轴系损坏
+  prior: high
+  confirm: 检查确认齿轮、轴或轴系损坏导致电机空载不旋转
+  fix: 与我公司联系。
+  sources:
+  - type: manual
+    doc: screw-press-techase-tech
+    section: 5.2-r6
+    quote: 齿轮、轴或轴系的损坏
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；按手册第 1 章安全须知：操作人员须经培训方可上岗；绝缘电阻低于 0.2MΩ 有触电危险，应立即关掉电源并请专职电工检查；电气系统存在高压电不要自行拆卸，出场参数（原文）不得擅自调整；发生故障时关闭电源、清除动力（原文）；定期检查/维护先将开关拨至停止档、拉下电气箱空气开关并切断电源；运转中禁止调节污泥出口调压板间隙；不得将工具、手或塑料管放入絮凝反应槽或污泥进入口；对絮凝剂原液、溶解槽溶解液或管道药液操作须戴防护眼镜；各检查、观察口须戴防护眼镜。手册未给 LOTO、有限空间、H2S/沼气检测、动火、洗眼器/应急淋浴、MSDS、防坠落、吊装等条款，按项目补充停机断电挂牌上锁、有限空间与动火审批、防滑与防坠落、按 MSDS 佩戴 PPE；出现异常立即停机断电。

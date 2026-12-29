@@ -337,3 +337,11 @@
 {"id": "i337", "text": "Amamix 600", "expect": "line:mixer-ksb-amamix"}
 {"id": "i338", "text": "Amamix direct 潜水搅拌器", "expect": "type:submersible-mixer"}
 {"id": "i339", "text": "Amaprop 推流器", "expect": "type:submersible-mixer"}
+{"id": "i340", "text": "同臣 TECH 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
+{"id": "i341", "text": "上海同臣环保 TECHASE 叠螺机", "expect": "line:screw-press-techase-tech"}
+{"id": "i342", "text": "TECH-101 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
+{"id": "i343", "text": "TECH-202 叠螺机", "expect": "line:screw-press-techase-tech"}
+{"id": "i344", "text": "TECH-404 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
+{"id": "i345", "text": "同臣 TECH 叠螺式污泥脱水机", "expect": "line:screw-press-techase-tech"}
+{"id": "i346", "text": "同臣 TECW 叠螺脱水机", "expect": "type:screw-press"}
+{"id": "i347", "text": "TECH-131 叠螺脱水机", "expect": "type:screw-press"}

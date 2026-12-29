@@ -694,3 +694,17 @@
 {"id": "c694", "kind": "diagnose", "text": "Amamix 潜水搅拌器流量不足", "expect": "mixer-ksb-amamix-insufficient-flow"}
 {"id": "c695", "kind": "diagnose", "text": "凯士比 Amamix 过流", "expect": "mixer-ksb-amamix-overcurrent"}
 {"id": "c696", "kind": "diagnose", "text": "KSB Amamix 潜水搅拌器振动大", "expect": "mixer-ksb-amamix-vibration-noise"}
+{"id": "c697", "kind": "diagnose", "text": "同臣 TECH 叠螺脱水机空载时不旋转", "expect": "screw-press-techase-tech-idle-no-rotate"}
+{"id": "c698", "kind": "diagnose", "text": "同臣 TECH 驱动电机负载转不动", "expect": "screw-press-techase-tech-loaded-no-rotate"}
+{"id": "c699", "kind": "diagnose", "text": "同臣 TECH 驱动减速电机异常发烫", "expect": "screw-press-techase-tech-overheat"}
+{"id": "c700", "kind": "diagnose", "text": "同臣 TECH 驱动减速电机杂音", "expect": "screw-press-techase-tech-abnormal-noise"}
+{"id": "c701", "kind": "diagnose", "text": "同臣 TECH 驱动减速电机振动大", "expect": "screw-press-techase-tech-vibration"}
+{"id": "c702", "kind": "diagnose", "text": "同臣 TECH 驱动减速电机漏 油", "expect": "screw-press-techase-tech-oil-leak"}
+{"id": "c703", "kind": "diagnose", "text": "同臣 TECH 叠螺脱水机絮凝反应槽内无污泥", "expect": "screw-press-techase-tech-floc-tank-no-sludge"}
+{"id": "c704", "kind": "diagnose", "text": "同臣 TECH 叠螺机滤液SS高", "expect": "screw-press-techase-tech-filtrate-ss-high"}
+{"id": "c705", "kind": "diagnose", "text": "同臣 TECH 叠螺机不排泥饼", "expect": "screw-press-techase-tech-cake-not-discharge"}
+{"id": "c706", "kind": "diagnose", "text": "同臣 TECH 叠螺机不加药", "expect": "screw-press-techase-tech-no-chemical-injection"}
+{"id": "c707", "kind": "diagnose", "text": "同臣 TECH 叠螺机停机", "expect": "screw-press-techase-tech-machine-stop"}
+{"id": "c708", "kind": "diagnose", "text": "同臣 TECH 叠螺机泥饼含水率高", "expect": "screw-press-techase-tech-cake-moisture-high"}
+{"id": "c709", "kind": "diagnose", "text": "同臣 TECH 叠螺机外挤污泥多", "expect": "screw-press-techase-tech-excess-sludge-extrusion"}
+{"id": "c710", "kind": "diagnose", "text": "同臣 TECH 叠螺机无矾花", "expect": "screw-press-techase-tech-no-floc"}
