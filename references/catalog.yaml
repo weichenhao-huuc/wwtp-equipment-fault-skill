@@ -1257,7 +1257,7 @@ categories:
         typical_locations: [出水管道, 泵出口, 加药管]
         traits: [阀体在管道中, 有手轮/电动执行器, 止回阀靠介质推开]
         excludes: [渠道闸门/启闭机]
-        note: 当前只收上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）；其他厂家闸阀/蝶阀/止回阀、同厂其他阀型、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
+        note: 当前收录 2 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）与 AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
         lines:
           - id: valve-hugong-hd741h
             brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
@@ -1277,6 +1277,20 @@ categories:
               - valve-hugong-hd741h-oil-leak
               - valve-hugong-hd741h-control-failure
               - valve-hugong-hd741h-solenoid-no-power
+          - id: valve-avk-s36-s570
+            brand: AVK（AVK Holding A/S / AVK Group A/S）
+            series: S36 / S570 弹性座封楔式闸阀
+            models: ["AVK S36 / S570 弹性座封楔式闸阀（手册表列 DN80–750；S36 配 PE100 SDR11 管端；S570 端部为法兰、承插、法兰/承插组合、插口，DN≥450 可选整体旁通阀；驱动为阀杆帽、手轮、齿轮箱、电动/液动；具体 DN、PN、端部连接、驱动方式按铭牌与合同，不并入 AVK 其他系列及其他厂家阀门）"]
+            status: active
+            manual: valve-avk-s36-s570
+            aliases: [AVK S36, AVK S570, AVK S36 闸阀, AVK S570 闸阀, AVK S36/S570, AVK 弹性座封楔式闸阀, AVK 弹性座封闸阀, AVK 软密封闸阀, AVK 楔式闸阀, S36 弹性座封楔式闸阀, S570 弹性座封楔式闸阀, valve-avk-s36-s570]
+            note: "主审裁定：按设备实际归入 gate-valve 第二 active 系列，只收 AVK S36 与 S570 弹性座封楔式闸阀，不并入 valve-hugong-hd741h 液动止回蝶阀、AVK 其他系列（06/30、54、715 等）、其他厂家阀门、执行器及闸门/启闭机。主源为 AVK 官方文档站 files.avkvalves.com 直链英文《Installation, Operation and Maintenance Manual — AVK Wedge Gate Valve for Water and Wastewater S36 and S570》（Original version，rev. 1，05-Mar-2020，Based on AVK-Tech form no. 04.186 rev 4，27-Jan-2020，14 页，第 13 节 Trouble Shooting 第 14 页）。只收 S36（PE100 SDR11 管端）与 S570（法兰、承插、法兰/承插组合、插口；DN≥450 可选整体旁通阀），手册第 9/10 页表格列 DN80–750；正文无独立型号矩阵/压力-口径表，具体 DN/PN/端部连接/驱动方式按铭牌与合同核对；不并入 AVK 其他系列及其他厂家阀门。第 13 节 6 组 Symptom/Cause/Cure 按行序编 13-r1–13-r6，重复症状 Valve hard to operate 保留两行不合并；建 5 条条目（4 条外漏各 1 原因 + 操作困难 2 原因），6 条原因全覆盖，无数字故障代码、无传感器/报警阈值。第 13 节无内漏/关不严、流量不足、执行器故障、水锤/汽蚀/振动/噪声条目，不补造。§11.2.2 阀盖螺栓 40–50 Nm 仅在 DN80–400 图 3 对应步骤中出现，DN≥450 另有第 2 页图 1 与第 3 页 §2 零件表且件号不同，适用性未明示，不写成全系列通用；§11.2.1 带压更换上部阀杆密封为特殊例外，与 §11.2 总 WARNING 及 unknown-tree safety 首条字面冲突，现场通用步骤仍以隔离、泄压、排空、LOTO 为先。C 岗同品牌同型号四要素公开 L2 案例 0 篇、未新增案例、未挂载弱旁证；6 条原因全部零案例、5 条条目整条零案例；采购/比选公告、样本、项目新闻及其他厂家闸阀故障文仅列 C3 边界。"
+            entries:
+              - valve-avk-s36-s570-stem-leak
+              - valve-avk-s36-s570-bonnet-leak
+              - valve-avk-s36-s570-pipe-connection-leak
+              - valve-avk-s36-s570-socket-spigot-leak
+              - valve-avk-s36-s570-hard-to-operate
       - id: penstock
         name: 闸门与启闭机
         status: active

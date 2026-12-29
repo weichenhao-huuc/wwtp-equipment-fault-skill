@@ -2638,3 +2638,16 @@
 {"id":"t2638","fault":"mixer-ksb-amaprop-vibration-noise","answers":{"q1":"b","q2":"b","q3":"b","q4":"a"},"expect":"conclude:c4"}
 {"id":"t2639","fault":"mixer-ksb-amaprop-vibration-noise","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"a"},"expect":"conclude:c5"}
 {"id":"t2640","fault":"mixer-ksb-amaprop-vibration-noise","answers":{"q1":"b","q2":"b","q3":"b","q4":"b","q5":"b"},"expect":"other"}
+{"id":"t2693","fault":"valve-avk-s36-s570-stem-leak","answers":{"q1":"yes"},"expect":"conclude:c1"}
+{"id":"t2694","fault":"valve-avk-s36-s570-stem-leak","answers":{"q1":"no"},"expect":"other"}
+{"id":"t2695","fault":"valve-avk-s36-s570-bonnet-leak","answers":{"q1":"yes"},"expect":"conclude:c1"}
+{"id":"t2696","fault":"valve-avk-s36-s570-bonnet-leak","answers":{"q1":"no","q2":"yes"},"expect":"conclude:c1"}
+{"id":"t2697","fault":"valve-avk-s36-s570-bonnet-leak","answers":{"q1":"no","q2":"no"},"expect":"other"}
+{"id":"t2698","fault":"valve-avk-s36-s570-pipe-connection-leak","answers":{"q1":"yes"},"expect":"conclude:c1"}
+{"id":"t2699","fault":"valve-avk-s36-s570-pipe-connection-leak","answers":{"q1":"no","q2":"yes"},"expect":"conclude:c1"}
+{"id":"t2700","fault":"valve-avk-s36-s570-pipe-connection-leak","answers":{"q1":"no","q2":"no"},"expect":"other"}
+{"id":"t2701","fault":"valve-avk-s36-s570-socket-spigot-leak","answers":{"q1":"yes"},"expect":"conclude:c1"}
+{"id":"t2702","fault":"valve-avk-s36-s570-socket-spigot-leak","answers":{"q1":"no"},"expect":"other"}
+{"id":"t2703","fault":"valve-avk-s36-s570-hard-to-operate","answers":{"q1":"yes"},"expect":"conclude:c2"}
+{"id":"t2704","fault":"valve-avk-s36-s570-hard-to-operate","answers":{"q1":"no","q2":"yes"},"expect":"conclude:c1"}
+{"id":"t2705","fault":"valve-avk-s36-s570-hard-to-operate","answers":{"q1":"no","q2":"no"},"expect":"other"}

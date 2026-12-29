@@ -1,0 +1,71 @@
+id: valve-avk-s36-s570-hard-to-operate
+equipment: AVK S36 / S570 弹性座封楔式闸阀
+applies_to:
+  brand: AVK（AVK Holding A/S / AVK Group A/S）
+  series: S36 / S570 弹性座封楔式闸阀
+  models:
+  - "AVK S36 / S570 弹性座封楔式闸阀（手册表列 DN80–750；S36 配 PE100 SDR11 管端；S570 端部为法兰、承插、法兰/承插组合、插口，DN≥450 可选整体旁通阀；驱动为阀杆帽、手轮、齿轮箱、电动/液动；具体 DN、PN、端部连接、驱动方式按铭牌与合同，不并入 AVK 其他系列及其他厂家阀门）"
+title: AVK S36/S570 闸阀操作困难/开关费力（内件水垢沉积或楔形螺母/推力轴承磨损）
+phenomenon:
+- AVK S36 闸阀操作困难
+- AVK S36 阀门开关费力
+- AVK S570 阀门开关费力
+- AVK S570 闸阀操作困难
+- AVK 闸阀手轮很紧
+- AVK 弹性座封闸阀开关卡涩
+- AVK S36/S570 开关不灵活
+- AVK S36/S570 闸阀开关卡涩
+triage:
+- id: q1
+  ask: 确认现场允许操作后，在安全条件下按手册把阀门在全开和全关之间活动数次：操作困难是否缓解，或阀门内件是否有明显水垢、沉积物？
+  why: 先做无需拆解的全行程活动并观察沉积物；13-r6 的处置正是全开-全关活动数次破碎沉积物，若未缓解再考虑拆检楔形螺母/推力轴承。
+  options:
+  - key: "yes"
+    text: 是，活动数次后操作困难缓解，或可见内件水垢/沉积物
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，活动数次后仍操作困难，且未见明显水垢/沉积物
+    then: q2
+  - key: "unknown"
+    text: 看不出来，或现场不允许活动阀门
+    then: q2
+- id: q2
+  ask: 隔离、泄压、排空并挂牌上锁后，按手册 §11.2.2 拆检楔形螺母与推力轴承，是否发现楔形螺母或推力轴承磨损、损坏？
+  why: 排除内件水垢沉积后，检查 13-r5 的楔形螺母或推力轴承磨损；该原因需拆检确认。
+  options:
+  - key: "yes"
+    text: 是，拆检发现楔形螺母或推力轴承磨损、损坏
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，楔形螺母和推力轴承未见磨损或损坏
+    other: 手册 13-r5/13-r6 仅列楔形螺母或推力轴承磨损、内部水垢/沉积物两条原因；若均未发现仍操作困难，请复核阀杆/闸板是否卡阻、结垢或异物，并联系 AVK 技术服务进一步检查，严禁带压拆阀盖或强行过扭矩操作。
+  - key: "unknown"
+    text: 看不出来，无法拆检
+    other: 未确认楔形螺母/推力轴承状态；请隔离、泄压、排空并挂牌上锁后按 §11.2.2 由受训人员拆检，或联系 AVK 技术服务；严禁带压拆阀盖或强行过扭矩操作。
+causes:
+- id: c2
+  cause: 内部零件长期积结水垢或其他沉积物（Lime or other deposits on the internal parts have built up over time）
+  prior: high
+  confirm: 阀门长期未做全行程活动，或阀内件可见水垢/沉积物；在安全条件下全开-全关活动数次后操作困难减轻
+  fix: 在安全条件下把阀门在全开和全关之间活动数次以破碎沉积物（Operate the valve between fully open and fully closed a couple of times to break off the deposits）；按手册建议每 2–6 个月做一次全开-全关循环，避免沉积物累积
+  sources:
+  - type: manual
+    doc: valve-avk-s36-s570
+    section: 13-r6
+    quote: Lime or other deposits on the internal parts have built up over time
+- id: c1
+  cause: 楔形螺母或推力轴承磨损（Worn wedge nut or thrust bearing）
+  prior: medium
+  confirm: 隔离、泄压、排空后按 §11.2.2 拆检，发现楔形螺母或推力轴承磨损、损坏，阀门操作困难/开关费力
+  fix: 更换磨损件（Replace the worn parts）。按 §11.2.2 楔形螺母是楔形阀瓣整体件，须整套更换；拆装件号和扭矩按对应 DN 图核对，DN≥450 的 40–50 Nm 适用性按 AVK 确认。
+  sources:
+  - type: manual
+    doc: valve-avk-s36-s570
+    section: 13-r5
+    quote: Worn wedge nut or thrust bearing
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀盖、填料压盖、法兰螺栓或阀体。手册 §11.2.1 全开位带压更换上部阀杆密封的条款仅为原文特殊例外，不得作为现场通用步骤，按隔离泄压排空为先。操作前确认阀门及管路允许动作，缓慢启闭避免水锤，不得强行过扭矩；禁止长期节流使用。吊装只用阀体/阀盖吊耳或绕阀体吊带，不得吊手轮/旁通阀；作业人员须受训并知悉部件重量（§7、§8）。手册缺 LOTO 程序、有限空间许可、临水/高处防坠、吊装专项方案、动火许可、气体检测、残余介质冲洗/去污/防化/面屏及阀门突然动作防夹/防喷溅措施，按项目安全门补充；拆解前排空、冲洗去污并佩戴面屏/防化手套，确认无压无残余能量。阀盖螺栓 40–50 Nm 适用 DN 未明示，DN≥450 按 AVK 确认。

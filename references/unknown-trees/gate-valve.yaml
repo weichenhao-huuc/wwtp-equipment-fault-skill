@@ -2,7 +2,7 @@ schema_version: 1
 id: gate-valve
 name: 闸阀/蝶阀/止回阀等通用阀门
 category: valve-gate
-catalog_status: planned
+catalog_status: active
 safety:
   - 阀门可能带压，带压时严禁拆填料压盖、法兰螺栓或阀体；拆卸前必须隔离、泄压、排空并挂牌上锁。
   - 介质可能是有毒有害、高温或腐蚀性污水/药剂，作业按现场防护和有限空间要求执行。

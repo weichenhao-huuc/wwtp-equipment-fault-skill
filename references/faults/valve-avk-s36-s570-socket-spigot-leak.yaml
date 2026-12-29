@@ -1,0 +1,46 @@
+id: valve-avk-s36-s570-socket-spigot-leak
+equipment: AVK S36 / S570 弹性座封楔式闸阀
+applies_to:
+  brand: AVK（AVK Holding A/S / AVK Group A/S）
+  series: S36 / S570 弹性座封楔式闸阀
+  models:
+  - "AVK S36 / S570 弹性座封楔式闸阀（手册表列 DN80–750；S36 配 PE100 SDR11 管端；S570 端部为法兰、承插、法兰/承插组合、插口，DN≥450 可选整体旁通阀；驱动为阀杆帽、手轮、齿轮箱、电动/液动；具体 DN、PN、端部连接、驱动方式按铭牌与合同，不并入 AVK 其他系列及其他厂家阀门）"
+title: AVK S36/S570 闸阀承插/插口连接处外漏（管道纵向应力拉脱）
+phenomenon:
+- AVK S36 承插口漏水
+- AVK S36 承插连接漏水
+- AVK S570 插口连接漏水
+- AVK S570 插口漏水
+- AVK S570 承插连接外漏
+- AVK 闸阀承插接头被拉脱
+- AVK 弹性座封闸阀承插口拉脱
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并挂牌上锁后，检查承插/插口连接，是否看到管道被纵向拉出、接口张口或错位，或管道纵向支撑缺失、失效？
+  why: 手册 13-r4 仅列管道和连接件受纵向应力拉脱一条原因；先外观确认拉脱或纵向支撑失效，再按 13-r4 设置纵向支撑。
+  options:
+  - key: "yes"
+    text: 是，承插/插口被纵向拉出、接口张口/错位，或纵向支撑缺失/失效
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，连接未见拉脱、错位，纵向支撑也未发现缺失或失效
+    other: 手册 13-r4 仅列纵向应力拉脱承插/插口连接；若未见拉脱或支撑失效但仍外漏，请复核泄漏点是否在承插/插口密封或其他连接部位，并联系 AVK 技术服务；严禁带压拆接口。
+  - key: "unknown"
+    text: 看不出来，无法判断
+    other: 请隔离、泄压、排空并挂牌上锁后检查接口是否被拉出、错位及纵向支撑是否有效，或联系 AVK 技术服务；严禁带压拆接口。
+causes:
+- id: c1
+  cause: 管道和连接件受纵向应力拉脱（Longitudinal stress on the piping and connections pulls the parts apart）
+  prior: high
+  confirm: 隔离、泄压、排空后检查承插/插口连接，看到管道被纵向拉出、接口张口/错位，或发现管道纵向支撑缺失/失效，接口处外漏
+  fix: 按 13-r4 设置纵向支撑（Establish longitudinal support）；承插/插口连接不能承受纵向应力，必须做纵向支撑
+  sources:
+  - type: manual
+    doc: valve-avk-s36-s570
+    section: 13-r4
+    quote: Longitudinal stress on the piping and connections pulls the parts apart
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀盖、填料压盖、法兰螺栓、承插/插口或阀体。手册 §11.2.1 全开位带压更换上部阀杆密封的条款仅为原文特殊例外，不得作为现场通用步骤，按隔离泄压排空为先。承插/插口连接不能承受纵向应力，必须做纵向支撑，不得用阀门/法兰螺栓拉拢错位管道；吊装只用阀体/阀盖吊耳或绕阀体吊带，不得吊手轮/旁通阀；作业人员须受训并知悉部件重量（§7、§8）。手册缺 LOTO 程序、有限空间许可、临水/高处防坠、吊装专项方案、动火许可、气体检测、残余介质冲洗/去污/防化/面屏及阀门突然动作防夹/防喷溅措施，按项目安全门补充；拆解前排空、冲洗去污并佩戴面屏/防化手套，确认无压无残余能量。

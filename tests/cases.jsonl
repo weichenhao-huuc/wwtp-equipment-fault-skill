@@ -745,3 +745,8 @@
 {"id":"c745","kind":"diagnose","text":"Amaprop 潜水搅拌器推流不足","expect":"mixer-ksb-amaprop-insufficient-flow"}
 {"id":"c746","kind":"diagnose","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"mixer-ksb-amaprop-overcurrent"}
 {"id":"c747","kind":"diagnose","text":"KSB Amaprop 潜水搅拌机振动大","expect":"mixer-ksb-amaprop-vibration-noise"}
+{"id":"c754","kind":"diagnose","text":"AVK S36 闸阀阀杆漏","expect":"valve-avk-s36-s570-stem-leak"}
+{"id":"c755","kind":"diagnose","text":"AVK S570 阀盖结合面漏","expect":"valve-avk-s36-s570-bonnet-leak"}
+{"id":"c756","kind":"diagnose","text":"AVK S570 法兰连接漏水","expect":"valve-avk-s36-s570-pipe-connection-leak"}
+{"id":"c757","kind":"diagnose","text":"AVK S570 插口漏水","expect":"valve-avk-s36-s570-socket-spigot-leak"}
+{"id":"c758","kind":"diagnose","text":"AVK S570 闸阀操作困难","expect":"valve-avk-s36-s570-hard-to-operate"}
