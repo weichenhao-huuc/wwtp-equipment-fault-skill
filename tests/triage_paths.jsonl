@@ -2420,3 +2420,17 @@
 {"id":"t2420","fault":"screw-press-techase-tech-no-floc","answers":{"q1":"a"},"expect":"conclude:c1"}
 {"id":"t2421","fault":"screw-press-techase-tech-no-floc","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
 {"id":"t2422","fault":"screw-press-techase-tech-no-floc","answers":{"q1":"b","q2":"b"},"expect":"other"}
+{"id":"t2423","fault":"drum-screen-wastex-rds-motor-not-rotate","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2424","fault":"drum-screen-wastex-rds-motor-not-rotate","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t2425","fault":"drum-screen-wastex-rds-motor-not-rotate","answers":{"q1":"b","q2":"b","q3":"a"},"expect":"conclude:c3"}
+{"id":"t2426","fault":"drum-screen-wastex-rds-motor-not-rotate","answers":{"q1":"b","q2":"b","q3":"b"},"expect":"other"}
+{"id":"t2427","fault":"drum-screen-wastex-rds-electrical-malfunction","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2428","fault":"drum-screen-wastex-rds-electrical-malfunction","answers":{"q1":"b"},"expect":"other"}
+{"id":"t2429","fault":"drum-screen-wastex-rds-motor-runs-device-not-rotate","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2430","fault":"drum-screen-wastex-rds-motor-runs-device-not-rotate","answers":{"q1":"b"},"expect":"other"}
+{"id":"t2431","fault":"drum-screen-wastex-rds-capacity-reduced","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2432","fault":"drum-screen-wastex-rds-capacity-reduced","answers":{"q1":"b"},"expect":"other"}
+{"id":"t2433","fault":"drum-screen-wastex-rds-shaft-not-rotate","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2434","fault":"drum-screen-wastex-rds-shaft-not-rotate","answers":{"q1":"b"},"expect":"other"}
+{"id":"t2435","fault":"drum-screen-wastex-rds-abnormal-noise","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2436","fault":"drum-screen-wastex-rds-abnormal-noise","answers":{"q1":"b"},"expect":"other"}

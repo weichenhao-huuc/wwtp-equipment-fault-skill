@@ -708,3 +708,9 @@
 {"id": "c708", "kind": "diagnose", "text": "同臣 TECH 叠螺机泥饼含水率高", "expect": "screw-press-techase-tech-cake-moisture-high"}
 {"id": "c709", "kind": "diagnose", "text": "同臣 TECH 叠螺机外挤污泥多", "expect": "screw-press-techase-tech-excess-sludge-extrusion"}
 {"id": "c710", "kind": "diagnose", "text": "同臣 TECH 叠螺机无矾花", "expect": "screw-press-techase-tech-no-floc"}
+{"id":"c711","kind":"diagnose","text":"WASTEX RDS 转鼓格栅电机不转","expect":"drum-screen-wastex-rds-motor-not-rotate"}
+{"id":"c712","kind":"diagnose","text":"WASTEX RDS 转鼓格栅电气故障","expect":"drum-screen-wastex-rds-electrical-malfunction"}
+{"id":"c713","kind":"diagnose","text":"WASTEX RDS 转鼓格栅电机转但设备不转","expect":"drum-screen-wastex-rds-motor-runs-device-not-rotate"}
+{"id":"c714","kind":"diagnose","text":"WASTEX RDS 转鼓格栅处理量减少","expect":"drum-screen-wastex-rds-capacity-reduced"}
+{"id":"c715","kind":"diagnose","text":"WASTEX RDS 转鼓格栅轴不转","expect":"drum-screen-wastex-rds-shaft-not-rotate"}
+{"id":"c716","kind":"diagnose","text":"WASTEX RDS 转鼓格栅异常噪声","expect":"drum-screen-wastex-rds-abnormal-noise"}

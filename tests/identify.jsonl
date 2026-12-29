@@ -345,3 +345,11 @@
 {"id": "i345", "text": "同臣 TECH 叠螺式污泥脱水机", "expect": "line:screw-press-techase-tech"}
 {"id": "i346", "text": "同臣 TECW 叠螺脱水机", "expect": "type:screw-press"}
 {"id": "i347", "text": "TECH-131 叠螺脱水机", "expect": "type:screw-press"}
+{"id":"i348","text":"WASTEX RDS 转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i349","text":"GOT CORP RDS 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i350","text":"WASTEX 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i351","text":"WASTEX 转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i352","text":"RDS 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i353","text":"WASTEX IRDS 内进流转鼓格栅","expect":"type:drum-screen"}
+{"id":"i354","text":"如克 RZGS 转鼓格栅","expect":"line:ruke-drum-screen"}
+{"id":"i355","text":"转鼓格栅处理量减少","expect":"type:drum-screen"}

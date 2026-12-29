@@ -631,6 +631,21 @@ categories:
               - screen-ruke-spiral-blockage
               - screen-ruke-bushing-loose
               - screen-ruke-bushing-wear
+          - id: drum-screen-wastex-rds
+            brand: Great Oriental Corporation Co., Ltd.（GOT CORP，WASTEX）
+            series: RDS 外进流转鼓格栅（External Fed Drum Screen）
+            models: ["RDS 外进流转鼓格栅（手册未列型号、直径、处理量、功率表，具体型号、直径、栅隙、处理量、功率、电压、频率、减速比按铭牌或合同；产品样本所载 RDS03、RDS06 等规格不属本手册覆盖表，不当作手册型号级依据）"]
+            status: active
+            manual: drum-screen-wastex-rds
+            aliases: [WASTEX RDS, WASTEX 转鼓格栅, WASTEX 外进流转鼓格栅, GOT CORP 转鼓格栅, GOT CORP RDS, RDS 外进流转鼓格栅]
+            note: 主源为 WASTEX RDS Operation Manual（wastex.co.th 官方域名 PDF，8 页，无文档号/版本号；gotcorp.co.th 有同文官方副本），封底为 Great Oriental Corporation Co., Ltd.（GOT CORP）；第 4 章故障表 8 个物理行、6 个现象列对应 6 条条目/8 条原因；外进流结构、无中心螺旋压榨，不并入如克 ruke-drum-screen（内进流 RZGS）、WASTEX IRDS 内进流、RACK BAR SCREEN 及内进流网板/机械/阶梯格栅；产品样本 RDS03/300 等规格只作背景、不写入 quote；2 篇跨品牌/跨结构弱旁证（gumi 挂 4-r3、qige 挂 4-r6）覆盖 2/6 条目、2/8 原因，其余 6 原因零案例，不套数值、不计型号级覆盖，无 WASTEX/GOT 同品牌同型号案例。
+            entries:
+              - drum-screen-wastex-rds-motor-not-rotate
+              - drum-screen-wastex-rds-electrical-malfunction
+              - drum-screen-wastex-rds-motor-runs-device-not-rotate
+              - drum-screen-wastex-rds-capacity-reduced
+              - drum-screen-wastex-rds-shaft-not-rotate
+              - drum-screen-wastex-rds-abnormal-noise
 
   - id: blower-aeration
     name: 鼓风/曝气设备
