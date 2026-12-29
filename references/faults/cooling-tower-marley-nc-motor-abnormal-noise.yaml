@@ -102,14 +102,6 @@ causes:
     doc: cooling-tower-marley-nc
     section: p30 故障检查及修理 30-r7
     quote: 马达单相运行
-  - type: case
-    case_id: "tahsis-lift-station-single-phase-2024"
-    title: "Minutes of the Regular Council Meeting held June 4, 2024"
-    author: "Village of Tahsis"
-    year: 2024
-    venue: "Village of Tahsis 官网会议纪要"
-    note: "跨品牌、跨型号弱旁证：Tahsis 1 号提升泵站 Flygt 3153.095 电机单相运行、定子烧毁；原文只写 single phased 与烧毁，未写“噪音大”，仅作“单相运行→电机异常/损坏”的机理旁证，症状缺口明显，低置信，不套数值。"
-    quote: "The statorwas single phased."
 - id: c2
   cause: 马达接线错误
   prior: high
@@ -126,7 +118,7 @@ causes:
     author: "黄山黄泵单螺杆泵有限公司"
     year: 2022
     venue: "黄山黄泵单螺杆泵有限公司官网"
-    note: "跨品牌、跨型号弱旁证：现场电机接线错误导致 4 台设备反转、明显异响且无流量；只作“电机接线错误→明显异响（伴反转）”机理旁证，注意原文那 1 台无法启动是电机进水，不是接线错误，不套数值。"
+    note: "跨品牌、跨型号弱旁证：现场电机接线错误导致 4 台设备反转、明显异响且无流量；只作“电机接线错误→明显异响（伴反转）”机理旁证，注意原文那 1 台无法启动是电机进水，不是接线错误，不套数值。 【审计边界：有条件套用】跨设备（冷却塔电机、Wilo 切割泵）为 C 级，跨品牌单螺杆泵为 A 级；不套 9 台/型号数值；1 台无法启动系电机进水而非接线错误，作者未混挂 【跨品牌分级：C（切割型潜污泵）/ A（螺杆泵）】"
     quote: "4台设备有明显异响且无流量"
 - id: c3
   cause: 轴承损坏
@@ -144,7 +136,7 @@ causes:
     author: Peter Eitnier（Wilcoxon Sensing Technologies）；Ron Peterson（Aux Sable）
     year: 2022
     venue: Wilcoxon Sensing Technologies 应用案例 PDF（2022年7月）
-    note: 跨品牌、无型号弱旁证：Aux Sable 天然气处理厂冷却塔电机非驱动端轴承内圈缺陷，拆检确认后更换/修复电机；原文仅作可听噪音+振动监测，不是 Marley NC 型号级案例，不套用 0.07/0.19 ips、1790/893 r/min 等数值，不计型号级覆盖。
+    note: "跨品牌、无型号弱旁证：Aux Sable 天然气处理厂冷却塔电机非驱动端轴承内圈缺陷，拆检确认后更换/修复电机；原文仅作可听噪音+振动监测，不是 Marley NC 型号级案例，不套用 0.07/0.19 ips、1790/893 r/min 等数值，不计型号级覆盖。 【审计边界：有条件套用】跨品牌无型号（天然气处理厂冷却塔），借'减速器输出轴轴承侵蚀→振动'、'电机轴承内圈缺陷→可听噪声'、'转子/定子碰擦与机座配合不当→气隙不均'机理；不套 0.20/0.07/0.19 ips、1790/893 rpm 与金额"
     quote: there was now an audible noise coming from the motor
 - id: c4
   cause: 电路失衡
@@ -172,7 +164,7 @@ causes:
     author: "Peter Eitnier、Ron Peterson"
     year: 2022
     venue: "Wilcoxon Sensing Technologies 应用案例 PDF"
-    note: "扩展既有跨品牌、无型号弱旁证（该案例旧备注只写挂 30-r9/31-r6）：冷却塔电机拆检发现“转子/定子有碰擦痕迹”及轴承与机座配合不当、机座磨出沟槽，可旁证“空气间隙不均匀”；原文未测气隙值，不写成 Marley NC 实测，不套数值。"
+    note: "扩展既有跨品牌、无型号弱旁证（该案例旧备注只写挂 30-r9/31-r6）：冷却塔电机拆检发现“转子/定子有碰擦痕迹”及轴承与机座配合不当、机座磨出沟槽，可旁证“空气间隙不均匀”；原文未测气隙值，不写成 Marley NC 实测，不套数值。 【审计边界：有条件套用】跨品牌无型号（天然气处理厂冷却塔），借'减速器输出轴轴承侵蚀→振动'、'电机轴承内圈缺陷→可听噪声'、'转子/定子碰擦与机座配合不当→气隙不均'机理；不套 0.20/0.07/0.19 ips、1790/893 rpm 与金额"
     quote: "There were marks indicating the rotor had contacted the stator."
 - id: c6
   cause: 转子失衡

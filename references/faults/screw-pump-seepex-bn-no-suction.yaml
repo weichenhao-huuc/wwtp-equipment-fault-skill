@@ -275,7 +275,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 印尼乳品厂污水 scum 池 SEEPEX BN 10-6L（同品牌 BN 不同规格，不在本 line 范围）：现场吸程 4 m、高于原厂数据表 max 2.5 m，最终不能吸料建压；只作 8-r4 吸程过大跨规格弱旁证，不套用 4 m/2.5 m 数值，不计型号级覆盖。
+    note: "印尼乳品厂污水 scum 池 SEEPEX BN 10-6L（同品牌 BN 不同规格，不在本 line 范围）：现场吸程 4 m、高于原厂数据表 max 2.5 m，最终不能吸料建压；只作 8-r4 吸程过大跨规格弱旁证，不套用 4 m/2.5 m 数值，不计型号级覆盖。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Ketinggian suction lift di lapangan ternyata sebesar 4 meter, sedangkan informasi yang diberikan oleh pengguna kepada pabrikan pada saat pemilihan pompa adalah 2.5 meter.
 - id: c4
   cause: 输送介质粘度过大
@@ -293,7 +293,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：实际含固率/粘度 6.5% 高于选型告知 2–5%，论文认定介质过稠并最终不能吸料建压；只作 8-r5 粘度/含固超选型跨规格弱旁证，不套数值。
+    note: "同上 BN 10-6L 案例：实际含固率/粘度 6.5% 高于选型告知 2–5%，论文认定介质过稠并最终不能吸料建压；只作 8-r5 粘度/含固超选型跨规格弱旁证，不套数值。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Konsentrasi padatan yang diinfokan oleh pengguna sebelum pemilihan pompa adala 2-5% sedangkan konsentrasi padatan aktual dilapangan adalah 6.5%.
 - id: c5
   cause: 泵部分/完全干运转
@@ -311,7 +311,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：未灌泵、吸入管未充满、容量未建立仍运行，导致干转、定子侵蚀、转子划伤，最终不能吸料建压；只作 8-r9 干运转跨规格弱旁证，不另挂 r15。
+    note: "同上 BN 10-6L 案例：未灌泵、吸入管未充满、容量未建立仍运行，导致干转、定子侵蚀、转子划伤，最终不能吸料建压；只作 8-r9 干运转跨规格弱旁证，不另挂 r15。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Pompa PCP yang dianalisa pada penelitian ini, kondisinya sudah mengalami kerusakan besar. Kerusakan awal terlihat saat pertama kali pompa digunakan yaitu timbulnya suara yang tidak normal dan kapasitas yang kurang. Dan terus menerus pompa mengalami penurunan kapasitas dan tekanan. Pada akhirnya pompa tidak bisa digunakan lagi karena sudah tidak bisa menghisap dan memberikan tekanan lagi.
 - id: c6
   cause: 转速过低

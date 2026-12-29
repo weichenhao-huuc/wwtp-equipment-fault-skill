@@ -111,7 +111,7 @@ causes:
         author: "WaterWorld（原页面未标作者，引述 Town supervisor Dan Merino 与 ITT 分销商销售工程师 Brian Marshall）"
         year: 2008
         venue: "WaterWorld（行业媒体公开案例，含厂商线索）"
-        note: "跨泵型弱旁证：美国 Lake George 上湖污水提升站原长轴泵选型过大，且排出阀需关小约 90% 才能运行，长轴布置振动过大；更换匹配新泵后解决；原文含 ITT/Flygt 销售工程师视角，原泵为长轴泵非 Amarex N，只作“泵选型/运行点偏离允许区域（关阀节流）→振动过大”的旁证，不套用 150 hp、60 hp、90% 等数值。"
+        note: "跨泵型弱旁证：美国 Lake George 上湖污水提升站原长轴泵选型过大，且排出阀需关小约 90% 才能运行，长轴布置振动过大；更换匹配新泵后解决；原文含 ITT/Flygt 销售工程师视角，原泵为长轴泵非 Amarex N，只作“泵选型/运行点偏离允许区域（关阀节流）→振动过大”的旁证，不套用 150 hp、60 hp、90% 等数值。 【审计边界：有条件套用】长轴泵→潜污泵，B/C 级跨泵型；原文只写振动未写噪声、未直接测排出压力；不套 150/60hp、90% 阀开度 【跨品牌分级：B】"
         quote: "Reviewing the pump arrangement, Marshall also learned that the discharge valves had to be closed approximately 90% so that the pumps could operate adequately."
   - id: c2
     cause: 叶轮侧面的灰尘/纤维；定子转动受阻。
@@ -123,14 +123,6 @@ causes:
         doc: ksb-amarex-n
         section: "8 表27 E"
         quote: "叶轮侧面的灰尘/纤维；定子转动受阻"
-      - type: case
-        case_id: "luoyang-drainage-qw-pump-faults"
-        title: "QW系列潜污泵的故障分析及处理"
-        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
-        year: "未标注（页面未显示原期刊名、年份）"
-        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
-        note: "跨品牌弱旁证（行业汇总）：洛阳市政排水泵站管理所 QW 系列潜污泵“过载故障”一节写“叶轮被轮胎、铁丝团等杂物缠绕，常伴有明显振动”，处置为清理缠绕杂物并检查拦污栅；原文为叶轮异物缠绕伴明显振动，未写噪声，也未写单次故障或型号，只作“叶轮缠绕/转动受阻→振动”的旁证，不套用数值。"
-        quote: "②叶轮被轮胎、铁丝团等杂物缠绕，常伴有明显振动。清理出缠绕杂物，检查并处理拦污栅。"
   - id: c3
     cause: 内部部件磨损。
     prior: low
@@ -147,7 +139,7 @@ causes:
         author: "袁保国"
         year: 2023
         venue: "期刊网（原刊未标注）"
-        note: "跨品牌案例：排水泵站潜污泵橡胶轴承磨损严重、叶片磨损；只作“内部部件磨损→运行噪音/振动”的旁证（原文为橡胶轴承，结构不同于 KSB 滚动轴承），不套用 KSB 型号。"
+        note: "跨品牌案例：排水泵站潜污泵橡胶轴承磨损严重、叶片磨损；只作“内部部件磨损→运行噪音/振动”的旁证（原文为橡胶轴承，结构不同于 KSB 滚动轴承），不套用 KSB 型号。 【审计边界：有条件套用】某中型排水泵站潜污泵，**橡胶轴承**磨损+叶片磨损不均（约 2mm）→噪音振动；与滚动轴承结构不同；不套 2mm/50mm 【跨品牌分级：A】"
         quote: "1)橡胶轴承磨损严重。2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。"
   - id: c4
     cause: 输送介质混有不允许的空气或气体。
@@ -175,7 +167,7 @@ causes:
         author: "KSB 官网（未署名作者）"
         year: 2025
         venue: "KSB 官网应用案例（官方案例报道）"
-        note: "跨型号/跨结构弱旁证：德国 Altenstadt 污水厂回流污泥泵站 4 台 KSB Sewatec D 干式离心泵，排出管直接压在泵上而非吊挂顶棚，振动最大值超过 18 mm/s（限值 5 mm/s）；改为顶棚承重钢架加柔性橡胶隔振后降至 1 mm/s 以下；非 Amarex N 潜污泵，只作“与具体设备/管路安装有关的振动”的旁证，不套用 18/5/<1 mm/s 等阈值。"
+        note: "跨型号/跨结构弱旁证：德国 Altenstadt 污水厂回流污泥泵站 4 台 KSB Sewatec D 干式离心泵，排出管直接压在泵上而非吊挂顶棚，振动最大值超过 18 mm/s（限值 5 mm/s）；改为顶棚承重钢架加柔性橡胶隔振后降至 1 mm/s 以下；非 Amarex N 潜污泵，只作“与具体设备/管路安装有关的振动”的旁证，不套用 18/5/<1 mm/s 等阈值。 【审计边界：有条件套用】KSB Sewatec D 干式离心泵→Amarex N / N S 32-160 潜污泵，同品牌跨型号跨结构；不套 18/5/1 mm/s 【跨品牌分级：B】"
         quote: "Thanks to KSB Guard it was possible to find the cause for the recurring vibrations: the discharge pipe had been directly mounted to the pumps instead of being suspended from the ceiling."
       - type: case
         case_id: "cross-irondequoit-wwtp-vibration-2006"
@@ -183,7 +175,7 @@ causes:
         author: "Allen P. Sehlhoff、Glen Curtis、Rick Henry、Rex Huttes、Garr Jones、Don Song"
         year: 2006
         venue: "WEFTEC 2006 会议论文（Water Environment Foundation）"
-        note: "跨品牌/跨结构弱旁证：美国 Cross-Irondequoit 泵站 4 台 800 hp 干坑长轴泵因泵基础不牢、电机支承布置不当，在超过 790 rpm 运行时振动加剧；改为整体结构底座、电机独立支承并采用复合传动轴后振动消除；原文未写泵品牌型号、非潜污泵，只作“与具体设备/基础安装有关的振动”的旁证，不套用 790 rpm、0.3 mils 等数值。"
+        note: "跨品牌/跨结构弱旁证：美国 Cross-Irondequoit 泵站 4 台 800 hp 干坑长轴泵因泵基础不牢、电机支承布置不当，在超过 790 rpm 运行时振动加剧；改为整体结构底座、电机独立支承并采用复合传动轴后振动消除；原文未写泵品牌型号、非潜污泵，只作“与具体设备/基础安装有关的振动”的旁证，不套用 790 rpm、0.3 mils 等数值。 【审计边界：有条件套用】800hp 干坑长轴/底吸卧式泵→潜水排污泵，跨结构；只借'泵基础/电机支承布置不当→振动'机理，不套 790rpm/0.3 mils；grundfos#c8 仅支撑'基座支架'分支，不支撑自动耦合/导轨分支 【跨品牌分级：B】"
         quote: "Inadequate pump bases and a poor motor support configuration exacerbated the vibration problems."
   - id: c6
     cause: 旋转方向错误。
@@ -215,7 +207,7 @@ causes:
         author: "Steve London"
         year: 2013
         venue: "Pumps & Systems 项目报道（泵行业媒体）"
-        note: "跨品牌弱旁证：美国 Thief River Falls 9 号提升泵站两台 75 hp 潜水污水泵中一台因轴承故障（bearing failure）产生强烈异常噪声（rhythmic clunking/deafening），临时更换耐磨环和叶轮只延缓问题，后更换新泵解决；原文未写旧泵品牌型号、轴承类型或噪声数值，只作“轴承损坏→异常振动噪声→更换”的旁证，不套用 75 hp、80 hp 或流量数值。"
+        note: "跨品牌弱旁证：美国 Thief River Falls 9 号提升泵站两台 75 hp 潜水污水泵中一台因轴承故障（bearing failure）产生强烈异常噪声（rhythmic clunking/deafening），临时更换耐磨环和叶轮只延缓问题，后更换新泵解决；原文未写旧泵品牌型号、轴承类型或噪声数值，只作“轴承损坏→异常振动噪声→更换”的旁证，不套用 75 hp、80 hp 或流量数值。 【审计边界：有条件套用】美国 75hp 潜污泵（无品牌型号）轴承故障→极响有节奏撞击声；原文未明确电机轴承还是泵轴承；不套 75hp/4000gpm 【跨品牌分级：A】"
         quote: "Once in operation, one of these less expensive pumps failed within the first two years because of a bearing failure."
       - type: case
         case_id: "williams-monaco-wwtp-bearing-wear-2012"
@@ -223,7 +215,7 @@ causes:
         author: "WaterWorld（文章未署名）"
         year: 2012
         venue: "WaterWorld 项目报道（水行业媒体）"
-        note: "跨品牌弱旁证：美国 Williams-Monaco 污水厂进水提升泵站 4 台 60 hp 潜水电机干坑安装泵，最突出问题是密封完整性受侵蚀→泄漏→轴承加速磨损，并伴随长期振动/抖动；更换新泵后振动测试确认振动消除；原文未写泵品牌型号、轴承类型或振动数值，只作“轴承磨损→振动”的旁证，不套用 60 hp、节电率等数值。"
+        note: "跨品牌弱旁证：美国 Williams-Monaco 污水厂进水提升泵站 4 台 60 hp 潜水电机干坑安装泵，最突出问题是密封完整性受侵蚀→泄漏→轴承加速磨损，并伴随长期振动/抖动；更换新泵后振动测试确认振动消除；原文未写泵品牌型号、轴承类型或振动数值，只作“轴承磨损→振动”的旁证，不套用 60 hp、节电率等数值。 【审计边界：有条件套用】美国 Williams-Monaco 污水厂进水提升泵（60hp 干坑潜水电机泵、无品牌型号）；原文未写轴承具体类型；不套 60hp 【跨品牌分级：B】"
         quote: "Foremost among maintenance concerns was the erosion of seal integrity of the pumps that allowed leaks resulting in accelerated bearing wear."
 safety:
   - clause: "3.2.5"

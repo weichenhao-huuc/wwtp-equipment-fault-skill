@@ -64,7 +64,7 @@ causes:
     author: "Vladimir P. Povarov、Dmitry B. Statsura、Dmitry Ye. Usachev"
     year: 2020
     venue: "Nuclear Energy and Technology 6(4): 253–260"
-    note: "跨品牌、跨结构（自然通风冷却塔）弱旁证：水化学指标偏差→冷却塔配水系统/填料碳酸盐沉积→冷却水温度超设计值；只作“水处理缺陷→结垢沉积→冷却性能下降”机理旁证，不写成排污不充分，不套数值。"
+    note: "跨品牌、跨结构（自然通风冷却塔）弱旁证：水化学指标偏差→冷却塔配水系统/填料碳酸盐沉积→冷却水温度超设计值；只作“水处理缺陷→结垢沉积→冷却性能下降”机理旁证，不写成排污不充分，不套数值。 【审计边界：有条件套用】自然通风冷却塔→机械通风 Marley NC，跨结构低置信；原文未测风机电流/风量，不写成机械通风塔风量不足实测；不套数值"
     quote: "the formation of carbonate deposits on the water distribution system of the cooling tower due to deviations in the indicators of the water chemistry conditions"
 safety:
 - clause: 3.2.4

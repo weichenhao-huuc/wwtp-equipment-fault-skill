@@ -129,7 +129,7 @@ causes:
     author: "Grundfos（官方案例，未署名）"
     year: 2024
     venue: "Grundfos 官方案例（厂商案例）"
-    note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→振动/轴承轴封损伤、频繁跳闸”的跨品牌旁证，不套用型号。"
+    note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→振动/轴承轴封损伤、频繁跳闸”的跨品牌旁证，不套用型号。 【审计边界：有条件套用】同工况市政污水泵站，堵塞机理通用；原泵非格兰富且无型号，不计型号级覆盖；同一案例复用 12 次跨 7 个品牌系列 【跨品牌分级：A】"
     quote: "Unfortunately, these pumps have been experiencing recurring clogging issues, leading to disruptive vibrations that inflicted damage upon components such as bearings and shaft seals."
 - id: c2
   cause: 转动方向错误。
@@ -141,15 +141,6 @@ causes:
     doc: grundfos-se-sl
     section: 9 故障排除 p28 第5组第2条（9-r24）
     quote: 转动方向错误。
-  - type: case
-    case_id: "taiyuan-fendong-check-valve-reverse-2025"
-    title: "太原城管：汾东污水处理厂 紧急抢修产水泵逆止阀 全力保障生产运行安全"
-    author: "太原市城市排水管理中心（今日头条“太原广播电视台法制”转引，未署名作者）"
-    year: 2025
-    venue: "今日头条“太原广播电视台法制”（转引太原市城市排水管理中心供稿）"
-    note: "太原汾东污水处理厂 MBR 膜池产水泵（未写品牌/型号，非潜水排污泵）：逆止阀故障伴电机倒转→运转声音异常、流量下降，更换逆止阀后恢复；只作“反转→异常声响”的跨品牌、跨结构弱旁证，原文反转由止回阀故障引起而非相序错误；不套用数值，不计型号级覆盖。"
-    quote: "当日，工作人员在常规巡查时敏锐地察觉到产水泵流量明显下降，运转声音也与往日不同。维修车间立即展开全面排查，凭借丰富的经验，最终确定是逆止阀突发故障，并且伴有电机倒转。"
-
 - id: c3
   cause: 泵在规定扬程以外运行。
   prior: medium
@@ -166,7 +157,7 @@ causes:
     author: "WaterWorld（原页面未标作者，引述 Town supervisor Dan Merino 与 ITT 分销商销售工程师 Brian Marshall）"
     year: 2008
     venue: "WaterWorld（行业媒体公开案例，含厂商线索）"
-    note: "美国 Lake George 上湖污水提升站原长轴泵（未写品牌/型号，150/60 hp，非潜污泵）：原泵选型过大、排出阀需关约 90% 节流才能运行，长轴布置振动剧烈；只作“偏离设计工况/节流运行→剧烈振动”的跨品牌、跨结构弱旁证，原文未测扬程/流量，不套用数值，不计型号级覆盖。"
+    note: "美国 Lake George 上湖污水提升站原长轴泵（未写品牌/型号，150/60 hp，非潜污泵）：原泵选型过大、排出阀需关约 90% 节流才能运行，长轴布置振动剧烈；只作“偏离设计工况/节流运行→剧烈振动”的跨品牌、跨结构弱旁证，原文未测扬程/流量，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】长轴泵→潜污泵，B/C 级跨泵型；原文只写振动未写噪声、未直接测排出压力；不套 150/60hp、90% 阀开度 【跨品牌分级：B】"
     quote: "By examining the upper pump station with Merino, it was evident the existing pump units were oversized. The long shaft arrangement had excessive vibration which would shake the parking lot and surrounding homes,"
   - type: case
     case_id: "englewood-mclellan-pump-noise-2021"
@@ -174,7 +165,7 @@ causes:
     author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
     year: 2021
     venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
-    note: "美国 Englewood McLellan 泵站 4 号立式涡轮泵（供水泵，非潜污泵）：长期运行在泵曲线最优区右侧→发热、振动和汽蚀，叶轮损伤；只作“偏离高效区运行→振动/噪声”的跨品牌、跨结构弱旁证，原文未测扬程，不套用数值，不计型号级覆盖。"
+    note: "美国 Englewood McLellan 泵站 4 号立式涡轮泵（供水泵，非潜污泵）：长期运行在泵曲线最优区右侧→发热、振动和汽蚀，叶轮损伤；只作“偏离高效区运行→振动/噪声”的跨品牌、跨结构弱旁证，原文未测扬程，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】供水立式涡轮泵→潜污泵，C级跨泵型跨介质；不套流量/扬程数值 【跨品牌分级：C】"
     quote: "Pump 4 was clearly running far to the right of its optimal range on its pump curve. Rather than moving water efficiently, it was generating heat, which induced progressive vibration and cavitation."
 
 - id: c4
@@ -193,7 +184,7 @@ causes:
     author: "Xylem 官网（未署名作者，引述 Hardenberg 市镇下水道管理员 Herman Weekamp）"
     year: 2020
     venue: "Xylem 官网应用案例（厂商客户案例）"
-    note: "荷兰 Hardenberg de Aak 干式污水泵站旧泵（未写品牌/型号；换用 Flygt 13.5 kW N 液压新泵）：旧泵电机故障并长期运行显著磨损→振动、共振、居民投诉，调整控制器未解决，更换新泵后投诉消失；只作“泵本体电机故障/磨损→振动”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。"
+    note: "荷兰 Hardenberg de Aak 干式污水泵站旧泵（未写品牌/型号；换用 Flygt 13.5 kW N 液压新泵）：旧泵电机故障并长期运行显著磨损→振动、共振、居民投诉，调整控制器未解决，更换新泵后投诉消失；只作“泵本体电机故障/磨损→振动”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】荷兰干式污水泵站旧泵→叠螺机/格兰富潜污泵，跨设备；不套 13.5kW 【跨品牌分级：B（潜水排污泵）/ C（叠螺式污泥脱水机）】"
     quote: "People living near a wastewater pumping station in Hardenberg, the Netherlands, were complaining about the vibrations coming from the station, caused by an aging pump."
 
 - id: c5
@@ -222,7 +213,7 @@ causes:
     author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
     year: 2021
     venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
-    note: "美国 Englewood McLellan 泵站 4 号立式涡轮泵（供水泵，非潜污泵）：偏离曲线高效区运行→发热、振动与汽蚀，叶轮因汽蚀损伤；原文写振动与汽蚀，未写噪声；只作“汽蚀→振动/噪声”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。"
+    note: "美国 Englewood McLellan 泵站 4 号立式涡轮泵（供水泵，非潜污泵）：偏离曲线高效区运行→发热、振动与汽蚀，叶轮因汽蚀损伤；原文写振动与汽蚀，未写噪声；只作“汽蚀→振动/噪声”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】供水立式涡轮泵→潜污泵，C级跨泵型跨介质；不套流量/扬程数值 【跨品牌分级：C】"
     quote: "Pump 4 was clearly running far to the right of its optimal range on its pump curve. Rather than moving water efficiently, it was generating heat, which induced progressive vibration and cavitation."
 
 - id: c7
@@ -241,7 +232,7 @@ causes:
     author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
     year: 2021
     venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
-    note: "美国 Englewood McLellan 泵站 4 号立式涡轮泵（供水泵，非潜污泵）：轴单侧磨损、叶轮汽蚀/杂物损伤，原文推断叶轮损伤导致不平衡与振动，未做现场动平衡测试；只作“叶轮损伤/不平衡→振动”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。"
+    note: "美国 Englewood McLellan 泵站 4 号立式涡轮泵（供水泵，非潜污泵）：轴单侧磨损、叶轮汽蚀/杂物损伤，原文推断叶轮损伤导致不平衡与振动，未做现场动平衡测试；只作“叶轮损伤/不平衡→振动”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】供水立式涡轮泵→潜污泵，C级跨泵型跨介质；不套流量/扬程数值 【跨品牌分级：C】"
     quote: "The shaft was clearly worn on one side. The imbalance had caused the shaft to pull in one direction, wearing through the bolts that secured the pump seal. The pump impeller was damaged due to cavitation, and debris entering the pump (Figure xx). The damage to the impeller was a likely cause of the pump imbalance and resulting vibration."
 
 - id: c8
@@ -260,7 +251,7 @@ causes:
     author: "肖水凤（南昌水业集团有限责任公司官网基层动态）"
     year: 2025
     venue: "南昌水业集团有限责任公司官网（水务企业新闻）"
-    note: "江西泰和污水处理厂二期 3 台自耦安装提升泵（未写品牌/型号）：安装不规范→自耦装置底座完全松动→晃动剧烈、噪声大、水量减少；只作“自动耦合装置安装/固定不良→振动噪声”的跨品牌弱旁证，原文仅涉及自耦底座，不涉及基座支架/环形支架/导轨；不套用数值，不计型号级覆盖。"
+    note: "江西泰和污水处理厂二期 3 台自耦安装提升泵（未写品牌/型号）：安装不规范→自耦装置底座完全松动→晃动剧烈、噪声大、水量减少；只作“自动耦合装置安装/固定不良→振动噪声”的跨品牌弱旁证，原文仅涉及自耦底座，不涉及基座支架/环形支架/导轨；不套用数值，不计型号级覆盖。 【审计边界：有条件套用】泰和污水厂二期 3 台自耦潜污泵（无品牌型号）→格兰富/叠螺机；原文仅涉及自耦底座，不含基座支架/环形支架/导轨；不套十几个小时工期 【跨品牌分级：A（潜水排污泵）/ C（叠螺式污泥脱水机）】"
     quote: "新年伊始，泰和污水处理厂便遭遇严峻挑战。二期提升泵因安装不规范，3台自耦装置底座完全松动，运行时晃动剧烈、噪声大且水量减少。"
   - type: case
     case_id: "cross-irondequoit-wwtp-vibration-2006"
@@ -268,7 +259,7 @@ causes:
     author: "Allen P. Sehlhoff、Glen Curtis、Rick Henry、Rex Huttes、Garr Jones、Don Song"
     year: 2006
     venue: "WEFTEC 2006 会议论文（Water Environment Foundation）"
-    note: "美国 Cross-Irondequoit 泵站 4 台 800 hp 干坑底吸卧式泵（未写品牌/型号，非潜污泵）：泵基础与电机支承布置不当→振动，改造为整体结构底座、电机独立支承并采用复合传动轴后振动消除；只作“基础/支承安装不当→振动”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。"
+    note: "美国 Cross-Irondequoit 泵站 4 台 800 hp 干坑底吸卧式泵（未写品牌/型号，非潜污泵）：泵基础与电机支承布置不当→振动，改造为整体结构底座、电机独立支承并采用复合传动轴后振动消除；只作“基础/支承安装不当→振动”的跨品牌、跨结构弱旁证，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】800hp 干坑长轴/底吸卧式泵→潜水排污泵，跨结构；只借'泵基础/电机支承布置不当→振动'机理，不套 790rpm/0.3 mils；grundfos#c8 仅支撑'基座支架'分支，不支撑自动耦合/导轨分支 【跨品牌分级：B】"
     quote: "Inadequate pump bases and a poor motor support configuration exacerbated the vibration problems."
 
 safety:

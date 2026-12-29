@@ -205,7 +205,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：干转后定子侵蚀、密封线受损，最终完全不能吸料建压/不能使用；原文未写“抱死/盘不动”，只按 P6“泵不输送”作低—中置信跨规格弱旁证。
+    note: "同上 BN 10-6L 案例：干转后定子侵蚀、密封线受损，最终完全不能吸料建压/不能使用；原文未写“抱死/盘不动”，只按 P6“泵不输送”作低—中置信跨规格弱旁证。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Pada akhirnya pompa tidak bisa digunakan lagi karena sudah tidak bisa menghisap dan memberikan tekanan lagi.
 - id: c4
   cause: 泵内有异物
@@ -223,7 +223,7 @@ causes:
     author: 许书文，石大民（沈阳北部污水处理厂）
     year: 2008
     venue: 排水委员会第四届第二次年会论文（2008-05-01）；中国水网论文页收录
-    note: 沈阳北部污水处理厂污泥浓缩泵房 PCM 螺杆泵（非 SEEPEX，无型号）：污泥中大量杂物造成泵堵塞、塑料定子磨损不能使用，后国产转子/定子运行两年多；原文未写“抱死/盘不动”，按 P6“泵不输送/堵塞不能使用”作低—中置信跨品牌弱旁证，不套国产化经验/寿命。
+    note: "沈阳北部污水处理厂污泥浓缩泵房 PCM 螺杆泵（非 SEEPEX，无型号）：污泥中大量杂物造成泵堵塞、塑料定子磨损不能使用，后国产转子/定子运行两年多；原文未写“抱死/盘不动”，按 P6“泵不输送/堵塞不能使用”作低—中置信跨品牌弱旁证，不套国产化经验/寿命。 【审计边界：有条件套用】沈阳北部污水厂 PCM 螺杆泵（无型号）→SEEPEX BN，A 级同功能跨品牌；不套'正常使用二年多'为 BN 寿命"
     quote: 由于污泥中含有大量杂物，造成污泥螺杆泵堵塞，致使泵的定子（塑料材质）磨损，不能使用。
   - type: case
     case_id: scotts-valley-wwtp-screw-pump-ragging-2025
@@ -231,7 +231,7 @@ causes:
     author: Jane Cooper
     year: 2025
     venue: Franklin Miller, Inc. 官网 · Latest News / Case Study（厂商客户案例，带推广性质）
-    note: 美国 Scotts Valley 污水厂浮渣螺杆泵（未写品牌/型号，原文只称 screw pump，未确认单螺杆/PCP）：抹布/湿巾进入泵内缠绕至不能转动，拆泵用大扳手手动转动清除；只作 8-r14 异物→P6 卡死跨泵型低—中置信弱旁证，不把加装破碎机写成 BN 处置步骤。
+    note: "美国 Scotts Valley 污水厂浮渣螺杆泵（未写品牌/型号，原文只称 screw pump，未确认单螺杆/PCP）：抹布/湿巾进入泵内缠绕至不能转动，拆泵用大扳手手动转动清除；只作 8-r14 异物→P6 卡死跨泵型低—中置信弱旁证，不把加装破碎机写成 BN 处置步骤。 【审计边界：有条件套用】固废破碎设备厂商推广案例，浮渣螺杆泵未写品牌型号、未确认单螺杆/PCP；不计型号级覆盖 【跨品牌分级：A】"
     quote: When the pumps ragged up and couldn’t turn, taking them apart was a constant issue.
 - id: c5
   cause: 定子/转子磨损
@@ -309,7 +309,7 @@ causes:
     author: Downriver Utility Wastewater Authority（DUWA）
     year: 2025
     venue: DUWA 官网公开董事会会议纪要 PDF（并引 2023-08、2024-05 纪要背景）
-    note: 同上 DUWA 案例：聚氨酯定子膨胀后仅约 75% 能力，最后连水都不转；只作 8-r23 定子溶胀→P6 泵不输送/不能运转同品牌跨系列弱旁证，原文未写抱死/盘不动，不套数值。
+    note: "同上 DUWA 案例：聚氨酯定子膨胀后仅约 75% 能力，最后连水都不转；只作 8-r23 定子溶胀→P6 泵不输送/不能运转同品牌跨系列弱旁证，原文未写抱死/盘不动，不套数值。 【审计边界：有条件套用】同品牌 SEEPEX 但系列/型号未写（非 BN），且'疑膨胀'尚未闭环；只作定子溶胀→高电流/能力下降/不转的同品牌跨系列弱旁证，不套 75%/聚氨酯材质"
     quote: These could operate about 75% of where they needed to. Veolia believes that they expanded and noted that they don’t run now even with water in them.
 safety:
 - clause: 3.2.5

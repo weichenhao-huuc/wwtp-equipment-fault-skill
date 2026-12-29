@@ -54,6 +54,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r5"
         quote: "电气线路短路"
+      - type: case
+        case_id: "qingxi-top-cover-drainage-fuse-2002"
+        title: "轴流式水轮机顶盖排水控制回路的改造"
+        author: "陈晓强、骆伟明、甄华铎"
+        year: 2002
+        venue: "广东电力，2002，15(2)：63–64"
+        note: "青溪水电厂顶盖排水泵控制回路（跨行业、跨设备，不是转鼓格栅；原文未写泵/电机品牌型号）：1995–1996 年控制电源保险熔断 9 次，查因包括继电器桥式整流二极管击穿短路、220V 控制电源经接线柱/水银接点接地短路；以 PLC 替换常规控制回路后故障降为零。只作“电气线路（控制回路）短路→保险熔断”的跨行业弱旁证；熔断的是控制电源保险非主回路保险，原文未逐字写设备不能起动；不挂 r1（故障点由短路导致，非单纯保险丝熔断）、r6/r7，不把继电器接点粘住当接触器；不套数值、不计型号级覆盖。 【跨品牌分级：B】"
+        quote: "220V控制电源易通过接线柱、水银接点接地短路"
   - id: c2
     cause: 电机短路
     prior: medium
@@ -64,6 +72,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r6"
         quote: "电机短路"
+      - type: case
+        case_id: "xylem-swan-river-3171-2015"
+        title: "Flygt Horizontal Dry Pit Submersible N-impeller Pumps in Swan River, MB"
+        author: "Xylem（官方案例研究，未署名）"
+        year: 2015
+        venue: "Xylem 官网案例研究（厂商宣传案例，加拿大 Swan River 项目）"
+        note: "加拿大曼尼托巴省 Swan River 镇 Ross Street 主提升泵站（跨行业、跨泵型，不是格栅；旧泵品牌型号未写）：2012 年夏季暴雨后干侧一台旧泵电机受潮短路，因旧泵备件停产，镇方改用三台 Flygt NZ-3171 卧式干式安装潜污泵替换旧泵。只作“受潮→电机短路/绝缘损坏→更换”的跨泵型弱旁证；厂商案例页，故障泵非 NZ-3171，原文未写绕组/绝缘实测数值；不挂 r5（线路短路）或 r7（过载），不套数值、不计型号级覆盖；不据此新增原因。"
+        quote: "The town soon discovered that a motor on the dry side of Ross Street Station had shorted out due to excessive moisture."
   - id: c3
     cause: 电机过载
     prior: medium
@@ -74,6 +90,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r7"
         quote: "电机过载"
+      - type: case
+        case_id: "meishan-sc303-screw-press-2016"
+        title: "叠螺污泥脱水机运行经验总结"
+        author: "彭庆"
+        year: 2016
+        venue: "《给水排水》2016 年（第三方学术检索页标注 2016-01-01；原刊卷期页未核对）；全文转载于江苏华铖宝亿机械有限公司网站“技术支持”页（2021-12-02）"
+        note: "眉山市第一污水处理厂二期 SC-303 叠螺机（跨设备，不是转鼓格栅；不同设备/品牌）：一台主电机因停机程序不合理致再次启动阻力大、电流不断升高，热继电器/变频器参数不合理未保护而“过载烧毁”；调整停机程序（停进泥泵后主机继续运行20s）、重设热继电器1.0A→0.7A、变频器启动6A→3A/运行3A→2.1A 后长期正常。只作“电机过载→烧毁/保护”的跨设备弱旁证；原文明确是过载不是线路短路或电机短路，不挂 r5/r6；同文另一台电机因接触器主触头接触不好缺相烧毁，只作边界不挂 r3；不套用 SC-303 参数/数值、不计型号级覆盖。 【跨品牌分级：A】"
+        quote: "其中一台电机因过载烧毁，另一台因缺项烧毁。"
 safety:
   - clause: "3.1.9"
     quote: "检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。"

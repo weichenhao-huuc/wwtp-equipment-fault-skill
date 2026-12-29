@@ -86,7 +86,7 @@ causes:
     author: "Amri Zein、Mahendra Kuntoaji"
     year: 2019
     venue: "Proceedings 41st New Zealand Geothermal Workshop, Auckland"
-    note: "跨品牌、跨结构（地热电站机械通风冷却塔）弱旁证：山区乱风把冷却塔排出的热羽流压回塔内形成回流，使进塔湿球温度升高、冷却性能下降；加高风筒后逼近温度下降；只作“排风回流→进塔湿球温度超过设计值→出水温度偏高”机理旁证，原文1号塔品牌型号未写，不认定Marley NC，不套数值。"
+    note: "跨品牌、跨结构（地热电站机械通风冷却塔）弱旁证：山区乱风把冷却塔排出的热羽流压回塔内形成回流，使进塔湿球温度升高、冷却性能下降；加高风筒后逼近温度下降；只作“排风回流→进塔湿球温度超过设计值→出水温度偏高”机理旁证，原文1号塔品牌型号未写，不认定Marley NC，不套数值。 【审计边界：有条件套用】印尼地热电站机械通风冷却塔→Marley NC，跨品牌跨结构；不套数值"
     quote: "it may be drawn back into the CT which increases the entering wet bulb temperature"
 - id: c2
   cause: 设计的湿球温度过低。
@@ -134,7 +134,7 @@ causes:
     author: "Vladimir P. Povarov、Dmitry B. Statsura、Dmitry Ye. Usachev"
     year: 2020
     venue: "Nuclear Energy and Technology 6(4): 253–260"
-    note: "跨品牌、跨结构（自然通风冷却塔）低置信弱旁证：填料沉积增大气动阻力、损害空气通透性，冷却水温度超设计值；只作“填料沉积/堵塞→通风受阻→冷却水温度偏高”机理旁证；原文为自然通风塔，未测风机电流/风量，不写成机械通风塔风量不足实测。"
+    note: "跨品牌、跨结构（自然通风冷却塔）低置信弱旁证：填料沉积增大气动阻力、损害空气通透性，冷却水温度超设计值；只作“填料沉积/堵塞→通风受阻→冷却水温度偏高”机理旁证；原文为自然通风塔，未测风机电流/风量，不写成机械通风塔风量不足实测。 【审计边界：有条件套用】自然通风冷却塔→机械通风 Marley NC，跨结构低置信；原文未测风机电流/风量，不写成机械通风塔风量不足实测；不套数值"
     quote: "The deposits on the cooling tower filler negatively affect its aerodynamic resistance, impairing its air permeability."
 safety:
 - clause: 3.2.4

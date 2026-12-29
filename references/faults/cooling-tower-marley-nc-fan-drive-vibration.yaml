@@ -97,7 +97,7 @@ causes:
     author: "Yong-Chul Park、Yang-Gon Kim、Yong-Sub Lee、Hawn-Seong Jung、In-Cheol Lim"
     year: 2007
     venue: "Transactions of the Korean Nuclear Society Spring Meeting, Jeju, Korea"
-    note: "跨品牌、无型号、跨行业弱旁证：HANARO 研究堆二次冷却塔风机减速器固定螺栓紧固力不足、减速器歪斜约5°，振动高跳闸；更换高强螺栓后振动低于限值；只作“减速器固定螺栓紧固不足→振动”机理旁证，不套角度/振动值。"
+    note: "跨品牌、无型号、跨行业弱旁证：HANARO 研究堆二次冷却塔风机减速器固定螺栓紧固力不足、减速器歪斜约5°，振动高跳闸；更换高强螺栓后振动低于限值；只作“减速器固定螺栓紧固不足→振动”机理旁证，不套角度/振动值。 【审计边界：有条件套用】研究堆二次冷却塔→Marley NC，跨品牌跨行业；只借'减速器固定螺栓紧固不足/联轴器不对中→振动'机理，不套 5° 与振动值"
     quote: "When we checked the installation status of each gear reducer, we found that each gear reducer was distorted by an angle of about five degree in the same direction as the fan rotation"
   - type: case
     case_id: "jingong-nitrogen-test-2018"
@@ -105,7 +105,7 @@ causes:
     author: "山东锦工有限公司"
     year: 2018
     venue: "山东锦工有限公司网站"
-    note: "跨行业、跨型号（型号未确认）弱旁证：罗茨风机试车时电机地脚螺栓两处虚脚（垫铁间隙）、共用钢底座变形、电机轴承及对中超标，调整/更换后振动下降；只作“地脚螺栓虚脚/松动→机组振动偏高”机理旁证，不套振动值。"
+    note: "跨行业、跨型号（型号未确认）弱旁证：罗茨风机试车时电机地脚螺栓两处虚脚（垫铁间隙）、共用钢底座变形、电机轴承及对中超标，调整/更换后振动下降；只作“地脚螺栓虚脚/松动→机组振动偏高”机理旁证，不套振动值。 【审计边界：有条件套用】锦工改型罗茨（型号未确认、非污水厂）跨品牌跨系列；多因并存未隔离单因贡献；不套 0.10/0.15mm、12.4mm/s 【跨品牌分级：B】"
     quote: "电机地脚螺栓有两处虚脚"
 - id: c2
   cause: 传动轴失衡或者轴联器磨损
@@ -123,7 +123,7 @@ causes:
     author: "ALLIED Reliability"
     year: 2018
     venue: "ALLIED Reliability 公开案例 PDF"
-    note: "同品牌 Marley、跨型号 27T（非 NC）、现场匿名弱旁证：传动轴与轮毂是工厂平衡匹配组件，轮毂匹配标记错装导致 1X 电机转频振动偏高，重新匹配并对中后峰值大幅下降/消失；原文联轴器与轴无损伤，不写成磨损，不套数值/转速。"
+    note: "同品牌 Marley、跨型号 27T（非 NC）、现场匿名弱旁证：传动轴与轮毂是工厂平衡匹配组件，轮毂匹配标记错装导致 1X 电机转频振动偏高，重新匹配并对中后峰值大幅下降/消失；原文联轴器与轴无损伤，不写成磨损，不套数值/转速。 【审计边界：有条件套用】只借'轮毂匹配标记错装/对中不良→1X振动'与'重新对中、核对匹配标记'的处置；不支撑'轴联器磨损'这一原因表述，不套 192in/227CPM/60HP 等参数"
     quote: "the hubs were improperly matched"
   - type: case
     case_id: "hanaro-cooling-fan-vibration-2007"
@@ -131,7 +131,7 @@ causes:
     author: "Yong-Chul Park、Yang-Gon Kim、Yong-Sub Lee、Hawn-Seong Jung、In-Cheol Lim"
     year: 2007
     venue: "Transactions of the Korean Nuclear Society Spring Meeting, Jeju, Korea"
-    note: "跨品牌、无型号弱旁证：冷却塔风机轴联器不对中、橡胶缓冲套损坏、连接螺栓孔磨损，复紧减速器并重新找正后振动下降；只作“联轴器不对中/缓冲件损坏→振动”机理旁证，不套振动值或不对中角度。"
+    note: "跨品牌、无型号弱旁证：冷却塔风机轴联器不对中、橡胶缓冲套损坏、连接螺栓孔磨损，复紧减速器并重新找正后振动下降；只作“联轴器不对中/缓冲件损坏→振动”机理旁证，不套振动值或不对中角度。 【审计边界：有条件套用】研究堆二次冷却塔→Marley NC，跨品牌跨行业；只借'减速器固定螺栓紧固不足/联轴器不对中→振动'机理，不套 5° 与振动值"
     quote: "Each shaft coupling was misaligned and the rubber bushings for the shaft coupling were damaged."
 - id: c3
   cause: 风扇
@@ -149,7 +149,7 @@ causes:
     author: "岳海文"
     year: 2014
     venue: "《风机技术》2014年第56卷第5期"
-    note: "扩展既有跨品牌、跨结构弱旁证（该案例旧备注只写挂31-r9）：冷却塔风机叶片腐蚀断裂、弯曲变形并碰擦风筒，原文“轮毂的平衡受到严重破坏，减速器振动急剧增大，底座振动加大”；只作“叶片损坏/轮毂失衡→振动”机理旁证，不写成电机失衡或叶片夹紧螺栓松动，不套数值。"
+    note: "扩展既有跨品牌、跨结构弱旁证（该案例旧备注只写挂31-r9）：冷却塔风机叶片腐蚀断裂、弯曲变形并碰擦风筒，原文“轮毂的平衡受到严重破坏，减速器振动急剧增大，底座振动加大”；只作“叶片损坏/轮毂失衡→振动”机理旁证，不写成电机失衡或叶片夹紧螺栓松动，不套数值。 【审计边界：有条件套用】跨品牌跨结构（钢铁制氧厂逆流机力抽风冷却塔→Marley NC），只借'叶片腐蚀断裂/失衡→减速器与底座振动'与'叶片碰擦风筒'机理；不套 2mm、8°/15°/12°、111/165 r/min 等数值"
     quote: "轮毂的平衡受到严重破坏，减速器振动急剧增大，底座振动加大"
 - id: c4
   cause: 减速器轴承磨损
@@ -167,7 +167,7 @@ causes:
     author: Peter Eitnier（Wilcoxon Sensing Technologies）；Ron Peterson（Aux Sable）
     year: 2022
     venue: Wilcoxon Sensing Technologies 应用案例 PDF（2022年7月）
-    note: 跨品牌、无型号弱旁证：Aux Sable 冷却塔减速箱输出轴底部轴承外滚道近 60% 侵蚀、21 个锥滚子和内滚道严重腐蚀，计划停机更换减速箱并只更换轴承/密封；只作减速器轴承磨损的振动监测旁证，不套用 0.20 ips、60%、美元金额等数值，不计型号级覆盖。
+    note: "跨品牌、无型号弱旁证：Aux Sable 冷却塔减速箱输出轴底部轴承外滚道近 60% 侵蚀、21 个锥滚子和内滚道严重腐蚀，计划停机更换减速箱并只更换轴承/密封；只作减速器轴承磨损的振动监测旁证，不套用 0.20 ips、60%、美元金额等数值，不计型号级覆盖。 【审计边界：有条件套用】跨品牌无型号（天然气处理厂冷却塔），借'减速器输出轴轴承侵蚀→振动'、'电机轴承内圈缺陷→可听噪声'、'转子/定子碰擦与机座配合不当→气隙不均'机理；不套 0.20/0.07/0.19 ips、1790/893 rpm 与金额"
     quote: the bottom output shaft bearing was badly degraded
 - id: c5
   cause: 马达失衡

@@ -80,6 +80,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r8"
         quote: "主电压超出技术参数5%"
+      - type: case
+        case_id: "dresden-nuclear-valve-motor-overvoltage-1976"
+        title: "Supplemental Report to Abnormal Occurrence Report Number 50-249/75-42: LPCI Valve 3-1501-5D Motor Trip"
+        author: "B. B. Stephenson（Dresden Nuclear Power Station 站长）"
+        year: 1976
+        venue: "美国核管理委员会（U.S. NRC）公开文件 ML17252A195（报告编号 50-249/1975-42A）"
+        note: "美国 Dresden 核电站 2/3 号机组 LPCI 阀门电机（跨行业、跨设备，不是转鼓格栅；原文 440V、2.95A、1 hp Reliance 电机）：阀门测试打不开、热过载跳闸；查为电机铭牌 440VAC 而电站实际 480VAC（高约 9.1%），按 440V 电流选的过载加热器偏小，480V 下实际电流显著偏高，纠正为更换大容量过载加热器并按 480V 电流校验。只作“供电电压超出电机铭牌/技术参数→电流增大、热过载跳闸”的跨行业弱旁证；原文采取加大热过载加热器而非降低电压，未写电机烧毁或绕组短路，不挂 r6/r7；不套用 440/480V 或任何 5% 数值给如克，不计型号级覆盖。"
+        quote: "The overload heaters for these motors were sized according to the nameplate current value, which assumed a 440 VAC application; however, since the station operates these motors at 480 VAC, a significantly higher current should be expected, necessitating a corresponding increase in the capacity of the overload heaters."
   - id: c2
     cause: 环境温度过高
     prior: medium
@@ -96,7 +104,7 @@ causes:
         author: "未署名（漯河投资控股集团有限公司官网）"
         year: 2025
         venue: "漯河投资控股集团有限公司官网"
-        note: "漯河沙南污水处理厂曝气设备电机（跨设备，不是格栅；原文未写厂家/型号/功率）：持续高温导致电机过热故障，维修人员 40℃ 下 3 小时完成拆装更换后恢复供氧。只作“环境温度过高→电机过热故障→更换恢复”的跨设备弱旁证，不套用 40℃、3 小时等事件数值，不计型号级覆盖。"
+        note: "漯河沙南污水处理厂曝气设备电机（跨设备，不是格栅；原文未写厂家/型号/功率）：持续高温导致电机过热故障，维修人员 40℃ 下 3 小时完成拆装更换后恢复供氧。只作“环境温度过高→电机过热故障→更换恢复”的跨设备弱旁证，不套用 40℃、3 小时等事件数值，不计型号级覆盖。 【审计边界：有条件套用】曝气设备电机→转鼓格栅电机，跨设备极弱旁证；40℃ 为抢修时气温非设备允许环境温度，fix'降低环境温度'不可操作 【跨品牌分级：C】"
         quote: "持续高温导致曝气设备电机过热故障，影响生物池供氧和污水处理效率。沙南污水处理厂设备维修人员迅速赶赴现场，在 40℃高温下坚守 3 小时，徒手完成故障设备的拆装更换，高效恢复了曝气系统正常供氧，稳定了处理效能。"
   - id: c3
     cause: 电机风叶坏
@@ -108,6 +116,14 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r10"
         quote: "电机风叶坏"
+      - type: case
+        case_id: "guangming-dairy-motor-fan-2011"
+        title: "电机烧坏改善对策"
+        author: "未署名（页面题注：光明乳业股份有限公司）"
+        year: 2011
+        venue: "大连冶金轴承股份有限公司官网·轴承知识（2016-09-22 页面）"
+        note: "光明乳业一工厂冷却泵电机（20 吨/h、50 米扬程，跨行业、跨设备，不是转鼓格栅；原文未写电机品牌型号）：运行中频繁跳闸、外壳很烫、焦糊味；检查发现电机风叶老化碎掉，电机无法散热，冷却泵电机局部短路烧坏；核实 3 台外形尺寸相同电机后更换配套电机并重换线圈，测试后恢复。只作“电机风叶损坏→散热差→过热烧坏”的跨行业弱旁证；原文“局部短路”是风叶损坏/过热的结果，不挂 r6/r7；不套用 20 吨/h、50 米扬程等数值，不计型号级覆盖。"
+        quote: "本次烧坏主要原因是电机风叶老化碎，电机无法散热，造成电机烧坏。"
   - id: c4
     cause: 物料堵塞螺旋体
     prior: high
@@ -118,14 +134,6 @@ causes:
         doc: ruke-drum-screen
         section: "5-1-r11"
         quote: "物料堵塞螺旋体"
-      - type: case
-        case_id: "wuhan-yingwuhu-screen-overload-2018"
-        title: "鹦鹉湖排水站成功应对处置格栅机故障"
-        author: "未署名（武汉市水务局官网，市泵站处供稿）"
-        year: 2018
-        venue: "武汉市水务局官网·工作动态"
-        note: "武汉鹦鹉湖排水站 2 号格栅机（跨结构：链条式格栅，无螺旋体；原文未写品牌/型号）：前池杂物卡阻过载→保护销切断→格栅机无法正常运行；下池检查为小金属轴承卡入底部链条导轨保护罩致 9 节链条脱轨，清除杂物、链条归位连接后恢复。只作“杂物卡阻→过载→保护动作停机”的跨结构弱旁证；保护销是机械过载保护，不等同于如克电气热继电器/保险丝动作，不能当作螺旋体堵塞的型号级证据，不套用链条节数/保护销规格等数值、不计型号级覆盖。"
-        quote: "5 月下旬，该站在抽排运行过程中，突然发生 2 号格栅机因前池杂物卡阻过载，出现保护销切断导致格栅机无法正常运行的故障。"
   - id: c5
     cause: 减速箱出现故障
     prior: medium
@@ -142,7 +150,7 @@ causes:
         author: "未署名（League City 公共工程周报，Galveston Island News 发布）"
         year: 2025
         venue: "Galveston Island News（地方媒体市政公共工程周报）"
-        note: "美国 League City Southwest Water Reclamation Facility 细齿机械阶梯格栅（跨机型，不是如克转鼓式格栅；原文未写厂家/型号）：格栅减速箱损坏（damaged gearbox）并更换，维修后确保除渣、保护下游和维持出水。只作“格栅减速箱损坏→更换→恢复”的跨机型弱旁证；原文无内部拆检部位、无电机过载记录、无停运/出水数值，不能当作如克 r12 型号级证据，不套用其格栅型式/处理量等数值、不计型号级覆盖。"
+        note: "美国 League City Southwest Water Reclamation Facility 细齿机械阶梯格栅（跨机型，不是如克转鼓式格栅；原文未写厂家/型号）：格栅减速箱损坏（damaged gearbox）并更换，维修后确保除渣、保护下游和维持出水。只作“格栅减速箱损坏→更换→恢复”的跨机型弱旁证；原文无内部拆检部位、无电机过载记录、无停运/出水数值，不能当作如克 r12 型号级证据，不套用其格栅型式/处理量等数值、不计型号级覆盖。 【审计边界：有条件套用】细齿机械阶梯格栅→如克转鼓格栅，跨机型；原文只有减速箱损坏并更换，信息量极低；不套数值 【跨品牌分级：B】"
         quote: "The replacement of the damaged gearbox on the fine-tooth mechanical step screen at League City’s Southwest Water Reclamation Facility was a critical maintenance action."
       - type: case
         case_id: "gumi-dogae-drum-screen-gear-wear-2026"
@@ -150,7 +158,7 @@ causes:
         author: "백두산（白斗山）记者"
         year: 2026
         venue: "다경뉴스（Dakyeong News）"
-        note: "韩国九美城市公社 도개하수처리장 污水处理用 drum screen（跨品牌同结构，不是如克；原文未写品牌/型号）：长期运行中转鼓堵塞、进水夹杂物负荷→驱动部偏心与齿轮磨损，零部件更换/维修费用反复发生；后开发清洗喷嘴与自动齿轮间隙调节装置并试运行。只作“减速机齿轮磨损→减速箱故障”的跨品牌同结构弱旁证；原文无电机过载记录，未说明磨损齿轮是否全部位于减速机内部，不套用其专利结构/数值、不计型号级覆盖。"
+        note: "韩国九美城市公社 도개하수처리장 污水处理用 drum screen（跨品牌同结构，不是如克；原文未写品牌/型号）：长期运行中转鼓堵塞、进水夹杂物负荷→驱动部偏心与齿轮磨损，零部件更换/维修费用反复发生；后开发清洗喷嘴与自动齿轮间隙调节装置并试运行。只作“减速机齿轮磨损→减速箱故障”的跨品牌同结构弱旁证；原文无电机过载记录，未说明磨损齿轮是否全部位于减速机内部，不套用其专利结构/数值、不计型号级覆盖。 【审计边界：有条件套用】韩国 Dogae 污水厂转鼓格栅跨品牌同结构 A 级；只借'转鼓堵塞/夹杂物负荷→驱动偏心与齿轮磨损'机理，不套设施数值与清洗喷嘴改造方案 【跨品牌分级：A】"
         quote: "기존 오폐수 처리용 드럼스크린은 장기간 운영 시 드럼의 막힘 및 유입수의 협잡물 하중으로 인한 구동부 편심과 기어 마모가 빈번하게 발생해 잦은 부품 교체와 수선 비용이 발생하는 한계가 있었다."
 safety:
   - clause: "3.1.9"

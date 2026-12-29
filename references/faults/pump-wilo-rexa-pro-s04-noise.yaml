@@ -133,7 +133,7 @@ causes:
     author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
     year: 2021
     venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
-    note: "美国科罗拉多州 Englewood 市 McLellan Pumping Station 4 号立式涡轮泵（水库/供水泵，非 Wilo S04、非污水切割泵；C 级跨泵型/跨介质低置信）：多年异常噪声，检查发现 4 号泵长期运行在泵曲线最优区右侧很远→发热、渐进性振动与汽蚀，叶轮受损，泵无法修复而换新泵。只作“偏离工况点→振动/噪声”的弱旁证，不套用型号或数值，不计型号级覆盖。"
+    note: "美国科罗拉多州 Englewood 市 McLellan Pumping Station 4 号立式涡轮泵（水库/供水泵，非 Wilo S04、非污水切割泵；C 级跨泵型/跨介质低置信）：多年异常噪声，检查发现 4 号泵长期运行在泵曲线最优区右侧很远→发热、渐进性振动与汽蚀，叶轮受损，泵无法修复而换新泵。只作“偏离工况点→振动/噪声”的弱旁证，不套用型号或数值，不计型号级覆盖。 【审计边界：有条件套用】供水立式涡轮泵→潜污泵，C级跨泵型跨介质；不套流量/扬程数值 【跨品牌分级：C】"
     quote: "Pump 4 had been making noises for years, but it was presumed that this was how old pumps sounded. When Assante and team inspected the pump, audible rumbling near the pump shaft suggested bearing wear. Pump 4 was clearly running far to the right of its optimal range on its pump curve. Rather than moving water efficiently, it was generating heat, which induced progressive vibration and cavitation."
   - type: case
     case_id: "lake-george-oversized-pump-vibration-2008"
@@ -141,7 +141,7 @@ causes:
     author: "WaterWorld（原页面未标作者，引述 Town supervisor Dan Merino 与 ITT 分销商销售工程师 Brian Marshall）"
     year: 2008
     venue: "WaterWorld（行业媒体公开案例，含厂商线索）"
-    note: "美国纽约州 Lake George 镇上湖污水提升站原长轴泵（非 Wilo S04、非切割式；B 级同大类结构有差异参考）：原泵选型偏大，长轴布置过量振动可震到停车场和周边住宅，出口阀需关约 90% 泵才能“正常”运行；改造为 3 台 Flygt 3202 70 hp 后运行两年未动过。只作“选型过大/关小出口阀→过量振动/噪声”的弱旁证，不套用型号或数值，不计型号级覆盖。"
+    note: "美国纽约州 Lake George 镇上湖污水提升站原长轴泵（非 Wilo S04、非切割式；B 级同大类结构有差异参考）：原泵选型偏大，长轴布置过量振动可震到停车场和周边住宅，出口阀需关约 90% 泵才能“正常”运行；改造为 3 台 Flygt 3202 70 hp 后运行两年未动过。只作“选型过大/关小出口阀→过量振动/噪声”的弱旁证，不套用型号或数值，不计型号级覆盖。 【审计边界：有条件套用】长轴泵→潜污泵，B/C 级跨泵型；原文只写振动未写噪声、未直接测排出压力；不套 150/60hp、90% 阀开度 【跨品牌分级：B】"
     quote: "By examining the upper pump station with Merino, it was evident the existing pump units were oversized. The long shaft arrangement had excessive vibration which would shake the parking lot and surrounding homes,\" Marshall said. Reviewing the pump arrangement, Marshall also learned that the discharge valves had to be closed approximately 90% so that the pumps could operate adequately."
 - id: c2
   cause: 水力部件堵塞。
@@ -159,7 +159,7 @@ causes:
     author: "Grundfos（官方案例，未署名）"
     year: 2024
     venue: "Grundfos 官方案例（厂商案例）"
-    note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→振动/轴承轴封损伤、频繁跳闸”的跨品牌旁证，不套用型号。 原文原泵不是格兰富、未写型号；仅支持“堵塞→振动/轴承轴封损伤”的跨品牌机理方向。"
+    note: "格兰富官方案例（马来西亚 Port Klang，IWK 运营的 KXG 034 泵站）：站内两台不同品牌泵反复堵塞，堵塞引起振动、轴承/轴封损伤，并因堵塞频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→振动/轴承轴封损伤、频繁跳闸”的跨品牌旁证，不套用型号。 原文原泵不是格兰富、未写型号；仅支持“堵塞→振动/轴承轴封损伤”的跨品牌机理方向。 【审计边界：有条件套用】同工况市政污水泵站，堵塞机理通用；原泵非格兰富且无型号，不计型号级覆盖；同一案例复用 12 次跨 7 个品牌系列 【跨品牌分级：A】"
     quote: "Unfortunately, these pumps have been experiencing recurring clogging issues, leading to disruptive vibrations that inflicted damage upon components such as bearings and shaft seals."
 - id: c3
   cause: 流体生成大量气体。
@@ -197,7 +197,7 @@ causes:
     author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
     year: 2022
     venue: "黄山黄泵单螺杆泵有限公司官网（厂商技术服务案例，“陕西某现场”匿名）"
-    note: "陕西某现场黄泵 HDLE105S1 / HDLZ095S1 单螺杆排泥泵（跨泵型、匿名厂，C 级低置信）：4 台设备明显异响且无流量/压力为零，点动测试确认为电机接线错误导致反转，烘干接线盒并重新正确接线后恢复；只作“反转→明显异响”的跨泵型弱旁证，原文未测噪声、非切割潜污泵、厂名匿名，不套用数值或接线处理作为 S04 规程，不计型号级覆盖。"
+    note: "陕西某现场黄泵 HDLE105S1 / HDLZ095S1 单螺杆排泥泵（跨泵型、匿名厂，C 级低置信）：4 台设备明显异响且无流量/压力为零，点动测试确认为电机接线错误导致反转，烘干接线盒并重新正确接线后恢复；只作“反转→明显异响”的跨泵型弱旁证，原文未测噪声、非切割潜污泵、厂名匿名，不套用数值或接线处理作为 S04 规程，不计型号级覆盖。 【审计边界：有条件套用】跨设备（冷却塔电机、Wilo 切割泵）为 C 级，跨品牌单螺杆泵为 A 级；不套 9 台/型号数值；1 台无法启动系电机进水而非接线错误，作者未混挂 【跨品牌分级：C（切割型潜污泵）/ A（螺杆泵）】"
     quote: "客户现场反馈排泥泵调试运行时异响严重，其中1台设备无法启动，4台设备有明显异响且无流量（电磁流量计为零），压力表显示为零，客户随即与我司售后服务部取得联系。"
 - id: c6
   cause: 水力部件出现磨损迹象。
@@ -215,7 +215,7 @@ causes:
     author: "Hydraulic Institute（Pumps.org，引述 City of Englewood 工程经理 Mike Assante）"
     year: 2021
     venue: "Pumps.org（PSM Newsletter / Blogs，行业协会公开案例）"
-    note: "同案异因弱旁证：McLellan Pumping Station 4 号泵（4 岁供水立式涡轮泵，非 Wilo S04）噪声检查中吊出拆检，发现叶轮因汽蚀和杂质进入受损，并被视为泵不平衡与振动的重要原因；原文用 damaged 而非 wear。只作“水力部件受损/磨损类→噪声振动”的 C 级低置信旁证（与 10-r27 同案，不重复计数型号覆盖），不套用数值。"
+    note: "同案异因弱旁证：McLellan Pumping Station 4 号泵（4 岁供水立式涡轮泵，非 Wilo S04）噪声检查中吊出拆检，发现叶轮因汽蚀和杂质进入受损，并被视为泵不平衡与振动的重要原因；原文用 damaged 而非 wear。只作“水力部件受损/磨损类→噪声振动”的 C 级低置信旁证（与 10-r27 同案，不重复计数型号覆盖），不套用数值。 【审计边界：有条件套用】供水立式涡轮泵→潜污泵，C级跨泵型跨介质；不套流量/扬程数值 【跨品牌分级：C】"
     quote: "The pump impeller was damaged due to cavitation, and debris entering the pump (Figure xx). The damage to the impeller was a likely cause of the pump imbalance and resulting vibration."
 - id: c7
   cause: 电机轴承磨损。
@@ -233,7 +233,7 @@ causes:
     author: "昭和电机株式会社（未署名个人）"
     year: 2020
     venue: "industrial-motor-maintenance.com（维修企业公开案例；检索索引 2020-10-02，原页面正文未标日期）"
-    note: "日本埼玉县春日部市净水场送水泵（清水送水泵，非 Wilo S04、非污水切割泵；C 级跨设备/跨泵型低置信）：送水ポンプ异音→检查确认电机モーターのベアリング摩耗、偏差超 JIS 公差→现场更换轴承→确认异音消除。只作“异音→电机轴承磨损→换轴承后异音消除”的维修企业弱旁证，不套用型号或数值，不计型号级覆盖。"
+    note: "日本埼玉县春日部市净水场送水泵（清水送水泵，非 Wilo S04、非污水切割泵；C 级跨设备/跨泵型低置信）：送水ポンプ异音→检查确认电机モーターのベアリング摩耗、偏差超 JIS 公差→现场更换轴承→确认异音消除。只作“异音→电机轴承磨损→换轴承后异音消除”的维修企业弱旁证，不套用型号或数值，不计型号级覆盖。 【审计边界：有条件套用】日本净水场清水送水泵→Wilo S04 切割潜污泵，C 级跨泵型跨介质；不套 JIS 公差数值 【跨品牌分级：C】"
     quote: "送水ポンプから異音が発生しているということで、地域の上水の供給に関わる送水ポンプということもあり、早急な対応を求められていました。送水ポンプの確認・調査をしたところ、モーターのベアリングが摩耗し、JIS規格の公差よりもずれが生じていたことが原因でした。 原因の特定ができ、すぐにベアリングの交換が必要だったため、現場にてベアリングの交換をしました。"
 - id: c8
   cause: 水泵已夹紧安装。
@@ -251,7 +251,7 @@ causes:
     author: "浙江扬子江泵业有限公司（官网技术文章，未署名）"
     year: 2012
     venue: "浙江扬子江泵业有限公司官网（厂商技术文章/物业改造实践案例，2012-11-13）"
-    note: "百嘉城小区 10 号楼 4 单元地下室污水坑两台污水泵（一备一用，未写泵品牌/型号/是否切割式，跨品牌、跨应用 B 级弱旁证）：启动时一层业主房间噪声很大，排除空气传播后确认泵振动经两根导轨固定架传至建筑墙体并共振放大；改用软管、厚橡胶垫、4 个减振弹簧、悬挂吊装、穿墙扩孔脱开及吊卡加泡沫后噪声降低至少 90%。只作“导轨固定架/管道刚性接触传振→安装隔振与软连接改造后噪声下降”的弱旁证；原文未用“夹紧安装”原词、未测 dB，不套 10 cm/400 元/90% 等数值，不计型号级覆盖。"
+    note: "百嘉城小区 10 号楼 4 单元地下室污水坑两台污水泵（一备一用，未写泵品牌/型号/是否切割式，跨品牌、跨应用 B 级弱旁证）：启动时一层业主房间噪声很大，排除空气传播后确认泵振动经两根导轨固定架传至建筑墙体并共振放大；改用软管、厚橡胶垫、4 个减振弹簧、悬挂吊装、穿墙扩孔脱开及吊卡加泡沫后噪声降低至少 90%。只作“导轨固定架/管道刚性接触传振→安装隔振与软连接改造后噪声下降”的弱旁证；原文未用“夹紧安装”原词、未测 dB，不套 10 cm/400 元/90% 等数值，不计型号级覆盖。 【审计边界：有条件套用】只借'泵振动经刚性导轨支架传至建筑墙体共振放大→减振软管/橡胶垫改善'机理与处置；案例未写泵被夹紧，不能当'水泵已夹紧安装'的直接证据；不套楼层与噪声数值 【跨品牌分级：B】"
     quote: "确定该问题，系污水泵振动给污水泵两根导轨固定架（见图1），然后传递给建筑墙体，振动声音通过墙体后产生共振，使声音传播能量进行了扩大。"
 safety:
 - clause: 3.2.4

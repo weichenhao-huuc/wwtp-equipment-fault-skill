@@ -87,7 +87,7 @@ causes:
     author: Sulzer Ltd（官方案例，未署个人作者）
     year: 2019
     venue: Sulzer 官网 Case Study 12/2019（官方 PDF A10289 en 12.2019）
-    note: Sulzer 官方客户案例（ABS RW 6533 A100/12，跨品牌跨型号）：高浓度污泥工况出现轴承频繁损坏和电机烧毁；原文未测电流/功率、未写“叶轮被固体覆盖”或密度数值；仅作 8-r2 的 C 列“介质浓度/密度过高→过载/电机烧毁”低置信机理旁证；不套 6%、63.9→43.6 A、30% 等数值，不计型号级覆盖。
+    note: "Sulzer 官方客户案例（ABS RW 6533 A100/12，跨品牌跨型号）：高浓度污泥工况出现轴承频繁损坏和电机烧毁；原文未测电流/功率、未写“叶轮被固体覆盖”或密度数值；仅作 8-r2 的 C 列“介质浓度/密度过高→过载/电机烧毁”低置信机理旁证；不套 6%、63.9→43.6 A、30% 等数值，不计型号级覆盖。 【审计边界：有条件套用】Sulzer ABS RW 6533 A100/12→KSB Amamix/Amaprop，跨品牌同功能 A/B 级；原文未测电流/振动/噪声、未写'叶轮被固体覆盖'；不套 30% 节电"
     quote: all mixers started experiencing frequent bearing failures and motor burnouts
 - id: c2
   cause: 转向错误

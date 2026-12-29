@@ -93,7 +93,7 @@ causes:
     author: "国家能源集团官网（未署个人作者）"
     year: 2020
     venue: "国家能源集团官网（2020-08-20）"
-    note: "跨品牌、无型号弱旁证（露天矿破碎站带式输送机，非 Martin 系列）；原文大块矸石弹跳撞击使托辊架变形后直接使胶带跑偏并造成沿线撒料，支持托辊架变形→托辊与中心线不垂直/不正→大块撒料；未给矸石粒径和跑偏量，不套用数值，不计型号级覆盖。"
+    note: "跨品牌、无型号弱旁证（露天矿破碎站带式输送机，非 Martin 系列）；原文大块矸石弹跳撞击使托辊架变形后直接使胶带跑偏并造成沿线撒料，支持托辊架变形→托辊与中心线不垂直/不正→大块撒料；未给矸石粒径和跑偏量，不套用数值，不计型号级覆盖。 【审计边界：有条件套用】露天矿破碎站带机→污水厂输送，C 级跨行业；不套矸石粒径/跑偏量"
     quote: "4#破碎站出料大块矸石弹跳撞击托辊和托辊架，托辊架变形后直接使胶带跑偏，造成胶带机中途沿线撒料严重"
 - id: c2
   cause: 胶带过载
@@ -128,14 +128,6 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #31（印刷 p73–74）；对应 TABLE 1 第 72-r23 行（印刷 p72）'
     quote: Belt rolls back after shutdown
-  - type: case
-    case_id: "baoyuan-7-27-belt-rollback-2024"
-    title: "乌兰察布察右中旗宝源矿业有限责任公司“7·27”一般机械伤害生产安全事故调查报告（带式输送机停机滞留矿石、联轴器剪断后胶带反转）"
-    author: "乌兰察布市应急管理局（未署个人作者）"
-    year: 2024
-    venue: "乌兰察布市应急管理局官网（2024-11-28）"
-    note: "跨品牌、无型号弱旁证（选矿厂干选带式输送机，非 Martin 系列）；事故调查原文为停机时带面滞留大量矿石产生向下张力、剪断联轴器尼龙销后输送带突然反转，直接支持“停机后胶带倒转”；未描述撒料，按同一原因代码跨现象作低置信线索；不套用坡度、功率、耦合器型号等数值，不计型号级覆盖。"
-    quote: "输送带突然反转，随石料下滑碰撞矿石溜嘴死亡"
 - id: c5
   cause: 监测装置失效
   cause_key: 72-r23-c35
@@ -147,30 +139,6 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #35（印刷 p73–74）；对应 TABLE 1 第 72-r23 行（印刷 p72）'
     quote: Monitoring devices inoperable
-  - type: case
-    case_id: "baowu-zhongnan-c201-level-sensor-fault-2023"
-    title: "巧妙改变接线方式，助力降本增效"
-    author: "刘良玉"
-    year: 2023
-    venue: "中国冶金报-中国钢铁新闻网（2023-01-20）"
-    note: "跨品牌、无型号弱旁证（焦化厂焦炭带式输送机溜槽，非 Martin 系列）；原文仅证明料位计接线盒进水/焦粉短路失效（监测装置失效），未描述大块撒料本身；按同一原因代码 #35 跨现象作低置信线索，不套用数值，不计型号级覆盖。"
-    quote: "C201、C105皮带溜槽料位计接线端在溜槽下方，焦炭粉+水熄焦水分从接线部位缝隙渗入接线盒，焦炭粉与电源接线端子/金属外壳导通短路损坏"
-  - type: case
-    case_id: "shougang-shuigang-s101-chute-plug-detector-2026"
-    title: "“土方子”治好“老毛病”"
-    author: "杨薇薇"
-    year: 2026
-    venue: "中国冶金报-中国钢铁新闻网（2026-07-23）"
-    note: "跨品牌、无型号弱旁证（钢厂带式输送机溜槽，非 Martin 系列）；原文仅证明旧式堵料器活动挡板被细碎料/杂物卡死失灵，未描述大块撒料本身；按同一原因代码 #35 跨现象作低置信线索，不套用数值，不计型号级覆盖。"
-    quote: "旧式堵料器采用溜槽开孔+活动挡板，间隙调小细碎料/杂物卡住挡板不动，调大则粉尘散料撒漏"
-  - type: case
-    case_id: "thuddungra-ps25-chute-blockage-2023"
-    title: "Investigation report - serious injury of a worker at Thuddungra Mine"
-    author: "NSW Resources（新南威尔士州资源监管局）"
-    year: 2023
-    venue: "NSW Resources 事故调查报告（2023-05，事故 2021-08-10）"
-    note: "跨品牌、跨行业（菱镁矿）、无型号弱旁证（PS25带式输送机，非 Martin 系列）；调查报告仅证明速度传感器未编入PLC而失效，事故现象为堵槽而非大块撒料；按同一原因代码 #35 跨现象作低置信线索，不套用数值，不计型号级覆盖。"
-    quote: "At the time of the incident, the sensor on the conveyor was not programmed into the PLC."
 safety:
 - clause: 3.1.5-条文说明
   quote: 应停机进行检修，不得强行开机。

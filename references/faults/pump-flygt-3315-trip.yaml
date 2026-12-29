@@ -149,7 +149,7 @@ causes:
         author: "Gobierno de la Provincia de Santa Cruz / Prensa Santa Cruz（未署名；信息来源 SPSE）"
         year: 2025
         venue: "Prensa Santa Cruz 省政府官方通报（SPSE，2025-01-12/16）"
-        note: "阿根廷圣克鲁斯省 Caleta Olivia 渗透水厂取水泵（原文写 bomba Flygt 3315）：定子绕组绝缘显著下降，水厂停运、抽泵抢修，修复回装后恢复供水。对象是供水渗透水厂，不是污水处理厂，工况不套用；原文只写 aislación del bobinado，未分相间/对地，无绝缘电阻实测值或兆欧表电压，不能把手册 >5 MΩ @1000 V DC 当案例实测值；未写根因（受潮/过热/磨损/电缆均未证实）及维修细节。仅作 Flygt 3315 定子绝缘下降→抽泵修复的型号级旁证，对应 7.5-r5，不新增原因、不套用阈值。"
+        note: "阿根廷圣克鲁斯省 Caleta Olivia 渗透水厂取水泵（原文写 bomba Flygt 3315）：定子绕组绝缘显著下降，水厂停运、抽泵抢修，修复回装后恢复供水。对象是供水渗透水厂，不是污水处理厂，工况不套用；原文只写 aislación del bobinado，未分相间/对地，无绝缘电阻实测值或兆欧表电压，不能把手册 >5 MΩ @1000 V DC 当案例实测值；未写根因（受潮/过热/磨损/电缆均未证实）及维修细节。仅作 Flygt 3315 定子绝缘下降→抽泵修复的型号级旁证，对应 7.5-r5，不新增原因、不套用阈值。 【审计边界：有条件套用】Flygt 3315 同品牌同型号型号级实证，但对象为供水渗透水厂取水泵而非污水厂；原文只写绕组绝缘显著下降、未给相间/对地测量；不套工况"
         quote: "Se detectó una falla en la bomba Flygt 3315, que presentó una disminución significativa en la aislación del bobinado."
   - id: c6
     cause: 输送液体密度过高。

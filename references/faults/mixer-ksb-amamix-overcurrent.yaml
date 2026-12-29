@@ -154,7 +154,7 @@ causes:
     author: Sulzer Ltd（官方案例，未署个人作者）
     year: 2019
     venue: Sulzer 官网 Case Study 12/2019（官方 PDF A10289 en 12.2019）
-    note: 西班牙 Crispijana 污水厂 4 台 Sulzer ABS RW 6533 A100/12（非 Amamix）：高浓度污泥下轴承频繁损坏、电机烧毁；原文未测电流/功率，未写振动/噪声；只作 8-r11 电机径向轴承损坏→C 过流机理弱旁证，不套 6%、63.9 A→43.6 A、30% 等数值，不计型号级覆盖。
+    note: "西班牙 Crispijana 污水厂 4 台 Sulzer ABS RW 6533 A100/12（非 Amamix）：高浓度污泥下轴承频繁损坏、电机烧毁；原文未测电流/功率，未写振动/噪声；只作 8-r11 电机径向轴承损坏→C 过流机理弱旁证，不套 6%、63.9 A→43.6 A、30% 等数值，不计型号级覆盖。 【审计边界：有条件套用】Sulzer ABS RW 6533 A100/12→KSB Amamix/Amaprop，跨品牌同功能 A/B 级；原文未测电流/振动/噪声、未写'叶轮被固体覆盖'；不套 30% 节电"
     quote: all mixers started experiencing frequent bearing failures and motor burnouts
 - id: c6
   cause: 星三角配置下电机仅在星形运行

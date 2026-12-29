@@ -129,31 +129,15 @@ causes:
         author: "Grundfos（官方案例，未署名）"
         year: 2024
         venue: "Grundfos 官方案例（厂商案例）"
-        note: "格兰富官方案例（Howitt Street 泵站，Townsville）：潜污泵反复被抹布等缠绕在轴和叶轮后方，造成电机过载（overworking the motor），软启动器偶发过载跳闸；换 Open S-tube 叶轮后解决。原泵品牌/型号未写，不是 3202；只作“叶轮缠绕→电机过载/跳闸”的旁证，不套用型号。"
+        note: "格兰富官方案例（Howitt Street 泵站，Townsville）：潜污泵反复被抹布等缠绕在轴和叶轮后方，造成电机过载（overworking the motor），软启动器偶发过载跳闸；换 Open S-tube 叶轮后解决。原泵品牌/型号未写，不是 3202；只作“叶轮缠绕→电机过载/跳闸”的旁证，不套用型号。 【审计边界：有条件套用】同工况市政污水泵站，抹布缠绕→过载跳闸机理通用；原泵品牌型号未写，不计型号级覆盖；同一案例复用 11 次 【跨品牌分级：A】"
         quote: "This meant that the council’s maintenance team were regularly called to the site to resolve issues such as removing rags and other materials which had been tangled around the shaft and behind the pump’s impeller, subsequently overworking the motor."
-      - type: case
-        case_id: "shijiazhuang-fiber-2021"
-        title: "当水泵机组报警后……"
-        author: "石家庄高新区供水排水公司（网站未署名）"
-        year: 2021
-        venue: "石家庄高新区供水排水公司官网（水务企业新闻）"
-        note: "水务企业新闻（石家庄高新区污水处理厂二级提升泵，2021-07-20 事件，未写泵品牌/型号）；纤维状异物缠绕叶轮→负载升高、电流增大→动力电缆过热熔断；清理叶轮后 1 小时复发，清空二次提升水池沉积物后恢复。原文保护动作为电缆熔断，不是 3202“电机保护跳闸”；只作“叶轮缠绕堵塞→负载升高→电气保护动作”的跨品牌旁证，不套用其数值，不计型号级覆盖。"
-        quote: "7月20日上午，污水处理厂二级提升泵出现异常，水泵提升水量持续减少，但水泵负载却不断加大，动力电缆过热出现熔断现象。"
-      - type: case
-        case_id: "huang-gang-2025"
-        title: "污水提升泵站维修简讯"
-        author: "黄明凯"
-        year: 2025
-        venue: "黄冈市自来水有限公司网站"
-        note: "跨品牌现场旁证：黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌型号）电机电流偏高、流量下降；下井检查叶轮堵塞严重、轴承破损，清理叶轮并更换轴承后恢复。只作“叶轮堵塞→电流升高/流量下降”的旁证，不套用 3202 型号，也不把轴承破损写成手册原因。"
-        quote: "2月27日，遗爱湖污水处理有限公司在对污水提升泵站进行全面巡检时，发现新桥街污水提升泵站1号潜污泵运行状态异常，电机电流偏高且流量明显下降。"
       - type: case
         case_id: "grundfos-kxg034-2024"
         title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
         author: "Grundfos（官方案例，未署名）"
         year: 2024
         venue: "Grundfos 官方案例（厂商案例）"
-        note: "格兰富官方案例（马来西亚 KXG 034 泵站）：两台不同品牌泵反复堵塞，堵塞引起振动并损伤轴承、轴封，频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→频繁跳闸”的跨品牌旁证，不套用 3202 型号。"
+        note: "格兰富官方案例（马来西亚 KXG 034 泵站）：两台不同品牌泵反复堵塞，堵塞引起振动并损伤轴承、轴封，频繁跳闸；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“堵塞→频繁跳闸”的跨品牌旁证，不套用 3202 型号。 【审计边界：有条件套用】同工况市政污水泵站，堵塞机理通用；原泵非格兰富且无型号，不计型号级覆盖；同一案例复用 12 次跨 7 个品牌系列 【跨品牌分级：A】"
         quote: "Facing costly repairs and frequent tripping due to clogging, IWK agreed to try the new solution."
   - id: c3
     cause: 电机单元三相未获得满电压。
@@ -175,14 +159,6 @@ causes:
         doc: flygt-3202
         section: "7.4"
         quote: "The phase currents vary, or they are too high."
-      - type: case
-        case_id: "huang-gang-2025"
-        title: "污水提升泵站维修简讯"
-        author: "黄明凯"
-        year: 2025
-        venue: "黄冈市自来水有限公司网站"
-        note: "跨品牌现场旁证：黄冈新桥街污水提升泵站 1 号潜污泵（未写品牌型号）电机电流偏高、流量下降，下井检查叶轮堵塞严重、轴承破损。原文未写三相电流不平衡或具体电流值，只作“叶轮堵塞→电流偏高”的旁证，不套用 3202 型号。"
-        quote: "2月27日，遗爱湖污水处理有限公司在对污水提升泵站进行全面巡检时，发现新桥街污水提升泵站1号潜污泵运行状态异常，电机电流偏高且流量明显下降。"
   - id: c5
     cause: 定子相间及对地绝缘损坏。
     prior: medium
@@ -198,28 +174,12 @@ causes:
         section: "7.4"
         quote: "With a 1000 V DC megger, check that the insulation between the phases and between any phase and ground is > 5 megohms."
       - type: case
-        case_id: "nanjing-flygt-2021"
-        title: "飞力Steady世代潜污泵维修小结"
-        author: "南京水泵维修"
-        year: 2021
-        venue: "南京水泵维修网"
-        note: "维修企业自述案例：中兴通讯南京研发中心负一层污水坑 Flygt 飞力 Steady 世代潜污泵（未写具体型号）；双机械密封磨损→油室/电机腔进水→电机绝缘下降；上轴承外圆磨损→转子扫膛→电机烧毁。只作 Flygt 潜污泵“定子绝缘损坏→保护跳闸”的同品牌跨型号旁证，不套用 3202 具体型号阈值；3202 手册为 coolant 不是油，不能把“油室”套到 3202。"
-        quote: "拆开后发现双机械密封磨损，导致油室和电机腔进水，电机绝缘下降，这是不合闸的原因。"
-      - type: case
-        case_id: "shi-yong-2021"
-        title: "4#ABS进水潜污泵故障维修探讨"
-        author: "施勇"
-        year: 2021
-        venue: "期刊网（原刊未标注）"
-        note: "跨品牌案例：ABS 进水潜污泵机械密封损坏、油室进水导致保护停机；泵不是 Flygt 3202，原文未写绝缘数值。只作“密封损坏→进水→绝缘/保护动作”的机理旁证，不套用 3202 阈值。"
-        quote: "由此可判断是由于水泵机械密封损坏、油室进水故障所致。"
-      - type: case
         case_id: "xylem-swan-river-3171-2015"
         title: "Flygt Horizontal Dry Pit Submersible N-impeller Pumps in Swan River, MB"
         author: "Xylem（官方案例研究，未署名）"
         year: 2015
         venue: "Xylem 官网案例研究（厂商宣传案例）"
-        note: "厂商案例（Xylem 官网，加拿大 Swan River Ross Street 主提升泵站，页面时间线 2015）：2012 年暴雨后干侧一台电机受潮短路，旧泵备件停产，镇方改选三台 Flygt NZ-3171 卧式干式安装防淹潜污泵替换。故障发生在旧泵（品牌未写），NZ-3171 是更换后的新泵，不是故障泵；也不是 3202。只作“受潮→电机短路/绝缘损坏”的机理旁证，不套用 3202 手册阈值，也不据此新增原因。"
+        note: "厂商案例（Xylem 官网，加拿大 Swan River Ross Street 主提升泵站，页面时间线 2015）：2012 年暴雨后干侧一台电机受潮短路，旧泵备件停产，镇方改选三台 Flygt NZ-3171 卧式干式安装防淹潜污泵替换。故障发生在旧泵（品牌未写），NZ-3171 是更换后的新泵，不是故障泵；也不是 3202。只作“受潮→电机短路/绝缘损坏”的机理旁证，不套用 3202 手册阈值，也不据此新增原因。 【审计边界：有条件套用】Xylem 官方案例，故障电机为旧泵（非 3171/3202/3301），改选 NZ-3171 替换；不计型号级覆盖，不套 76mm"
         quote: "The town soon discovered that a motor on the dry side of Ross Street Station had shorted out due to excessive moisture."
   - id: c6
     cause: 输送的液体密度过高。

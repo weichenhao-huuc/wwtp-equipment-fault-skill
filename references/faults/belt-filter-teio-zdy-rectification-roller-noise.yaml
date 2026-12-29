@@ -104,7 +104,7 @@ causes:
     author: C. Michael Bullard、John B. Barber
     year: 2000
     venue: WEFTEC 2000 会议论文
-    note: 跨行业、跨品牌弱旁证（Eastman Chemical 田纳西工业污水处理厂 9 台带式压滤机 RCM 项目，非 TEIO ZDY 型号级）：轴承失效-卡死被判定为多数辊、驱动电机和滤带撕裂的根因；原文未单列纠偏辊支撑轴承，也无单次异响→更换记录，只作“轴承损坏→辊失效”弱旁证，不套 95→32 次/年等数值。
+    note: "跨行业、跨品牌弱旁证（Eastman Chemical 田纳西工业污水处理厂 9 台带式压滤机 RCM 项目，非 TEIO ZDY 型号级）：轴承失效-卡死被判定为多数辊、驱动电机和滤带撕裂的根因；原文未单列纠偏辊支撑轴承，也无单次异响→更换记录，只作“轴承损坏→辊失效”弱旁证，不套 95→32 次/年等数值。 【跨品牌分级：A】"
     quote: Bearing failures – seizures – were also determined to be the root cause of most roll, drive motor and torn belt failures.
 - id: c2
   cause: 轴承未定期润滑

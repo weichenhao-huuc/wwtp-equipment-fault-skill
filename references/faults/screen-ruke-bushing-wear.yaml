@@ -60,7 +60,7 @@ causes:
         author: 未署名（Northumbrian Water / Mott MacDonald Bentley）
         year: 2019
         venue: Water Projects Online，Case Studies 2019
-        note: 英国 Seaham 污水厂两台进水转鼓格栅（跨品牌同结构，非如克型号级）：运行 20 余年后，上游雨水格栅改造使栅渣负荷增加、固体负荷超原设计能力，磨损加快并频繁堵塞故障；原文未定位到衬套，只作 r21“物料改变/超原设计/运行时间长—磨损加速”弱旁证，不套用其规模、流量、费用等数值，不覆盖其他原因。
+        note: "英国 Seaham 污水厂两台进水转鼓格栅（跨品牌同结构，非如克型号级）：运行 20 余年后，上游雨水格栅改造使栅渣负荷增加、固体负荷超原设计能力，磨损加快并频繁堵塞故障；原文未定位到衬套，只作 r21“物料改变/超原设计/运行时间长—磨损加速”弱旁证，不套用其规模、流量、费用等数值，不覆盖其他原因。 【审计边界：有条件套用】英国 Seaham 转鼓格栅→如克转鼓格栅，跨品牌同结构 A/B 级；原文未定位到衬套；不套 20 年/23,000 人 【跨品牌分级：A】"
         quote: "In recent years, improvements to storm screens within the sewer network had reduced pollution incidents upstream of the works but had increased the solids loading on the inlet screens and screening system to beyond their original design capacity, accelerating the wear rate and leading to frequent blockages and breakdowns."
   - id: c2
     cause: 设备空运转时间过长
@@ -78,7 +78,7 @@ causes:
         author: 吕伟
         year: 2007
         venue: 《中国设备工程》2007年第3期44–45页
-        note: 某污水厂四台细格栅+单台无轴螺旋输送器（跨品牌跨设备，非如克型号级）：栅渣量少但联动频繁，大部分时间空转，造成衬板及螺旋磨损严重，改为 PLC 独立定时（每 180 min 运行 1 min）后长期观察正常；原文未写格栅类型/品牌/型号，“衬板”与如克“衬套”不完全等同，只作 r22 空转—磨损弱旁证，不套用其数值，不覆盖其他原因。
+        note: "某污水厂四台细格栅+单台无轴螺旋输送器（跨品牌跨设备，非如克型号级）：栅渣量少但联动频繁，大部分时间空转，造成衬板及螺旋磨损严重，改为 PLC 独立定时（每 180 min 运行 1 min）后长期观察正常；原文未写格栅类型/品牌/型号，“衬板”与如克“衬套”不完全等同，只作 r22 空转—磨损弱旁证，不套用其数值，不覆盖其他原因。 【审计边界：可直接套用】深圳水务无轴螺旋输送器→杜安 WLS/如克转鼓格栅，A 级同工况同机理；不套 15min/5min/180min 运行时长 【跨品牌分级：C】"
         quote: "在实际运行中，每次输送的渣量非常有限，大部分时间空转，造成衬板及螺旋磨损严重、电力损耗大。"
 safety:
   - clause: "3.1.9"

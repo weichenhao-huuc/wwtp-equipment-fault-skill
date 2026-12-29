@@ -42,7 +42,7 @@ causes:
     author: Drinking Water Quality Regulator for Scotland（DWQR）
     year: 2021
     venue: DWQR 官方事件评估报告（2021-01-04 事件）
-    note: 监管机构官方事件报告，跨品牌、无型号弱旁证：日药箱低液位、报警设定滞后于进气临界，只作“低液位→系统进气/加药中断”的系统级旁证；原文非DDA、未写“几乎为空”报警，不挂9.2.1-r1/9.2.5-r3，不套用50 L/100 L，不计型号级覆盖。
+    note: "监管机构官方事件报告，跨品牌、无型号弱旁证：日药箱低液位、报警设定滞后于进气临界，只作“低液位→系统进气/加药中断”的系统级旁证；原文非DDA、未写“几乎为空”报警，不挂9.2.1-r1/9.2.5-r3，不套用50 L/100 L，不计型号级覆盖。 【审计边界：有条件套用】苏格兰 DWQR 官方事件报告，饮用水次氯酸钠加药系统；未用'吸程过高'措辞、未写流量低或不吸入液体；不套 50L/100L/114分钟"
     quote: The alarm for the hypochlorite day tank level was set at 50 litres, however issues with air ingress arise when the tank drops below 100L
 safety:
 - clause: 3.2.4

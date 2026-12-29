@@ -222,7 +222,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：首次投运即异常噪声和容量不足，现场吸程 4 m 超数据表 max 2.5 m；只作 8-r4 吸程过大→达不到输送能力跨规格弱旁证，不套数值。
+    note: "同上 BN 10-6L 案例：首次投运即异常噪声和容量不足，现场吸程 4 m 超数据表 max 2.5 m；只作 8-r4 吸程过大→达不到输送能力跨规格弱旁证，不套数值。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Kerusakan awal terlihat saat pertama kali pompa digunakan yaitu timbulnya suara yang tidak normal dan kapasitas yang kurang.
 - id: c3
   cause: 输送介质粘度过大
@@ -240,7 +240,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：现场 6.5% 含固/粘度高于数据表 2–5%，论文将其与容量、压力持续下降关联；只作 8-r5 粘度过大→输送能力不足跨规格弱旁证，不套数值。
+    note: "同上 BN 10-6L 案例：现场 6.5% 含固/粘度高于数据表 2–5%，论文将其与容量、压力持续下降关联；只作 8-r5 粘度过大→输送能力不足跨规格弱旁证，不套数值。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Dari ketinggian suction lift dan kekentalan cairan dengan kepadatan 6.5% memperlihatkan bahwa data aktual di lapangan berbeda dengan spesifikasi pada data teknis manufaktur.
 - id: c4
   cause: 泵转速不正确
@@ -278,7 +278,7 @@ causes:
     author: 无个人署名；Watson-Marlow Fluid Technology Solutions（WMFTS）
     year: 未标注（页面未给发布日期）
     venue: Watson-Marlow Fluid Technology Solutions 官网·Case Study（厂商客户案例，带宣传性质）
-    note: 荷兰 Terneuzen 污水处理厂单螺杆泵（未写品牌/型号，非 SEEPEX BN）：100 mm 压水管、长距离、弯头多、6–8% 干物质造成高背压，容量持续下降；只作 8-r8 背压/压力头过大→P3 跨品牌弱旁证，不套寿命/管径/干物质数值。
+    note: "荷兰 Terneuzen 污水处理厂单螺杆泵（未写品牌/型号，非 SEEPEX BN）：100 mm 压水管、长距离、弯头多、6–8% 干物质造成高背压，容量持续下降；只作 8-r8 背压/压力头过大→P3 跨品牌弱旁证，不套寿命/管径/干物质数值。 【审计边界：有条件套用】软管泵厂商推广案例，荷兰 Terneuzen PCP 螺杆泵（无品牌型号）6-8% 干物质+100mm 管高背压→定转子 2.5 个月磨损；不套寿命/管径/干物质数值 【跨品牌分级：A（螺杆泵）/C（潜污泵）】"
     quote: Over the course of the three months, the progressive cavity pump’s capacity continued to decline.
 - id: c7
   cause: 泵部分/完全干运转
@@ -296,7 +296,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：未灌泵/未充满即运行造成干转，定子侵蚀、密封线受损，容量和压力持续下降直至不能使用；只作 8-r9 干运转→P3 跨规格弱旁证，不套数值。
+    note: "同上 BN 10-6L 案例：未灌泵/未充满即运行造成干转，定子侵蚀、密封线受损，容量和压力持续下降直至不能使用；只作 8-r9 干运转→P3 跨规格弱旁证，不套数值。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Pada akhirnya pompa tidak bisa digunakan lagi karena sudah tidak bisa menghisap dan memberikan tekanan lagi.
 - id: c8
   cause: 转速过低
@@ -334,7 +334,7 @@ causes:
     author: SEEPEX（官方案例，未署个人作者）
     year: 2019
     venue: SEEPEX 官网 SCT AutoAdjust 产品页 Case Study（zakany.com 镜像英文 PDF；文中称 2019-09 投运，PDF 未标发布日期）
-    note: 德国 Gelsenkirchen Picksmühlenbach 污水厂 SEEPEX BN 52-6LS（同品牌 BN 不同规格，超本 line 范围；后改 SCT AutoAdjust BN 35-6LAS）：定子/转子磨蚀磨损，恒速下流量持续加速下降；只作 8-r15 磨损→P3 同品牌跨规格弱旁证，厂商营销案例，不套 3–4% DS/5–7 m³/h/2–6 bar/20% 等数值。
+    note: "德国 Gelsenkirchen Picksmühlenbach 污水厂 SEEPEX BN 52-6LS（同品牌 BN 不同规格，超本 line 范围；后改 SCT AutoAdjust BN 35-6LAS）：定子/转子磨蚀磨损，恒速下流量持续加速下降；只作 8-r15 磨损→P3 同品牌跨规格弱旁证，厂商营销案例，不套 3–4% DS/5–7 m³/h/2–6 bar/20% 等数值。 【审计边界：有条件套用】同品牌同系列 BN 但 BN 52-6LS 超出本 line（2-12S–17-12S）范围；不计本 line 型号级覆盖，不套规格/恒速数值"
     quote: The stator and rotor, in particular, are subject to abrasive wear. At a constant speed, this becomes noticeable in a steadily accelerating decline in flow rate.
   - type: case
     case_id: anqing-erchang-screw-pump-wear-2025
@@ -342,7 +342,7 @@ causes:
     author: 制水 汪佳桂
     year: 2025
     venue: 安庆水务集团有限公司官网·新闻中心（供水企业官网）
-    note: 安庆水务二水厂 2# 板框机进料螺杆泵（未写品牌/型号，非 SEEPEX BN）：压力过低导致进料量不足，排查确认定子、转子磨损，更换后运行正常；只作 8-r15 磨损→P3 跨品牌弱旁证，不套维修步骤。
+    note: "安庆水务二水厂 2# 板框机进料螺杆泵（未写品牌/型号，非 SEEPEX BN）：压力过低导致进料量不足，排查确认定子、转子磨损，更换后运行正常；只作 8-r15 磨损→P3 跨品牌弱旁证，不套维修步骤。 【审计边界：可直接套用】同功能同结构同介质（单螺杆泵污泥进料）的'定子/转子磨损→压力过低、进料量不足→更换定子/转子'机理；不套维修工时、配合过紧等装配细节与寿命数值 【跨品牌分级：A】"
     quote: 近日，二水厂污脱车间当班人员在生产过程中发现2#板框机进料螺杆泵压力过低导致进料量不足
 - id: c11
   cause: 万向节零件磨损

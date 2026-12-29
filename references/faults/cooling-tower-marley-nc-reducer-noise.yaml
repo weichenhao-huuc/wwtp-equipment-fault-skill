@@ -53,7 +53,7 @@ causes:
     author: "Abdulrahman AlKhowaiter"
     year: 2010
     venue: "CSD Saudi Aramco Report（pdfcoffee 转载）"
-    note: "跨品牌、跨型号弱旁证：PetroRabigh 冷却塔 Sumitomo SFC-070 齿轮箱因内部噪音、振动、小齿轮背隙过大拆下，拆检确认中间轴顶部小推力滚子轴承严重损坏；只作“减速器轴承损坏→减速器内部噪音”机理旁证，不套数值、不计 Marley NC 型号级覆盖。"
+    note: "跨品牌、跨型号弱旁证：PetroRabigh 冷却塔 Sumitomo SFC-070 齿轮箱因内部噪音、振动、小齿轮背隙过大拆下，拆检确认中间轴顶部小推力滚子轴承严重损坏；只作“减速器轴承损坏→减速器内部噪音”机理旁证，不套数值、不计 Marley NC 型号级覆盖。 【审计边界：有条件套用】Sumitomo SFC-070→Marley NC 减速器，跨品牌跨行业；不套 185kW/台数"
     quote: "six gearboxes have been removed due to high internal noise, vibration, and excess pinion backlash."
 - id: c2
   cause: 齿轮
@@ -71,7 +71,7 @@ causes:
     author: 顾翼
     year: 2012
     venue: 《石油化工技术与经济》2012年第28卷第6期，40–42页
-    note: 跨品牌、跨结构、无型号弱旁证：上海石化乙二醇装置 2# 循环水冷却塔 SL98 轴流风机过载跳停，拆检见弧齿轮/中间齿轮齿面损伤、轴承滚珠粘结变形，换齿轮/轴承/油管；只作齿轮损伤与减速箱润滑不良机理旁证，不套用 0.08–0.12 mm 等间隙、5 mm 孔径、85/88℃ 等数值，不计型号级覆盖。
+    note: "跨品牌、跨结构、无型号弱旁证：上海石化乙二醇装置 2# 循环水冷却塔 SL98 轴流风机过载跳停，拆检见弧齿轮/中间齿轮齿面损伤、轴承滚珠粘结变形，换齿轮/轴承/油管；只作齿轮损伤与减速箱润滑不良机理旁证，不套用 0.08–0.12 mm 等间隙、5 mm 孔径、85/88℃ 等数值，不计型号级覆盖。 【审计边界：有条件套用】石化冷却塔 SL98 风机减速箱→Marley NC 减速器/叠螺机/搅拌机，跨品牌跨设备；原文现象为过载跳停非减速器噪声；不套 0.08-0.12mm/600mm/5mm"
     quote: 造成齿轮损伤的主要原因是减速箱润滑油的缺失
 safety:
 - clause: 3.2.4

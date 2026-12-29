@@ -64,14 +64,6 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r7
     quote: 吸入空气
-  - type: case
-    case_id: jinbang-chemical-fbxy-filter-press-2023
-    title: 厢式压滤机常见故障分析与解决方法
-    author: 未署名
-    year: 2023
-    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
-    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.5.1 写液压泵吸油密封不严、空气进入产生噪声；只作吸入空气致液压噪声跨品牌弱旁证，原文另列油粘度过大、滤油器堵塞等，不套数值。
-    quote: 液压泵吸油密封不严，空气进入
 - id: c2
   cause: 紧固件松动
   prior: medium
@@ -82,6 +74,14 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r7
     quote: 紧固件松动
+  - type: case
+    case_id: zhongtai-coking-quick-open-filter-press-2018
+    title: 快开式压滤机运行过程中影响因素及故障分析
+    author: 程鹏
+    year: 2018
+    venue: 《机械工程与自动化》2018 年第 3 期 206–207 页（中文技术期刊）
+    note: "新疆众泰煤焦化选煤厂选煤用快开式压滤机（原文未写厂家/型号，非景津 KZG-U）：3.3 写“油缸吸进空气和紧固件松动均会造成液压系统噪声大……定时对紧固件进行加固”，只作紧固件松动致液压噪声的跨品牌弱旁证；厂级常见故障分析、非单次事故，不套用其滤板损坏统计等数值。 【跨品牌分级：B】"
+    quote: 油缸吸进空气和紧固件松动均会造成液压系统噪声大
 - id: c3
   cause: 液压油粘度过大
   prior: medium
@@ -92,14 +92,6 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r7
     quote: 液压油粘度过大
-  - type: case
-    case_id: jinbang-chemical-fbxy-filter-press-2023
-    title: 厢式压滤机常见故障分析与解决方法
-    author: 未署名
-    year: 2023
-    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
-    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.5.1 写油液粘度大、流动阻力增加产生噪声；只作油粘度过大跨品牌弱旁证，不套数值。
-    quote: 油液粘度大，流动阻力增加
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

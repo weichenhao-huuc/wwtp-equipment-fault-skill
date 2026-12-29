@@ -42,6 +42,35 @@ PRIOR = {"high", "medium", "low"}
 SRC_TYPES = {"manual", "regulation", "case", "experience"}
 OPTION_TARGETS = ("then", "conclude", "see", "other")
 
+# 案例来源防回归（2026-12-29 证据可套用性审计 P2）：
+# 1) 所有 case 来源必须写 note 说明借用边界；
+# 2) 三类历史高发错配条目按“案例原文必须出现的语义词”做轻量闸门，防止再次只凭零件名/原因代码硬挂。
+CASE_NOTE_HINTS = (
+    "不套", "不支撑", "不适用", "不借", "不计", "不新增", "不确认", "不写", "不能",
+    "仅作", "边界", "低置信", "弱旁证", "不证明", "不等同",
+)
+ZTURBO_B_TROUBLESHOOT_ENTRIES = {
+    "centrifugal-blower-zturbo-b-discharge-pressure-overlimit",
+    "centrifugal-blower-zturbo-b-discharge-temp-overlimit",
+    "centrifugal-blower-zturbo-b-inlet-temp-overlimit",
+    "centrifugal-blower-zturbo-b-motor-temp-overlimit",
+    "centrifugal-blower-zturbo-b-start-timeout",
+    "centrifugal-blower-zturbo-b-speed-abnormal",
+    "centrifugal-blower-zturbo-b-vfd-alarm",
+    "centrifugal-blower-zturbo-b-vfd-current-overlimit",
+    "centrifugal-blower-zturbo-b-vfd-temp-overlimit",
+    "centrifugal-blower-zturbo-b-vibration-sensor-fault",
+}
+ZTURBO_B_CASE_TERMS = ("离心", "气悬浮", "磁悬浮", "高速电机", "永磁电机", "ZTURBO")
+HEATER_CAUSE_TERMS = {
+    "c1": ("接线", "短路", "绝缘", "松动"),
+    "c2": ("热继电器", "热保护", "整定", "加热器", "启动器"),
+    "c3": ("螺旋桨", "叶轮", "杂物", "缠绕", "卡阻", "堵塞"),
+    "c4": ("控制柜", "过热", "温升", "散热", "通风"),
+    "c5": ("轴承",),
+}
+MARTIN_SPILLAGE_TERMS = ("撒料", "落料", "漏料", "溢料")
+
 
 def norm(s: str) -> str:
     return re.sub(r"\s+", "", str(s))
@@ -87,7 +116,8 @@ class ManualCache:
         return self._d[doc]
 
 
-def check_source(s, excerpts, manuals, errs: list[str], where: str) -> None:
+def check_source(s, excerpts, manuals, errs: list[str], where: str,
+                 entry_id: str | None = None, cause_id: str | None = None) -> None:
     if not isinstance(s, dict):
         errs.append(f"{where}: 不是映射")
         return
@@ -120,13 +150,39 @@ def check_source(s, excerpts, manuals, errs: list[str], where: str) -> None:
         for k in ("case_id", "title", "author", "year", "venue"):
             if not s.get(k):
                 errs.append(f"{where}: case 来源缺字段 {k}")
+        cnote = str(s.get("note") or "")
+        if not cnote.strip():
+            errs.append(f"{where}: case 来源必须有 note 写明借用边界")
+        elif not any(h in cnote for h in CASE_NOTE_HINTS):
+            errs.append(f"{where}: case note 未写明限制/借用边界（如不套数值、仅作弱旁证、不支撑某分支）")
         cid = s.get("case_id")
         if cid:
             p = CASES / f"{cid}.md"
             if not p.exists():
                 errs.append(f"{where}: 案例摘录 references/cases/{cid}.md 不存在")
-            elif norm(quote) not in norm(p.read_text(encoding="utf-8")):
-                errs.append(f"{where}: quote 与案例摘录 {cid} 对不上（需逐字抄录）")
+            else:
+                ctext = p.read_text(encoding="utf-8")
+                if norm(quote) not in norm(ctext):
+                    errs.append(f"{where}: quote 与案例摘录 {cid} 对不上（需逐字抄录）")
+                # 防回归闸门：按案例原文语义词校验，而不是只凭零件名/原因代码
+                if entry_id in ZTURBO_B_TROUBLESHOOT_ENTRIES:
+                    if not any(t in ctext for t in ZTURBO_B_CASE_TERMS):
+                        errs.append(
+                            f"{where}: ZTURBO B 排故点清单条目只接受含离心/气悬浮/磁悬浮/高速电机语境的案例，"
+                            f"{cid} 原文无对应证据"
+                        )
+                if entry_id == "surface-aerator-aqua-jet-heater-trips":
+                    terms = HEATER_CAUSE_TERMS.get(str(cause_id))
+                    if terms and not any(t in ctext for t in terms):
+                        errs.append(
+                            f"{where}: Aqua-Jet 加热器跳闸条目 {cause_id} 需案例原文含 {'/'.join(terms)} 对应证据，"
+                            f"{cid} 原文无对应语义"
+                        )
+                if entry_id == "belt-conveyor-martin-lumps-spillage":
+                    if not any(t in ctext for t in MARTIN_SPILLAGE_TERMS):
+                        errs.append(
+                            f"{where}: Martin 撒料条目需案例原文提到撒料/落料/漏料/溢料，{cid} 原文无对应现象"
+                        )
     elif st == "experience":
         if not s.get("url"):
             errs.append(f"{where}: experience 来源缺 url")
@@ -167,7 +223,8 @@ def check_fault(p: Path, data, all_ids: set[str], excerpts, manuals) -> list[str
         if c.get("prior") not in PRIOR:
             errs.append(f"causes[{i}]({cid}) prior({c.get('prior')}) 不是 high/medium/low")
         for j, s in enumerate(c.get("sources") or []):
-            check_source(s, excerpts, manuals, errs, f"causes[{i}]({cid}).sources[{j}]")
+            check_source(s, excerpts, manuals, errs, f"causes[{i}]({cid}).sources[{j}]",
+                         entry_id=str(data.get("id")), cause_id=str(cid))
 
     # ---- triage ----
     nodes = data.get("triage") or []

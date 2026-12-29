@@ -106,7 +106,7 @@ causes:
     author: Environmental Protection Agency (EPA) Ireland
     year: 2023
     venue: 爱尔兰环境保护署（EPA）饮用水审计报告（官方监管 PDF）
-    note: 监管机构官方审计报告，跨品牌、无型号、非 DDA-FC/FCM 证明弱旁证：原文将一台氯加药泵故障归因为“low differential pressure”，更换多功能阀后恢复；未写泵品牌/型号/泵型、未写 warning/alarm 字样与压差数值，只按“吸排压差过低→检查/更换排放侧阀件”机理弱挂，不套用 3 bar/2 bar 等数值，不计型号级覆盖。
+    note: "监管机构官方审计报告，跨品牌、无型号、非 DDA-FC/FCM 证明弱旁证：原文将一台氯加药泵故障归因为“low differential pressure”，更换多功能阀后恢复；未写泵品牌/型号/泵型、未写 warning/alarm 字样与压差数值，只按“吸排压差过低→检查/更换排放侧阀件”机理弱挂，不套用 3 bar/2 bar 等数值，不计型号级覆盖。 【审计边界：有条件套用】监管机构官方报告，跨品牌无型号；原文未写报警字样，实际处置为更换多功能阀；目标 fix'安装约 3 bar 弹簧阀'来自手册，不套 3 bar"
     quote: The issue with the chlorine pumps was attributed to 'low differential pressure' affecting one pump and a 'discharge leak' on the other. A contractor visited the plant on the evening of 22/11/2023 and replaced a multi-function value on one chlorine pump.
 - id: c4
   cause: 当Q < 1 l/h 时压力加载阀泄漏。

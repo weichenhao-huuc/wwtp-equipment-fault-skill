@@ -138,7 +138,7 @@ causes:
     author: Riki Candra Putra、Jamaludin
     year: 2025
     venue: 'Motor Bakar: Jurnal Teknik Mesin, Vol. 9 No. 4 (2025), DOI 10.31000/mbjtm.v9i4.14794（印度尼西亚开放获取期刊）'
-    note: 同上 BN 10-6L 案例：首次投运即出现异常噪声和容量不足，现场吸程 4 m 高于数据表 max 2.5 m；只作 8-r4 吸程过大→P7 噪声跨规格弱旁证，不套数值。
+    note: "同上 BN 10-6L 案例：首次投运即出现异常噪声和容量不足，现场吸程 4 m 高于数据表 max 2.5 m；只作 8-r4 吸程过大→P7 噪声跨规格弱旁证，不套数值。 【审计边界：有条件套用】印尼开放获取期刊实测，SEEPEX BN 10-6L 同品牌同系列但超本 line 规格范围；不套 4m/2.5m/6.5%/125℃，不计本 line 型号级覆盖"
     quote: Kerusakan awal terlihat saat pertama kali pompa digunakan yaitu timbulnya suara yang tidak normal dan kapasitas yang kurang.
 - id: c3
   cause: 联轴器需检查（原表原因栏为操作指令 Check coupling.）

@@ -79,14 +79,6 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r6
     quote: 滤布破裂
-  - type: case
-    case_id: jinbang-chemical-fbxy-filter-press-2023
-    title: 厢式压滤机常见故障分析与解决方法
-    author: 未署名
-    year: 2023
-    venue: 人人文库（renrendoc.com）个人上传 DOCX（上传时间 2023-01-29，未署名、无原刊）
-    note: 锦邦化工污水处理厂 FBXY 厢式压滤机（无署名、低置信，非景津 KZG-U）：3.3 写滤布破损、泄漏可使滤液浑浊；只作滤布破损致滤液浑（原文用“浑浊”）跨品牌弱旁证，不套用 300 m²/1360×1360×65 等数值。
-    quote: 滤布破损、泄漏可使滤液浑浊
 - id: c2
   cause: 滤布选择不当
   prior: medium
@@ -97,6 +89,30 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r6
     quote: 滤布选择不当
+  - type: case
+    case_id: tongliao-jinmei-filter-cloth-2020
+    title: 煤制乙二醇恩德炉废水污泥压滤工艺改进
+    author: 王辉锋
+    year: 2020
+    venue: 《煤化工》2020 年第 48 卷第 1 期 57–60 页（中文技术期刊）
+    note: 通辽金煤化工 3 台 KM250/1600 快速隔膜压滤机（原文未写厂家/品牌，非景津 KZG-U）：原机滤布透气率过大导致穿滤时间过长，同时入料初期压力过高造成滤液长期浑浊，两项共同作用；原文用“透气率”，不等同 c3“开孔过大”；只作滤布选型不当弱旁证，不套用透气率、流量等数值。
+    quote: 这进一步验证了原机滤布透气率过大，导致压滤机穿滤时间过长
+  - type: case
+    case_id: nalinhe-2-coal-prep-filter-press-2020
+    title: 穿流式压滤机在纳林河二号矿井选煤厂的应用
+    author: 陈力
+    year: 2020
+    venue: 《煤炭加工与综合利用》2020 年第 7 期 22–24、29 页（中文技术期刊；正文据第三方检索快照）
+    note: 纳林河二号矿井选煤厂穿流式自动压滤机 ZCCA-16/100/30（跨品牌、跨型号、跨结构，非景津 KZG-U）：5.2 常见故障写“喷浆及滤液浑浊……有可能是滤布选择不当”，同时列杂物/滤布折叠、密封圈破损，多因并列、非单次事故认定；只作低置信弱旁证，不套用 ZCCA 型号、处理量、水分等数值。
+    quote: 当出现喷浆及滤液浑浊情况,可能是有杂物或滤布折叠等造成,也有可能是滤布选择不当,密封圈破损的原因所致,应对症处理
+  - type: case
+    case_id: xinjiang-huatai-filter-press-fault-analysis
+    title: 板框式压滤机常见故障分析及改造方案
+    author: 肖富强
+    year: 未标明
+    venue: 《中国化工贸易》网站第 78 页（原文只显示期刊网址/页码，年卷期未显示，题录待核）
+    note: 新疆华泰重化工 XMZ 系列厢式压滤机（原文未写具体型号/厂家，非景津 KZG-U）：故障表“滤液不清—2.滤布选择不当”只作表列原因弱旁证、不是单次事故认定；道客巴巴转载页年卷期未显示、题录待核，仅作低置信弱旁证，不套用 XMZ 系列、<0.5 mm 等信息。
+    quote: 1 滤液不清 1.滤板破损 2.滤布选择不当 3.滤布开孔过大 4.滤布袋缝合处开线 5.滤布带缝合处针脚过大
 - id: c3
   cause: 滤布开孔过大
   prior: medium
@@ -107,6 +123,14 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r6
     quote: 滤布开孔过大
+  - type: case
+    case_id: xinjiang-huatai-filter-press-fault-analysis
+    title: 板框式压滤机常见故障分析及改造方案
+    author: 肖富强
+    year: 未标明
+    venue: 《中国化工贸易》网站第 78 页（原文只显示期刊网址/页码，年卷期未显示，题录待核）
+    note: 新疆华泰重化工 XMZ 系列厢式压滤机（原文未写具体型号/厂家，非景津 KZG-U）：故障表“滤液不清—3.滤布开孔过大”只作表列原因弱旁证、不是单次事故认定；无更具体厂级案例；道客巴巴转载页年卷期未显示、题录待核，仅作低置信弱旁证，不套用 XMZ 系列、<0.5 mm 等信息。
+    quote: 1 滤液不清 1.滤板破损 2.滤布选择不当 3.滤布开孔过大 4.滤布袋缝合处开线 5.滤布带缝合处针脚过大
 - id: c4
   cause: 滤布缝合处开线
   prior: medium
@@ -117,6 +141,14 @@ causes:
     doc: plate-filter-jingjin-kzg
     section: 9-r6
     quote: 滤布缝合处开线
+  - type: case
+    case_id: xinjiang-huatai-filter-press-fault-analysis
+    title: 板框式压滤机常见故障分析及改造方案
+    author: 肖富强
+    year: 未标明
+    venue: 《中国化工贸易》网站第 78 页（原文只显示期刊网址/页码，年卷期未显示，题录待核）
+    note: 新疆华泰重化工 XMZ 系列厢式压滤机（原文未写具体型号/厂家，非景津 KZG-U）：故障表“滤液不清—4.滤布袋缝合处开线”（仅多“袋”字），只作表列原因弱旁证、不是单次事故认定；无更具体厂级案例；道客巴巴转载页年卷期未显示、题录待核，仅作低置信弱旁证，不套用 XMZ 系列、<0.5 mm 等信息。
+    quote: 1 滤液不清 1.滤板破损 2.滤布选择不当 3.滤布开孔过大 4.滤布袋缝合处开线 5.滤布带缝合处针脚过大
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

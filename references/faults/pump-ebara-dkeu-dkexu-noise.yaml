@@ -106,7 +106,7 @@ causes:
         author: "袁保国（河南省商丘）"
         year: 2023
         venue: "期刊网（chinaqikan.com），原刊未标注"
-        note: "某中型排水泵站潜污泵（未写品牌/型号）：橡胶轴承磨损、叶片磨损不均→运行噪音/振动，需更换磨损轴承和叶轮；橡胶轴承与本库滚动轴承结构不同，只作“轴承/叶轮磨损→振动/噪音”的跨品牌机理旁证，不套用磨损数值。"
+        note: "某中型排水泵站潜污泵（未写品牌/型号）：橡胶轴承磨损、叶片磨损不均→运行噪音/振动，需更换磨损轴承和叶轮；橡胶轴承与本库滚动轴承结构不同，只作“轴承/叶轮磨损→振动/噪音”的跨品牌机理旁证，不套用磨损数值。 【审计边界：有条件套用】某中型排水泵站潜污泵，**橡胶轴承**磨损+叶片磨损不均（约 2mm）→噪音振动；与滚动轴承结构不同；不套 2mm/50mm 【跨品牌分级：A】"
         quote: "2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。"
   - id: c2
     cause: 泵堵塞。
@@ -119,20 +119,12 @@ causes:
         section: "7"
         quote: "Clogged pump."
       - type: case
-        case_id: "luoyang-drainage-qw-pump-faults"
-        title: "QW系列潜污泵的故障分析及处理"
-        author: "王锋、沈志辉（洛阳市市政排水泵站管理所）"
-        year: "未标注（页面未显示原期刊名、年份）"
-        venue: "道客巴巴文档预览页（行业技术文章，题录不全）"
-        note: "洛阳市市政排水泵站管理所 10 座泵站 40 余台 QW 泵多年运行汇总（非单次事故、未写具体泵站/机号/品牌型号，跨品牌弱旁证）：叶轮被轮胎、铁丝团等杂物缠绕→明显振动，清理后处理；原文未写噪声、未测振动值，只作堵塞→振动弱旁证，不套数值。"
-        quote: "②叶轮被轮胎、铁丝团等杂物缠绕，常伴有明显振动。清理出缠绕杂物，检查并处理拦污栅。"
-      - type: case
         case_id: "grundfos-kxg034-2024"
         title: "Mitigating Persistent Clogging Challenges at Plant KXG 034"
         author: "Grundfos（官方案例，未署名）"
         year: 2024
         venue: "Grundfos 官方案例（厂商案例）"
-        note: "马来西亚 Port Klang KXG 034 泵站两台不同品牌泵（原文未写原泵品牌/型号，厂商案例跨品牌弱旁证）：反复堵塞→破坏性振动并损伤轴承/轴封，后更换水力部件运行正常；只作堵塞→振动弱旁证，不套型号数值。"
+        note: "马来西亚 Port Klang KXG 034 泵站两台不同品牌泵（原文未写原泵品牌/型号，厂商案例跨品牌弱旁证）：反复堵塞→破坏性振动并损伤轴承/轴封，后更换水力部件运行正常；只作堵塞→振动弱旁证，不套型号数值。 【审计边界：有条件套用】同工况市政污水泵站，堵塞机理通用；原泵非格兰富且无型号，不计型号级覆盖；同一案例复用 12 次跨 7 个品牌系列 【跨品牌分级：A】"
         quote: "Unfortunately, these pumps have been experiencing recurring clogging issues, leading to disruptive vibrations that inflicted damage upon components such as bearings and shaft seals."
   - id: c3
     cause: 汽蚀或涡流。
@@ -160,7 +152,7 @@ causes:
         author: "Johannes Büker、Paul Werner"
         year: 2025
         venue: "Water Online（Guest Column，2025-12-10）"
-        note: "德国 Greifswald 污水公司主泵站 5 台底座式泵（未写品牌/型号，跨结构弱旁证）：叶轮排出流压力脉动激发管路与建筑结构振动并辐射噪声；加主动阻尼后压力波降>90%。原文未用 resonance 诊断词，只作管路/基础振动弱旁证，不套数值。"
+        note: "德国 Greifswald 污水公司主泵站 5 台底座式泵（未写品牌/型号，跨结构弱旁证）：叶轮排出流压力脉动激发管路与建筑结构振动并辐射噪声；加主动阻尼后压力波降>90%。原文未用 resonance 诊断词，只作管路/基础振动弱旁证，不套数值。 【审计边界：有条件套用】底座式干式泵→潜水排污泵，跨结构 C 级；原文未用 resonance 诊断，压力脉动激发管路振动≠共振，不套 90% 降幅 【跨品牌分级：B】"
         quote: "The pressure waves excite the pipeline system to vibrate — and radiate as airborne sound inside and outside the pumping station."
       - type: case
         case_id: "cross-irondequoit-wwtp-vibration-2006"
@@ -168,7 +160,7 @@ causes:
         author: "Allen P. Sehlhoff、Glen Curtis、Rick Henry、Rex Huttes、Garr Jones、Don Song"
         year: 2006
         venue: "WEFTEC 2006 会议论文（Water Environment Foundation）"
-        note: "美国 Cross-Irondequoit 提升泵站 4 台 800 hp 干坑泵（未写品牌，跨结构弱旁证）：泵基础与电机支承不当加剧振动，改造基础与独立支承后振动消除。原文非明确共振诊断，只作基础/支承振动弱旁证，不套数值。"
+        note: "美国 Cross-Irondequoit 提升泵站 4 台 800 hp 干坑泵（未写品牌，跨结构弱旁证）：泵基础与电机支承不当加剧振动，改造基础与独立支承后振动消除。原文非明确共振诊断，只作基础/支承振动弱旁证，不套数值。 【审计边界：有条件套用】800hp 干坑长轴/底吸卧式泵→潜水排污泵，跨结构；只借'泵基础/电机支承布置不当→振动'机理，不套 790rpm/0.3 mils；grundfos#c8 仅支撑'基座支架'分支，不支撑自动耦合/导轨分支 【跨品牌分级：B】"
         quote: "Inadequate pump bases and a poor motor support configuration exacerbated the vibration problems."
   - id: c5
     cause: 转动部件与固定部件接触。
@@ -196,7 +188,7 @@ causes:
         author: "袁保国（河南省商丘）"
         year: 2023
         venue: "期刊网（chinaqikan.com），原刊未标注"
-        note: "某中型排水泵站潜污泵（未写品牌型号，跨品牌弱旁证）：叶片磨损不均约 2 mm、外缘破损有毛刺；运行时有明显噪音和振动，检修更换轴承和叶轮。只作叶轮损坏→噪声/振动弱旁证，不套磨损数值；同案已挂本条目 c1 内部磨损。"
+        note: "某中型排水泵站潜污泵（未写品牌型号，跨品牌弱旁证）：叶片磨损不均约 2 mm、外缘破损有毛刺；运行时有明显噪音和振动，检修更换轴承和叶轮。只作叶轮损坏→噪声/振动弱旁证，不套磨损数值；同案已挂本条目 c1 内部磨损。 【审计边界：有条件套用】某中型排水泵站潜污泵，**橡胶轴承**磨损+叶片磨损不均（约 2mm）→噪音振动；与滚动轴承结构不同；不套 2mm/50mm 【跨品牌分级：A】"
         quote: "2)叶片磨损不均，磨损深度约2mm，叶片外缘破损有毛刺。"
       - type: case
         case_id: "cayuga-heights-wwtp-pump-noise-2025"
@@ -204,7 +196,7 @@ causes:
         author: "Wilo USA（官方案例，未署名）"
         year: "未标注（PDF 未标日期；村政府公告称收录于 Wilo 2025 年 1 月通讯）"
         venue: "Wilo USA 官方案例 PDF（厂商案例）"
-        note: "美国 Cayuga Heights 污水厂老旧 Allis-Chalmers 端吸泵（干式、未写型号，跨结构弱旁证）：叶轮磨损/老化且需高速运行→噪声显著，更换 Wilo-Rexa Norm 并降速后噪声下降。原文未直写超出允许工况点，不套型号数值。"
+        note: "美国 Cayuga Heights 污水厂老旧 Allis-Chalmers 端吸泵（干式、未写型号，跨结构弱旁证）：叶轮磨损/老化且需高速运行→噪声显著，更换 Wilo-Rexa Norm 并降速后噪声下降。原文未直写超出允许工况点，不套型号数值。 【审计边界：有条件套用】干式端吸泵→潜水排污泵跨结构；ebara#c6 借'叶轮磨损→噪声'，wilo-rexa-pro-s03#c1 仅作'高转速/偏离设计工况→噪声'低置信线索；不套工况点数值 【跨品牌分级：B】"
         quote: "The old pumps were plagued by wear and tear on the impellers, casting tolerance issues, and the necessity of running at high speeds, which resulted in excessive energy consumption, frequent maintenance, and ongoing downtime."
 safety:
   - clause: "3.2.5"

@@ -99,7 +99,7 @@ causes:
     author: "Jane Cooper"
     year: 2025
     venue: "Franklin Miller, Inc. 官网 · Latest News / Case Study（厂商客户案例，带推广性质）"
-    note: "美国加州 Scotts Valley 市污水处理厂浮渣螺杆泵（原文只称 screw pump/浮渣泵，未写品牌/型号，非 NETZSCH NEMO NM BY，也未确认是单螺杆 progressive cavity 泵）：抹布/湿巾进入泵内缠绕，泵 ragged up、couldn’t turn，每周至少一次拆泵用大扳手手动转动清除；初沉池至浮渣井加装 SUPER SHREDDER 后未再缠绕。只作“异物入泵→卡住不能转动→清除异物”的跨品牌 L2 弱旁证；原文未写过载/启动失败，不挂 drive-overload/no-start 的 8-r4，不把加装破碎机写成 NM BY 处置。"
+    note: "美国加州 Scotts Valley 市污水处理厂浮渣螺杆泵（原文只称 screw pump/浮渣泵，未写品牌/型号，非 NETZSCH NEMO NM BY，也未确认是单螺杆 progressive cavity 泵）：抹布/湿巾进入泵内缠绕，泵 ragged up、couldn’t turn，每周至少一次拆泵用大扳手手动转动清除；初沉池至浮渣井加装 SUPER SHREDDER 后未再缠绕。只作“异物入泵→卡住不能转动→清除异物”的跨品牌 L2 弱旁证；原文未写过载/启动失败，不挂 drive-overload/no-start 的 8-r4，不把加装破碎机写成 NM BY 处置。 【审计边界：有条件套用】固废破碎设备厂商推广案例，浮渣螺杆泵未写品牌型号、未确认单螺杆/PCP；不计型号级覆盖 【跨品牌分级：A】"
     quote: "This screw pump would rag up monthly, forcing the operators to take it apart and use large wrenches to manually turn the pump to remove the clogged rags and wipes."
 - id: c2
   cause: The temperature of the liquid medium is too high, the stator is too ductile.
@@ -147,7 +147,7 @@ causes:
     author: "黄山黄泵单螺杆泵有限公司（官网“服务小贴士”，未署名）"
     year: 2021
     venue: "黄山黄泵单螺杆泵有限公司官网·服务小贴士（厂商技术服务案例）"
-    note: "匿名厂名（山东某科技有限公司）的跨品牌弱旁证：黄泵 HDNE085S2A10K15 / HDLN38S1A10K1 长时间带料停机且未定期盘车，泵内介质干涸→无法启动，联轴器处管钳盘车阻力大，加介质润滑并缓慢盘车后恢复。原文主诉为无法启动、盘车困难，非明确“卡死/堵转”或拆检报告；只作“介质干涸→盘车阻力大/启动困难”的弱旁证，不套用盘车操作或型号，不计型号级覆盖。"
+    note: "匿名厂名（山东某科技有限公司）的跨品牌弱旁证：黄泵 HDNE085S2A10K15 / HDLN38S1A10K1 长时间带料停机且未定期盘车，泵内介质干涸→无法启动，联轴器处管钳盘车阻力大，加介质润滑并缓慢盘车后恢复。原文主诉为无法启动、盘车困难，非明确“卡死/堵转”或拆检报告；只作“介质干涸→盘车阻力大/启动困难”的弱旁证，不套用盘车操作或型号，不计型号级覆盖。 【审计边界：可直接套用】黄泵单螺杆泵→NETZSCH NM BY，同功能同结构 A 级；不套型号与化工介质数值 【跨品牌分级：A】"
     quote: "售服工程师用管钳在联轴器处盘车后发现初步盘车很困难、阻力大"
 - id: c6
   cause: The pump is running dry.

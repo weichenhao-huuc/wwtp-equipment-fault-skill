@@ -52,14 +52,6 @@ causes:
         doc: grundfos-sl1-slv
         section: "10.7"
         quote: "泵转向错误。"
-      - type: case
-        case_id: "taiyuan-fendong-check-valve-reverse-2025"
-        title: "太原城管：汾东污水处理厂 紧急抢修产水泵逆止阀 全力保障生产运行安全"
-        author: "太原市城市排水管理中心（今日头条“太原广播电视台法制”转引，未署名作者）"
-        year: 2025
-        venue: "今日头条“太原广播电视台法制”（转引太原市城市排水管理中心供稿）"
-        note: "太原汾东污水处理厂 MBR 膜池产水泵（未写品牌/型号，非潜水排污泵、非 SL1）：逆止阀故障伴电机倒转→运转声音异常、流量下降，更换逆止阀后恢复；只作“反转→异常声响”的跨品牌、跨结构弱旁证，原文只写“声音与往日不同”、未写噪声分贝或“噪声大”、未写振动过度，反转由止回阀故障引起而非相序错误；不套用数值，不计型号级覆盖。"
-        quote: "当日，工作人员在常规巡查时敏锐地察觉到产水泵流量明显下降，运转声音也与往日不同。维修车间立即展开全面排查，凭借丰富的经验，最终确定是逆止阀突发故障，并且伴有电机倒转。"
   - id: c2
     cause: 叶轮被杂物堵塞。
     prior: high
@@ -76,7 +68,7 @@ causes:
         author: "Grundfos（官方案例，未署名）"
         year: 2024
         venue: "Grundfos 官方案例（厂商案例）"
-        note: "格兰富官方案例（马来西亚 KXG 034 泵站）：两台不同品牌泵反复堵塞，堵塞引起振动（disruptive vibrations），并损伤轴承、轴封；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“叶轮堵塞→振动/轴承轴封损伤”的跨品牌旁证，不套用 SL1 型号。"
+        note: "格兰富官方案例（马来西亚 KXG 034 泵站）：两台不同品牌泵反复堵塞，堵塞引起振动（disruptive vibrations），并损伤轴承、轴封；换 Open S-Tube 液压后运行正常。原泵不是格兰富，未写型号；只作“叶轮堵塞→振动/轴承轴封损伤”的跨品牌旁证，不套用 SL1 型号。 【审计边界：有条件套用】同工况市政污水泵站，堵塞机理通用；原泵非格兰富且无型号，不计型号级覆盖；同一案例复用 12 次跨 7 个品牌系列 【跨品牌分级：A】"
         quote: "Plant KXG 034 utilizes two different pump brands for its operation. Unfortunately, these pumps have been experiencing recurring clogging issues, leading to disruptive vibrations that inflicted damage upon components such as bearings and shaft seals."
 safety:
   - clause: "3.2.5"
