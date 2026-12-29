@@ -2335,3 +2335,32 @@
 {"id": "t2335", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
 {"id": "t2336", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
 {"id": "t2337", "fault": "screw-pump-seepex-bn-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id":"t2338","fault":"mixer-ksb-amamix-no-flow","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2339","fault":"mixer-ksb-amamix-no-flow","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t2340","fault":"mixer-ksb-amamix-no-flow","answers":{"q3":"a","q2":"b","q1":"b"},"expect":"conclude:c3"}
+{"id":"t2341","fault":"mixer-ksb-amamix-no-flow","answers":{"q3":"b","q4":"a","q2":"b","q1":"b"},"expect":"conclude:c4"}
+{"id":"t2342","fault":"mixer-ksb-amamix-no-flow","answers":{"q5":"a","q3":"b","q4":"b","q2":"b","q1":"b"},"expect":"conclude:c5"}
+{"id":"t2343","fault":"mixer-ksb-amamix-no-flow","answers":{"q5":"b","q3":"b","q4":"b","q2":"b","q1":"b"},"expect":"other"}
+{"id":"t2344","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2345","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t2346","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q3":"a","q2":"b","q1":"b"},"expect":"conclude:c3"}
+{"id":"t2347","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q3":"b","q4":"a","q2":"b","q1":"b"},"expect":"conclude:c4"}
+{"id":"t2348","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q5":"a","q3":"b","q4":"b","q2":"b","q1":"b"},"expect":"conclude:c5"}
+{"id":"t2349","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q5":"b","q2":"b","q4":"b","q3":"b","q6":"a","q1":"b"},"expect":"conclude:c6"}
+{"id":"t2350","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q5":"b","q2":"b","q4":"b","q3":"b","q6":"b","q7":"a","q1":"b"},"expect":"conclude:c7"}
+{"id":"t2351","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q5":"b","q2":"b","q8":"a","q4":"b","q3":"b","q6":"b","q7":"b","q1":"b"},"expect":"conclude:c8"}
+{"id":"t2352","fault":"mixer-ksb-amamix-insufficient-flow","answers":{"q5":"b","q2":"b","q8":"b","q4":"b","q3":"b","q6":"b","q7":"b","q1":"b"},"expect":"other"}
+{"id":"t2353","fault":"mixer-ksb-amamix-overcurrent","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2354","fault":"mixer-ksb-amamix-overcurrent","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t2355","fault":"mixer-ksb-amamix-overcurrent","answers":{"q3":"a","q2":"b","q1":"b"},"expect":"conclude:c3"}
+{"id":"t2356","fault":"mixer-ksb-amamix-overcurrent","answers":{"q3":"b","q4":"a","q2":"b","q1":"b"},"expect":"conclude:c4"}
+{"id":"t2357","fault":"mixer-ksb-amamix-overcurrent","answers":{"q5":"a","q3":"b","q4":"b","q2":"b","q1":"b"},"expect":"conclude:c5"}
+{"id":"t2358","fault":"mixer-ksb-amamix-overcurrent","answers":{"q5":"b","q2":"b","q4":"b","q3":"b","q6":"a","q1":"b"},"expect":"conclude:c6"}
+{"id":"t2359","fault":"mixer-ksb-amamix-overcurrent","answers":{"q5":"b","q2":"b","q4":"b","q3":"b","q6":"b","q1":"b"},"expect":"other"}
+{"id":"t2360","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t2361","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q1":"b","q2":"a"},"expect":"conclude:c2"}
+{"id":"t2362","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q3":"a","q2":"b","q1":"b"},"expect":"conclude:c3"}
+{"id":"t2363","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q3":"b","q4":"a","q2":"b","q1":"b"},"expect":"conclude:c4"}
+{"id":"t2364","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q5":"a","q3":"b","q4":"b","q2":"b","q1":"b"},"expect":"conclude:c5"}
+{"id":"t2365","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q5":"b","q2":"b","q4":"b","q3":"b","q6":"a","q1":"b"},"expect":"conclude:c6"}
+{"id":"t2366","fault":"mixer-ksb-amamix-vibration-noise","answers":{"q5":"b","q2":"b","q4":"b","q3":"b","q6":"b","q1":"b"},"expect":"other"}

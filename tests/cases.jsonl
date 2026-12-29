@@ -690,3 +690,7 @@
 {"id": "c690", "kind": "diagnose", "text": "SEEPEX BN 2-12S 轴封泄漏：泵传动箱或驱动装置内轴承损坏", "expect": "screw-pump-seepex-bn-shaft-seal-leak"}
 {"id": "c691", "kind": "diagnose", "text": "SEEPEX BN 2-12S 轴封泄漏：机械密封损坏", "expect": "screw-pump-seepex-bn-shaft-seal-leak"}
 {"id": "c692", "kind": "out_of_scope", "text": "SEEPEX MD 0015-24 螺杆泵定子过早磨损", "expect": null}
+{"id": "c693", "kind": "diagnose", "text": "KSB Amamix 潜水搅拌器不出流", "expect": "mixer-ksb-amamix-no-flow"}
+{"id": "c694", "kind": "diagnose", "text": "Amamix 潜水搅拌器流量不足", "expect": "mixer-ksb-amamix-insufficient-flow"}
+{"id": "c695", "kind": "diagnose", "text": "凯士比 Amamix 过流", "expect": "mixer-ksb-amamix-overcurrent"}
+{"id": "c696", "kind": "diagnose", "text": "KSB Amamix 潜水搅拌器振动大", "expect": "mixer-ksb-amamix-vibration-noise"}

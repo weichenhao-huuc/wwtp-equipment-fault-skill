@@ -1,0 +1,245 @@
+id: mixer-ksb-amamix-insufficient-flow
+equipment: 潜水搅拌器（潜水推流/搅拌设备）
+applies_to:
+  brand: KSB（凯士比）
+  series: Amamix 潜水搅拌器
+  models:
+  - KSB Amamix 潜水搅拌器（IOM 表 5 设计代号覆盖 Amamix 200、300、400、600；电机规格 0、2、3、4、6、8、10，极数 4、6、8、12，材质 G 灰铸铁或 C 不锈钢，UD 或 UM 非防爆、YD 或 YM 防爆；具体型号、功率、电压、频率、转速、电流、重量按铭牌；不含 Amamix direct、Amaprop、Amaprop 1000、Amarex、Sulzer ABS RW 及其他厂家潜水搅拌器或推流器）
+title: KSB Amamix 潜水搅拌器流量不足（转向错误、安装位置不当、叶轮损坏、内部件磨损、缺相、星三角仅星形、液位过低）
+phenomenon:
+- KSB Amamix 潜水搅拌器流量不足
+- Amamix 潜水搅拌器流量不足
+- Amamix 搅拌器推流不足
+- 凯士比 Amamix 潜水搅拌器水量小
+- Amamix 潜水搅拌器搅拌效果差
+- KSB Amamix 300 潜水搅拌器流量不足
+triage:
+- id: q1
+  ask: 按 8-r1 核对：从电机端看叶轮轮毂，转向是否为顺时针（手册要求逆时针 anti-clockwise）？
+  why: 手册第 8 章表 14 的 8-r1 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r1 这一条原因
+  options:
+  - key: a
+    text: 叶轮反转（从电机端看轮毂为顺时针）
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r2 核对：安装位置、搅拌器间距或流道是否有问题（位置不合理、间距过长、流道有障碍物）？
+  why: 手册第 8 章表 14 的 8-r2 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r2 这一条原因
+  options:
+  - key: a
+    text: 安装位置不合理、间距过长或流道有障碍物
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r4 核对：吊出或拆检是否发现叶轮叶片断裂、脱落、变形或损坏？
+  why: 手册第 8 章表 14 的 8-r4 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r4 这一条原因
+  options:
+  - key: a
+    text: 叶轮损坏（叶片断裂、脱落、变形等）
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r5 核对：拆检或运行检查是否发现内部件磨损（轴承、机械密封、轴颈等）并伴推流不足？
+  why: 手册第 8 章表 14 的 8-r5 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r5 这一条原因
+  options:
+  - key: a
+    text: 内部件磨损（轴承、机械密封、轴颈等）
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r6 核对：转向是否错误（本行同列 B/C/D，本条目只按 B 流量不足核对；不再重复挂新丰案例）？
+  why: 手册第 8 章表 14 的 8-r6 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r6 这一条原因
+  options:
+  - key: a
+    text: 叶轮反转导致推流不足（仅有 B 现象证据）
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 8-r9 核对：是否缺相，电机仅两相运行（检查熔断器、电源及电缆接线）？
+  why: 手册第 8 章表 14 的 8-r9 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r9 这一条原因
+  options:
+  - key: a
+    text: 发现一相熔断/缺相，电机仅两相运行
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来
+    then: q7
+- id: q7
+  ask: 按 8-r12 核对（仅星三角启动配置）：电机是否只在星形接法运行、未切换至三角形？
+  why: 手册第 8 章表 14 的 8-r12 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r12 这一条原因
+  options:
+  - key: a
+    text: 星三角配置下电机仅在星形运行
+    conclude:
+    - c7
+  - key: b
+    text: 未见/不符合
+    then: q8
+  - key: c
+    text: 看不出来
+    then: q8
+- id: q8
+  ask: 按 8-r13 核对：运行中液位是否下降过多（低于手册最低液位 WT min 要求）？
+  why: 手册第 8 章表 14 的 8-r13 原表在 B“流量不足”现象列勾选，逐项排查；本条只核对 8-r13 这一条原因
+  options:
+  - key: a
+    text: 运行中液位下降过多/低于最低液位
+    conclude:
+    - c8
+  - key: b
+    text: 未见/不符合
+    other: 原表 B“流量不足”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章表 14 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+  - key: c
+    text: 看不出来
+    other: 原表 B“流量不足”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章表 14 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+causes:
+- id: c1
+  cause: 叶轮转向错误（反转）
+  prior: high
+  confirm: 从电机端看叶轮轮毂转向为顺时针（手册要求逆时针 anti-clockwise），叶轮反转导致推流不足、池面浮泥/污泥上浮；检查电气接线或控制系统相序
+  fix: 检查电气接线。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r1
+    quote: Wrong direction of rotation
+  - type: case
+    case_id: xinfeng-no2-wwtp-flowmaker-reverse-2023
+    title: 新丰县第二污水处理厂工艺调试实例分析
+    author: 曹文龙
+    year: 2023
+    venue: 期刊网（chinaqikan.com）论文页面，2023-12-06（页面未显示刊名/卷期/DOI，按行业技术文献）
+    note: 新丰县第二污水厂 AAO 微曝氧化沟调试期 14 台潜水推流器中发现 5 台叶轮反转，好氧段块状浮泥、缺氧/厌氧段污泥上浮；无品牌/型号、带大叶轮/减速传动特征，非 Amamix 直联小叶轮；只作 8-r1 转向错误→B 流量不足跨品牌跨结构弱旁证，不写 C/D，不套 5 台/0.7/1.5 kW/Φ1300/Φ1800 等数值，不计型号级覆盖。
+    quote: 在我方的组织下，汇合厂家、安装单位对推流器逐一检查，发现有5台推流器叶轮反转。
+- id: c2
+  cause: 潜水搅拌器安装位置不当
+  prior: medium
+  confirm: 检查安装位置、间距和流道，发现安装位置不合理、间距过长或流道有障碍物，流场死区增大、推流不足
+  fix: 检查安装；检查流通区域并清除障碍物。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r2
+    quote: Unfavourable installation of submersible mixer
+  - type: case
+    case_id: carrousel-ditch-flowmaker-layout-2022
+    title: 某污水处理厂提标工程中的氧化沟改造实践
+    author: 戴杨叶、张大鹏、伍林芳、程志辉、洪士杰
+    year: 2022
+    venue: 《中国给水排水》2022年第38卷第24期，92–96页，DOI 10.19853/j.zgjsps.1000-4602.2022.24.017
+    note: 某 5 万 m³/d Carrousel 氧化沟（匿名厂，无品牌/型号，非 Amamix）：4 台 5.5 kW 推流器安装位置不合理、水平间距 65 m，下游 32 m 处流速约 0.1 m/s，单池沉积污泥约 4500 m³、HRT 由 15.6 h 缩短至 11.3 h；只作 8-r2 安装位置/间距不合理→B 流量不足跨品牌弱旁证，不套数值、不计型号级覆盖。
+    quote: 推流器安装位置不合理，设备间距过长，增加流场死区率
+- id: c3
+  cause: 叶轮损坏
+  prior: high
+  confirm: 吊出或拆检发现叶轮叶片断裂、脱落、变形或损坏，推流不足或流场异常
+  fix: 更换叶轮。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r4
+    quote: Propeller damaged
+  - type: case
+    case_id: sulzer-jiangxinzhou-rw6553-propeller-break-2006
+    title: 潜水搅拌器叶片断裂原因分析及技术改造措施
+    author: 张庆五
+    year: 2006
+    venue: 《中国给水排水》2006年第18期，21–23页
+    note: 南京江心洲污水厂 Sulzer ABS RW 6553A100/12EC（RW 650 系列旧型号，非 Amamix）：叶片陆续断裂；原文只写叶片断裂，未给流量/振动实测；只作 8-r4 叶轮损坏→B 流量不足机理弱旁证，不套 470 r/min、229 kg、3 mm、45° 等数值，不计型号级覆盖。
+    quote: 叶片在运行不到半年的时间里陆续发生了断裂
+- id: c4
+  cause: 内部件磨损
+  prior: medium
+  confirm: 拆检或运行检查发现内部件（轴承、机械密封、轴颈等）磨损，伴随推流不足、氧化沟浮泥或曝气不均
+  fix: 更换磨损件。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r5
+    quote: Wear of internal parts
+  - type: case
+    case_id: jiangmen-wenchangsha-mixer-seal-bearing-2004
+    title: 潜水搅拌器的技术改造
+    author: 霍大为
+    year: 2004
+    venue: 《沈阳大学学报》2004年第2期，57–58页，DOI 10.3969/j.issn.1008-9225.2004.02.020（维普题录/摘要+检索片段，未见原刊全文）
+    note: 江门文昌沙水质净化厂氧化沟潜水搅拌器（无品牌/型号，非 Amamix）：杂物缠绕机械密封动环、轴承负荷增加并磨损（前轴承严重），氧化沟出现浮泥、曝气不均匀；只作 8-r5 内部件磨损→B 流量不足跨品牌弱旁证，原文无电流/振动/噪声实测，不写 C/D，不套数值、不计型号级覆盖；引文为检索片段。
+    quote: 垃圾随轴一起旋转，产生离心力，增加轴承负荷，加速其磨损，尤其是前轴承磨损严重，出现轴颈磨损.
+- id: c5
+  cause: 叶轮转向错误（反转，仅按 B 现象列）
+  prior: medium
+  confirm: 叶轮反转导致推流不足；本行同时列 C/D，但本条目只按 B 列核对；主审裁定不重复挂新丰案例，避免同条目重复计覆盖
+  fix: 若转向错误，检查潜水搅拌器电气连接及控制系统（如设有）。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r6
+    quote: Wrong direction of rotation
+- id: c6
+  cause: 电机仅两相运行（缺相）
+  prior: high
+  confirm: 检查电源、熔断器及电缆接线，发现一相熔断或缺相，电机仅两相运行，流量不足或不出流
+  fix: 更换损坏的熔断器；检查电缆接线。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r9
+    quote: Motor is running on 2 phases only.
+- id: c7
+  cause: 星三角配置下电机仅在星形运行
+  prior: medium
+  confirm: 仅适用于星三角启动配置：电机运行中仍停留在星形接法、未切换至三角形，出力/流量不足
+  fix: 检查星三角接触器。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r12
+    quote: "In case of star-delta configuration: motor running in star configuration only"
+- id: c8
+  cause: 运行中液位下降过多
+  prior: medium
+  confirm: 运行中液位下降过多、低于最低液位要求（WT min，按叶轮直径 200/300/400/600 分别为 0.82/1.25/1.45/1.90 m），造成推流不足或可能吸气
+  fix: 检查系统供给与能力；检查液位控制设备。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r13
+    quote: Water level lowered too much during operation
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；按手册 §5.1 严禁在池内有人时启动潜水搅拌器，入池前必须断开或电气禁用搅拌器，严禁将手、身体部位或异物伸入叶轮或进水区；按 §6.3.1 作业前断开电气连接并防止误启动；按 §6.1.2 严禁在液面外运行、必须保持最低液位要求、叶轮完全停转前不得重新启动、严禁反转启动；按 §5.5 检查转向仅允许短时运行（最长 1 分钟）；按 §7.1 防爆型维护只能在非爆炸性环境进行，使用吊耳/吊环起吊，严禁用电缆悬吊，防爆型改装须先咨询厂家；按 §7.2.1.2 接地电阻小于 1 Ω，接地导体损坏时严禁合闸；不得在无温度监控装置的情况下运行。手册未给 LOTO、有限空间、临水/高处防坠、动火、洗眼器/应急淋浴、H2S/沼气检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与沼气检测；出现异常声响/振动、大量泄漏、电机严重故障立即停机。

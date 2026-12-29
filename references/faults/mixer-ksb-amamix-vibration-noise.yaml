@@ -1,0 +1,188 @@
+id: mixer-ksb-amamix-vibration-noise
+equipment: 潜水搅拌器（潜水推流/搅拌设备）
+applies_to:
+  brand: KSB（凯士比）
+  series: Amamix 潜水搅拌器
+  models:
+  - KSB Amamix 潜水搅拌器（IOM 表 5 设计代号覆盖 Amamix 200、300、400、600；电机规格 0、2、3、4、6、8、10，极数 4、6、8、12，材质 G 灰铸铁或 C 不锈钢，UD 或 UM 非防爆、YD 或 YM 防爆；具体型号、功率、电压、频率、转速、电流、重量按铭牌；不含 Amamix direct、Amaprop、Amaprop 1000、Amarex、Sulzer ABS RW 及其他厂家潜水搅拌器或推流器）
+title: KSB Amamix 潜水搅拌器运行振动与噪声（叶轮被固体覆盖或介质密度过高、叶轮损坏、内部件磨损、转向错误、电机径向轴承损坏、液位过低）
+phenomenon:
+- KSB Amamix 潜水搅拌器振动大
+- Amamix 搅拌器运行噪声大
+- 凯士比 Amamix 潜水搅拌器异响
+- Amamix 潜水搅拌器振动噪声
+- KSB Amamix 600 潜水搅拌器振动
+triage:
+- id: q1
+  ask: 按 8-r3 核对：叶轮是否被固体/杂物覆盖，或实测介质密度是否高于该台数据表允许值？
+  why: 手册第 8 章表 14 的 8-r3 原表在 D“运行振动与噪声”现象列勾选，逐项排查；本条只核对 8-r3 这一条原因
+  options:
+  - key: a
+    text: 叶轮被固体覆盖，或介质密度过高
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r4 核对：吊出或拆检是否发现叶轮叶片断裂、脱落、变形或损坏？
+  why: 手册第 8 章表 14 的 8-r4 原表在 D“运行振动与噪声”现象列勾选，逐项排查；本条只核对 8-r4 这一条原因
+  options:
+  - key: a
+    text: 叶轮损坏（叶片断裂、脱落、变形等）
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r5 核对：是否发现内部件磨损（轴承、机械密封、轴颈等）并伴运行振动加大或噪声？
+  why: 手册第 8 章表 14 的 8-r5 原表在 D“运行振动与噪声”现象列勾选，逐项排查；本条只核对 8-r5 这一条原因
+  options:
+  - key: a
+    text: 内部件磨损（轴承、机械密封、轴颈等）
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r6 核对：叶轮转向是否错误（本行同列 B/C/D，本条目只按 D 振动/噪声核对）？
+  why: 手册第 8 章表 14 的 8-r6 原表在 D“运行振动与噪声”现象列勾选，逐项排查；本条只核对 8-r6 这一条原因
+  options:
+  - key: a
+    text: 叶轮反转（只按 D 现象核对，不套 B/C 证据）
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r11 核对：拆检是否发现电机径向轴承损坏（本行同列 C/D，本条目只按 D 核对）？
+  why: 手册第 8 章表 14 的 8-r11 原表在 D“运行振动与噪声”现象列勾选，逐项排查；本条只核对 8-r11 这一条原因
+  options:
+  - key: a
+    text: 电机径向轴承损坏
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来
+    then: q6
+- id: q6
+  ask: 按 8-r13 核对：运行中液位是否下降过多（低于手册最低液位 WT min 要求）？
+  why: 手册第 8 章表 14 的 8-r13 原表在 D“运行振动与噪声”现象列勾选，逐项排查；本条只核对 8-r13 这一条原因
+  options:
+  - key: a
+    text: 运行中液位下降过多/低于最低液位
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    other: 原表 D“运行振动与噪声”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章表 14 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+  - key: c
+    text: 看不出来
+    other: 原表 D“运行振动与噪声”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章表 14 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+causes:
+- id: c1
+  cause: 叶轮被固体覆盖或介质密度过高
+  prior: high
+  confirm: 检查发现叶轮被固体/杂物覆盖，或实测介质密度高于该台数据表允许值，引起运行振动、噪声及电流/功率输入过大
+  fix: 清理叶轮，核对功率数据。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r3
+    quote: Propeller covered in solids; density of fluid handled is too high
+- id: c2
+  cause: 叶轮损坏
+  prior: high
+  confirm: 吊出或拆检发现叶轮叶片断裂、脱落、变形或损坏，引起运行振动/噪声；原文同列 B/D，本条目只按 D 列；案例只写叶片断裂，未给振动/噪声实测
+  fix: 更换叶轮。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r4
+    quote: Propeller damaged
+  - type: case
+    case_id: sulzer-jiangxinzhou-rw6553-propeller-break-2006
+    title: 潜水搅拌器叶片断裂原因分析及技术改造措施
+    author: 张庆五
+    year: 2006
+    venue: 《中国给水排水》2006年第18期，21–23页
+    note: 南京江心洲污水厂 Sulzer ABS RW 6553A100/12EC（RW 650 系列旧型号，非 Amamix）：叶片陆续断裂；原文未给振动/噪声实测，只在分析中提到固定不稳会加大振动；只作 8-r4 叶轮损坏→D 振动/噪声机理弱旁证，不套 470 r/min、229 kg、3 mm、45° 等数值，不计型号级覆盖。
+    quote: 叶片在运行不到半年的时间里陆续发生了断裂
+- id: c3
+  cause: 内部件磨损
+  prior: medium
+  confirm: 内部件（轴承、机械密封、轴颈等）磨损导致运行振动加大、噪声；原文同列 B/C/D，本条目只按 D 列，不写 C 电流过大
+  fix: 更换磨损件。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r5
+    quote: Wear of internal parts
+  - type: case
+    case_id: shaoxing-wwtp-imported-mixer-stator-overtemp-2012
+    title: 绍兴污水处理厂进口潜水搅拌器应用与维修
+    author: 蔡芝斌、姚斌、邹华
+    year: 2012
+    venue: 《给水排水》2012年第38卷第2期，93–95页
+    note: 绍兴污水处理厂进口潜水搅拌器（无品牌/型号，非 Amamix）：轴承运行时间长后磨损，导致运行时振动加大、电机线圈温度上升；机械密封动/静环磨损；只作 8-r5 内部件磨损→D 振动跨品牌弱旁证，原文未给电流数据不写 C，带齿轮箱大叶片案例不借用，不套数值、不计型号级覆盖。
+    quote: 轴承运行时间长后磨损，导致潜水搅拌器运行时的振动加大
+- id: c4
+  cause: 叶轮转向错误（反转，仅按 D 现象列）
+  prior: medium
+  confirm: 叶轮反转导致运行振动/噪声；本行同列 B/C/D，本条目只按 D 列核对，无案例支持 D
+  fix: 若转向错误，检查潜水搅拌器电气连接及控制系统（如设有）。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r6
+    quote: Wrong direction of rotation
+- id: c5
+  cause: 电机径向轴承损坏
+  prior: medium
+  confirm: 拆检发现电机径向轴承损坏，引起运行振动/噪声（原文同列 C/D，本条目只按 D 列；案例只写轴承频繁损坏/电机烧毁，未写振动/噪声实测）
+  fix: 联系 KSB。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r11
+    quote: Defective radial bearing in the motor.
+  - type: case
+    case_id: sulzer-crispijana-rw6533-bearing-burnout-2019
+    title: Sulzer mixers designed to tackle digested sludge
+    author: Sulzer Ltd（官方案例，未署个人作者）
+    year: 2019
+    venue: Sulzer 官网 Case Study 12/2019（官方 PDF A10289 en 12.2019）
+    note: 西班牙 Crispijana 污水厂 4 台 Sulzer ABS RW 6533 A100/12（非 Amamix）：高浓度污泥下轴承频繁损坏、电机烧毁；原文未写振动/噪声实测，也未测电流；只作 8-r11 电机径向轴承损坏→D 振动/噪声机理弱旁证，不套 6%、63.9 A→43.6 A、30% 等数值，不计型号级覆盖。
+    quote: all mixers started experiencing frequent bearing failures and motor burnouts
+- id: c6
+  cause: 运行中液位下降过多
+  prior: medium
+  confirm: 运行中液位下降过多、低于最低液位要求（WT min，按叶轮直径 200/300/400/600 分别为 0.82/1.25/1.45/1.90 m），叶轮运行不稳、可能吸气，引起振动噪声、流量不足
+  fix: 检查系统供给与能力；检查液位控制设备。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r13
+    quote: Water level lowered too much during operation
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；按手册 §5.1 严禁在池内有人时启动潜水搅拌器，入池前必须断开或电气禁用搅拌器，严禁将手、身体部位或异物伸入叶轮或进水区；按 §6.3.1 作业前断开电气连接并防止误启动；按 §6.1.2 严禁在液面外运行、必须保持最低液位要求、叶轮完全停转前不得重新启动、严禁反转启动；按 §5.5 检查转向仅允许短时运行（最长 1 分钟）；按 §7.1 防爆型维护只能在非爆炸性环境进行，使用吊耳/吊环起吊，严禁用电缆悬吊，防爆型改装须先咨询厂家；按 §7.2.1.2 接地电阻小于 1 Ω，接地导体损坏时严禁合闸；不得在无温度监控装置的情况下运行。手册未给 LOTO、有限空间、临水/高处防坠、动火、洗眼器/应急淋浴、H2S/沼气检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与沼气检测；出现异常声响/振动、大量泄漏、电机严重故障立即停机。

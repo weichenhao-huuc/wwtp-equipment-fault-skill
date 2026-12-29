@@ -1026,7 +1026,7 @@ categories:
         typical_locations: [调节池, 厌氧池, 缺氧池]
         traits: [整机浸没在水中, 有导杆/吊链固定, 叶轮是桨叶式, 推动池内水流]
         excludes: [潜水排污泵（出口接管道）]
-        note: 当前只收录 Sulzer（苏尔寿）ABS RW 400 / RW 650 [NG] 潜水搅拌器（abs-rw400-650-ng）；其他品牌潜水搅拌器/推流器及 Sulzer XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW、RCP 400/500 回流泵、SB-KA 推流器未收录，不要套用。
+        note: 当前收录 2 个 active 系列：Sulzer（苏尔寿）ABS RW 400 / RW 650 [NG] 潜水搅拌器（abs-rw400-650-ng）与 KSB（凯士比）Amamix 潜水搅拌器（mixer-ksb-amamix）；其他品牌潜水搅拌器/推流器及 Sulzer XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW、RCP 400/500 回流泵、SB-KA 推流器、KSB Amamix direct、Amaprop、Amaprop 1000、Amarex 未收录，不要套用。
         lines:
           - id: abs-rw400-650-ng
             brand: Sulzer（苏尔寿）ABS
@@ -1038,6 +1038,19 @@ categories:
             note: 主源为 Sulzer 官网公开英文 Installation and Operating Instructions《Submersible Mixer Type ABS RW 400 and 650 [NG] / Submersible Recirculation Pump Type ABS RCP 400 and 500 [NG]》（文档号 6006546-03 (07.2023)，封面 1549-01，42 页，英文 Original Instructions，PDF 元数据 2023-07-18；官方直链）；中文核对版 6006183-07 (04.2026) 44 页覆盖 RW 300–900/RCP 250–800/SB-KA 等更宽范围，只作交叉核对、不拼版。本 line 只收 RW 400 / RW 650 [NG] 潜水搅拌器：50 Hz 基本型号 RW 4021–4024、4031–4033、6521–6525、6531–6533；60 Hz 基本型号 RW 4021–4024、4031、6521–6522、6531–6535；带 flow ring 为选配变体，不另建型号；不含 RCP 400/500 回流泵（共用手册中的 RCP 故障行 7.2.1-r6 RCP inflow cone 明确排除）、XRW、RW 300/900、RW 480、RW 550 DM、RW 400/650 LW 及其他厂家搅拌器。手册 §7.2.1（p38）不是结构化故障表，而是统一现象 “heavy vibrations develop or uneven flow patterns occur” 下的 7 条 Possible causes 项目符号 + 统一停机检查处置；本 line 取 RW 相关 6 条（r1 浸没不足、r2 叶轮区曝气、r3 转向错误、r4 螺旋桨损坏、r5 RW flow ring 进出流受阻（仅装导流圈时）、r7 安装件如 bracket/coupling 损坏或松动），对应 1 条故障条目。r4 原文只写 Propeller，未限定 RW/RCP，按 RW 结构（螺旋桨）纳入并注明；r5 仅适用于选配 flow ring，未装导流圈不适用。段末控制箱电流过载频繁跳闸、DI 密封监测或定子温度传感器动作只是同样立即停机的通用触发，不是 Possible causes 行，未另编原因；手册无故障代码表，无“不启动/流量低/泄漏/缠绕纤维/轴承/电气控制”独立原因行，不把 unknown-tree 的原因反向写入。p5/p20 无；关键边界：§6.1 必须整机完全浸没、不得在直接曝气区运行；Figure 31 只给 min. 0,5 B/min. H，无单一最小淹没深度；§5.7.4 从电机后端向前端看螺旋桨顺时针；无齿轮箱，结构图不含齿轮箱；材质仅给耐磨叶轮/不锈钢盖选配/A4-70 螺钉，无牌号；绝缘等级正文 F、英文铭牌图例 H 冲突（以铭牌为准）；VFD 最低频率英文 2023 为 25 Hz、中文 2026 为 30 Hz 冲突，不写死数值；FM 油室 DI 英文标配/中文选配、ATEX 标记 2G vs 2Gk/Gb 等版本差异不自行统一。pH、密度、粘度、含固率、最大颗粒、最大启动次数、热保护动作温度、绝缘电阻 MΩ 阈值、轴承/振动烈度限值、DI 动作电阻值、油量（英文版）手册未给，不推算。本系列 6 个 cause_key 中 7.2.1-r4 已挂同品牌旧型号 RW 6553A100/12EC 叶片断裂 L2 旁证 `sulzer-jiangxinzhou-rw6553-propeller-break-2006`（非 [NG] 型号级覆盖，不套 470 r/min、229 kg、3 mm、45° 等数值）；r1/r2/r3/r5/r7 暂无公开可溯源可挂载案例。同型号案例 sulzer-crispijana-rw6533-bearing-burnout-2019 为高浓度污泥致轴承损坏/电机烧毁，不属 §7.2.1 任一原因，不挂载，仅作边界。
             entries:
               - mixer-abs-rw400-650-ng-vibration-uneven-flow
+          - id: mixer-ksb-amamix
+            brand: KSB（凯士比）
+            series: Amamix 潜水搅拌器
+            models: ["KSB Amamix 潜水搅拌器（IOM 表 5 设计代号覆盖 Amamix 200、300、400、600；电机规格 0、2、3、4、6、8、10，极数 4、6、8、12，材质 G 灰铸铁或 C 不锈钢，UD 或 UM 非防爆、YD 或 YM 防爆；具体型号、功率、电压、频率、转速、电流、重量按铭牌；不含 Amamix direct、Amaprop、Amaprop 1000、Amarex、Sulzer ABS RW 及其他厂家潜水搅拌器或推流器）"]
+            status: active
+            manual: mixer-ksb-amamix
+            aliases: ["KSB Amamix", "凯士比 Amamix", "KSB Amamix 潜水搅拌器", "Amamix 潜水搅拌器", "Amamix 搅拌器", "Amamix 推流器", "Amamix 200", "Amamix 300", "Amamix 400", "Amamix 600", "KSB Amamix 200", "KSB Amamix 300", "KSB Amamix 400", "KSB Amamix 600", "凯士比 Amamix 200", "凯士比 Amamix 300", "凯士比 Amamix 400", "凯士比 Amamix 600", "Amamix C", "Amamix G"]
+            note: 主源为 KSB SE & Co. KGaA 官网公开英文《Submersible Mixer Amamix — Installation/Operating Manual》1592.82/17-EN（Mat. No. 01057742，58 页，版权 02/06/2022）；官方产品页 https://www.ksb.com/en-cl/lc/products/mixer/special/amamix/A09A；官方中文版 1592.82/17-ZH-CHS（物料编码 01362232，56 页，2023-03-14）只作术语/章节对照、因机翻生硬不作 quote；50 Hz 样本 1592.551/11-EN（Mat. No. 01045521，76 页，2020-05-06）只核对型号/材质，不是故障表来源。只收 KSB Amamix 潜水搅拌器（IOM 表 5 设计代号覆盖 Amamix 200/300/400/600，电机规格 0/2/3/4/6/8/10、极数 4/6/8/12，材质 G/C，UD/UM 非防爆、YD/YM 防爆）；不并入 Amamix direct、Amaprop、Amaprop 1000、Amarex、Sulzer ABS RW 及其他厂家；Table 8/EU 声明中的 Amaprop V、Amaprop J, K 系模板残留，主审裁定不扩范围。第 8 章 p45 Table 14 为 15 个唯一原因行 8-r1–8-r15 × A/B/C/D 四现象列（A 不出流 5、B 流量不足 8、C 电流/功率输入过大 6、D 运行振动与噪声 6，勾选合计 25 条现象-原因记录），按现象列拆 4 条条目、25 条原因记录（跨列重复 cause 保留各条目本地 c1…；15 行全覆盖、无重漏）；无数字故障代码。原表异常/边界照录：8-r1 与 8-r6 原因同为 Wrong direction of rotation 但分行，均保留不合并；8-r15 原因格两行 Leakage relay has tripped / Moisture in the motor 同属一行；Table 8 仅 8,000/16,000 h 与每 5 年大修，无 3,000 h 泄漏试验/24,000 h 大修；最低液位 WT min 按 ØD 200/300/400/600 为 0.82/1.25/1.45/1.90 m，h1 min 0.12/0.15/0.20/0.30 m，h2 min 0.50/0.80/0.85/1.00 m；润滑量 Table 11 200G 0.3/200C 0.4/300 0.4/400 0.8/600C 1.4/600G 2.4 L；泄漏试验 0.8 bar max、2 min；样本 p8 写 Bellows-type mechanical seal 与 IOM 串联双道双向机械密封差异、油室泄漏传感器样本写 UD/UM+C only 与 IOM 只写 optional 差异，均保留不统一；技术数据 commission-specific，无统一 pH/密度/粘度/含固率/颗粒/转速/振动/噪声阈值，不套其他品牌或案例数值。C 岗 5 篇新案例主审全部采纳，另复用既有 2 篇（sulzer-jiangxinzhou-rw6553-propeller-break-2006、sulzer-crispijana-rw6533-bearing-burnout-2019），共 7 篇 11 次引用，覆盖 7/15 原因行、10/25 原因记录（8-r1、8-r2、8-r4、8-r5、8-r11、8-r14、8-r15）：8-r1 挂 xinfeng-no2-wwtp-flowmaker-reverse-2023（B c1）；8-r2 挂 carrousel-ditch-flowmaker-layout-2022（B c2）；8-r4 B c3/D c2 挂 sulzer-jiangxinzhou（同品牌 RW 650 旧型号，非 Amamix）；8-r5 B c4 挂 jiangmen-wenchangsha-mixer-seal-bearing-2004（仅 B）、D c3 挂 shaoxing-wwtp-imported-mixer-stator-overtemp-2012（仅 D）；8-r11 C c5/D c5 挂 sulzer-crispijana（原文只写轴承频繁损坏/电机烧毁，未测电流或振动）；8-r14 A c4 挂 shaoxing；8-r15 A c5 挂 jiangmen 与 plant-city-wilo-mixer-seal-moisture-2025（仅支持 Moisture in the motor，原文均未证明泄漏继电器动作）；主审裁定 8-r6 不重复挂新丰（与 8-r1 同因、仅 B 证据），8-r3 维持零结果（近失太原汾东、印染工业园等仅 B 或症状列不符），其余 8 条原因行零案例；同品牌同型号 Amamix 四要素案例 0 篇，均不计型号级覆盖。
+            entries:
+              - mixer-ksb-amamix-no-flow
+              - mixer-ksb-amamix-insufficient-flow
+              - mixer-ksb-amamix-overcurrent
+              - mixer-ksb-amamix-vibration-noise
       - id: mixer
         name: 搅拌机（立式/桨式）
         status: active

@@ -1,0 +1,168 @@
+id: mixer-ksb-amamix-no-flow
+equipment: 潜水搅拌器（潜水推流/搅拌设备）
+applies_to:
+  brand: KSB（凯士比）
+  series: Amamix 潜水搅拌器
+  models:
+  - KSB Amamix 潜水搅拌器（IOM 表 5 设计代号覆盖 Amamix 200、300、400、600；电机规格 0、2、3、4、6、8、10，极数 4、6、8、12，材质 G 灰铸铁或 C 不锈钢，UD 或 UM 非防爆、YD 或 YM 防爆；具体型号、功率、电压、频率、转速、电流、重量按铭牌；不含 Amamix direct、Amaprop、Amaprop 1000、Amarex、Sulzer ABS RW 及其他厂家潜水搅拌器或推流器）
+title: KSB Amamix 潜水搅拌器不出流（失电、缺相、绕组/电缆损坏、定子超温保护动作、电机进水）
+phenomenon:
+- KSB Amamix 潜水搅拌器不出流
+- Amamix 搅拌器不产生水流
+- 凯士比 Amamix 潜水搅拌器无推流
+- Amamix 潜水搅拌器不搅拌
+- KSB Amamix 200 潜水搅拌器不出流
+triage:
+- id: q1
+  ask: 按 8-r8 核对：主电源、控制回路、熔断器/断路器及电缆接线是否失电或断开（实测电机端无电压）？
+  why: 手册第 8 章表 14 的 8-r8 原表在 A“不出流”现象列勾选，逐项排查；本条只核对 8-r8 这一条原因
+  options:
+  - key: a
+    text: 确认失电/无电压（熔断器或断路器跳闸、接线断开）
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来
+    then: q2
+- id: q2
+  ask: 按 8-r9 核对：是否缺相，电机仅两相运行（检查熔断器、电源及电缆接线）？
+  why: 手册第 8 章表 14 的 8-r9 原表在 A“不出流”现象列勾选，逐项排查；本条只核对 8-r9 这一条原因
+  options:
+  - key: a
+    text: 发现一相熔断/缺相，电机仅两相运行
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来
+    then: q3
+- id: q3
+  ask: 按 8-r10 核对：绝缘/导通检查或拆检是否发现电机绕组或电缆损坏（绝缘低于 1 MΩ、断线或短路）？
+  why: 手册第 8 章表 14 的 8-r10 原表在 A“不出流”现象列勾选，逐项排查；本条只核对 8-r10 这一条原因
+  options:
+  - key: a
+    text: 电机绕组或电缆损坏
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来
+    then: q4
+- id: q4
+  ask: 按 8-r14 核对：定子绕组温度是否过高并使温度监控（PTC 端子 10/11 接手动复位温控继电器）动作停机？
+  why: 手册第 8 章表 14 的 8-r14 原表在 A“不出流”现象列勾选，逐项排查；本条只核对 8-r14 这一条原因
+  options:
+  - key: a
+    text: 定子绕组超温，温度监控动作/停机
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来
+    then: q5
+- id: q5
+  ask: 按 8-r15 核对：电机腔是否进水/受潮（泄漏电极端子 9 对 PE 电阻降低、泄漏继电器动作，或绝缘低于 1 MΩ）？
+  why: 手册第 8 章表 14 的 8-r15 原表在 A“不出流”现象列勾选，逐项排查；本条只核对 8-r15 这一条原因
+  options:
+  - key: a
+    text: 泄漏继电器动作或电机腔进水/受潮
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    other: 原表 A“不出流”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章表 14 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+  - key: c
+    text: 看不出来
+    other: 原表 A“不出流”现象列出的原因均未对上；请停机断电、确认叶轮完全停转并采取防误启动措施后，按手册第 8 章表 14 核对并联系 KSB 售后服务；不要把手或工具伸入叶轮/进水区，不要带电拆检。
+causes:
+- id: c1
+  cause: 电机因失电/无电压不转
+  prior: high
+  confirm: 现场检查主电源、控制回路、熔断器/断路器及电缆接线，确认电机端无电压或供电中断，电机不转、叶轮不转、不出流
+  fix: 检查电气安装；如为电网侧失电，通知供电部门。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r8
+    quote: Motor is not running because of lack of voltage
+- id: c2
+  cause: 电机仅两相运行（缺相）
+  prior: high
+  confirm: 检查电源、熔断器及电缆接线，发现一相熔断或缺相，电机仅两相运行，出力不足或不出流
+  fix: 更换损坏的熔断器；检查电缆接线。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r9
+    quote: Motor is running on 2 phases only.
+- id: c3
+  cause: 电机绕组或电缆损坏
+  prior: high
+  confirm: 绝缘/导通检查或拆检测量发现电机绕组或电缆损坏（如绝缘低于 1 MΩ、断线或短路），电机不转、不出流
+  fix: 更换为 KSB 原厂新件，或联系 KSB。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r10
+    quote: Motor winding or electric cable are defective.
+- id: c4
+  cause: 定子绕组超温导致温度监控动作
+  prior: high
+  confirm: 定子绕组温度过高，使 PTC 温度监控（端子 10/11 接手动复位温控继电器）动作停机，电机不转、不出流
+  fix: 对潜水搅拌器进行大修（Overhaul the submersible mixer.）。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r14
+    quote: Winding temperature monitor has tripped as a result of excessive winding temperature.
+  - type: case
+    case_id: shaoxing-wwtp-imported-mixer-stator-overtemp-2012
+    title: 绍兴污水处理厂进口潜水搅拌器应用与维修
+    author: 蔡芝斌、姚斌、邹华
+    year: 2012
+    venue: 《给水排水》2012年第38卷第2期，93–95页
+    note: 绍兴污水处理厂进口潜水搅拌器（无品牌/型号，非 Amamix）：轴承磨损→振动加大、线圈温度上升，另不锈钢外壳污泥层散热变差，导致定子超温；每相定子绕组热敏电阻达到一定值使电机停止运行并报警；只作 8-r14 定子超温→A 不出流跨品牌弱旁证，不改写为“泄漏继电器动作”，不套 500/2500 mm 等数值，不计型号级覆盖。
+    quote: 在每相定子绕组线圈中装入热敏电阻，当热敏电阻值达到一定数值时，电机停止运行并报警。
+- id: c5
+  cause: 泄漏继电器动作/电机腔进水
+  prior: high
+  confirm: 电机腔进水/受潮使泄漏电极（端子 9 对 PE）电阻降低、泄漏继电器动作停机，或电机进水损坏不转；原文原因单元格两行为 Leakage relay has tripped / Moisture in the motor，同属 8-r15 一行；两个案例只支持电机腔进水/电机烧损，不证明泄漏继电器动作
+  fix: 对潜水搅拌器进行大修；按手册 §7.2.1.4 检查泄漏传感器与绝缘，必要时解体检修电机。
+  sources:
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r15
+    quote: Leakage relay has tripped
+  - type: manual
+    doc: mixer-ksb-amamix
+    section: 8-r15
+    quote: Moisture in the motor
+  - type: case
+    case_id: jiangmen-wenchangsha-mixer-seal-bearing-2004
+    title: 潜水搅拌器的技术改造
+    author: 霍大为
+    year: 2004
+    venue: 《沈阳大学学报》2004年第2期，57–58页，DOI 10.3969/j.issn.1008-9225.2004.02.020（维普题录/摘要+检索片段，未见原刊全文）
+    note: 江门文昌沙水质净化厂氧化沟潜水搅拌器（无品牌/型号，非 Amamix）：未安装泄漏传感器，水进入电机腔而无报警，导致电机烧损；只作 8-r15 Moisture in the motor→A 不出流跨品牌弱旁证，原文不是“泄漏继电器跳闸”，不写报警动作、不套数值、不计型号级覆盖；引文为检索片段。
+    quote: 搅拌器没有安装泄漏传感器, 水进入电机腔而无报警, 导致电机烧损.
+  - type: case
+    case_id: plant-city-wilo-mixer-seal-moisture-2025
+    title: The City of Plant City Water Reclamation Facility — Oxidation Ditch Mixer Replacement & Installation
+    author: Wilo USA（官方案例，未署个人作者）
+    year: 未标注（页面无发布日期，项目为 2025 Design-Build）
+    venue: Wilo USA 官网客户案例（厂商宣传性案例）
+    note: 美国 Plant City 污水厂氧化沟旧竞争对手潜水搅拌器（无品牌/型号，非 Amamix）：机械密封反复失效→水进入电机腔→电机烧毁；只作 8-r15 Moisture in the motor→A 不出流跨品牌弱旁证，原文未提泄漏传感器/泄漏继电器，不写“泄漏继电器跳闸”，不套近 18 台/Wilo-TR 226 等数值、不计型号级覆盖。
+    quote: In traditional mixer designs, mechanical seal failure often results in water intrusion directly into the motor chamber.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备维修、维护必须在切断电源并停机状态下进行；按手册 §5.1 严禁在池内有人时启动潜水搅拌器，入池前必须断开或电气禁用搅拌器，严禁将手、身体部位或异物伸入叶轮或进水区；按 §6.3.1 作业前断开电气连接并防止误启动；按 §6.1.2 严禁在液面外运行、必须保持最低液位要求、叶轮完全停转前不得重新启动、严禁反转启动；按 §5.5 检查转向仅允许短时运行（最长 1 分钟）；按 §7.1 防爆型维护只能在非爆炸性环境进行，使用吊耳/吊环起吊，严禁用电缆悬吊，防爆型改装须先咨询厂家；按 §7.2.1.2 接地电阻小于 1 Ω，接地导体损坏时严禁合闸；不得在无温度监控装置的情况下运行。手册未给 LOTO、有限空间、临水/高处防坠、动火、洗眼器/应急淋浴、H2S/沼气检测条款，按项目补充停机断电挂牌上锁、清场监护、有限空间与动火审批、临边系安全带、防滑与沼气检测；出现异常声响/振动、大量泄漏、电机严重故障立即停机。

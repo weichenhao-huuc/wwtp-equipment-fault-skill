@@ -330,3 +330,10 @@
 {"id": "i330", "text": "SEEPEX BN 17-12S 螺杆泵", "expect": "line:screw-pump-seepex-bn"}
 {"id": "i331", "text": "西派克 BN 单螺杆泵", "expect": "line:screw-pump-seepex-bn"}
 {"id": "i332", "text": "SEEPEX MD 0015-24 螺杆泵", "expect": "type:screw-pump"}
+{"id": "i333", "text": "KSB Amamix 潜水搅拌器", "expect": "line:mixer-ksb-amamix"}
+{"id": "i334", "text": "Amamix 300 潜水搅拌器", "expect": "line:mixer-ksb-amamix"}
+{"id": "i335", "text": "凯士比 Amamix", "expect": "line:mixer-ksb-amamix"}
+{"id": "i336", "text": "KSB Amamix 200", "expect": "line:mixer-ksb-amamix"}
+{"id": "i337", "text": "Amamix 600", "expect": "line:mixer-ksb-amamix"}
+{"id": "i338", "text": "Amamix direct 潜水搅拌器", "expect": "type:submersible-mixer"}
+{"id": "i339", "text": "Amaprop 推流器", "expect": "type:submersible-mixer"}
