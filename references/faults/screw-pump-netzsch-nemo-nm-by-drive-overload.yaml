@@ -228,14 +228,6 @@ causes:
     doc: netzsch-nemo-nm-by
     section: 第36页 8.1 Trouble Chart 第6行（8-r6）；第37页同行 Remedy；Remedy 原文末尾两个句点“..”照录
     quote: The stator has swollen, the elastomer is not compatible with the medium.
-  - type: case
-    case_id: "daqing-glb200-stator-swelling-current-2016"
-    title: "螺杆泵电流分析方法浅谈"
-    author: "陈海林（大庆油田第六采油厂第三油矿305采油队）"
-    year: 2016
-    venue: "原创力文档（book118）公开技术交流 PPT《螺杆泵电流分析方法浅谈汇总.ppt》（文档内署名 2016-02-19；非期刊）"
-    note: "跨行业、跨机型 B 级弱旁证：大庆油田第六采油厂第三油矿305采油队一口 GLB-200 井下采油螺杆泵（未给井号/品牌，非 NETZSCH NEMO NM BY），检泵前正常电流 8~9 A，检泵后第一天 10 A、随后几天升至 11~12 A，产量无明显变化、抽压正常，判断为定子橡胶在采出液中溶胀。只作“定子溶胀→负荷/电流增加”的低置信机理旁证；原文未给额定电流、无过热/过载跳闸记录，也无整改后复测，不套电流数值、不计型号级覆盖。【跨品牌分级：B】"
-    quote: "有一口GLB-200螺杆泵，检泵前正常电流为8~9a，检泵后第一天电流10a，以后几天逐渐上升到11~12a，产量无太大的变化，抽压正常，判断为溶胀故障。"
 - id: c7
   cause: The solids content of the medium is too high and leads to blockages.
   prior: high
