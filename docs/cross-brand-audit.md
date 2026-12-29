@@ -315,3 +315,24 @@
 - **检索渠道留痕（C3，8 类）**：①中国城镇供水排水协会 `site:cuwa.org.cn` 冷却塔/风机/循环水 故障 维修 → 无四要素合格案例（汾东推流器稿为搅拌器、不挂）；②开放获取期刊官网《净水技术》《中国给水排水》《给水排水》《工业水处理》→ 无新增合格案例；③水务集团/水司/国资委/水务局/城投 → 无；④机械/环保行业协会与学会 → 无具名冷却塔四要素案例；⑤厂商/维修商/备件商/授权服务商 → ALLIED Reliability（Marley 27T）、Wilcoxon/Aux Sable 既有、pdfcoffee 转载 Aramco 报告、Pulsarlube TVA 技术文、Jilin 新闻等；⑥会议论文/学位论文/专业书 → KNS 2007（HANARO）、NZ Geothermal 2019（Wayang Windu）、Nuclear Energy and Technology 2020（Novovoronezh）、苏国华 2013（边界）；⑦监管/政府档案 → US NRC ML20148R237、ML20215C544；⑧GitHub/通用搜索/多轮中英文关键词（冷却塔 风机 振动/地脚螺栓/联轴器/电机过热/轴承/缺相/叶片螺栓/填料结垢/布水/喷头/漂水/配水盆溢流；cooling tower fan vibration case、Marley cooling tower fan case、cooling tower gearbox bearing noise、motor bearing overgrease wrong grease、cooling tower recirculation case、fill deposits air permeability 等）→ 仅采用上述 9 篇，其余零结果/边界如实记录。
 - **文件改动**：新增 9 个 `references/cases/*.md`；修改 9 个 `references/faults/cooling-tower-marley-nc-*.yaml`（motor-wont-start、motor-abnormal-noise、motor-overheating、motor-reverse-rotation、reducer-noise、fan-drive-vibration、fan-noise、water-system-scale-debris、cold-water-overheat）；同步 `README.md`、`SKILL.md`、`references/catalog.yaml`、`docs/cross-brand-audit.md`。
 - **合并后全库统计**：案例 378 篇（已引用 332、未挂载 46），引用 1374 次；有案例条目 394/511、原因 991/2121；零原因 1130、整条零案例 117；`validate.py` 511/511、`eval.py` 4165/4165 全过。
+
+## 2026-12-29 任务 109 TEIO ZDY 带式压滤机零案例回补
+
+- **范围**：`belt-filter-teio-zdy` 的 32 条零原因（4 条整条零案例条目 14 条原因 + 5 条部分覆盖条目 18 条原因）；只做 TEIO ZDY 型带式压滤机，不并入龙粤 `longyue-belt-filter`、TEIO HTE3、叠螺、板框、离心脱水机，6.8 Centrifuge Separator 按本机转鼓浓缩机/离心分离器内网处理，不按卧螺离心机扩类。
+- **新增案例（1 篇，跨品牌/无型号/无型号级弱旁证）**：`teio-zdy-sichuan-zhongdian-fuxi-2025`（廖世清，四川中电福溪电力开发有限公司，期刊网公开论文页 2025-04-11，原刊题录未显示；污水处理厂 #1、#2 带式压滤脱水机 2 月 1 日—2 月 6 日异常记录；滤布跑偏四因、上滤布集水槽堵塞排水不畅→冲洗疏通）。原文未写品牌/型号，不是 TEIO ZDY，不套任何数值、不计型号级覆盖。
+- **主审采纳（17 条次，覆盖 12/32 条零原因）**：
+  - 6.1-r1 ← `luoyang-drainage-qw-pump-faults`（空气断路器急停脱扣→不能启动；非漏电/损坏）；
+  - 6.1-r4 ← `rexa-s03-xiajiagang-thermal-relay-2011`（热继整定偏低→过载跳闸）、`flygt-3127-suzhou-bicester-thermal-relay-2026`（热继损坏→保护失效；非跳闸停整机）；
+  - 6.1-r6 ← `qingxi-top-cover-drainage-fuse-2002`（控制电源保险熔断；非主回路）；
+  - 6.2-r1 ← `luoyang-drainage-qw-pump-faults`（缺相报警、泵无法启动）；
+  - 6.2-r2 ← `rexa-s03-xiajiagang-thermal-relay-2011`（过载→热继跳闸）、`zhengzhou-xinqu-wwtp-tob52-commissioning-2024`（轴承卡死/负载过大→启动保护跳闸）；
+  - 6.2-r3 ← `meishan-sc303-screw-press-2016`（过载/缺相烧毁电机）、`tahsis-lift-station-single-phase-2024`（单相烧毁定子）、`weihui-tangzhuang-surface-aerator-motor-burn-2024`（电机接地线包烧损）；
+  - 6.4-r2 ← `xiangban-belt-filter-2002`（气动元件内部密封圈磨损→堵塞/漏气；未明确气缸 O 形圈）；
+  - 6.4-r4 ← `teio-zdy-sichuan-zhongdian-fuxi-2025`（光电传感器偏移→感应装置故障；非方向控制阀传感器）；
+  - 6.4-r5 ← `xiangban-belt-filter-2002`（气路接口/阀门漏气、老化松动；非气压管破损）；
+  - 6.5-r1 ← `eastman-belt-filter-2000`（轴承失效/卡死为多数辊失效根因；未单列纠偏辊/异响）；
+  - 6.5-r2 ← `teio-zdy-sichuan-zhongdian-fuxi-2025`（轴承润滑不良→滚筒卡涩；未写异常噪声，主审按成因层弱旁证采纳并保留未写噪声的边界）；
+  - 6.9-r2 ← `teio-zdy-sichuan-zhongdian-fuxi-2025`（上滤布集水槽堵塞→排水不畅→冲洗疏通）、`xiangban-belt-filter-2002`（重力区支撑筋条污泥堆积难清洗→滤水通道堵塞；无溢流）。
+- **主审驳回/只进 C3 边界**：`zhuhai-jinwan-fgd-belt-filter-2019`（摘要点名珠海/金湾电厂，正文匿名“某电厂”，四要素归属不确定，只进 C3）；`jiangsu-fangyang-dnyb2000-belt-filter-2018`（作者单位江苏方洋水务，正文仅“某厂 1# 带机 DNYB2000-N”，按匿名“某厂”只进 C3）；印尼 PT. XYZ 匿名纺织废水带式压滤机、Alfa Laval 匿名炼厂 Klampress、博联/厦迪亚斯/合肥新林等厂商通用文、EPA 通用设计报告、浙江/DB4401 规范导则、二手故障表均不新建案例、不挂载。`daqing` 的匿名“某厂进口带机限位停机”例子按旧案例边界不复用；6.3-r2/r3、6.4-r3、6.5-r3/r4/r5、6.6-r2/r3/r4、6.7-r1/r2/r4/r5、6.8-r1/r2/r3、6.9-r1 共 20 条原因本轮仍零结果，逐条记录于施工单 C3。
+- **文件改动**：新增 `references/cases/teio-zdy-sichuan-zhongdian-fuxi-2025.md`；修改 5 个 `references/faults/belt-filter-teio-zdy-*.yaml`（not-work、drive-motor-mixer-drum-not-work、rectification-roller-not-work、rectification-roller-noise、drain-blockage-overflow）；同步 `README.md`、`SKILL.md`、`references/catalog.yaml`、`docs/cross-brand-audit.md`。
+- **合并后全库统计**：案例 379 篇（已引用 334、未挂载 45），引用 1391 次；有案例条目 397/511、原因 1003/2121；零原因 1118、整条零案例 114；`validate.py` 511/511、`eval.py` 4165/4165 全过。

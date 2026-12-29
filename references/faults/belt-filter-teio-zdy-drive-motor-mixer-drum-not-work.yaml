@@ -84,6 +84,14 @@ causes:
     doc: belt-filter-teio-zdy
     section: 6.2-r1
     quote: 6.2.1(1) ↔ 6.2.2(1)
+  - type: case
+    case_id: luoyang-drainage-qw-pump-faults
+    title: QW系列潜污泵的故障分析及处理
+    author: 王锋、沈志辉（洛阳市市政排水泵站管理所）
+    year: "未标注（页面未显示原期刊名、年份）"
+    venue: 道客巴巴文档预览页（行业技术文章，题录不全）
+    note: 跨品牌、跨设备弱旁证（10 座泵站多年汇总，非 TEIO ZDY 型号级）：缺相故障段写有缺相显示、报警，泵无法启动或三相电流严重不平衡后停泵；只支持“缺相→不能启动”的现象链，未列具体泵站/机号及断线点，不套 220KW-50KW、40 余台等数值。
+    quote: 3、缺相故障：有缺相显示、报警，泵无法启动或三相电流严重不平衡后停泵。
 - id: c2
   cause: 短路或过载导致控制继电器跳闸
   prior: high
@@ -98,6 +106,22 @@ causes:
     doc: belt-filter-teio-zdy
     section: 6.2-r2
     quote: 6.2.1(2) ↔ 6.2.2(2)
+  - type: case
+    case_id: rexa-s03-xiajiagang-thermal-relay-2011
+    title: 夏家港泵站电气跳闸故障原因分析和解决方法探讨
+    author: 田芝龙、赵正荣（扬中市水利工程管理所）
+    year: 2011
+    venue: 《江苏水利》2011 年第 12 期，第 28、31 页（豆丁网作者修改稿全文预览）
+    note: 跨行业、跨泵型弱旁证（夏家港泵站潜水贯流泵，非 TEIO ZDY 型号级）：实际运行电流 365 A 大于热继电器整定 350 A，引起跳闸；只支持“过载电流→热继电器跳闸”的机理，未写短路，整定偏低是诱因，不套电流数值。
+    quote: 由于实际电流大于设定电流值，引起了跳闸。
+  - type: case
+    case_id: zhengzhou-xinqu-wwtp-tob52-commissioning-2024
+    title: 中心传动管式吸泥机调试问题分析及解决方法
+    author: 冯浩起、秦登毅（中建安装集团有限公司）
+    year: 2024
+    venue: 《机电信息》2024 年第 5 期（总第 725 期），63–66 页
+    note: 跨型号、跨设备弱旁证（郑州新区污水处理厂二期 TOB52-RF-CD 吸泥机，非 TEIO ZDY 型号级）：原文写电机轴承卡死、启动保护跳闸，并指出负载过大超过额定负荷时启动保护装置自动跳闸；只支持“机械负载过大→启动保护跳闸”的机理，未写热继电器型号/整定值或短路，不套型号/功率等数值。
+    quote: 在1#、4#、6#沉淀池的运行过程中，电机轴承卡死，启动保护跳闸，会使设备不能正常启动或正常运转。
 - id: c3
   cause: 电机线圈烧毁
   prior: high
@@ -112,6 +136,30 @@ causes:
     doc: belt-filter-teio-zdy
     section: 6.2-r3
     quote: 6.2.1(3) ↔ 6.2.2(3)
+  - type: case
+    case_id: meishan-sc303-screw-press-2016
+    title: 叠螺污泥脱水机运行经验总结
+    author: 彭庆
+    year: 2016
+    venue: 《给水排水》2016（第三方检索页；江苏华铖宝亿网站转载）
+    note: 跨品牌、跨设备弱旁证（眉山市第一污水处理厂 SC-303 叠螺机，非 TEIO ZDY 型号级）：原文写 2 台主机电机烧毁，一台过载烧毁、一台缺项（相）烧毁；只支持“过载/缺相→电机烧毁”的机理，未写 TEIO 线圈/绕组逐字，不套电流/时间设定值。
+    quote: 在设备运行过程中，出现了2台主机电机烧毁和部分电气元件故障，其中一台电机因过载烧毁，另一台因缺项烧毁。
+  - type: case
+    case_id: tahsis-lift-station-single-phase-2024
+    title: 'Minutes of the Regular Council Meeting held June 4, 2024（含 Report to Council Re: Sanitary sewer system lift station replacement pumps）'
+    author: Village of Tahsis
+    year: 2024
+    venue: Village of Tahsis 地方政府会议纪要/报告，2024-06-04
+    note: 跨品牌、跨设备弱旁证（加拿大 Tahsis 1 号提升泵站 Flygt 3153.095 潜污泵，非 TEIO ZDY 型号级）：维修报价单写定子烧毁、单相运行（statorwas single phased）；只支持“单相运行→定子烧毁”的机理，不套 15 HP、230 V 等数值。
+    quote: The statorwas single phased.
+  - type: case
+    case_id: weihui-tangzhuang-surface-aerator-motor-burn-2024
+    title: 卫辉中州唐庄污水处理厂及时抢修一处设备故障
+    author: 河南水利投资集团综合部
+    year: 2024
+    venue: 河南水利投资集团有限公司官网（2024-07-18）
+    note: 跨品牌、无型号弱旁证（卫辉中州唐庄污水处理厂 2# 表曝机，非 TEIO ZDY 型号级）：原文写异常停运，现场确定电机接地造成线包烧损，更换备用电机后恢复；只支持“电机接地/线包烧损→电机故障”的机理，未写不能启动/过电流/短路，不套 2#、3 小时等数值。
+    quote: 经过现场排查，确定故障为表曝机电机接地造成线包烧损。
 - id: c4
   cause: 电压异常过高或过低导致电机烧毁
   prior: medium
