@@ -109,6 +109,14 @@ causes:
     doc: belt-conveyor-martin
     section: 'TROUBLESHOOTING TABLE 2 #11（印刷 p73–74）；对应 TABLE 1 第 72-r20 行（印刷 p72）'
     quote: Edge worn or broken
+  - type: case
+    case_id: "pingzhuang-yuanlutu-316-belt-delamination-2025"
+    title: "走好脚下长征路——记2025年全国劳动模范禹长征"
+    author: "赵鹏飞、付泽"
+    year: 2025
+    venue: "国家能源集团报（2025-05-26）"
+    note: "跨品牌、无型号弱旁证（平庄煤业元宝山露天矿 316 号输煤胶带，非 Martin 系列）；原文明写跑偏致胶带边缘经常与机架摩擦、出现分层现象，跑偏主要原因为托辊粘煤、滚筒包胶不均匀及落料点偏移；虽未写“边缘磨损/破损”字样、未分层位、未写修复分层，处置为在重锤区域两侧加装跑偏开关并降低损伤风险，只作边缘摩擦→边缘分层的低置信旁证；不套用 80%/50万元/5年等数字，不计型号级覆盖。"
+    quote: "2018年，316号输煤胶带在重锤张紧装置附近跑偏极为严重，胶带边缘经常与机架摩擦，出现分层现象，严重影响设备安全运行。"
 - id: c4
   cause: 磨料、酸、化学品、热、霉、油造成损伤
   cause_key: 72-r20-c8

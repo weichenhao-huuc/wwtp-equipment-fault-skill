@@ -341,10 +341,8 @@ manuals:
     source_tier: official_pdf
     verified_at: '2026-12-29'
     source_url: https://www.ksb.com/en-cl/lc/products/mixer/special/amamix/A09A
-    note: KSB 官网公开 PDF（原厂完整 58 页 Installation/Operating Manual，非经销商副本/文档分享站）
+    note: 'KSB 官网 Amamix 产品页（GET 200 可访问，页面“Operating instructions”列出 Amamix, CE 1592.82_EN，Last change 8/23/2022）；原直接下载 API https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?documentNumber=1592.82&documentPart=EN&documentVersion=17&checksum=21cc7a744a11ccd6fcc7e6648034fea1db8712f2b0a1c8c42c5c241fd6056e4e&salesOrg=5099&documentType=YTO&extension=PDF 于 2026-12-29 复核 404，未找到现行同源 PDF 直链'
     excerpt_date: '2026-12-29'
-    extra_urls:
-    - https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?documentNumber=1592.82&documentPart=EN&documentVersion=17&checksum=21cc7a744a11ccd6fcc7e6648034fea1db8712f2b0a1c8c42c5c241fd6056e4e&salesOrg=5099&documentType=YTO&extension=PDF
   mixer-ksb-amaprop:
     source_tier: third_party_copy
     verified_at: '2026-12-29'
@@ -791,7 +789,7 @@ cases:
     source_tier: industry_media
     verified_at: '2026-12-29'
     source_url: https://www.mycoal.cn/news/202508/1095605.html
-    note: 企业新闻/行业媒体转载（现场技师技改）
+    note: '企业新闻/行业媒体转载（现场技师技改）；【链接复核 2026-12-29：原链接 404，未找到同篇同源新地址；同事件官方相关报道为 https://ykny.shandong-energy.com/77891/78937/2025/08/40450146.html（作者郝凤法、标题《东滩煤矿王三部：在岗一分钟干好六十秒》，2025-08-29），但标题/作者不同且无“总长一万多米”“每隔约50m”等原句，非同一篇文章，未替换】'
     excerpt_date: '2026-12-29'
   dresden-nuclear-valve-motor-overvoltage-1976:
     source_tier: official_public
@@ -1347,8 +1345,8 @@ cases:
   kaopu-bkw-2026:
     source_tier: manufacturer_article
     verified_at: '2026-12-29'
-    source_url: https://www.kaopu369.com/6495.html
-    note: 靠谱精工，2026-08-24
+    source_url: https://kaopu369.com/news/66
+    note: '靠谱精工，2026-08-24；原 URL https://www.kaopu369.com/6495.html 于 2026-12-29 复核 404，文章现迁至 https://kaopu369.com/news/66（标题为“轴承损坏别等坏了再修——百事德现场复盘”，2026-08-24，关键事实与原摘录一致）'
     excerpt_date: '2026-12-25'
   kaopu-wwtp-2026:
     source_tier: manufacturer_article
@@ -1608,8 +1606,8 @@ cases:
   nanjing-flygt-2021:
     source_tier: manufacturer_article
     verified_at: '2026-12-29'
-    source_url: https://www.njbyg.com/news/2919.html
-    note: 南京水泵维修网，2021-07-08
+    source_url: 'http://www.njsbwx.com/info.php?mod=detail&id=87&parentid='
+    note: '南京水泵维修网（南京上源供水设备有限公司），2021-07-08；原域名 www.njbyg.com 已改作他用，原文章 https://www.njbyg.com/news/2919.html 于 2026-12-29 复核 404；现行站点 www.njsbwx.com 同日期同事件页面为改写版（标题“飞力潜污泵维修小结”），关键事实一致，原引句按旧页摘录保留'
     excerpt_date: '2026-12-25'
   nanxun-power-plant-air-solenoid-2025:
     source_tier: official_public
@@ -2010,10 +2008,8 @@ cases:
     source_tier: official_public
     verified_at: '2026-12-29'
     source_url: https://www.safehoo.com/Case/Case/Drowned/201909/1577632.shtml
-    note: 地方政府事故调查报告（安全管理网全文转载；原官方发布为沈阳市应急管理局，2019-09-12）
+    note: 地方政府事故调查报告（安全管理网全文转载；原官方发布为沈阳市应急管理局，2019-09-12；原官方链接 http://yjj.shenyang.gov.cn/html/YJGLJ/155304363988669/155304363988669/160931316803186/6398866919332271.html 于 2026-12-29 复核 404，未找到现行官方同源页面）
     excerpt_date: '2026-12-27'
-    extra_urls:
-    - http://yjj.shenyang.gov.cn/html/YJGLJ/155304363988669/155304363988669/160931316803186/6398866919332271.html
   shenzhen-guanlan-shaftless-screw-bend-2021:
     source_tier: journal_article
     verified_at: '2026-12-29'
@@ -2148,11 +2144,9 @@ cases:
   sulzer-xfp-downtime-contrablock-2025:
     source_tier: manufacturer_article
     verified_at: '2026-12-29'
-    source_url: https://www.sulzer.com/en/shared/case-studies
-    note: Sulzer 官网 Case Studies（https://www.sulzer.com/en/shared/case-studies）
+    source_url: https://www.sulzer.com/en/shared/case-studies/cutting-pump-downtime
+    note: 'Sulzer 官网 Case Studies 案例详情页（原索引页 https://www.sulzer.com/en/shared/case-studies 于 2026-12-29 复核 404；同案例详情页可访问，已改为主源 URL）'
     excerpt_date: '2026-12-26'
-    extra_urls:
-    - https://www.sulzer.com/en/shared/case-studies/cutting-pump-downtime
   suolei-drum-screen-2025:
     source_tier: industry_media
     verified_at: '2026-12-29'
@@ -2968,3 +2962,11 @@ cases:
     source_url: https://zcpt.citicenvirotech.com/cms/webfile/ebi_bulletin/2026-11-16/109584.html
     note: 中信环境技术招标采购电子交易平台，2026-11-16（变更公告 2026-11-18）
     excerpt_date: '2026-12-25'
+  pingzhuang-yuanlutu-316-belt-delamination-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-29'
+    source_url: https://epaper.ceic.com/pad/content/202505/26/content_13968.html
+    note: 国家能源集团报人物通讯（2025-05-26，含 2018 年 316 号输煤胶带跑偏分层故障处置段落）；同事件另见国家能源集团官网 2020-07-27 报道
+    excerpt_date: '2026-12-29'
+    extra_urls:
+    - https://www.ceic.com/gjnyjtww/chnjcxw/202007/1ed918894083495fb18ef9e41067fd0a.shtml
