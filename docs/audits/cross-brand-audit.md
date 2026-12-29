@@ -410,7 +410,7 @@
 ## 任务 117 NETZSCH NEMO NM BY 跨行业/跨机型弱旁证补录（2026-12-29）
 
 - **新增 2 篇 B 级弱旁证、2 次引用（均非 NETZSCH NEMO NM BY，不套数值、不计型号级覆盖）**：
-  - `qingcheng-shale-espcp-stator-swelling-jam-2024`（《钻采工艺》2024,47(6):44-52，庆城油田页岩油水平井群电潜螺杆泵，油田级多井汇总，无单井号/型号）：高气油比及采出液芳香烃致定子橡胶过度溶胀卡阻，改用高丙烯腈橡胶后称消除过度溶胀卡阻；挂 `screw-pump-netzsch-nemo-nm-by-stuck` c3/8-r6（The stator has swollen, the elastomer is not compatible with the medium.）。原文将砂粒卡阻归因于定转子间隙过小、未测含固率，不挂 `stuck` c4/8-r7，不挂其他条目。
+  - `qingcheng-shale-espcp-stator-swelling-jam-2024`（《钻采工艺》2024,47(6):44-52，庆城油田页岩油水平井群电潜螺杆泵，油田级多井汇总，无单井号/型号；原刊 PDF 版面未取得，元数据经万方题录/期刊目录页交叉核对，正文逐字引文依赖第三方转载页，已标“待原刊复核”，仅作 B 级低置信机理旁证）：高气油比及采出液芳香烃致定子橡胶过度溶胀卡阻，改用高丙烯腈橡胶后称消除过度溶胀卡阻；挂 `screw-pump-netzsch-nemo-nm-by-stuck` c3/8-r6（The stator has swollen, the elastomer is not compatible with the medium.）。原文将砂粒卡阻归因于定转子间隙过小、未测含固率，不挂 `stuck` c4/8-r7，不挂其他条目。
   - `daqing-glb200-stator-swelling-current-2016`（陈海林，大庆油田第六采油厂第三油矿305采油队，2016-02-19 公开技术交流 PPT，第三方文档站副本）：一口 GLB-200 井下采油螺杆泵（未给井号/品牌），检泵前正常电流 8~9 A，检泵后第一天 10 A、随后升至 11~12 A，产量无明显变化、抽压正常，判断定子橡胶溶胀；挂 `screw-pump-netzsch-nemo-nm-by-drive-overload` c6/8-r6。原文无额定电流、无过载跳闸/电机过热及整改后复测，不写成过载停机，不挂 `stuck`、`no-start`、`short-stator-life` 等其他条目。
 - **挂载结果（2 条原因 / 2 次新引用）**：
   - `screw-pump-netzsch-nemo-nm-by-stuck` c3/8-r6 ← `qingcheng-shale-espcp-stator-swelling-jam-2024`（新增）；
