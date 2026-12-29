@@ -982,6 +982,7 @@ categories:
         typical_locations: [污泥脱水机房]
         traits: [卧式圆筒转鼓高速旋转, 有差速器和主副电机, 振动和噪音明显]
         excludes: [带式/板框压滤机]
+        note: 当前收录 2 个 active 系列：成都智楷分离科技有限公司（decanter-zhikai，官网在线操作指南）与济南福的机械有限公司/Fudi（decanter-fudi，第三方 B2B 平台公司商铺公开的通用卧螺离心机操作使用手册）；其他厂家卧螺离心机、碟式/管式离心机、叠螺脱水机、带式/板框压滤机未收录，不要套用。
         lines:
           - id: decanter-zhikai
             brand: 成都智楷分离科技有限公司（智楷分离）
@@ -1004,6 +1005,24 @@ categories:
               - decanter-zhikai-clarified-solids
               - decanter-zhikai-overload-no-discharge
               - decanter-zhikai-main-motor-overcurrent
+          - id: decanter-fudi
+            brand: 济南福的机械有限公司（Fudi）
+            series: Fudi 卧螺离心机（通用操作使用手册）
+            models: [具体型号按铭牌/合同/随机资料（本手册未列型号表）]
+            status: active
+            manual: decanter-fudi
+            aliases: [济南福的, 济南福的机械, 济南福的机械有限公司, 福的机械, 福的, Fudi, Fudi 卧螺离心机, Fudi 离心脱水机, 福的卧螺离心机, 福的离心脱水机, 济南福的卧螺离心机]
+            note: 主源为济南福的机械有限公司在第三方 B2B 平台亚洲建材网（a-bm.cn）企业商铺“资料下载”公开的厂家自编 PDF《卧螺离心机操作使用手册》（平台 CDN 托管，非 fudizao.com 官网直链；PDF 13 页，页眉/页脚 Fudi，文末来源写 http://www.fudizao.com；PDF 元数据创建日期 2013-08-23，平台页面更新 2013-08-28；正文无文档号/版本号/发布日期）。主审裁定接受该平台公司商铺公开厂家手册作为主源并如实标注来源性质；同公司另两份标题相近的“生物分离/卧螺生物离心机”说明书正文与故障表基本同文，只作同文交叉核对，不拆成多个系列。手册为通用两相卧螺操作手册，未列具体型号/系列/参数表，不列官网产品页的 LW/LWS 型号；具体型号/转鼓直径/最高转速/功率/电压/材质/防护等级按铭牌/合同/随机资料，不推算。第七章“七、故障分析与排除方法：”（PDF 第 9–13 页）9 个故障现象、90 条原因（按原因单元格编号 7-r1–7-r90），建 9 条条目/90 条原因；原文病句、错字和标点照录；80～120℃/环境温度+50℃ 为润滑脂耐温/巡检提示，4/6 mm/s 为安装减震设计值，均不是报警或停机阈值；针对性排除不扩写具体拆修步骤。C 岗同品牌同型号四要素案例 0 篇、新增案例 0 篇；采纳 5 条既有跨品牌/跨行业弱旁证挂 7-r17、7-r21、7-r43（2 篇）、7-r66，共 5 次引用，覆盖 4/9 条目、4/90 原因，其余 86 原因零案例、5 条条目整条零案例，均不套数值、不计型号级覆盖。
+            entries:
+              - decanter-fudi-low-throughput
+              - decanter-fudi-cake-wet
+              - decanter-fudi-clarified-solids
+              - decanter-fudi-flocculant-high
+              - decanter-fudi-vibration
+              - decanter-fudi-noise
+              - decanter-fudi-torque-high-stop
+              - decanter-fudi-main-motor-overcurrent
+              - decanter-fudi-unable-start
       - id: screw-press
         name: 叠螺脱水机
         status: active

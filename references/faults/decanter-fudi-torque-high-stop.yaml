@@ -1,0 +1,299 @@
+id: decanter-fudi-torque-high-stop
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机扭矩过大停机（含固率/物料性质/进料量/缠绕螺旋/差速/排渣/机型/轴承/差速器/设定）
+phenomenon:
+- Fudi卧螺离心机扭矩过大停机
+- 福的卧螺离心机扭矩高跳停
+- 济南福的离心脱水机扭矩过载停机
+- 卧螺离心机扭矩过大停机
+- 离心脱水机扭矩高停机
+- 污泥离心机过扭矩停机
+- Fudi离心脱水机扭矩大停机
+- 卧螺离心机过扭矩跳停
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 工艺/物料参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q3
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q4
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：物料含固率过高？
+  why: 工艺类原因：对应手册 7-r62（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：物料性质发生变化，无机物含量过高？
+  why: 工艺类原因：对应手册 7-r63（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：进料量过大？
+  why: 工艺类原因：对应手册 7-r64（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：物料中固形物缠绕螺旋？
+  why: 工艺类原因：对应手册 7-r65（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象工艺类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：差转速太小？
+  why: 机械类原因：对应手册 7-r66（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：排渣口受阻？
+  why: 机械类原因：对应手册 7-r67（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：机型与物料性质不相配？
+  why: 机械类原因：对应手册 7-r68（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：螺旋轴承损坏或润滑欠佳？
+  why: 机械类原因：对应手册 7-r69（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，不是这个原因
+    then: q11
+- id: q11
+  ask: 现场核对：离心机的差速器扭矩过小？
+  why: 机械类原因：对应手册 7-r70（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，不是这个原因
+    then: q12
+- id: q12
+  ask: 现场核对：离心机相关部件故障或损坏？
+  why: 机械类原因：对应手册 7-r71（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q4
+  ask: 现场核对：显示差错？
+  why: 电气类原因：对应手册 7-r72（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，不是这个原因
+    then: q13
+- id: q13
+  ask: 现场核对：技术参数设定值不妥？
+  why: 电气类原因：对应手册 7-r73（扭矩过大，停机。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c12
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 物料含固率过高
+  prior: high
+  confirm: 检查是否：物料含固率过高
+  fix: 降低物料含固率
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r62
+    quote: 物料含固率过高
+- id: c2
+  cause: 物料性质发生变化，无机物含量过高。
+  prior: medium
+  confirm: 检查是否：物料性质发生变化，无机物含量过高
+  fix: 恢复原来物料性质
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r63
+    quote: 物料性质发生变化，无机物含量过高。
+- id: c3
+  cause: 进料量过大
+  prior: high
+  confirm: 检查是否：进料量过大
+  fix: 降低进料量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r64
+    quote: 进料量过大
+- id: c4
+  cause: 物料中固形物缠绕螺旋
+  prior: high
+  confirm: 检查是否：物料中固形物缠绕螺旋
+  fix: 减少固形物
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r65
+    quote: 物料中固形物缠绕螺旋
+- id: c5
+  cause: 差转速太小
+  prior: high
+  confirm: 检查是否：差转速太小
+  fix: 调整差转速至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r66
+    quote: 差转速太小
+  - type: case
+    case_id: shaoxing-phase2-centrifuge-2020
+    title: 绍兴污泥处理二期工程进口离心机稳定运行措施
+    author: 姚斌、蔡芝斌
+    year: 2020
+    venue: 《中国给水排水》2020年第2期（第36卷）119-122页
+    note: 绍兴污泥处理二期2台760系列进口离心机（原文未写品牌/型号；跨品牌、非型号级弱旁证）：转鼓内积泥后螺旋无差速、不能排泥，出现无差速故障和过扭矩故障；对应Fudi“差转速太小→扭矩过大，停机。”只作“差速低/无差速→过扭矩故障”弱旁证，原文无定量差速值，不套数值。
+    quote: 离心机转鼓内积泥后，螺旋无差速，不能将污泥从转鼓内排出，出现无差速故障和过扭矩故障
+- id: c6
+  cause: 排渣口受阻
+  prior: high
+  confirm: 检查是否：排渣口受阻
+  fix: 使排渣口畅通
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r67
+    quote: 排渣口受阻
+- id: c7
+  cause: 机型与物料性质不相配
+  prior: medium
+  confirm: 检查是否：机型与物料性质不相配
+  fix: 更换机型
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r68
+    quote: 机型与物料性质不相配
+- id: c8
+  cause: 螺旋轴承损坏或润滑欠佳
+  prior: high
+  confirm: 检查是否：螺旋轴承损坏或润滑欠佳
+  fix: 更换轴承或润滑油
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r69
+    quote: 螺旋轴承损坏或润滑欠佳
+- id: c9
+  cause: 离心机的差速器扭矩过小
+  prior: medium
+  confirm: 检查是否：离心机的差速器扭矩过小
+  fix: 更换差速器
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r70
+    quote: 离心机的差速器扭矩过小
+- id: c10
+  cause: 离心机相关部件故障或损坏
+  prior: medium
+  confirm: 检查是否：离心机相关部件故障或损坏
+  fix: 检修、更换相关部件。
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r71
+    quote: 离心机相关部件故障或损坏
+- id: c11
+  cause: 显示差错
+  prior: low
+  confirm: 检查是否：显示差错
+  fix: 检修显示器和电路
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r72
+    quote: 显示差错
+- id: c12
+  cause: 技术参数设定值不妥
+  prior: low
+  confirm: 检查是否：技术参数设定值不妥
+  fix: 重新设定合适参数
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r73
+    quote: 技术参数设定值不妥
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

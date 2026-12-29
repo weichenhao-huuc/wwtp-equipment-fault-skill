@@ -1,0 +1,236 @@
+id: decanter-fudi-clarified-solids
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机排液口的清液变浑（含固率/进料/工艺/絮凝剂/转速/差速/溢流板/传感器）
+phenomenon:
+- Fudi卧螺离心机排液口的清液变浑
+- 福的卧螺离心机清液浑浊
+- 济南福的离心脱水机上清液带泥
+- 卧螺离心机排液口清液含固高
+- 离心脱水机滤液浑浊
+- 污泥离心机清液变浑
+- Fudi离心脱水机上清液不清
+- 卧螺离心机排液浑浊
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 工艺/物料参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q3
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q4
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：物料含固率增大？
+  why: 工艺类原因：对应手册 7-r20（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：进料流量增大？
+  why: 工艺类原因：对应手册 7-r21（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：物料处理工艺有变动？
+  why: 工艺类原因：对应手册 7-r22（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：絮凝剂投加量变小？
+  why: 工艺类原因：对应手册 7-r23（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：絮凝剂型号变化？
+  why: 工艺类原因：对应手册 7-r24（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象工艺类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：离心机转速下降？
+  why: 机械类原因：对应手册 7-r25（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：差转速过大？
+  why: 机械类原因：对应手册 7-r26（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：溢流板高度发生变化？
+  why: 机械类原因：对应手册 7-r27（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q4
+  ask: 现场核对：速度传感器故障？
+  why: 电气类原因：对应手册 7-r28（排液口的清液变浑）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 物料含固率增大
+  prior: high
+  confirm: 检查是否：物料含固率增大
+  fix: 降低物料含固率
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r20
+    quote: 物料含固率增大
+- id: c2
+  cause: 进料流量增大
+  prior: high
+  confirm: 检查是否：进料流量增大
+  fix: 降低进料流量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r21
+    quote: 进料流量增大
+  - type: case
+    case_id: wenjiang-tech-park-wwtp-feed-optimization-2024
+    title: 城镇污水处理厂离心脱水机调试
+    author: 未署名
+    year: 2024
+    venue: 江苏华铖宝亿机械有限公司网站“技术支持”转载技术文章（原刊及作者未标注，网页2024-04-30）
+    note: 温江科技园污水处理厂德国韦斯伐利亚离心脱水机（原文未写具体型号；跨品牌、非型号级弱旁证）：进泥量大于24m³/h时泥饼含水率和上清液含固率升高，降低进泥量并优化参数后改善；只支持“进料流量增大→排液清液变浑”机理，不套用24/26m³/h等数值，不证明Fudi现场发生。
+    quote: 当进泥量大于24m³/h，泥饼含水率和上清液含固率升高
+- id: c3
+  cause: 物料处理工艺有变动
+  prior: medium
+  confirm: 检查是否：物料处理工艺有变动
+  fix: 调整物料处理工艺；重新调整离心机的设定值
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r22
+    quote: 物料处理工艺有变动
+- id: c4
+  cause: 絮凝剂投加量变小
+  prior: medium
+  confirm: 检查是否：絮凝剂投加量变小
+  fix: 增大絮凝剂投加量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r23
+    quote: 絮凝剂投加量变小
+- id: c5
+  cause: 絮凝剂型号变化
+  prior: medium
+  confirm: 检查是否：絮凝剂型号变化
+  fix: 恢复原絮凝剂型号
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r24
+    quote: 絮凝剂型号变化
+- id: c6
+  cause: 离心机转速下降
+  prior: high
+  confirm: 检查是否：离心机转速下降
+  fix: 检查皮带的张紧力；检查电机；检查供电电压和频率
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r25
+    quote: 离心机转速下降
+- id: c7
+  cause: 差转速过大
+  prior: high
+  confirm: 检查是否：差转速过大
+  fix: 调整差转速至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r26
+    quote: 差转速过大
+- id: c8
+  cause: 溢流板高度发生变化
+  prior: high
+  confirm: 检查是否：溢流板高度发生变化
+  fix: 提高溢流板控制的液位高度
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r27
+    quote: 溢流板高度发生变化
+- id: c9
+  cause: 速度传感器故障
+  prior: low
+  confirm: 检查是否：速度传感器故障
+  fix: 检查更换速度传感器
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r28
+    quote: 速度传感器故障
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

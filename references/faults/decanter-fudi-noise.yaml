@@ -1,0 +1,270 @@
+id: decanter-fudi-noise
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机噪音过大（物料固形物/流速/动平衡/转速/扭矩/轴承润滑/排出口/电机/供电）
+phenomenon:
+- Fudi卧螺离心机噪音过大
+- 福的卧螺离心机噪音大
+- 济南福的离心脱水机噪音大
+- 卧螺离心机噪音过大
+- 离心脱水机异常噪音
+- 污泥离心机噪音大
+- Fudi离心脱水机噪音高
+- 卧螺离心机噪声大
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 工艺/物料参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q3
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q4
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：物料中固形物多？
+  why: 工艺类原因：对应手册 7-r51（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：物料流速过大？
+  why: 工艺类原因：对应手册 7-r52（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象工艺类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：动平衡破坏？
+  why: 机械类原因：对应手册 7-r53（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：离心机转速过高？
+  why: 机械类原因：对应手册 7-r54（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：扭矩过大？
+  why: 机械类原因：对应手册 7-r55（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：轴承润滑不正确？
+  why: 机械类原因：对应手册 7-r56（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：排出口敞开？
+  why: 机械类原因：对应手册 7-r57（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：固相排出不畅？
+  why: 机械类原因：对应手册 7-r58（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q4
+  ask: 现场核对：主电机轴承或风扇损坏？
+  why: 电气类原因：对应手册 7-r59（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，不是这个原因
+    then: q11
+- id: q11
+  ask: 现场核对：主电机转子摩擦？
+  why: 电气类原因：对应手册 7-r60（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，不是这个原因
+    then: q12
+- id: q12
+  ask: 现场核对：供电电压过高，频率不稳？
+  why: 电气类原因：对应手册 7-r61（噪音过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 物料中固形物多
+  prior: medium
+  confirm: 检查是否：物料中固形物多
+  fix: 预去除固形物
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r51
+    quote: 物料中固形物多
+- id: c2
+  cause: 物料流速过大
+  prior: high
+  confirm: 检查是否：物料流速过大
+  fix: 降低物料流量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r52
+    quote: 物料流速过大
+- id: c3
+  cause: 动平衡破坏
+  prior: high
+  confirm: 检查是否：动平衡破坏
+  fix: 检修相关部件
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r53
+    quote: 动平衡破坏
+- id: c4
+  cause: 离心机转速过高
+  prior: medium
+  confirm: 检查是否：离心机转速过高
+  fix: 降低转速至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r54
+    quote: 离心机转速过高
+- id: c5
+  cause: 扭矩过大
+  prior: medium
+  confirm: 检查是否：扭矩过大
+  fix: 降低扭矩至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r55
+    quote: 扭矩过大
+- id: c6
+  cause: 轴承润滑不正确
+  prior: high
+  confirm: 检查是否：轴承润滑不正确
+  fix: 更换润滑油、轴承。
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r56
+    quote: 轴承润滑不正确
+- id: c7
+  cause: 排出口敞开
+  prior: medium
+  confirm: 检查是否：排出口敞开
+  fix: 连接排出口管道
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r57
+    quote: 排出口敞开
+- id: c8
+  cause: 固相排出不畅
+  prior: medium
+  confirm: 检查是否：固相排出不畅
+  fix: 使固相排出畅通
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r58
+    quote: 固相排出不畅
+- id: c9
+  cause: 主电机轴承或风扇损坏
+  prior: high
+  confirm: 检查是否：主电机轴承或风扇损坏
+  fix: 更换轴承或风扇
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r59
+    quote: 主电机轴承或风扇损坏
+- id: c10
+  cause: 主电机转子摩擦
+  prior: high
+  confirm: 检查是否：主电机转子摩擦
+  fix: 检修转子、定子。
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r60
+    quote: 主电机转子摩擦
+- id: c11
+  cause: 供电电压过高，频率不稳。
+  prior: high
+  confirm: 检查是否：供电电压过高，频率不稳
+  fix: 与供电部门联系
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r61
+    quote: 供电电压过高，频率不稳。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

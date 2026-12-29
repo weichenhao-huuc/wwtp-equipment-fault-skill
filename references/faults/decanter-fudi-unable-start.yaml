@@ -1,0 +1,246 @@
+id: decanter-fudi-unable-start
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机无法启动（传动/转鼓变形或卡异物/轴承保护块/机罩/电源/主电机/控制柜/接线）
+phenomenon:
+- Fudi卧螺离心机无法启动
+- 福的卧螺离心机启动不了
+- 济南福的离心脱水机开不起来
+- 卧螺离心机无法启动
+- 离心脱水机启动不了
+- 污泥离心机无法启动
+- Fudi离心脱水机不能启动
+- 卧螺离心机启动失败
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q2
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q3
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：传动部分故障？
+  why: 机械类原因：对应手册 7-r81（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q4
+- id: q4
+  ask: 现场核对：转鼓变形？
+  why: 机械类原因：对应手册 7-r82（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：转鼓有异物卡住？
+  why: 机械类原因：对应手册 7-r83（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：运输中轴承保护块未取走？
+  why: 机械类原因：对应手册 7-r84（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：机罩未盖好？
+  why: 机械类原因：对应手册 7-r85（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：无电源供给，供电电压过低？
+  why: 电气类原因：对应手册 7-r86（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：主电机故障？
+  why: 电气类原因：对应手册 7-r87（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：控制柜中的警报和故障？
+  why: 电气类原因：对应手册 7-r88（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：连接线路氧化、脱落？
+  why: 电气类原因：对应手册 7-r89（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，不是这个原因
+    then: q11
+- id: q11
+  ask: 现场核对：主电机接线不正确？
+  why: 电气类原因：对应手册 7-r90（离心机无法启动）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 传动部分故障
+  prior: high
+  confirm: 检查是否：传动部分故障
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r81
+    quote: 传动部分故障
+- id: c2
+  cause: 转鼓变形
+  prior: high
+  confirm: 检查是否：转鼓变形
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r82
+    quote: 转鼓变形
+- id: c3
+  cause: 转鼓有异物卡住
+  prior: high
+  confirm: 检查是否：转鼓有异物卡住
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r83
+    quote: 转鼓有异物卡住
+- id: c4
+  cause: 运输中轴承保护块未取走
+  prior: high
+  confirm: 检查是否：运输中轴承保护块未取走
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r84
+    quote: 运输中轴承保护块未取走
+- id: c5
+  cause: 机罩未盖好
+  prior: high
+  confirm: 检查是否：机罩未盖好
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r85
+    quote: 机罩未盖好
+- id: c6
+  cause: 无电源供给，供电电压过低。
+  prior: high
+  confirm: 检查是否：无电源供给，供电电压过低
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r86
+    quote: 无电源供给，供电电压过低。
+- id: c7
+  cause: 主电机故障
+  prior: high
+  confirm: 检查是否：主电机故障
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r87
+    quote: 主电机故障
+- id: c8
+  cause: 控制柜中的警报和故障
+  prior: medium
+  confirm: 检查是否：控制柜中的警报和故障
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r88
+    quote: 控制柜中的警报和故障
+- id: c9
+  cause: 连接线路氧化、脱落。
+  prior: low
+  confirm: 检查是否：连接线路氧化、脱落
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r89
+    quote: 连接线路氧化、脱落。
+- id: c10
+  cause: 主电机接线不正确
+  prior: high
+  confirm: 检查是否：主电机接线不正确
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r90
+    quote: 主电机接线不正确
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

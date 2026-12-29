@@ -1,0 +1,307 @@
+id: decanter-fudi-vibration
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机振动过大（物料固形物/流速/进料口堵塞/差速/动平衡/减震/基础/电气）
+phenomenon:
+- Fudi卧螺离心机振动过大
+- 福的卧螺离心机振动大
+- 济南福的离心脱水机振动大
+- 卧螺离心机振动过大
+- 离心脱水机振动大
+- 污泥离心机振动超标
+- Fudi离心脱水机晃动大
+- 卧螺离心机运行振动大
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 工艺/物料参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q3
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q4
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：物料中固形物多？
+  why: 工艺类原因：对应手册 7-r39（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：物料流速过大？
+  why: 工艺类原因：对应手册 7-r40（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象工艺类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：固形物堵塞离心机内的进料口？
+  why: 机械类原因：对应手册 7-r41（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：差转速过小？
+  why: 机械类原因：对应手册 7-r42（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：动平衡破坏？
+  why: 机械类原因：对应手册 7-r43（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：软连接或减震机构失效？
+  why: 机械类原因：对应手册 7-r44（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：基础安装不牢固？
+  why: 机械类原因：对应手册 7-r45（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：基础、支架不结实？
+  why: 机械类原因：对应手册 7-r46（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q4
+  ask: 现场核对：振动显示虚假？
+  why: 电气类原因：对应手册 7-r47（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，不是这个原因
+    then: q11
+- id: q11
+  ask: 现场核对：振动开关设定值过小？
+  why: 电气类原因：对应手册 7-r48（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，不是这个原因
+    then: q12
+- id: q12
+  ask: 现场核对：差转速控制不稳？
+  why: 电气类原因：对应手册 7-r49（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，不是这个原因
+    then: q13
+- id: q13
+  ask: 现场核对：主电机转子动平衡不佳？
+  why: 电气类原因：对应手册 7-r50（离心机振动过大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c12
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 物料中固形物多
+  prior: medium
+  confirm: 检查是否：物料中固形物多
+  fix: 预去除固形物
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r39
+    quote: 物料中固形物多
+- id: c2
+  cause: 物料流速过大
+  prior: high
+  confirm: 检查是否：物料流速过大
+  fix: 降低物料流量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r40
+    quote: 物料流速过大
+- id: c3
+  cause: 固形物堵塞离心机内的进料口
+  prior: medium
+  confirm: 检查是否：固形物堵塞离心机内的进料口
+  fix: 清除堵塞物
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r41
+    quote: 固形物堵塞离心机内的进料口
+- id: c4
+  cause: 差转速过小
+  prior: high
+  confirm: 检查是否：差转速过小
+  fix: 调整差转速至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r42
+    quote: 差转速过小
+- id: c5
+  cause: 动平衡破坏
+  prior: high
+  confirm: 检查是否：动平衡破坏
+  fix: 检修相关部件
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r43
+    quote: 动平衡破坏
+  - type: case
+    case_id: shaoxing-phase2-centrifuge-2020
+    title: 绍兴污泥处理二期工程进口离心机稳定运行措施
+    author: 姚斌、蔡芝斌
+    year: 2020
+    venue: 《中国给水排水》2020年第2期（第36卷）119-122页
+    note: 绍兴污泥处理二期2台760系列进口离心机（原文未写品牌/型号；跨品牌、非型号级弱旁证）：螺旋叶片磨损→动平衡破坏→振动故障，定期更换螺旋瓦片并做动平衡后恢复；只作“动平衡破坏→振动过大”机理弱旁证，不套用1800r/min、8kN/m等数值，不计型号级覆盖。
+    quote: 运行中使螺旋叶片磨损，离心机的动平衡被破坏，造成振动故障
+  - type: case
+    case_id: dushanzi-petrochemical-sludge-centrifuge-vibration-2023
+    title: 离心脱水机振动超标的原因分析及对策探究
+    author: 胡开强、杨峰（独山子石化公司乙烯厂）
+    year: 2023
+    venue: 豆丁网文档（13 页，上传日期 2023-12-13；原刊/会议名及卷期页未标注，待核）
+    note: 独山子石化净化水车间油泥脱水GEA Westfalia离心机（原文未写型号；跨品牌、跨行业、非型号级弱旁证）：黏附物堵塞螺旋槽、转鼓表面不均匀沉积并伴螺旋叶片不规则磨损→破坏动平衡→振动超标；只作“动平衡破坏→振动过大”跨行业机理弱旁证，不套用4500r/min、20mm/s等数值。
+    quote: 螺旋槽被堵和螺旋叶片磨损，使槽深变浅离心机内有效容积变小同时破坏离心机的动平衡
+- id: c6
+  cause: 软连接或减震机构失效
+  prior: high
+  confirm: 检查是否：软连接或减震机构失效
+  fix: 更换软连接或减震机构
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r44
+    quote: 软连接或减震机构失效
+- id: c7
+  cause: 基础安装不牢固
+  prior: high
+  confirm: 检查是否：基础安装不牢固
+  fix: 进一步固定离心机的底脚螺栓
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r45
+    quote: 基础安装不牢固
+- id: c8
+  cause: 基础、支架不结实。
+  prior: medium
+  confirm: 检查是否：基础、支架不结实
+  fix: 合理设计，加固基础。
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r46
+    quote: 基础、支架不结实。
+- id: c9
+  cause: 振动显示虚假
+  prior: low
+  confirm: 检查是否：振动显示虚假
+  fix: 检修、更换相关电气设备。
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r47
+    quote: 振动显示虚假
+- id: c10
+  cause: 振动开关设定值过小
+  prior: medium
+  confirm: 检查是否：振动开关设定值过小
+  fix: 重新设定正确的振动上限值
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r48
+    quote: 振动开关设定值过小
+- id: c11
+  cause: 差转速控制不稳
+  prior: high
+  confirm: 检查是否：差转速控制不稳
+  fix: 检修驱动控制系统
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r49
+    quote: 差转速控制不稳
+- id: c12
+  cause: 主电机转子动平衡不佳
+  prior: high
+  confirm: 检查是否：主电机转子动平衡不佳
+  fix: 检修主电机
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r50
+    quote: 主电机转子动平衡不佳
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

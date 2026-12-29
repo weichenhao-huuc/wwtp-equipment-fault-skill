@@ -365,3 +365,5 @@
 {"id":"i365","text":"带式压滤机滤布跑偏","expect":"type:belt-filter"}
 {"id":"i366","text":"龙粤带式压滤机","expect":"line:longyue-belt-filter"}
 {"id":"i367","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i368","text":"Fudi 卧螺离心机无法启动","expect":"line:decanter-fudi"}
+{"id":"i369","text":"济南福的卧螺离心机振动大","expect":"line:decanter-fudi"}

@@ -1,0 +1,228 @@
+id: decanter-fudi-low-throughput
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机处理量变小（物料/差速/堵塞/叶片磨损/转速下降/电气控制）
+phenomenon:
+- Fudi卧螺离心机处理量变小
+- 福的卧螺离心机处理量小
+- 济南福的离心脱水机处理量下降
+- 卧螺离心机处理量变小
+- 离心脱水机处理量小
+- 污泥离心机处理量下降
+- Fudi离心脱水机处理能力下降
+- 卧螺离心机进泥处理量不足
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 工艺/物料参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q3
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q4
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：物料含固率增大？
+  why: 工艺类原因：对应手册 7-r1（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：物料的有机物含量增大？
+  why: 工艺类原因：对应手册 7-r2（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：物料处理工艺有变动？
+  why: 工艺类原因：对应手册 7-r3（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象工艺类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：人为改变过离心机的差转速和扭矩？
+  why: 机械类原因：对应手册 7-r4（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：离心机转速下降？
+  why: 机械类原因：对应手册 7-r5（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：进料管道或离心机内的通道堵塞？
+  why: 机械类原因：对应手册 7-r6（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：螺旋叶片磨损？
+  why: 机械类原因：对应手册 7-r7（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q4
+  ask: 现场核对：主电机转速下降？
+  why: 电气类原因：对应手册 7-r8（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：控制线路连接故障？
+  why: 电气类原因：对应手册 7-r9（处理量变小）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 物料含固率增大
+  prior: high
+  confirm: 检查是否：物料含固率增大
+  fix: 降低物料含固率；调整差转速和扭矩至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r1
+    quote: 物料含固率增大
+- id: c2
+  cause: 物料的有机物含量增大
+  prior: medium
+  confirm: 检查是否：物料的有机物含量增大
+  fix: 降低物料的有机物含量；调整差转速和扭矩至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r2
+    quote: 物料的有机物含量增大
+- id: c3
+  cause: 物料处理工艺有变动
+  prior: medium
+  confirm: 检查是否：物料处理工艺有变动
+  fix: 调整物料处理工艺；重新调整离心机的设定值
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r3
+    quote: 物料处理工艺有变动
+- id: c4
+  cause: 人为改变过离心机的差转速和扭矩
+  prior: high
+  confirm: 检查是否：人为改变过离心机的差转速和扭矩
+  fix: 调整差转速和扭矩至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r4
+    quote: 人为改变过离心机的差转速和扭矩
+- id: c5
+  cause: 离心机转速下降
+  prior: high
+  confirm: 检查是否：离心机转速下降
+  fix: 检查皮带的张紧力；检查电机；检查供电电压和频率
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r5
+    quote: 离心机转速下降
+- id: c6
+  cause: 进料管道或离心机内的通道堵塞
+  prior: medium
+  confirm: 检查是否：进料管道或离心机内的通道堵塞
+  fix: 检查、排除堵塞物。
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r6
+    quote: 进料管道或离心机内的通道堵塞
+- id: c7
+  cause: 螺旋叶片磨损
+  prior: high
+  confirm: 检查是否：螺旋叶片磨损
+  fix: 修复或更换叶片
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r7
+    quote: 螺旋叶片磨损
+- id: c8
+  cause: 主电机转速下降
+  prior: high
+  confirm: 检查是否：主电机转速下降
+  fix: 检查供电电压、频率、相位或调整变频器。检查主电机内部轴承和接线
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r8
+    quote: 主电机转速下降
+- id: c9
+  cause: 控制线路连接故障
+  prior: high
+  confirm: 检查是否：控制线路连接故障
+  fix: 检查连接线路
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r9
+    quote: 控制线路连接故障
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

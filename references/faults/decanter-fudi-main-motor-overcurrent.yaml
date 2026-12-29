@@ -1,0 +1,183 @@
+id: decanter-fudi-main-motor-overcurrent
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机主电机电流大、过热（转鼓故障/主轴承/频繁启动/供电/主电机本体/接线/转速不配）
+phenomenon:
+- Fudi卧螺离心机主电机电流大过热
+- 福的卧螺离心机主电机过流
+- 济南福的离心脱水机主电机过热
+- 卧螺离心机主电机电流大
+- 离心脱水机主电机过热
+- 污泥离心机主电机电流高
+- Fudi离心脱水机主电机过热
+- 卧螺离心机主电机过载发热
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q2
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q3
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：转鼓故障使主电机运行电流大？
+  why: 机械类原因：对应手册 7-r74（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q4
+- id: q4
+  ask: 现场核对：主轴承故障？
+  why: 机械类原因：对应手册 7-r75（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：频繁启动？
+  why: 机械类原因：对应手册 7-r76（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：供电电源不正常？
+  why: 电气类原因：对应手册 7-r77（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：主电机本身故障？
+  why: 电气类原因：对应手册 7-r78（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：主电机接线问题？
+  why: 电气类原因：对应手册 7-r79（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：电机与离心机转速不相配？
+  why: 电气类原因：对应手册 7-r80（主电机电流大，过热。）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 转鼓故障使主电机运行电流大
+  prior: high
+  confirm: 检查是否：转鼓故障使主电机运行电流大
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r74
+    quote: 转鼓故障使主电机运行电流大
+- id: c2
+  cause: 主轴承故障
+  prior: high
+  confirm: 检查是否：主轴承故障
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r75
+    quote: 主轴承故障
+- id: c3
+  cause: 频繁启动
+  prior: low
+  confirm: 检查是否：频繁启动
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r76
+    quote: 频繁启动
+- id: c4
+  cause: 供电电源不正常
+  prior: medium
+  confirm: 检查是否：供电电源不正常
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r77
+    quote: 供电电源不正常
+- id: c5
+  cause: 主电机本身故障
+  prior: high
+  confirm: 检查是否：主电机本身故障
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r78
+    quote: 主电机本身故障
+- id: c6
+  cause: 主电机接线问题
+  prior: high
+  confirm: 检查是否：主电机接线问题
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r79
+    quote: 主电机接线问题
+- id: c7
+  cause: 电机与离心机转速不相配
+  prior: medium
+  confirm: 检查是否：电机与离心机转速不相配
+  fix: 针对性排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r80
+    quote: 电机与离心机转速不相配
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

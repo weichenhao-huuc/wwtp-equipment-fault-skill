@@ -1,0 +1,249 @@
+id: decanter-fudi-flocculant-high
+equipment: 卧螺离心机
+applies_to:
+  brand: 济南福的机械有限公司（Fudi）
+  series: Fudi 卧螺离心机（通用操作使用手册）
+  models:
+  - 具体型号按铭牌/合同/随机资料（本手册未列型号表）
+title: Fudi 卧螺离心机絮凝剂用量变大（物料含固率/有机物/pH/流量/温度/叶片/差速/电气）
+phenomenon:
+- Fudi卧螺离心机絮凝剂用量变大
+- 福的卧螺离心机药耗增大
+- 济南福的离心脱水机絮凝剂用量大
+- 卧螺离心机PAM用量变大
+- 离心脱水机加药量变大
+- 污泥离心机絮凝剂消耗高
+- Fudi离心脱水机药耗高
+- 卧螺离心机絮凝剂用量增加
+triage:
+- id: q1
+  ask: 先分方向：现场主要是工艺/物料参数异常、设备本体机械异常（振动/噪音/温升/泄漏等）、还是电气报警/跳闸/供电异常？
+  why: 按手册故障表的原因类别（工艺/机械/电气）先分支，少走拆机弯路
+  options:
+  - key: a
+    text: 工艺/物料参数异常
+    then: q2
+  - key: b
+    text: 设备本体机械异常（振动/噪音/温升/泄漏等）
+    then: q3
+  - key: c
+    text: 电气报警/跳闸/供电异常
+    then: q4
+  - key: d
+    text: 说不清或以上都不像
+    then: q2
+- id: q2
+  ask: 现场核对：物料含固率增大？
+  why: 工艺类原因：对应手册 7-r29（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是这个原因
+    then: q5
+- id: q5
+  ask: 现场核对：物料的有机物含量增大？
+  why: 工艺类原因：对应手册 7-r30（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，不是这个原因
+    then: q6
+- id: q6
+  ask: 现场核对：物料流速过大？
+  why: 工艺类原因：对应手册 7-r31（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，不是这个原因
+    then: q7
+- id: q7
+  ask: 现场核对：物料PH 值发生较大变化？
+  why: 工艺类原因：对应手册 7-r32（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，不是这个原因
+    then: q8
+- id: q8
+  ask: 现场核对：絮凝剂型号变化？
+  why: 工艺类原因：对应手册 7-r33（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，不是这个原因
+    then: q9
+- id: q9
+  ask: 现场核对：天气温度变化较大？
+  why: 工艺类原因：对应手册 7-r34（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象工艺类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q3
+  ask: 现场核对：螺旋叶片磨损？
+  why: 机械类原因：对应手册 7-r35（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，不是这个原因
+    then: q10
+- id: q10
+  ask: 现场核对：差转速过大？
+  why: 机械类原因：对应手册 7-r36（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象机械类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+- id: q4
+  ask: 现场核对：电气显示发生错误显示？
+  why: 电气类原因：对应手册 7-r37（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，不是这个原因
+    then: q11
+- id: q11
+  ask: 现场核对：电气自控部分发生故障？
+  why: 电气类原因：对应手册 7-r38（絮凝剂用量变大）
+  options:
+  - key: a
+    text: 是，符合这种情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，本类别内都不符合
+    other: 原表本现象电气类原因均未对上；请按Fudi《卧螺离心机操作使用手册》检查，必要时联系济南福的机械有限公司。
+causes:
+- id: c1
+  cause: 物料含固率增大
+  prior: high
+  confirm: 检查是否：物料含固率增大
+  fix: 降低物料含固率
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r29
+    quote: 物料含固率增大
+- id: c2
+  cause: 物料的有机物含量增大
+  prior: medium
+  confirm: 检查是否：物料的有机物含量增大
+  fix: 降低物料的有机物含量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r30
+    quote: 物料的有机物含量增大
+- id: c3
+  cause: 物料流速过大
+  prior: high
+  confirm: 检查是否：物料流速过大
+  fix: 降低物料流速
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r31
+    quote: 物料流速过大
+- id: c4
+  cause: 物料PH 值发生较大变化
+  prior: medium
+  confirm: 检查是否：物料PH 值发生较大变化
+  fix: 调整物料PH 值至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r32
+    quote: 物料PH 值发生较大变化
+- id: c5
+  cause: 絮凝剂型号变化
+  prior: medium
+  confirm: 检查是否：絮凝剂型号变化
+  fix: 恢复原絮凝剂型号
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r33
+    quote: 絮凝剂型号变化
+- id: c6
+  cause: 天气温度变化较大
+  prior: medium
+  confirm: 检查是否：天气温度变化较大
+  fix: 改善物料前处理效果
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r34
+    quote: 天气温度变化较大
+- id: c7
+  cause: 螺旋叶片磨损
+  prior: high
+  confirm: 检查是否：螺旋叶片磨损
+  fix: 修复或更换叶片
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r35
+    quote: 螺旋叶片磨损
+- id: c8
+  cause: 差转速过大
+  prior: high
+  confirm: 检查是否：差转速过大
+  fix: 调整差转速至适量
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r36
+    quote: 差转速过大
+- id: c9
+  cause: 电气显示发生错误显示
+  prior: low
+  confirm: 检查是否：电气显示发生错误显示
+  fix: 检查排除
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r37
+    quote: 电气显示发生错误显示
+- id: c10
+  cause: 电气自控部分发生故障
+  prior: medium
+  confirm: 检查是否：电气自控部分发生故障
+  fix: 排除自控部分故障
+  sources:
+  - type: manual
+    doc: decanter-fudi
+    section: 7-r38
+    quote: 电气自控部分发生故障
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备操作及维护必须由专职人员进行；出现异常声响或振动、轴承温升过高、电机严重故障、电流/电压显示过低或过高、大量漏水等情况必须立即停机并联系专业人员。Fudi《卧螺离心机操作使用手册》第2节原文：离心机完全停止运转和电源断开之前不能打开机罩和拆卸离心机；如发现振动过大或有异常噪声切勿使离心机继续运转；报警原因未查明和排除前不得重新启动；未达到全速之前不得启动进料泵；无防护罩不得开机；严禁超最高转速/工艺物料比重/操作压力/温度运行。手册未给LOTO、有限空间、H2S检测、PPE等条款，需按项目通用安全门补充，不冒充手册原文。

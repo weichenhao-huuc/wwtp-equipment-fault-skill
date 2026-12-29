@@ -725,3 +725,12 @@
 {"id":"c725","kind":"diagnose","text":"TEIO ZDY 带式压滤机排水管堵塞","expect":"belt-filter-teio-zdy-drain-blockage-overflow"}
 {"id":"c726","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布清洗不彻底","expect":"belt-filter-teio-zdy-cloth-not-cleaned"}
 {"id":"c727","kind":"diagnose","text":"KSB Amarex KRT 功率消耗过大","expect":"pump-ksb-amarex-krt-overcurrent"}
+{"id":"c728","kind":"diagnose","text":"Fudi 卧螺离心机处理量变小","expect":"decanter-fudi-low-throughput"}
+{"id":"c729","kind":"diagnose","text":"Fudi 卧螺离心机排除固相变稀","expect":"decanter-fudi-cake-wet"}
+{"id":"c730","kind":"diagnose","text":"Fudi 卧螺离心机排液口的清液变浑","expect":"decanter-fudi-clarified-solids"}
+{"id":"c731","kind":"diagnose","text":"Fudi 卧螺离心机絮凝剂用量变大","expect":"decanter-fudi-flocculant-high"}
+{"id":"c732","kind":"diagnose","text":"Fudi 卧螺离心机振动过大","expect":"decanter-fudi-vibration"}
+{"id":"c733","kind":"diagnose","text":"Fudi 卧螺离心机噪音过大","expect":"decanter-fudi-noise"}
+{"id":"c734","kind":"diagnose","text":"Fudi 卧螺离心机扭矩过大停机","expect":"decanter-fudi-torque-high-stop"}
+{"id":"c735","kind":"diagnose","text":"Fudi 卧螺离心机主电机电流大过热","expect":"decanter-fudi-main-motor-overcurrent"}
+{"id":"c736","kind":"diagnose","text":"Fudi 卧螺离心机无法启动","expect":"decanter-fudi-unable-start"}
