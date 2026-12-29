@@ -2,7 +2,7 @@ schema_version: 1
 id: scraper
 name: 刮泥机（中心/周边传动）
 category: sludge-scraper
-catalog_status: planned
+catalog_status: active
 safety:
   - 刮泥机横跨沉淀池，检查必须停机断电挂牌；严禁下池、翻越护栏或站在刮板上随行。
   - 需要下池清泥/检修时按有限空间作业规程，先通风检测并办理作业票，池边设专人监护。
