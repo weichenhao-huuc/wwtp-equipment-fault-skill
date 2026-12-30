@@ -727,6 +727,25 @@ categories:
               - drum-screen-wastex-rds-capacity-reduced
               - drum-screen-wastex-rds-shaft-not-rotate
               - drum-screen-wastex-rds-abnormal-noise
+      - id: mesh-screen
+        name: 网板式细格栅（内进流孔板式细格栅/网板格栅）
+        status: active
+        aka: [网板式细格栅, 内进流孔板式细格栅, 内进流网板格栅, 内进流网板式细格栅, 网板格栅, 微孔过滤网板式膜格栅, 孔板式细格栅]
+        typical_locations: [细格栅渠, 膜前端, 污水厂进水渠, 提升泵站]
+        traits: [多组开孔网板装在回转格栅链上, 网板由超高分子聚乙烯板制成, 上部有高压喷淋冲洗, 电机经减速机/链轮带动格栅链顺时针回转]
+        excludes: [转鼓格栅（圆筒形）, 回转式/阶梯式栅条格栅, 螺旋格栅一体机]
+        lines:
+          - id: lansai-mesh-screen
+            brand: 南京蓝赛环保设备有限公司
+            series: 内进流孔板式细格栅（微孔过滤网板式膜格栅）
+            models: ["内进流孔板式细格栅（厂商网页未列具体型号/规格表，具体按铭牌与合同）"]
+            status: active
+            manual: lansai-mesh-screen
+            aliases: [南京蓝赛, 蓝赛环保, 蓝赛, 蓝赛网板式细格栅, 蓝赛内进流格栅, 蓝赛孔板式细格栅, 微孔过滤网板式膜格栅]
+            note: 主源为南京蓝赛环保设备有限公司在泵阀商务网展商产品详情页内嵌的完整安装/试运行/常见故障及排除/日常维护说明（页面更新 2026-02-03，非正式 PDF 说明书、无文档号/版本号，按 third_party_copy 登记；官网产品页及环保在线展商页同文互证）。第 4 节故障表仅 4.1、4.2 两条（电机正常运转而网板不运转/过载安全销截断；格栅链条中链板磨损须更换链板条），建 2 条条目/2 条原因；4.1 排除方法提到格栅链卡杂物，未单列为故障原因行，不另拆原因；第 5 节日常维护不建故障条目；不并入转鼓格栅、回转/阶梯栅条格栅、螺旋格栅一体机或其他厂家网板式细格栅；C 区同品牌同系列四要素公开案例 0 篇、新增案例 0 篇、挂载 0 条，2 条原因全部零案例，不套数值、不计型号级覆盖；手册未给完整型号表、电机功率/转速、轴承型号、磨损/振动/温度/绝缘阈值，均不推算。
+            entries:
+              - screen-lansai-mesh-motor-runs-screen-stopped
+              - screen-lansai-mesh-chain-plate-wear
 
   - id: blower-aeration
     name: 鼓风/曝气设备

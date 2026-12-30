@@ -493,6 +493,15 @@ manuals:
     excerpt_date: '2026-12-30'
     extra_urls:
     - https://envirep.com/wp-content/uploads/2020/12/VX136.pdf
+  lansai-mesh-screen:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.bf35.com/product/detail/2346492.html
+    note: 南京蓝赛环保设备有限公司在泵阀商务网（bf35.com）展商产品详情页内嵌的《微孔过滤网板式膜格栅》安装、试运行、常见故障及排除、日常维护说明；厂商性质标为生产厂家，页面更新时间 2026-02-03，非正式 PDF 说明书、无文档号/版本号/发布日期；官网产品页（lansaihb.com/product_view_95_153.html）只核对结构/原理，不含故障表；环保在线展商页同文交叉核对，不拼版。第 4 节故障表仅 4.1、4.2 两条，逐字摘录至 references/manuals/lansai-mesh-screen.md；来源局限已在手册摘录和 catalog note 明示。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - http://lansaihb.com/product_view_95_153.html
+    - https://m.hbzhan.com/st735890/product_26356803.html
   wilo-rexa-mini3-s:
     source_tier: official_pdf
     verified_at: '2026-12-29'

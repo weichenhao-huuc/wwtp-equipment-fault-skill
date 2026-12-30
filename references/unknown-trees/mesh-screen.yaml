@@ -1,0 +1,178 @@
+schema_version: 1
+id: mesh-screen
+name: 网板式细格栅（内进流孔板式细格栅/网板格栅）
+category: screening
+catalog_status: active
+safety:
+  - 停机、切断电源、挂牌上锁并确认设备完全停稳后再检查；严禁带电拆检或把手、工具、身体伸入格栅链/网板回转区域。
+  - 打开顶部安全罩、手动摇电机或点动前，确认检修孔及网板回转区域内无人、无工具；严禁反转（手册 3.1 要求通电试运行时减速机顺时针运行）。
+  - 清理卡在格栅链的杂物前先断电挂牌，用长柄工具；进入格栅渠/设备内部按有限空间规程，注意临水防滑与 H2S。
+  - 过载保护、电机、减速机与安全销由设备人员/电工处理，禁止短接保护或擅自加大安全销规格强启。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      motor_runs_stopped:
+        text: 电机正常运转但网板不运转、网板不动或电机空转
+        next: q_pin
+      chain_wear:
+        text: 检查发现格栅链条中的链板磨损、链板条需更换
+        next: q_chain
+      clog:
+        text: 网板过水差、格栅前后水位差大，或喷淋冲洗不净
+        next: q_clog
+      noise:
+        text: 运行有异响、金属摩擦或振动
+        next: q_noise
+      no_run:
+        text: 设备完全不动作、电机没反应或启动即跳
+        next: q_power
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_pin:
+    ask: 停机断电挂牌上锁后，卸载顶部安全罩检查梅花轮上的过载安全销：是否已截断或损坏？
+    options:
+      sheared:
+        text: 安全销已截断/损坏
+        result: o_safety_pin
+      intact_jam:
+        text: 安全销完好，但格栅链上卡着布条、塑料、树枝等杂物
+        next: q_chain_jam
+      unknown:
+        text: 看不出来或暂时无法检查
+        result: o_teardown
+  q_chain_jam:
+    ask: 格栅链/网板之间是否确实卡着布条、塑料、树枝等杂物？
+    options:
+      jam:
+        text: 看到杂物卡在格栅链/网板处
+        result: o_chain_jam
+      clear:
+        text: 没看到杂物，或清理后网板仍不能转动
+        result: o_teardown
+      unknown:
+        text: 看不到或不确定
+        result: o_teardown
+  q_chain:
+    ask: 停机断电挂牌上锁后检查格栅链条与链板条：是否看到链板磨损、需要更换链板条？
+    options:
+      worn:
+        text: 确认链板磨损，需要更换链板条
+        result: o_chain_wear
+      normal:
+        text: 没看到链板磨损
+        result: o_teardown
+      unknown:
+        text: 看不出来或不确定
+        result: o_teardown
+  q_clog:
+    ask: 停机断电挂牌上锁后检查：是网板/栅孔被纤维、油脂或杂物堵塞，还是上部喷淋嘴堵塞/喷淋冲洗不正常？
+    options:
+      mesh_blocked:
+        text: 网板/栅孔明显被纤维、杂物或油脂堵塞
+        result: o_screen_clog
+      spray_blocked:
+        text: 网板通畅，但喷淋嘴堵塞或喷淋冲洗不正常
+        result: o_spray_blocked
+      clear:
+        text: 网板和喷淋都看不出明显堵塞
+        result: o_teardown
+      unknown:
+        text: 看不到或不确定
+        result: o_teardown
+  q_noise:
+    ask: 异响、摩擦或振动最明显出现在哪个部位？
+    options:
+      chain_area:
+        text: 格栅链条/网板/链轮区域
+        result: o_teardown
+      drive_area:
+        text: 驱动电机/减速机区域，或伴随电机过热、跳闸
+        result: o_drive
+      unknown:
+        text: 说不清部位
+        result: o_teardown
+  q_power:
+    ask: 控制柜有电吗？过载保护、急停或热继电器是否动作？按操作时电机有没有任何反应？
+    options:
+      no_power_or_protection:
+        text: 控制柜无电，或保护/急停/热继电器已动作，不能直接判断机械部分
+        result: o_electrical
+      powered_no_run:
+        text: 控制柜有电且保护未动作，操作时电机不转或没反应
+        next: q_free
+      unknown:
+        text: 不确定
+        next: q_free
+  q_free:
+    ask: 停机断电挂牌上锁后，检查安全销与格栅链：安全销是否截断？格栅链/网板是否卡死？还是机械能盘动但电机不转？
+    options:
+      sheared:
+        text: 过载安全销已截断
+        result: o_safety_pin
+      jammed:
+        text: 格栅链/网板被杂物卡住或机械卡死
+        result: o_chain_jam
+      free:
+        text: 安全销完好、机械能盘动，但电机不转
+        result: o_electrical
+      unknown:
+        text: 看不出来或不确定
+        result: o_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 现象描述不足，需补充现场观察
+    finding: 未描述电机是否运转、网板是否动作、是否过载跳停或过水差。
+    action: 先停机断电挂牌后补充观察：电机是否转、网板是否转、安全销是否截断、格栅链是否卡杂物、前后水位差和喷淋状态。
+    needs: 现场现象、照片或控制柜报警信息。
+  o_safety_pin:
+    level: confirmed
+    title: 过载安全销截断（对应手册 4.1）
+    finding: 电机正常运转而网板不运转，打开顶部安全罩看到梅花轮上的过载安全销已截断/损坏。
+    action: 卸去顶部安全罩，更换梅花轮上过载安全销；同时查清过载原因，主要检查是否有杂物卡在格栅链，清除杂物后方可开机。
+    needs: 更换安全销并清杂后点动确认网板回转正常；仍过载时联系南京蓝赛售后。
+  o_chain_jam:
+    level: confirmed
+    title: 格栅链/网板被杂物卡住（手册 4.1 排除方法所列检查项）
+    finding: 安全销可能完好或已断，但看到布条、塑料、树枝等杂物卡在格栅链/网板处。
+    action: 停机断电挂牌后清除卡在格栅链的杂物，确认网板能回转后再开机；如安全销已断一并按 4.1 更换。手册未把“杂物卡链”单列为故障原因行，不另建原因。
+    needs: 清理后点动确认；反复卡阻时检查上游栅渣拦截。
+  o_chain_wear:
+    level: confirmed
+    title: 格栅链条中链板磨损（对应手册 4.2）
+    finding: 检查格栅链条看到链板磨损、需要更换链板条。
+    action: 按手册 4.2 步骤更换链板条：点动/手摇至检修孔，卸边板手把，用两根铁棒卡住格栅链，拆开口销和销轴，换新链板条并装回。
+    needs: 更换后点动确认链条运行平稳、无卡阻和异常响声。
+  o_screen_clog:
+    level: confirmed
+    title: 网板/栅孔被纤维、杂物或油脂堵塞（手册第 5 节检查项，未列故障原因）
+    finding: 网板/栅孔明显堵塞，过水差或前后水位差大。
+    action: 停机断电挂牌后清除网板/栅孔堵塞物；检查是否有杂物缠绕，如有立即清除；检查喷淋嘴是否堵塞。
+    needs: 清理后观察过水和前后水位差是否恢复。
+  o_spray_blocked:
+    level: confirmed
+    title: 喷淋嘴堵塞或喷淋冲洗不正常（手册第 5 节检查项，未列故障原因）
+    finding: 网板通畅但顶部喷淋嘴堵塞或喷淋冲洗不净。
+    action: 停机断电挂牌后清除喷淋嘴堵塞物，确认喷淋覆盖网板；检查减速机润滑油位。
+    needs: 恢复喷淋后观察网板是否不再粘渣。
+  o_drive:
+    level: suspected
+    title: 驱动电机/减速机异常嫌疑
+    finding: 异响、振动或电机过热/跳闸集中在驱动电机或减速机区域。
+    action: 停机断电挂牌后检查减速机润滑油位/油质、电机和链条张紧度；由电工核对过载保护与电源；不得强行开机。
+    needs: 减速机/电机检查、运行电流或保护整定记录。
+  o_electrical:
+    level: suspected
+    title: 电源、保护或电机电气故障嫌疑
+    finding: 控制柜无电、保护/急停动作，或有电且机械能盘动但电机不转。
+    action: 由合格电工检查电源、接触器、热保护、急停回路、缺相、接线和电机绕组绝缘；禁止短接保护强启。
+    needs: 电工测量结果与保护/急停状态记录。
+  o_teardown:
+    level: teardown
+    title: 原因未确认，需进一步检查或联系厂家
+    finding: 安全销、格栅链、链板、喷淋和网板外观未见明确异常，或现场无法判断。
+    action: 停机断电挂牌后复查安全销/格栅链卡阻、链板磨损、喷淋嘴和减速机油位；仍无法确认时联系南京蓝赛售后，不套用其他厂家参数。
+    needs: 现场照片、检查记录或厂家拆检结果。

@@ -32,3 +32,5 @@
 {"id": "un32", "text": "A/O池穿墙安装的内回流泵启动后电机保护动作", "expect": "type:internal-recirculation-pump"}
 {"id": "un33", "text": "污泥泵房的凸轮转子泵流量不足，泵腔有异响", "expect": "type:rotary-lobe-pump"}
 {"id": "un34", "text": "VX136Q 旋转凸轮泵启动后马上停机，皮带有点松", "expect": "type:rotary-lobe-pump"}
+{"id": "un35", "text": "细格栅渠网板式细格栅电机正常运转但网板不转", "expect": "type:mesh-screen"}
+{"id": "un36", "text": "南京蓝赛内进流孔板式细格栅链条链板磨损", "expect": "type:mesh-screen"}

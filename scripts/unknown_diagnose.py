@@ -64,6 +64,7 @@ CARD_TO_TYPE = {
     "pump_rotary_lobe": "rotary-lobe-pump",
     "screen_bar": "bar-screen",
     "screen_drum": "drum-screen",
+    "screen_mesh": "mesh-screen",
     "blower_roots": "roots-blower",
     "blower_centrifugal": "centrifugal-blower",
     "cooling_tower": "cooling-tower",
