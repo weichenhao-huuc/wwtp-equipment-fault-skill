@@ -1,0 +1,363 @@
+schema_version: 1
+id: vortex-grit-separator
+name: 旋流沉砂器（涡流沉砂器，未确认系列/型号）
+category: grit-removal
+catalog_status: active
+safety:
+- 检修、开盖、清杂物、检查桨叶/驱动管/齿轮箱或接线前必须停机、切断电源、验电并挂牌上锁（LOTO），确认桨叶、驱动管和运动部件完全停稳；未复装护罩/盖板并确认设备周围无人前不得摘锁或开机。
+- 出现漏电、冒烟、焦糊、电机严重故障/过热、突发异常声响或振动、仪表显示值异常或大量漏水时立即停机断电并撤离人员，通知合格人员处理；不得运行中伸手入池/入罐、开护罩或拆电缆。
+- 电气检查、保护装置整定/复位、电机接线/相序调整必须由合格电工按随机手册和铭牌执行，不得短接或屏蔽保护，不得反复复位强启；未知型号不输出供电电压/电流、保护整定、温度、振动、转速或扭矩阈值。
+- 开检查口/进入沉砂池、集砂斗或罐体前先通风并确认无毒有害气体、有限空间作业许可；临边/平台作业按现场规程防坠落，拆装电机/齿轮箱/驱动头等重件按吊装和防挤压规程执行，接触污水/污泥/砂粒按现场规程佩戴防护。
+- 只检查本类型沉砂器本体及手册列出的整机组成；与沉砂罐外 pump suction 相连的提砂泵属外供/界面设备，按泵随机资料检查，不套用本机型号参数或把其当本机部件；不得把砂水分离器、格栅、曝气沉砂池、刮泥/吸泥、闸门或控制柜原因混入本树。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 旋流沉砂器现场现象最接近哪一类？
+    options:
+      fails_start:
+        text: 无法启动/启动无反应（合闸后电机不转）
+        next: q1
+      trips:
+        text: 启动后电机保护装置立即跳闸/启动瞬间保护动作
+        next: q2_1
+      vibration:
+        text: 运行中异常振动（驱动头、桨叶、支撑或基础部位）
+        next: q3_1
+      low_output:
+        text: 出砂/输出偏低或输出不足
+        next: q4_1
+      overheat:
+        text: 电机过热/温升异常
+        next: q5_1
+      jamming:
+        text: 桨叶卡阻/卡死（转不动或盘车卡滞）
+        next: q6_1
+      wrong_direction:
+        text: 转向错误/反转（旋流方向相反）
+        next: q7
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q1:
+    ask: 停机断电并上锁后，由合格电工检查供电、保护装置和电机接线：最符合哪一项？
+    options:
+      fuse:
+        text: 确认熔断器熔断
+        result: o_fuse
+      protection_activated:
+        text: 确认电机保护装置已动作（动作后未复位或未查明原因）
+        result: o_protection_activated
+      protection_fault:
+        text: 确认电机保护装置故障或不能复位
+        result: o_protection_fault
+      motor_voltage_wrong:
+        text: 确认电机接线与供电电压/接线图不符
+        result: o_motor_voltage_wrong
+      unclear:
+        text: 均未确认或未检查
+        result: o_need_observation
+  q2_1:
+    ask: 停机断电并上锁、确认设备完全停稳后，检查沉砂室/桨叶：是否可见异物卡住桨叶或桨叶卡阻？
+    options:
+      object_jam:
+        text: 确认异物进入沉砂室/ Grit Vortex Chamber 卡住桨叶或叶轮
+        result: o_trip_foreign_object
+      no_object:
+        text: 未见异物卡阻
+        next: q2_2
+      unclear:
+        text: 尚未检查/无法确认
+        next: q2_2
+  q2_2:
+    ask: 检查齿轮箱油位、油质和外观：是否存在缺油、漏油或齿轮箱卡死？
+    options:
+      no_oil:
+        text: 确认齿轮箱缺油/无油或已卡死
+        result: o_gearbox_no_oil
+      oil_ok:
+        text: 齿轮箱油位/外观未见异常
+        next: q2_3
+      unclear:
+        text: 尚未检查/无法确认
+        next: q2_3
+  q2_3:
+    ask: 由合格电工核对电机保护装置整定和电机接线：最符合哪一项？
+    options:
+      settings:
+        text: 确认电机保护装置整定设置不正确
+        result: o_protection_setting
+      wiring:
+        text: 确认电机接线错误（与接线盒盖内接线图不符）
+        result: o_motor_wiring_improper
+      unclear:
+        text: 均未确认或未检查
+        result: o_need_observation
+  q3_1:
+    ask: 停机断电并上锁、待运动部件完全停稳后，检查桨叶/叶轮：是否松动、边缘粗糙破损或损坏？
+    options:
+      damaged:
+        text: 确认桨叶/叶轮松动、粗糙破损或损坏
+        result: o_impellor_loose_damaged
+      ok:
+        text: 桨叶/叶轮未见异常
+        next: q3_2
+      unclear:
+        text: 尚未检查/无法确认
+        next: q3_2
+  q3_2:
+    ask: 检查驱动站（drive station）固定螺栓是否松动？
+    options:
+      loose:
+        text: 确认驱动站固定螺栓松动
+        result: o_drive_station_loose
+      ok:
+        text: 驱动站固定螺栓未见松动
+        next: q3_3
+      unclear:
+        text: 尚未检查/无法确认
+        next: q3_3
+  q3_3:
+    ask: 检查设备基础/地面条件是否稳定、有无沉降或不稳？
+    options:
+      unstable:
+        text: 确认基础/地面不稳或有沉降
+        result: o_unstable_ground
+      ok:
+        text: 基础/地面未见异常
+        next: q3_4
+      unclear:
+        text: 尚未检查/无法确认
+        next: q3_4
+  q3_4:
+    ask: 检查支撑连接件/紧固件是否松动？
+    options:
+      loose:
+        text: 确认支撑连接/紧固件松动
+        result: o_support_loose
+      ok_or_unclear:
+        text: 支撑连接未见松动或尚未完成检查
+        result: o_need_observation
+  q4_1:
+    ask: 停机断电并上锁、确认停稳后，检查桨叶/叶轮：是否磨损或损坏？
+    options:
+      worn:
+        text: 确认桨叶/叶轮磨损或损坏
+        result: o_impellor_worn
+      ok:
+        text: 桨叶/叶轮未见异常
+        next: q4_2
+      unclear:
+        text: 尚未检查/无法确认
+        next: q4_2
+  q4_2:
+    ask: 检查与沉砂罐外 pump suction 相连的提砂泵（外供/界面设备）是否磨损或损坏、输送是否正常？
+    options:
+      pump_worn:
+        text: 确认提砂泵磨损或损坏
+        result: o_pump_worn
+      ok:
+        text: 提砂泵未见异常/尚未检查或无泵资料
+        next: q4_3
+      unclear:
+        text: 尚未检查/无提砂泵资料
+        next: q4_3
+  q4_3:
+    ask: 核对实际输送介质/工况是否与原始规格表/设计条件一致？
+    options:
+      mismatch:
+        text: 确认实际输送物料/工况与原始规格不符
+        result: o_material_mismatch
+      ok_or_unclear:
+        text: 物料/工况一致、无法确认或未核对
+        result: o_need_observation
+  q5_1:
+    ask: 由合格电工核对电机供电电压和接线：是否与铭牌及接线盒盖内接线图一致？
+    options:
+      wrong:
+        text: 确认电机未接至正确供电电压/接线不符
+        result: o_overheat_voltage
+      ok:
+        text: 供电电压与接线正常
+        next: q5_2
+      unclear:
+        text: 尚未检查/无法确认
+        next: q5_2
+  q5_2:
+    ask: 检查电机风扇区和冷却空气通道：是否被杂物遮挡或风量不足？
+    options:
+      blocked:
+        text: 确认风扇区受阻或冷却风量不足
+        result: o_cooling_air_low
+      ok:
+        text: 冷却空气通道未见受阻
+        next: q5_3
+      unclear:
+        text: 尚未检查/无法确认
+        next: q5_3
+  q5_3:
+    ask: 核对每小时启动次数和电机允许工作制：是否启动过频/工作制超限？
+    options:
+      exceeded:
+        text: 确认每小时启动次数超过允许工作制
+        result: o_duty_cycle
+      ok:
+        text: 启动频次/工作制未见超限
+        next: q5_4
+      unclear:
+        text: 尚未核对/无法确认
+        next: q5_4
+  q5_4:
+    ask: 由合格电工检查供电线路和熔断器：是否存在断线、连接松动或熔断器熔断造成的单相运行？
+    options:
+      single_phase:
+        text: 确认单相运行（断线/连接松动或熔断器熔断）
+        result: o_single_phase
+      ok_or_unclear:
+        text: 未见单相或尚未完成检查
+        result: o_need_observation
+  q6_1:
+    ask: 停机断电并上锁、确认设备完全停稳后，检查桨叶/叶轮：是否发现异物？
+    options:
+      foreign_object:
+        text: 确认桨叶/叶轮内有异物
+        result: o_impellor_foreign_object
+      no_object:
+        text: 桨叶内未见异物
+        next: q6_2
+      unclear:
+        text: 尚未检查/无法确认
+        next: q6_2
+  q6_2:
+    ask: 检查桨叶/叶轮与驱动管（drive tube）的对中和连接：是否发现对中不良/异常？
+    options:
+      misaligned:
+        text: 确认桨叶/驱动管对中不良
+        result: o_alignment_improper
+      ok_or_unclear:
+        text: 对中未见异常或尚未检查
+        result: o_need_observation
+  q7:
+    ask: 停机断电并上锁后，由合格电工核对电机电缆接线与接线图/转向：是否确认接线错误？
+    options:
+      wrong:
+        text: 确认电机电缆接线错误
+        result: o_wrong_direction
+      ok_or_unclear:
+        text: 接线未见错误或尚未检查
+        result: o_need_observation
+outcomes:
+  o_fuse:
+    level: confirmed
+    title: 熔断器熔断导致无法启动
+    finding: 断电隔离后由合格电工检查发现供电回路熔断器熔断。
+    action: 查明并纠正熔断原因后按同规格更换熔断器；更换后仍有异常不得反复合闸，由合格电工继续检查供电回路并联系厂家/专业维修。
+  o_protection_activated:
+    level: confirmed
+    title: 电机保护装置动作导致无法启动
+    finding: 检查发现电机保护装置已动作，复位前未查明原因或动作后未复位。
+    action: 不要反复复位或强启；按随机手册复位保护装置，并查明和纠正导致动作的原因（如机械卡阻、供电/接线异常），必要时由合格电工检查。
+  o_protection_fault:
+    level: suspected
+    title: 电机保护装置故障或不能复位
+    finding: 由合格电工检查确认保护装置本身故障或无法复位。
+    action: 检查保护装置故障并修复或更换；不得短接或屏蔽保护，未知型号不输出整定值或备件号。
+  o_motor_voltage_wrong:
+    level: confirmed
+    title: 电机未按正确电压接线
+    finding: 电机接线与铭牌供电电压或接线盒盖内接线图不符。
+    action: 由合格电工按接线盒盖内接线图纠正接线后试运行；未知型号不输出电压/电流或接线端子号。
+  o_trip_foreign_object:
+    level: confirmed
+    title: 异物进入沉砂室卡住桨叶导致启动即跳闸
+    finding: 停机断电上锁并确认停稳后，打开检查口见异物进入沉砂室卡住桨叶/叶轮。
+    action: 清除异物，复装盖板/护罩并确认人员撤离后再试运行；仍卡阻或反复跳闸联系厂家/专业维修。
+  o_gearbox_no_oil:
+    level: suspected
+    title: 齿轮箱缺油导致卡死
+    finding: 检查发现齿轮箱缺油/无油、漏油或已卡死，提示启动即跳闸的机械原因。
+    action: 不得强行盘车或反复启动；按随机手册由专业维修人员拆下齿轮箱检修并恢复正确润滑，未知型号不输出油品牌号、油量或更换周期。
+  o_protection_setting:
+    level: confirmed
+    title: 电机保护装置整定设置不正确
+    finding: 由合格电工核对确认电机保护装置整定设置不正确。
+    action: 由合格电工按随机手册检查并重新设定保护装置；未知型号不输出整定电流/时间数值。
+  o_motor_wiring_improper:
+    level: confirmed
+    title: 电机接线错误导致启动即跳闸
+    finding: 由合格电工核对确认电机接线与接线盒盖内接线图不符。
+    action: 按接线盒盖内接线图纠正接线后试运行；不得带电调整接线。
+  o_impellor_loose_damaged:
+    level: confirmed
+    title: 桨叶/叶轮松动、粗糙破损或损坏
+    finding: 停机断电停稳后检查发现桨叶/叶轮松动、边缘粗糙破损或损坏。
+    action: 按随机手册检查并修复/更换损坏部件；未消除前不得带病运行，未知型号不输出间隙、扭矩或备件号。
+  o_drive_station_loose:
+    level: confirmed
+    title: 驱动站固定螺栓松动
+    finding: 检查发现驱动站（drive station）固定螺栓松动。
+    action: 按随机手册重新紧固固定螺栓并复核振动；未知型号不输出螺栓规格或紧固扭矩。
+  o_unstable_ground:
+    level: confirmed
+    title: 设备基础/地面条件不稳定
+    finding: 检查发现设备基础/地面松软、沉降或不稳定。
+    action: 按随机手册整改基础/地面条件后再投运；必要时联系厂家/土建专业评估。
+  o_support_loose:
+    level: confirmed
+    title: 支撑连接松动
+    finding: 检查发现设备支撑连接件或紧固件松动。
+    action: 按随机手册重新紧固支撑连接件并复核振动；未知型号不输出螺栓规格或扭矩。
+  o_impellor_worn:
+    level: confirmed
+    title: 桨叶/叶轮磨损或损坏导致输出偏低
+    finding: 停机断电停稳后检查发现桨叶/叶轮磨损或损坏。
+    action: 按随机手册更换桨叶/叶轮；更换前确认断电锁定且人员不在设备内，未知型号不输出间隙或备件号。
+  o_pump_worn:
+    level: suspected
+    title: 外供提砂泵磨损或损坏导致输出偏低
+    finding: 检查发现与沉砂罐外 pump suction 相连的提砂泵磨损或损坏；属外供/界面设备，非本机整机部件。
+    action: 按该提砂泵随机资料检查并整改；不套用本机或其他泵型号/流量/间隙数值，未知泵型号不输出拆检参数。
+  o_material_mismatch:
+    level: confirmed
+    title: 被输送物料与原始设计规格不符
+    finding: 核对随机规格表发现实际输送介质/工况与原始规格不符（该机按指定物料定制）。
+    action: 按随机手册联系厂家；不得自行改变介质或超能力使用，未知型号不输出允许流量/含砂量等数值。
+  o_overheat_voltage:
+    level: confirmed
+    title: 供电电压/接线不符导致电机过热
+    finding: 由合格电工核对确认电机未接至正确供电电压或接线与接线盒盖内接线图不符。
+    action: 按接线盒盖内接线图纠正接线/供电配置；未知型号不输出电压、电流或温升阈值。
+  o_cooling_air_low:
+    level: confirmed
+    title: 冷却空气量不足导致电机过热
+    finding: 停机断电后检查发现电机风扇区或冷却空气通道被杂物遮挡/风量不足。
+    action: 清理风扇区并留出足够通风空间后再运行；未知型号不输出风量/温度阈值。
+  o_duty_cycle:
+    level: confirmed
+    title: 启动次数过多/超过电机允许工作制
+    finding: 核对运行记录发现每小时启动次数超过该型号允许工作制。
+    action: 减少启动频次并按厂家评估；换更大机组不一定能解决，需与厂家复核，未知型号不输出允许启动次数/工作制数值。
+  o_single_phase:
+    level: confirmed
+    title: 供电线路断线/连接松动或熔断器熔断导致单相
+    finding: 由合格电工停电检查发现供电线路断线、连接松动或熔断器熔断造成单相运行。
+    action: 修复供电线路并更换熔断器，确认三相供电正常后再启动；不得带电作业，未知型号不输出电压/电流阈值。
+  o_impellor_foreign_object:
+    level: confirmed
+    title: 桨叶/叶轮内有异物卡阻
+    finding: 停机断电停稳后打开检查口发现桨叶/叶轮内有异物。
+    action: 清除异物，复装盖板/护罩并确认人员撤离后再试运行；仍卡阻联系厂家/专业维修。
+  o_alignment_improper:
+    level: teardown
+    title: 桨叶与驱动管对中不良
+    finding: 检查发现桨叶/叶轮与驱动管对中异常，需进一步拆检/复核。
+    action: 由专业维修人员按随机手册和图纸确认后更换或重新焊接；未知型号不输出对中公差、焊接参数或备件号。
+  o_wrong_direction:
+    level: confirmed
+    title: 电机电缆接线错误导致转向错误
+    finding: 停机断电后由合格电工核对确认电机电缆接线错误、旋流方向相反。
+    action: 由合格电工按随机手册重新连接两根相线纠正转向；复装护罩/盖板并确认人员撤离后再试运行，不得运行中拆线。
+  o_need_observation:
+    level: suspected
+    title: 现象或原因尚不明确——先安全核对现象与基础信息
+    finding: 现有信息不足以确认具体现象或现场检查尚未完成，不能定位单一原因。
+    action: 保持停机断电上锁状态或按现场规程安全观察，记录现象发生阶段、电机/保护装置/供电与接线状态、桨叶/驱动管/齿轮箱/驱动站/基础/支撑外观、启动次数、冷却通道和实际输送介质；联系合格电工/厂家，不得猜测原因或输出未知型号的电流、温度、振动、转速、扭矩、保护整定、对中公差或润滑参数。

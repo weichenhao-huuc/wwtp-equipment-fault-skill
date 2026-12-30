@@ -503,3 +503,6 @@
 {"id": "i505", "text": "干式化学洗涤塔 风量低", "expect": "type:dry-scrubber"}
 {"id": "i506", "text": "干式除臭装置", "expect": "type:dry-scrubber"}
 {"id": "i507", "text": "生物除臭设备 出口臭气", "expect": "type:bio-odor-control"}
+{"text": "SPIRAC SPIROSEP 旋流沉砂器无法启动", "expect": "line:vortex-grit-separator-spirac-spirosep", "id": "i508"}
+{"text": "旋流沉砂器 电机过热", "expect": "type:vortex-grit-separator", "id": "i509"}
+{"text": "涡流沉砂器 异常振动", "expect": "type:vortex-grit-separator", "id": "i510"}

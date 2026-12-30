@@ -2409,3 +2409,38 @@ categories:
               - dissolved-oxygen-analyzer-hach-ldo-temp-below-zero
               - dissolved-oxygen-analyzer-hach-ldo-temp-above-50
               - dissolved-oxygen-analyzer-hach-ldo-cap-code-fault
+
+  - id: grit-removal
+    name: 沉砂设备
+    aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]
+    typical_locations: [污水预处理区, 沉砂池, 旋流沉砂池, 进水泵站后]
+    traits: [池内设置旋流桨叶或搅拌/提砂机构, 进水沿切线方向形成旋流, 砂粒沉入底部集砂斗, 通过提砂/排砂管路外排, 顶部有驱动电机/齿轮箱/驱动头]
+    excludes: [砂水分离器, 曝气沉砂池鼓风/曝气器, 格栅, 栅渣压榨/输送, 刮泥/吸泥机, 沉淀池土建, 独立砂泵/污水泵, 闸门阀, 加药装置, PLC/控制柜, 土建]
+    note: 当前只收 SPIRAC SPIROSEP® Grit Vortex（VGXX-ALU / VGXX-PLU / VGXX-PU，IOM v2.1，04/2024）一条 active 系列；其他厂家/系列（Smith & Loveless PISTA、WesTech、Hydro International HeadCell/Grit King 等）、气提式/曝气沉砂池、砂水分离器、格栅、栅渣输送、刮泥/吸泥、沉淀池土建、外供提砂泵、闸门阀、加药、PLC/控制柜未收录，不套用。
+    types:
+      - id: vortex-grit-separator
+        name: 旋流沉砂器（涡流沉砂器）
+        status: active
+        aka: [旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 涡流沉砂池, 旋流除砂器, 旋流沉砂机, grit vortex, vortex grit separator, vortex grit trap, SPIROSEP, SPIRAC, vortex-grit-separator]
+        typical_locations: [污水预处理区, 沉砂池, 旋流沉砂池, 进水泵站后]
+        traits: [池内旋流桨叶/搅拌叶轮由顶部电机-齿轮箱/驱动头驱动, 进水沿切线进入形成旋流, 砂粒沉入底部集砂斗, 通过提砂/排砂管路外排, 配套平台/护罩/检修盖板]
+        excludes: [砂水分离器, 曝气沉砂池鼓风/曝气器, 格栅, 栅渣压榨/输送, 刮泥/吸泥机, 沉淀池土建, 外供提砂泵/污水泵, 闸门阀, 加药装置, PLC/控制柜, 土建]
+        note: 当前只收 SPIRAC SPIROSEP® Grit Vortex（VGXX-ALU / VGXX-PLU / VGXX-PU，IOM v2.1，04/2024）一条 active 系列；不含 Smith & Loveless PISTA 等未达门槛产品，也不并入砂水分离器、曝气沉砂池、格栅、栅渣输送、刮泥/吸泥、沉淀土建、外供提砂泵、阀门、加药或控制柜。
+        lines:
+          - id: vortex-grit-separator-spirac-spirosep
+            brand: SPIRAC
+            series: SPIROSEP® Grit Vortex（Installation, Operation & Maintenance Manual v2.1，04/2024）
+            models: ["VGXX-ALU（Vortex Grit Trap）", "VGXX-PLU（Vortex Grit Trap）", "VGXX-PU（Vortex Grit Trap）"]
+            status: active
+            manual: vortex-grit-separator-spirac-spirosep
+            aliases: [SPIRAC, SPIROSEP, SPIROSEP Grit Vortex, SPIRAC SPIROSEP, SPIRAC Grit Vortex, Grit Vortex, VGXX, VGXX-ALU, VGXX-PLU, VGXX-PU, Vortex Grit Trap, 旋流沉砂器 SPIRAC, SPIRAC 旋流沉砂器, vortex-grit-separator-spirac-spirosep]
+            note: >-
+              主审裁定：以 SPIRAC 官网公开 PDF《Installation, Operation & Maintenance Manual For SPIROSEP® Grit Vortex》（版本 v.2.1，日期 04/2024，英文，PDF 19 页：封面 + 印刷页 Page 1 of 18 至 Page 18 of 18；文档号/图号栏空白；provenance 登记 official_pdf）作为首条 active 主源，不拼版。只收旋流沉砂器本体及手册所列整机组成：Vortex Grit Trap/沉砂罐、旋流桨叶（impellor）、驱动管（drive tube）、驱动头/减速齿轮箱与电机（示例数据表为 SEW DRS71S4/减速机 R47，仅示例模板，非全系列通用）、顶部平台/护罩/检修盖板等；不并入砂水分离器、曝气沉砂池鼓风机/曝气器、格栅、栅渣压榨/输送、刮泥/吸泥机、沉淀池土建、独立砂泵/污水泵、闸门阀、加药装置、PLC/控制柜或土建；手册 5.2-r14 的 pump 指与 sump 外 pump suction 相连的外供提砂泵，非本手册列出的整机供货，不单独立泵条目、不套泵类手册。EU/EAC 声明列 Model: VGXX-ALU / VGXX-PLU / VGXX-PU，1.1 每台定制；第 18 页数据表为示例模板（SEW DRS71S4、R47、415/50/3、IP56 Ex’e’、40 rpm、34.73:1、0.7 L、316SS、混凝土池体 by others 等），不作全系列参数。第 5.2 节 Troubleshooting chart（印刷页 12–13）共 7 类问题 / 22 条原因，逐行照录编号 5.2-r1–5.2-r22，建 7 条条目 / 22 条原因：fails-to-start（r1 Blown Fuse、r2 Motor protection device activated、r3 Motor protection device faulty or will not reset、r4 Motor not connected for proper voltage）、motor-protection-trips-immediately（r5 Impellor jam from foreign object entering Grit Vortex Chamber.、r6 Gearbox seizure due to no oil、r7 Settings on motor protection incorrect、r8 Motor improperly connected）、excessive-vibration（r9 Loose, ragged or damaged impellor、r10 Loose drive station、r11 Unstable ground conditions、r12 Loose support connections）、output-too-low（r13 Worn or damaged impellor、r14 Worn or damaged pump 外供提砂泵、r15 Material being pumped is not as originally specified）、motor-overheats（r16 Motor not connected for proper supply voltage、r17 Insufficient cooling air volume due to obstructed air flow、r18 Motor allowable duty cycle is exceeded. Too many starts per hour、r19 Single phasing due to break or loose connection in supply line or blown fuse）、impellor-jamming（r20 Foreign object in impellor、r21 Incorrect alignment of impellor / drive tube）、runs-in-wrong-direction（r22 Electrical cable leads wired incorrectly）。手册无电流/温度/振动/转速/扭矩/保护整定/对中公差阈值，仅噪声 <70 dB、润滑表（Gearbox BP Energol GR-XP 220 or estimated equivalent、6–12 months；Slew Bearing 12 month grease canister、Every 6 months）及 4.5 周/月/半年维护表，均只作维护背景，不写成故障阈值；未知型号不输出型号级数值或润滑/紧固参数。案例：C 岗多轮多渠道检索（中国水协、净水技术/地方水务/公共资源、行业协会期刊、厂商官网、论文/专业书、英文政府水务/议会报告、德法西语）合格公开案例 0 篇，同品牌同系列/同型号 VGXX 四要素案例 0，跨品牌同机理可挂弱旁证 0；C2 近失（The Dalles 2021–2022 年报 PISTA 1.5 hp 电机轴承磨穿换电机、Marshall 2024 年报 PISTA 桨叶维修、重庆水务鱼洞厂扬州天雨 D3.65m 气提式旋流沉砂器维修项目、宝应同方氾水厂旋流沉砂器管道维修采购、崇左江州区 EPC、《净水技术》2023 曝气沉砂改造、《水处理技术》2026 旋流沉砂池中试改造、SPIRAC Cambridge WWTP 供货新闻、上海东区污水厂第三方文库维护资料）均不硬挂；7 条条目/22 条原因全部零案例，不计型号级覆盖。
+            entries:
+              - vortex-grit-separator-spirac-spirosep-fails-to-start
+              - vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately
+              - vortex-grit-separator-spirac-spirosep-excessive-vibration
+              - vortex-grit-separator-spirac-spirosep-output-too-low
+              - vortex-grit-separator-spirac-spirosep-motor-overheats
+              - vortex-grit-separator-spirac-spirosep-impellor-jamming
+              - vortex-grit-separator-spirac-spirosep-runs-in-wrong-direction

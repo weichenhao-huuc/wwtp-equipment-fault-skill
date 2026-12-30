@@ -108,3 +108,7 @@
 {"id": "un105", "text": "AAF PORTA-Scrubber 风机不转", "expect": "type:dry-scrubber"}
 {"id": "un106", "text": "干式洗涤塔 振动大", "expect": "type:dry-scrubber"}
 {"id": "un107", "text": "生物除臭设备 出口臭气", "expect": "type:bio-odor-control"}
+{"id": "un108", "text": "SPIRAC SPIROSEP 旋流沉砂器无法启动", "expect": "type:vortex-grit-separator"}
+{"id": "un109", "text": "旋流沉砂池 桨叶卡阻", "expect": "type:vortex-grit-separator"}
+{"id": "un110", "text": "涡流沉砂器 电机过热", "expect": "type:vortex-grit-separator"}
+{"id": "un111", "text": "vortex grit separator abnormal vibration", "expect": "type:vortex-grit-separator"}

@@ -569,3 +569,27 @@
 {"id": "up558", "type": "dry-scrubber", "answers": ["fan_stop", "protection"], "expect_outcome": "o_fan_protection", "expect_level": "confirmed"}
 {"id": "up559", "type": "dry-scrubber", "answers": ["fan_stop", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up560", "type": "dry-scrubber", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up561", "type": "vortex-grit-separator", "answers": ["fails_start", "fuse"], "expect_outcome": "o_fuse", "expect_level": "confirmed"}
+{"id": "up562", "type": "vortex-grit-separator", "answers": ["fails_start", "protection_activated"], "expect_outcome": "o_protection_activated", "expect_level": "confirmed"}
+{"id": "up563", "type": "vortex-grit-separator", "answers": ["fails_start", "protection_fault"], "expect_outcome": "o_protection_fault", "expect_level": "suspected"}
+{"id": "up564", "type": "vortex-grit-separator", "answers": ["fails_start", "motor_voltage_wrong"], "expect_outcome": "o_motor_voltage_wrong", "expect_level": "confirmed"}
+{"id": "up565", "type": "vortex-grit-separator", "answers": ["trips", "object_jam"], "expect_outcome": "o_trip_foreign_object", "expect_level": "confirmed"}
+{"id": "up566", "type": "vortex-grit-separator", "answers": ["trips", "no_object", "no_oil"], "expect_outcome": "o_gearbox_no_oil", "expect_level": "suspected"}
+{"id": "up567", "type": "vortex-grit-separator", "answers": ["trips", "no_object", "oil_ok", "settings"], "expect_outcome": "o_protection_setting", "expect_level": "confirmed"}
+{"id": "up568", "type": "vortex-grit-separator", "answers": ["trips", "no_object", "oil_ok", "wiring"], "expect_outcome": "o_motor_wiring_improper", "expect_level": "confirmed"}
+{"id": "up569", "type": "vortex-grit-separator", "answers": ["vibration", "damaged"], "expect_outcome": "o_impellor_loose_damaged", "expect_level": "confirmed"}
+{"id": "up570", "type": "vortex-grit-separator", "answers": ["vibration", "ok", "loose"], "expect_outcome": "o_drive_station_loose", "expect_level": "confirmed"}
+{"id": "up571", "type": "vortex-grit-separator", "answers": ["vibration", "ok", "ok", "unstable"], "expect_outcome": "o_unstable_ground", "expect_level": "confirmed"}
+{"id": "up572", "type": "vortex-grit-separator", "answers": ["vibration", "ok", "ok", "ok", "loose"], "expect_outcome": "o_support_loose", "expect_level": "confirmed"}
+{"id": "up573", "type": "vortex-grit-separator", "answers": ["low_output", "worn"], "expect_outcome": "o_impellor_worn", "expect_level": "confirmed"}
+{"id": "up574", "type": "vortex-grit-separator", "answers": ["low_output", "ok", "pump_worn"], "expect_outcome": "o_pump_worn", "expect_level": "suspected"}
+{"id": "up575", "type": "vortex-grit-separator", "answers": ["low_output", "ok", "ok", "mismatch"], "expect_outcome": "o_material_mismatch", "expect_level": "confirmed"}
+{"id": "up576", "type": "vortex-grit-separator", "answers": ["overheat", "wrong"], "expect_outcome": "o_overheat_voltage", "expect_level": "confirmed"}
+{"id": "up577", "type": "vortex-grit-separator", "answers": ["overheat", "ok", "blocked"], "expect_outcome": "o_cooling_air_low", "expect_level": "confirmed"}
+{"id": "up578", "type": "vortex-grit-separator", "answers": ["overheat", "ok", "ok", "exceeded"], "expect_outcome": "o_duty_cycle", "expect_level": "confirmed"}
+{"id": "up579", "type": "vortex-grit-separator", "answers": ["overheat", "ok", "ok", "ok", "single_phase"], "expect_outcome": "o_single_phase", "expect_level": "confirmed"}
+{"id": "up580", "type": "vortex-grit-separator", "answers": ["jamming", "foreign_object"], "expect_outcome": "o_impellor_foreign_object", "expect_level": "confirmed"}
+{"id": "up581", "type": "vortex-grit-separator", "answers": ["jamming", "no_object", "misaligned"], "expect_outcome": "o_alignment_improper", "expect_level": "teardown"}
+{"id": "up582", "type": "vortex-grit-separator", "answers": ["wrong_direction", "wrong"], "expect_outcome": "o_wrong_direction", "expect_level": "confirmed"}
+{"id": "up583", "type": "vortex-grit-separator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up584", "type": "vortex-grit-separator", "answers": ["fails_start", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

@@ -1,0 +1,138 @@
+id: vortex-grit-separator-spirac-spirosep-motor-overheats
+equipment: 旋流沉砂器（SPIRAC SPIROSEP® Grit Vortex）
+applies_to:
+  brand: SPIRAC
+  series: SPIROSEP® Grit Vortex（Installation, Operation & Maintenance Manual v2.1，04/2024）
+  models:
+  - VGXX-ALU（Vortex Grit Trap）
+  - VGXX-PLU（Vortex Grit Trap）
+  - VGXX-PU（Vortex Grit Trap）
+title: SPIRAC SPIROSEP 旋流沉砂器电机过热（供电电压/接线不符、冷却风量不足、启动次数过多或缺相/线路熔断器故障）
+phenomenon:
+- 旋流沉砂器电机过热
+- 电机发热/过温
+- Motor overheats
+- 电机风扇/冷却风量不足
+- 每小时启动次数过多
+- 缺相/供电线路松动/熔断器熔断
+triage:
+- id: q1
+  ask: 由合格电工核对电机供电电压和接线：是否与铭牌及接线盒盖内接线图一致？
+  why: 排除供电电压/接线不符（5.2-r16）。
+  options:
+  - key: a
+    text: 确认电机未接至正确供电电压/接线不符
+    conclude:
+    - c1
+  - key: b
+    text: 供电电压与接线正常
+    then: q2
+  - key: c
+    text: 尚未检查/无法确认
+    then: q2
+- id: q2
+  ask: 检查电机风扇区和冷却空气通道：是否被杂物遮挡或风量不足？
+  why: 排除冷却空气不足（5.2-r17）。
+  options:
+  - key: a
+    text: 确认风扇区受阻或冷却风量不足
+    conclude:
+    - c2
+  - key: b
+    text: 冷却空气通道未见受阻
+    then: q3
+  - key: c
+    text: 尚未检查/无法确认
+    then: q3
+- id: q3
+  ask: 核对每小时启动次数和电机允许工作制：是否启动过频/工作制超限？
+  why: 排除启动次数/工作制超限（5.2-r18；手册未给允许次数上限，不编造数字）。
+  options:
+  - key: a
+    text: 确认每小时启动次数超过允许工作制
+    conclude:
+    - c3
+  - key: b
+    text: 启动频次/工作制未见超限
+    then: q4
+  - key: c
+    text: 尚未核对/无法确认
+    then: q4
+- id: q4
+  ask: 由合格电工检查供电线路和熔断器：是否存在断线、连接松动、熔断器熔断造成的单相运行？
+  why: 排除单相运行（5.2-r19）。
+  options:
+  - key: a
+    text: 确认单相（供电线路断线/连接松动或熔断器熔断）
+    conclude:
+    - c4
+  - key: b
+    text: 未见单相或尚未完成检查
+    other: 以上原因未确认时，先停机断电并通知合格电工检查，不要反复启动或超工作制运行；仍过热联系厂家，未知型号不输出温度/电流阈值。
+causes:
+- id: c1
+  cause: 电机未接至正确供电电压（Motor not connected for proper supply voltage）
+  prior: high
+  confirm: 由合格电工核对供电电压、电机铭牌及接线盒盖内接线图。
+  fix: 按接线盒盖内接线图纠正接线/供电配置。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r16（5.2 Troubleshooting chart，印刷页 13）
+    quote: Motor not connected for proper supply voltage
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r16（5.2 Troubleshooting chart，印刷页 13）
+    quote: Check connection diagram on conduit box cover and correct wiring
+- id: c2
+  cause: 气流受阻导致冷却空气量不足（Insufficient cooling air volume due to obstructed air flow）
+  prior: high
+  confirm: 停机断电后检查电机风扇区和冷却空气通道是否有杂物/遮挡。
+  fix: 清理风扇区并留出足够通风空间。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r17（5.2 Troubleshooting chart，印刷页 13）
+    quote: Insufficient cooling air volume due to obstructed air flow
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r17（5.2 Troubleshooting chart，印刷页 13）
+    quote: Provide clearance around fan area
+- id: c3
+  cause: 超过电机允许工作制、每小时启动次数过多（Motor allowable duty cycle is exceeded. Too many starts per hour）
+  prior: medium
+  confirm: 核对运行记录与每小时启动次数是否超过该型号允许工作制；不编造允许次数。
+  fix: 减少启动频次/按厂家评估；手册说明换更大机组不一定能解决，需与厂家复核。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r18（5.2 Troubleshooting chart，印刷页 13）
+    quote: Motor allowable duty cycle is exceeded. Too many starts per hour
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r18（5.2 Troubleshooting chart，印刷页 13）
+    quote: The problem may not be solved by a larger unit. Review with manufacturer
+- id: c4
+  cause: 供电线路断线/连接松动或熔断器熔断导致单相（Single phasing due to break or loose connection in supply line or blown fuse）
+  prior: high
+  confirm: 由合格电工停电检查供电线路是否断线、连接松动及熔断器是否熔断。
+  fix: 修复供电线路并更换熔断器；确认三相供电正常后再启动。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r19（5.2 Troubleshooting chart，印刷页 13）
+    quote: Single phasing due to break or loose connection in supply line or blown fuse
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r19（5.2 Troubleshooting chart，印刷页 13）
+    quote: Repair supply line. Replace fuse
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为机械旋流沉砂器（旋转桨叶/驱动头），不套用泵的断轴/轴承项；但出现电机严重故障、突发异常声响或振动、运行仪表显示值异常或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：4.1 检修前按本地规程隔离设备/断电并在控制面板或隔离开关上锁，未复装护罩和防护前不得摘锁或开机；5.1
+    故障排查必须在电源断开并上锁下进行（仅无法断电检查的项目除外），通电前确认设备周围无人；6.1 任何安装/操作/维修/监督人员须受训，检修前隔离主电源并确保不能启动，不得超能力使用、不得当通道；6.2 正常运行噪声 <70 dB，超过
+    70 dB 必须戴听力保护；禁止运行中伸手或拆护罩，拆装重件防压缩伤害。未知型号不输出电流、温度、振动、转速、扭矩或保护整定值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 4.5 维护时间表：每周检查异常振动或噪声并定位整改；每月清洁外部（必要时）、检查并更换润滑脂罐；每半年检查紧固件/接头、同步带完整性、齿轮箱油位/油色（油严重乳化说明进水，须整改并换油）、控制系统（急停/顺序控制等）；4.1
+    定期排空沉砂室清除破布/绳状物，周期按现场积累情况定；不把维护周期、换油、皮带检查/更换当作故障原因。未知型号不套用润滑周期、油品牌号、皮带张紧力或紧固扭矩。

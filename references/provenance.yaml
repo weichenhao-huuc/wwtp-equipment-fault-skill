@@ -12,6 +12,12 @@ tiers:
   book_excerpt: 专业书/案例集摘录
   standard: 法规/标准原文（regulation 来源）
 manuals:
+  vortex-grit-separator-spirac-spirosep:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.spirac.de/sites/default/files/field_product_pdf/SPIROSEP_IOM_QR.pdf
+    note: SPIRAC 官网公开 PDF《Installation, Operation & Maintenance Manual For SPIROSEP® Grit Vortex》（版本 v.2.1，日期 04/2024，英文，PDF 19 页：封面 + 印刷页 Page 1 of 18 至 Page 18 of 18；文档号/图号栏空白）。2026-12-30 核验 HTTP 200、application/pdf、687,296 B、Last-Modified Fri, 03 May 2024 10:29:20 GMT；产品页 https://www.spirac.de/product-type/sandabscheidung。摘录覆盖 5.2 节 Troubleshooting chart 全部 7 类问题 22 条原因及原文 Remedy、安全/人员/维护背景；每台按项目定制，第 18 页数据表为示例模板，不代表全部机型。公开可溯源同品牌同型号/跨品牌同机理案例均为 0，见共享施工单 C 区。
+    excerpt_date: '2026-12-30'
   abs-rw400-650-ng:
     source_tier: official_pdf
     verified_at: '2026-12-29'

@@ -1,0 +1,128 @@
+id: vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately
+equipment: 旋流沉砂器（SPIRAC SPIROSEP® Grit Vortex）
+applies_to:
+  brand: SPIRAC
+  series: SPIROSEP® Grit Vortex（Installation, Operation & Maintenance Manual v2.1，04/2024）
+  models:
+  - VGXX-ALU（Vortex Grit Trap）
+  - VGXX-PLU（Vortex Grit Trap）
+  - VGXX-PU（Vortex Grit Trap）
+title: SPIRAC SPIROSEP 旋流沉砂器启动后电机保护装置立即跳闸（桨叶异物卡阻、齿轮箱缺油卡死、保护整定错误或电机接线错误）
+phenomenon:
+- 旋流沉砂器启动后立即跳闸
+- 启动瞬间电机保护装置动作
+- Starts but motor protection device trips immediately
+- 桨叶卡异物
+- 齿轮箱缺油卡死
+- 电机保护整定错误
+triage:
+- id: q1
+  ask: 停机断电并上锁、确认设备完全停稳后，检查沉砂室/桨叶：是否可见异物卡住桨叶或桨叶卡阻？
+  why: 先排除最常见的机械卡阻（5.2-r5）；不得在未断电或未停稳时伸手入池/开盖。
+  options:
+  - key: a
+    text: 确认桨叶被异物卡住（如 Grit Vortex Chamber 进入异物）
+    conclude:
+    - c1
+  - key: b
+    text: 未见异物卡阻
+    then: q2
+  - key: c
+    text: 尚未检查/无法确认
+    then: q2
+- id: q2
+  ask: 检查齿轮箱油位、油质及是否卡死：是否存在缺油、漏油或齿轮箱卡死？
+  why: 排除齿轮箱缺油卡死（5.2-r6）。
+  options:
+  - key: a
+    text: 确认齿轮箱缺油/无油或已卡死
+    conclude:
+    - c2
+  - key: b
+    text: 齿轮箱油位/外观未见异常
+    then: q3
+  - key: c
+    text: 尚未检查/无法确认
+    then: q3
+- id: q3
+  ask: 由合格电工核对电机保护装置整定和电机接线：最符合哪一项？
+  why: 区分保护整定错误（5.2-r7）与电机接线错误（5.2-r8）。
+  options:
+  - key: a
+    text: 确认电机保护装置整定设置不正确
+    conclude:
+    - c3
+  - key: b
+    text: 确认电机接线错误（与接线盒盖内接线图不符）
+    conclude:
+    - c4
+  - key: c
+    text: 均未确认/未检查
+    other: 以上原因未确认时，不要反复复位强启；由合格电工按随机手册核对保护整定、电机接线和机械卡阻，仍跳闸联系厂家/专业维修。
+causes:
+- id: c1
+  cause: 异物进入 Grit Vortex Chamber 卡住桨叶/叶轮（Impellor jam from foreign object entering Grit Vortex Chamber）
+  prior: high
+  confirm: 停机断电锁定并确认停稳后，打开检查口查看桨叶/叶轮及沉砂室内是否有异物卡住。
+  fix: 清除异物后重启；复装盖板/护罩并确认人员撤离后再试运行。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r5（5.2 Troubleshooting chart，印刷页 12）
+    quote: Impellor jam from foreign object entering Grit Vortex Chamber.
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r5（5.2 Troubleshooting chart，印刷页 12）
+    quote: Remove object and restart
+- id: c2
+  cause: 齿轮箱缺油导致卡死（Gearbox seizure due to no oil）
+  prior: medium
+  confirm: 检查齿轮箱油位/油质和外部有无漏油，确认是否因缺油卡死；不得强行盘车或反复启动。
+  fix: 按手册拆下齿轮箱并维修/检修，恢复正确润滑后再投运。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r6（5.2 Troubleshooting chart，印刷页 12）
+    quote: Gearbox seizure due to no oil
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r6（5.2 Troubleshooting chart，印刷页 12）
+    quote: Remove gearbox and service
+- id: c3
+  cause: 电机保护装置整定设置不正确（Settings on motor protection incorrect）
+  prior: medium
+  confirm: 由合格电工核对电机保护装置整定设置是否与随机手册/铭牌要求的保护配置一致。
+  fix: 由合格电工检查并按手册重新设定保护装置；不自行编造整定电流值。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r7（5.2 Troubleshooting chart，印刷页 12）
+    quote: Settings on motor protection incorrect
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r7（5.2 Troubleshooting chart，印刷页 12）
+    quote: Check and re-set
+- id: c4
+  cause: 电机接线错误（Motor improperly connected）
+  prior: medium
+  confirm: 由合格电工核对电机接线与接线盒盖内接线图是否一致。
+  fix: 按接线盒盖内接线图纠正接线后试运行。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r8（5.2 Troubleshooting chart，印刷页 12）
+    quote: Motor improperly connected
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r8（5.2 Troubleshooting chart，印刷页 12）
+    quote: Check connection diagram in conduit box cover and correct the wiring
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为机械旋流沉砂器（旋转桨叶/驱动头），不套用泵的断轴/轴承项；但出现电机严重故障、突发异常声响或振动、运行仪表显示值异常或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：4.1 检修前按本地规程隔离设备/断电并在控制面板或隔离开关上锁，未复装护罩和防护前不得摘锁或开机；5.1
+    故障排查必须在电源断开并上锁下进行（仅无法断电检查的项目除外），通电前确认设备周围无人；6.1 任何安装/操作/维修/监督人员须受训，检修前隔离主电源并确保不能启动，不得超能力使用、不得当通道；6.2 正常运行噪声 <70 dB，超过
+    70 dB 必须戴听力保护；禁止运行中伸手或拆护罩，拆装重件防压缩伤害。未知型号不输出电流、温度、振动、转速、扭矩或保护整定值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 4.5 维护时间表：每周检查异常振动或噪声并定位整改；每月清洁外部（必要时）、检查并更换润滑脂罐；每半年检查紧固件/接头、同步带完整性、齿轮箱油位/油色（油严重乳化说明进水，须整改并换油）、控制系统（急停/顺序控制等）；4.1
+    定期排空沉砂室清除破布/绳状物，周期按现场积累情况定；不把维护周期、换油、皮带检查/更换当作故障原因。未知型号不套用润滑周期、油品牌号、皮带张紧力或紧固扭矩。

@@ -1,0 +1,81 @@
+id: vortex-grit-separator-spirac-spirosep-impellor-jamming
+equipment: 旋流沉砂器（SPIRAC SPIROSEP® Grit Vortex）
+applies_to:
+  brand: SPIRAC
+  series: SPIROSEP® Grit Vortex（Installation, Operation & Maintenance Manual v2.1，04/2024）
+  models:
+  - VGXX-ALU（Vortex Grit Trap）
+  - VGXX-PLU（Vortex Grit Trap）
+  - VGXX-PU（Vortex Grit Trap）
+title: SPIRAC SPIROSEP 旋流沉砂器桨叶卡阻（桨叶内异物或桨叶/驱动管对中不良）
+phenomenon:
+- 旋流沉砂器桨叶卡阻/卡死
+- Impellor jamming
+- 桨叶被异物卡住
+- 桨叶与驱动管对中异常
+- 驱动管对中不良
+triage:
+- id: q1
+  ask: 停机断电并上锁、确认设备完全停稳后，检查桨叶/叶轮：是否发现异物？
+  why: 先排除桨叶内异物（5.2-r20）。
+  options:
+  - key: a
+    text: 确认桨叶/叶轮内有异物
+    conclude:
+    - c1
+  - key: b
+    text: 桨叶内未见异物
+    then: q2
+  - key: c
+    text: 尚未检查/无法确认
+    then: q2
+- id: q2
+  ask: 检查桨叶/叶轮与驱动管（drive tube）的对中和连接：是否发现对中不良/异常？
+  why: 排除对中不良（5.2-r21；手册只列 Confirm and replace/re-weld，不给公差）。
+  options:
+  - key: a
+    text: 确认桨叶/驱动管对中不良
+    conclude:
+    - c2
+  - key: b
+    text: 对中未见异常或尚未检查
+    other: 以上原因未确认时，先停机断电并联系厂家/专业维修；不得运行中开护罩或自行补造对中公差/焊接参数。
+causes:
+- id: c1
+  cause: 桨叶/叶轮内有异物（Foreign object in impellor）
+  prior: high
+  confirm: 停机断电锁定并确认停稳后，打开检查口检查桨叶/叶轮内是否有异物。
+  fix: 清除异物；复装护罩/盖板并确认人员撤离后再试运行。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r20（5.2 Troubleshooting chart，印刷页 13）
+    quote: Foreign object in impellor
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r20（5.2 Troubleshooting chart，印刷页 13）
+    quote: Remove object
+- id: c2
+  cause: 桨叶与驱动管对中不良（Incorrect alignment of impellor / drive tube）
+  prior: low
+  confirm: 检查并确认桨叶/叶轮与驱动管对中是否异常；手册未给对中公差。
+  fix: 确认后按手册更换或重新焊接（Confirm and replace/re-weld）；由专业维修人员按随机图纸执行，不编造公差/焊接参数。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r21（5.2 Troubleshooting chart，印刷页 13）
+    quote: Incorrect alignment of impellor / drive tube
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r21（5.2 Troubleshooting chart，印刷页 13）
+    quote: Confirm and replace/re-weld
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为机械旋流沉砂器（旋转桨叶/驱动头），不套用泵的断轴/轴承项；但出现电机严重故障、突发异常声响或振动、运行仪表显示值异常或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：4.1 检修前按本地规程隔离设备/断电并在控制面板或隔离开关上锁，未复装护罩和防护前不得摘锁或开机；5.1
+    故障排查必须在电源断开并上锁下进行（仅无法断电检查的项目除外），通电前确认设备周围无人；6.1 任何安装/操作/维修/监督人员须受训，检修前隔离主电源并确保不能启动，不得超能力使用、不得当通道；6.2 正常运行噪声 <70 dB，超过
+    70 dB 必须戴听力保护；禁止运行中伸手或拆护罩，拆装重件防压缩伤害。未知型号不输出电流、温度、振动、转速、扭矩或保护整定值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 4.5 维护时间表：每周检查异常振动或噪声并定位整改；每月清洁外部（必要时）、检查并更换润滑脂罐；每半年检查紧固件/接头、同步带完整性、齿轮箱油位/油色（油严重乳化说明进水，须整改并换油）、控制系统（急停/顺序控制等）；4.1
+    定期排空沉砂室清除破布/绳状物，周期按现场积累情况定；不把维护周期、换油、皮带检查/更换当作故障原因。未知型号不套用润滑周期、油品牌号、皮带张紧力或紧固扭矩。

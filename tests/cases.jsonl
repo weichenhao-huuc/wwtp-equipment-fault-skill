@@ -1041,3 +1041,11 @@
 {"id": "c1033", "kind": "diagnose", "text": "AAF PORTA-Scrubber 电机过热", "expect": "dry-scrubber-aaf-porta-motor-overheating"}
 {"id": "c1034", "kind": "diagnose", "text": "SAAF PORTA-Scrubber 运行噪声过大", "expect": "dry-scrubber-aaf-porta-excessive-noise"}
 {"id": "c1035", "kind": "diagnose", "text": "AAF PORTA-Scrubber PS-500 风机不转", "expect": "dry-scrubber-aaf-porta-fan-not-operating"}
+{"id": "c1037", "kind": "diagnose", "text": "SPIRAC SPIROSEP 旋流沉砂器无法启动", "expect": "vortex-grit-separator-spirac-spirosep-fails-to-start"}
+{"id": "c1038", "kind": "diagnose", "text": "旋流沉砂器启动后立即跳闸", "expect": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately"}
+{"id": "c1039", "kind": "diagnose", "text": "旋流沉砂器异常振动", "expect": "vortex-grit-separator-spirac-spirosep-excessive-vibration"}
+{"id": "c1040", "kind": "diagnose", "text": "旋流沉砂器出砂/输出偏低", "expect": "vortex-grit-separator-spirac-spirosep-output-too-low"}
+{"id": "c1041", "kind": "diagnose", "text": "旋流沉砂器电机过热", "expect": "vortex-grit-separator-spirac-spirosep-motor-overheats"}
+{"id": "c1042", "kind": "diagnose", "text": "旋流沉砂器桨叶卡阻/卡死", "expect": "vortex-grit-separator-spirac-spirosep-impellor-jamming"}
+{"id": "c1043", "kind": "diagnose", "text": "SPIRAC 旋流沉砂器 反转", "expect": "vortex-grit-separator-spirac-spirosep-runs-in-wrong-direction"}
+{"id": "c1044", "kind": "vague", "text": "旋流沉砂器 坏了", "expect": null, "note": "信息不足，应先追问具体现象与型号"}

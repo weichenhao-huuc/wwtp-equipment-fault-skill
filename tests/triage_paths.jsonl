@@ -4086,3 +4086,37 @@
 {"id": "t4073", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "d"}, "expect": "conclude:c4"}
 {"id": "t4074", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "e"}, "expect": "conclude:c5"}
 {"id": "t4075", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "f"}, "expect": "other"}
+{"fault": "vortex-grit-separator-spirac-spirosep-fails-to-start", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4076"}
+{"fault": "vortex-grit-separator-spirac-spirosep-fails-to-start", "answers": {"q1": "b"}, "expect": "conclude:c2", "id": "t4077"}
+{"fault": "vortex-grit-separator-spirac-spirosep-fails-to-start", "answers": {"q1": "c"}, "expect": "conclude:c3", "id": "t4078"}
+{"fault": "vortex-grit-separator-spirac-spirosep-fails-to-start", "answers": {"q1": "d"}, "expect": "conclude:c4", "id": "t4079"}
+{"fault": "vortex-grit-separator-spirac-spirosep-fails-to-start", "answers": {"q1": "e"}, "expect": "other", "id": "t4080"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4081"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t4082"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t4083"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "conclude:c4", "id": "t4084"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately", "answers": {"q1": "b", "q2": "b", "q3": "c"}, "expect": "other", "id": "t4085"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-protection-trips-immediately", "answers": {"q1": "c", "q2": "c", "q3": "c"}, "expect": "other", "id": "t4086"}
+{"fault": "vortex-grit-separator-spirac-spirosep-excessive-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4087"}
+{"fault": "vortex-grit-separator-spirac-spirosep-excessive-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t4088"}
+{"fault": "vortex-grit-separator-spirac-spirosep-excessive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t4089"}
+{"fault": "vortex-grit-separator-spirac-spirosep-excessive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t4090"}
+{"fault": "vortex-grit-separator-spirac-spirosep-excessive-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other", "id": "t4091"}
+{"fault": "vortex-grit-separator-spirac-spirosep-excessive-vibration", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other", "id": "t4092"}
+{"fault": "vortex-grit-separator-spirac-spirosep-output-too-low", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4093"}
+{"fault": "vortex-grit-separator-spirac-spirosep-output-too-low", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t4094"}
+{"fault": "vortex-grit-separator-spirac-spirosep-output-too-low", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t4095"}
+{"fault": "vortex-grit-separator-spirac-spirosep-output-too-low", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other", "id": "t4096"}
+{"fault": "vortex-grit-separator-spirac-spirosep-output-too-low", "answers": {"q1": "c", "q2": "c", "q3": "c"}, "expect": "other", "id": "t4097"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-overheats", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4098"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-overheats", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t4099"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-overheats", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t4100"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-overheats", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t4101"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-overheats", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other", "id": "t4102"}
+{"fault": "vortex-grit-separator-spirac-spirosep-motor-overheats", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "b"}, "expect": "other", "id": "t4103"}
+{"fault": "vortex-grit-separator-spirac-spirosep-impellor-jamming", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4104"}
+{"fault": "vortex-grit-separator-spirac-spirosep-impellor-jamming", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t4105"}
+{"fault": "vortex-grit-separator-spirac-spirosep-impellor-jamming", "answers": {"q1": "b", "q2": "b"}, "expect": "other", "id": "t4106"}
+{"fault": "vortex-grit-separator-spirac-spirosep-impellor-jamming", "answers": {"q1": "c", "q2": "b"}, "expect": "other", "id": "t4107"}
+{"fault": "vortex-grit-separator-spirac-spirosep-runs-in-wrong-direction", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4108"}
+{"fault": "vortex-grit-separator-spirac-spirosep-runs-in-wrong-direction", "answers": {"q1": "b"}, "expect": "other", "id": "t4109"}

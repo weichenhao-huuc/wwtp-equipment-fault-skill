@@ -1,0 +1,113 @@
+id: vortex-grit-separator-spirac-spirosep-output-too-low
+equipment: 旋流沉砂器（SPIRAC SPIROSEP® Grit Vortex）
+applies_to:
+  brand: SPIRAC
+  series: SPIROSEP® Grit Vortex（Installation, Operation & Maintenance Manual v2.1，04/2024）
+  models:
+  - VGXX-ALU（Vortex Grit Trap）
+  - VGXX-PLU（Vortex Grit Trap）
+  - VGXX-PU（Vortex Grit Trap）
+title: SPIRAC SPIROSEP 旋流沉砂器输出偏低（桨叶磨损/损坏、提砂泵磨损/损坏或输送物料与原始设计不符）
+phenomenon:
+- 旋流沉砂器出砂/输出偏低
+- Output is too low
+- 沉砂器输出不足
+- 桨叶/叶轮磨损
+- 提砂泵磨损或损坏
+- 实际输送物料与设计规格不符
+triage:
+- id: q1
+  ask: 停机断电并上锁、确认停稳后，检查桨叶/叶轮：是否磨损或损坏？
+  why: 排除桨叶/叶轮磨损或损坏（5.2-r13）。
+  options:
+  - key: a
+    text: 确认桨叶/叶轮磨损或损坏
+    conclude:
+    - c1
+  - key: b
+    text: 桨叶/叶轮未见异常
+    then: q2
+  - key: c
+    text: 尚未检查/无法确认
+    then: q2
+- id: q2
+  ask: 检查与 sump 外 pump suction 相连的提砂泵（外供/界面设备）是否磨损或损坏、输送是否正常？
+  why: 排除提砂泵磨损/损坏（5.2-r14；手册仅列 Inspect and rectify，提砂泵非本机供货，按泵随机资料检查、不套用其他泵数值）。
+  options:
+  - key: a
+    text: 确认提砂泵磨损或损坏
+    conclude:
+    - c2
+  - key: b
+    text: 提砂泵未见异常
+    then: q3
+  - key: c
+    text: 尚未检查/无提砂泵资料
+    then: q3
+- id: q3
+  ask: 核对实际输送介质/工况是否与原始规格表/设计条件一致？
+  why: 排除物料偏离原始设计（5.2-r15）。
+  options:
+  - key: a
+    text: 确认实际输送物料/工况与原始规格不符
+    conclude:
+    - c3
+  - key: b
+    text: 物料/工况与原始规格一致
+    other: 以上原因均未见异常或尚未完成检查时，请按随机手册继续核对沉砂罐流态、进水量、提砂管路和泵吸入口，联系厂家/专业维修；不要套用其他品牌参数或自行扩大处理能力。
+  - key: c
+    text: 无法确认/未核对
+    other: 尚未核对物料与设计规格；请查随机 Specification Sheet/数据表并记录实际介质和工况，仍偏低联系厂家，不得擅自改变介质或超能力使用。
+causes:
+- id: c1
+  cause: 桨叶/叶轮磨损或损坏（Worn or damaged impellor）
+  prior: high
+  confirm: 停机断电锁定并确认停稳后，检查桨叶/叶轮磨损或损坏情况。
+  fix: 按手册更换桨叶/叶轮；更换前确认断电锁定且人员不在设备内。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r13（5.2 Troubleshooting chart，印刷页 12）
+    quote: Worn or damaged impellor
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r13（5.2 Troubleshooting chart，印刷页 12）
+    quote: Replace impellor
+- id: c2
+  cause: 提砂泵磨损或损坏（Worn or damaged pump）
+  prior: medium
+  confirm: 检查与 sump 外 pump suction 相连的提砂泵是否磨损或损坏；该泵为外供/界面设备，按泵随机资料检查，不把其当作 SPIROSEP 整机部件。
+  fix: 按泵随机资料检查并整改（本手册原文仅列 Inspect and rectify）；不套用本手册以外的泵型号、流量或间隙数值。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r14（5.2 Troubleshooting chart，印刷页 12）
+    quote: Worn or damaged pump
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r14（5.2 Troubleshooting chart，印刷页 12）
+    quote: Inspect and rectify
+- id: c3
+  cause: 被输送物料与原始规格不符（Material being pumped is not as originally specified）
+  prior: low
+  confirm: 查对随机 Specification Sheet/数据表，核对实际输送介质、流量或工况是否与原始设计一致；该机每台按指定物料定制。
+  fix: 按手册联系 SPIRAC；不得自行改变介质或超能力使用。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r15（5.2 Troubleshooting chart，印刷页 12）
+    quote: Material being pumped is not as originally specified
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r15（5.2 Troubleshooting chart，印刷页 12）
+    quote: Contact SPIRAC
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为机械旋流沉砂器（旋转桨叶/驱动头），不套用泵的断轴/轴承项；但出现电机严重故障、突发异常声响或振动、运行仪表显示值异常或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：4.1 检修前按本地规程隔离设备/断电并在控制面板或隔离开关上锁，未复装护罩和防护前不得摘锁或开机；5.1
+    故障排查必须在电源断开并上锁下进行（仅无法断电检查的项目除外），通电前确认设备周围无人；6.1 任何安装/操作/维修/监督人员须受训，检修前隔离主电源并确保不能启动，不得超能力使用、不得当通道；6.2 正常运行噪声 <70 dB，超过
+    70 dB 必须戴听力保护；禁止运行中伸手或拆护罩，拆装重件防压缩伤害。未知型号不输出电流、温度、振动、转速、扭矩或保护整定值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 4.5 维护时间表：每周检查异常振动或噪声并定位整改；每月清洁外部（必要时）、检查并更换润滑脂罐；每半年检查紧固件/接头、同步带完整性、齿轮箱油位/油色（油严重乳化说明进水，须整改并换油）、控制系统（急停/顺序控制等）；4.1
+    定期排空沉砂室清除破布/绳状物，周期按现场积累情况定；不把维护周期、换油、皮带检查/更换当作故障原因。未知型号不套用润滑周期、油品牌号、皮带张紧力或紧固扭矩。

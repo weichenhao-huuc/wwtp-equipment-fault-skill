@@ -1,0 +1,52 @@
+id: vortex-grit-separator-spirac-spirosep-runs-in-wrong-direction
+equipment: 旋流沉砂器（SPIRAC SPIROSEP® Grit Vortex）
+applies_to:
+  brand: SPIRAC
+  series: SPIROSEP® Grit Vortex（Installation, Operation & Maintenance Manual v2.1，04/2024）
+  models:
+  - VGXX-ALU（Vortex Grit Trap）
+  - VGXX-PLU（Vortex Grit Trap）
+  - VGXX-PU（Vortex Grit Trap）
+title: SPIRAC SPIROSEP 旋流沉砂器转向错误（电机电缆接线错误）
+phenomenon:
+- 旋流沉砂器转向错误/反转
+- runs in wrong direction
+- 旋流方向反了
+- 沉砂器反转
+triage:
+- id: q1
+  ask: 停机断电并上锁后，由合格电工核对电机电缆接线与接线图/转向：是否确认接线错误？
+  why: 排除电缆接线错误（5.2-r22）；不得运行中调整接线或拆护罩。
+  options:
+  - key: a
+    text: 确认电机电缆接线错误
+    conclude:
+    - c1
+  - key: b
+    text: 接线未见错误或尚未检查
+    other: 接线未确认时，不要运行中拆线或强行试转向；请由合格电工按接线盒盖内接线图和随机手册核对相序/接线，确认安全后再试运行。
+causes:
+- id: c1
+  cause: 电机电缆接线错误（Electrical cable leads wired incorrectly）
+  prior: high
+  confirm: 停机断电锁定后，由合格电工核对电机电缆接线与接线盒盖内接线图及转向。
+  fix: 按手册由合格电工重新连接两根相线纠正转向；确认护罩/盖板复位且人员撤离后再试运行。
+  sources:
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r22（5.2 Troubleshooting chart，印刷页 13）
+    quote: Electrical cable leads wired incorrectly
+  - type: manual
+    doc: vortex-grit-separator-spirac-spirosep
+    section: 5.2-r22（5.2 Troubleshooting chart，印刷页 13）
+    quote: Reconnect two phase wires.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为机械旋流沉砂器（旋转桨叶/驱动头），不套用泵的断轴/轴承项；但出现电机严重故障、突发异常声响或振动、运行仪表显示值异常或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：4.1 检修前按本地规程隔离设备/断电并在控制面板或隔离开关上锁，未复装护罩和防护前不得摘锁或开机；5.1
+    故障排查必须在电源断开并上锁下进行（仅无法断电检查的项目除外），通电前确认设备周围无人；6.1 任何安装/操作/维修/监督人员须受训，检修前隔离主电源并确保不能启动，不得超能力使用、不得当通道；6.2 正常运行噪声 <70 dB，超过
+    70 dB 必须戴听力保护；禁止运行中伸手或拆护罩，拆装重件防压缩伤害。未知型号不输出电流、温度、振动、转速、扭矩或保护整定值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 4.5 维护时间表：每周检查异常振动或噪声并定位整改；每月清洁外部（必要时）、检查并更换润滑脂罐；每半年检查紧固件/接头、同步带完整性、齿轮箱油位/油色（油严重乳化说明进水，须整改并换油）、控制系统（急停/顺序控制等）；4.1
+    定期排空沉砂室清除破布/绳状物，周期按现场积累情况定；不把维护周期、换油、皮带检查/更换当作故障原因。未知型号不套用润滑周期、油品牌号、皮带张紧力或紧固扭矩。
