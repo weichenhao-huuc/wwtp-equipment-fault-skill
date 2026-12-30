@@ -394,3 +394,9 @@
 {"id": "i394", "text": "SSI-AFD 盘式微孔曝气器曝气活性下降", "expect": "line:ssi-afd"}
 {"id": "i395", "text": "ProMinent Ultromat ULFa 干粉制备装置报警 Dry feeder is not calibrated", "expect": "line:powder-dosing-prominent-ulfa"}
 {"id": "i396", "text": "Ultromat ULFa 干粉投加制备装置润湿锥堵塞", "expect": "line:powder-dosing-prominent-ulfa"}
+{"id": "i403", "text": "ProMinent DSUa 加药撬吸气管有气泡", "expect": "line:dosing-system-prominent"}
+{"id": "i404", "text": "DULCODOS DSUa 计量泵不输送", "expect": "line:dosing-system-prominent"}
+{"id": "i405", "text": "DSUa 加药撬压力表读数偏离", "expect": "line:dosing-system-prominent"}
+{"id": "i406", "text": "DSUa 压力管强烈振动敲击", "expect": "line:dosing-system-prominent"}
+{"id": "i407", "text": "DSUa 吸入管强烈振动敲击", "expect": "line:dosing-system-prominent"}
+{"id": "i408", "text": "DSUa 计量泵顶部垫片漏液", "expect": "line:dosing-system-prominent"}

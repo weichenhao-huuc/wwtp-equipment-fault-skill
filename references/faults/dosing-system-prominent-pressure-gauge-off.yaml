@@ -1,0 +1,44 @@
+id: dosing-system-prominent-pressure-gauge-off
+equipment: ProMinent DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+applies_to:
+  brand: ProMinent（普罗名特，ProMinent GmbH）
+  series: DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+  models:
+  - "DSUa DULCODOS universal 全套配管计量支架（1泵1计量位置/2泵1计量位置/2泵2计量位置；泵型 Beta 4 41–46、Beta 5 51–54、delta D1–D5、gamma/X X1–X8，可选 00 无泵；不含 DSUa Mini、DSUa 2025 版、ULIa、DulcoBlend、Sigma/DDA 单泵、储罐/溶药箱/搅拌器/独立控制柜）"
+title: DSUa 加药撬压力表上的读数偏离
+phenomenon:
+- DSUa 压力表读数偏离
+- DSUa 加药撬压力表偏差
+- DSUa 压力表读数不稳
+- DSUa 计量支架压力表跳动
+- DULCODOS DSUa 压力表不准
+triage:
+- id: q1
+  ask: 查看压力表读数是否偏离正常且波动，停泵泄压后检查脉冲阻尼器预充压力/设置是否与系统匹配？
+  why: 7.2 故障组3“压力表上的读数偏离”唯一原因为“脉冲阻尼器预应力不匹配”，处置为检查脉冲阻尼器设置，必要时加装脉冲阻尼器。
+  options:
+  - key: a
+    text: 是，脉冲阻尼器预应力不匹配
+    conclude:
+    - c1
+  - key: b
+    text: 否：未发现该原因
+    other: 未发现 7.2 故障组3 所列“脉冲阻尼器预应力不匹配”；请停泵断电、泄压后复核压力表/脉冲阻尼器，必要时联系 ProMinent 授权服务，禁止带压拆卸。
+causes:
+- id: c1
+  cause: 脉冲阻尼器预应力不匹配
+  prior: medium
+  confirm: 查看压力表读数是否偏离/波动；停泵泄压后检查脉冲阻尼器预充压力与设置是否匹配。
+  fix: 检查脉冲阻尼器设置 / 根据需要加装脉冲阻尼器
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组3 压力表上的读数偏离 第1行（7.2-r31，p28）
+    quote: 脉冲阻尼器预应力不匹配
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 加药泵运行中应观察压力/流量仪表显示是否正常、稳定；本条目覆盖手册 7.2 故障组3“压力表上的读数偏离”（1 条原因）。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 压力显示异常、异常声响/振动或大量漏液时立即停泵。检查脉冲阻尼器/压力表前必须停泵、切断电源、关闭进出口阀、隔离药剂并泄压，穿戴 PPE；禁止带压拆卸。手册要求设备不得在爆炸危险区域运行、不得输送爆炸性介质；检修前卸压、排空、冲洗。手册未写 LOTO、洗眼器/应急淋浴、二次围堰等现场安全门，按项目要求补充。

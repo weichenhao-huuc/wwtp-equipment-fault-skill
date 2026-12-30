@@ -116,6 +116,12 @@ manuals:
     verified_at: '2026-12-29'
     source_url: https://api.grundfos.com/literature/Grundfosliterature-5616518.pdf
     note: 格兰富官方文献库 `api.grundfos.com` 官方直链，厂家完整《安装和使用说明书》PDF；非产品页、样本、报价单、经销商页或第三方文档站
+  dosing-system-prominent:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.prominent.de/resources/OperatingInstructions/Chinese/18901/983475-BA-DST-001-07-18-ZH-Dosierstation-DSUa-ZH.pdf
+    note: ProMinent 官方中文《通用计量设备 DSUa — 全套配管计量支架 — 装配和操作说明书》，文档号 983475、版本 BA DST 001 07/18 ZH、图号 A2280，48 PDF 页（2018-07-24 创建）；手册卡与 34 条逐行 quote 见 references/manuals/dosing-system-prominent.md。
+    excerpt_date: '2026-12-30'
   drum-screen-wastex-rds:
     source_tier: official_pdf
     verified_at: '2026-12-29'

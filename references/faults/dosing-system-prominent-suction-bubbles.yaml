@@ -1,0 +1,96 @@
+id: dosing-system-prominent-suction-bubbles
+equipment: ProMinent DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+applies_to:
+  brand: ProMinent（普罗名特，ProMinent GmbH）
+  series: DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+  models:
+  - "DSUa DULCODOS universal 全套配管计量支架（1泵1计量位置/2泵1计量位置/2泵2计量位置；泵型 Beta 4 41–46、Beta 5 51–54、delta D1–D5、gamma/X X1–X8，可选 00 无泵；不含 DSUa Mini、DSUa 2025 版、ULIa、DulcoBlend、Sigma/DDA 单泵、储罐/溶药箱/搅拌器/独立控制柜）"
+title: DSUa 加药撬吸气管含有气泡
+phenomenon:
+- DSUa 加药撬吸气管有气泡
+- ProMinent DSUa 吸入管有气泡
+- DSUa 计量支架吸液管气泡
+- DSUa 加药系统吸入管漏气
+- DSUa 加药撬介质释气
+- DSUa 计量泵吸入侧进气
+- DULCODOS DSUa 吸气管气泡
+triage:
+- id: q1
+  ask: 停泵泄压后检查吸入管、吸液枪和接头：是否漏气、松动或密封不严，能听到/看到吸入空气？
+  why: 7.2 故障组1“吸气管含有气泡”列“吸入管不密封并吸入空气”，处置为检查低压密封性和连接、通风管道；这是最便宜的外部漏气检查，先排除。
+  options:
+  - key: a
+    text: 是，吸入管不密封或接头漏气
+    conclude:
+    - c2
+  - key: b
+    text: 否：吸入管外部密封未见异常，继续查下一项
+    then: q2
+- id: q2
+  ask: 核对药箱液位、吸液枪/吸入口高度和药液温度：吸液口是否离液面/罐底过高，或药液温度接近其蒸发条件？
+  why: 7.2 故障组1列“吸入高度过高，运行条件过于接近介质的蒸发压力”，处置为降低吸入高度、使用自动脱气、降低温度；高吸程和高温易析出气泡。
+  options:
+  - key: a
+    text: 是，吸入高度过高或运行条件接近蒸发压力
+    conclude:
+    - c1
+  - key: b
+    text: 否：吸程和温度未见异常，继续查下一项
+    then: q3
+- id: q3
+  ask: 观察药液本身和计量头/管路最高点：药液是否易分解产气（如次氯酸钠），或在最高点、计量头处持续积气？
+  why: 7.2 故障组1列“介质有释气的倾向”，处置为最高点和计量头自动排气、吸入管逐渐增高布设、避免高温和紫外线、冲洗吸入接口；此条为介质本身释气，不是外部漏气。
+  options:
+  - key: a
+    text: 是，介质有释气倾向或最高点/计量头积气
+    conclude:
+    - c3
+  - key: b
+    text: 否：未发现手册所列吸气管气泡原因
+    other: 未发现 7.2 故障组1 所列三项原因；请停泵断电、按手册泄压冲洗后复查吸入管和药液，仍不排除则联系 ProMinent 授权服务。
+causes:
+- id: c1
+  cause: 吸入高度过高，运行条件过于接近介质的蒸发压力
+  prior: medium
+  confirm: 核对药箱液位和吸液枪/吸入口高度，确认吸液口是否过高；查看药液温度及是否接近其蒸发/析气条件。
+  fix: 降低吸入高度、使用自动脱气、降低温度
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组1 吸气管含有气泡 第1行（7.2-r1，p27）
+    quote: 吸入高度过高，运行条件过于接近介质的蒸发压力
+- id: c2
+  cause: 吸入管不密封并吸入空气
+  prior: high
+  confirm: 停泵泄压后检查吸入管、吸液枪、软管接头和低压侧连接是否松动、开裂或密封不严。
+  fix: 检查低压密封性和连接，通风管道
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组1 吸气管含有气泡 第2行（7.2-r2，p27）
+    quote: 吸入管不密封并吸入空气
+- id: c3
+  cause: 介质有释气的倾向
+  prior: medium
+  confirm: 核对药液是否易分解产气（如次氯酸钠）及温度/见光条件，观察计量头、管路最高点是否持续积气。
+  fix: 最高点和计量头重自动排气，逐渐增高布设吸入管，避免较高温度和紫外线辐射，冲洗吸入接口
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组1 吸气管含有气泡 第3行（7.2-r3，p27）
+    quote: 介质有释气的倾向
+  - type: case
+    case_id: mt-buller-chlorine-dosing-gas-lock-2021
+    title: Annual Report 2020-21 Drinking Water Supply Mt Buller and Mt Stirling Alpine Resorts
+    author: Mount Buller and Mount Stirling Alpine Resort Management Board（RMB）
+    year: 2021
+    venue: Alpine Resorts Victoria 官网公开 PDF（饮用水年度报告）
+    note: "跨品牌、无型号、C 级弱旁证：澳大利亚 Mount Buller/Mt Stirling 饮用水系统氯加药泵发生气锁，调查后提高脱气设定（degas setting）以降低复发；原文未写 ProMinent/DSUA、未写“介质有释气倾向”或吸气管气泡，只借“介质脱气不足→泵内气锁→提高脱气设定”的机理。不挂 r1/r17，不套 E. coli、余氯、管长等数值，不计型号级覆盖。"
+    quote: 'In depth investigations were undertaken as according to Appendix 1: Guidelines for the investigation and reporting of E. coli detections. This found that the root cause was a gas lock in the chlorine dosing pump, and the degas setting was increased to reduce the likelihood of a recurrence.'
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 加药泵运行中应巡回检查压力/流量显示、异常噪声或振动、药液泄漏；本条目按手册 7.2 故障组1“吸气管含有气泡”（3 条原因）排查。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响/振动、压力/流量显示异常或大量漏液时立即停泵。拆吸入管、计量头或阀前必须先停泵、切断电源、关闭进出口阀、隔离药剂并泄压，穿戴 PPE；电气作业由合格电工进行。手册要求设备不得在爆炸危险区域运行、不得输送爆炸性介质；检修前卸压、排空、冲洗，两个冲洗接头正常模式保持关闭。手册未写 LOTO、洗眼器/应急淋浴、二次围堰等现场安全门，按项目要求补充。

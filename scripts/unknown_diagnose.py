@@ -58,6 +58,7 @@ CARD_TO_TYPE = {
     "pump_sub": "submersible-sewage-pump",
     "pump_cutting": "submersible-cutting-pump",
     "pump_screw": "screw-pump",
+    "dosing_system_integrated": "integrated-dosing-system",
     "pump_dosing": "dosing-pump",
     "pump_end_suction": "end-suction-pump",
     "pump_internal_recirculation": "internal-recirculation-pump",

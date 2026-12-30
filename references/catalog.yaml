@@ -1335,6 +1335,30 @@ categories:
               - mixer-ksb-amaprop-insufficient-flow
               - mixer-ksb-amaprop-overcurrent
               - mixer-ksb-amaprop-vibration-noise
+      - id: integrated-dosing-system
+        name: 一体化加药装置（加药撬）
+        status: active
+        aka: [一体化加药装置, 成套加药装置, 加药撬, 一体化加药系统, 成套加药系统, 预配管计量支架, DULCODOS 加药撬]
+        typical_locations: [加药间, 水厂加药系统, 污水厂加药系统]
+        traits: [预配管计量支架, 含计量泵和管路阀门, 含压力表/脉冲阻尼器/背压阀/液位开关/接线盒, 可整体固定安装]
+        excludes: [独立计量泵（dosing-pump）, 独立搅拌机/潜水搅拌器, 单台储药罐/溶药箱, 独立控制柜内部元件, 干粉投加/制备装置, 次氯酸钠/二氧化氯发生器及消毒设备, DSUa Mini/DSUa 2025 版/ULIa/DulcoBlend]
+        note: 当前收 1 个 active 系列：ProMinent DULCODOS® universal DSUa 全套配管计量支架/加药撬（dosing-system-prominent）。DSUa 是标准化预配管计量支架，含支架、计量泵（Beta 4/5、delta、gamma/X，可选无泵）、接线盒、脉冲阻尼器、压力表、稳压阀、背压阀、真空泵/真空筒、球阀、液位开关、可选防溅板、排水沟/收集槽及冲洗接头；不含药液储罐/溶药箱、搅拌器、独立控制柜或干粉制备单元，不并入 DSUa Mini、DSUa 2025 版、ULIa、DulcoBlend、Sigma/DDA 单泵及其他厂家/结构装置。
+        lines:
+          - id: dosing-system-prominent
+            brand: ProMinent（普罗名特，ProMinent GmbH）
+            series: DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+            models: ["DSUa DULCODOS universal 全套配管计量支架（1泵1计量位置/2泵1计量位置/2泵2计量位置；泵型 Beta 4 41–46、Beta 5 51–54、delta D1–D5、gamma/X X1–X8，可选 00 无泵；不含 DSUa Mini、DSUa 2025 版、ULIa、DulcoBlend、Sigma/DDA 单泵、储罐/溶药箱/搅拌器/独立控制柜）"]
+            status: active
+            manual: dosing-system-prominent
+            aliases: [ProMinent DSUa, 普罗名特 DSUa, DSUa 加药撬, DSUa 计量支架, DULCODOS DSUa, DULCODOS universal DSUa, 全套配管计量支架, 预配管计量支架, DSUA, dosing-system-prominent]
+            note: "主源为 ProMinent 官网公开中文《通用计量设备 DSUa — 全套配管计量支架 — 装配和操作说明书》（文档号 983475，版本 BA DST 001 07/18 ZH，图号 A2280，48 PDF 页，2018-07，原版操作说明书 2006/42/EG）。只收 DULCODOS® universal DSUa 1泵1计量位置、2泵1计量位置、2泵2计量位置；泵型 Beta 4 41–46、Beta 5 51–54、delta D1–D5、gamma/X X1–X8，可选 00 无泵；不并入 DSUa Mini、DSUa 2025 版、ULIa、DulcoBlend、Sigma/DDA 单泵、储罐/溶药箱、搅拌器、独立控制柜或干粉制备装置。第 7.2 节故障表 6 组现象、34 条原因（7.2-r1–r34），建 6 条条目/34 条原因全覆盖；r4/r7 原因同为“吸气管含有气泡”但处置不同，r32/r33 原因同为“压力峰值过高”但故障部位不同，均保留独立 cause_key。原文术语/参数不一致按原文并存：PP/FKM vs PP/FPM、BT4b/BT5b vs BT4a/BT5a、储存温度第 16 页 -5…+50 °C vs 第 30–31 页 0…+50 °C、湿度 92% vs <92% 无冷凝、声压级 70±5 vs <70 dB(A)、脉冲阻尼器识别码 0 无 vs 技术数据在线 50 ml；第 4 页“溢流阀”/第 9–11 页“稳压阀、背压阀”/第 26–28 页“稳压阀/溢流阀、溢流阀/安全阀”不自行合并。手册未给配量管道堵塞压差/流量判定值、注入点背压值、压力峰值、脉冲阻尼器预充压力、隔膜泄漏量/传感器动作值、空消息/干转保护液位值，不推算、不套其他品牌或案例数值。C 岗同品牌同系列 L2 案例 0 篇，未新增案例；主审裁定 C2 仅保留 9 条跨品牌、无型号、C 级弱旁证（r3 Mt Buller；r5/r10 Maple Lodge；r10 South Uist；r14 安庆三水厂/晋阳；r17 Xian 经发；r18 Rathangan；r22 Xian 经发），覆盖 7/34 条原因；撤下 Pangnirtung 对 r14 的挂载（原文仅隔膜后漏液，未写撕裂/传感器动作）；安庆二水厂背压阀损坏、小榄水厂阀堵塞、三河水厂阻尼器积气、Smear 储罐至泵接头断裂、Tomich 倒虹吸、Crossmolina 压差低、South Uist 低液位均只留 C3 边界，不硬挂。6 条条目中 4 条整条零案例（pressure-gauge-off、pressure-line-knock、suction-line-knock、head-leak），27 条原因零案例；全部不套数值、不计型号级覆盖。安全门引 CJJ 60-2011 3.2.4/3.2.5，并保留手册断电、防误合闸、泄压排空冲洗、禁止爆炸危险区、两个冲洗接头正常模式关闭、PPE 等要求；LOTO、洗眼器/应急淋浴、二次围堰为项目补充。"
+            entries:
+              - dosing-system-prominent-suction-bubbles
+              - dosing-system-prominent-no-delivery
+              - dosing-system-prominent-pressure-gauge-off
+              - dosing-system-prominent-pressure-line-knock
+              - dosing-system-prominent-suction-line-knock
+              - dosing-system-prominent-head-leak
       - id: mixer
         name: 搅拌机（立式/桨式）
         status: active

@@ -1,0 +1,659 @@
+id: dosing-system-prominent-no-delivery
+equipment: ProMinent DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+applies_to:
+  brand: ProMinent（普罗名特，ProMinent GmbH）
+  series: DULCODOS® universal DSUa 全套配管计量支架（加药撬）
+  models:
+  - "DSUa DULCODOS universal 全套配管计量支架（1泵1计量位置/2泵1计量位置/2泵2计量位置；泵型 Beta 4 41–46、Beta 5 51–54、delta D1–D5、gamma/X X1–X8，可选 00 无泵；不含 DSUa Mini、DSUa 2025 版、ULIa、DulcoBlend、Sigma/DDA 单泵、储罐/溶药箱/搅拌器/独立控制柜）"
+title: DSUa 加药撬计量泵不输送或显示功率下降
+phenomenon:
+- DSUa 加药撬不输送
+- DSUa 计量泵不出药
+- DSUa 加药系统流量下降
+- ProMinent DSUa 计量支架不上量
+- DSUa 加药泵显示功率下降
+- DSUa 计量泵不吸液
+- DULCODOS DSUa 加药撬不出药
+triage:
+- id: q1
+  ask: 查看泵电源、显示和动作：泵是完全无电/无显示/不启动，还是有显示或动作但不输送/流量下降？
+  why: 7.2 故障组2“计量泵不输送或显示功率下降”同时列电源/控制、吸入侧、阀门、隔膜、排出侧等原因；先分“完全无电/不启动”和“有电但不输送”，避免一上来拆泵。
+  options:
+  - key: a
+    text: 是，完全无电/无显示/不启动
+    then: q2
+  - key: b
+    text: 否：有显示或动作，但不输送/流量下降
+    then: q10
+- id: q2
+  ask: 用万用表测量进线电压：是否明显低于铭牌额定值或断电？
+  why: 7.2 故障组2列“电压下降或断电”，处置为重新恢复供电；先查外部电源，最便宜。
+  options:
+  - key: a
+    text: 是，电压下降或断电
+    conclude:
+    - c20
+  - key: b
+    text: 否：进线电压正常，继续查下一项
+    then: q3
+- id: q3
+  ask: 断电检查电源电缆：是否未正确连接、松动或接错？
+  why: 7.2 故障组2列“电源电缆未正确连接”，处置为通过测量保证供电正确。
+  options:
+  - key: a
+    text: 是，电源电缆未正确连接
+    conclude:
+    - c21
+  - key: b
+    text: 否：电源电缆连接正常，继续查下一项
+    then: q4
+- id: q4
+  ask: 测量控制器输出：是否有控制信号，还是控制器功能故障、无控制信号？
+  why: 7.2 故障组2列“控制器功能故障，无控制信号”，处置为通过测量确保正确的控制信号。
+  options:
+  - key: a
+    text: 是，控制器无控制信号
+    conclude:
+    - c22
+  - key: b
+    text: 否：控制信号正常，继续查下一项
+    then: q5
+- id: q5
+  ask: 检查控制器电缆和接口：是否松动或未正确连接？
+  why: 7.2 故障组2列“控制器电缆松动或未正确连接”，处置为检查接口和信号线，以进行接线。
+  options:
+  - key: a
+    text: 是，控制器电缆松动或未正确连接
+    conclude:
+    - c23
+  - key: b
+    text: 否：控制器电缆连接正常，继续查下一项
+    then: q6
+- id: q6
+  ask: 查看泵的冲程频率和冲程长度设定：是否被调到“0”？
+  why: 7.2 故障组2列“冲程频率或冲程长度已调节至‘0’”，处置为调节至期望数值。
+  options:
+  - key: a
+    text: 是，冲程频率或冲程长度设为“0”
+    conclude:
+    - c24
+  - key: b
+    text: 否：冲程设定不为“0”，继续查下一项
+    then: q7
+- id: q7
+  ask: 查看泵运行状态：是否被设为待机模式或暂停模式？
+  why: 7.2 故障组2列“泵已调节至待机模式或暂停模式”，处置为检查控制或暂停信号。
+  options:
+  - key: a
+    text: 是，泵处于待机或暂停模式
+    conclude:
+    - c25
+  - key: b
+    text: 否：泵不在待机/暂停模式，继续查下一项
+    then: q8
+- id: q8
+  ask: 核对运行操作和参数设置：是否存在泵/计量系统操作错误（未按规程、参数错误、人员不熟悉）？
+  why: 7.2 故障组2列“泵/计量系统操作错误”，处置为培训操作人员；放在电气/设置检查后，避免把操作问题当硬件故障。
+  options:
+  - key: a
+    text: 是，存在操作错误
+    conclude:
+    - c26
+  - key: b
+    text: 否：操作未见明显错误，继续查下一项
+    then: q9
+- id: q9
+  ask: 断电检查接线端子和触点：是否有腐蚀、松动或接触不良？
+  why: 7.2 故障组2列“电子连接故障”，处置为检查触点是否腐蚀和位置是否固定。
+  options:
+  - key: a
+    text: 是，电子连接/触点腐蚀或松动
+    conclude:
+    - c27
+  - key: b
+    text: 否：未发现手册所列电源/控制原因
+    other: 未发现 7.2 故障组2 所列电源、控制、设定、操作或电子连接原因；请停泵断电后联系 ProMinent 授权服务，禁止带电拆线或强行运行。
+- id: q10
+  ask: 停泵泄压后检查吸入管、吸液枪和过滤器：是否堵塞、脏污？
+  why: 7.2 故障组2列“吸入管堵塞”，处置为清除堵塞/脏污；先从吸入侧最容易清理的堵塞查起。
+  options:
+  - key: a
+    text: 是，吸入管堵塞
+    conclude:
+    - c2
+  - key: b
+    text: 否：吸入管未见堵塞，继续查下一项
+    then: q11
+- id: q11
+  ask: 检查吸入管和接头：是否漏气或见气泡进入泵？
+  why: 7.2 故障组2列“吸气管含有气泡”，处置分“参见单独的错误界面”和“在最高点通风，逐渐增大布设吸入管”；先确认是否存在吸入侧气泡。
+  options:
+  - key: a
+    text: 是，吸气管含有气泡
+    then: q12
+  - key: b
+    text: 否：吸入管未见气泡，继续查下一项
+    then: q13
+- id: q12
+  ask: 查看泵是否有单独的故障界面/错误显示？
+  why: 7.2 故障组2 中 r4 与 r7 原因同为“吸气管含有气泡”，但 r4 处置为“参见单独的错误界面”、r7 为“在最高点通风，逐渐增大布设吸入管”；用是否有单独错误界面区分两条原文原因，不合并。
+  options:
+  - key: a
+    text: 有，泵显示单独错误界面
+    conclude:
+    - c1
+  - key: b
+    text: 没有单独错误界面
+    conclude:
+    - c4
+- id: q13
+  ask: 检查吸入侧冲洗或排空装置：是否处于打开状态？
+  why: 7.2 故障组2列“吸入侧冲洗或清空装置打开”，处置为关闭吸入侧冲洗或清空配件。
+  options:
+  - key: a
+    text: 是，吸入侧冲洗/清空装置打开
+    conclude:
+    - c5
+  - key: b
+    text: 否：吸入侧冲洗/清空装置已关闭，继续查下一项
+    then: q14
+- id: q14
+  ask: 检查抽真空容器/真空筒的闭锁附件：是否未闭合？
+  why: 7.2 故障组2列“抽真空容器的闭锁附件未闭合”，处置为关闭配件并根据需要重新抽真空吸入管。
+  options:
+  - key: a
+    text: 是，抽真空容器闭锁附件未闭合
+    conclude:
+    - c6
+  - key: b
+    text: 否：闭锁附件已闭合，继续查下一项
+    then: q15
+- id: q15
+  ask: 核对药箱液位和吸液枪/泵吸入口高度：容器或抽吸高度是否过高？
+  why: 7.2 故障组2列“容器或抽吸高度过高”，处置为使用吸入辅助工具。
+  options:
+  - key: a
+    text: 是，容器或抽吸高度过高
+    conclude:
+    - c7
+  - key: b
+    text: 否：液位和抽吸高度未见异常，继续查下一项
+    then: q16
+- id: q16
+  ask: 查看泵/控制信号：是否出现空消息或干转保护动作？
+  why: 7.2 故障组2列“空消息或干转保护作出反应”，处置为补充化学介质至容器中，液位传感器必须浸入介质中。
+  options:
+  - key: a
+    text: 是，空消息或干转保护动作
+    conclude:
+    - c8
+  - key: b
+    text: 否：无空消息/干转保护动作，继续查下一项
+    then: q17
+- id: q17
+  ask: 核对吸入管长度、管径、弯头和附件：所需抽吸压力是否过大？
+  why: 7.2 故障组2列“所需的抽吸压力过大”，处置为改动吸入管、使用更大截面或吸入脉冲阻尼器。
+  options:
+  - key: a
+    text: 是，吸入阻力大、所需抽吸压力过大
+    conclude:
+    - c3
+  - key: b
+    text: 否：吸入管阻力未见异常，继续查下一项
+    then: q18
+- id: q18
+  ask: 停泵断电、关闭进出口阀并泄压后检查隔膜：是否撕裂/破裂，或隔膜破裂传感器是否动作？
+  why: 7.2 故障组2列“隔膜撕裂/隔膜断裂传感器作出反应”，处置为更换隔膜和密封组件。
+  options:
+  - key: a
+    text: 是，隔膜撕裂/破裂或隔膜破裂传感器动作
+    conclude:
+    - c11
+  - key: b
+    text: 否：隔膜未见撕裂/破裂、传感器未动作，继续查下一项
+    then: q19
+- id: q19
+  ask: 拆检吸入阀和压力阀（先停泵断电、关阀泄压）：球体是卡住/粘住、松动，还是正常？
+  why: 7.2 故障组2分列“球体卡在或粘在吸入阀或压力阀的位置”和“球体在吸入阀或压力阀位置松动”，处置分别为拆卸清洁/更换、更换阀门并检查损毁；两条必须分开。
+  options:
+  - key: a
+    text: 球体卡住或粘住
+    conclude:
+    - c9
+  - key: b
+    text: 球体松动
+    conclude:
+    - c10
+  - key: c
+    text: 球体位置正常
+    then: q20
+- id: q20
+  ask: 检查压力侧截止阀：是否处于关闭状态？
+  why: 7.2 故障组2列“截止阀已闭合（压力侧）”，处置为打开截止阀。
+  options:
+  - key: a
+    text: 是，压力侧截止阀关闭
+    conclude:
+    - c16
+  - key: b
+    text: 否：压力侧截止阀已打开，继续查下一项
+    then: q21
+- id: q21
+  ask: 检查压力侧冲洗或排空接口：是否打开？
+  why: 7.2 故障组2列“压力侧冲洗或清空接口打开”，处置为关闭冲洗或清空接口。
+  options:
+  - key: a
+    text: 是，压力侧冲洗/清空接口打开
+    conclude:
+    - c13
+  - key: b
+    text: 否：压力侧冲洗/清空接口已关闭，继续查下一项
+    then: q22
+- id: q22
+  ask: 观察压力管/计量管：是否存在空气或气泡？
+  why: 7.2 故障组2列“压力管中存在空气”，处置为在最高点通风计量管。
+  options:
+  - key: a
+    text: 是，压力管中存在空气
+    conclude:
+    - c14
+  - key: b
+    text: 否：压力管未见空气，继续查下一项
+    then: q23
+- id: q23
+  ask: 检查配量管道：是否堵塞？
+  why: 7.2 故障组2列“配量管道堵塞”，处置为清除堵塞并检查溢流阀或安全阀开启压力；与吸入管堵塞分开。
+  options:
+  - key: a
+    text: 是，配量管道堵塞
+    conclude:
+    - c17
+  - key: b
+    text: 否：配量管道未见堵塞，继续查下一项
+    then: q24
+- id: q24
+  ask: 检查注射点：是否堵塞？
+  why: 7.2 故障组2列“注射点堵住”，处置为清洁注射点。
+  options:
+  - key: a
+    text: 是，注射点堵塞
+    conclude:
+    - c19
+  - key: b
+    text: 否：注射点未见堵塞，继续查下一项
+    then: q25
+- id: q25
+  ask: 核对注入点压力/背压：是否背压过大？
+  why: 7.2 故障组2列“注入点背压过大”，处置为降低背压或使用更高功率的泵。
+  options:
+  - key: a
+    text: 是，注入点背压过大
+    conclude:
+    - c18
+  - key: b
+    text: 否：注入点背压未见异常，继续查下一项
+    then: q26
+- id: q26
+  ask: 停泵断电、关阀泄压后检查计量管：是否断裂或破损？
+  why: 7.2 故障组2列“计量管断裂”，处置为正确维修计量管。
+  options:
+  - key: a
+    text: 是，计量管断裂
+    conclude:
+    - c15
+  - key: b
+    text: 否：计量管未见断裂，继续查下一项
+    then: q27
+- id: q27
+  ask: 检查溢流阀/安全阀：开启压力是否调得过低？
+  why: 7.2 故障组2列“溢流阀/安全阀开启压力过低”，处置为正确调节开启压力。
+  options:
+  - key: a
+    text: 是，溢流阀/安全阀开启压力过低
+    conclude:
+    - c12
+  - key: b
+    text: 否：未发现 7.2 故障组2 所列原因
+    other: 未发现 7.2 故障组2 所列 27 条原因；请停泵断电、关阀泄压并联系 ProMinent 授权服务，禁止带压拆开计量头/管路或强行运行。
+causes:
+- id: c1
+  cause: 吸气管含有气泡
+  prior: medium
+  confirm: 观察吸入管/泵入口是否有气泡；同时查看泵是否有单独错误界面（用于区分 r4 与 r7）。
+  fix: 参见单独的错误界面
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第1行（7.2-r4，p27）
+    quote: 吸气管含有气泡
+- id: c2
+  cause: 吸入管堵塞
+  prior: high
+  confirm: 停泵泄压后检查吸入管、吸液枪、过滤器是否堵塞或脏污。
+  fix: 清除堵塞/脏污。
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第2行（7.2-r5，p27）
+    quote: 吸入管堵塞
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体/厂商技术文，2016-05-24）
+    note: "跨品牌、无型号、行业媒体/厂商技术文，C 级弱旁证：英国 Thames Water Maple Lodge 污水厂硫酸铁加药泵吸入管线和阀件经常堵塞，低罐位更严重，泵需拆开清洗；原文未写 ProMinent/DSUA、未写 DSUA 报警名，只借“吸入管堵塞→拆洗”的机理。不挂 r12（阀球卡住/粘住，原文未写球体），不套 2 m、60 m³、150 L/h、20 psi 等数值，不计型号级覆盖。"
+    quote: Clogging occurred in the pump suction line and valves, especially when the levels in the facility’s three 60-cubic-meter tanks were low. The pumps had to be taken apart and cleaned.
+- id: c3
+  cause: 所需的抽吸压力过大
+  prior: medium
+  confirm: 核对吸入管长度、管径、弯头/附件和过滤器，判断是否因吸入阻力大导致所需抽吸压力过高。
+  fix: 改动吸入管、使用更大截面或吸入脉冲阻尼器
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第3行（7.2-r6，p27）
+    quote: 所需的抽吸压力过大
+- id: c4
+  cause: 吸气管含有气泡
+  prior: medium
+  confirm: 观察吸入管/泵入口是否有气泡，且泵没有单独错误界面（用于区分 r4 与 r7）。
+  fix: 在最高点通风，逐渐增大布设吸入管
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第4行（7.2-r7，p27）
+    quote: 吸气管含有气泡
+- id: c5
+  cause: 吸入侧冲洗或清空装置打开
+  prior: high
+  confirm: 检查吸入侧冲洗阀/排空阀是否处于打开位置。
+  fix: 关闭吸入侧冲洗或清空配件
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第5行（7.2-r8，p27）
+    quote: 吸入侧冲洗或清空装置打开
+- id: c6
+  cause: 抽真空容器的闭锁附件未闭合
+  prior: medium
+  confirm: 检查抽真空容器/真空筒的闭锁附件是否未闭合。
+  fix: 关闭配件并根据需要重新抽真空吸入管
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第6行（7.2-r9，p27）
+    quote: 抽真空容器的闭锁附件未闭合
+- id: c7
+  cause: 容器或抽吸高度过高
+  prior: medium
+  confirm: 核对药箱液位和吸液枪/泵吸入口高度，确认容器或抽吸高度是否过高。
+  fix: 使用吸入辅助工具
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第7行（7.2-r10，p27）
+    quote: 容器或抽吸高度过高
+  - type: case
+    case_id: maple-lodge-stp-ferric-dosing-clogging-2016
+    title: Peristaltic Pumps Solve Ferric Sulfate Clogging Problems
+    author: Bill McDowell
+    year: 2016
+    venue: Pumps & Systems（行业媒体/厂商技术文，2016-05-24）
+    note: "跨品牌、无型号、行业媒体/厂商技术文，C 级弱旁证：Maple Lodge 泵吸入口高于 60 m³ 罐底约 2 m，液位低于 2 m 时需提升更浓硫酸铁，出现报警和堵塞；只借“液位低/抽吸高度过高→吸入困难”的机理。未写 DSUA、未写蒸发压力（不挂 r1）或所需抽吸压力（不挂 r6），不套 2 m、60 m³ 等数值，不计型号级覆盖。"
+    quote: The pump suction inlet elevation was about 2 meters above the bottom of the 60-cubic-meter tanks. The pumps worked well when the tank level was above 2 meters — this is known as flooded suction. However, alarms activated and clogging occurred when the tank level fell below 2 meters and the pumps needed to lift the more concentrated ferric.
+  - type: case
+    case_id: south-uist-wtw-hypochlorite-airlock-2021
+    title: South Uist WTW Disinfection Failure（事件编号 11456，事件等级 Significant）
+    author: "Drinking Water Quality Regulator for Scotland（DWQR），Inspector: Moira Malcolm"
+    year: 2021
+    venue: DWQR 官方事件评估报告（PDF）
+    note: "跨品牌、无型号、C 级弱旁证：South Uist 水厂次氯酸钠日药箱上的加药泵安装位置高于药箱底部，液位因需水量和局部爆管下降，可能使空气进入并导致泵气锁；原文用 may have allowed，非确证。只借“泵高于罐底/液位下降→抽吸高度过高”的机理，不挂 r11（未写空消息/干转保护动作），不套 50 L、100 L、3h15min 等数值，不计型号级覆盖。"
+    quote: The dosing pumps on the hypochlorite day tank are mounted higher than the base of the tank, which is usually kept more than 50% full. However due to demand and local bursts the level dropped which may have allowed air into the system and caused the hypo dosing pumps to airlock.
+- id: c8
+  cause: 空消息或干转保护作出反应
+  prior: high
+  confirm: 查看液位开关/泵是否出现空料或干转保护动作；核对液位传感器是否浸入介质。
+  fix: 补充化学介质至容器中，液位传感器必须浸入介质中
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第8行（7.2-r11，p27）
+    quote: 空消息或干转保护作出反应
+- id: c9
+  cause: 球体卡在或粘在吸入阀或压力阀的位置
+  prior: medium
+  confirm: 停泵断电、关阀泄压后拆检吸入阀/压力阀，查看球体是否卡住或粘住。
+  fix: 拆卸、清洁阀门或根据需要更换
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第9行（7.2-r12，p27）
+    quote: 球体卡在或粘在吸入阀或压力阀的位置
+- id: c10
+  cause: 球体在吸入阀或压力阀位置松动
+  prior: medium
+  confirm: 停泵断电、关阀泄压后拆检吸入阀/压力阀，查看球体是否松动或阀件是否损毁。
+  fix: 更换阀门并检查是否损毁
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第10行（7.2-r13，p27）
+    quote: 球体在吸入阀或压力阀位置松动
+- id: c11
+  cause: 隔膜撕裂/隔膜断裂传感器作出反应
+  prior: medium
+  confirm: 停泵断电、关阀泄压后检查隔膜是否撕裂/破裂，或查看隔膜破裂传感器是否动作。
+  fix: 更换隔膜和密封组件
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第11行（7.2-r14，p27）
+    quote: 隔膜撕裂/隔膜断裂传感器作出反应
+  - type: case
+    case_id: anqing-no3-waterworks-pac-2025
+    title: 三水厂及时排除4号PAC加药泵流量异常隐患
+    author: 制水 张伟
+    year: 2025
+    venue: 安庆水务集团有限公司官网（水司官网）
+    note: "跨品牌、无型号、C 级弱旁证：安庆三水厂 4 号 PAC 加药泵流量异常，原文称因 6 号泵泵膜破损渗漏，处置为更换 6 号泵内膜；只借“泵膜破损→更换隔膜”的机理。原文是 6 号泵破损致 4 号泵流量异常（跨泵因果），未写隔膜破裂传感器动作，不挂 r34，不套 300/100 L/h 数值，不计型号级覆盖。"
+    quote: 经进一步勘察，确认该流量异常是因6号泵泵膜破损渗漏所致
+  - type: case
+    case_id: jinyang-wwtp-diaphragm-2026
+    title: 晋阳污水处理厂：高效处置设备险情 筑牢安全生产防线
+    author: 未署名（来源：山西排专委）
+    year: 2026
+    venue: 中国城镇供水排水协会官网“综合新闻”（行业协会官网/会员单位供稿，不是期刊）
+    note: "跨品牌、无型号、C 级弱旁证：晋阳污水处理厂 PAC 4# 加药泵泵体隔膜破损，关停故障泵、切换备用泵并完成更换调试；原文未写品牌/型号、未写渗漏或隔膜破裂传感器动作。只借“隔膜破损→更换”的机理，不挂 r34，不套 30 分钟数值，不计型号级覆盖。"
+    quote: 发现PAC 4#加药泵泵体隔膜破损
+- id: c12
+  cause: 溢流阀/安全阀开启压力过低
+  prior: medium
+  confirm: 检查溢流阀/安全阀设定，确认开启压力是否过低。
+  fix: 正确调节开启压力
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第12行（7.2-r15，p27）
+    quote: 溢流阀/安全阀开启压力过低
+- id: c13
+  cause: 压力侧冲洗或清空接口打开
+  prior: high
+  confirm: 检查压力侧冲洗/排空接口是否处于打开位置。
+  fix: 关闭冲洗或清空接口
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第13行（7.2-r16，p27）
+    quote: 压力侧冲洗或清空接口打开
+- id: c14
+  cause: 压力管中存在空气
+  prior: medium
+  confirm: 观察压力管/计量管是否有空气或气泡，必要时在最高点排气。
+  fix: 在最高点通风计量管
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第14行（7.2-r17，p27）
+    quote: 压力管中存在空气
+  - type: case
+    case_id: xian-jingfa-hypochlorite-gas-lock-2021
+    title: 次氯酸钠使用心得
+    author: 李强（西安经发水务有限公司）
+    year: 2021
+    venue: 《工程管理前沿》2021 年第 2 期（中国期刊网全文）
+    note: "跨品牌、无型号、C 级弱旁证：西安经发水务次氯酸钠投加管道 Y 型过滤器处有较大气泡，计量泵频率高但余氯不稳，手动排气后恢复；只借“加药管道积气→排气恢复”的机理。原文气泡在 Y 型过滤器而非 DSUA 压力管最高点，未写 DSUA 型号/报警，不挂 r4/r7（吸气管气泡）或 r3（介质释气倾向），不套运行 3 年等数值，不计型号级覆盖。"
+    quote: 通过仔细排查，在管道Y型过滤器处发现有较大的气泡，在进行手动排除气后，故障消除，运行恢复正常。
+- id: c15
+  cause: 计量管断裂
+  prior: medium
+  confirm: 停泵断电、关阀泄压后检查计量管及接头是否开裂、断裂或漏液。
+  fix: 正确维修计量管
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第15行（7.2-r18，p27）
+    quote: 计量管断裂
+  - type: case
+    case_id: rathangan-wtp-chlorine-dosing-line-split-2020
+    title: Site Visit Report — Rathangan（Site Visit Ref SV20409，Issue Date 18/08/2020）
+    author: 爱尔兰环境保护署（EPA Ireland）
+    year: 2020
+    venue: EPA 官方饮用水审计报告（PDF）
+    note: "跨品牌、无型号、C 级弱旁证：Rathangan 水厂备用加氯泵运行正常，但腐蚀接头使加药管线开裂、氯液漏入围堰，导致不能正常投氯；只借“加药管线腐蚀开裂→漏液→维修”的机理。原文用 split（开裂）非完全断裂，未写 DSUA 型号；不挂 r34（泵头垫片漏）或 r20（堵塞），不套 2303 m³/d、6558 人等数值，不计型号级覆盖。"
+    quote: The standby chlorine dosing pump operated as it should, however a corroded fitting caused a split on the dosing line which resulted in chlorine spilling into the bund.
+- id: c16
+  cause: 截止阀已闭合（压力侧）
+  prior: high
+  confirm: 检查压力侧截止阀是否处于关闭位置。
+  fix: 打开截止阀
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第16行（7.2-r19，p27）
+    quote: 截止阀已闭合（压力侧）
+- id: c17
+  cause: 配量管道堵塞
+  prior: high
+  confirm: 停泵泄压后检查配量管道/排出侧管路是否堵塞，并检查溢流阀/安全阀开启压力。
+  fix: 清除堵塞，检查溢流阀或安全阀的开启压力
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第17行（7.2-r20，p27）
+    quote: 配量管道堵塞
+- id: c18
+  cause: 注入点背压过大
+  prior: medium
+  confirm: 核对注入点压力/背压，确认是否背压过高。
+  fix: 降低背压或使用更高功率的泵
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第18行（7.2-r21，p27）
+    quote: 注入点背压过大
+- id: c19
+  cause: 注射点堵住
+  prior: high
+  confirm: 检查注射点/投加口是否结晶、沉积或堵塞。
+  fix: 清洁注射点
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第19行（7.2-r22，p27）
+    quote: 注射点堵住
+  - type: case
+    case_id: xian-jingfa-hypochlorite-gas-lock-2021
+    title: 次氯酸钠使用心得
+    author: 李强（西安经发水务有限公司）
+    year: 2021
+    venue: 《工程管理前沿》2021 年第 2 期（中国期刊网全文）
+    note: "跨品牌、无型号、C 级弱旁证：西安经发水务投加口长期结晶堵塞，吨水投加量高但余氯不达标，清理结晶后恢复；只借“投加口结晶堵塞→清理恢复”的机理。原文用“投加口”非 DSUA“注射点”，未写品牌/型号，不挂 r20（配量管道堵塞），不套运行 3 年等数值，不计型号级覆盖。"
+    quote: 在进行仔细检查后最终发现是因长期结晶原因（如下图），导致了加药点道道投加口处因结晶堵塞造成的，在清理结晶物后系统运行恢复正常。
+- id: c20
+  cause: 电压下降或断电
+  prior: high
+  confirm: 用万用表测量进线电压，核对是否明显低于铭牌额定值或断电。
+  fix: 重新恢复供电
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第20行（7.2-r23，p27）
+    quote: 电压下降或断电
+- id: c21
+  cause: 电源电缆未正确连接
+  prior: high
+  confirm: 断电检查电源电缆是否松动、接错或未正确连接，并通过测量确认供电。
+  fix: 通过测量保证供电正确
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第21行（7.2-r24，p27）
+    quote: 电源电缆未正确连接
+- id: c22
+  cause: 控制器功能故障，无控制信号
+  prior: medium
+  confirm: 测量控制器输出，确认是否无控制信号或控制器故障。
+  fix: 通过测量确保正确的控制信号
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第22行（7.2-r25，p27）
+    quote: 控制器功能故障，无控制信号
+- id: c23
+  cause: 控制器电缆松动或未正确连接
+  prior: medium
+  confirm: 检查控制器电缆、接口和信号线是否松动或未正确连接。
+  fix: 检查接口和信号线，以进行接线
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第23行（7.2-r26，p27）
+    quote: 控制器电缆松动或未正确连接
+- id: c24
+  cause: 冲程频率或冲程长度已调节至“0”
+  prior: high
+  confirm: 查看泵的冲程频率和冲程长度设定，确认是否被调到“0”。
+  fix: 调节冲程频率或冲程长度至期望的数值
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第24行（7.2-r27，p27）
+    quote: 冲程频率或冲程长度已调节至“0”
+- id: c25
+  cause: 泵已调节至待机模式或暂停模式
+  prior: high
+  confirm: 查看泵运行状态/控制信号，确认是否处于待机或暂停模式。
+  fix: 检查控制或暂停信号
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第25行（7.2-r28，p27）
+    quote: 泵已调节至待机模式或暂停模式
+- id: c26
+  cause: 泵/计量系统操作错误
+  prior: low
+  confirm: 核对现场操作记录、参数设置和人员培训情况，确认是否存在操作错误。
+  fix: 培训操作人员
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第26行（7.2-r29，p27）
+    quote: 泵/计量系统操作错误
+- id: c27
+  cause: 电子连接故障
+  prior: low
+  confirm: 断电检查接线端子/触点是否腐蚀、松动或固定不良。
+  fix: 检查触点是否腐蚀和位置是否固定。
+  sources:
+  - type: manual
+    doc: dosing-system-prominent
+    section: 7.2 故障排除 故障组2 计量泵不输送或显示功率下降 第27行（7.2-r30，p27）
+    quote: 电子连接故障
+safety:
+- clause: 3.2.4
+  quote: 水泵在运行中，必须执行巡回检查制度，并应符合下列规定：1 应观察各种仪表显示是否正常、稳定；2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 加药泵运行中应巡回检查压力/流量显示、异常噪声或振动、药液泄漏；本条目覆盖手册 7.2 故障组2“计量泵不输送或显示功率下降”（27 条原因），排查时逐项核对并记录。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现电机严重故障、异常声响/振动、压力/流量显示异常或大量漏液时立即停泵。拆计量头、吸入阀/压力阀、隔膜、计量管前必须先停泵、切断电源、关闭进出口阀、隔离药剂并泄压，穿戴 PPE；电气测量/接线由合格电工进行。手册要求设备不得在爆炸危险区域运行、不得输送爆炸性介质；检修前卸压、排空、冲洗，两个冲洗接头正常模式保持关闭。手册未写 LOTO、洗眼器/应急淋浴、二次围堰等现场安全门，按项目要求补充。

@@ -3056,3 +3056,37 @@
 {"id": "t3056", "fault": "powder-prominent-ulfa-profinet-fault", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
 {"id": "t3057", "fault": "powder-prominent-ulfa-profinet-fault", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t3058", "fault": "powder-prominent-ulfa-profinet-fault", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t3059", "fault": "dosing-system-prominent-suction-bubbles", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t3060", "fault": "dosing-system-prominent-suction-bubbles", "answers": {"q1": "a"}, "expect": "conclude:c2"}
+{"id": "t3061", "fault": "dosing-system-prominent-suction-bubbles", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t3062", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "a", "q12": "a"}, "expect": "conclude:c1"}
+{"id": "t3063", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "a"}, "expect": "conclude:c2"}
+{"id": "t3064", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "a"}, "expect": "conclude:c3"}
+{"id": "t3065", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "a", "q12": "b"}, "expect": "conclude:c4"}
+{"id": "t3066", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "a"}, "expect": "conclude:c5"}
+{"id": "t3067", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "a"}, "expect": "conclude:c6"}
+{"id": "t3068", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "a"}, "expect": "conclude:c7"}
+{"id": "t3069", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "a"}, "expect": "conclude:c8"}
+{"id": "t3070", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "a"}, "expect": "conclude:c9"}
+{"id": "t3071", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "b"}, "expect": "conclude:c10"}
+{"id": "t3072", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "a"}, "expect": "conclude:c11"}
+{"id": "t3073", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "b", "q22": "b", "q23": "b", "q24": "b", "q25": "b", "q26": "b", "q27": "a"}, "expect": "conclude:c12"}
+{"id": "t3074", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "a"}, "expect": "conclude:c13"}
+{"id": "t3075", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "b", "q22": "a"}, "expect": "conclude:c14"}
+{"id": "t3076", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "b", "q22": "b", "q23": "b", "q24": "b", "q25": "b", "q26": "a"}, "expect": "conclude:c15"}
+{"id": "t3077", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "a"}, "expect": "conclude:c16"}
+{"id": "t3078", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "b", "q22": "b", "q23": "a"}, "expect": "conclude:c17"}
+{"id": "t3079", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "b", "q22": "b", "q23": "b", "q24": "b", "q25": "a"}, "expect": "conclude:c18"}
+{"id": "t3080", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "b", "q10": "b", "q11": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "c", "q20": "b", "q21": "b", "q22": "b", "q23": "b", "q24": "a"}, "expect": "conclude:c19"}
+{"id": "t3081", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c20"}
+{"id": "t3082", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c21"}
+{"id": "t3083", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c22"}
+{"id": "t3084", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c23"}
+{"id": "t3085", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c24"}
+{"id": "t3086", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c25"}
+{"id": "t3087", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c26"}
+{"id": "t3088", "fault": "dosing-system-prominent-no-delivery", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c27"}
+{"id": "t3089", "fault": "dosing-system-prominent-pressure-gauge-off", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3090", "fault": "dosing-system-prominent-pressure-line-knock", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3091", "fault": "dosing-system-prominent-suction-line-knock", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3092", "fault": "dosing-system-prominent-head-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}

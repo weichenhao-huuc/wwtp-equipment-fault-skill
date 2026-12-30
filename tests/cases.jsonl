@@ -829,3 +829,9 @@
 {"id": "c829", "kind": "diagnose", "text": "ProMinent Ultromat ULFa 报警“1F6 fuse activated”（1F6 熔断器动作）", "expect": "powder-prominent-ulfa-fuse-1f6"}
 {"id": "c830", "kind": "diagnose", "text": "ProMinent Ultromat ULFa 报警“PROFIBUS®”（PROFIBUS 总线故障）", "expect": "powder-prominent-ulfa-profibus-fault"}
 {"id": "c831", "kind": "diagnose", "text": "ProMinent Ultromat ULFa 报警“PROFINET®”（PROFINET 总线故障）", "expect": "powder-prominent-ulfa-profinet-fault"}
+{"id": "c832", "kind": "diagnose", "text": "ProMinent DSUa 加药撬吸气管有气泡，泵显示单独错误界面", "expect": "dosing-system-prominent-suction-bubbles"}
+{"id": "c833", "kind": "diagnose", "text": "DSUa 计量泵不出药，检查发现吸入管堵塞", "expect": "dosing-system-prominent-no-delivery"}
+{"id": "c834", "kind": "diagnose", "text": "DSUa 压力表读数偏离，脉冲阻尼器预应力不匹配", "expect": "dosing-system-prominent-pressure-gauge-off"}
+{"id": "c835", "kind": "diagnose", "text": "DSUa 压力管敲击，压力峰值过高", "expect": "dosing-system-prominent-pressure-line-knock"}
+{"id": "c836", "kind": "diagnose", "text": "DSUa 吸入管敲击，压力峰值过高", "expect": "dosing-system-prominent-suction-line-knock"}
+{"id": "c837", "kind": "diagnose", "text": "DSUa 计量泵顶部垫片漏液，输送单元不密封", "expect": "dosing-system-prominent-head-leak"}

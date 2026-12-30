@@ -141,3 +141,37 @@
 {"id": "up141", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profibus_param"], "expect_outcome": "o_bus_profibus_param", "expect_level": "suspected"}
 {"id": "up142", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profinet_hw"], "expect_outcome": "o_bus_profinet_hw", "expect_level": "suspected"}
 {"id": "up143", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profinet_alloc"], "expect_outcome": "o_bus_profinet_alloc", "expect_level": "suspected"}
+{"id": "up144", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "closed", "no_air", "neither", "backpressure"], "expect_outcome": "o_backpressure", "expect_level": "suspected"}
+{"id": "up145", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "normal", "no_signal"], "expect_outcome": "o_control", "expect_level": "suspected"}
+{"id": "up146", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "normal", "normal", "loose"], "expect_outcome": "o_control_cable", "expect_level": "confirmed"}
+{"id": "up147", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "damaged"], "expect_outcome": "o_diaphragm", "expect_level": "confirmed"}
+{"id": "up148", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "dry"], "expect_outcome": "o_dry_protect", "expect_level": "confirmed"}
+{"id": "up149", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "normal", "normal", "normal", "normal", "normal", "normal", "bad"], "expect_outcome": "o_electronic", "expect_level": "confirmed"}
+{"id": "up150", "type": "integrated-dosing-system", "answers": ["bubbles", "no_leak", "normal", "unknown"], "expect_outcome": "o_field_check", "expect_level": "teardown"}
+{"id": "up151", "type": "integrated-dosing-system", "answers": ["gauge", "mismatch"], "expect_outcome": "o_gauge_damper", "expect_level": "suspected"}
+{"id": "up152", "type": "integrated-dosing-system", "answers": ["leak", "leak"], "expect_outcome": "o_head_leak", "expect_level": "confirmed"}
+{"id": "up153", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "closed", "no_air", "injection"], "expect_outcome": "o_injection_block", "expect_level": "confirmed"}
+{"id": "up154", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "closed", "no_air", "neither", "line_break"], "expect_outcome": "o_line_break", "expect_level": "confirmed"}
+{"id": "up155", "type": "integrated-dosing-system", "answers": ["bubbles", "no_leak", "normal", "gas"], "expect_outcome": "o_medium_gas", "expect_level": "suspected"}
+{"id": "up156", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "closed", "no_air", "metering"], "expect_outcome": "o_metering_block", "expect_level": "confirmed"}
+{"id": "up157", "type": "integrated-dosing-system", "answers": ["unclear"], "expect_outcome": "o_observe", "expect_level": "teardown"}
+{"id": "up158", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "normal", "normal", "normal", "normal", "normal", "error"], "expect_outcome": "o_operation", "expect_level": "suspected"}
+{"id": "up159", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "low"], "expect_outcome": "o_power", "expect_level": "confirmed"}
+{"id": "up160", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "bad"], "expect_outcome": "o_power_cable", "expect_level": "confirmed"}
+{"id": "up161", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "closed", "air"], "expect_outcome": "o_pressure_air", "expect_level": "suspected"}
+{"id": "up162", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "open"], "expect_outcome": "o_pressure_flush", "expect_level": "confirmed"}
+{"id": "up163", "type": "integrated-dosing-system", "answers": ["pressure_knock", "peak"], "expect_outcome": "o_pressure_peak", "expect_level": "suspected"}
+{"id": "up164", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "closed"], "expect_outcome": "o_pressure_valve", "expect_level": "confirmed"}
+{"id": "up165", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "normal", "open", "closed", "no_air", "neither", "relief_low"], "expect_outcome": "o_relief_low", "expect_level": "suspected"}
+{"id": "up166", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "normal", "normal", "normal", "zero"], "expect_outcome": "o_setting", "expect_level": "confirmed"}
+{"id": "up167", "type": "integrated-dosing-system", "answers": ["no_delivery", "dead", "normal", "normal", "normal", "normal", "normal", "standby"], "expect_outcome": "o_standby", "expect_level": "confirmed"}
+{"id": "up168", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "blocked"], "expect_outcome": "o_suction_block", "expect_level": "confirmed"}
+{"id": "up169", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "open"], "expect_outcome": "o_suction_flush", "expect_level": "confirmed"}
+{"id": "up170", "type": "integrated-dosing-system", "answers": ["bubbles", "no_leak", "high_suction"], "expect_outcome": "o_suction_height", "expect_level": "suspected"}
+{"id": "up171", "type": "integrated-dosing-system", "answers": ["bubbles", "leak"], "expect_outcome": "o_suction_leak", "expect_level": "confirmed"}
+{"id": "up172", "type": "integrated-dosing-system", "answers": ["suction_knock", "peak"], "expect_outcome": "o_suction_peak", "expect_level": "suspected"}
+{"id": "up173", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "high"], "expect_outcome": "o_suction_resistance", "expect_level": "suspected"}
+{"id": "up174", "type": "integrated-dosing-system", "answers": ["bubbles", "no_leak", "normal", "no_gas"], "expect_outcome": "o_teardown", "expect_level": "teardown"}
+{"id": "up175", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "open"], "expect_outcome": "o_vacuum_latch", "expect_level": "confirmed"}
+{"id": "up176", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "loose"], "expect_outcome": "o_valve_loose", "expect_level": "confirmed"}
+{"id": "up177", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "stuck"], "expect_outcome": "o_valve_stuck", "expect_level": "confirmed"}
