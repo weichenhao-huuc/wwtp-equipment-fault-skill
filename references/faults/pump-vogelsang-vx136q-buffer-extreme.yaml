@@ -1,0 +1,96 @@
+# 现象：Vogelsang VX136Q 缓冲腔压力/液位剧烈变化
+# 知识源：Vogelsang VX136Q 操作说明书 WBV.PU.002.EN VX136Q V2.0 第 10 章故障表（references/manuals/vogelsang-vx136q.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 VX136Q（规格 70/105/140/210）；材质/轴封/缓冲腔/驱动配置按铭牌，不套 VX100Q/VX186Q 或其他泵型
+id: pump-vogelsang-vx136q-buffer-extreme
+equipment: 凸轮转子泵/污泥转子泵
+applies_to:
+  brand: Vogelsang（福格申）
+  series: VX136Q
+  models:
+  - Vogelsang VX136Q 旋转凸轮转子泵（规格 70/105/140/210；手册 WBV.PU.002.EN VX136Q V2.0；具体材质、凸轮/转子材质、轴封、缓冲腔、驱动和控制配置按铭牌）
+title: Vogelsang VX136Q 缓冲腔压力/液位剧烈变化
+phenomenon:
+- Vogelsang VX136Q 缓冲腔压力剧烈变化
+- VX136Q 缓冲腔液位骤变
+- VX136Q 缓冲腔压力突降
+- 凸轮转子泵 缓冲腔剧烈变化
+- rotary lobe pump extreme pressure and level changes in buffer chamber
+triage:
+- id: q1
+  ask: 检查机械密封/缓冲腔：缓冲腔液位是否持续下降、压力是否下降/无法保持，或机械密封处有明显泄漏？
+  why: 10.2-r19（代码 P）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 核对检修记录并检查机械密封：近期是否更换/维修过机械密封，是否存在安装不到位、损坏、泄漏或仍渗漏？
+  why: 10.2-r20（代码 P）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查缓冲液罐及接头/液位计/阀件：罐体、焊缝、接头或液位计处是否渗漏，液位是否异常下降？
+  why: 10.2-r21（代码 P）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，以上情况均未发现
+    other: 第 10 章该现象所列 P 已逐项排查仍未发现，联系 Vogelsang 或授权服务代表并核对机械密封和缓冲液罐；维护前先泄压。
+causes:
+- id: c1
+  cause: 机械密封损坏。
+  prior: high
+  confirm: 停泵隔离泄压后检查机械密封处及缓冲腔液位/压力变化：是否有持续泄漏、密封面损伤或缓冲液异常消耗。
+  fix: 按手册 Repair/Cartridge mechanical seal change 章节更换机械密封；确认缓冲腔压力/液位及冲洗/循环系统正常后试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 P (r19)
+    quote: Mechanical seal damage
+  cause_key: 10.2-r19
+- id: c2
+  cause: 机械密封维修/安装不当。
+  prior: medium
+  confirm: 查阅近期机械密封检修记录，停泵隔离泄压后检查密封安装位置、紧固、冲洗/缓冲管路连接及是否仍泄漏。
+  fix: 按手册 Cartridge mechanical seal change 章节重新更换/安装机械密封，核对安装位置、紧固和缓冲/冲洗管路后试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 P (r20)
+    quote: Faulty repair of the mechanical seal
+  cause_key: 10.2-r20
+- id: c3
+  cause: 缓冲液罐/储液罐泄漏。
+  prior: medium
+  confirm: 停泵隔离后检查缓冲液罐罐体、焊缝、接头、液位计和阀件是否有渗漏痕迹或缓冲液异常减少。
+  fix: 按手册 Maintenance 章节检查缓冲液罐泄漏点，修复或更换泄漏的罐体/接头/密封件，补充缓冲液并按规定压力/液位投运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 P (r21)
+    quote: Buffer fluid tank leaking
+  cause_key: 10.2-r21
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检核对轴承/齿轮箱温升、轴封发热及异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 多台凸轮转子泵恢复运行时逐台间隔启动，避免同时启动造成电压/电流冲击。

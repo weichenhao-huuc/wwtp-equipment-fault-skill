@@ -1,0 +1,339 @@
+# 现象：Vogelsang VX136Q 噪声与振动
+# 知识源：Vogelsang VX136Q 操作说明书 WBV.PU.002.EN VX136Q V2.0 第 10 章故障表（references/manuals/vogelsang-vx136q.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 VX136Q（规格 70/105/140/210）；材质/轴封/缓冲腔/驱动配置按铭牌，不套 VX100Q/VX186Q 或其他泵型
+id: pump-vogelsang-vx136q-noise-vibration
+equipment: 凸轮转子泵/污泥转子泵
+applies_to:
+  brand: Vogelsang（福格申）
+  series: VX136Q
+  models:
+  - Vogelsang VX136Q 旋转凸轮转子泵（规格 70/105/140/210；手册 WBV.PU.002.EN VX136Q V2.0；具体材质、凸轮/转子材质、轴封、缓冲腔、驱动和控制配置按铭牌）
+title: Vogelsang VX136Q 噪声与振动
+phenomenon:
+- Vogelsang VX136Q 振动大
+- VX136Q 异响
+- VX136Q 噪声大
+- VX136Q 振动异响
+- 凸轮转子泵 振动
+- rotary lobe pump noises and vibrations
+triage:
+- id: q1
+  ask: 检查进出口管路：是否有明显错位、强行对口、管道热胀/支撑不足使泵壳承受附加应力或变形？
+  why: 10.2-r3（代码 C）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 检查泵腔/吸入侧及介质：是否混入石块、金属、纤维团等异物，或泵腔内有异物卡滞？
+  why: 10.2-r7（代码 F）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查联轴器：是否有明显偏斜、间隙不均、弹性件磨损，或振动/异响随对中不良出现？
+  why: 10.2-r10（代码 I）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 运行时观察皮带/皮带轮：是否有打滑、冒烟、异响、转速不足或皮带松弛？
+  why: 10.2-r11（代码 J）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 停机断电隔离后盘车并检查泵腔：凸轮与泵壳/端盖间隙内是否积泥、结垢或夹有硬质固体，使转动发涩？
+  why: 10.2-r16（代码 M）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 核对进出口压力和压差表：运行压差是否超过本机允许的最大压差（VX136Q 规格 70/105 为 10 bar、140 为 8 bar、210 为 5 bar；且短时运行限制另见手册）？
+  why: 10.2-r23（代码 R）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，未发现该情况
+    then: q7
+- id: q7
+  ask: 核对介质黏度/温度：当前介质是否明显变稠、降温或超出订单/铭牌额定黏度？
+  why: 10.2-r24（代码 S）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，未发现该情况
+    then: q8
+- id: q8
+  ask: 检查吸入过滤器/吸入管/阀门：是否被纤维、杂物或污泥堵住，开度不足或流通不畅？
+  why: 10.2-r6（代码 E）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，未发现该情况
+    then: q9
+- id: q9
+  ask: 打开排气点/松开排气堵头观察：吸入管或泵腔内是否有气袋、气泡或介质析气？
+  why: 10.2-r5（代码 D）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，未发现该情况
+    then: q10
+- id: q10
+  ask: 检查吸入管路及接头/阀门/法兰：是否有渗漏、吸气或接头松动？
+  why: 10.2-r4（代码 D）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，未发现该情况
+    then: q11
+- id: q11
+  ask: 核对液位、吸上高度、吸入管径/长度/阻力及介质温度：是否液位低、吸入管太细太长、弯头多或介质温度偏高，导致 NPSHa 不足/汽化？
+  why: 10.2-r8（代码 G）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，未发现该情况
+    then: q12
+- id: q12
+  ask: 由合格电工检查电源和控制柜：主开关、熔断器、接触器、接线端子、电压/缺相或电机电缆是否异常？
+  why: 10.2-r12（代码 K）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c12
+  - key: b
+    text: 否，未发现该情况
+    then: q13
+- id: q13
+  ask: 仅液压驱动配置：检查液压站油位/油温、压力、阀件、接头及联锁：是否有故障或压力不足？
+  why: 10.2-r13（代码 K）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c13
+  - key: b
+    text: 否，未发现该情况
+    then: q14
+- id: q14
+  ask: 检查齿轮箱油位/油质：油位是否过低、过高，或油液乳化、变质、泄漏？
+  why: 10.2-r17（代码 N）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c14
+  - key: b
+    text: 否，以上情况均未发现
+    other: 第 10 章该现象所列 C、D、E、F、G、I、J、K、M、N、R、S 已逐项排查仍未发现，联系 Vogelsang 或授权服务代表并测振、核对管路应力/对中/皮带/间隙与介质；异常振动未消除不得继续运行。
+causes:
+- id: c1
+  cause: 管路使泵壳变形/受附加应力。
+  prior: low
+  confirm: 检查管路与泵接口对中、法兰是否强行拉拽、管道支架/补偿器是否缺失或失效、泵壳是否受压变形。
+  fix: 按手册 Installation in pipes 校正管路方向；必要时加补偿器或可靠固定管道，消除对泵壳的附加应力后再试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 C (r3)
+    quote: Pipe causing pump housing warping
+  cause_key: 10.2-r3
+- id: c2
+  cause: 介质中混入异物。
+  prior: high
+  confirm: 停机断电隔离并泄压后打开检查口/泵盖，查看泵腔、凸轮和吸入侧是否有异物或缠绕物。
+  fix: 按手册清理泵体；在吸入管加装/清理过滤器（strainer），处理介质来源的异物后盘车确认并试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 F (r7)
+    quote: Foreign matter in medium
+  cause_key: 10.2-r7
+- id: c3
+  cause: 联轴器对中不良。
+  prior: medium
+  confirm: 停机断电隔离并装好防护后检查联轴器对中、端面/径向偏差和弹性件状态，必要时按厂家公差测量。
+  fix: 按联轴器厂家规格重新对中并更换磨损弹性件；曾经堵转或异物卡阻后应复校对中。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 I (r10)
+    quote: Coupling not correctly aligned
+  cause_key: 10.2-r10
+- id: c4
+  cause: 皮带传动打滑。
+  prior: high
+  confirm: 停机断电隔离后检查皮带张紧度、磨损和带轮是否沾油/打滑，运行时可观察转速是否跟得上电机。
+  fix: 按厂家规格张紧或更换皮带，清理带轮油污并校正带轮对中；装回防护罩后试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 J (r11)
+    quote: Belt drive slips
+  cause_key: 10.2-r11
+- id: c5
+  cause: 间隙内固体物积聚导致转动发涩/卡滞。
+  prior: high
+  confirm: 停电挂牌、隔离并泄压后手动盘车，打开检修口检查凸轮间隙和泵腔是否积聚污泥、砂粒、结垢或固体物。
+  fix: 按手册清洁泵腔；按 Reducing the starting torque 章节调整间隙并调整驱动（须由厂家/授权服务确认间隙），清理后盘车试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 M (r16)
+    quote: Stiff running caused by accumulation of solid matter in the gaps
+  cause_key: 10.2-r16
+- id: c6
+  cause: 压差过高。
+  prior: high
+  confirm: 读取进出口压力并计算压差，对照铭牌规格和手册第 3 章最大压差（70/105=10 bar、140=8 bar、210=5 bar，仅短时运行；连续运行需咨询厂家）及材质限制（如 FPM 6 bar）。
+  fix: 按手册降低压差：开大出口阀/清理出口管路堵塞、降低转速、调整工艺或更换适配规格；严禁超最大压差运行，必要时联系厂家确认连续运行条件。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 R (r23)
+    quote: Differential pressure too high
+  cause_key: 10.2-r23
+- id: c7
+  cause: 介质黏度高于额定值。
+  prior: medium
+  confirm: 核对介质温度、黏度（或含水率/含固率变化）与订单/铭牌额定值；检查是否因降温、浓缩或混入高黏物料导致黏度升高。
+  fix: 按手册降低转速，并在介质/凸轮材质允许范围内升高介质温度；必要时调整工艺或联系厂家核对泵规格。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 S (r24)
+    quote: Medium viscosity above the nominal value
+  cause_key: 10.2-r24
+- id: c8
+  cause: 吸入管路堵塞。
+  prior: high
+  confirm: 停泵隔离后检查吸入侧过滤器、吸入管、阀门和弯头是否有堵塞、结垢或开度不足。
+  fix: 停机断电隔离后清理吸入管路、过滤器和阀门口的杂物，恢复全流通路并确认灌液后试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 E (r6)
+    quote: Suction pipe clogged
+  cause_key: 10.2-r6
+- id: c9
+  cause: 吸入侧气体积聚/气体析出。
+  prior: medium
+  confirm: 在吸入管最高点和泵腔排气口检查是否有气袋/气泡，介质温度、液位或扰动是否导致析气。
+  fix: 按手册给吸入管和泵腔排气，并补足液体；查明进气/析气来源，必要时调整液位或工艺温度。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 D (r5)
+    quote: Gas formation
+  cause_key: 10.2-r5
+- id: c10
+  cause: 吸入管路泄漏。
+  prior: medium
+  confirm: 检查吸入侧管路、法兰、活接、阀门和软管是否渗漏或吸入空气（可在停泵后做外观与密封检查）。
+  fix: 按手册检查并修复吸入侧管路泄漏点，紧固或更换密封/垫片，确认灌液排气后试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 D (r4)
+    quote: Leakage in the suction pipe
+  cause_key: 10.2-r4
+- id: c11
+  cause: 有效汽蚀余量 NPSHa 过低（输送中介质汽化）。
+  prior: medium
+  confirm: 核对吸入液位、吸上高度、吸入管径与长度、管路弯头/过滤器阻力和介质温度，判断是否发生吸入侧汽化/汽蚀。
+  fix: 按手册增大吸入管径、缩短吸入管、简化管路、降低吸上高度、降低转速或调整介质温度；不得靠超速补偿。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 G (r8)
+    quote: NPSHa too low (medium evaporates during feeding)
+  cause_key: 10.2-r8
+- id: c12
+  cause: 电气接线/供电故障。
+  prior: medium
+  confirm: 断电挂牌后由合格电工检查主开关、熔断器、接触器、端子接线、三相电压/缺相及电机电缆有无松动、烧蚀或断线。
+  fix: 由合格电工修复或更换松动/烧蚀的接线、熔断器和损坏电缆，确认三相电源及保护整定正常后送电试运；不得短接保护。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 K (r12)
+    quote: Faulty electrical connection
+  cause_key: 10.2-r12
+- id: c13
+  cause: 液压系统故障（液压驱动配置）。
+  prior: low
+  confirm: 核实本机是否为液压驱动；检查液压油箱油位/油温、系统压力、阀件动作、管路泄漏和联锁信号。
+  fix: 按手册 Drive/液压系统章节排查并排除液压故障（补油、修复泄漏、修复阀件/联锁）；非液压驱动配置不适用本原因。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 K (r13)
+    quote: Error in the hydraulic system
+  cause_key: 10.2-r13
+- id: c14
+  cause: 齿轮箱油位异常。
+  prior: medium
+  confirm: 停机且齿轮箱静置后按手册 Gearbox 章节检查油位检查口、油质（乳化/变黑/金属屑）及齿轮箱是否漏油。
+  fix: 按手册 Gearbox 章节补油或换油至规定油位（齿轮箱油量 2 L，油品牌号按手册/铭牌），修复漏油点；首次 20 h、之后每 2000 h 换油。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 N (r17)
+    quote: Oil level in the gearbox is not OK
+  cause_key: 10.2-r17
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检核对轴承/齿轮箱温升、轴封发热及异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 多台凸轮转子泵恢复运行时逐台间隔启动，避免同时启动造成电压/电流冲击。

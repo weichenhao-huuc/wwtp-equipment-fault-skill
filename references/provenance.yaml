@@ -485,6 +485,14 @@ manuals:
     verified_at: '2026-12-29'
     source_url: http://www.hgvalve.com/tech/df/1163.html
     note: 厂家官网直链（上海沪工阀门厂（集团）有限公司官网“技术白皮书 / 蝶阀文章”）
+  vogelsang-vx136q:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.hurleyengineering.com/hubfs/Vogelsang%20Literature%202025/Operation%20Manuals/vx136q.pdf
+    note: Vogelsang 原厂英文《Operating Instructions — Rotary Lobe Pump VX136Q》（WBV.PU.002.EN VX136Q V2.0，2018-01-25，74 页，PDF 元数据创建 2018-02-15），由美国经销商 Hurley Engineering 托管，不是 Vogelsang 官网直链，故记第三方副本。Envirep 同版副本（PDF 元数据创建 2021-01-26，内容同为 WBV.PU.002.EN VX136Q V2.0）仅用于交叉核对，不拼版。只收 VX136Q 规格 70/105/140/210；第 10 章故障表 p67–68 已逐页核对（10.1 现象 16 行、10.2 原因行 29 行）。本地副本：`C:\Users\31315\AppData\Local\Temp\rotarylobe_task124\vogelsang_hurley.pdf`。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://envirep.com/wp-content/uploads/2020/12/VX136.pdf
   wilo-rexa-mini3-s:
     source_tier: official_pdf
     verified_at: '2026-12-29'

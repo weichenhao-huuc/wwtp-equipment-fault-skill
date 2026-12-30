@@ -30,3 +30,5 @@
 {"id": "un30", "text": "斯频德 CT-500 冷却塔水温降不下来", "expect": "type:cooling-tower"}
 {"id": "un31", "text": "泵房地面上的端吸离心泵流量不足，电机和泵分开的", "expect": "type:end-suction-pump"}
 {"id": "un32", "text": "A/O池穿墙安装的内回流泵启动后电机保护动作", "expect": "type:internal-recirculation-pump"}
+{"id": "un33", "text": "污泥泵房的凸轮转子泵流量不足，泵腔有异响", "expect": "type:rotary-lobe-pump"}
+{"id": "un34", "text": "VX136Q 旋转凸轮泵启动后马上停机，皮带有点松", "expect": "type:rotary-lobe-pump"}

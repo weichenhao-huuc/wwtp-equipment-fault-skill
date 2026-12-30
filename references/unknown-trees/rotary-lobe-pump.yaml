@@ -1,0 +1,362 @@
+schema_version: 1
+id: rotary-lobe-pump
+name: 凸轮转子泵/污泥转子泵
+category: pump
+catalog_status: active
+safety:
+  - 排故前停泵、断电并挂牌上锁，确认凸轮完全停止；拆泵盖、连接件或机械密封前先隔离介质并把缓冲腔/泵腔压力泄尽，穿戴防护用品。
+  - 凸轮转子泵是正排量泵，严禁在出口阀关闭、管路堵塞或封闭管路中运行；不得超铭牌最大压差运行，介质温度 >60 °C 或干运转时泵壳/管路可能很烫。
+  - 严禁干运转；启动前确认泵腔灌液、吸入管路畅通且无泄漏，皮带/联轴器防护罩装好，齿轮箱油位和缓冲腔液位/压力正常。
+  - 不得带电盘车、清障或拆线；出现断轴、电机严重故障、突发异常声响/振动、轴承或泵体温升过高、电流/电压异常或大量漏水时立即停机。
+  - 介质含固体/纤维或具有腐蚀性、高温时须按铭牌确认凸轮材质与密封配置；不得擅自改变凸轮间隙、转速或缓冲腔压力。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的异常是哪一类？
+    options:
+      no_flow:
+        text: 泵无输送量、流量低、输送不稳定或启动后吸入流中断
+        next: q_suction
+      stop:
+        text: 启动后随即停机、泵卡死或电流/功耗过高
+        next: q_power
+      hot:
+        text: 泵体、齿轮箱或电机过热
+        next: q_hot
+      belt:
+        text: 驱动皮带打滑或有皮带异响
+        next: q_belt
+      leak:
+        text: 泵体、机械密封或缓冲腔泄漏/液位异常
+        next: q_leak
+      buffer:
+        text: 缓冲腔压力或液位波动/剧烈变化
+        next: q_buffer
+      vib:
+        text: 噪声大或振动大
+        next: q_vib
+      unclear:
+        text: 说不清具体现象
+        result: o_observe
+  q_suction:
+    ask: 检查泵腔和吸入侧：泵腔/吸入管是否未灌液排气，吸入过滤器、阀门或管路是否堵塞/漏气？
+    options:
+      not_primed:
+        text: 泵腔或吸入管未灌满、存气，或启动前未排气
+        result: o_priming
+      blocked:
+        text: 吸入过滤器/管路/阀门堵塞，或吸入管漏气、气袋、介质析气
+        result: o_suction_block
+      normal:
+        text: 泵腔已灌液、吸入管路畅通且无泄漏
+        next: q_rotation
+      unknown:
+        text: 看不清或无法检查吸入侧
+        next: q_rotation
+  q_rotation:
+    ask: 核对转向、皮带、压差和介质：转向是否与泵体箭头相反，皮带是否打滑，压差是否超铭牌允许值，介质是否过稠/过冷？
+    options:
+      direction_belt:
+        text: 转向相反或皮带松弛打滑
+        result: o_drive
+      pressure:
+        text: 运行压差超过铭牌/手册允许值，或出口管路堵塞憋压
+        result: o_overpressure
+      medium:
+        text: 介质黏度/温度明显超出订单额定值或所选凸轮材质限值
+        result: o_medium
+      normal:
+        text: 转向、皮带、压差和介质均未见异常
+        next: q_wear
+      unknown:
+        text: 没有压力/温度数据，无法判断
+        next: q_wear
+  q_wear:
+    ask: 停泵断电挂牌并泄压后盘车：是否转动发涩/卡滞、间隙内积泥或夹异物，或凸轮/衬板磨损、间隙过大？
+    options:
+      stiff:
+        text: 转动发涩/卡滞，泵腔或间隙内有积泥、结垢、固体物，凸轮溶胀或夹有异物
+        result: o_jam
+      wear:
+        text: 盘车较松、凸轮/衬板磨损或间隙明显过大
+        result: o_wear
+      free:
+        text: 盘车灵活、泵腔无明显积泥异物、间隙未见异常
+        result: o_lowflow_unknown
+      unknown:
+        text: 无法盘车或拆检
+        result: o_lowflow_unknown
+  q_power:
+    ask: 先查电气/液压驱动：主开关、熔断器、三相电压、接线端子、热保护/过载是否动作或未复位，液压驱动压力/阀件是否异常？
+    options:
+      electrical:
+        text: 缺相/无电压、接线或熔断器异常，或热保护/过载动作、整定不当
+        result: o_electric
+      hydraulic:
+        text: 液压驱动配置且液压油位/压力/阀件/联锁异常
+        result: o_hydraulic
+      normal:
+        text: 供电、保护和液压驱动均未见异常
+        next: q_jam_stop
+      unknown:
+        text: 不懂电或无法测量，先按机械卡滞/工况排查
+        next: q_jam_stop
+  q_jam_stop:
+    ask: 停泵断电挂牌并泄压后盘车并核对工况：是否卡死/积泥/异物、压差过高、介质过稠/过冷/过热、齿轮箱油位异常或凸轮溶胀？
+    options:
+      jam:
+        text: 盘不动、泵腔积泥/异物/凸轮溶胀，或间隙内固体物使转动发涩
+        result: o_jam
+      pressure:
+        text: 压差超过铭牌允许值或出口堵塞憋压
+        result: o_overpressure
+      medium:
+        text: 介质黏度/温度超出额定值，或介质与凸轮材质不相容
+        result: o_medium
+      oil:
+        text: 齿轮箱油位过低/过高、油液乳化变质或漏油
+        result: o_gearbox_oil
+      normal:
+        text: 盘车、压差、介质和齿轮箱油位均未见明确异常
+        result: o_stop_unknown
+      unknown:
+        text: 无法检查或参数不足
+        result: o_stop_unknown
+  q_hot:
+    ask: 先判断过热部位并检查：是否未灌液/干运转、压差过高、介质温度/黏度超限、齿轮箱缺油，或电机电气/变频异常？
+    options:
+      dry:
+        text: 泵腔未灌满/有干运转迹象，或吸入侧断流
+        result: o_priming
+      pressure:
+        text: 压差/出口压力过高
+        result: o_overpressure
+      medium:
+        text: 介质温度或黏度超出额定/凸轮材质允许范围
+        result: o_medium
+      oil:
+        text: 齿轮箱油位低/油质异常，或轴承部位发热明显
+        result: o_gearbox_oil
+      motor:
+        text: 电机过热伴电流/电压/频率异常或散热不良
+        result: o_motor_electric
+      normal:
+        text: 上述检查均未见异常，过热原因不明确
+        result: o_hot_unknown
+      unknown:
+        text: 无法判断过热部位或没有温度记录
+        result: o_hot_unknown
+  q_belt:
+    ask: 停机断电隔离并装好防护后检查皮带：张紧不足、磨损或沾油打滑，还是泵腔卡滞/压差或介质黏度过高使负载增大？
+    options:
+      belt:
+        text: 皮带松弛、磨损、沾油或张紧力明显不足
+        result: o_belt
+      load:
+        text: 皮带张紧正常，但泵腔卡滞/积泥、压差过高或介质过稠导致负载大
+        result: o_jam
+      normal:
+        text: 皮带和负载均未见明显异常
+        result: o_belt_unknown
+      unknown:
+        text: 无法检查皮带或盘车
+        result: o_belt_unknown
+  q_leak:
+    ask: 确定泄漏位置和配置：泵壳/管路接口漏，机械密封或缓冲液罐漏，还是干式缓冲腔液罐超过半满？
+    options:
+      pump_pipe:
+        text: 泵壳结合面、管接头或泵体因管路强行对口/压差/高温而渗漏
+        result: o_pump_leak
+      mech_seal:
+        text: 机械密封处泄漏、缓冲腔压力/液位持续下降，或近期修过机械密封
+        result: o_mech_seal
+      dry_buffer:
+        text: 干式缓冲腔配置且缓冲腔液罐超过半满
+        result: o_dry_buffer
+      unknown:
+        text: 看不清泄漏点或不确定密封配置
+        result: o_leak_unknown
+  q_buffer:
+    ask: 观察缓冲腔压力和液位：是随开停/转速/温度缓慢波动，还是持续下降/剧烈变化；缓冲液罐或接头是否漏，机械密封是否损坏？
+    options:
+      fluctuation:
+        text: 仅随运行工况波动，缓冲液罐无泄漏、机械密封无损坏迹象
+        result: o_buffer_normal
+      tank_leak:
+        text: 缓冲液罐、焊缝、液位计或接头渗漏，液位异常下降
+        result: o_buffer_leak
+      seal:
+        text: 缓冲腔压力/液位剧烈变化或持续下降，怀疑机械密封损坏/安装不当
+        result: o_mech_seal
+      unknown:
+        text: 无法判断或没有缓冲腔压力/液位记录
+        result: o_leak_unknown
+  q_vib:
+    ask: 查找振源：管路是否强行对口/底座松动、联轴器对中不良、皮带打滑、泵腔积泥/异物、齿轮箱缺油/轴承磨损，或吸入不足/介质异常？
+    options:
+      alignment:
+        text: 管路强行对口/泵壳受应力、底座或地脚松动、联轴器对中不良
+        result: o_alignment
+      pump_mech:
+        text: 泵腔积泥/异物/间隙积固体、凸轮磨损或齿轮箱油位异常/轴承磨损
+        result: o_jam
+      suction:
+        text: 吸入不足、管路漏气/堵塞、介质黏度或温度异常
+        result: o_suction_block
+      normal:
+        text: 管路、底座、对中、泵腔和介质均未见明显异常
+        result: o_vib_unknown
+      unknown:
+        text: 无法检查或判断振源
+        result: o_vib_unknown
+outcomes:
+  o_observe:
+    level: suspected
+    title: 现象不清楚，先补充现场观察
+    finding: 未能区分无输送量、启动即停、过热、皮带打滑、泄漏、缓冲腔异常或振动。
+    action: 记录进出口压力/压差、流量、电流、介质温度与黏度、泵腔是否灌液、皮带状态和缓冲腔压力/液位；确认是凸轮转子泵（有凸轮/转子、正排量、干式安装）而非单螺杆泵或离心泵。
+    needs: 铭牌、进出口压力/流量、介质参数和现场照片。
+  o_priming:
+    level: confirmed
+    title: 泵未灌液/未排气或干运转
+    finding: 泵腔或吸入管未灌满液体、存有空气，或曾干运转。
+    action: 按手册给泵腔和吸入管灌液并排尽空气，确认放空阀关闭；检查干转保护，排除吸入漏气后点动试运，严禁干转。
+    needs: 灌液/排气和吸入侧检查记录。
+  o_suction_block:
+    level: confirmed
+    title: 吸入管路堵塞、漏气、NPSHa 不足或介质异常
+    finding: 吸入过滤器/管路/阀门堵塞，吸入管漏气或积气，液位低/吸上高度大/管阻大导致汽蚀，或介质黏度/温度超出额定值。
+    action: 停泵隔离后清理吸入过滤器、管路和阀门；修复吸入管泄漏并排气补液；按手册降低吸上高度、增大/缩短吸入管、降低转速或调整介质温度/黏度，不得靠超速补偿。
+    needs: 吸入侧检查、液位/压力、介质温度和黏度记录。
+  o_drive:
+    level: confirmed
+    title: 转向相反或皮带传动打滑
+    finding: 驱动旋向与泵体流向不一致，或皮带松弛/磨损/沾油打滑。
+    action: 由合格电工调整电驱相序或按手册更改转向；停机断电隔离后按厂家规格张紧或更换皮带、清理油污并校正带轮对中，装回防护罩后试运。
+    needs: 转向核对和皮带张紧/更换记录。
+  o_overpressure:
+    level: confirmed
+    title: 压差过高或出口憋压
+    finding: 运行压差超过铭牌/手册允许最大压差，或出口管路/阀门堵塞造成憋压。
+    action: 立即降低压差：开大出口阀、清理出口管路堵塞、降低转速或调整工艺；核对铭牌规格和压差表，严禁超最大压差运行，连续运行条件联系厂家确认。
+    needs: 进出口压力和压差记录、出口管路检查。
+  o_medium:
+    level: confirmed
+    title: 介质黏度/温度超限或与凸轮材质不相容
+    finding: 介质黏度或温度高于/低于订单额定值，或介质导致凸轮弹性体溶胀、材质超温。
+    action: 按手册降低/提高转速、在凸轮材质允许范围内调整介质温度，或调整工艺/更换适配凸轮；升温/降温须核对材质温度上限，必要时咨询厂家，不得擅自越限运行。
+    needs: 介质温度、黏度、材质相容性核对记录。
+  o_jam:
+    level: confirmed
+    title: 泵腔卡滞、积泥异物或凸轮溶胀/间隙积固体
+    finding: 断电隔离后盘车发涩/卡死，泵腔或凸轮间隙有积泥、结垢、固体异物，或凸轮溶胀、皮带负载过大。
+    action: 断电挂牌、隔离并泄压后清理泵腔和间隙、清除异物；凸轮溶胀须核对介质相容性并更换适配凸轮；间隙调整和驱动调整由厂家/授权服务确认，清理后盘车试运。
+    needs: 清理/盘车记录、凸轮和间隙检查。
+  o_wear:
+    level: confirmed
+    title: 凸轮/衬板磨损或间隙过大
+    finding: 凸轮、端盖或衬板磨损，泵腔间隙明显超过厂家要求。
+    action: 停泵断电隔离并泄压后由厂家/授权服务核对间隙并更换磨损件，按手册程序调整间隙后盘车试运；不得用其他型号间隙值套用。
+    needs: 磨损检查和间隙测量记录。
+  o_lowflow_unknown:
+    level: teardown
+    title: 流量不足原因未确认，需拆检和工况核对
+    finding: 吸入侧、转向、压差、介质和盘车外观未见明显异常，但流量/输送能力仍低。
+    action: 记录进出口压力、流量、转速和介质参数，停泵断电隔离并泄压后拆检凸轮、端盖和间隙，联系厂家核对泵规格与工况点；不得用其他系列曲线套算。
+    needs: 工况参数、间隙测量和厂家核对结果。
+  o_electric:
+    level: confirmed
+    title: 电气供电/接线或电机保护异常
+    finding: 缺相、无电压、熔断器/接线端子异常，或热保护/过载动作、整定不当。
+    action: 由合格电工断电挂牌后检查主开关、熔断器、接触器、端子接线、三相电压和电机电缆，修复或更换损坏件并按铭牌整定保护；不得短接保护。
+    needs: 电压/电流、绝缘和回路检查记录。
+  o_hydraulic:
+    level: confirmed
+    title: 液压驱动系统故障
+    finding: 液压驱动配置中液压油位/压力/阀件/联锁异常。
+    action: 停泵隔离后由液压专业人员检查油箱油位/油温、系统压力、阀件、管路泄漏和联锁，按手册 Drive 章节排除故障后试运。
+    needs: 液压系统压力和阀件检查记录。
+  o_stop_unknown:
+    level: teardown
+    title: 启动后停机/高功耗原因未确认
+    finding: 供电、保护、盘车、压差、介质和齿轮箱油位均未见明确异常，但启动后仍停机或电流高。
+    action: 停机断电挂牌并泄压后检查轴承、凸轮间隙和电机绝缘，复测三相电流/电压并联系厂家；不得反复强制复位或短接保护。
+    needs: 电流/电压、绝缘、拆检和厂家核对记录。
+  o_gearbox_oil:
+    level: confirmed
+    title: 齿轮箱油位/油质异常或润滑不良
+    finding: 齿轮箱油位过低/过高、油液乳化变质、漏油，或轴承部位发热/磨损。
+    action: 停机且齿轮箱静置后按手册 Gearbox 章节检查油位和油质，补油或换油至规定油位（油品牌号/油量按手册和铭牌），修复漏油点，必要时由厂家检查轴承。
+    needs: 油位/油质检查和换油记录。
+  o_motor_electric:
+    level: confirmed
+    title: 电机过热伴电气或变频异常
+    finding: 电机过热，伴三相电压/电流异常、接线故障、变频频率/转速过低或冷却不足。
+    action: 由合格电工检查供电、接线、保护和变频器设置；核对电机铭牌与变频频率，低速运行时按手册评估外部冷却，修复后试运，不得短接保护。
+    needs: 电压/电流、变频参数和电机温度记录。
+  o_hot_unknown:
+    level: teardown
+    title: 过热原因未确认，需温度与拆检测量
+    finding: 灌液、压差、介质、齿轮箱油位和电机电气均未见明确异常，但泵体/电机仍过热。
+    action: 记录各测点温度、压力、流量和电流，停机断电隔离并泄压后检查轴承、凸轮间隙和机械密封摩擦；超过 60 °C 表面防烫，未查明前不得连续运行。
+    needs: 温度、电流和拆检记录。
+  o_belt:
+    level: confirmed
+    title: 驱动皮带松弛、磨损或沾油打滑
+    finding: 皮带张紧力不足、磨损或带轮沾油，运行时打滑。
+    action: 停机断电隔离并装好防护后，按皮带厂家规格张紧或更换皮带，清理油污并校正带轮对中，装回防护罩后试运。
+    needs: 皮带张紧/更换记录。
+  o_belt_unknown:
+    level: teardown
+    title: 皮带打滑原因未确认
+    finding: 皮带张紧和负载外观未见明显异常，但皮带仍打滑或异响。
+    action: 停机断电隔离后测量皮带张紧度、检查带轮磨损/对中，并按泵腔卡滞和压差方向复查；不得在运行中拆防护罩检查。
+    needs: 皮带张紧测量和泵腔检查记录。
+  o_pump_leak:
+    level: confirmed
+    title: 泵体或管路接口因应力/压差/高温泄漏
+    finding: 泵壳结合面、管接头或泵体渗漏，伴管路强行对口/泵壳受应力、压差过高或介质温度超限。
+    action: 停泵断电隔离并泄压后修复泄漏点（更换密封/垫片或紧固），校正管路对中并加补偿器/支撑消除应力，核对压差和介质温度后试运。
+    needs: 泄漏点、管路应力和压差/温度记录。
+  o_mech_seal:
+    level: confirmed
+    title: 机械密封损坏、维修不当或缓冲液罐泄漏
+    finding: 机械密封处泄漏、缓冲腔压力/液位持续下降或剧烈变化，或近期维修/安装过机械密封，亦或缓冲液罐泄漏。
+    action: 停泵断电隔离并泄压后检查机械密封和缓冲液罐；按手册更换机械密封或修复缓冲液罐/接头泄漏，核对缓冲腔设计压力/液位（单/双端面配置压力不同）后试运；不得带压拆密封。
+    needs: 机械密封型号、缓冲腔压力和检修记录。
+  o_dry_buffer:
+    level: confirmed
+    title: 干式缓冲腔轴封泄漏（缓冲腔液罐超过半满）
+    finding: 干式缓冲腔配置下，缓冲腔液罐液位超过半满，怀疑轴封泄漏。
+    action: 停泵断电隔离并泄压后按手册 Dry buffer chamber 章节检查并处理轴封泄漏，排空/清理缓冲腔并确认密封恢复；非干式缓冲腔配置不适用。
+    needs: 轴封检查和缓冲腔清理记录。
+  o_leak_unknown:
+    level: suspected
+    title: 泄漏或缓冲腔异常原因未确认
+    finding: 泄漏点不明确，或不确定缓冲腔/机械密封配置及压力/液位记录不足。
+    action: 停泵断电隔离后清洁并观察泄漏点，核对铭牌确认单/双端面机械密封或干式缓冲腔配置，记录缓冲腔压力/液位；不得带压拆检。
+    needs: 泄漏点照片、铭牌和缓冲腔压力/液位记录。
+  o_buffer_normal:
+    level: suspected
+    title: 缓冲腔随运行工况的正常波动
+    finding: 缓冲腔压力/液位仅随开停、转速、压差或温度缓慢波动，缓冲液罐无泄漏、机械密封无损坏迹象。
+    action: 按手册 Buffer chamber 章节核对缓冲腔设计压力和液位设定，记录波动范围；若无泄漏且密封正常，可按维护要求补液或调压，持续异常再联系厂家。
+    needs: 缓冲腔压力/液位趋势记录。
+  o_buffer_leak:
+    level: confirmed
+    title: 缓冲液罐、液位计或接头泄漏
+    finding: 缓冲液罐、焊缝、液位计或接头渗漏，缓冲液位异常下降。
+    action: 停泵断电隔离并泄压后检查并修复/更换泄漏的罐体、接头或密封件，补充缓冲液并按手册规定压力/液位投运。
+    needs: 泄漏点检查和缓冲液补充记录。
+  o_alignment:
+    level: confirmed
+    title: 管路附加应力、底座松动或联轴器对中不良
+    finding: 管路强行对口使泵壳受应力、底座/地脚松动，或联轴器对中不良。
+    action: 停泵断电隔离后校正管路对中并加补偿器/可靠支撑，紧固底座地脚，按厂家公差重新对中联轴器并更换磨损弹性件，装好防护罩后试运。
+    needs: 管路应力、地脚紧固和联轴器对中记录。
+  o_vib_unknown:
+    level: teardown
+    title: 振动/噪声原因未确认，需测振和拆检
+    finding: 管路、底座、对中、泵腔、介质和齿轮箱油位外观未见明显异常，但振动/噪声仍大。
+    action: 停机断电隔离并泄压后检查轴承、凸轮和轴，测振并核对管路/底座刚性；异常振动未消除不得继续运行。
+    needs: 振动测量、轴承和拆检记录。

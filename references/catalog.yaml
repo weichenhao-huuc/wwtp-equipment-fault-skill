@@ -626,6 +626,40 @@ categories:
               - pump-flygt-4600-wont-start
               - pump-flygt-4600-rapid-cycle
               - pump-flygt-4600-motor-trip
+      - id: rotary-lobe-pump
+        name: 凸轮转子泵/污泥转子泵
+        status: active
+        aka: [凸轮转子泵, 污泥转子泵, 转子泵, 旋转凸轮泵, 旋转凸轮转子泵, 凸轮泵, rotary lobe pump]
+        typical_locations: [污泥泵房, 脱水机房, 污泥输送系统, 污泥回流泵房, 均质池, 污泥料仓]
+        traits: [干式安装、电机与泵分体, 泵腔内有一对旋转凸轮/转子, 正排量自吸泵、可输送含固污泥, 常见皮带或联轴器传动、有齿轮箱]
+        excludes: [单螺杆泵（橡胶定子+螺杆，不是双凸轮转子）, 离心泵（叶轮式，非正排量）, 潜污泵（潜没式）, 齿轮泵, 隔膜计量泵]
+        note: 当前收录 1 个 active 系列：Vogelsang VX136Q（vogelsang-vx136q，手册 WBV.PU.002.EN VX136Q V2.0，74 页英文原厂操作说明书，第三方经销商托管）。只收 VX136Q 规格 70/105/140/210，具体凸轮材质、轴封、缓冲腔、驱动和控制配置按铭牌；不含 VX100Q、VX186Q 等其他 VX 系列及 Börger、NETZSCH、MONO、上海东方等其他品牌凸轮转子泵。第 10.2 节 Help 表共 29 条原因行（A–W，含 D/K/M/P/T 多子原因行），第 10.1 节 16 个现象按代码展开，共建 16 条条目 / 104 条原因记录；同一条原因行跨多个现象时分别进入对应条目，cause_key 用 10.2-r1–10.2-r29。尚未检索到同型号同系列 L2 公开故障案例，不以跨品牌/跨型号案例冒充型号级覆盖。
+        lines:
+          - id: vogelsang-vx136q
+            brand: Vogelsang（福格申）
+            series: VX136Q
+            models: ["Vogelsang VX136Q 旋转凸轮转子泵（规格 70/105/140/210；手册 WBV.PU.002.EN VX136Q V2.0；具体材质、凸轮/转子材质、轴封、缓冲腔、驱动和控制配置按铭牌）"]
+            status: active
+            manual: vogelsang-vx136q
+            aliases: [Vogelsang VX136Q, 福格申 VX136Q, 福格申VX136Q, VX136Q, Vogelsang VX 136Q, 福格申凸轮转子泵, Vogelsang 凸轮转子泵, rotary lobe pump VX136Q]
+            note: 主源为 Vogelsang 原厂英文《Operating Instructions — Rotary Lobe Pump VX136Q》（WBV.PU.002.EN VX136Q V2.0，2018-01-25，74 页；https://www.hurleyengineering.com/hubfs/Vogelsang%20Literature%202025/Operation%20Manuals/vx136q.pdf，美国经销商 Hurley Engineering 托管原厂完整 PDF；references/manuals/vogelsang-vx136q.md）。同版 Envirep 副本（2021 下载）仅作交叉核对。只收 VX136Q 规格 70/105/140/210，具体凸轮材质、轴封、缓冲腔、驱动和控制配置按铭牌；不含 VX100Q/VX186Q 或其他品牌凸轮转子泵。第 10 章故障表 10.1（16 个现象→A–W 原因代码）+10.2（29 条原因行）在 p67–68，共建 16 条条目 / 104 条原因记录；同一条原因行跨多个现象时分别进入对应条目，不跨型号套用。安全门引 CJJ 60-2011 3.2.2/3.2.4/3.2.5，并保留手册安全警示（断电挂牌、泄压、严禁干转/封闭管路运行/超最大压差）。手册未给振动、轴承温度、绝缘或变频器数值阈值，不编造。暂无同型号同系列 L2 公开故障案例。
+            entries:
+              - pump-vogelsang-vx136q-no-delivery
+              - pump-vogelsang-vx136q-stops-after-start
+              - pump-vogelsang-vx136q-intake-break
+              - pump-vogelsang-vx136q-irregular-delivery
+              - pump-vogelsang-vx136q-low-capacity
+              - pump-vogelsang-vx136q-blocked
+              - pump-vogelsang-vx136q-high-power
+              - pump-vogelsang-vx136q-belt-slip
+              - pump-vogelsang-vx136q-pump-leak
+              - pump-vogelsang-vx136q-buffer-fluctuation
+              - pump-vogelsang-vx136q-mech-seal-leak
+              - pump-vogelsang-vx136q-buffer-extreme
+              - pump-vogelsang-vx136q-dry-buffer-overfill
+              - pump-vogelsang-vx136q-pump-hot
+              - pump-vogelsang-vx136q-motor-hot
+              - pump-vogelsang-vx136q-noise-vibration
 
   - id: screening
     name: 格栅/拦污设备

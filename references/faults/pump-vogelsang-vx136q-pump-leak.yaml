@@ -1,0 +1,96 @@
+# 现象：Vogelsang VX136Q 泵体泄漏
+# 知识源：Vogelsang VX136Q 操作说明书 WBV.PU.002.EN VX136Q V2.0 第 10 章故障表（references/manuals/vogelsang-vx136q.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 VX136Q（规格 70/105/140/210）；材质/轴封/缓冲腔/驱动配置按铭牌，不套 VX100Q/VX186Q 或其他泵型
+id: pump-vogelsang-vx136q-pump-leak
+equipment: 凸轮转子泵/污泥转子泵
+applies_to:
+  brand: Vogelsang（福格申）
+  series: VX136Q
+  models:
+  - Vogelsang VX136Q 旋转凸轮转子泵（规格 70/105/140/210；手册 WBV.PU.002.EN VX136Q V2.0；具体材质、凸轮/转子材质、轴封、缓冲腔、驱动和控制配置按铭牌）
+title: Vogelsang VX136Q 泵体泄漏
+phenomenon:
+- Vogelsang VX136Q 泵体漏液
+- VX136Q 泵壳渗漏
+- VX136Q 泵体泄漏
+- 凸轮转子泵 泵体漏
+- rotary lobe pump leakage on the pump
+triage:
+- id: q1
+  ask: 检查进出口管路：是否有明显错位、强行对口、管道热胀/支撑不足使泵壳承受附加应力或变形？
+  why: 10.2-r3（代码 C）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 核对进出口压力和压差表：运行压差是否超过本机允许的最大压差（VX136Q 规格 70/105 为 10 bar、140 为 8 bar、210 为 5 bar；且短时运行限制另见手册）？
+  why: 10.2-r23（代码 R）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 测量介质温度并核对凸轮材质/订单限值：当前介质温度是否超过额定值或所选凸轮材质温度上限（如 NBR 80 °C、PU 50 °C 等，按材质核对）？
+  why: 10.2-r27（代码 U）列此可能原因，处置见手册第 10.2 节。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，以上情况均未发现
+    other: 第 10 章该现象所列 C、R、U 已逐项排查仍未发现，联系 Vogelsang 或授权服务代表并核对泵壳/管路应力、压差与介质温度记录；带压介质先泄压再拆检。
+causes:
+- id: c1
+  cause: 管路使泵壳变形/受附加应力。
+  prior: low
+  confirm: 检查管路与泵接口对中、法兰是否强行拉拽、管道支架/补偿器是否缺失或失效、泵壳是否受压变形。
+  fix: 按手册 Installation in pipes 校正管路方向；必要时加补偿器或可靠固定管道，消除对泵壳的附加应力后再试运。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 C (r3)
+    quote: Pipe causing pump housing warping
+  cause_key: 10.2-r3
+- id: c2
+  cause: 压差过高。
+  prior: high
+  confirm: 读取进出口压力并计算压差，对照铭牌规格和手册第 3 章最大压差（70/105=10 bar、140=8 bar、210=5 bar，仅短时运行；连续运行需咨询厂家）及材质限制（如 FPM 6 bar）。
+  fix: 按手册降低压差：开大出口阀/清理出口管路堵塞、降低转速、调整工艺或更换适配规格；严禁超最大压差运行，必要时联系厂家确认连续运行条件。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 R (r23)
+    quote: Differential pressure too high
+  cause_key: 10.2-r23
+- id: c3
+  cause: 介质温度高于额定值。
+  prior: medium
+  confirm: 用温度计/在线仪表测量介质温度，对照订单额定值和手册第 3.1 节凸轮材质温度上限（NBR 80 °C、PU/Werobust 50 °C、1.4571/C45 150 °C 等；带星号组合需咨询厂家）。
+  fix: 按手册降低介质温度至额定/材质允许范围内（工艺冷却或稀释调节）；检查是否因干转、摩擦或轴承/齿轮箱发热导致，必要时停机检查。
+  sources:
+  - type: manual
+    doc: vogelsang-vx136q
+    section: 10.2 U (r27)
+    quote: Medium temperature above the nominal value
+  cause_key: 10.2-r27
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检核对轴承/齿轮箱温升、轴封发热及异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 多台凸轮转子泵恢复运行时逐台间隔启动，避免同时启动造成电压/电流冲击。
