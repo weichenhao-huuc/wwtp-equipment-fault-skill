@@ -400,3 +400,7 @@
 {"id": "i406", "text": "DSUa 压力管强烈振动敲击", "expect": "line:dosing-system-prominent"}
 {"id": "i407", "text": "DSUa 吸入管强烈振动敲击", "expect": "line:dosing-system-prominent"}
 {"id": "i408", "text": "DSUa 计量泵顶部垫片漏液", "expect": "line:dosing-system-prominent"}
+{"id": "i409", "text": "宜兴华电 50000m³/d 纤维转盘过滤装置减速机不运转", "expect": "line:fiber-disc-filter-huadian"}
+{"id": "i410", "text": "纤维转盘滤池链条运转有异常声", "expect": "line:fiber-disc-filter-huadian"}
+{"id": "i411", "text": "纤维转盘滤池出水不清，滤盘破损", "expect": "line:fiber-disc-filter-huadian"}
+{"id": "i412", "text": "纤维转盘滤池反吸无负压", "expect": "line:fiber-disc-filter-huadian"}

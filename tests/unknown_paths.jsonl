@@ -175,3 +175,5 @@
 {"id": "up175", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "open"], "expect_outcome": "o_vacuum_latch", "expect_level": "confirmed"}
 {"id": "up176", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "loose"], "expect_outcome": "o_valve_loose", "expect_level": "confirmed"}
 {"id": "up177", "type": "integrated-dosing-system", "answers": ["no_delivery", "alive", "clean", "closed", "closed", "normal", "normal", "intact", "stuck"], "expect_outcome": "o_valve_stuck", "expect_level": "confirmed"}
+{"id": "up178", "type": "fiber-disc-filter", "answers": ["turbid", "cloth"], "expect_outcome": "o_cloth_damage", "expect_level": "confirmed"}
+{"id": "up179", "type": "fiber-disc-filter", "answers": ["drive", "chain"], "expect_outcome": "o_chain", "expect_level": "confirmed"}

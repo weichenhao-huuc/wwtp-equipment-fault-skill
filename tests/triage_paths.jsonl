@@ -3090,3 +3090,15 @@
 {"id": "t3090", "fault": "dosing-system-prominent-pressure-line-knock", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3091", "fault": "dosing-system-prominent-suction-line-knock", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3092", "fault": "dosing-system-prominent-head-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3093", "fault": "fiber-disc-filter-huadian-reducer-no-run", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3094", "fault": "fiber-disc-filter-huadian-chain-abnormal-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3095", "fault": "fiber-disc-filter-huadian-pump-no-water-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3096", "fault": "fiber-disc-filter-huadian-low-output", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3097", "fault": "fiber-disc-filter-huadian-backwash-no-stop", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3098", "fault": "fiber-disc-filter-huadian-backwash-no-vacuum", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3099", "fault": "fiber-disc-filter-huadian-turbid-effluent", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3100", "fault": "fiber-disc-filter-huadian-float-switch-no-signal", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3101", "fault": "fiber-disc-filter-huadian-overflow-always", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3102", "fault": "fiber-disc-filter-huadian-disc-not-submerged", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3103", "fault": "fiber-disc-filter-huadian-electric-valve-no-action", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3104", "fault": "fiber-disc-filter-huadian-gauge-no-indication", "answers": {"q1": "a"}, "expect": "conclude:c1"}

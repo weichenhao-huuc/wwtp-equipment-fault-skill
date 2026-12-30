@@ -44,3 +44,5 @@
 {"id": "un44", "text": "PAM 干粉投加装置湿锥堵塞，润湿锥结块", "expect": "type:dry-powder-dosing"}
 {"id": "un45", "text": "DSUa 加药撬计量泵不输送，吸气管有气泡", "expect": "type:integrated-dosing-system"}
 {"id": "un46", "text": "一体化加药装置压力管强烈振动敲击", "expect": "type:integrated-dosing-system"}
+{"id": "un47", "text": "纤维转盘滤池出水不清，滤布破损", "expect": "type:fiber-disc-filter"}
+{"id": "un48", "text": "纤维转盘过滤装置减速机不运转，链条异响", "expect": "type:fiber-disc-filter"}

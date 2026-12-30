@@ -1284,6 +1284,52 @@ categories:
               - screw-press-techase-tech-excess-sludge-extrusion
               - screw-press-techase-tech-no-floc
 
+  - id: filtration-membrane
+    name: 过滤膜与深度处理设备
+    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备]
+    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段]
+    traits: [池内有一排圆盘状纤维滤布滤盘, 中心筒/集水管集水, 配反抽吸泵/电动阀和 PLC 控制柜, 用于二级出水深度过滤降 SS]
+    types:
+      - id: fiber-disc-filter
+        name: 纤维转盘滤池（纤维转盘过滤装置/微滤布过滤机）
+        status: active
+        aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维转盘过滤装置, 纤维滤池, 转盘滤池, 盘式纤维微过滤器, 微滤布过滤机, 纤维布滤盘]
+        typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段]
+        traits:
+          - 池内有一排圆盘状滤盘，滤盘表面覆纤维滤布，过滤时滤盘静态浸没在水中
+          - 中心筒/中空管既集水又带动滤盘旋转，配减速机、链轮链条
+          - 配反抽吸自吸泵、电动球阀/排泥阀、浮球或液位开关和 PLC 控制柜，反洗时负压吸污
+        excludes:
+          - 转鼓格栅/转鼓微滤（转鼓旋转截留栅渣，属 screening）
+          - 砂滤池/滤头滤板（颗粒滤料过滤，属 filters/快滤池）
+          - MBR 膜组件/膜架、超滤/反渗透膜系统
+          - 自清洗过滤器（圆筒滤网刮刀/反冲洗）
+          - 叠螺/带式/离心脱水机和板框压滤机（污泥脱水）
+        note: 当前仅收录宜兴市华电环保设备有限公司 50000m³/d 纤维转盘过滤装置一条 active 系列（fiber-disc-filter-huadian）；浦华 NTA-8、神美/宏庆、江苏兆盛、南京兰江、WCSEE 8FDGO 及其他厂家/其他结构未收录，不套用；本类型是纤维滤布转盘微滤，不并入转鼓格栅、砂滤池、MBR、超滤/反渗透、自清洗过滤器或脱水机。
+        lines:
+          - id: fiber-disc-filter-huadian
+            brand: 宜兴市华电环保设备有限公司（宜兴华电）
+            series: 50000m³/d 纤维转盘过滤装置（2015-09-01 安装、操作和维护手册）
+            models: ["50000m³/d 纤维转盘过滤装置（手册技术参数 14 盘/池、单盘 D=2500mm、6 扇面/盘、滤布≤10μm；手册未标系列型号代码；具体型号/盘数/配置按铭牌与合同；不含浦华 NTA-8、神美/宏庆、江苏兆盛、南京兰江、WCSEE 8FDGO 及其他厂家）"]
+            status: active
+            manual: fiber-disc-filter-huadian
+            aliases: [宜兴华电, 宜兴市华电环保设备有限公司, 华电纤维转盘, 华电纤维转盘滤池, 华电纤维转盘过滤装置, 50000m3/d 纤维转盘过滤装置, 50000m³/d 纤维转盘过滤装置, 纤维转盘滤池, 纤维转盘过滤器, 纤维转盘过滤装置, 纤维滤池, 转盘滤池, 盘式纤维微过滤器, 微滤布过滤机, fiber-disc-filter-huadian]
+            note: >-
+              主源为宜兴市华电环保设备有限公司《50000m³/d 纤维转盘过滤装置 安装、操作和维护手册》（文档号/发放号 2015-09-01，更新日期 2015年9月，中文）；主源由第三方文档站金锄头托管全文预览（第三方 OCR，quote 照录“阐明/旳/与否/不断止/无批示/局限性”等原字），原创力/造价通著录 12/14 页并存；官网 www.yxhb.cn 当前不可访问，原始 PDF 未取得。主审裁定按“具名厂家完整安装、操作和维护手册（含完整 12 行故障表）”口径有条件接受为 active 主源，来源性质如实登记 third_party_copy；若要求原厂 PDF/无 OCR 错字，备选 WCSEE 8FDGO 官方英文 PDF（31 页 Rev C，第 9 章 A–D 分条故障排查非表格）另案重录，不与本手册拼版。只收宜兴华电 50000m³/d 纤维转盘过滤装置（14 盘/池、D=2500mm、6 扇面/盘、滤布≤10μm，有效深度 3–5mm），不含浦华 NTA-8、神美/宏庆、江苏兆盛、南京兰江、WCSEE 8FDGO 及其他厂家；不并入转鼓格栅/微滤、砂滤池/滤头滤板、MBR、超滤/反渗透、自清洗过滤器、叠螺/带式/离心脱水机或加药装置。第四节 12 行故障表逐行建 12 条条目 / 12 条原因（4-r1–4-r12）；4-r1 电源/电动阀/水泵检查、4-r4 三原因、4-r7 两整改分支、4-r11 上电/执行机构卡死检查均按原行合并为一条原因，不拆造；4-r4 与 4-r7 不混。手册未给型号代码、PLC 报警代码、反洗压差/液位定值、轴承温度/振动/电流阈值、滤布寿命；反洗泵 H=12m 与 H=10m 并存、反洗转速 0.5–1 r/min 与正文“约1转/分”并存、页数 12/14 并存，均照录不统一。C 区同品牌同系列 L2 案例 0 条；新增 2 篇跨品牌无型号水务企业官网弱旁证（耿车 2019 滤布破损→4-r7、耿车 2026 滤布板结堵塞→4-r4），其余执行器控制模块、链条脱落、反洗泵 O 型圈、2018 滤布磨损、Thames Water 蜗牛堵塞喷嘴、PVWMA 铁结垢等只作 C3 边界，不硬挂；不计型号级覆盖、不套数值。
+            entries:
+              - fiber-disc-filter-huadian-reducer-no-run
+              - fiber-disc-filter-huadian-chain-abnormal-noise
+              - fiber-disc-filter-huadian-pump-no-water-noise
+              - fiber-disc-filter-huadian-low-output
+              - fiber-disc-filter-huadian-backwash-no-stop
+              - fiber-disc-filter-huadian-backwash-no-vacuum
+              - fiber-disc-filter-huadian-turbid-effluent
+              - fiber-disc-filter-huadian-float-switch-no-signal
+              - fiber-disc-filter-huadian-overflow-always
+              - fiber-disc-filter-huadian-disc-not-submerged
+              - fiber-disc-filter-huadian-electric-valve-no-action
+              - fiber-disc-filter-huadian-gauge-no-indication
+
   - id: dosing-mixing
     name: 加药与搅拌设备
     aka: [搅拌器, 搅拌机, 加药设备]

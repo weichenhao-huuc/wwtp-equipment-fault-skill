@@ -67,6 +67,7 @@ CARD_TO_TYPE = {
     "screen_drum": "drum-screen",
     "screen_mesh": "mesh-screen",
     "screen_spiral": "spiral-screen",
+    "fiber_disc_filter": "fiber-disc-filter",
     "blower_roots": "roots-blower",
     "blower_centrifugal": "centrifugal-blower",
     "cooling_tower": "cooling-tower",

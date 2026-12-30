@@ -559,6 +559,16 @@ manuals:
     excerpt_date: '2026-12-30'
     extra_urls:
     - https://www.prominent.de/resources/OperatingInstructions/English/7270/BA-UL-016-04-09-GB.pdf
+  fiber-disc-filter-huadian:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://m.jinchutou.com/shtml/30a26bd4e2597018d6bf6ae065648ffd.html
+    note: 宜兴市华电环保设备有限公司《50000m³/d 纤维转盘过滤装置 安装、操作和维护手册》（文档号/发放号 2015-09-01，更新日期 2015年9月，中文）；第三方文档站金锄头托管全文预览，quote 来源为 OCR 文本（原字照录“阐明/旳/与否/不断止/无批示/局限性”等），原创力两处著录 14 页/12 页、造价通著录 12 页 PDF 410KB，页数并存；官网 www.yxhb.cn 当前无法解析，原始 PDF 未取得；主审按“具名厂家完整安装、操作和维护手册含完整 12 行故障表”口径有条件接受，不冒充原厂 PDF。WCSEE 8FDGO 官方英文 PDF 为备选，未与本手册拼版。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://max.book118.com/html/2021/0130/8057127013003044.shtm
+    - https://max.book118.com/html/2020/0424/5211331302002241.shtm
+    - https://chaoshi.zjtcn.com/classifydetails/1894869.html
 
 cases:
   allied-marley-27t-driveshaft-2018:
@@ -1001,6 +1011,18 @@ cases:
     source_url: http://www.united-sqwater.com/Article.aspx?id=7832
     note: 水务公司官网（供水/水务企业官网公开运行讨论稿，非厂家宣传、非采购公告）
     excerpt_date: '2026-12-28'
+  gengche-wwtp-fiber-disc-cloth-clogging-2026:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: http://www.united-sqwater.com/news_detail.aspx?id=13437&item=001002001
+    note: 江苏联合水务科技股份有限公司宿迁供水公司官网公司新闻，2026-07-03，作者左权（宿迁耿车污水处理有限公司）；耿车污水处理厂纤维转盘滤池老旧滤布板结、堵塞、透水通量下降，6 月 18 日更换滤布并检修传动/反洗部件，调试后过滤阻力/反洗能耗下降、出水 SS/浊度稳定；原文未写品牌型号，跨品牌无型号弱旁证，只挂 4-r4“滤布不干净”分支，不套数值。
+    excerpt_date: '2026-12-30'
+  gengche-wwtp-fiber-disc-cloth-damage:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: http://www.united-sqwater.com/listpage.aspx?id=8022&item=001003002
+    note: 江苏联合水务科技股份有限公司宿迁供水公司官网员工天地，作者何露露（宿迁耿车污水处理有限公司），页面未显示发布日期；耿车污水处理厂 2# 纤维转盘滤池滤布部分破损、影响出水水质，切换 1# 池、抽水冲洗、检查吸嘴、更换 60 个模块滤布并焊接松动吸嘴支架/换不锈钢螺丝；原文未写品牌型号、未写破损原因/SS 数值/换后复测结果，跨品牌无型号弱旁证，只挂 4-r7“滤布破损”分支。
+    excerpt_date: '2026-12-30'
   greifswald-wwtp-pipeline-vibration-2025:
     source_tier: industry_media
     verified_at: '2026-12-29'

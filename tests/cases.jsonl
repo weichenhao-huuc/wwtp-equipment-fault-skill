@@ -835,3 +835,17 @@
 {"id": "c835", "kind": "diagnose", "text": "DSUa 压力管敲击，压力峰值过高", "expect": "dosing-system-prominent-pressure-line-knock"}
 {"id": "c836", "kind": "diagnose", "text": "DSUa 吸入管敲击，压力峰值过高", "expect": "dosing-system-prominent-suction-line-knock"}
 {"id": "c837", "kind": "diagnose", "text": "DSUa 计量泵顶部垫片漏液，输送单元不密封", "expect": "dosing-system-prominent-head-leak"}
+{"id": "c838", "kind": "diagnose", "text": "华电纤维转盘滤池减速机不运转，电动阀未打开到位", "expect": "fiber-disc-filter-huadian-reducer-no-run"}
+{"id": "c839", "kind": "diagnose", "text": "纤维转盘滤池链条运转有异常声，链条松紧不合适", "expect": "fiber-disc-filter-huadian-chain-abnormal-noise"}
+{"id": "c840", "kind": "diagnose", "text": "纤维转盘滤池反抽吸泵不抽水有噪音，电动阀未全开", "expect": "fiber-disc-filter-huadian-pump-no-water-noise"}
+{"id": "c841", "kind": "diagnose", "text": "纤维转盘滤池出水量小，滤布板结堵塞", "expect": "fiber-disc-filter-huadian-low-output"}
+{"id": "c842", "kind": "diagnose", "text": "纤维转盘滤池反吸不停止，进水与出水量不平衡", "expect": "fiber-disc-filter-huadian-backwash-no-stop"}
+{"id": "c843", "kind": "diagnose", "text": "纤维转盘滤池反吸无负压，吸口未贴合滤盘", "expect": "fiber-disc-filter-huadian-backwash-no-vacuum"}
+{"id": "c844", "kind": "diagnose", "text": "纤维转盘滤池出水不清，滤布破损", "expect": "fiber-disc-filter-huadian-turbid-effluent"}
+{"id": "c845", "kind": "diagnose", "text": "纤维转盘滤池浮球开关不发信号，导杆卡住", "expect": "fiber-disc-filter-huadian-float-switch-no-signal"}
+{"id": "c846", "kind": "diagnose", "text": "纤维转盘滤池溢流口总是溢流，进水量大", "expect": "fiber-disc-filter-huadian-overflow-always"}
+{"id": "c847", "kind": "diagnose", "text": "纤维转盘滤池水面淹不住滤盘，进水量不足", "expect": "fiber-disc-filter-huadian-disc-not-submerged"}
+{"id": "c848", "kind": "diagnose", "text": "纤维转盘滤池电动球阀不动作，执行机构卡死", "expect": "fiber-disc-filter-huadian-electric-valve-no-action"}
+{"id": "c849", "kind": "diagnose", "text": "纤维转盘滤池压力表和真空表无指示，取压管堵塞", "expect": "fiber-disc-filter-huadian-gauge-no-indication"}
+{"id": "c850", "kind": "diagnose", "text": "纤维转盘滤池反吸无负压，滤布破损", "expect": "fiber-disc-filter-huadian-backwash-no-vacuum"}
+{"id": "c851", "kind": "diagnose", "text": "纤维转盘滤池溢流，水位差小", "expect": "fiber-disc-filter-huadian-overflow-always"}
