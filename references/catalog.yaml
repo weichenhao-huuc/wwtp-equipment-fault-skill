@@ -1286,9 +1286,9 @@ categories:
 
   - id: filtration-membrane
     name: 过滤膜与深度处理设备
-    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备]
-    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段]
-    traits: [池内有一排圆盘状纤维滤布滤盘, 中心筒/集水管集水, 配反抽吸泵/电动阀和 PLC 控制柜, 用于二级出水深度过滤降 SS]
+    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器]
+    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 进水前处理区, 循环冷却水/给水管道]
+    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污；不得把两类结构或故障混用]
     types:
       - id: fiber-disc-filter
         name: 纤维转盘滤池（纤维转盘过滤装置/微滤布过滤机）
@@ -1329,6 +1329,41 @@ categories:
               - fiber-disc-filter-huadian-disc-not-submerged
               - fiber-disc-filter-huadian-electric-valve-no-action
               - fiber-disc-filter-huadian-gauge-no-indication
+      - id: self-cleaning-filter
+        name: 自清洗过滤器（自动反冲洗过滤器/自动自清洗滤水器）
+        status: active
+        aka: [自清洗过滤器, 自动自清洗过滤器, 全自动自清洗过滤器, 自清洗过滤机, 自动反冲洗过滤器, 全自动反冲洗过滤器, 自动清洗过滤器, 自清洗滤水器, 全自动滤水器, Amiad Filtomat, Filtomat M100, FILTOMAT M100, Amiad M100]
+        typical_locations: [进水前处理区, 循环冷却水/给水管道, 深度处理预处理段, 中水回用预处理段]
+        traits:
+          - 压力式筒体，水先经粗滤网（RPP，不自动清洗）再经细滤网（SS316），颗粒在细滤网内表面形成滤饼
+          - 压差或手动触发自动清洗：水力转子/活塞/吸嘴集污器扫洗细滤网，配排污/冲洗阀、排气阀、压差开关/电子控制器
+          - 过滤时出水不断流，可能无预警自动进入冲洗；有排污管/排气管接口与隔离阀、旁通
+        excludes:
+          - 纤维转盘滤池/纤维滤布滤盘（属 fiber-disc-filter，池内圆盘滤布+反抽吸泵）
+          - 转鼓格栅/网板格栅/阶梯格栅/螺旋格栅（属 screening）
+          - 砂滤池/多介质过滤器/滤头滤板
+          - MBR 膜组件/膜架、超滤/反渗透膜系统
+          - 篮式/Y 型/袋式/手动反冲洗过滤器（非自动自清洗）
+          - 叠螺/带式/离心脱水机和板框压滤机（污泥脱水）
+          - 独立控制柜、独立加药装置、泵类（不并入本类型）
+        note: 当前仅收录 Amiad Water Systems Ltd. Filtomat M100 Series 电子控制版（M104XLP/M106XLP/M108LP/M110P，Ref 910101-000443 / 10.2021）一条 active 系列（self-cleaning-filter-amiad-m100）；其他品牌/系列及 Amiad 其他系列未收录，不套用。本类型是压力式筒体粗/细滤网+水力转子/活塞/吸嘴扫描自清洗过滤器，不并入纤维转盘滤池、转鼓/网板/阶梯/螺旋格栅、砂滤池、MBR/超滤/反渗透、手动过滤器、脱水机或独立加药装置。p16 Troubleshooting 6 问题/8 原因行按 6 条条目收录（16-r1–16-r8）；同品牌同系列公开可溯源 L2 案例 0 条；龙滩水电站 2009 滤水器排淤管堵塞案例因跨品牌/跨结构/无型号且原文未记录“转子腔压力过高”症状，按任务148先例主审驳回挂载，仅作 C3 边界材料，不计型号级覆盖、不套数值。手册 p4 最小工作压力 2.5 bar 与 p14/p15/p16 r4 的 2 bar、p4 排气阀 40 mm 与 p14/p15 最小 75 mm 管、p4 15 s 与 p13 8–15 s 等内部不一致照录不统一；控制器故障仅指向 Amiad AMC Controllers 6&12 Solenoids 910101-000499，本手册无控制器内部故障码/电路图。
+        lines:
+          - id: self-cleaning-filter-amiad-m100
+            brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+            series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+            models: [M104XLP, M106XLP, M108LP, M110P]
+            status: active
+            manual: self-cleaning-filter-amiad-m100
+            aliases: [Amiad, AMIAD, Amiad Water Systems, Filtomat, Filtomat M100, FILTOMAT M100, Filtomat M100 Series, M100, M104XLP, M106XLP, M108LP, M110P, Amiad M100, Amiad Filtomat, Amiad Filtomat M100, 阿米阿德, 阿米阿德自清洗过滤器, self-cleaning-filter-amiad-m100]
+            note: >-
+              主源为 Amiad Water Systems Ltd. 官网公开 PDF《Filtomat M100 Series — Models: M104XLP, M106XLP, M108LP, M110P — Electronically-Controlled — Installation, Operation and Maintenance Instructions》（Ref 910101-000443 / 10.2021，31 页，英文，Original Instructions），来源性质 official_pdf；只覆盖 M100 系列电子控制版 M104XLP/M106XLP/M108LP/M110P（4/6/8/10" 进出口）压力式自清洗过滤器，不含 Amiad 其他系列、AMC 控制器内部资料（控制器另见 910101-000499）、纤维转盘滤池/转鼓与网板格栅/砂滤池/膜系统/手动过滤器/脱水机/独立加药装置。p16 Troubleshooting（无章节号，按印刷页码定 cause_key 16-r1–16-r8）为 6 问题/8 原因行，按 6 条条目收录：不冲洗（r1 阀门关闭、r2 压差不对）、转子腔压力过高（r3 排水管不畅）、进口压力不足（r4 进口阀未全开）、正常运行压差超 0.7 bar（r5 粗滤网堵塞）、水不流过（r6 进口管路堵塞、r7 隔离阀关闭）、控制器故障（r8 仅指向控制器手册 910101-000499）。手册 p4 最小工作压力 2.5 bar 与 p14/p15/p16 r4 的 2 bar、p4 排气阀 40 mm 与 p14/p15 最小 75 mm 管、p4 15 s 与 p13 8–15 s 内部不一致均照录不统一；p6–7/p17 疑留 Pneumatics/ADI-P 模板文字不纳入本线；无分型号流量表、无控制器内部故障码/电路图、无预防性维护周期、无轴承温度/振动阈值；粗滤网 RPP 不自动清洗。C 区同品牌同系列公开 L2 案例 0 条；龙滩水电站 2009 滤水器排淤管堵塞案例（跨品牌/跨结构/无型号）因原文未记录“转子腔压力过高”症状，主审按任务148先例驳回挂载，仅作 C3 边界材料，不计型号级覆盖、不套数值；其余候选均仅 C3 近失/边界。
+            entries:
+              - self-cleaning-filter-amiad-m100-not-flushing
+              - self-cleaning-filter-amiad-m100-rotor-chamber-high-pressure
+              - self-cleaning-filter-amiad-m100-low-inlet-pressure
+              - self-cleaning-filter-amiad-m100-high-dp-coarse-filter
+              - self-cleaning-filter-amiad-m100-no-flow
+              - self-cleaning-filter-amiad-m100-controller-malfunction
 
   - id: dosing-mixing
     name: 加药与搅拌设备

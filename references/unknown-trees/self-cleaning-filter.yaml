@@ -1,0 +1,203 @@
+# 通用自清洗过滤器未知型号排故树（不写品牌、型号、具体阈值；不引用型号级 cause_key）
+schema_version: 1
+id: self-cleaning-filter
+name: 自清洗过滤器（未确认系列/型号）
+category: filtration-membrane
+catalog_status: active
+safety:
+  - 检查控制器、压力表、压差开关或拆检端盖/滤网/转子前必须停机、切断电源、验电并挂牌上锁（LOTO），关闭进出口阀并泄压、排空；本机可能无预警自动进入冲洗，禁止带压拆盖、带压扩孔或带电拆线。
+  - 排污/排水管可能带压或有背压，检查前先隔离泄压并固定排放口；接触污水、栅渣或化学清洗液时按现场规程佩戴手套、护目镜/面罩等防护。
+  - 出现漏电、触电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或人员受伤时立即停机断电并撤人；电气/控制器检查由合格电工或受训人员按控制器手册进行。
+  - 未知型号不输出压力、压差、流量、冲洗时间/耗水、管径、过滤度、控制器故障码、轴承温度/振动等具体阈值，不套用其他品牌/型号数值，不编造控制器内部原因。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      not_flush:
+        text: 过滤器不冲洗、不自动清洗或不排污
+        next: q_flush
+      rotor_high:
+        text: 转子腔压力过高，或冲洗时转子腔压力不下降
+        next: q_drain
+      low_inlet:
+        text: 进口压力不足或进口压力低
+        next: q_inlet
+      high_dp:
+        text: 正常运行时压差高或压差报警
+        next: q_coarse
+      no_flow:
+        text: 水不流过过滤器、不出水或断流
+        next: q_flow
+      controller:
+        text: 控制器故障、控制面板报警或无显示
+        next: q_control
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_flush:
+    ask: 停机并安全隔离后，核对相关阀门开度、压差信号/设定与手动冲洗动作：最符合哪项？
+    options:
+      valve_closed:
+        text: 有相关阀门处于关闭或未打开状态
+        result: o_valve_closed
+      dp_wrong:
+        text: 相关阀门已开，但压差信号/设定不对或手动冲洗仍不动作
+        result: o_dp_control
+      neither:
+        text: 阀门已开，压差信号正常且手动冲洗能动作
+        result: o_flush_teardown
+      unknown:
+        text: 不确定，未逐项确认阀门或压差/手动冲洗
+        result: o_need_observation
+  q_drain:
+    ask: 停机断电挂牌、关闭进出口阀并泄压后，检查排污/排水管及排放点：最符合哪项？
+    options:
+      blocked:
+        text: 排水/排污管堵塞、管径偏小、过长、爬坡或存在排放背压
+        result: o_drain_blocked
+      clear:
+        text: 排水/排污管畅通且未见明显背压
+        result: o_rotor_other
+      unknown:
+        text: 不确定，未检查排水/排污管
+        result: o_need_observation
+  q_inlet:
+    ask: 查看进口压力表并核对进口阀开度（不拆阀）：最符合哪项？
+    options:
+      valve_not_open:
+        text: 进口阀未全开
+        result: o_inlet_valve
+      open_low:
+        text: 进口阀已全开但进口压力仍低
+        result: o_inlet_supply
+      normal:
+        text: 进口阀开度与进口压力看着正常
+        result: o_inlet_other
+      unknown:
+        text: 不确定，未确认进口阀或进口压力
+        result: o_need_observation
+  q_coarse:
+    ask: 停机断电挂牌、关闭进出口阀并泄压后拆检粗滤网：是否明显堵塞？
+    options:
+      blocked:
+        text: 粗滤网明显堵塞或附着杂物
+        result: o_coarse_blocked
+      clean:
+        text: 粗滤网未见明显堵塞
+        result: o_dp_other
+      unknown:
+        text: 不确定，未拆检粗滤网
+        result: o_need_observation
+  q_flow:
+    ask: 停机并安全隔离后，核对进出口隔离阀开度并检查进口管路：最符合哪项？
+    options:
+      isolating_closed:
+        text: 进出口隔离阀处于关闭状态
+        result: o_isolating_closed
+      inlet_blocked:
+        text: 隔离阀已开，但进口管路堵塞
+        result: o_inlet_blocked
+      neither:
+        text: 隔离阀已开且进口管路未见堵塞
+        result: o_flow_other
+      unknown:
+        text: 不确定，未确认隔离阀或进口管路
+        result: o_need_observation
+  q_control:
+    ask: 停机断电挂牌后，由合格电工/受训人员核对供电、外部接线、急停与电磁阀，并对照控制器手册：最符合哪项？
+    options:
+      controller_fault:
+        text: 外部条件正常，按控制器手册检查确认控制器本体故障
+        result: o_controller
+      external_fault:
+        text: 发现供电、接线、急停或电磁阀等外部电气/电磁阀问题
+        result: o_external_control
+      unknown:
+        text: 不确定，未按控制器手册检查
+        result: o_need_observation
+outcomes:
+  o_valve_closed:
+    level: confirmed
+    title: 已发现相关阀门关闭或未打开
+    finding: 现场核对到影响冲洗/排污的阀门处于关闭或未打开状态，可解释“过滤器不冲洗”。
+    action: 按现场规程由受训人员打开相应阀门（先确认无检修挂牌或工艺隔离要求），观察是否恢复冲洗；不把不冲洗的阀门关闭与断流的隔离阀关闭混为一谈。
+  o_dp_control:
+    level: suspected
+    title: 高度怀疑压差信号/设定不正确或手动冲洗回路异常
+    finding: 阀门已开，但压差信号/设定不对或手动冲洗仍不动作；需进一步区分压差开关/控制器回路与转子/排污机构。
+    action: 按随机手册执行手动冲洗核查步骤（确认进出口压力相等、检查进口和转子腔压力），核对控制器/压差开关与控制器手册；不擅自改变压差设定或拆转子。
+    needs: 随机手册、压差表/开关、控制器手册与现场压力读数
+  o_flush_teardown:
+    level: teardown
+    title: 不冲洗但阀门、压差与手动冲洗表面正常，待进一步检查
+    finding: 阀门已开、压差信号正常且手动冲洗能动作，仍未解释“不冲洗”；可能涉及控制器逻辑、排污/冲洗阀或转子/集污器机构，需按手册检查。
+    action: 停机隔离泄压后检查排污/冲洗阀与转子/集污器机构，并由合格电工按控制器手册复查控制回路；不编造控制器内部故障码或型号级设定。
+  o_drain_blocked:
+    level: confirmed
+    title: 已确认排水/排污管不畅
+    finding: 检查发现排污/排水管堵塞、管径偏小、过长、爬坡或排放背压，可导致冲洗时转子腔压力不下降。
+    action: 停机隔离泄压后清理排水/排污管；必要时按手册更换更大直径冲洗排水管或缩短管路，恢复后复查转子腔压力与进口压力关系。
+  o_rotor_other:
+    level: teardown
+    title: 排水管未见不畅，转子腔压力仍高或原因未明，待厂家/拆检
+    finding: 排水/排污管畅通且未见明显背压，不能确认“排水管不畅”；需复核压力表/测点、进口压力关系、转子/集污器机构与清洗周期。
+    action: 按手册复核进口与转子腔压力关系和压力表/测点，联系厂家或授权服务；不要擅自扩孔、改管路或调整控制器。
+  o_inlet_valve:
+    level: confirmed
+    title: 已确认进口阀未全开
+    finding: 现场核对到进口阀未全开，可解释进口压力不足。
+    action: 按现场规程将进口阀开至最大，观察进口压力是否恢复；若仍低，再按手册评估上游供水或冲洗周期节流出口，不盲目超压运行。
+  o_inlet_supply:
+    level: suspected
+    title: 高度怀疑上游供水不足或冲洗时压力不足
+    finding: 进口阀已全开但进口压力仍低；需核对上游供水/泵/管路压损以及冲洗周期中的压力。
+    action: 核对上游供水、泵与过滤器压损，按随机手册评估提高进口压力或在冲洗周期节流出口；不得擅自关闭出口阀或超压运行，不套用其他系列压力值。
+    needs: 随机手册、进口压力表/控制器读数、上游供水状态
+  o_inlet_other:
+    level: teardown
+    title: 进口阀与压力看似正常，需复核压力表/工况
+    finding: 进口阀开度与进口压力未见异常，仍报进口压力不足；需核对压力表/测点、冲洗时压力波动与控制器信号。
+    action: 由受训人员核对压力表和控制器信号并联系厂家/授权服务；未确认前不要强制手动冲洗或带压拆阀。
+  o_coarse_blocked:
+    level: confirmed
+    title: 已确认粗滤网堵塞
+    finding: 停机隔离泄压后拆检发现粗滤网明显堵塞或附着杂物，可解释正常运行压差高。
+    action: 按手册清理粗滤网（粗滤网通常不自动清洗），清理后复查运行压差；不要把细滤网、进口管路或排水管堵塞当作粗滤网原因。
+  o_dp_other:
+    level: teardown
+    title: 粗滤网未见堵塞，压差高原因待复核
+    finding: 粗滤网未见明显堵塞，不能确认粗滤网原因；需复核压差表/压差开关、细滤网及运行流量。
+    action: 按手册检查细滤网、压差表/开关与运行流量，联系厂家/授权服务；不擅自调整控制器压差设定或套用其他设备阈值。
+  o_isolating_closed:
+    level: confirmed
+    title: 已确认进出口隔离阀关闭
+    finding: 现场核对到进出口隔离阀处于关闭状态，可解释水不流过过滤器。
+    action: 按现场规程打开隔离阀（确认无检修挂牌或工艺隔离要求），观察是否恢复水流；不把断流的隔离阀关闭与不冲洗的阀门关闭混为一谈。
+  o_inlet_blocked:
+    level: confirmed
+    title: 已确认进口管路堵塞
+    finding: 隔离阀已开，检查发现进口管路堵塞，可解释水不流过过滤器。
+    action: 停机隔离泄压后清理/恢复进口管路，复查水流；不要把粗滤网、细滤网或排水管堵塞写成进口管路堵塞。
+  o_flow_other:
+    level: teardown
+    title: 隔离阀已开且进口管路未见堵塞，断流原因待查
+    finding: 隔离阀已开、进口管路未见堵塞但仍无水流；需复核出口/下游管路、过滤器内部堵塞或上游供水。
+    action: 按手册由受训人员检查出口/下游管路、过滤器内部及上游供水，必要时联系厂家；不要盲目拆壳体或带电检查控制器。
+  o_controller:
+    level: suspected
+    title: 高度怀疑控制器本体故障（需按控制器手册确认）
+    finding: 外部供电、接线、急停与电磁阀未见异常，按控制器手册检查怀疑控制器本体故障；通用树不提供控制器内部故障码或电路结论。
+    action: 由合格电工/受训人员断电挂牌后按控制器操作手册或联系厂家处理；本通用树不输出控制器故障码、接线图或电磁阀参数。
+    needs: 控制器操作手册、控制器报警原文、供电/接线检查记录
+  o_external_control:
+    level: confirmed
+    title: 已发现供电/接线/急停/电磁阀等外部问题
+    finding: 检查发现供电、外部接线、急停或电磁阀等外部电气/电磁阀问题，可解释控制器异常，不应写成控制器本体故障。
+    action: 由合格电工按现场规程和控制器手册处理外部供电、接线、急停或电磁阀问题；禁止带电拆线、短接或屏蔽报警。
+  o_need_observation:
+    level: teardown
+    title: 现场信息不足，先观察并补齐关键读数
+    finding: 目前说不清现象或未完成阀门、压力、压差、管路或控制器检查，无法收敛到具体方向。
+    action: 停机或保持安全运行状态，先记录控制器/面板报警原文与进出口压力、压差、流量、阀门开度和排污/排水情况；按随机手册补齐检查，未知型号不套用具体阈值或控制器故障码。
+    needs: 铭牌、控制器报警原文与现场照片；进出口压力/压差/流量读数；阀门和排污管检查记录

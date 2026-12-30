@@ -3378,3 +3378,23 @@
 {"id": "t3378", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "buildup"}, "expect": "conclude:c5"}
 {"id": "t3379", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "overload"}, "expect": "conclude:c6"}
 {"id": "t3380", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "clean", "q3": "normal", "q4": "ph_ok", "q5": "dosing_ok"}, "expect": "other"}
+{"id": "t3381", "fault": "self-cleaning-filter-amiad-m100-not-flushing", "answers": {"q1": "closed"}, "expect": "conclude:c1"}
+{"id": "t3382", "fault": "self-cleaning-filter-amiad-m100-not-flushing", "answers": {"q1": "open", "q2": "dp_wrong"}, "expect": "conclude:c2"}
+{"id": "t3383", "fault": "self-cleaning-filter-amiad-m100-not-flushing", "answers": {"q1": "open", "q2": "normal"}, "expect": "other"}
+{"id": "t3384", "fault": "self-cleaning-filter-amiad-m100-not-flushing", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3385", "fault": "self-cleaning-filter-amiad-m100-rotor-chamber-high-pressure", "answers": {"q1": "blocked"}, "expect": "conclude:c1"}
+{"id": "t3386", "fault": "self-cleaning-filter-amiad-m100-rotor-chamber-high-pressure", "answers": {"q1": "clear"}, "expect": "other"}
+{"id": "t3387", "fault": "self-cleaning-filter-amiad-m100-rotor-chamber-high-pressure", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3388", "fault": "self-cleaning-filter-amiad-m100-low-inlet-pressure", "answers": {"q1": "not_open"}, "expect": "conclude:c1"}
+{"id": "t3389", "fault": "self-cleaning-filter-amiad-m100-low-inlet-pressure", "answers": {"q1": "open_low"}, "expect": "other"}
+{"id": "t3390", "fault": "self-cleaning-filter-amiad-m100-low-inlet-pressure", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3391", "fault": "self-cleaning-filter-amiad-m100-high-dp-coarse-filter", "answers": {"q1": "blocked"}, "expect": "conclude:c1"}
+{"id": "t3392", "fault": "self-cleaning-filter-amiad-m100-high-dp-coarse-filter", "answers": {"q1": "clean"}, "expect": "other"}
+{"id": "t3393", "fault": "self-cleaning-filter-amiad-m100-high-dp-coarse-filter", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3394", "fault": "self-cleaning-filter-amiad-m100-no-flow", "answers": {"q1": "closed"}, "expect": "conclude:c2"}
+{"id": "t3395", "fault": "self-cleaning-filter-amiad-m100-no-flow", "answers": {"q1": "open", "q2": "blocked"}, "expect": "conclude:c1"}
+{"id": "t3396", "fault": "self-cleaning-filter-amiad-m100-no-flow", "answers": {"q1": "open", "q2": "clear"}, "expect": "other"}
+{"id": "t3397", "fault": "self-cleaning-filter-amiad-m100-no-flow", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3398", "fault": "self-cleaning-filter-amiad-m100-controller-malfunction", "answers": {"q1": "controller_fault"}, "expect": "conclude:c1"}
+{"id": "t3399", "fault": "self-cleaning-filter-amiad-m100-controller-malfunction", "answers": {"q1": "external_fault"}, "expect": "other"}
+{"id": "t3400", "fault": "self-cleaning-filter-amiad-m100-controller-malfunction", "answers": {"q1": "unknown"}, "expect": "other"}

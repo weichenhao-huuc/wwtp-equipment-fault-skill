@@ -1,0 +1,84 @@
+id: self-cleaning-filter-amiad-m100-not-flushing
+equipment: 自清洗过滤器（自动反冲洗过滤器/自清洗滤水器）
+applies_to:
+  brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+  series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+  models:
+  - M104XLP
+  - M106XLP
+  - M108LP
+  - M110P
+title: Amiad Filtomat M100 自清洗过滤器不冲洗（相关阀门关闭或压差不对）
+phenomenon:
+- 自清洗过滤器不冲洗
+- Filtomat M100 不冲洗
+- Amiad M100 不自动冲洗
+- 自清洗过滤器不自动清洗
+- 自清洗过滤器压差到了不冲洗
+- 过滤器不排污不冲洗
+- The filter does not flush
+triage:
+- id: q1
+  ask: 停机并安全隔离后检查过滤器相关阀门（进出口阀、排污/冲洗阀及相关控制阀）：是否有阀门处于关闭或未打开状态？
+  why: 先核对 16-r1 阀门关闭；确认后再查 16-r2 压差不对。
+  options:
+  - key: closed
+    text: 是，发现相关阀门处于关闭或未打开状态
+    conclude:
+    - c1
+  - key: open
+    text: 否，相关阀门均在正常开启位置
+    then: q2
+  - key: unknown
+    text: 不确定，未逐项确认阀门状态
+    then: q2
+- id: q2
+  ask: 按手册核对压差设定/压差信号，并在安全条件下（确认进出口压力相等、上游压力满足要求）由受训人员尝试手动冲洗、检查进口阀处和转子腔压力：压差是否不正确或手动冲洗仍不动作？
+  why: 对应 16-r2：压差不对时按手册执行手动冲洗并检查进口阀和转子腔压力。
+  options:
+  - key: dp_wrong
+    text: 是，压差设定/信号不正确，或按步骤手动冲洗仍不动作
+    conclude:
+    - c2
+  - key: normal
+    text: 否，压差信号正常且手动冲洗能动作
+    other: 手册“过滤器不冲洗”组所列阀门关闭、压差不对两条原因均未确认。请复核控制器/压差开关及外部控制器手册（910101-000499），不要盲目拆转子或改压差设定；本手册不含控制器内部故障码。
+  - key: unknown
+    text: 不确定，没有压差读数或未做手动冲洗检查
+    other: 尚未确认压差与手动冲洗。请由受训人员按手册核对压差设定和进口/转子腔压力，未确认前不要带压拆检或带电查线；本手册不含控制器内部故障码。
+causes:
+- id: c1
+  cause: 阀门关闭（Valves are closed）
+  prior: medium
+  confirm: 停机隔离后检查确认相关阀门处于关闭状态；按手册打开阀门后过滤器恢复冲洗。
+  fix: 按手册原文：打开阀门（Open valves）。本项只对应 16-r1“不冲洗/阀门关闭”，不等同于 16-r7“断流/隔离阀关闭”；具体阀门以现场核对为准，不把排污阀与进出口阀混写。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r1（Troubleshooting，p16，The filter does not flush）
+    quote: Valves are closed
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r1（Troubleshooting，p16，The filter does not flush）
+    quote: Open valves
+- id: c2
+  cause: 压差不对（Pressure differential is not correct）
+  prior: medium
+  confirm: 按手册步骤确认压差设定/信号不正确或手动冲洗不动作（关闭出口阀、确认进出口压力相等、执行手动冲洗、检查进口阀处和转子腔压力）。
+  fix: '按手册原文：关闭过滤器出口阀；确认过滤器出口与进口压力相等；按第 9 页第 7 项手动冲洗；检查进口阀处和转子腔压力（Perform a manual flush as follows: 1. Close the filter outlet valve 2. Check that the filter outlet and inlet pressures are equal 3. Perform a manual flush as in item 7, page 9. 4. Check the pressures at the inlet valve and in the rotor chamber）。原文页码 item 7, page 9 有误（p9 为 M106XLP 尺寸图），实际手动冲洗步骤见 p15 第 7 步，照录并注明；不臆造压差设定值。'
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r2（Troubleshooting，p16，The filter does not flush）
+    quote: Pressure differential is not correct
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r2（Troubleshooting，p16，The filter does not flush）
+    quote: 'Perform a manual flush as follows: 1. Close the filter outlet valve 2. Check that the filter outlet and inlet pressures are equal 3. Perform a manual flush as in item 7, page 9. 4. Check the pressures at the inlet valve and in the rotor chamber'
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 不冲洗或压差异常时，若伴随电机严重故障、突然异常声响/振动或大量漏水，立即停机；检查阀门、排污管或控制器前必须停机、断电、验电并挂牌上锁（LOTO），关闭进出口阀并泄压，禁止带压拆检；本机可能无预警自动进入冲洗，拆检前先隔离；电气/控制器检查由合格电工或受训人员按随机手册进行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查冲洗阀、压差开关、控制器和排污/排气管路，保持设备良好状态；不把其他品牌或结构的压差/压力设定套到本系列。

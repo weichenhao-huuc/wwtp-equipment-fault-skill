@@ -1,0 +1,55 @@
+id: self-cleaning-filter-amiad-m100-rotor-chamber-high-pressure
+equipment: 自清洗过滤器（自动反冲洗过滤器/自清洗滤水器）
+applies_to:
+  brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+  series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+  models:
+  - M104XLP
+  - M106XLP
+  - M108LP
+  - M110P
+title: Amiad Filtomat M100 自清洗过滤器转子腔压力过高（排水/排污管不畅）
+phenomenon:
+- 自清洗过滤器转子腔压力过高
+- Filtomat M100 转子腔压力过高
+- Amiad M100 转子腔压力高
+- 自清洗过滤器冲洗时转子腔压力不下降
+- 自清洗过滤器排污不畅
+- Excessive pressure in the rotor chamber
+triage:
+- id: q1
+  ask: 停机断电挂牌、关闭进出口阀并泄压后，检查排污/排水管（含过滤器排污口至排放点）：是否堵塞、管径偏小、过长、爬坡或存在排放背压？
+  why: 对应 16-r3 唯一原因“Drain pipes are not clear”，检查排水管并视需要扩径或缩短。
+  options:
+  - key: blocked
+    text: 是，排水/排污管堵塞、管径偏小、过长或排放背压
+    conclude:
+    - c1
+  - key: clear
+    text: 否，排水/排污管畅通且未见明显背压
+    other: 手册 16-r3 唯一原因“排水/排污管不畅”未确认。请复核转子腔压力测点/压力表及进口压力关系（p15 首次运行注释：转子腔压力至少应比进口压力低 1.5 bar，按手册核对），并联系厂家/授权服务；不要擅自扩孔、改管路或调整控制器。
+  - key: unknown
+    text: 不确定，未检查排水/排污管
+    other: 尚未检查排水/排污管。请停机隔离泄压后按手册检查排水管是否畅通及管径/坡度，未确认前不要拆转子或调整控制器；不套用其他品牌/结构的管径数值。
+causes:
+- id: c1
+  cause: 排水管不畅（Drain pipes are not clear）
+  prior: medium
+  confirm: 停机隔离泄压后检查发现排污/排水管堵塞、管径偏小、过长或爬坡/背压；清理或按手册扩大/缩短排水管后，转子腔压力恢复手册关系。
+  fix: 按手册原文：检查排水管是否畅通；必要时更换更大直径的冲洗排水管，或缩短现有管路（Check if drain lines are clear. If necessary replace with a larger (diameter) flush drain line, or shorten the existing lines.）。本项只对应 16-r3，不等同于 16-r6 进口管路堵塞或 16-r5 粗滤网堵塞；不套用其他品牌/结构的管径数值。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r3（Troubleshooting，p16，Excessive pressure in the rotor chamber）
+    quote: Drain pipes are not clear
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r3（Troubleshooting，p16，Excessive pressure in the rotor chamber）
+    quote: Check if drain lines are clear. If necessary replace with a larger (diameter) flush drain line, or shorten the existing lines.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 转子腔压力异常时若伴随异常声响/振动、大量漏水或泵/电机严重故障，立即停机；检查排污/排水管或拆检端盖/转子前必须停机、断电、验电并挂牌上锁（LOTO），关闭进出口阀并泄压、排空；本机可能无预警自动进入冲洗，禁止带压拆检或擅自扩孔；电气/控制器检查由合格电工或受训人员按随机手册进行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查排污/排水管、冲洗阀、压差开关和控制器，保持设备处于良好状态；不把其他品牌/结构的管径或压力设定套到本系列。

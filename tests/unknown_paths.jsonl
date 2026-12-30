@@ -257,3 +257,19 @@
 {"id": "up257", "type": "dissolved-air-flotation", "answers": ["solids_carryover", "dosing_fault"], "expect_outcome": "o_eff_dosing", "expect_level": "suspected"}
 {"id": "up258", "type": "dissolved-air-flotation", "answers": ["rake_not_run", "powered", "vfd_fault"], "expect_outcome": "o_rake_vfd", "expect_level": "suspected"}
 {"id": "up259", "type": "dissolved-air-flotation", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up260", "type": "self-cleaning-filter", "answers": ["not_flush", "valve_closed"], "expect_outcome": "o_valve_closed", "expect_level": "confirmed"}
+{"id": "up261", "type": "self-cleaning-filter", "answers": ["not_flush", "dp_wrong"], "expect_outcome": "o_dp_control", "expect_level": "suspected"}
+{"id": "up262", "type": "self-cleaning-filter", "answers": ["not_flush", "neither"], "expect_outcome": "o_flush_teardown", "expect_level": "teardown"}
+{"id": "up263", "type": "self-cleaning-filter", "answers": ["rotor_high", "blocked"], "expect_outcome": "o_drain_blocked", "expect_level": "confirmed"}
+{"id": "up264", "type": "self-cleaning-filter", "answers": ["rotor_high", "clear"], "expect_outcome": "o_rotor_other", "expect_level": "teardown"}
+{"id": "up265", "type": "self-cleaning-filter", "answers": ["low_inlet", "valve_not_open"], "expect_outcome": "o_inlet_valve", "expect_level": "confirmed"}
+{"id": "up266", "type": "self-cleaning-filter", "answers": ["low_inlet", "open_low"], "expect_outcome": "o_inlet_supply", "expect_level": "suspected"}
+{"id": "up267", "type": "self-cleaning-filter", "answers": ["low_inlet", "normal"], "expect_outcome": "o_inlet_other", "expect_level": "teardown"}
+{"id": "up268", "type": "self-cleaning-filter", "answers": ["high_dp", "blocked"], "expect_outcome": "o_coarse_blocked", "expect_level": "confirmed"}
+{"id": "up269", "type": "self-cleaning-filter", "answers": ["high_dp", "clean"], "expect_outcome": "o_dp_other", "expect_level": "teardown"}
+{"id": "up270", "type": "self-cleaning-filter", "answers": ["no_flow", "isolating_closed"], "expect_outcome": "o_isolating_closed", "expect_level": "confirmed"}
+{"id": "up271", "type": "self-cleaning-filter", "answers": ["no_flow", "inlet_blocked"], "expect_outcome": "o_inlet_blocked", "expect_level": "confirmed"}
+{"id": "up272", "type": "self-cleaning-filter", "answers": ["no_flow", "neither"], "expect_outcome": "o_flow_other", "expect_level": "teardown"}
+{"id": "up273", "type": "self-cleaning-filter", "answers": ["controller", "controller_fault"], "expect_outcome": "o_controller", "expect_level": "suspected"}
+{"id": "up274", "type": "self-cleaning-filter", "answers": ["controller", "external_fault"], "expect_outcome": "o_external_control", "expect_level": "confirmed"}
+{"id": "up275", "type": "self-cleaning-filter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

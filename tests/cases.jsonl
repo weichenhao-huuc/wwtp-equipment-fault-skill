@@ -934,3 +934,9 @@
 {"id": "c934", "kind": "diagnose", "text": "溶气气浮底部集泥锥打不开 排泥电磁阀故障 自动阀污堵", "expect": "daf-wws-rsp6l-bottom-cone-not-opening"}
 {"id": "c935", "kind": "diagnose", "text": "溶气气浮池液位上升 进水流量增大 池内积泥", "expect": "daf-wws-rsp6l-water-level-rising"}
 {"id": "c936", "kind": "diagnose", "text": "溶气气浮出水带泥 化学加药不当 pH 超出范围 浮渣层过厚", "expect": "daf-wws-rsp6l-solids-carryover-effluent"}
+{"id": "c937", "kind": "diagnose", "text": "Amiad Filtomat M100 自清洗过滤器不冲洗，压差到了也不动作", "expect": "self-cleaning-filter-amiad-m100-not-flushing"}
+{"id": "c938", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器转子腔压力过高，冲洗时转子腔压力不下降", "expect": "self-cleaning-filter-amiad-m100-rotor-chamber-high-pressure"}
+{"id": "c939", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器进口压力不足，进口阀未全开", "expect": "self-cleaning-filter-amiad-m100-low-inlet-pressure"}
+{"id": "c940", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器粗滤网堵塞，运行压差超过 0.7 bar", "expect": "self-cleaning-filter-amiad-m100-high-dp-coarse-filter"}
+{"id": "c941", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器水不流过，进出口隔离阀关闭", "expect": "self-cleaning-filter-amiad-m100-no-flow"}
+{"id": "c942", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器控制器故障，控制面板无显示", "expect": "self-cleaning-filter-amiad-m100-controller-malfunction"}

@@ -457,3 +457,6 @@
 {"id": "i463", "text": "World Water Works RSP-6L 溶气气浮池出水带泥", "expect": "line:dissolved-air-flotation-worldwaterworks-rsp6l"}
 {"id": "i464", "text": "RSP-6L DAF 溶气泵低压报警", "expect": "line:dissolved-air-flotation-worldwaterworks-rsp6l"}
 {"id": "i465", "text": "溶气气浮装置刮渣机堵转", "expect": "type:dissolved-air-flotation"}
+{"id": "i466", "text": "自清洗过滤器不自动冲洗，压差到了也不动作", "expect": "type:self-cleaning-filter"}
+{"id": "i467", "text": "自清洗过滤器正常运行时压差超过 0.7 bar，怀疑粗滤网堵塞", "expect": "type:self-cleaning-filter"}
+{"id": "i468", "text": "Amiad Filtomat M104XLP 自清洗过滤器排污管不畅", "expect": "line:self-cleaning-filter-amiad-m100"}

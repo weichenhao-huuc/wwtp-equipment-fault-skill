@@ -65,3 +65,7 @@
 {"id": "un65", "text": "ClO2 发生器 预储液罐过满 电磁阀关不严", "expect": "type:chlorine-dioxide-generator"}
 {"id": "un66", "text": "溶气气浮池出水带泥，顶部浮渣层过薄", "expect": "type:dissolved-air-flotation"}
 {"id": "un67", "text": "DAF 溶气泵压力报警，刮渣电机不转", "expect": "type:dissolved-air-flotation"}
+{"id": "un68", "text": "自清洗过滤器不冲洗，相关阀门都开着", "expect": "type:self-cleaning-filter"}
+{"id": "un69", "text": "Amiad Filtomat M100 转子腔压力过高，排水管堵塞", "expect": "type:self-cleaning-filter"}
+{"id": "un70", "text": "自清洗过滤器控制面板报警，控制器故障", "expect": "type:self-cleaning-filter"}
+{"id": "un71", "text": "纤维转盘滤池反冲洗泵不出水，滤布破损", "expect": "type:fiber-disc-filter"}

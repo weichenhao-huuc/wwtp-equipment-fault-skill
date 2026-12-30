@@ -1,0 +1,55 @@
+id: self-cleaning-filter-amiad-m100-high-dp-coarse-filter
+equipment: 自清洗过滤器（自动反冲洗过滤器/自清洗滤水器）
+applies_to:
+  brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+  series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+  models:
+  - M104XLP
+  - M106XLP
+  - M108LP
+  - M110P
+title: Amiad Filtomat M100 自清洗过滤器正常运行压差超过 0.7 bar（粗滤网堵塞）
+phenomenon:
+- 自清洗过滤器压差高
+- Filtomat M100 压差超过 0.7 bar
+- Amiad M100 压差报警
+- 自清洗过滤器压差超过 10 psi
+- 自清洗过滤器粗滤网堵塞
+- Pressure differential exceeds 0.7 bar (10 psi) during normal operation
+triage:
+- id: q1
+  ask: 停机断电挂牌、关闭进出口阀并泄压后拆检粗滤网（coarse filter，RPP）：是否明显堵塞或附着杂物？
+  why: 对应 16-r5 唯一原因“Coarse filter is blocked”；粗滤网 RPP 不自动清洗，需人工检查/清理。
+  options:
+  - key: blocked
+    text: 是，粗滤网明显堵塞或附着杂物
+    conclude:
+    - c1
+  - key: clean
+    text: 否，粗滤网未见明显堵塞
+    other: 粗滤网未见堵塞。手册 16-r5 仅列“粗滤网堵塞”，请复核压差表/压差开关、细滤网及运行流量，不要用细滤网堵塞冒充粗滤网原因；联系厂家/授权服务，不擅自调整控制器压差设定。
+  - key: unknown
+    text: 不确定，未拆检粗滤网
+    other: 尚未拆检粗滤网。请停机隔离泄压后按手册检查粗滤网（RPP 粗滤网不自动清洗），未确认前不要调整控制器压差设定或扩孔；不把其他设备的压差阈值套到本系列。
+causes:
+- id: c1
+  cause: 粗滤网堵塞（Coarse filter is blocked）
+  prior: high
+  confirm: 停机隔离泄压后拆检确认粗滤网（coarse filter，RPP）被杂物堵塞；清理后运行压差回落到 0.7 bar（10 psi）以下。
+  fix: 按手册原文：检查粗滤网（Check coarse filter）。粗滤网为 RPP、手册明确不自动清洗，需要人工拆检/清理；不写成自动反冲洗粗滤网，不把本项等同于细滤网、进口管路（16-r6）或排水管（16-r3）堵塞。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r5（Troubleshooting，p16，Pressure differential exceeds 0.7 bar (10 psi) during normal operation）
+    quote: Coarse filter is blocked
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r5（Troubleshooting，p16，Pressure differential exceeds 0.7 bar (10 psi) during normal operation）
+    quote: Check coarse filter
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 压差高/粗滤网堵塞时若伴随异常声响/振动、大量漏水或泵/电机严重故障，立即停机；拆检粗/细滤网、端盖或集污器前必须停机、断电、验电并挂牌上锁（LOTO），关闭进出口阀并泄压、排空；本机可能无预警自动进入冲洗，禁止带压拆盖；电气/控制器检查由合格电工或受训人员按随机手册进行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查粗滤网、细滤网、压差开关和控制器，保持设备处于良好状态；不把其他品牌/结构的压差阈值套到本系列。

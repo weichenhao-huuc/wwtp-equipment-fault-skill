@@ -1,0 +1,55 @@
+id: self-cleaning-filter-amiad-m100-controller-malfunction
+equipment: 自清洗过滤器（自动反冲洗过滤器/自清洗滤水器）
+applies_to:
+  brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+  series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+  models:
+  - M104XLP
+  - M106XLP
+  - M108LP
+  - M110P
+title: Amiad Filtomat M100 自清洗过滤器控制器故障（仅指向控制器操作手册，不含内部故障码）
+phenomenon:
+- 自清洗过滤器控制器故障
+- Filtomat M100 控制器故障
+- Amiad M100 控制器报警
+- 自清洗过滤器控制面板无显示
+- 自清洗过滤器控制器异常
+- Controller malfunction
+triage:
+- id: q1
+  ask: 停机断电挂牌并确认供电、外部接线、急停等外部条件正常后，由合格电工/受训人员按控制器手册（Amiad AMC Controllers 6&12 Solenoids 910101-000499）核查控制器与电磁阀：是否为控制器本体故障，还是外部电气/电磁阀问题？
+  why: 对应 16-r8 唯一原因“Controller malfunction”；本手册不含控制器内部故障码/电路图，只指向控制器操作手册。
+  options:
+  - key: controller_fault
+    text: 是，按控制器操作手册检查确认控制器本体故障
+    conclude:
+    - c1
+  - key: external_fault
+    text: 否，发现供电、接线、急停或电磁阀等外部电气问题
+    other: 发现外部电气/电磁阀问题：本手册 p16 仅列“Controller malfunction”并指向控制器操作手册，未给控制器内部原因/处置；请按 Amiad AMC Controllers 6&12 Solenoids 910101-000499 或联系厂家处理，不把外部电气故障写成手册确认的控制器故障。
+  - key: unknown
+    text: 不确定，未按控制器手册检查供电/接线/电磁阀
+    other: 尚未确认是否控制器故障。请由合格电工/受训人员断电挂牌后按控制器手册检查供电、接线和电磁阀；本手册不含控制器内部故障码、接线图和电磁阀参数，不得编造或带电拆线。
+causes:
+- id: c1
+  cause: 控制器故障（Controller malfunction；手册未给内部原因，仅指向控制器操作手册）
+  prior: low
+  confirm: 按控制器手册检查确认控制器故障；本手册仅列 Controller malfunction，未给故障码/判定阈值，需按 Amiad AMC Controllers 6&12 Solenoids 910101-000499 或厂家资料核实。
+  fix: 按手册原文：请参阅控制器操作手册（Please Refer to the Controller's operation Manual (Amiad AMC Controllers 6&12 Solenoids 910101-000499)）。本手册不含控制器内部故障码、接线图和电磁阀参数，不臆造处置；断电挂牌后由合格电工/受训人员按控制器手册排查。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r8（Troubleshooting，p16，Controller malfunction）
+    quote: Controller malfunction
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r8（Troubleshooting，p16，Controller malfunction）
+    quote: Please Refer to the Controller's operation Manual (Amiad AMC Controllers 6&12 Solenoids 910101-000499)
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 控制器故障/报警时若伴随冒烟、焦糊、异常声响/振动、大量漏水或泵/电机严重故障，立即停机断电并撤人；检查控制器、供电、接线或电磁阀前必须停机、断电、验电并挂牌上锁（LOTO），电气/控制器检查由合格电工或受训人员按控制器手册进行，禁止带电拆线、短接或屏蔽报警；本手册不含控制器内部故障码/电路图，不臆造处置。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查控制器、压差开关、冲洗阀和排污/排气管路，保持设备处于良好状态；不把其他品牌/型号的控制参数或故障码套到本系列。

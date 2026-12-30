@@ -636,6 +636,12 @@ manuals:
     source_url: https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2020-P-W-0014/operations/2012-Operation-and-Maintenance-Manual-Part-1.pdf
     note: 'World Water Works, Inc.《Operation and Maintenance Manual — Dissolved Air Flotation (DAF)》（RSP-6L，Mountaire Selbyville, DE，Job # WWW 11-225，P.O. # 10-275-0001，Manual revision 3.0，封面签署 2012-05-25，英文；DNREC 公开听证卷宗 2020-P-W-0014 托管的厂商完整 O&M 手册扫描 PDF，带网页文本抽取层/OCR；非厂商官网直链；主手册印刷页 1–61 + 未连续编号表单/图纸 + 嵌入 Nikuni 泵手册/Roots 鼓风机手册等附件，DNREC 为 Part 1 分卷、整卷 PDF 总页数未核）。只覆盖 RSP-6L 2012 年 Mountaire Selbyville 项目成套装置（供货范围 without flocculator；2 运行 + 1 安装备用 Nikuni M80SP-1 40 HP 溶气泵、3 台 Boerger PL200 5 HP 污泥泵、Motovario 5 HP 刮渣减速电机、斜板/链条刮板/底部集泥锥/出水堰、NEMA 4 控制柜），不含 World Water Works 其他系列/项目、传统溶气罐+释放器 DAF、CAF/电絮凝/隔油气浮及独立加药/泵/鼓风机/控制柜。第 6.E.c 节 Troubleshooting（p.56–57）3 表 26 行 6.E.c-r1–r26 逐行摘录；OCR `roto meter`、`Solids build up`、r1 处置列序错位、封面 2400/2100 GPM MAX 并存、正文 1–2" 与 r23 about 6" 并存、Part 1 总页数未确认均照录标注。'
     excerpt_date: '2026-12-30'
+  self-cleaning-filter-amiad-m100:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://amiad.com/wp-content/uploads/2021/11/M104XLP-M106XLP-M108LP-M110P_-Electronic_910101-000443_-CE_10.2021_EN.pdf
+    note: 'Amiad Water Systems Ltd.《Filtomat M100 Series — Models: M104XLP, M106XLP, M108LP, M110P — Electronically-Controlled — Installation, Operation and Maintenance Instructions》（Ref: 910101-000443 / 10.2021，31 页，英文，封面 Original Instructions），Amiad 官网公开完整原厂 IOM PDF。只覆盖 M100 系列电子控制版 M104XLP/M106XLP/M108LP/M110P（4/6/8/10" 进出口）压力式自清洗过滤器，不含 Amiad 其他系列、AMC 控制器内部资料（控制器另见 910101-000499）、纤维转盘滤池/格栅/砂滤/膜系统/手动过滤器。Troubleshooting（p16，无章节号，主审核定 cause_key 16-r1–16-r8）为 6 问题/8 原因行；手册内部 p4 最小工作压力 2.5 bar 与 p14/p15/p16 r4 的 2 bar、p4 排气阀 40 mm 与 p14/p15 管径最小 75 mm、p4 冲洗 15 s 与 p13 8–15 s 不一致，p6–7/p17 疑留 Pneumatics/ADI-P 模板文字，均照录不统一；无分型号流量表、无控制器故障码、无预防性维护周期。'
+    excerpt_date: '2026-12-30'
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3477,3 +3483,12 @@ cases:
     source_url: https://www.mla.com.au/contentassets/8cd0b83194e24a619438fb690759a5a0/p.pip.0141_final_report.pdf
     note: 'Meat & Livestock Australia Limited（MLA）官网公开项目最终报告《Churchill Abattoir (CA) large scale demonstration wastewater recycling plant — Final Report P.PIP.0141》，Mike Spence（Churchill Abattoirs）；MLA 为澳大利亚肉类畜牧行业研发机构（行业官方公开报告，非政府监管报告、非同行评议）；报告封面 2006-04、正文数据截至 2007-06（文件按 2007 登记）。对象为昆士兰 Churchill Abattoir 100 kL 旧 DAF 池（无品牌型号）：池底约 1–2 m 部分堆肥化牛油/其他固废板结、池壁大量脂肪沉积与锈蚀，停机清空、去除多余牛油、磷酸/单宁酸处理并食品级环氧重涂；处置结果仅称 treatment worked exceptionally well 与改作储水，无停运前出水/液位数据。跨行业、无品牌型号低置信弱旁证：主审仅采纳 r25（底部积泥/固废→停机清理），不挂 r20/r24/r26，不证明出水带泥、液位上升或集泥锥吹扫不足/延长吹扫有效，不借 1–2 m、100 kL、磷酸/单宁酸/食品级环氧等数值与工艺，不计型号级覆盖。'
     excerpt_date: '2026-12-30'
+  longtan-hydropower-filter-drain-pipe-clog-2009:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://hshz.cbpt.cnki.net/WKD/WebPublication/wkTextContent.aspx?colType=4&st=03&yt=2009
+    note: '张宏亮、祁小丽《龙滩水电站技术供水滤水器结构分析和改造探讨》，《红水河》2009年第28卷第3期，77–79、82页，文章编号 1001-408X(2009)03-0077-03；题录经期刊官方目录与维普页核对，原刊 PDF 版面未取得，逐字引文据豆丁网公开全文副本核对。对象为龙滩水电站立式电动自动清污型滤水器（无品牌/型号，电动减速机+旋转刷刮刀+吸嘴反洗，DN500、过滤精度≤4 mm、2.5 MPa），非 Amiad Filtomat M100；排淤口 Φ20 mm 孔+DN40 管径偏小被大杂质/缠绕物堵塞，改造扩至 DN80、底部单独排淤口电动球阀、上下排污口分设电动球阀并改 PLC 排污程序。跨品牌/跨结构/无型号；原文未记录转子腔压力过高（Excessive pressure in the rotor chamber）症状、无改造后量化效果。主审裁定（任务150）：按任务148先例驳回挂载，不进入任何 fault YAML，仅作 C3 边界/近失材料保留，不计型号级覆盖，不套数值。'
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.docin.com/p-357157684.html
+    - http://lib.cqvip.com/Qikan/Article/Detail?id=30780312

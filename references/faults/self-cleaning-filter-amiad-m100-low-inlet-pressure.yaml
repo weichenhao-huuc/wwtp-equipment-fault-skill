@@ -1,0 +1,55 @@
+id: self-cleaning-filter-amiad-m100-low-inlet-pressure
+equipment: 自清洗过滤器（自动反冲洗过滤器/自清洗滤水器）
+applies_to:
+  brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+  series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+  models:
+  - M104XLP
+  - M106XLP
+  - M108LP
+  - M110P
+title: Amiad Filtomat M100 自清洗过滤器进口压力不足（进口阀未全开）
+phenomenon:
+- 自清洗过滤器进口压力不足
+- Filtomat M100 进口压力低
+- Amiad M100 进口压力不足
+- 自清洗过滤器冲洗时进口压力低于 2 bar
+- 自清洗过滤器进口阀未全开
+- Insufficient inlet pressure
+triage:
+- id: q1
+  ask: 查看进口压力表/控制器，并在安全条件下核对进口阀开度：进口阀是否未全开？
+  why: 对应 16-r4 唯一原因“Inlet valves not fully open”；如已全开则按手册评估提高进口压力/冲洗时节流出口，不要盲目操作。
+  options:
+  - key: not_open
+    text: 是，进口阀未全开
+    conclude:
+    - c1
+  - key: open_low
+    text: 否，进口阀已全开，但进口压力仍低于手册 p16 r4 所述 2 bar（30 psi）
+    other: 进口阀已全开但压力仍低。手册 16-r4 处置还包括提高进口压力，或在冲洗周期节流出口以提高压力；请核对上游供水/泵/过滤器压损和冲洗时压力，不要擅自关闭出口阀或超压运行。手册 p4 最小工作压力 2.5 bar 与 p16 r4 的 2 bar 口径不一致，本行只照录 p16 的 2 bar（30 psi），不混用。
+  - key: unknown
+    text: 不确定，未确认进口阀开度或进口压力
+    other: 尚未确认进口阀开度与进口压力。请由受训人员查看进口压力表并确认进口阀全开，未确认前不要强制手动冲洗或带压拆阀；不套用其他系列压力值。
+causes:
+- id: c1
+  cause: 进口阀未全开（Inlet valves not fully open）
+  prior: high
+  confirm: 现场核对进口阀未全开，进口压力低于手册 p16 r4 所述 2 bar（30 psi）；将进口阀开至最大后进口压力恢复。
+  fix: 按手册原文：将进口阀开至最大；提高进口压力，或在冲洗周期节流出口以提高压力（Open inlet valves to maximum. Increase the inlet pressure or throttle the outlet to increase pressure during the flush cycle.）。只照录 p16 r4 的 2 bar（30 psi）口径，不把 p4 的 2.5 bar 改写为本行阈值；不套用其他系列压力值。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r4（Troubleshooting，p16，Insufficient inlet pressure (less than 2 bar—30 psi)）
+    quote: Inlet valves not fully open
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r4（Troubleshooting，p16，Insufficient inlet pressure (less than 2 bar—30 psi)）
+    quote: Open inlet valves to maximum. Increase the inlet pressure or throttle the outlet to increase pressure during the flush cycle.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 进口压力异常时若伴随异常声响/振动、大量漏水或泵/电机严重故障，立即停机；检查进口阀、压力表或管路前必须停机、断电、验电并挂牌上锁（LOTO），关闭进出口阀并泄压；不得擅自关闭出口阀来提压或超压运行；电气/控制器检查由合格电工或受训人员按随机手册进行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查进口阀、压力表、压差开关、控制器和管路，保持设备处于良好状态；不把其他品牌/系列的压力设定或最小工作压力套到本系列。

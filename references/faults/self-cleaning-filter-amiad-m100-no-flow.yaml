@@ -1,0 +1,84 @@
+id: self-cleaning-filter-amiad-m100-no-flow
+equipment: 自清洗过滤器（自动反冲洗过滤器/自清洗滤水器）
+applies_to:
+  brand: Amiad Water Systems Ltd.（以色列 Amiad，阿米阿德/AMIAD）
+  series: Filtomat M100 Series 电子控制版（M104XLP / M106XLP / M108LP / M110P，Ref 910101-000443 / 10.2021）
+  models:
+  - M104XLP
+  - M106XLP
+  - M108LP
+  - M110P
+title: Amiad Filtomat M100 自清洗过滤器水不流过（进口管路堵塞或隔离阀关闭）
+phenomenon:
+- 自清洗过滤器水不流过
+- Filtomat M100 不出水
+- Amiad M100 断流
+- 自清洗过滤器无流量
+- 自清洗过滤器进出口隔离阀关闭
+- 自清洗过滤器进口管路堵塞
+- Water does not flow through the filter
+triage:
+- id: q1
+  ask: 停机并安全隔离后检查进出口隔离阀（isolating valves）：是否处于关闭状态？
+  why: 先核对 16-r7 隔离阀关闭（断流）；未关闭时再查 16-r6 进口管路堵塞。
+  options:
+  - key: closed
+    text: 是，进出口隔离阀处于关闭状态
+    conclude:
+    - c2
+  - key: open
+    text: 否，进出口隔离阀已开启
+    then: q2
+  - key: unknown
+    text: 不确定，未确认隔离阀状态
+    then: q2
+- id: q2
+  ask: 在确认隔离阀已开、过滤器已隔离泄压后，检查进口管路（inlet lines，含前级管道、阀门和过滤器）：是否堵塞？
+  why: 对应 16-r6 进口管路堵塞；注意只指进口管路，不等于粗滤网/细滤网/排水管堵塞。
+  options:
+  - key: blocked
+    text: 是，进口管路堵塞
+    conclude:
+    - c1
+  - key: clear
+    text: 否，隔离阀已开且进口管路未见堵塞
+    other: 隔离阀已开、进口管路未见堵塞但仍无水流。本故障表仅列进口管路堵塞和隔离阀关闭两条原因；请复核出口/下游管路、过滤器内部堵塞或上游供水，不要盲目拆壳体或带电检查控制器。
+  - key: unknown
+    text: 不确定，未检查进口管路
+    other: 尚未确认进口管路是否堵塞。请核对隔离阀开度并隔离泄压后检查进口管路，未确认前不要打开端盖或带电查线；不套用其他设备管径/流量。
+causes:
+- id: c1
+  cause: 进口管路堵塞（Inlet lines blocked）
+  prior: medium
+  confirm: 停机隔离泄压后检查发现进口管路堵塞；清理/恢复进口管路后水恢复流过过滤器。
+  fix: 按手册原文：检查进口管路（Check inlet lines）。本项只指进口管路，不等同于粗滤网（16-r5）、排水管（16-r3）或细滤网堵塞；不套用其他设备管径/流量。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r6（Troubleshooting，p16，Water does not flow through the filter）
+    quote: Inlet lines blocked
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r6（Troubleshooting，p16，Water does not flow through the filter）
+    quote: Check inlet lines
+- id: c2
+  cause: 隔离阀关闭（Isolating valves are closed）
+  prior: high
+  confirm: 现场核对进出口隔离阀处于关闭状态；打开隔离阀后恢复水流。
+  fix: 按手册原文：打开隔离阀（Open isolating valves）。本项对应 16-r7“断流/隔离阀关闭”，不等同于 16-r1“不冲洗/阀门关闭”，也不等同于 16-r4“进口阀未全开”；不要混挂。
+  sources:
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r7（Troubleshooting，p16，Water does not flow through the filter）
+    quote: Isolating valves are closed
+  - type: manual
+    doc: self-cleaning-filter-amiad-m100
+    section: 16-r7（Troubleshooting，p16，Water does not flow through the filter）
+    quote: Open isolating valves
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 断流时若伴随异常声响/振动、大量漏水或泵/电机严重故障，立即停机；检查隔离阀、进口管路或拆检端盖前必须停机、断电、验电并挂牌上锁（LOTO），关闭进出口阀并泄压；本机可能无预警自动进入冲洗，禁止带压拆检或强行开启卡涩阀门；电气/控制器检查由合格电工或受训人员按随机手册进行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查隔离阀、进口管路、粗/细滤网、压差开关和控制器，保持设备处于良好状态；不把其他品牌/结构的管径或流量阈值套到本系列。
