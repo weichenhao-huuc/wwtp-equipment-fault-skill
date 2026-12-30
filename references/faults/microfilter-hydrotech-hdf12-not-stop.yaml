@@ -1,0 +1,146 @@
+id: microfilter-hydrotech-hdf12-not-stop
+equipment: 微滤机 / 转鼓微滤机（常压重力式转鼓微滤机）
+applies_to:
+  brand: Hydrotech AB (A Veolia Solutions & Technologies Company)
+  series: Drumfilter HDF 12、16、20、24 系列（Operation & maintenance manual，40 页英文，ManualsLib 公开全文副本）
+  models:
+  - HDF 12 series
+  - HDF 16 series（不含 HDF16-1G）
+  - HDF 20 series
+  - HDF 24 series（封面/p5 列为 24 series，p9 章节标题漏写；具体配置按铭牌）
+title: Hydrotech HDF 12/16/20/24 转鼓微滤机时间继电器设定时间到后仍不停
+phenomenon:
+- 转鼓微滤机反洗一直不停
+- 滤机不停
+- 反洗不停
+- 微滤机到时间了还不停
+- 鼓式微滤机连续旋转不停机
+- 转鼓微滤机不停机
+- Hydrotech HDF 反洗不停
+- 时间继电器到点后滤机不停止
+- 液位传感器一直有信号
+- 转鼓微滤机灵敏度太高不停
+triage:
+- id: q1
+  ask: 停机断电挂牌并隔离后，检查液位传感器与滤机槽体/机架之间：是否有生物附着、污泥或杂物造成持续接触？
+  why: 先查最直观的传感器与槽体/机架异物接触（9-r5），不用拆继电器。
+  options:
+  - key: contact
+    text: 是，传感器与槽体/机架之间有生物附着、污泥或杂物持续接触
+    conclude:
+    - c1
+  - key: clean
+    text: 否，传感器与槽体/机架之间未见异物接触
+    then: q2
+  - key: unknown
+    text: 不确定，未检查传感器与槽体/机架之间
+    then: q2
+- id: q2
+  ask: 通电观察：水位已降到液位传感器以下时，液位继电器红灯是否仍不熄灭（手册正常应在水离开传感器后熄灭）？
+  why: 先用红灯状态区分 9-r8 液位继电器无法复位，再查时间继电器时序。
+  options:
+  - key: stays_on
+    text: 是，水位已低于传感器，液位继电器红灯仍不熄灭
+    conclude:
+    - c4
+  - key: turns_off
+    text: 否，水位低于传感器后红灯能熄灭
+    then: q3
+  - key: unknown
+    text: 不确定，没观察或看不懂指示灯
+    then: q3
+- id: q3
+  ask: 通电观察时间继电器指示灯：绿灯是否常亮；液位继电器红灯亮（水与传感器接触）时，时间继电器红灯是否在接触期间并持续到设定延时结束都亮、延时到后熄灭？
+  why: 按手册 LED 判据核对 9-r7 时间继电器是否损坏，避免把供电问题误判为继电器损坏。
+  options:
+  - key: green_off
+    text: 绿灯不亮（无电或指示灯不亮）
+    other: 先由合格电工核对时间继电器供电、保险、接线与指示灯；手册 9-r5～9-r8 以时间继电器/液位继电器通电指示灯正常为前提，供电异常不在本表四条原因内，禁止带电拆线或短接。
+  - key: timing_wrong
+    text: 绿灯常亮，但红灯亮/灭时序与上述不符
+    conclude:
+    - c3
+  - key: normal
+    text: 绿灯常亮，红灯时序正常（接触期间加设定延时亮，延时到熄灭）
+    then: q4
+  - key: unknown
+    text: 不确定，没观察或看不懂指示灯
+    then: q4
+- id: q4
+  ask: 检查液位继电器灵敏度旋钮/范围：是否设得过高（靠近 MAX 或更高灵敏度档，尤其高电导率水）？
+  why: 查 9-r6 灵敏度设定过高；与“不启动”向 MAX 调高方向相反。
+  options:
+  - key: high
+    text: 是，灵敏度旋钮/范围设得过高
+    conclude:
+    - c2
+  - key: normal
+    text: 否，灵敏度旋钮/范围未见异常
+    other: 手册“不停机”组四条原因（传感器与槽体/机架持续接触、液位继电器灵敏度过高、时间继电器损坏、液位继电器红灯不熄灭）均未确认。请由合格电工复核液位/时间继电器接线、传感器与机架绝缘/等电位及供电，联系厂家或授权服务；不要带电拆线、盲目改时间/灵敏度或套用其他型号参数。
+  - key: unknown
+    text: 不确定，未查看灵敏度旋钮或范围
+    other: 尚未确认液位继电器灵敏度设置。请由受训人员按随机手册查看灵敏度旋钮/范围（注意不要与时间继电器延时混淆），并由合格电工复核接线与供电；未确认前不要带电拆线，联系厂家或授权服务。
+causes:
+- id: c1
+  cause: 液位传感器与滤机槽体/机架之间存在持续接触（There is permanent contact between the level sensor and the filter tank/frame.）
+  prior: high
+  confirm: 停机断电挂牌并隔离后检查液位传感器与槽体/机架之间，发现生物附着、污泥或杂物造成持续接触。
+  fix: 清除传感器与槽体/机架之间可能造成接触的异物，例如生物附着（Remove anything that could create contact between the sensor and the filter tank/frame, e.g. biological growth.）。清理前停机断电挂牌并隔离/泄压，按现场生物膜/污泥防护要求佩戴手套、护目镜；不要改用 9-r2 的“检查电缆/紧固螺钉”处置替代。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r5（Troubleshooting，p37，Problem 2）
+    quote: "A. There is permanent contact between the level sensor and the filter tank/frame."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r5（Troubleshooting，p37，Problem 2）
+    quote: "A. Remove anything that could create contact between the sensor and the filter tank/frame, e.g. biological growth."
+- id: c2
+  cause: 液位继电器灵敏度设定过高（The level relay is set to excessively high sensitivity.）
+  prior: medium
+  confirm: 检查发现液位继电器灵敏度旋钮靠近 MAX 或设在更高灵敏度档（尤其高电导率水）；向 MIN 方向调低或改更低灵敏度范围后滤机能停止。
+  fix: 将液位继电器向 MIN 方向调低液位传感器灵敏度；若仍不停，按手册 6.2.6 切换到更低灵敏度范围（Reduce the level sensor's sensitivity by setting the level relay towards MIN sensitivity. If this is not enough, switch to a lower sensitivity range (see 6.2.6).）。手册未给具体电导率/灵敏度数值，不套用其他品牌/型号参数；本项只对应 9-r6，与 9-r1“低电导率不启动”方向相反。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r6（Troubleshooting，p37，Problem 2）
+    quote: "B. The level relay is set to excessively high sensitivity."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r6（Troubleshooting，p37，Problem 2）
+    quote: "B. Reduce the level sensor's sensitivity by setting the level relay towards MIN sensitivity. If this is not enough, switch to a lower sensitivity range (see 6.2.6)."
+- id: c3
+  cause: 时间继电器损坏（The time relay is defective.）
+  prior: medium
+  confirm: 通电时绿灯应常亮；液位继电器红灯亮（水与传感器接触）时，时间继电器红灯应在接触期间并持续到设定延时结束都亮，延时到后熄灭。若绿灯常亮但红灯时序不符，按 9-r7 判据确认/高度怀疑时间继电器损坏。
+  fix: 更换损坏的时间继电器（Replace the defective time relay.）。更换前由合格电工确认供电、接线与液位继电器回路；手册未给时间继电器可调时间范围/型号/端子号，不补造。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r7（Troubleshooting，p37，Problem 2）
+    quote: "C. The time relay is defective. When the red LED on the level relay is on, the red LED on the time relay should also be on for as long as the water is in contact with the level sensor, plus the time set on the time relay. The green LED should always be on (when the relay is powered)."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r7（Troubleshooting，p37，Problem 2）
+    quote: "C. Replace the defective time relay."
+- id: c4
+  cause: 液位继电器损坏（The level relay is defective.；水位降到传感器以下红灯不熄灭）
+  prior: high
+  confirm: 水位已降到液位传感器以下时，液位继电器红灯仍不熄灭（手册正常应熄灭），且已排除传感器与槽体/机架持续接触。
+  fix: 更换损坏的液位继电器（Replace the defective level relay.）。更换前由合格电工确认供电、接线与传感器回路；本项只对应 9-r8“水位低于传感器红灯不熄灭”，与 9-r3“水已到传感器但红灯不亮”同词不同现象，保留两项，不合并。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r8（Troubleshooting，p37，Problem 2）
+    quote: "D. The level relay is defective. The red LED does not turn off when the water level drops below the sensor's level."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r8（Troubleshooting，p37，Problem 2）
+    quote: "D. Replace the defective level relay."
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 滤机不停会造成转鼓连续旋转和反洗持续运行；若出现电机严重故障、突然异常声响/振动、轴承温升过高、大量漏水或滤布/喷嘴损坏，立即停机断电。检查液位传感器、接线、继电器或清理生物附着前必须停机、切断电源、验电并挂牌上锁（LOTO）；反洗水压力 7–9 bar，检查反洗管路/喷嘴前先隔离泄压；禁止运行中把手、工具伸入转鼓、链条或喷嘴，电气检查由合格电工或受训人员按手册进行；接触生物膜/污泥时佩戴手套、护目镜等防护。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查液位传感器、液位继电器/时间继电器、控制电缆、机架接地/固定螺钉与驱动链条，保持设备良好状态；不把其他品牌/型号的电导率、继电器型号、时间范围或灵敏度档位套到本系列。

@@ -76,3 +76,6 @@
 {"id": "un76", "text": "臭氧消毒设备 氧气含量过小", "expect": "type:ozone-generator"}
 {"id": "un77", "text": "MBR膜组件 产水浊度升高", "expect": "type:mbr-membrane"}
 {"id": "un78", "text": "TMR140 膜组件 曝气不均匀", "expect": "type:mbr-membrane"}
+{"id": "un79", "text": "转鼓微滤机水位到了液位传感器但不启动，液位继电器红灯不亮", "expect": "type:microfilter"}
+{"id": "un80", "text": "Hydrotech HDF12 转鼓微滤机时间继电器到点后反洗一直不停", "expect": "type:microfilter"}
+{"id": "un81", "text": "鼓式微滤机滤布堵塞，反洗喷嘴不出水", "expect": "type:microfilter"}

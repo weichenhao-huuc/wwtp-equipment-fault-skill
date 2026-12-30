@@ -1,0 +1,209 @@
+# 通用微滤机/转鼓微滤机未知型号排故树（不写品牌、型号、具体阈值；不引用型号级 cause_key）
+schema_version: 1
+id: microfilter
+name: 微滤机 / 转鼓微滤机（未确认系列/型号）
+category: filtration-membrane
+catalog_status: active
+safety:
+  - 检查液位传感器、液位继电器、时间继电器、控制柜或清理传感器/槽体前必须停机、切断电源、验电并挂牌上锁（LOTO）；禁止带电拆线、短接继电器或屏蔽液位保护。
+  - 反洗水管路可能带压（常见反洗压力区间不在此通用树给出具体数值），检查反洗管、喷嘴或传感器前先隔离反洗水并泄压；禁止运行中把手、工具伸入转鼓、链条、滤布或喷嘴。
+  - 出现漏电、触电、冒烟、焦糊、电机严重过热、异常声响/振动、大量漏水或滤布/喷嘴损坏时立即停机断电并撤人；电气检查由合格电工或受训人员按随机手册进行。
+  - 接触污水、污泥、生物膜或化学清洗液时按现场规程佩戴手套、护目镜/面罩等防护；进入槽体/滤机内部按有限空间与防坠落规程执行。
+  - 未知型号不输出电导率阈值、继电器型号/端子号、灵敏度档位数值、延时时间范围、反洗水压具体值、滤布/喷嘴间隙或电机参数，不套用其他品牌/型号数值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      not_start:
+        text: 鼓内水位已到液位传感器，但滤机不启动、不转或不反洗
+        next: q_start_selector
+      not_stop:
+        text: 时间继电器设定时间到后滤机仍不停，转鼓/反洗一直运行
+        next: q_stop_contact
+      other:
+        text: 其他现象（如滤布堵塞/破损、喷嘴堵塞、链条/驱动问题等）
+        result: o_other_symptom
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_start_selector:
+    ask: 停机断电挂牌后，先看液位继电器/控制面板上的 FILL/EMPTY 选择开关：它是否停在 FILL 位？
+    options:
+      fill:
+        text: 是，停在 FILL 位
+        result: o_fill_position
+      empty:
+        text: 否，停在 EMPTY 位
+        next: q_start_led
+      unknown:
+        text: 不确定，没看清或找不到该选择开关
+        next: q_start_led
+  q_start_led:
+    ask: 通电且水与液位传感器接触期间，看液位继电器指示灯：绿灯是否常亮、红灯是否同时亮？
+    options:
+      green_off:
+        text: 绿灯不亮（无电或指示灯不亮）
+        result: o_no_power
+      red_off:
+        text: 绿灯常亮，但水碰到传感器时红灯不亮
+        result: o_level_relay_not_start
+      normal:
+        text: 绿灯常亮，水碰到传感器时红灯也亮
+        next: q_start_water
+      unknown:
+        text: 不确定，没观察或看不懂指示灯
+        next: q_start_water
+  q_start_water:
+    ask: 了解现场水质或查看电导率记录：是否属于低电导率水（如较洁净的低矿化水；具体阈值按随机手册，本树不猜数值）？
+    options:
+      low:
+        text: 是，水质偏软/低电导率，或现场电导率读数明显偏低
+        result: o_low_conductivity
+      normal:
+        text: 否，不是低电导率水，或水质未见异常
+        next: q_start_earth
+      unknown:
+        text: 不确定，没有水质或电导率记录
+        next: q_start_earth
+  q_start_earth:
+    ask: 停机断电挂牌后，检查液位传感器/液位继电器电缆有无破损，以及拧入滤机机架的接地螺钉是否松动或缺失？
+    options:
+      damaged:
+        text: 有，发现电缆破损或接地螺钉松动/缺失
+        result: o_earth_fault
+      normal:
+        text: 没有，电缆完好且接地螺钉紧固
+        result: o_start_other
+      unknown:
+        text: 不确定，未检查电缆和接地螺钉
+        result: o_need_observation
+  q_stop_contact:
+    ask: 停机断电挂牌并隔离后，检查液位传感器与滤机槽体/机架之间：是否有生物附着、污泥或杂物造成持续接触？
+    options:
+      contact:
+        text: 是，存在生物附着/污泥/杂物造成持续接触
+        result: o_sensor_contact
+      clean:
+        text: 否，未见异物持续接触
+        next: q_stop_led
+      unknown:
+        text: 不确定，未检查传感器与槽体/机架之间
+        next: q_stop_led
+  q_stop_led:
+    ask: 通电观察：水位已降到液位传感器以下时，液位继电器红灯是否仍不熄灭（正常应熄灭）？
+    options:
+      stays_on:
+        text: 是，水位低于传感器后红灯仍不熄灭
+        result: o_level_relay_stuck
+      turns_off:
+        text: 否，红灯能熄灭
+        next: q_stop_time_led
+      unknown:
+        text: 不确定，没观察或看不懂指示灯
+        next: q_stop_time_led
+  q_stop_time_led:
+    ask: 通电观察时间继电器指示灯：绿灯是否常亮；液位继电器红灯亮（水与传感器接触）时，时间继电器红灯是否在接触期间并持续到设定延时结束都亮、延时到后熄灭？
+    options:
+      green_off:
+        text: 绿灯不亮（无电或指示灯不亮）
+        result: o_no_power
+      timing_wrong:
+        text: 绿灯常亮，但红灯亮/灭时序与上述不符
+        result: o_time_relay
+      normal:
+        text: 绿灯常亮，红灯时序正常（接触期间加设定延时亮，延时到熄灭）
+        next: q_stop_sensitivity
+      unknown:
+        text: 不确定，没观察或看不懂指示灯
+        next: q_stop_sensitivity
+  q_stop_sensitivity:
+    ask: 检查液位继电器灵敏度旋钮/范围：是否设得过高（靠近 MAX 或更高灵敏度档，尤其高电导率水）？
+    options:
+      high:
+        text: 是，灵敏度旋钮/范围设得过高
+        result: o_high_sensitivity
+      normal:
+        text: 否，灵敏度旋钮/范围未见异常
+        result: o_stop_other
+      unknown:
+        text: 不确定，未查看灵敏度旋钮或范围
+        result: o_need_observation
+outcomes:
+  o_fill_position:
+    level: confirmed
+    title: 已确认 FILL/EMPTY 选择开关在 FILL 位
+    finding: 停机断电挂牌后看到选择开关停在 FILL 位，可解释水位到达后滤机不启动。
+    action: 确认无检修挂牌或工艺隔离要求后，将选择开关置于 EMPTY 位并观察是否恢复启动；FILL/EMPTY 选择开关不是 AUTO/HAND 运行模式开关，不要混写。
+  o_no_power:
+    level: teardown
+    title: 继电器指示灯不亮，先查供电/保险/接线与指示灯
+    finding: 液位继电器或时间继电器通电指示灯不亮，不能据此判定继电器本体损坏；可能是供电、保险、接线或指示灯问题。
+    action: 由合格电工核对供电、保险、接线与指示灯；禁止带电拆线、短接继电器或屏蔽液位保护；恢复供电和指示正常后再按随机手册判断。
+    needs: 控制柜供电/保险检查记录、接线与指示灯状态照片
+  o_level_relay_not_start:
+    level: suspected
+    title: 高度怀疑液位继电器损坏（水到传感器但红灯不亮）
+    finding: 液位继电器绿灯常亮、水与传感器接触期间红灯不亮，符合随机手册“不启动”组中液位继电器损坏的指示判据；需先确认供电与接线正常。
+    action: 由合格电工断电挂牌后复核接线与传感器回路，按随机手册更换液位继电器；不输出电压、继电器型号、端子号或灵敏度档位数值。
+    needs: 液位继电器指示灯状态照片/视频、铭牌、随机手册
+  o_low_conductivity:
+    level: confirmed
+    title: 已确认现场水质偏低电导率
+    finding: 现场水质偏软/低电导率或电导率记录明显偏低，且已排除选择开关位置异常与液位继电器红灯不亮；低电导率水可能使液位检测灵敏度不足。
+    action: 按随机手册将液位继电器灵敏度向 MAX 方向调高，或改到更高灵敏度范围并观察是否恢复启动；具体阈值和档位以随机手册为准，不套用其他品牌/型号数值。
+    needs: 水质/电导率记录、液位继电器灵敏度设定照片、随机手册
+  o_earth_fault:
+    level: confirmed
+    title: 已发现传感器/继电器电缆破损或机架接地螺钉松动
+    finding: 停机断电挂牌后检查发现液位传感器/液位继电器电缆破损，或拧入滤机机架的接地/固定螺钉松动、缺失，可能破坏传感器经水与机架的电气接触。
+    action: 由合格电工按随机手册更换/修复受损电缆并紧固机架接地/固定螺钉；禁止带电拆线，不把“清洁传感器”当作本项处置（清除传感器与槽体异物是另一类不停机原因）。
+    needs: 电缆和机架接地螺钉检查照片、随机手册
+  o_start_other:
+    level: teardown
+    title: “不启动”组四条原因未确认，待进一步检查
+    finding: FILL/EMPTY 选择开关、液位继电器指示灯、低电导率与传感器接地均未见异常，现场“水位到传感器后不启动”原因待查。
+    action: 由合格电工复核供电、液位继电器接线/端子、传感器安装与机架等电位，联系厂家或授权服务；不要盲目改灵敏度范围或套用其他型号参数。
+    needs: 铭牌、随机手册、控制柜接线与传感器安装照片、供电/水质检查记录
+  o_sensor_contact:
+    level: confirmed
+    title: 已确认传感器与槽体/机架之间存在持续接触
+    finding: 检查发现液位传感器与滤机槽体/机架之间有生物附着、污泥或杂物造成持续接触，可解释时间继电器到点后滤机仍不停。
+    action: 停机断电挂牌并隔离/泄压后清除传感器与槽体/机架间异物（如生物附着）；按现场生物膜/污泥防护要求佩戴手套、护目镜，清理后复查滤机能否按延时停止。
+    needs: 传感器与槽体/机架接触部位照片、随机手册
+  o_level_relay_stuck:
+    level: suspected
+    title: 高度怀疑液位继电器损坏（水位低于传感器红灯不熄灭）
+    finding: 水位已降到液位传感器以下，液位继电器红灯仍不熄灭，且已排除传感器与槽体/机架持续接触；需先确认供电与接线正常。
+    action: 由合格电工断电挂牌后复核接线与传感器回路，按随机手册更换液位继电器；不输出电压、继电器型号或端子号。
+    needs: 液位继电器指示灯状态照片/视频、铭牌、随机手册
+  o_time_relay:
+    level: suspected
+    title: 高度怀疑时间继电器损坏（指示灯时序不符）
+    finding: 时间继电器绿灯常亮，但液位继电器红灯亮（水与传感器接触）时，时间继电器红灯未按“接触期间加设定延时保持亮、延时到熄灭”动作，符合随机手册时间继电器损坏的指示判据。
+    action: 由合格电工断电挂牌后复核供电、接线与液位继电器回路，按随机手册更换时间继电器；不输出电压、继电器型号、端子号或延时范围。
+    needs: 时间继电器指示灯时序视频/照片、铭牌、随机手册
+  o_high_sensitivity:
+    level: suspected
+    title: 已发现液位继电器灵敏度设得过高
+    finding: 现场检查发现液位继电器灵敏度旋钮靠近 MAX 或设在更高灵敏度档（尤其高电导率水），可能使传感器在水位下降后仍保持信号，导致滤机不停。
+    action: 按随机手册将液位继电器向 MIN 方向调低灵敏度，必要时改到更低灵敏度范围并观察滤机能否停止；方向与“低电导率不启动”相反，具体档位以随机手册为准。
+    needs: 灵敏度旋钮/范围照片、水质记录、随机手册
+  o_stop_other:
+    level: teardown
+    title: “不停机”组四条原因未确认，待进一步检查
+    finding: 传感器与槽体/机架接触、液位继电器红灯复位、时间继电器指示灯时序与灵敏度设定均未见异常，现场“时间继电器到点后仍不停”原因待查。
+    action: 由合格电工复核液位/时间继电器接线、传感器与机架绝缘/等电位及供电，联系厂家或授权服务；不要盲目调整延时/灵敏度或套用其他型号参数。
+    needs: 铭牌、随机手册、控制柜接线与传感器安装照片、指示灯时序视频
+  o_other_symptom:
+    level: teardown
+    title: 现象不在本通用树覆盖的液位控制故障范围内
+    finding: 现场现象为滤布堵塞/破损、反洗喷嘴堵塞、链条/驱动或其他问题，不属于本树覆盖的“水位到传感器不启动/到点后不停”两类液位控制故障；不能套用这两类的液位/继电器原因。
+    action: 停机断电挂牌并按随机手册的维护/故障章节检查相应部件（滤布、反洗喷嘴、反洗水过滤器、链条、驱动、轴承等），联系厂家或授权服务；未知型号不输出间隙、压力、时间、轴承型号等具体参数。
+    needs: 铭牌、故障部位照片/视频、随机手册
+  o_need_observation:
+    level: teardown
+    title: 现场信息不足，先观察并补齐关键状态
+    finding: 目前说不清现象，或未完成选择开关、指示灯、水质、传感器/槽体接触、电缆与接地螺钉等检查，无法收敛到具体方向。
+    action: 停机或保持安全运行状态，先记录现象、FILL/EMPTY 选择开关位置、液位/时间继电器指示灯状态、水质/电导率记录、传感器与槽体/机架接触与接地情况；按随机手册补齐检查，未知型号不套用具体阈值或继电器参数。
+    needs: 铭牌、控制柜与传感器照片、指示灯状态视频、水质/电导率记录、随机手册

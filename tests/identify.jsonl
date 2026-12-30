@@ -469,3 +469,6 @@
 {"id": "i475", "text": "MBR膜组件 产水悬浮物升高", "expect": "type:mbr-membrane"}
 {"id": "i476", "text": "平板膜组件 曝气量低", "expect": "type:mbr-membrane"}
 {"id": "i477", "text": "TMR140-400DW MBR膜组件 产水浊度升高", "expect": "line:mbr-membrane-toray-tmr140"}
+{"id": "i478", "text": "Hydrotech HDF12 转鼓微滤机水位到了不启动", "expect": "line:microfilter-hydrotech-hdf12"}
+{"id": "i479", "text": "微滤机液位传感器碰到水但滤机不转，液位继电器红灯不亮", "expect": "line:microfilter-hydrotech-hdf12"}
+{"id": "i480", "text": "HDF 16 鼓式微滤机时间继电器到点后反洗一直不停", "expect": "line:microfilter-hydrotech-hdf12"}

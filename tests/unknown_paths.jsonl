@@ -306,3 +306,16 @@
 {"id": "up306", "type": "mbr-membrane", "answers": ["high_solids", "piping_leak"], "expect_outcome": "o_piping_leak", "expect_level": "confirmed"}
 {"id": "up307", "type": "mbr-membrane", "answers": ["air_low", "blower"], "expect_outcome": "o_blower", "expect_level": "confirmed"}
 {"id": "up308", "type": "mbr-membrane", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up309", "type": "microfilter", "answers": ["not_start", "fill"], "expect_outcome": "o_fill_position", "expect_level": "confirmed"}
+{"id": "up310", "type": "microfilter", "answers": ["not_start", "empty", "red_off"], "expect_outcome": "o_level_relay_not_start", "expect_level": "suspected"}
+{"id": "up311", "type": "microfilter", "answers": ["not_start", "empty", "normal", "low"], "expect_outcome": "o_low_conductivity", "expect_level": "confirmed"}
+{"id": "up312", "type": "microfilter", "answers": ["not_start", "empty", "normal", "normal", "damaged"], "expect_outcome": "o_earth_fault", "expect_level": "confirmed"}
+{"id": "up313", "type": "microfilter", "answers": ["not_start", "empty", "green_off"], "expect_outcome": "o_no_power", "expect_level": "teardown"}
+{"id": "up314", "type": "microfilter", "answers": ["not_stop", "contact"], "expect_outcome": "o_sensor_contact", "expect_level": "confirmed"}
+{"id": "up315", "type": "microfilter", "answers": ["not_stop", "clean", "stays_on"], "expect_outcome": "o_level_relay_stuck", "expect_level": "suspected"}
+{"id": "up316", "type": "microfilter", "answers": ["not_stop", "clean", "turns_off", "timing_wrong"], "expect_outcome": "o_time_relay", "expect_level": "suspected"}
+{"id": "up317", "type": "microfilter", "answers": ["not_stop", "clean", "turns_off", "normal", "high"], "expect_outcome": "o_high_sensitivity", "expect_level": "suspected"}
+{"id": "up318", "type": "microfilter", "answers": ["not_stop", "clean", "turns_off", "normal", "normal"], "expect_outcome": "o_stop_other", "expect_level": "teardown"}
+{"id": "up319", "type": "microfilter", "answers": ["other"], "expect_outcome": "o_other_symptom", "expect_level": "teardown"}
+{"id": "up320", "type": "microfilter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up321", "type": "microfilter", "answers": ["not_start", "empty", "normal", "normal", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

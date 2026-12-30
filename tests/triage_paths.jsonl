@@ -3460,3 +3460,17 @@
 {"id": "t3460", "fault": "mbr-membrane-toray-tmr140-uneven-aeration", "answers": {"q1": "module_diffuser"}, "expect": "conclude:c1"}
 {"id": "t3461", "fault": "mbr-membrane-toray-tmr140-low-permeate-high-tmp", "answers": {"q1": "aeration_ok", "q3": "membrane_clogged"}, "expect": "conclude:c1"}
 {"id": "t3462", "fault": "mbr-membrane-toray-tmr140-high-permeate-solids", "answers": {"q1": "no", "q2": "piping_leak"}, "expect": "conclude:c2"}
+{"id": "t3463", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "fill"}, "expect": "conclude:c4"}
+{"id": "t3464", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "empty", "q2": "red_off"}, "expect": "conclude:c3"}
+{"id": "t3465", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "empty", "q2": "normal", "q3": "low"}, "expect": "conclude:c1"}
+{"id": "t3466", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "empty", "q2": "normal", "q3": "not_low", "q4": "damaged"}, "expect": "conclude:c2"}
+{"id": "t3467", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "empty", "q2": "normal", "q3": "not_low", "q4": "normal"}, "expect": "other"}
+{"id": "t3468", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
+{"id": "t3469", "fault": "microfilter-hydrotech-hdf12-not-start", "answers": {"q1": "empty", "q2": "green_off"}, "expect": "other"}
+{"id": "t3470", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "contact"}, "expect": "conclude:c1"}
+{"id": "t3471", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "stays_on"}, "expect": "conclude:c4"}
+{"id": "t3472", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "turns_off", "q3": "timing_wrong"}, "expect": "conclude:c3"}
+{"id": "t3473", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "turns_off", "q3": "normal", "q4": "high"}, "expect": "conclude:c2"}
+{"id": "t3474", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "turns_off", "q3": "normal", "q4": "normal"}, "expect": "other"}
+{"id": "t3475", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
+{"id": "t3476", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "turns_off", "q3": "green_off"}, "expect": "other"}

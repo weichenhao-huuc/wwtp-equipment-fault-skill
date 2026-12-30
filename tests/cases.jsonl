@@ -973,3 +973,5 @@
 {"id": "c973", "kind": "diagnose", "text": "TMR140 MBR膜组件曝气不均匀，模块曝气管堵塞", "expect": "mbr-membrane-toray-tmr140-uneven-aeration"}
 {"id": "c974", "kind": "diagnose", "text": "TMR140 产水流量下降跨膜压差升高，膜污染堵塞", "expect": "mbr-membrane-toray-tmr140-low-permeate-high-tmp"}
 {"id": "c975", "kind": "diagnose", "text": "Toray TMR140 产水浊度升高，集水管泄漏", "expect": "mbr-membrane-toray-tmr140-high-permeate-solids"}
+{"id": "c976", "kind": "diagnose", "text": "Hydrotech HDF12 转鼓微滤机水位到液位传感器仍不启动，FILL/EMPTY 在 FILL 位，转 EMPTY 后启动", "expect": "microfilter-hydrotech-hdf12-not-start"}
+{"id": "c977", "kind": "diagnose", "text": "Hydrotech HDF12 时间继电器到点后滤机不停，传感器与槽体之间有生物附着，清除后正常停机", "expect": "microfilter-hydrotech-hdf12-not-stop"}

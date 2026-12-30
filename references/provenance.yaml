@@ -648,6 +648,15 @@ manuals:
     source_url: https://amiad.com/wp-content/uploads/2021/11/M104XLP-M106XLP-M108LP-M110P_-Electronic_910101-000443_-CE_10.2021_EN.pdf
     note: 'Amiad Water Systems Ltd.《Filtomat M100 Series — Models: M104XLP, M106XLP, M108LP, M110P — Electronically-Controlled — Installation, Operation and Maintenance Instructions》（Ref: 910101-000443 / 10.2021，31 页，英文，封面 Original Instructions），Amiad 官网公开完整原厂 IOM PDF。只覆盖 M100 系列电子控制版 M104XLP/M106XLP/M108LP/M110P（4/6/8/10" 进出口）压力式自清洗过滤器，不含 Amiad 其他系列、AMC 控制器内部资料（控制器另见 910101-000499）、纤维转盘滤池/格栅/砂滤/膜系统/手动过滤器。Troubleshooting（p16，无章节号，主审核定 cause_key 16-r1–16-r8）为 6 问题/8 原因行；手册内部 p4 最小工作压力 2.5 bar 与 p14/p15/p16 r4 的 2 bar、p4 排气阀 40 mm 与 p14/p15 管径最小 75 mm、p4 冲洗 15 s 与 p13 8–15 s 不一致，p6–7/p17 疑留 Pneumatics/ADI-P 模板文字，均照录不统一；无分型号流量表、无控制器故障码、无预防性维护周期。'
     excerpt_date: '2026-12-30'
+  microfilter-hydrotech-hdf12:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.manualslib.com/manual/1606056/Veolia-Hydrotech-12-Series.html
+    extra_urls:
+    - "https://www.manualslib.com/manual/1606056/Veolia-Hydrotech-12-Series.html?page=37#manual"
+    note: >-
+      Hydrotech AB（A Veolia Solutions & Technologies Company）《Operation & maintenance manual, Drum filter HDF 12/16/20/24 -series》，40 页英文，ManualsLib 公开全文阅读页逐页可读（third_party_copy；无厂家官网 PDF 直链，封面 SERIAL NO 空白，文档号/版次/日期未标注）。主审按 fiber-disc-filter-huadian 先例有条件接受 third_party_copy 作为 active 主源，来源性质如实登记，不改标 official_pdf。只覆盖常压重力式转鼓微滤机 HDF12/16/20/24 系列（p5 覆盖并排除 HDF16-1G；封面/p5 含 24 series 而 p9 章节标题只写 12/16/20 series，内部不一致照录，具体配置按铭牌），不含 HDF501、HSF 盘式滤池、HDF800 德文版、WCSEE 3FBO、Aqua Exclusive RDF、Pentair Rotofilter、广州中航 PM 或其他厂家/结构。p37 9. TROUBLESHOOTING 为 Problem/Possible cause/Solution 三列，2 问题/8 条原因行，cause_key 9-r1–9-r8；9-r3 与 9-r8 同为液位继电器损坏但指示灯判据相反保留两条，9-r1 向 MAX 调高与 9-r6 向 MIN 调低方向相反不混用。p37 仅覆盖液位传感器/液位继电器/时间继电器/FILL-EMPTY 选择/灵敏度控制链，维护章节的喷嘴堵塞、滤布堵塞/破损、链条磨损、轴承、反洗水过滤器、入口密封、高压清洗/化学清洗等不生成 cause_key。C 区同品牌同系列公开 L2 案例 0 条，跨品牌同机理可挂弱旁证 0 条；追加检索的徐仲辉 2017 AQUA 滤布滤池液位计损坏改 PLC 定时反洗、POWERSTEP D1.2 中试报告、采购公告等仅 C3 边界/近失，不硬挂、不套数值。
+    excerpt_date: '2026-12-30'
   ozone-generator-prominent-ozma:
     source_tier: official_pdf
     verified_at: '2026-12-30'

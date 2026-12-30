@@ -1,0 +1,146 @@
+id: microfilter-hydrotech-hdf12-not-start
+equipment: 微滤机 / 转鼓微滤机（常压重力式转鼓微滤机）
+applies_to:
+  brand: Hydrotech AB (A Veolia Solutions & Technologies Company)
+  series: Drumfilter HDF 12、16、20、24 系列（Operation & maintenance manual，40 页英文，ManualsLib 公开全文副本）
+  models:
+  - HDF 12 series
+  - HDF 16 series（不含 HDF16-1G）
+  - HDF 20 series
+  - HDF 24 series（封面/p5 列为 24 series，p9 章节标题漏写；具体配置按铭牌）
+title: Hydrotech HDF 12/16/20/24 转鼓微滤机鼓内水位到液位传感器仍不启动
+phenomenon:
+- 转鼓微滤机不启动
+- 微滤机不启动
+- 滤机不启动
+- 不启动
+- 鼓式微滤机不启动不反洗
+- Hydrotech HDF 不启动
+- Hydrotech 转鼓微滤机液位到了不转
+- 液位传感器碰到水但滤机不启动
+- 液位继电器红灯不亮
+- 转鼓微滤机选择开关在 FILL
+triage:
+- id: q1
+  ask: 停机断电挂牌后，先查看液位继电器或控制面板上的 FILL/EMPTY 选择开关：它是否停在 FILL 位？
+  why: 先排除不用拆线的选择开关位置错误（9-r4），再查继电器指示灯和水质/接地。
+  options:
+  - key: fill
+    text: 是，选择开关停在 FILL 位
+    conclude:
+    - c4
+  - key: empty
+    text: 否，选择开关在 EMPTY 位
+    then: q2
+  - key: unknown
+    text: 不确定，没看清或找不到该选择开关
+    then: q2
+- id: q2
+  ask: 通电且水与液位传感器接触期间，看液位继电器指示灯：绿灯是否常亮、红灯是否同时亮？
+  why: 用液位继电器自身指示灯区分继电器损坏（9-r3）与供电/传感器回路问题，不靠拆机猜。
+  options:
+  - key: green_off
+    text: 绿灯不亮（无电或指示灯不亮）
+    other: 先由合格电工核对液位继电器供电、保险、接线与指示灯；手册 9-r1～9-r4 均以继电器通电且绿灯常亮为前提，供电异常不在本表四条原因内，禁止带电拆线或短接。
+  - key: red_off
+    text: 绿灯常亮，但水碰到传感器时红灯不亮
+    conclude:
+    - c3
+  - key: normal
+    text: 绿灯常亮，水碰到传感器时红灯也亮
+    then: q3
+  - key: unknown
+    text: 不确定，没观察或看不懂指示灯
+    then: q3
+- id: q3
+  ask: 了解现场水质或查看电导率记录：是否属于低电导率水（如较洁净的低矿化水；手册未给具体电导率阈值）？
+  why: 低电导率水对应 9-r1，需要向 MAX 调高灵敏度；与“不停机”向 MIN 调低方向相反。
+  options:
+  - key: low
+    text: 是，水质偏软/低电导率（或现场电导率读数明显偏低）
+    conclude:
+    - c1
+  - key: not_low
+    text: 否，不是低电导率水（或水质未见异常）
+    then: q4
+  - key: unknown
+    text: 不确定，没有水质或电导率记录
+    then: q4
+- id: q4
+  ask: 停机断电挂牌后，检查液位传感器/液位继电器电缆有无破损，以及拧入滤机机架的接地螺钉是否松动或缺失？
+  why: 检查 9-r2 的传感器经水与机架电气接触和机架接地螺钉，先看线缆和紧固件。
+  options:
+  - key: damaged
+    text: 有，发现电缆破损或接地螺钉松动/缺失
+    conclude:
+    - c2
+  - key: normal
+    text: 没有，电缆完好、接地螺钉紧固
+    other: 手册“不启动”组四条原因（FILL/EMPTY 选择开关、液位继电器、低电导率、传感器接地）均未确认。请由合格电工复核供电、液位继电器接线/端子、传感器安装与机架等电位，联系厂家或授权服务；不要带电拆线、盲目改灵敏度范围或套用其他型号参数。
+  - key: unknown
+    text: 不确定，未检查电缆和接地螺钉
+    other: 尚未确认传感器电缆和机架接地螺钉。请停机断电挂牌后按手册检查所有电缆有无损伤、拧入滤机机架的螺钉是否紧固；未确认前不要带电拆线或改灵敏度范围，联系厂家或授权服务。
+causes:
+- id: c1
+  cause: 水的电导率低（The water has low conductivity.）
+  prior: medium
+  confirm: 确认现场水质属于低电导率或电导率读数偏低，并已排除选择开关、液位继电器指示灯与传感器接地异常；向 MAX 调高灵敏度后滤机恢复启动。
+  fix: 将液位继电器灵敏度旋钮向 MAX 方向调高；若仍不启动，按手册 6.2.6 改到更高灵敏度范围（Increase the sensitivity by turning the selector for the level relay towards MAX. If this does not help, you can change the sensitivity range to a more sensitive setting (see 6.2.6).）。手册未给低电导率具体数值/阈值，不套用其他品牌或型号数值；本项只对应 9-r1，与 9-r6“灵敏度过高导致不停”方向相反，不得混用。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r1（Troubleshooting，p37，Problem 1）
+    quote: "A. The water has low conductivity."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r1（Troubleshooting，p37，Problem 1）
+    quote: "A. Increase the sensitivity by turning the selector for the level relay towards MAX. If this does not help, you can change the sensitivity range to a more sensitive setting (see 6.2.6)."
+- id: c2
+  cause: 液位传感器未正确接地（The sensor is not correctly earthed.）
+  prior: medium
+  confirm: 手册要求传感器下段经水与滤机机架保持电气接触；停机断电挂牌后检查发现传感器/液位继电器电缆破损，或拧入滤机机架的接地/固定螺钉松动、缺失。
+  fix: 检查所有电缆无损伤，并检查拧入滤机机架的螺钉是否紧固（Check that all cables are free from damage and the screw threaded into the filter frame for tightness.）。原文没有要求清洁电极；清除传感器与槽体/机架之间接触异物（如生物附着）对应 9-r5，不得挪到本项。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r2（Troubleshooting，p37，Problem 1）
+    quote: "B. The sensor is not correctly earthed. For detection, the sensor's lower section must have electrical contact with the filter frame via the water. A cable from the level relay is connected to the filter frame."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r2（Troubleshooting，p37，Problem 1）
+    quote: "B. Check that all cables are free from damage and the screw threaded into the filter frame for tightness."
+- id: c3
+  cause: 液位继电器损坏（The level relay is defective.）
+  prior: high
+  confirm: 通电时液位继电器绿灯应常亮；水与传感器接触期间红灯应亮。若绿灯常亮但水接触传感器时红灯不亮，按 9-r3 判据确认/高度怀疑液位继电器损坏。
+  fix: 更换损坏的液位继电器（Replace the defective level relay.）。更换前由合格电工确认供电、接线与传感器回路；本项只对应 9-r3“水已到传感器但红灯不亮”，与 9-r8“水位降到传感器以下红灯不熄灭”同词不同现象，保留两项，不合并。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r3（Troubleshooting，p37，Problem 1）
+    quote: "C. The level relay is defective. The red LED on the level relay should light for as long as the water is in contact with the sensor. The green LED should always be on (when the relay is powered)."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r3（Troubleshooting，p37，Problem 1）
+    quote: "C. Replace the defective level relay."
+- id: c4
+  cause: FILL/EMPTY 选择开关在 FILL 位（The FILL/EMPTY selector is in the FILL position.）
+  prior: high
+  confirm: 停机断电挂牌后查看液位继电器/控制面板上的 FILL/EMPTY 选择开关，确认其停在 FILL 位。
+  fix: 将选择开关置于 EMPTY 位（Set the selector to the EMPTY position.）。FILL/EMPTY 选择开关不是 AUTO/HAND 运行模式开关，不得混写；改位前确认无检修挂牌或工艺隔离要求。
+  sources:
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r4（Troubleshooting，p37，Problem 1）
+    quote: "D. The FILL/EMPTY selector is in the FILL position."
+  - type: manual
+    doc: microfilter-hydrotech-hdf12
+    section: 9-r4（Troubleshooting，p37，Problem 1）
+    quote: "D. Set the selector to the EMPTY position."
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 水位到达但滤机不启动时，若伴随电机严重故障、突然异常声响/振动、轴承温升过高或大量漏水，立即停机断电；检查液位传感器、接线、继电器或控制柜前必须停机、切断电源、验电并挂牌上锁（LOTO），禁止带电拆线、短接继电器或屏蔽液位保护；反洗水压力 7–9 bar，拆卸/检查反洗管路前先隔离泄压，防止喷伤；电气检查由合格电工或受训人员按手册进行；进入槽体/滤机内部按现场有限空间与防坠落规程执行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查液位传感器、液位继电器/时间继电器、控制电缆、机架接地/固定螺钉与驱动链条，保持设备良好状态；不把其他品牌/型号的电导率、继电器型号、端子号或灵敏度范围套到本系列。

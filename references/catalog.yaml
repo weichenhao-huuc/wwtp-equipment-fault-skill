@@ -1286,9 +1286,9 @@ categories:
 
   - id: filtration-membrane
     name: 过滤膜与深度处理设备
-    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器, MBR膜组件, MBR膜架, MBR膜箱, 浸没式平板膜组件, 中空纤维膜组件]
+    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器, 微滤机, 转鼓微滤机, 鼓式微滤机, 转鼓微滤, MBR膜组件, MBR膜架, MBR膜箱, 浸没式平板膜组件, 中空纤维膜组件]
     typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 进水前处理区, 循环冷却水/给水管道, 膜生物反应器(MBR)膜池]
-    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污，MBR膜组件/膜架为浸没在活性污泥液中的膜组件（平板膜或中空纤维膜）+产水集管/曝气擦洗，配抽吸泵/鼓风机/PLC等外围设备；不得把三类结构或故障混用]
+    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污，微滤机/转鼓微滤机为常压重力式转鼓+滤板/滤布+液位传感器触发旋转与外侧喷淋反洗，MBR膜组件/膜架为浸没在活性污泥液中的膜组件（平板膜或中空纤维膜）+产水集管/曝气擦洗，配抽吸泵/鼓风机/PLC等外围设备；不得把四类结构或故障混用]
     types:
       - id: fiber-disc-filter
         name: 纤维转盘滤池（纤维转盘过滤装置/微滤布过滤机）
@@ -1300,7 +1300,8 @@ categories:
           - 中心筒/中空管既集水又带动滤盘旋转，配减速机、链轮链条
           - 配反抽吸自吸泵、电动球阀/排泥阀、浮球或液位开关和 PLC 控制柜，反洗时负压吸污
         excludes:
-          - 转鼓格栅/转鼓微滤（转鼓旋转截留栅渣，属 screening）
+          - 转鼓格栅（转鼓旋转截留栅渣，属 drum-screen，属 screening）
+          - 转鼓微滤机/微滤机（常压转鼓+滤板/滤布+液位传感器触发旋转与喷淋反洗，属 microfilter，不并入本类型）
           - 砂滤池/滤头滤板（颗粒滤料过滤，属 filters/快滤池）
           - MBR 膜组件/膜架、超滤/反渗透膜系统
           - 自清洗过滤器（圆筒滤网刮刀/反冲洗）
@@ -1365,6 +1366,42 @@ categories:
               - self-cleaning-filter-amiad-m100-high-dp-coarse-filter
               - self-cleaning-filter-amiad-m100-no-flow
               - self-cleaning-filter-amiad-m100-controller-malfunction
+
+      - id: microfilter
+        name: 微滤机/转鼓微滤机（转鼓式微滤机/鼓式微滤机）
+        status: active
+        aka: [微滤机, 转鼓微滤机, 鼓式微滤机, 转鼓式微滤机, 转鼓微滤, 微孔过滤机, 转鼓过滤机, 转鼓过滤器, microfilter, drumfilter]
+        typical_locations: [二沉池后深度处理段, 滤池区, 中水/提标改造段, 给水/循环水预处理段, 工业废水预处理段]
+        traits:
+          - 常压重力式转鼓微滤机：污水进入转鼓内部，水由鼓内向外经滤板/滤布过滤，鼓内水位上升到液位传感器触发转鼓旋转与反洗
+          - 外侧反洗喷嘴把截留泥渣冲入污泥槽/排泥管，配驱动电机/减速机/链条、液位传感器/液位继电器、时间继电器、HAND/AUTO 模式及 FILL/EMPTY 选择开关
+          - 选配反洗水过滤器、外接反洗电磁阀、化学清洗小车、进水泵变频器等外围附件；运行中连续过滤，非压力容器
+        excludes:
+          - 转鼓格栅/内进流格栅/网板格栅/阶梯格栅/螺旋格栅（属 screening；转鼓格栅截留栅渣，不是滤板/滤布过滤）
+          - 纤维转盘滤池/纤维滤布滤盘（属 fiber-disc-filter，池内圆盘滤布+反抽吸泵）
+          - 自清洗过滤器（属 self-cleaning-filter，压力式筒体粗/细滤网+水力转子/活塞/吸嘴扫描）
+          - MBR 膜组件/膜架、超滤/反渗透/NF 膜系统
+          - 砂滤池/多介质过滤器/滤头滤板、篮式/Y 型/袋式/手动过滤器
+          - 叠螺/带式/离心脱水机和板框压滤机（污泥脱水）
+          - 独立反洗泵、鼓风机、加药装置、PLC/控制柜（属各自类型）
+        note: 当前仅收录 Hydrotech AB（A Veolia Solutions & Technologies Company）Drumfilter HDF 12/16/20/24 series 一条 active 系列（microfilter-hydrotech-hdf12）；主源为 ManualsLib 公开全文副本（third_party_copy，40 页英文，文档号/版次/日期未标注，无厂家官网直链 PDF）；手册 p5 覆盖 HDF12/16/20/24 并排除 HDF16-1G，封面/p5 含 24 series 而 p9 章节标题只写 12/16/20 series 的内部不一致照录，具体配置按铭牌；其他品牌/系列（如 Hydrotech HDF501、WCSEE 3FBO、Aqua Exclusive RDF、Pentair Rotofilter、广州中航 PM 等）及其他厂家/结构未收录，不套用。本类型是常压重力式转鼓+滤板/滤布+液位传感器触发旋转与外侧喷淋反洗的微滤机，不是压力式自清洗过滤器、纤维转盘滤池、转鼓格栅或 MBR；p37 Troubleshooting 只有 2 个问题/8 条原因行（9-r1–9-r8），按 2 条条目收录：P1 水位到液位传感器仍不启动（r1 低电导率、r2 传感器未正确接地、r3 液位继电器损坏、r4 FILL/EMPTY 选择开关在 FILL 位），P2 时间继电器设定时间到后仍不停（r5 传感器与槽体/机架持续接触、r6 液位继电器灵敏度过高、r7 时间继电器损坏、r8 水位降到传感器以下红灯不熄灭/液位继电器损坏）；喷嘴堵塞、滤布堵塞/破损、链条磨损、轴承、反洗水过滤器、入口密封、高压清洗/化学清洗等仅在维护章节，不是 p37 故障表行，不生成 cause_key。C 区同品牌同系列公开 L2 案例 0 条；追加补检仍 0 条，AQUA 滤布滤池液位计损坏改 PLC 定时反洗（徐仲辉 2017）、POWERSTEP D1.2 中试例行维护/滤布与清洗喷嘴问题、采购公告等均仅 C3 边界/近失，不硬挂、不套数值。
+        lines:
+          - id: microfilter-hydrotech-hdf12
+            brand: Hydrotech AB (A Veolia Solutions & Technologies Company)
+            series: Drumfilter HDF 12、16、20、24 系列（Operation & maintenance manual，40 页英文，ManualsLib 公开全文副本）
+            models:
+              - HDF 12 series
+              - HDF 16 series（不含 HDF16-1G）
+              - HDF 20 series
+              - HDF 24 series（封面/p5 列为 24 series，p9 章节标题漏写；具体配置按铭牌）
+            status: active
+            manual: microfilter-hydrotech-hdf12
+            aliases: [Hydrotech, Hydrotech AB, Hydrotech Drumfilter, Hydrotech HDF, HDF 12, HDF 16, HDF 20, HDF 24, HDF12, HDF16, HDF20, HDF24, HDF 12 series, HDF 16 series, HDF 20 series, HDF 24 series, 转鼓微滤机, 鼓式微滤机, 微滤机, 转鼓微滤, 微孔过滤机, microfilter, microfilter-hydrotech-hdf12]
+            note: >-
+              主源为 Hydrotech AB（A Veolia Solutions & Technologies Company）《Operation & maintenance manual, Drum filter HDF 12/16/20/24 -series》，40 页英文，ManualsLib 公开全文阅读页（third_party_copy；封面 SERIAL NO 空白，文档号/版次/日期未标注，未找到厂家官网 PDF 直链）。主审按 fiber-disc-filter-huadian 先例有条件接受 third_party_copy 作为 active 主源，来源性质如实登记，不改标 official_pdf。只收常压重力式转鼓微滤机 HDF 12/16/20/24 系列（p5 覆盖 HDF12/HDF16/HDF20/HDF24 并排除 HDF16-1G；p9 章节标题只写 12/16/20 series，与封面/p5 含 24 series 不一致照录，具体配置按铭牌），不含 HDF501、HSF 盘式滤池、HDF800 德文版、WCSEE 3FBO 微滤机、Aqua Exclusive RDF、Pentair Rotofilter、广州中航 PM 或其他厂家/结构。p37 9. TROUBLESHOOTING 为 Problem/Possible cause/Solution 三列，仅 2 问题/8 条原因行（9-r1–9-r8），按 2 条条目收录：P1 水位到液位传感器仍不启动（9-r1 低电导率、9-r2 传感器未正确接地/电缆或机架螺钉松、9-r3 液位继电器损坏-水接触时红灯不亮、9-r4 FILL/EMPTY 选择开关在 FILL）；P2 时间继电器设定时间到后仍不停（9-r5 传感器与槽体/机架持续接触如生物附着、9-r6 液位继电器灵敏度过高、9-r7 时间继电器损坏-指示灯时序不符、9-r8 液位继电器损坏-水位低于传感器红灯不熄灭）。9-r3 与 9-r8 同为“液位继电器损坏”但现象/指示灯判据相反，保留两条不合并；9-r1 向 MAX 调高与 9-r6 向 MIN 调低方向相反，不得混用。喷嘴堵塞、滤布堵塞/破损、链条磨损、轴承、反洗水过滤器、入口密封、高压清洗/化学清洗、进水泵/反洗泵本体故障只在维护章节或仅提 PUMP 灯，不是 p37 故障行，不生成 cause_key。p37 未给电导率阈值、继电器型号/端子号、延时范围、灵敏度档位数值；A 区另照录关键阈值：最高鼓内外水位差 450 mm、液位传感器位于溢流堰下 50–100 mm、反洗水压 7–9 bar、反洗水管新接前冲洗≥10 min、反洗水过滤器压差>0.5 bar 清洗、高压清洗 max 80 bar 且喷嘴距滤布≥200 mm、链条挠度 5–15 mm、HDF16/20/24 变频器 ramp up≥5 s/ramp down≥3 s（50 Hz）、进水速度≤1 m/s、排泥管下坡≥1%、维护间距建议 1000 mm/最小 600 mm、等电位电缆 10–16 mm²、首次运行 2 工作周或 80 h 后复紧、液位继电器高电导水用 L 低电导水用 H、滤布化学清洗 4–5% HCl 或 1–2% NaClO；均由 A 区手册原文支持，不跨型号套用。本线常压转鼓微滤机不同于转鼓格栅、纤维转盘滤池、自清洗过滤器；C 区同品牌同系列公开 L2 案例 0 条、跨品牌同机理可挂弱旁证 0 条，8 条原因全部零案例；追加检索的徐仲辉 2017《巧解进口滤布滤池液位计损坏后无法定时反冲洗的难题》（AQUA 滤布滤池，改 PLC 定时反洗，跨结构且缺具体厂/检查原因/实施结果）、POWERSTEP D1.2（Westewitz/Sjölunda 中试例行维护与滤布/清洗喷嘴问题，无液位控制故障事件）、中信环境王店镇污水厂 GLK1600-06 纤维转盘滤池“不能自控反洗”采购公告（采购需求、跨结构、未实施）均仅记 C3 边界/近失，不硬挂、不套数值。
+            entries:
+              - microfilter-hydrotech-hdf12-not-start
+              - microfilter-hydrotech-hdf12-not-stop
 
       - id: mbr-membrane
         name: MBR 膜组件/膜架（浸没式膜生物反应器膜组件）

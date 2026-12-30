@@ -82,6 +82,7 @@ CARD_TO_TYPE = {
     "daf_flotation": "dissolved-air-flotation",
     "mbr_membrane": "mbr-membrane",
     "self_cleaning_filter": "self-cleaning-filter",
+    "microfilter": "microfilter",
     "bio_odor_control": "bio-odor-control",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",
