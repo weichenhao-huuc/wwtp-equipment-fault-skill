@@ -1,0 +1,70 @@
+id: valve-avk-756-high-torque
+equipment: AVK Serie 756 双偏心蝶阀
+applies_to:
+  brand: AVK（AVK VÁLVULAS, S.A. / AVK GROUP A/S）
+  series: Serie 756 双偏心蝶阀
+  models:
+  - "AVK Serie 756 双偏心蝶阀（法兰连接；手册覆盖 DN150–2800、PN6/PN10/PN16/PN25；具体 DN、PN、端部连接与驱动方式按铭牌和合同；不并入 AVK 754 等其他蝶阀系列、AVK S36/S570 闸阀、上海沪工 HD741H 及其他厂家阀门）"
+title: AVK Serie 756 双偏心蝶阀操作力矩增大（阀座区污物或管道干态无流体）
+phenomenon:
+- AVK 756 蝶阀操作力矩增大
+- AVK Serie 756 双偏心蝶阀开关费力
+- AVK 756 蝶阀操作力矩大
+- AVK 756 蝶阀手轮很重
+- AVK 756 蝶阀干管操作费力
+- Serie 756 蝶阀力矩大
+- AVK 756 蝶阀开阀阻力大
+triage:
+- id: q1
+  ask: 先确认管道状态并对比：管道是否干燥/无流体，或充水（有介质）后操作明显更轻松？
+  why: 先查无需拆阀的 8-r12“管道干燥无流体”；该条在有水时会轻松得多，也能避免干态反复操作损坏蝶板密封。
+  options:
+  - key: "dry"
+    text: 是，管道干燥无流体，或充水后操作明显变轻松
+    conclude:
+    - c2
+  - key: "heavy"
+    text: 否，管道有水/介质时操作力矩仍大
+    then: q2
+  - key: "unknown"
+    text: 不确定，无法确认管道是否有水/介质
+    then: q2
+- id: q2
+  ask: 隔离、泄压、排空后检查阀座区域：是否有泥砂、结垢、沉积物等污物？
+  why: 排除干态操作后检查 8-r11“阀座区域有污物”；只查阀座区域，不扩写成阀杆锈蚀、轴承损坏或减速箱故障。
+  options:
+  - key: "yes"
+    text: 是，阀座区域有污物/沉积物
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，阀座区域干净、未见污物
+    other: 手册 8-r11/8-r12 仅列“阀座区域有污物”和“管道干燥无流体”两条操作力矩增大原因。若均已排除仍操作力矩大，请复核安装/流态、阀座与蝶板密封状态，并联系 AVK 技术服务；严禁带压拆阀、强行过扭矩或在干态反复操作。
+  - key: "unknown"
+    text: 不确定，未拆检
+    other: 尚未确认阀座区域是否有污物。请隔离、泄压、排空并挂牌上锁后由受训人员检查清理，或联系 AVK 技术服务；严禁带压拆阀、强行过扭矩或在干态反复操作。
+causes:
+- id: c1
+  cause: 阀座区域有污物
+  prior: medium
+  confirm: 隔离、泄压、排空后检查阀座区域，发现泥砂、结垢、沉积物等污物；清理后操作力矩减轻
+  fix: 排空阀门，必要时拆卸，清理阀座区域（Drenar la válvula, desmontar si es necesario, y limpiar el área del asiento .）；清理后检查阀座/蝶板密封有无划伤
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r11（§8 RESOLUCIÓN DE PROBLEMAS 第 11 条原因行）
+    quote: Válvula con suciedad en el área del asiento.
+- id: c2
+  cause: 阀门所在管道干燥，无流体存在
+  prior: high
+  confirm: 检查管道是否有水/介质，管道干燥无流体时操作明显费力；管道充水/有介质后操作显著轻松
+  fix: 使管道充满水/介质后再操作（La válvula se opera mucho más fácil cuando esta con agua.）；手册 §5.2 禁止在干介质中操作超过一次，以免损坏蝶板密封和/或增大操作力矩，不得靠干态反复开关“试阀”
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r12（§8 RESOLUCIÓN DE PROBLEMAS 第 12 条原因行）
+    quote: La tubería donde está la válvula está seca, no hay fluido presente.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆减速箱、阀体、法兰或密封压环。手册 §5.2 禁止在干介质中操作超过一次，以免损坏蝶板密封和/或增大操作力矩；§3.4/§6.1 机械限位出厂调好并封存，未经 AVK 批准不得调整；不得强行过扭矩操作。手册缺 LOTO、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

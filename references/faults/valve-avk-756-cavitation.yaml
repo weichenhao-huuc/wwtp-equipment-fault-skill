@@ -1,0 +1,102 @@
+id: valve-avk-756-cavitation
+equipment: AVK Serie 756 双偏心蝶阀
+applies_to:
+  brand: AVK（AVK VÁLVULAS, S.A. / AVK GROUP A/S）
+  series: Serie 756 双偏心蝶阀
+  models:
+  - "AVK Serie 756 双偏心蝶阀（法兰连接；手册覆盖 DN150–2800、PN6/PN10/PN16/PN25；具体 DN、PN、端部连接与驱动方式按铭牌和合同；不并入 AVK 754 等其他蝶阀系列、AVK S36/S570 闸阀、上海沪工 HD741H 及其他厂家阀门）"
+title: AVK Serie 756 双偏心蝶阀阀内汽蚀（超出设计限值或运行数据变化）
+phenomenon:
+- AVK 756 蝶阀汽蚀
+- AVK 756 蝶阀阀内汽蚀
+- AVK Serie 756 双偏心蝶阀空化
+- AVK 756 蝶阀阀内汽蚀噪声
+- AVK 756 蝶阀控制工况汽蚀
+- Serie 756 蝶阀汽蚀振动
+- AVK 756 蝶阀小开度汽蚀
+triage:
+- id: q1
+  ask: 先核对设计/运行工况：阀门是否长期超出设计限值运行（如超压差、小开度节流、超过对应 PN 的全开流速限值），并出现阀内汽蚀噪声、振动或冲蚀？
+  why: 先查 8-r9“运行超出设计限值”；若只是运行数据改变导致偏离原设计，再问 q2 核对 8-r10。
+  options:
+  - key: "yes"
+    text: 是，长期超出设计限值运行（超压差、小开度节流或超流速）并出现汽蚀
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，未见长期超设计限值运行，或无法确认
+    then: q2
+  - key: "unknown"
+    text: 不确定，缺设计/运行数据
+    then: q2
+- id: q2
+  ask: 运行数据是否发生改变（如流量/需求、上下游压力、季节负荷变化），使原按设计工况选型的蝶阀偏离设计数据并出现汽蚀？
+  why: 排除长期超限后检查 8-r10“运行数据发生改变”；两条处置相同，但原因证据不同。
+  options:
+  - key: "yes"
+    text: 是，运行数据/工况已变化并偏离原设计
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，运行数据未见变化
+    other: 手册 8-r9/8-r10 仅列“运行超出设计限值”和“运行数据发生改变”两条阀内汽蚀原因；若均排除仍有汽蚀，请复核压差、流量、开度、介质含气及选型资料，并联系 AVK 技术服务；不得靠本蝶阀长期小开度节流。
+  - key: "unknown"
+    text: 不确定，缺运行历史数据
+    other: 尚未确认运行数据是否变化。请补充设计工况、实际流量/压力/开度和运行历史记录后再判断，并联系 AVK 技术服务；不得靠本蝶阀长期小开度节流。
+causes:
+- id: c1
+  cause: 阀门运行超出设计限值
+  prior: high
+  confirm: 核对设计/运行数据，阀门长期超出设计限值运行（超压差、小开度节流、超出对应 PN 全开流速），并出现阀内汽蚀噪声/振动/冲蚀
+  fix: 该蝶阀不适合作为控制阀使用，应更换为更合适的阀门类型（La válvula de mariposa no es adecuada para uso como válvula de control. Sustitúyela por otra más adecuada.）；先复核工况与选型，由设计/厂家确认改用适合调节工况的阀型，不能靠本蝶阀长期小开度节流；若加装其他阀型承担压降，须按系统设计确认，不能写成“换同型蝶阀即可”
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r9（§8 RESOLUCIÓN DE PROBLEMAS 第 9 条原因行）
+    quote: Válvula operando más allá de sus límites de diseño
+  - type: case
+    case_id: hutchinson-water-plant-mixing-butterfly-valve-cavitation-2016
+    title: Anti-Cav Control Valves Stop Cavitation Caused by Varying Summer, Winter Demand
+    author: 未署名（WaterWorld 页面未署作者；文中引述 Hutchinson 水务主管 Don Koci 与 Singer Valve 方案）
+    year: 2016
+    venue: WaterWorld（水行业媒体）“Drinking Water > Treatment”，2016-05-01
+    note: "跨品牌、跨行业、无型号低置信弱旁证：美国 Hutchinson 水厂混合蝶阀按夏季需求选型、冬季低负荷压降过大→严重汽蚀和 2 年失效，仅旁证“超出设计工况/压差过大→蝶阀汽蚀→需改系统或阀型”机理，支持 8-r9 超设计限值分支；不适用于 AVK Serie 756，不套 90–50 psi/10 psi/10 MGD/2 年等数值，不计型号级覆盖。处置差异：案例是加装抗汽蚀 PRV 承担压降、原蝶阀改作流量微调，不是更换同型蝶阀。"
+    quote: The original mixing butterfly valves were sized correctly for the summer demands, but in the low winter demand, it would drop too much pressure across these valves.
+  - type: case
+    case_id: shannon-creek-dam-butterfly-valve-cavitation-2016
+    title: Shannon Creek Dam Switches to Custom Anti-Cav Control Valve Solution
+    author: Singer Valve Inc.
+    year: 2016
+    venue: Singer Valve 官网博客（项目案例），2016-05-04
+    note: "跨品牌、跨行业、无型号、厂商自述低置信弱旁证：澳大利亚 Shannon Creek Dam 进水蝶阀口径过大、长期约 8–9% 小开度运行→阀座/蝶板/密封严重汽蚀损坏和密封失效，仅旁证“超出蝶阀设计工况→汽蚀→改用抗汽蚀控制阀”机理，支持 8-r9 超设计限值分支；不适用于 AVK Serie 756，不套 DN750/PN35/8–9%/250 l/s/30 万澳元等数值，不计型号级覆盖。案例处置为更换 DN600 电子双电磁控制阀+抗汽蚀内件，不是换同型蝶阀。"
+    quote: It was determined that with the significant head loss across these valves and the variable flow range required, the installed DN750 butterfly valve was oversized, and was an inappropriate valve type for this application, resulting in severe cavitation damage to the valve seats, leaf and seal.
+- id: c2
+  cause: 运行数据发生改变
+  prior: medium
+  confirm: 核对运行数据变化（流量/需求、上下游压力、季节负荷等），实际工况已偏离原设计数据，并出现阀内汽蚀
+  fix: 该蝶阀不适合作为控制阀使用，应更换为更合适的阀门类型（La válvula de mariposa no es adecuada para uso como válvula de control. Sustitúyela por otra más adecuada.）；复核当前及变化后的运行数据，由设计/厂家确认适合新工况的阀型或系统方案；不能靠本蝶阀长期小开度节流，也不能写成“换同型蝶阀即可”
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r10（§8 RESOLUCIÓN DE PROBLEMAS 第 10 条原因行）
+    quote: Cambio de los datos de funcionamiento
+  - type: case
+    case_id: hutchinson-water-plant-mixing-butterfly-valve-cavitation-2016
+    title: Anti-Cav Control Valves Stop Cavitation Caused by Varying Summer, Winter Demand
+    author: 未署名（WaterWorld 页面未署作者；文中引述 Hutchinson 水务主管 Don Koci 与 Singer Valve 方案）
+    year: 2016
+    venue: WaterWorld（水行业媒体）“Drinking Water > Treatment”，2016-05-01
+    note: "跨品牌、跨行业、无型号低置信弱旁证：Hutchinson 水厂混合蝶阀原按夏季需求设计/选型，冬季低需求工况改变后压降过大、严重汽蚀，仅旁证“运行数据/工况改变→偏离原设计→汽蚀→改系统或阀型”机理，支持 8-r10 运行数据改变分支；不适用于 AVK Serie 756，不套 90–50 psi/10 psi/10 MGD/2 年等数值，不计型号级覆盖。处置差异：案例是加装抗汽蚀 PRV、原蝶阀改作流量微调，不是换同型蝶阀。"
+    quote: When the plant was built in 2008, it was designed primarily for the high summer water demand and not the low winter demand.
+  - type: case
+    case_id: shannon-creek-dam-butterfly-valve-cavitation-2016
+    title: Shannon Creek Dam Switches to Custom Anti-Cav Control Valve Solution
+    author: Singer Valve Inc.
+    year: 2016
+    venue: Singer Valve 官网博客（项目案例），2016-05-04
+    note: "跨品牌、跨行业、无型号、厂商自述低置信弱旁证：Shannon Creek Dam 主进水蝶阀因旁通阀噪声振动、主阀承担大部分流量，长期约 8–9% 开度/250 l/s 运行，工况偏离蝶阀全开或全关设计用途→汽蚀损伤，仅旁证“运行工况偏离设计→汽蚀→改用抗汽蚀控制阀”机理，支持 8-r10 运行数据改变分支；不适用于 AVK Serie 756，不套 DN750/PN35/8–9%/250 l/s/30 万澳元等数值，不计型号级覆盖。案例处置为更换 DN600 电子双电磁控制阀+抗汽蚀内件，不是换同型蝶阀。"
+    quote: The problem was the DN250 bypass valve would cause severe noise and vibration when operated, which lead to the DN750 valve doing the majority of the work. It was operating at approximately 8 to 9% open to achieve the normal required flow rate of 250 l/sec into the dam.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆减速箱、阀体、法兰或密封压环。手册 §3.3.1/§8 明确本双偏心蝶阀为开关/切断用，不得作为调节阀长期小开度节流；出现汽蚀应先复核工况/选型，不得靠开大阀门或加装不明内件自行改造；§7.1 明示带压不得拆减速箱。手册缺 LOTO、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

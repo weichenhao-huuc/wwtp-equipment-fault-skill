@@ -1,0 +1,69 @@
+id: valve-avk-756-noise
+equipment: AVK Serie 756 双偏心蝶阀
+applies_to:
+  brand: AVK（AVK VÁLVULAS, S.A. / AVK GROUP A/S）
+  series: Serie 756 双偏心蝶阀
+  models:
+  - "AVK Serie 756 双偏心蝶阀（法兰连接；手册覆盖 DN150–2800、PN6/PN10/PN16/PN25；具体 DN、PN、端部连接与驱动方式按铭牌和合同；不并入 AVK 754 等其他蝶阀系列、AVK S36/S570 闸阀、上海沪工 HD741H 及其他厂家阀门）"
+title: AVK Serie 756 双偏心蝶阀阀门异响（安装位置/流态不利或运行超出限值）
+phenomenon:
+- AVK 756 蝶阀阀门异响
+- AVK Serie 756 双偏心蝶阀有异响
+- AVK 756 双偏心蝶阀噪声大
+- AVK 756 蝶阀运行噪声
+- Serie 756 蝶阀异响
+- AVK 756 阀门噪声
+triage:
+- id: q1
+  ask: 核对安装位置：阀门是否安装在弯头、过滤器等附近过近（未达到手册建议的至少 1×DN），或存在其他明显流态不利的布置？
+  why: 先查无需拆阀的安装位置/流态原因（8-r1），改安装位置即可验证；排除后再核对是否运行超出限值（8-r2）。
+  options:
+  - key: "yes"
+    text: 是，安装位置不利（如弯头下游过近或距其他扰动件不足 1×DN）
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，安装位置和流态看不出明显不利
+    then: q2
+  - key: "unknown"
+    text: 不确定，现场无法确认安装距离或流态
+    then: q2
+- id: q2
+  ask: 核对设计/运行数据：阀门是否超出设计限值运行（如全开流速超过对应 PN 限值：PN6 2.5、PN10 3、PN16 4、PN25 5 m/s，或工况明显偏离设计）？
+  why: 排除安装位置后检查 8-r2“运行超出限值”；该条需核对设计/运行数据，不靠拆阀判断。
+  options:
+  - key: "yes"
+    text: 是，运行超出设计限值或工况明显偏离设计
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，运行数据在设计限值内
+    other: 手册 8-r1/8-r2 仅列安装位置不利导致阀内流动不良、运行超出限值两条噪声原因。若两条均已排除仍持续异响，请按本系列“阀内汽蚀”条目复核汽蚀/超设计工况，并按执行器厂家资料检查驱动侧，联系 AVK 技术服务；不要带压拆阀。
+  - key: "unknown"
+    text: 不确定，缺设计/运行数据
+    other: 尚未确认是否超出设计限值。请补充设计流量/流速、对应 PN 和实际运行数据后再判断；若伴随阀后啸叫/汽蚀声，按本系列“阀内汽蚀”条目复核，联系 AVK 技术服务；不要带压拆阀。
+causes:
+- id: c1
+  cause: 安装位置不利，导致阀内流动状态不良（例如安装在弯头下游很近处）
+  prior: high
+  confirm: 检查安装位置，阀门距弯头、过滤器等不足手册建议的 1×DN，或存在其他流态不利布置；改变安装位置/流态后异响是否消失
+  fix: 改变安装位置（Cambie el lugar de instalación）；按手册 §4.2.1 保持距弯头、过滤器等至少 1×DN
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r1（§8 RESOLUCIÓN DE PROBLEMAS 第 1 条原因行）
+    quote: Instalación en un lugar desfavorable causando flujo desfavorable dentro de la válvula (p. ej. instalado muy cerca aguas abajo de un codo).
+- id: c2
+  cause: 阀门运行超出其限值
+  prior: medium
+  confirm: 核对设计/运行数据，实际工况超出设计限值或对应 PN 的全开流速限值（PN6 2.5、PN10 3、PN16 4、PN25 5 m/s），伴随阀门异响
+  fix: 检查设计和/或运行数据；必要时使用不同的内部节流/阻力组合改变阀门流阻，使运行回到限值内（Revise el diseño y/o datos de funcionamiento, cambie la resistencia al flujo en la válvula (si es necesario) usando distintos intervalos.）；本阀为开关/切断用，不得据此长期小开度节流
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r2（§8 RESOLUCIÓN DE PROBLEMAS 第 2 条原因行）
+    quote: Funcionamiento de la válvula más allá de sus límites
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆减速箱、阀体、法兰或密封压环。手册 §7.1 明示带压不得拆减速箱；§5.2 禁止在干介质中操作超过一次；§3.4/§6.1 机械限位出厂调好并封存，未经 AVK 批准不得调整；吊装只吊法兰/吊点，严禁吊蝶板。手册缺 LOTO、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

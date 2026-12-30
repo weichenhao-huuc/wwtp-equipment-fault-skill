@@ -873,3 +873,8 @@
 {"id": "c873", "kind": "diagnose", "text": "WEDECO Spektron 流量信号故障报警", "expect": "uv-disinfection-wedeco-flow-signal-fault-alarm"}
 {"id": "c874", "kind": "diagnose", "text": "WEDECO Spektron UVT 信号故障报警", "expect": "uv-disinfection-wedeco-uvt-signal-fault-alarm"}
 {"id": "c875", "kind": "diagnose", "text": "WEDECO Spektron UV 正在调整警告", "expect": "uv-disinfection-wedeco-uv-adjusting-warning"}
+{"id": "c876", "kind": "diagnose", "text": "AVK 756 蝶阀阀门异响", "expect": "valve-avk-756-noise"}
+{"id": "c877", "kind": "diagnose", "text": "AVK 756 蝶阀无法操作", "expect": "valve-avk-756-cannot-operate"}
+{"id": "c878", "kind": "diagnose", "text": "AVK 756 蝶阀阀体阀座处泄漏", "expect": "valve-avk-756-seat-leak"}
+{"id": "c879", "kind": "diagnose", "text": "AVK 756 蝶阀阀内汽蚀", "expect": "valve-avk-756-cavitation"}
+{"id": "c880", "kind": "diagnose", "text": "AVK 756 蝶阀操作力矩增大", "expect": "valve-avk-756-high-torque"}

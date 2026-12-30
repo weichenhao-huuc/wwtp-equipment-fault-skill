@@ -488,6 +488,12 @@ manuals:
     source_url: https://m.renrendoc.com/paper/104863829.html
     note: 第三方文档站（人人文库）在线预览的 8 页 DOC 全文副本，**非厂家官网 PDF**；网页显示“第 1 页 / 共 8 页”至“第 5 页 / 共 8 页”，并提示“已阅读 5 页，还剩 3 页未读”；页面“文档描述”给出第 1–8 页的连续文字（含第 6 章故障表、第 7 章标准、第 8 章附图标题与落款）
     excerpt_date: '2026-12-27'
+  valve-avk-756:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://files.avkvalves.com/updated-ftp/downloads/756_mi_es_412805.pdf
+    note: AVK 官方文档站 files.avkvalves.com 直链原版西班牙语 IOM（页脚 MI Butterfly756 rev. AC 2024；PDF 元数据 CreationDate 2024-09-05；14 页；第 14 页 §8 故障表）；官方西语 PDF，无官方中文版在本轮采用，摘录保留原文并附项目译文；非第三方文库/样本/报价单。
+    excerpt_date: '2026-12-30'
   valve-avk-s36-s570:
     source_tier: official_pdf
     verified_at: '2026-12-29'
@@ -3282,6 +3288,30 @@ cases:
     excerpt_date: '2026-12-30'
     extra_urls:
     - https://www.waternz.org.nz/Attachment?Action=Download&Attachment_id=2808
+  hongsibao-pumping-station-dn1400-butterfly-valve-seat-wear-2023:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: http://slt.nx.gov.cn/slxc/gzdt/sldt/202311/t20231113_4348033.html
+    note: 宁夏回族自治区水利厅官网“水利宣传 > 工作动态 > 水利动态”工作报道（红寺堡扬水管理处供稿，2023-11-13）；具体泵站、DN1400 液控蝶阀、阀板关闭不严/间歇抖动、拆解发现阀板-阀轴磨损间隙与阀体密封圈磨蚀、补焊机加工等修复处置和结果齐全；跨行业、跨品牌、不同结构、无型号低置信弱旁证，仅挂 AVK 756 8-r8，不套数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  hutchinson-water-plant-mixing-butterfly-valve-cavitation-2016:
+    source_tier: industry_media
+    verified_at: '2026-12-30'
+    source_url: https://www.waterworld.com/drinking-water/treatment/article/16191380/anti-cav-control-valves-stop-cavitation-caused-by-varying-summer-winter-demand
+    note: WaterWorld（水行业媒体）2016-05-01 报道，未署作者，文中引述 Hutchinson 水务主管 Don Koci 与 Singer Valve 方案；具体水厂、混合蝶阀、冬夏负荷变化、超设计压差汽蚀、加装抗汽蚀 PRV 及结果齐全；跨品牌、跨行业、无型号低置信弱旁证，仅挂 AVK 756 8-r9/8-r10，不套数值，不计型号级覆盖；处置为加装 PRV 而非更换同型蝶阀。
+    excerpt_date: '2026-12-30'
+  jilin-no3-waterworks-pneumatic-butterfly-valve-seat-2003:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://www.h2o-china.com/paper/8444.html
+    note: 韩阳、孙大军、孙志民《水厂老式气动蝶阀及其自动化控制的改造》，《给水排水》2003 年第 8 期 P74—76；中国水网论文页转载（页面标注发表日期 2006-11-01），原刊卷期页以论文页标注为准；吉林市三水厂 DN300 中线型橡胶套死密封气动蝶阀橡胶密封套老化磨损变形→关闭不严漏水，跨品牌、跨结构、无型号低置信弱旁证，仅挂 AVK 756 8-r8，不套数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  shannon-creek-dam-butterfly-valve-cavitation-2016:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-30'
+    source_url: https://www.singervalve.com/blog/custom-anti-cav-control-valve-solution.html
+    note: Singer Valve Inc. 官网博客项目案例，2016-05-04；厂商自述、非独立第三方，澳大利亚 Shannon Creek Dam 进水 DN750 蝶阀长期约 8–9% 小开度运行→汽蚀损伤/密封失效→改用 DN600 电子双电磁控制阀+抗汽蚀内件；跨品牌、跨行业、无型号低置信弱旁证，仅挂 AVK 756 8-r9/8-r10，不套数值，不计型号级覆盖；处置不是更换同型蝶阀。
+    excerpt_date: '2026-12-30'
   parkes-wwtp-trojan-uv3000-lamp-wiper-fault-2022:
     source_tier: manufacturer_article
     verified_at: '2026-12-30'

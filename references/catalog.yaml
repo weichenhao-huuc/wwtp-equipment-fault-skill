@@ -1657,7 +1657,7 @@ categories:
         typical_locations: [出水管道, 泵出口, 加药管]
         traits: [阀体在管道中, 有手轮/电动执行器, 止回阀靠介质推开]
         excludes: [渠道闸门/启闭机]
-        note: 当前收录 2 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）与 AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
+        note: 当前收录 3 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）、AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）与 AVK Serie 756 双偏心蝶阀（valve-avk-756）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列（754 等）及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
         lines:
           - id: valve-hugong-hd741h
             brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
@@ -1691,6 +1691,20 @@ categories:
               - valve-avk-s36-s570-pipe-connection-leak
               - valve-avk-s36-s570-socket-spigot-leak
               - valve-avk-s36-s570-hard-to-operate
+          - id: valve-avk-756
+            brand: AVK（AVK VÁLVULAS, S.A. / AVK GROUP A/S）
+            series: Serie 756 双偏心蝶阀
+            models: ["AVK Serie 756 双偏心蝶阀（法兰连接；手册覆盖 DN150–2800、PN6/PN10/PN16/PN25；具体 DN、PN、端部连接与驱动方式按铭牌和合同；不并入 AVK 754 等其他蝶阀系列、AVK S36/S570 闸阀、上海沪工 HD741H 及其他厂家阀门）"]
+            status: active
+            manual: valve-avk-756
+            aliases: [AVK Serie 756, AVK 756, AVK 756 蝶阀, AVK 756 双偏心蝶阀, AVK 双偏心蝶阀, Serie 756 双偏心蝶阀, AVK 法兰蝶阀, AVK 蝶阀, valve-avk-756]
+            note: "主审裁定：按设备实际归入 gate-valve 第三 active 系列，只收 AVK Serie 756 双偏心法兰蝶阀，不并入 AVK 754 等其他蝶阀系列、AVK S36/S570 楔式闸阀、上海沪工 HD741H 液动止回蝶阀、其他厂家阀门、执行器及闸门/启闭机。主源为 AVK 官方文档站 files.avkvalves.com 直链西班牙语原版《INSTRUCCIONES DE OPERACIÓN Y MANTENIMIENTO — VÁLVULAS DE MARIPOSA DOBLE EXCÉNTRICAS AVK — SERIE 756》（页脚 MI Butterfly756 rev. AC 2024，PDF 元数据 CreationDate 2024-09-05，14 页，官方 PDF；主审按项目“外语官方手册原文摘录+项目译文”口径接受西语原版，手册摘录保留原文并附项目译文，非官方中文版）；覆盖 DN150–2800、PN6/PN10/PN16/PN25（全开液体流速限值 2.5/3/4/5 m/s），具体 DN、PN、端部连接、驱动方式按铭牌与合同，不推算完整型号矩阵、运行温度、试验压力或法兰螺栓扭矩。第 14 页 §8 RESOLUCIÓN DE PROBLEMAS 为 3 列完整故障表，5 类现象拆 12 条原因行 8-r1–8-r12；建 5 条条目/12 条原因：噪声 2（安装位置/流态不利、运行超限值）、无法操作 4（阀座异物、减速箱卡阻/锁定、电动执行器无电气连接、流态不利动作受阻）、阀体阀座处泄漏 2（未完全关闭、阀座劣化/损坏）、阀内汽蚀 2（超设计限值、运行数据改变）、操作力矩增大 2（阀座区污物、管道干态无流体）。8-r4 原文仅 Reductor bloqueado./Quitar bloqueo.，不扩写为轴承/齿轮损坏；8-r9/8-r10 处置原文为“该蝶阀不适合作为控制阀，应换更合适阀型”，案例中加装 PRV/改控制阀只作机理旁证，不写成换同型蝶阀；8-r12 干管无流体条目保留，unknown-tree 未单列不改树。手册无阀杆/填料外漏、法兰外漏、阀体裂纹、阀杆弯曲、蝶板脱落及气动/液动/电动执行器内部故障表，不补造、不从 HD741H/S36/S570 搬运。案例覆盖：新增 4 篇跨品牌低置信弱旁证（吉林三水厂 2003、红寺堡扬水 2023 挂 8-r8；Hutchinson 2016、Shannon Creek 2016 挂 8-r9/8-r10，后者厂商自述降级），共 6 次引用覆盖 3/12 条原因、3/5 条条目（噪声、无法操作、操作力矩增大 3 条条目/9 条原因零案例），均不套数值、不计型号级覆盖；同品牌同系列 AVK 756 四要素公开案例 0 篇。"
+            entries:
+              - valve-avk-756-noise
+              - valve-avk-756-cannot-operate
+              - valve-avk-756-seat-leak
+              - valve-avk-756-cavitation
+              - valve-avk-756-high-torque
       - id: penstock
         name: 闸门与启闭机
         status: active

@@ -428,3 +428,6 @@
 {"id": "i434", "text": "Spektron 流量信号故障报警", "expect": "line:uv-disinfection-wedeco"}
 {"id": "i435", "text": "Spektron UVT 信号故障报警", "expect": "line:uv-disinfection-wedeco"}
 {"id": "i436", "text": "Spektron UV 正在调整警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i437", "text": "AVK Serie 756 双偏心蝶阀", "expect": "line:valve-avk-756"}
+{"id": "i438", "text": "AVK 756 蝶阀阀座漏水", "expect": "line:valve-avk-756"}
+{"id": "i439", "text": "AVK 756 阀门操作力矩大", "expect": "line:valve-avk-756"}

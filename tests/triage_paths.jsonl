@@ -3126,3 +3126,23 @@
 {"id": "t3126", "fault": "uv-disinfection-wedeco-flow-signal-fault-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3127", "fault": "uv-disinfection-wedeco-uvt-signal-fault-alarm", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3128", "fault": "uv-disinfection-wedeco-uv-adjusting-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3129", "fault": "valve-avk-756-noise", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3130", "fault": "valve-avk-756-noise", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3131", "fault": "valve-avk-756-noise", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3132", "fault": "valve-avk-756-noise", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3133", "fault": "valve-avk-756-cannot-operate", "answers": {"q1": "yes"}, "expect": "conclude:c3"}
+{"id": "t3134", "fault": "valve-avk-756-cannot-operate", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3135", "fault": "valve-avk-756-cannot-operate", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c1"}
+{"id": "t3136", "fault": "valve-avk-756-cannot-operate", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3137", "fault": "valve-avk-756-cannot-operate", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3138", "fault": "valve-avk-756-cannot-operate", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
+{"id": "t3139", "fault": "valve-avk-756-seat-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3140", "fault": "valve-avk-756-seat-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3141", "fault": "valve-avk-756-seat-leak", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3142", "fault": "valve-avk-756-cavitation", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3143", "fault": "valve-avk-756-cavitation", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3144", "fault": "valve-avk-756-cavitation", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3145", "fault": "valve-avk-756-high-torque", "answers": {"q1": "dry"}, "expect": "conclude:c2"}
+{"id": "t3146", "fault": "valve-avk-756-high-torque", "answers": {"q1": "heavy", "q2": "yes"}, "expect": "conclude:c1"}
+{"id": "t3147", "fault": "valve-avk-756-high-torque", "answers": {"q1": "heavy", "q2": "no"}, "expect": "other"}
+{"id": "t3148", "fault": "valve-avk-756-high-torque", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}

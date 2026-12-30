@@ -1,0 +1,118 @@
+id: valve-avk-756-cannot-operate
+equipment: AVK Serie 756 双偏心蝶阀
+applies_to:
+  brand: AVK（AVK VÁLVULAS, S.A. / AVK GROUP A/S）
+  series: Serie 756 双偏心蝶阀
+  models:
+  - "AVK Serie 756 双偏心蝶阀（法兰连接；手册覆盖 DN150–2800、PN6/PN10/PN16/PN25；具体 DN、PN、端部连接与驱动方式按铭牌和合同；不并入 AVK 754 等其他蝶阀系列、AVK S36/S570 闸阀、上海沪工 HD741H 及其他厂家阀门）"
+title: AVK Serie 756 双偏心蝶阀无法操作（阀座异物、减速箱卡阻/锁定、电动执行器无电气连接或流态不利）
+phenomenon:
+- AVK 756 蝶阀无法操作
+- AVK Serie 756 双偏心蝶阀打不开
+- AVK 756 蝶阀关不上
+- AVK 756 蝶阀操作不动
+- AVK 756 蝶阀手轮转不动
+- Serie 756 蝶阀无法动作
+- AVK 756 蝶阀卡涩无法操作
+triage:
+- id: q1
+  ask: 先看驱动和电源：若为电动执行器，是否发现失电、跳闸、电源/控制电缆松脱或未接通（执行器无电气连接）？
+  why: 先查最便宜、无需拆阀的电气连接（8-r5）；不是电动执行器或连接正常时再查减速箱和阀座。
+  options:
+  - key: "yes"
+    text: 是，电动执行器失电、跳闸或电源/控制电缆未接通
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，不是电动执行器，或供电/接线正常
+    then: q2
+  - key: "unknown"
+    text: 不确定，无法确认供电/接线
+    then: q2
+- id: q2
+  ask: 停机隔离泄压后检查手轮/减速箱传动：减速箱是否处于锁定状态或卡阻、无法转动？
+  why: 排除电气连接后检查 8-r4“减速箱卡阻/锁定”；原文极简，只确认卡阻/锁定，不扩写成轴承或齿轮损坏。
+  options:
+  - key: "yes"
+    text: 是，减速箱锁定或卡阻，手轮/传动无法转动
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，减速箱/手轮传动能转动，未见锁定或卡阻
+    then: q3
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断
+    then: q3
+- id: q3
+  ask: 隔离、泄压、排空后检查阀座区域：是否卡有焊渣、石块、纤维等外来异物（不是普通泥沙污物）？
+  why: 传动正常时检查 8-r3“阀座区域卡有异物”；若只是污物导致力矩增大，按本系列“操作力矩增大”条目处理。
+  options:
+  - key: "yes"
+    text: 是，阀座区域卡有外来异物
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，阀座区域未见卡阻异物
+    then: q4
+  - key: "unknown"
+    text: 不确定，未拆检
+    then: q4
+- id: q4
+  ask: 核对安装位置和流态：阀门是否安装在弯头下游过近等流态不利位置，或管道流态明显不利导致蝶板动作受阻？
+  why: 最后排查 8-r6“流动不利且动作受阻”；该条处置是改变安装位置，不是更换减速箱或执行器。
+  options:
+  - key: "yes"
+    text: 是，安装位置/流态不利且蝶板动作受阻
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，安装位置和流态未见明显不利
+    other: 手册 8-r3–8-r6 列出的阀座异物、减速箱卡阻/锁定、电动执行器无电气连接、流动不利且动作受阻均未确认。请联系 AVK 技术服务进一步检查，并按执行器厂家说明书检查执行器内部；严禁带压拆减速箱、阀体或法兰，不得强行过扭矩操作。
+  - key: "unknown"
+    text: 不确定
+    other: 尚未确认安装位置/流态是否不利。请补充安装条件、流态和动作受阻情况，或联系 AVK 技术服务进一步检查；严禁带压拆减速箱、阀体或法兰，不得强行过扭矩操作。
+causes:
+- id: c1
+  cause: 阀座区域卡有异物
+  prior: medium
+  confirm: 隔离、泄压、排空后拆检（必要时），发现阀座区域卡有焊渣、石块、纤维等外来异物，蝶板动作受阻
+  fix: 排空阀门，必要时拆卸，取出异物（Drene la válvula, desmontar si es necesario, y retire el cuerpo extraño.）；取出后检查阀座/蝶板密封有无划伤，按 §5 重新投运
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r3（§8 RESOLUCIÓN DE PROBLEMAS 第 3 条原因行）
+    quote: Algún cuerpo extraño atascado en el área del asiento
+- id: c2
+  cause: 减速箱卡阻/锁定（原文 Reductor bloqueado，未说明具体是机械卡死还是锁紧装置）
+  prior: medium
+  confirm: 停机隔离泄压后检查减速箱/手轮传动，发现减速箱处于锁定或卡阻状态、无法转动；原文未说明具体类型，不得扩写成轴承、齿轮或蜗杆损坏
+  fix: 解除卡阻/锁定（Quitar bloqueo.）；手册 §7.1 严禁带压拆减速箱，处理前关闭压力源、泄压、排空并防止意外启动，无法解除时联系 AVK
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r4（§8 RESOLUCIÓN DE PROBLEMAS 第 4 条原因行）
+    quote: Reductor bloqueado.
+- id: c3
+  cause: 电动执行器无电气连接
+  prior: high
+  confirm: 现场为电动执行器，检查发现失电、跳闸、电源/控制电缆松脱或未接通（无电气连接）；不含气动/液动执行器内部故障
+  fix: 恢复执行器电气连接（Restablecer conexión eléctrica del actuador.）；由电气人员检查供电/接线并确认执行器按执行器厂家说明书动作
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r5（§8 RESOLUCIÓN DE PROBLEMAS 第 5 条原因行）
+    quote: No hay conexión eléctrica en el actuador eléctrico.
+- id: c4
+  cause: 流动状态不利且动作受阻
+  prior: low
+  confirm: 检查安装位置和流态，发现阀门安装在弯头下游过近等流态不利位置，或管道流态明显不利导致蝶板动作受阻；改安装位置后动作恢复
+  fix: 改变安装位置（Cambie la posición de instalación.）；按 §4.2.1 保持与弯头、过滤器等至少 1×DN
+  sources:
+  - type: manual
+    doc: valve-avk-756
+    section: 8-r6（§8 RESOLUCIÓN DE PROBLEMAS 第 6 条原因行）
+    quote: Flujo desfavorable y deterioro del movimiento.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆减速箱、阀体、法兰或密封压环。手册 §7.1 明示带压不得拆减速箱；§3.4/§6.1 机械限位出厂调好并封存，未经 AVK 批准不得调整；不得强行过扭矩操作；电动执行器检查由电气人员按执行器厂家说明书断电并确认储能释放。手册缺 LOTO、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。
