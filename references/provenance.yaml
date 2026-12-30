@@ -3169,3 +3169,15 @@ cases:
     extra_urls:
     - http://www.shturl.cc/0efac22c5195877dd33b4dbd65c33087
     - https://max.book118.com/html/2025/0326/8113071133007045.shtm
+  knauf-iphofen-rotary-lobe-pump-wear-2013:
+    source_tier: industry_media
+    verified_at: '2026-12-30'
+    source_url: https://www.processingmagazine.com/pumps-motors-drives/article/15580662/rotary-lobe-pump-conveys-highly-abrasive-bonding-primer
+    note: Processing Magazine 行业媒体文章（2013-06-01，页面未署个人作者）；引述 NETZSCH 与 Knauf 人员，带厂商推广性质，非独立第三方检测报告；旧泵只写“conventional rotary lobe pump”，未写品牌型号。
+    excerpt_date: '2026-12-30'
+  spx-hl0670-mechanical-seal-leak-2026:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://journal.aritekin.or.id/index.php/Jupiter/article/view/1675
+    note: Jupiter 期刊论文（2026，4(5)，326–348，DOI 10.61132/jupiter.v4i5.1675）；本轮只核到期刊官网题录与公开摘要，未取得全文逐页核对，引用以摘要为限。
+    excerpt_date: '2026-12-30'

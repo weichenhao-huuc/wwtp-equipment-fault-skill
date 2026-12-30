@@ -150,6 +150,14 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 F (r7)
     quote: Foreign matter in medium
+  - type: case
+    case_id: "scotts-valley-wwtp-screw-pump-ragging-2025"
+    title: "Super Shredder to the Rescue!"
+    author: "Jane Cooper"
+    year: 2025
+    venue: "Franklin Miller, Inc. 官网 · Latest News / Case Study"
+    note: "跨品牌、跨泵型（未写品牌/型号的浮渣螺杆泵，未确认单螺杆，非凸轮转子泵）低—中置信弱旁证：原文明确抹布/湿巾等异物进入螺杆泵→缠绕堵塞、泵不能转动→拆泵手动清掏；仅支持异物进入→卡堵的机理，不套每周/4 小时等数值，不写凸轮转子泵处置，不计 VX136Q 型号级覆盖。"
+    quote: "But we still had such a massive problem with pump clogging. Rags kept getting into the screw pump."
   cause_key: 10.2-r7
 - id: c3
   cause: 皮带传动打滑。

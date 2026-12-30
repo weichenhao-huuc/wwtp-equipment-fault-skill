@@ -172,6 +172,14 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 R (r23)
     quote: Differential pressure too high
+  - type: case
+    case_id: "terneuzen-wwtp-pcp-backpressure"
+    title: "Long-life Bredel hose pumps for thickened sludge help to make waste less wasteful"
+    author: "无个人署名（Watson-Marlow 官网案例；引 Dimitry Loof、Gertjan Dijkers）"
+    year: "未注明（页面未标注发布日期）"
+    venue: "Watson-Marlow Fluid Technology Solutions 官网 · Case Study"
+    note: "跨品牌、跨泵型（未写品牌/型号的螺杆泵，非凸轮转子泵）低—中置信弱旁证：高阻力压水管叠加含砂污泥→高背压→定/转子快速磨损、输送能力持续下降；仅支持“高压差/高背压→输送能力下降”的机理，不套 100 mm、6%–8%、2.5 个月等数值，不写凸轮转子泵结构/处置，不计 VX136Q 型号级覆盖。原文为软管泵厂商 Watson-Marlow 客户案例。"
+    quote: "This, in combination with a dry matter content between 6% and 8% (sludge and sand), ensured that the pump had a high back pressure. This caused the pump to wear out quickly."
   cause_key: 10.2-r23
 - id: c6
   cause: 介质黏度高于额定值。
@@ -183,6 +191,14 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 S (r24)
     quote: Medium viscosity above the nominal value
+  - type: case
+    case_id: "leiden-noord-wwtp-sludge-viscosity-2009"
+    title: "Pumping primary sludge under difficult circumstances"
+    author: "未署名（Process Engineering 文章）"
+    year: 2009
+    venue: "Process Engineering（行业期刊/网站）"
+    note: "跨品牌、跨泵型（偏心螺杆泵，非凸轮转子泵）低置信弱旁证：原文明确初沉污泥黏度/过滤性变化对泵输送能力有重大影响；未给额定黏度或“高于额定值”判据，仅支持黏度升高→输送能力下降的机理，不套含固率/流量/4000 h 等数值，不计 VX136Q 型号级覆盖。"
+    quote: "The viscosity and filterability of primary sludge have a major effect on pump capacity."
   cause_key: 10.2-r24
 - id: c7
   cause: 介质黏度低于额定值。
@@ -205,6 +221,38 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 T (r26)
     quote: Gaps too large
+  - type: case
+    case_id: "anqing-erchang-screw-pump-wear-2025"
+    title: "二水厂维修污脱车间进料螺杆泵"
+    author: "制水 汪佳桂"
+    year: 2025
+    venue: "安庆水务集团有限公司官网 · 新闻中心"
+    note: "跨品牌、跨泵型（未写品牌/型号的进料螺杆泵，非凸轮转子泵）低—中置信弱旁证：原文明确定子/转子长期使用磨损→压力过低、进料量不足，更换后运行正常；未直接测量或写出“间隙”，仅作磨损→输送能力下降的机理旁证，不套维修步骤/数值，不计 VX136Q 型号级覆盖。"
+    quote: "近日，二水厂污脱车间当班人员在生产过程中发现2#板框机进料螺杆泵压力过低导致进料量不足，车间主任及时将情况上报厂部，经排查确认，导致该现象的原因是螺杆泵定子、转子等经过长时间的使用出现磨损，需尽快更换保证生产。"
+  - type: case
+    case_id: "gelsenkirchen-picksmuehlenbach-bn-wear"
+    title: "MUNICIPAL WASTE WATER MANAGEMENT GOES DIGITAL"
+    author: "SEEPEX 官方案例（未署个人作者）"
+    year: "未注明（文中称新泵 2019-09 投运）"
+    venue: "SEEPEX 官网 Case Study（zakany.com 镜像 PDF）"
+    note: "跨品牌、跨泵型（SEEPEX BN 52-6LS 螺杆泵，非凸轮转子泵）低—中置信弱旁证：原文明确定子/转子磨蚀磨损→恒转速下流量持续加速下降；未测间隙、无 VX136Q 结构，仅作磨损→流量下降的机理旁证，不套 3–4% DS、5–7 m³/h、2–6 bar、20% 等数值，不计 VX136Q 型号级覆盖。"
+    quote: "The stator and rotor, in particular, are subject to abrasive wear. At a constant speed, this becomes noticeable in a steadily accelerating decline in flow rate."
+  - type: case
+    case_id: "netzsch-nemo-coating-wwtp-rotor-stator-wear-2018"
+    title: "涂装废水处理站的工程改造及调试运行"
+    author: "王宏岩、张欣欣"
+    year: 2018
+    venue: "《中国给水排水》2018 年第 14 期，115–119 页"
+    note: "跨品牌、跨泵型（未写品牌/型号的进泥螺杆泵，非凸轮转子泵）低—中置信弱旁证：原文明确转子与定子均严重磨损（多处较深沟痕）→进泥压力下降、进泥量减小，更换后恢复正常；未测间隙，仅作磨损→输送能力下降的机理旁证，不套 0.6/0.4 MPa、近 4 个月、Q/H/N 等数值，不计 VX136Q 型号级覆盖。"
+    quote: "运行近四个月时，进泥管压力下降至 0.4 MPa，且泵声音异常，板框压滤机进泥量减小。拆开泵体，发现螺杆泵的碳钢转子与橡胶定子均磨损严重，出现多处较深的沟痕，更换新的转子及定子后，螺杆泵的使用恢复正常。"
+  - type: case
+    case_id: "knauf-iphofen-rotary-lobe-pump-wear-2013"
+    title: "Rotary lobe pump conveys highly abrasive bonding primer"
+    author: "Processing Magazine 编辑部（页面未署个人作者）"
+    year: 2013
+    venue: "Processing Magazine（行业媒体）"
+    note: "同泵型、跨品牌（旧泵为未写品牌/型号的 conventional rotary lobe pump，新泵为 NETZSCH Tornado T2；非 Vogelsang）低—中置信弱旁证：原文明确凸轮与耐磨板磨损失效→规定泵送能力无法维持，按周期更换凸轮/耐磨板；原文未测间隙、未写 VX136Q，仅作同泵型磨损→输送能力下降的机理旁证，不套 600 吨、3–4 周、Tornado T2 等数值/型号/方案，不计 VX136Q 型号级覆盖。"
+    quote: "Previously, a \"conventional\" rotary lobe pump used at Knauf Iphofen was able to convey about 600 tons of abrasive primer before the rotary lobes and wear plates were so badly affected that the specified pumping capacity couldn’t be maintained."
   cause_key: 10.2-r26
 - id: c9
   cause: 介质温度高于额定值。

@@ -72,6 +72,30 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 P (r19)
     quote: Mechanical seal damage
+  - type: case
+    case_id: "chemical-plant-nm063by-mech-seal-2020"
+    title: "污泥螺杆泵故障及改进方法"
+    author: "潘其文、杜兴云"
+    year: 2020
+    venue: "《设备管理与维修》2020 年第 19 期（上），58–59"
+    note: "跨品牌、跨泵型（某化工厂 NM063BY01L06V 螺杆泵，非 Vogelsang 凸轮转子泵）低—中置信弱旁证：原文明确机械密封泄漏时拆检见石墨静环偏磨/沟槽/严重磨损/碎裂、动环裂纹、O 形圈硬化碳化，改造后泄漏为零；仅支持机械密封损坏→泄漏的机理，不套 20 次/20 d、改造方案/材质或数值，不计 VX136Q 型号级覆盖。"
+    quote: "每次只要机械密封有泄漏时，现场检修中就会发现石墨静环密封面有偏磨、端面出现圆状沟槽、严重磨损、碎裂等现象。"
+  - type: case
+    case_id: "weicun-waterworks-screw-pump-seal-2024"
+    title: "精细在心，责任在肩，快速修复污泥螺杆泵；奋战在一线的最美抢修人——脱泥机房螺杆泵维修"
+    author: "无个人署名（来源：常州通用自来水有限公司；第二篇编辑：张劭涵）"
+    year: 2024
+    venue: "常州网 / 中吴网（常州通用自来水有限公司供稿）"
+    note: "跨品牌、跨泵型（常州魏村水厂未写品牌/型号的螺杆泵，非 Vogelsang 凸轮转子泵）低—中置信弱旁证：原文明确销子磨损滑落→机械密封被拉松失去作用→泥浆泄漏，更换机械密封后恢复；仅支持机械密封失效/松脱→泄漏的机理，原文未写密封端面磨损，不套抢修步骤/数值，不计 VX136Q 型号级覆盖。"
+    quote: "销子磨损滑落从而导致作用力将机械密封拉松失去作用，螺杆泵动轴在电机的旋转力作用下偏移正常工作位置，一系列的连锁反应引发了进料泥液的大规模泄露。"
+  - type: case
+    case_id: "spx-hl0670-mechanical-seal-leak-2026"
+    title: "Perancangan Ulang Mechanical Seal Berdasarkan Analisa Penyebab Kebocoran pada Pompa Rotary Lobe Tipe SPX Flow HL 0670 Akibat Kegagalan Mechanical Seal"
+    author: "Welly Apria Nawa、Ajat Zatmika、Nurkim"
+    year: 2026
+    venue: "Jupiter: Publikasi Ilmu Keteknikan Industri, Teknik Elektro dan Informatika，4(5)：326–348"
+    note: "同泵型、跨品牌（SPX Flow HL 0670 卫生级凸轮转子泵，非 Vogelsang）低—中置信弱旁证：摘要明确机械密封失效、碳材料开裂→泄漏/停机/维护成本增加，改进密封材料后泄漏减少；未写具体厂名、拆检测量或 VX136Q，仅支持机械密封损坏→泄漏的机理，不把干运转/压力不稳写成 VX136Q 新原因，不套材料/数值，不计 VX136Q 型号级覆盖。"
+    quote: "At the research site, the SPXFLOW HL 0670 sanitary lobe pump frequently experienced mechanical seal failures characterized by cracking of the carbon material, resulting in leakage, downtime, and increased maintenance and operational costs."
   cause_key: 10.2-r19
 - id: c2
   cause: 机械密封维修/安装不当。

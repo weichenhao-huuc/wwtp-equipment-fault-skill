@@ -117,6 +117,14 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 A (r1)
     quote: Pump is not priming
+  - type: case
+    case_id: "huangbeng-harbin-leachate-priming-2021"
+    title: "单螺杆泵干烧问题解析之自吸工况维护不当"
+    author: "黄山黄泵单螺杆泵有限公司（官网服务小贴士，未署名）"
+    year: 2021
+    venue: "黄山黄泵单螺杆泵有限公司官网"
+    note: "跨品牌、跨泵型（黄泵单螺杆泵，未写具体型号，非 Vogelsang 凸轮转子泵）低—中置信弱旁证：原文明确未灌泵、进口管线无底阀且过长→泵缺料/无流量输出并异响，灌泵/补水管线整改后正常；仅支持“泵未灌液/未建立吸入→无输送量”的机理，不套 20 m³/h、0.2 MPa、4 m、12 m 等数值或改造方案，不计 VX136Q 型号级覆盖。"
+    quote: "进料管线无补水管且进口管线在水中的管线端口无底阀，设备在开机时未罐泵，且进口管线过长，物料没有及时供入泵中，导致泵缺料运行，设备发生干烧情况。"
   cause_key: 10.2-r1
 - id: c2
   cause: 旋向错误。
@@ -128,6 +136,14 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 B (r2)
     quote: Incorrect direction of rotation
+  - type: case
+    case_id: "huangbeng-shaanxi-reverse-wiring-2022"
+    title: "单螺杆泵无流量问题解析之电机接线错误"
+    author: "黄山黄泵单螺杆泵有限公司（官网服务小贴士，未署名）"
+    year: 2022
+    venue: "黄山黄泵单螺杆泵有限公司官网"
+    note: "跨品牌、跨泵型（黄泵 HDLE105S1 单螺杆泵，非 Vogelsang 凸轮转子泵）低—中置信弱旁证：原文明确电机接线错误→设备反转→无流量/压力为零，重新正确接线后正常启动；仅支持“旋向错误→无输送量”的机理，不把接线错误写成 VX136Q 电气故障原因，不套数值，不计 VX136Q 型号级覆盖。"
+    quote: "售服工程师将现场电控制器打到就地模式（手动模式）对问题设备进行点动测试，发现是设备反转导致的无流量现象，原因为设备电机接线错误。"
   cause_key: 10.2-r2
 - id: c3
   cause: 吸入管路泄漏。
@@ -161,6 +177,14 @@ causes:
     doc: vogelsang-vx136q
     section: 10.2 E (r6)
     quote: Suction pipe clogged
+  - type: case
+    case_id: "huangbeng-ningxia-energy-crystal-blockage-2024"
+    title: "单螺杆泵干烧问题解析之管道内结晶物堵塞"
+    author: "黄山黄泵单螺杆泵有限公司（官网服务小贴士，未署名）"
+    year: 2024
+    venue: "黄山黄泵单螺杆泵有限公司官网"
+    note: "跨品牌、跨泵型（黄泵单螺杆泵，未写具体型号，非 Vogelsang 凸轮转子泵）低—中置信弱旁证：原文明确进出口管道被结晶物严重堵塞→批量无流量、缺料干烧，清通管道并更换定子后恢复；仅支持“吸入管路堵塞→无输送量”的机理，不套 65 台、半年等数值，不写凸轮转子泵结构，不计 VX136Q 型号级覆盖。"
+    quote: "经过现场初步排查、拆卸设备与管道发现：进出口管道被结晶物严重堵塞，导致单螺杆泵缺料运行，定子干烧严重，已无法满足正常使用。"
   cause_key: 10.2-r6
 - id: c6
   cause: 有效汽蚀余量 NPSHa 过低（输送中介质汽化）。
