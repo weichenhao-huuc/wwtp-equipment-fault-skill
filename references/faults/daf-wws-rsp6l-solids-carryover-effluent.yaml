@@ -1,0 +1,178 @@
+id: daf-wws-rsp6l-solids-carryover-effluent
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置出水带泥/悬浮物超标（加药、pH、浮渣层、池内积泥或超负荷）
+phenomenon:
+- 溶气气浮出水带泥
+- DAF 出水悬浮物超标
+- 气浮出水浑浊
+- Solids carryover in effluent
+- 气浮浮渣层异常
+- DAF 出水水质差
+
+triage:
+- id: q1
+  ask: 先核对进水流量/实际负荷与手册设计负荷：实际流量/固体负荷是否明显超过设计或正常负荷？
+  why: 先排除超负荷，再查池内积泥、浮渣层、pH 和加药。
+  options:
+  - key: overload
+    text: 是，实际进水流量/负荷明显超过设计或正常负荷
+    conclude:
+    - c6
+  - key: load_ok
+    text: 否，实际负荷未见明显超设计/正常
+    then: q2
+  - key: unknown
+    text: 不确定，未核对进水流量/负荷
+    then: q2
+- id: q2
+  ask: 检查池内/底部集泥锥与出水支管：是否有明显积泥或出水支管堵塞？
+  why: 对应池内积泥导致出水带泥，需要清理；先看外观/液位与出水支管。
+  options:
+  - key: buildup
+    text: 是，池内有明显积泥或出水支管堵塞
+    conclude:
+    - c5
+  - key: clean
+    text: 否，池内/出水支管未见明显积泥或堵塞
+    then: q3
+  - key: unknown
+    text: 不确定，未检查池内/出水支管
+    then: q3
+- id: q3
+  ask: 看顶部浮渣层状态（池中部）：浮渣层是过薄（薄渣）还是过厚（堆积厚）？
+  why: 区分浮渣层过薄与过厚对应的刮渣时间调整方向。
+  options:
+  - key: light
+    text: 浮渣层过薄、薄渣
+    conclude:
+    - c3
+  - key: heavy
+    text: 浮渣层过厚、堆积厚
+    conclude:
+    - c4
+  - key: normal
+    text: 浮渣层薄厚看着正常
+    then: q4
+  - key: unknown
+    text: 不确定，未判断浮渣层薄厚
+    then: q4
+- id: q4
+  ask: 看 pH 分析仪/在线 pH 与手工比对：pH 是否超出范围，或仪表读数异常/需校准？
+  why: 对应 pH 超出范围；手册未给工艺 pH 设定值，只看是否异常并校准。
+  options:
+  - key: ph_fault
+    text: 是，pH 超出范围或仪表读数异常/需校准
+    conclude:
+    - c2
+  - key: ph_ok
+    text: 否，pH 在正常范围且仪表读数正常
+    then: q5
+  - key: unknown
+    text: 不确定，未看 pH 或未比对
+    then: q5
+- id: q5
+  ask: 查配套化学加药：药剂是否不足/断供、加药泵是否失灌/不投加、按液位下降法实测投加量与目标是否不符，或烧杯试验显示加药不当？
+  why: 对应化学加药不当；先查供应/灌注，再核对实际投加量与烧杯试验，最后考虑加药点。
+  options:
+  - key: dosing_fault
+    text: 是，药剂不足/断供、加药泵失灌/不投加、实际投加量与目标不符或烧杯试验显示加药不当
+    conclude:
+    - c1
+  - key: dosing_ok
+    text: 否，药剂供应、加药泵灌注、实际投加量与烧杯试验均未见异常
+    other: 手册出水带泥组列出的 6 条原因（加药不当、pH 超范围、浮渣层过薄/过厚、池内积泥、超负荷）均未确认。请复核进水水质变化、溶气效果/微气泡、斜板与出水堰状态，并取样验证出水悬浮物；不要盲目加大药量或排空池体。
+  - key: unknown
+    text: 不确定，未查加药/未做烧杯试验
+    other: 尚未确认化学加药。请先查药剂供应、加药泵灌注与液位下降法实际投加量，必要时做烧杯试验；未确认前不要随意改变加药量或加药点。
+causes:
+- id: c1
+  cause: 化学加药不当（Improper chemical dosage(s)）
+  prior: medium
+  confirm: 药剂供应不足/断供、加药泵失灌/不投加，按液位下降法核对实际投加量与目标不符，或烧杯试验显示投加量不合适；调整后出水改善
+  fix: 按手册原文：检查药剂供应；检查加药泵是否灌注；通过液位下降法核对目标投加量与实际投加量；必要时做烧杯试验并调整投加量；考虑改变加药点以增加或减少混合。（Check chemical supply; check pumps for prime; check desired dosage vs actual via drawdown; jar test adjust dosage if needed; consider different injection point for more or less mixing.）
+  note: 仅限本机配套运行化学加药检查/调整，不扩成独立加药装置条目；RSP-6L 供货清单为 without flocculator，不得写成本机自带完整絮凝器或药液配制/储罐系统。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r21（§6.E.c Troubleshooting，p.57，表 C WATER QUALITY）
+    quote: Improper chemical dosage(s)
+  - type: case
+    case_id: dalian-petrochem-daf-abnormal-operation-2010
+    title: 大连石化污水气浮工艺存在的问题与对策
+    author: 雷斌、邓超
+    year: 2010
+    venue: 中外能源，2010年第15卷第2期，103–105页
+    quote: 出水水质超标时，可通过增加混凝剂、絮凝剂投加量，调整气浮单元的溶气量和回流量来解决。
+    note: 跨行业、跨品牌/无型号、传统溶气罐+释放器 DAF 低置信弱旁证；原文同时调整溶气量和回流量，为多措施并发，不能单独归因于加药不当，也未做烧杯试验或检查加药泵；仅旁证“出水超标时调整混凝/絮凝剂投加量”这一弱机制，不套 500 m³/h、回流 90–150 m³/h 或任何药量。
+- id: c2
+  cause: pH 超出范围（pH out of range）
+  prior: medium
+  confirm: 在线 pH 与手工比对显示 pH 超出运行范围，或 pH 分析仪读数异常/需校准；按手册检查 pH，必要时校准
+  fix: 按手册原文：检查 pH，必要时校准（Check pH, calibrate if needed.）。
+  note: 手册未给 DAF 工艺 pH 控制设定值；附录 D 的 pH 6–10 是项目排放限值，不是 6.E.c-r22 的控制设定值，不写成通用阈值。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r22（§6.E.c Troubleshooting，p.57，表 C WATER QUALITY）
+    quote: pH out of range
+- id: c3
+  cause: DAF 顶部浮渣层过薄（Solids mat too light on DAF）
+  prior: low
+  confirm: 池中部浮渣层明显过薄/薄渣，刮渣后难形成稳定浮渣层
+  fix: 按手册原文：缩短刮渣机运行时间，池中部浮渣层约 6 英寸厚（Decrease skimmer run times (about 6" thick mat in middle).）。6 英寸为原表定性观察参考，手册正文另写 1–2" 小型浮渣毯，二者并存，不作为统一设定值。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r23（§6.E.c Troubleshooting，p.57，表 C WATER QUALITY）
+    quote: Solids mat too light on DAF
+- id: c4
+  cause: DAF 顶部浮渣层过厚（Solids mat too heavy on DAF）
+  prior: low
+  confirm: 池顶部浮渣层明显过厚、堆积，刮渣不及时或负荷重
+  fix: 按手册原文：延长刮渣机运行时间（Increase skimmer run times.）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r24（§6.E.c Troubleshooting，p.57，表 C WATER QUALITY）
+    quote: Solids mat too heavy on DAF
+- id: c5
+  cause: DAF 池内积泥（Solids build-up in DAF）
+  prior: medium
+  confirm: 池内/底部集泥锥有明显积泥，或停机检查发现底部固废/污泥堆积；清理并延长集泥锥吹扫后出水改善
+  fix: 按手册原文：延长集泥锥吹扫时间；停机清洗机组（Increase cone purge times. Shut down unit and clean.）。
+  note: 手册未给集泥锥吹扫周期/时长；正文仅见 5 个底部集泥锥排放阀开启 5 s，未给周期，不编造。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r25（§6.E.c Troubleshooting，p.57，表 C WATER QUALITY）
+    quote: Solids build-up in DAF
+  - type: case
+    case_id: churchill-abattoir-daf-tank-tallow-build-up-2007
+    title: Churchill Abattoir (CA) large scale demonstration wastewater recycling plant — Final Report P.PIP.0141
+    author: Mike Spence（Churchill Abattoirs）
+    year: 2007
+    venue: Meat & Livestock Australia Limited（MLA）最终报告 P.PIP.0141
+    quote: The old DAF Tank had about 1 – 2m of partially composted tallow and other solid waste material compacted in the bottom of the tank with large fatty deposits on the walls.
+    note: 跨行业（屠宰场）、无品牌型号、旧 100 kL DAF 池、非运行中排故的低置信弱旁证；原文只记录池底 1–2 m 部分堆肥化牛油/固废板结并停机清空，未记录出水带泥、液位升高或集泥锥吹扫不足/延长吹扫有效；只旁证“池底固废/积泥→停机清理”，不套 1–2 m、100 kL、磷酸/单宁酸/环氧重涂等数值与工艺，不计型号级覆盖。
+- id: c6
+  cause: 超负荷（Overload condition）
+  prior: high
+  confirm: 实际进水流量/固体负荷明显大于手册设计负荷；与设计负荷对比确认超负荷后，调整进水/负荷出水改善
+  fix: 按手册原文：将实际负荷与设计负荷对比（Compare actual loading with design loading.）。手册项目设计值为平均 1,800 gpm、最大 2,400 gpm、最大额定 3,000 gpm；均为 RSP-6L 项目参数，不是通用阈值。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r26（§6.E.c Troubleshooting，p.57，表 C WATER QUALITY）
+    quote: Overload condition
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 检查加药系统/池内积泥/出水支管或调整 pH 前做好化学品防护与防滑；进池/清池执行停水、断电挂牌、有限空间、通风与防坠落措施；出现严重电气故障、异常声响/振动或大量漏水时立即停机。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查刮渣机、排泥阀、加药泵、pH 分析与溶气系统，确保设备处于良好状态；不套用其他 DAF 厂家或独立加药装置的药剂/ pH 阈值。

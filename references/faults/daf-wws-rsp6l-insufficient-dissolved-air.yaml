@@ -1,0 +1,99 @@
+id: daf-wws-rsp6l-insufficient-dissolved-air
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置溶气不足（溶气供气不足、真空不足或排出压力不足）
+phenomenon:
+- 溶气气浮溶气不足
+- DAF 微气泡少
+- 气浮浮渣薄
+- 溶气不足
+- Insufficient dissolved air
+- 溶气供气不足
+- 溶气真空不足
+- 溶气排出压力不足
+
+triage:
+- id: q1
+  ask: 先看空气进口转子流量计：读数是否明显偏低/无读数，或浮子卡滞、流量计脏堵？
+  why: 先分溶气供气不足与真空/排出压力不足；空气进气侧最容易观察。
+  options:
+  - key: air_low
+    text: 是，空气流量读数低/无读数，或转子流量计脏堵、浮子卡滞
+    conclude:
+    - c1
+  - key: air_ok
+    text: 否，空气进口流量计读数正常、无脏堵
+    then: q2
+  - key: unknown
+    text: 不确定，没看空气进口流量计
+    then: q2
+- id: q2
+  ask: 看真空表：真空是否偏离本手册给定的 5–10 inch Hg（不足或超限）？
+  why: 对应溶气不足里的真空不足原因；5–10 inch Hg 仅为 RSP-6L 手册值。
+  options:
+  - key: vacuum_off
+    text: 是，真空不足或超出 5–10 inch Hg
+    conclude:
+    - c2
+  - key: vacuum_ok
+    text: 否，真空在 5–10 inch Hg 范围内
+    then: q3
+  - key: unknown
+    text: 不确定，没看真空表/不知道正常范围
+    then: q3
+- id: q3
+  ask: 对比白水压力表与压力变送器：排出压力是否不足（低于本手册 60–80 psi），或压力表与变送器读数明显不一致？
+  why: 对应排出压力不足；同时区分真实低压与变送器读数问题。
+  options:
+  - key: pressure_low
+    text: 是，白水排出压力低于 60–80 psi，或压力表/变送器读数明显不一致
+    conclude:
+    - c3
+  - key: pressure_ok
+    text: 否，排出压力在 60–80 psi 范围内且表/变送器一致
+    other: 手册溶气不足组列出的供气不足、真空不足、排出压力不足 3 条原因均未确认。请复核微气泡/浮渣状态、溶气泵运行与进水负荷，并确认现场压力/真空表计是否校准；不要擅自改动未确认的设定值。
+  - key: unknown
+    text: 不确定，未核白水压力或表计不一致
+    other: 尚未确认溶气压力。请先对比白水压力表与 HMI/变送器读数并核对是否在 60–80 psi；未确认前不要盲目调节注射阀。
+causes:
+- id: c1
+  cause: 溶气供气不足（Insufficient air supply）
+  prior: high
+  confirm: 空气进口转子流量计读数明显偏低/无读数，或流量计脏堵、浮子卡滞；清理/恢复供气后溶气与浮渣状态改善
+  fix: 按手册原文：检查转子流量计，必要时清理（Check roto meter, clean if necessary）。手册 OCR 写作 roto meter，疑为 rotometer；只查溶气空气进口流量计，不套底部集泥锥气动压缩空气 60 psi 要求。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r5（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: Insufficient air supply
+- id: c2
+  cause: 溶气真空不足（Insufficient vacuum）
+  prior: medium
+  confirm: 真空表偏离手册给定的 5–10 inch Hg，调节吸入侧闸阀后真空恢复且溶气改善
+  fix: 按手册原文：调节吸入侧闸阀，使真空达到 5–10 inch Hg（Adjust suction gate valve to achieve 5-10 inch Hg）。该数值仅为 RSP-6L 手册值，不是通用 DAF 报警定值。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r6（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: Insufficient vacuum
+- id: c3
+  cause: 溶气排出压力不足（Insufficient discharge pressure）
+  prior: medium
+  confirm: 白水压力表与变送器读数一致但低于手册 60–80 psi，或压力表与变送器明显不一致、变送器接线/本体异常
+  fix: 按手册原文：核对压力表与压力变送器读数一致，不一致则检查变送器接线、必要时更换；调节注射阀至 60–80 psi。（Verify pressure gauge and transmitter are reading the same, if not check transmitter connections, replace transmitter if necessary. Adjust injection valves to 60-80 psi.）
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r7（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: Insufficient discharge pressure
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 检查/调节溶气泵与空气进气、白水注射阀前先确认泵运行状态；出现严重电气故障、异常声响/振动、轴承温升过高或大量漏水时立即停机；拆检压力变送器/流量计前停机断电挂牌，防止带压拆装。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查溶气泵传动、空气流量计/真空表/压力表与变送器状态；不把 5–10 inch Hg、60–80 psi 写成其他 DAF 的通用阈值。

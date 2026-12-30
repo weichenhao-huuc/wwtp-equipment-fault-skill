@@ -1,0 +1,73 @@
+id: daf-wws-rsp6l-water-level-rising
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置 DAF 池液位上升（进水流量增大或池内积泥/出水支管堵塞）
+phenomenon:
+- 溶气气浮池液位上升
+- DAF 液位升高
+- 气浮池液位高
+- Water level in DAF rising
+- DAF 池满水
+- 气浮池液位报警
+
+triage:
+- id: q1
+  ask: 看进水流量（FIT-1000/进水流量计与进水阀）：进水流量是否明显大于正常或手册设计流量？
+  why: 先排除进水流量增大，再检查池内积泥/出水支管堵塞。
+  options:
+  - key: high_flow
+    text: 是，进水流量明显大于正常或设计流量
+    conclude:
+    - c1
+  - key: flow_ok
+    text: 否，进水流量未见明显增大
+    then: q2
+  - key: unknown
+    text: 不确定，没看进水流量计/难以判断
+    then: q2
+- id: q2
+  ask: 停机/低水位后在安全条件下检查 DAF 池内与出水支管/集水管：是否有明显积泥或出水支管堵塞？
+  why: 对应池内积泥导致液位上升，需清理池体和出水支管。
+  options:
+  - key: buildup
+    text: 是，池内有明显积泥或出水支管/集水管堵塞
+    conclude:
+    - c2
+  - key: clean
+    text: 否，池内和出水支管未见明显积泥/堵塞
+    other: 手册 DAF 池液位上升组列出的进水流量增大、池内积泥 2 条原因均未确认。请复核液位变送器/液位开关、出水堰与下游管路，并确认实际液位是否真升高；不要盲目加大排泥或放空。
+  - key: unknown
+    text: 不确定，未停机检查池内/出水支管
+    other: 尚未确认池内积泥。请在停水/低水位并落实有限空间与防坠措施后检查池内和出水支管；未确认前不要强行放空或进入池体。
+causes:
+- id: c1
+  cause: 进水流量增大（Increased flow）
+  prior: high
+  confirm: 进水流量计/进水阀显示进入 DAF 的流量明显大于正常或设计流量；降低/核查进水流量后液位回落
+  fix: 按手册原文：检查进入 DAF 的流量（Check flow rate into DAF unit.）。本项只针对流量，不等同于“超负荷/固体负荷过高”（r26）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r19（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Increased flow
+- id: c2
+  cause: DAF 池内积泥（Solids build up in DAF）
+  prior: medium
+  confirm: 停机/低水位检查发现 DAF 池内明显积泥、出水支管/集水管堵塞；清理池体与出水支管后液位恢复
+  fix: 按手册原文：清洗 DAF 池并清理出水支管/集水管（Clean DAF unit and clean effluent laterals.）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r20（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Solids build up in DAF
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 液位上升伴随大量漏水、异常声响/振动或泵/电机严重故障时立即停机；进池清理/检查前执行停水、断电挂牌、有限空间与防坠落措施，禁止单独入池。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查进水流量计、液位仪表、出水堰/支管及刮渣排泥机构，确保设备处于良好状态；不把其他 DAF 的液位设定值套到 RSP-6L。

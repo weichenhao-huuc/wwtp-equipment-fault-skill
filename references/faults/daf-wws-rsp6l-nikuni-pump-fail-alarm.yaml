@@ -1,0 +1,111 @@
+id: daf-wws-rsp6l-nikuni-pump-fail-alarm
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置 Nikuni 溶气泵故障报警（泵低压/高压、PS-2 故障或电机过载）
+phenomenon:
+- 溶气气浮 Nikuni 泵故障报警
+- DAF 溶气泵报警
+- 溶气泵压力报警
+- Nikuni pump fail alarm
+- 溶气泵低压报警
+- 溶气泵高压报警
+- PS-2 压力变送器故障
+- 溶气泵电机过载
+
+triage:
+- id: q1
+  ask: 先看控制柜（不拆线）：Nikuni 溶气泵电机过载热继电器是否已动作/跳开？
+  why: 先分电机过载与压力/变送器类报警；过载未复位前不要反复启动。
+  options:
+  - key: overload
+    text: 是，柜内过载热继电器已动作/跳开
+    conclude:
+    - c4
+  - key: no_overload
+    text: 否，过载热继电器未动作
+    then: q2
+  - key: unknown
+    text: 不确定，还没看过载热继电器
+    then: q2
+- id: q2
+  ask: 对比泵出口就地压力表与 HMI/压力变送器（PS-1/PS-2）读数：两者是否明显不一致，或 PS-2 无信号/故障？
+  why: 区分 PS-2 压力变送器故障与真实低压/高压。
+  options:
+  - key: mismatch
+    text: 是，就地压力表与变送器/PS-2 读数明显不一致，或 PS-2 无信号/故障
+    conclude:
+    - c3
+  - key: match
+    text: 否，压力表与变送器读数一致
+    then: q3
+  - key: unknown
+    text: 不确定，未对比或没有就地压力表
+    then: q3
+- id: q3
+  ask: 若压力表与变送器读数一致，泵出口压力相对正常是偏低（流量不足/未灌注），还是偏高？
+  why: 区分故障表中的低压与高压两条原因。
+  options:
+  - key: low
+    text: 压力偏低，泵流量不足/未灌注或吸入不足
+    conclude:
+    - c1
+  - key: high
+    text: 压力偏高，出口/白水注射侧阻力大
+    conclude:
+    - c2
+  - key: unclear
+    text: 不确定，压力看不出偏低还是偏高
+    other: 尚不能区分低压、高压或变送器读数问题。请先核对柜内过载热继电器、就地压力表与 HMI/变送器读数；未确认前不要反复启停溶气泵，也不要擅自改 PLC/变送器量程。
+causes:
+- id: c1
+  cause: 溶气泵低压（Low pressure）
+  prior: high
+  confirm: 就地压力表与变送器读数一致且偏低，泵流量不足/未正确灌注或吸入阀未充分打开；手册项目设定为泵出口压力 <20 psi 持续 60 s 报警停机
+  fix: 按手册原文：检查进水阀，确认泵获得足够流量并正确灌注；核对压力变送器与就地压力表一致，不一致则检查接线、必要时更换变送器；泵运行中按原表操作说明调节白水注射阀；检查机械密封并视情更换。（Check influent valve, make sure pump is getting enough flow volume and pump is primed properly. Verify pressure transmitter is reading the same as the pressure gauge, if not check transmitter connections, replace transmitter if necessary. Carefully throttle discharge (white water injection) valves closed while pump is in operation to increase discharge pressure. Check mechanical seal, may require replacement.）
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r1（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: Low pressure
+- id: c2
+  cause: 溶气泵高压（High pressure）
+  prior: medium
+  confirm: 就地压力表与变送器读数一致且偏高；手册项目设定为泵出口压力 >100 psi 持续 1 s 立即报警停机
+  fix: 按手册原文：核对压力变送器与就地压力表读数一致，不一致则检查接线、必要时更换变送器；调节/开启白水注射阀以降压。（Verify pressure transmitter is reading the same as the pressure gauge, if not check transmitter connections, replace transmitter if necessary. Throttle discharge (white water injection) valves open.）
+  note: 原表第 2 句 OCR 为 Throttle discharge (white water injection) valves open，疑缺降压用语，照录，现场以原 PDF/厂家确认为准。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r2（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: High pressure
+- id: c3
+  cause: PS-2 压力变送器故障（PS-2 failure）
+  prior: medium
+  confirm: 就地压力表读数正常，但 HMI/PS-2 压力信号异常或无信号，或变送器与压力表明显不一致；检查变送器接线后仍异常
+  fix: 按手册原文：更换压力变送器（Replace pressure transmitter）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r3（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: PS-2 failure
+- id: c4
+  cause: 溶气泵电机过载（Motor overload）
+  prior: high
+  confirm: 控制柜内 Nikuni 泵电机过载热继电器已动作/跳开；检查接线与运行电流、电机温度，排除卡滞/机械或电气过载后方可复位
+  fix: 按手册原文：复位柜内过载热继电器；检查接线；运行中监视电机温度并检查泵运行电流。（Reset overload heater in panel. Check wiring. Monitor motor temperature during operation. Check amp draw of pump during operation.）
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r4（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: Motor overload
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本机 Nikuni 溶气泵属水泵类，出现电机严重故障、异常声响/振动、轴承温升过高或大量漏水时立即停机；复位过载/检查接线/更换变送器前须停机断电验电挂牌上锁（LOTO），电气检查由合格电工处理，不得短接过流或压力报警联锁；手册未给轴承温度/振动动作值，不套其他泵阈值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查溶气泵联轴/传动、压力表与变送器一致性及接线状态；不得把其他品牌 DAF 的压力设定值套用到 RSP-6L。

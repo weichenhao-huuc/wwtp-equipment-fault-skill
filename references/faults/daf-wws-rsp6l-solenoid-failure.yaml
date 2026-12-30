@@ -1,0 +1,50 @@
+id: daf-wws-rsp6l-solenoid-failure
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置溶气/气路电磁阀故障（泵吸入侧电磁阀不按延时动作）
+phenomenon:
+- 溶气气浮电磁阀故障
+- DAF 电磁阀不动作
+- 溶气泵吸入侧电磁阀故障
+- Solenoid failure
+- 气路电磁阀故障
+- 电磁阀不换向
+
+triage:
+- id: q1
+  ask: 溶气泵启动后，检查泵吸入侧电磁阀是否按延时动作（是否有动作声/阀位动作）？
+  why: 手册本条组只有“吸入侧电磁阀故障”一条原因，先确认该阀是否动作。
+  options:
+  - key: no_action
+    text: 否，泵吸入侧电磁阀不动作/卡滞，或泵启动后未按延时开启
+    conclude:
+    - c1
+  - key: works
+    text: 是，电磁阀能按延时动作、阀位正常
+    other: 手册溶气系统电磁阀故障组只列泵吸入侧电磁阀动作异常这一条原因；若该阀动作正常，请转查溶气不足/压力/真空或电气控制回路，不要套用底部集泥锥排泥电磁阀原因。
+  - key: unknown
+    text: 不确定，未确认电磁阀是否动作
+    other: 尚未确认泵吸入侧电磁阀。请在安全条件下由电工/仪控确认该阀在泵启动后是否延时动作；不要擅自短接或强制电磁阀，也不要把它与底部集泥锥排泥电磁阀混查。
+causes:
+- id: c1
+  cause: 电磁阀故障（Solenoid failure）
+  prior: high
+  confirm: 溶气泵启动后，泵吸入侧电磁阀不动作/卡滞，或未按“泵启动后延时开启”动作；检查线圈/供电与阀芯后确认
+  fix: 按手册原文：检查泵吸入侧电磁阀动作，该阀在泵启动后为延时开启（Check solenoid at suction side of pump for its action. This is a delayed on when the pump is turned on.）。
+  note: 只对应溶气泵吸入侧电磁阀（6.E.c-r8），不是底部集泥锥排泥电磁阀（6.E.c-r17）；手册未给电磁阀型号/电压/延时秒数，不推算。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r8（§6.E.c Troubleshooting，p.56，表 A NIKUNI AIR SYSTEM）
+    quote: Solenoid failure
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 检查电磁阀/线圈前停机断电验电挂牌上锁（LOTO），确认气路/水路隔离泄压；出现电气严重故障、异常声响/振动或大量漏水时立即停机，电气检查由合格电工处理。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查溶气泵及气路电磁阀动作/接线状态；不短接安全联锁，不套用其他 DAF 厂家电磁阀型号或延时设定。

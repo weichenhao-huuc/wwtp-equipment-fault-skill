@@ -1,0 +1,124 @@
+id: daf-wws-rsp6l-rake-motor-not-running
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置刮渣电机不运行（VFD 异常、输出转速过低、定时器设置不当或电机无电）
+phenomenon:
+- 溶气气浮刮渣电机不转
+- 溶气气浮刮渣电机不运行
+- 溶气气浮刮渣电机不动作
+- DAF 刮渣电机不运行
+- DAF 刮渣机不运行
+- 刮渣电机不动作
+- Rake motor not running
+- 刮渣机不刮渣
+- 刮渣减速电机不转
+
+triage:
+- id: q1
+  ask: 先确认刮渣电机供电（不拆线）：隔离开关是否合上、电机是否完全无电？
+  why: 先排除最简单的无电/隔离开关未合，再查 VFD、转速和定时器。
+  options:
+  - key: no_power
+    text: 隔离开关未合上，或确认刮渣电机完全无电
+    conclude:
+    - c4
+  - key: powered
+    text: 隔离开关已合上、电机有电
+    then: q2
+  - key: unknown
+    text: 不确定，没查隔离开关/供电
+    then: q2
+- id: q2
+  ask: 看 VFD/变频器：是否有显示/输出，是否报警、不工作或输出异常？
+  why: 区分 VFD 工作异常与定时器/转速设定问题。
+  options:
+  - key: vfd_fault
+    text: 是，VFD 不工作、报警或无输出
+    conclude:
+    - c1
+  - key: vfd_ok
+    text: 否，VFD 显示/输出正常
+    then: q3
+  - key: unknown
+    text: 不确定，看不懂 VFD 状态
+    then: q3
+- id: q3
+  ask: 看 VFD/面板输出转速设定：是否低于手册处置建议的 >20 Hz（输出转速过低）？
+  why: 对应输出转速设定过低；>20 Hz 仅为 RSP-6L 手册处置建议。
+  options:
+  - key: low_speed
+    text: 是，输出转速设定过低（不高于 20 Hz）
+    conclude:
+    - c2
+  - key: speed_ok
+    text: 否，输出转速设定高于 20 Hz
+    then: q4
+  - key: unknown
+    text: 不确定，没看输出转速设定
+    then: q4
+- id: q4
+  ask: 检查刮渣/排泥定时器设置：刮渣电机的运行/停止时段是否设置不当，或当前不在应运行窗口？
+  why: 对应定时器设置不当；确认是否只是未到运行时段。
+  options:
+  - key: timer_fault
+    text: 是，定时器未设好/不在运行窗口导致刮渣电机不运行
+    conclude:
+    - c3
+  - key: timer_ok
+    text: 否，定时器设置和运行窗口正常
+    other: 手册刮渣电机不运行组列出的 VFD 异常、输出转速过低、定时器设置不当、电机无电 4 条原因均未确认。请复核控制回路、电机本体与机械堵转，不要盲目改 PLC/VFD 参数。
+  - key: unknown
+    text: 不确定，未查定时器
+    other: 尚未确认定时器。请先核对刮渣定时器的运行/停止设定及当前是否处于运行窗口；未确认前不要反复启停电机。
+causes:
+- id: c1
+  cause: VFD 工作异常（VFD not functioning properly）
+  prior: high
+  confirm: VFD/变频器报警、无显示/无输出或运行异常；检查 VFD 运行状态与接线后确认
+  fix: 按手册原文：检查 VFD 运行（Check VFD operation）；具体 VFD 报警代码/参数手册未给，由合格电工按随机电气资料处理。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r9（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: VFD not functioning properly
+- id: c2
+  cause: 输出转速设定过低（Output speed set too low）
+  prior: medium
+  confirm: VFD/面板输出转速设定不高于 20 Hz（低于手册处置建议的 >20 Hz）
+  fix: 按手册原文：将输出转速调整至 >20 Hz（Change output speed >20 Hz）。该值为 RSP-6L 手册处置建议，不是通用 VFD 下限。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r10（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Output speed set too low
+- id: c3
+  cause: 定时器设置不当（Timers not set properly）
+  prior: medium
+  confirm: 刮渣/排泥定时器的运行/停止时段设置不当，或当前不在刮渣运行窗口；重新设置后刮渣电机按窗口动作
+  fix: 按手册原文：检查定时器设置（Check timer settings）。手册正文刮渣定时器可设运行 1–10 min、停 0–10 min（0 停可连续运行），整定值按项目需要确认，不写通用设定。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r11（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Timers not set properly
+- id: c4
+  cause: 刮渣电机无电（No power to motor）
+  prior: high
+  confirm: 控制柜隔离开关未合上或电机进线无电；合上隔离开关/恢复供电后电机具备启动条件
+  fix: 按手册原文：确认隔离开关已合上（Make sure disconnect is on）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r12（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: No power to motor
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 刮渣电机/减速机出现严重电气故障、异常声响或振动、轴承温升过高时立即停机；检查 VFD、隔离开关和接线前停机断电验电挂牌上锁（LOTO），由合格电工处理，不得带病强行运行刮渣机。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查刮渣减速电机、VFD、链条刮板与定时器设置，确保传动机构处于良好状态；不套用刮泥机或冷却塔风机 VFD 参数。

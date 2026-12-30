@@ -3344,3 +3344,37 @@
 {"id": "t3344", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel", "answers": {"q1": "d"}, "expect": "other"}
 {"id": "t3345", "fault": "chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3346", "fault": "chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3347", "fault": "daf-wws-rsp6l-nikuni-pump-fail-alarm", "answers": {"q1": "no_overload", "q2": "match", "q3": "low"}, "expect": "conclude:c1"}
+{"id": "t3348", "fault": "daf-wws-rsp6l-nikuni-pump-fail-alarm", "answers": {"q1": "no_overload", "q2": "match", "q3": "high"}, "expect": "conclude:c2"}
+{"id": "t3349", "fault": "daf-wws-rsp6l-nikuni-pump-fail-alarm", "answers": {"q1": "no_overload", "q2": "mismatch"}, "expect": "conclude:c3"}
+{"id": "t3350", "fault": "daf-wws-rsp6l-nikuni-pump-fail-alarm", "answers": {"q1": "overload"}, "expect": "conclude:c4"}
+{"id": "t3351", "fault": "daf-wws-rsp6l-nikuni-pump-fail-alarm", "answers": {"q1": "no_overload", "q2": "match", "q3": "unclear"}, "expect": "other"}
+{"id": "t3352", "fault": "daf-wws-rsp6l-insufficient-dissolved-air", "answers": {"q1": "air_low"}, "expect": "conclude:c1"}
+{"id": "t3353", "fault": "daf-wws-rsp6l-insufficient-dissolved-air", "answers": {"q1": "air_ok", "q2": "vacuum_off"}, "expect": "conclude:c2"}
+{"id": "t3354", "fault": "daf-wws-rsp6l-insufficient-dissolved-air", "answers": {"q1": "air_ok", "q2": "vacuum_ok", "q3": "pressure_low"}, "expect": "conclude:c3"}
+{"id": "t3355", "fault": "daf-wws-rsp6l-insufficient-dissolved-air", "answers": {"q1": "air_ok", "q2": "vacuum_ok", "q3": "pressure_ok"}, "expect": "other"}
+{"id": "t3356", "fault": "daf-wws-rsp6l-solenoid-failure", "answers": {"q1": "no_action"}, "expect": "conclude:c1"}
+{"id": "t3357", "fault": "daf-wws-rsp6l-solenoid-failure", "answers": {"q1": "works"}, "expect": "other"}
+{"id": "t3358", "fault": "daf-wws-rsp6l-rake-motor-not-running", "answers": {"q1": "powered", "q2": "vfd_fault"}, "expect": "conclude:c1"}
+{"id": "t3359", "fault": "daf-wws-rsp6l-rake-motor-not-running", "answers": {"q1": "powered", "q2": "vfd_ok", "q3": "low_speed"}, "expect": "conclude:c2"}
+{"id": "t3360", "fault": "daf-wws-rsp6l-rake-motor-not-running", "answers": {"q1": "powered", "q2": "vfd_ok", "q3": "speed_ok", "q4": "timer_fault"}, "expect": "conclude:c3"}
+{"id": "t3361", "fault": "daf-wws-rsp6l-rake-motor-not-running", "answers": {"q1": "no_power"}, "expect": "conclude:c4"}
+{"id": "t3362", "fault": "daf-wws-rsp6l-rake-motor-not-running", "answers": {"q1": "powered", "q2": "vfd_ok", "q3": "speed_ok", "q4": "timer_ok"}, "expect": "other"}
+{"id": "t3363", "fault": "daf-wws-rsp6l-rake-stalling", "answers": {"q1": "not_hung", "q2": "thick"}, "expect": "conclude:c1"}
+{"id": "t3364", "fault": "daf-wws-rsp6l-rake-stalling", "answers": {"q1": "hung"}, "expect": "conclude:c2"}
+{"id": "t3365", "fault": "daf-wws-rsp6l-rake-stalling", "answers": {"q1": "not_hung", "q2": "normal"}, "expect": "other"}
+{"id": "t3366", "fault": "daf-wws-rsp6l-bottom-cone-not-opening", "answers": {"q1": "timer_fault"}, "expect": "conclude:c1"}
+{"id": "t3367", "fault": "daf-wws-rsp6l-bottom-cone-not-opening", "answers": {"q1": "timer_ok", "q2": "low_air"}, "expect": "conclude:c2"}
+{"id": "t3368", "fault": "daf-wws-rsp6l-bottom-cone-not-opening", "answers": {"q1": "timer_ok", "q2": "air_ok", "q3": "solenoid_fault"}, "expect": "conclude:c3"}
+{"id": "t3369", "fault": "daf-wws-rsp6l-bottom-cone-not-opening", "answers": {"q1": "timer_ok", "q2": "air_ok", "q3": "solenoid_ok", "q4": "fouled"}, "expect": "conclude:c4"}
+{"id": "t3370", "fault": "daf-wws-rsp6l-bottom-cone-not-opening", "answers": {"q1": "timer_ok", "q2": "air_ok", "q3": "solenoid_ok", "q4": "valve_ok"}, "expect": "other"}
+{"id": "t3371", "fault": "daf-wws-rsp6l-water-level-rising", "answers": {"q1": "high_flow"}, "expect": "conclude:c1"}
+{"id": "t3372", "fault": "daf-wws-rsp6l-water-level-rising", "answers": {"q1": "flow_ok", "q2": "buildup"}, "expect": "conclude:c2"}
+{"id": "t3373", "fault": "daf-wws-rsp6l-water-level-rising", "answers": {"q1": "flow_ok", "q2": "clean"}, "expect": "other"}
+{"id": "t3374", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "clean", "q3": "normal", "q4": "ph_ok", "q5": "dosing_fault"}, "expect": "conclude:c1"}
+{"id": "t3375", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "clean", "q3": "normal", "q4": "ph_fault"}, "expect": "conclude:c2"}
+{"id": "t3376", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "clean", "q3": "light"}, "expect": "conclude:c3"}
+{"id": "t3377", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "clean", "q3": "heavy"}, "expect": "conclude:c4"}
+{"id": "t3378", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "buildup"}, "expect": "conclude:c5"}
+{"id": "t3379", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "overload"}, "expect": "conclude:c6"}
+{"id": "t3380", "fault": "daf-wws-rsp6l-solids-carryover-effluent", "answers": {"q1": "load_ok", "q2": "clean", "q3": "normal", "q4": "ph_ok", "q5": "dosing_ok"}, "expect": "other"}

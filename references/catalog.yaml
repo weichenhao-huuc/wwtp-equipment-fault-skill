@@ -1962,3 +1962,40 @@ categories:
               - cooling-tower-marley-nc-water-system-scale-debris
               - cooling-tower-marley-nc-cold-water-overheat
               - cooling-tower-marley-nc-excess-drift-loss
+
+  - id: flotation
+    name: 气浮设备
+    aka: [气浮设备, 溶气气浮, 溶气气浮设备, DAF, 气浮池, 气浮机, 压力溶气气浮, dissolved air flotation, DAF unit]
+    typical_locations: [气浮池, 气浮间, 污水预处理区, 深度处理区]
+    traits: [池内产生微气泡并形成顶部浮渣层, 顶部链条刮板或刮渣机, 底部集泥锥或排泥管, 溶气泵/溶气罐/空压机等溶气系统, 斜板或接触区]
+    excludes: [隔油气浮, 斜板隔油, 涡凹/诱导气浮, 电絮凝/电气浮, 膜过滤, 沉淀池/澄清池, 污泥浓缩机, 独立加药装置, 独立泵/空压机/控制柜]
+    note: 当前只收 World Water Works RSP-6L 高负荷溶气气浮（DAF）成套装置（dissolved-air-flotation-worldwaterworks-rsp6l）；其他厂家/系列、隔油气浮、涡凹气浮、电絮凝气浮、膜过滤、沉淀浓缩及独立加药/泵/空压机/控制柜未收录，不套用。
+    types:
+      - id: dissolved-air-flotation
+        name: 溶气气浮设备（DAF）
+        status: active
+        aka: [溶气气浮, 溶气气浮设备, 压力溶气气浮, 高负荷溶气气浮, DAF, DAF 成套装置, 气浮池, 气浮机, dissolved air flotation]
+        typical_locations: [气浮池, 气浮间, 污水预处理区, 深度处理区]
+        traits: [溶气泵或溶气罐/空压机产生溶气水, 微气泡黏附悬浮物上浮, 顶部刮渣机/链条刮板排浮渣, 底部集泥锥排泥, 斜板/接触区分离, 出水堰/集水管]
+        excludes: [隔油气浮, 涡凹/诱导气浮, 电絮凝/电气浮, 膜过滤, 沉淀池/澄清池, 污泥浓缩机, 独立加药装置, 刮泥机, 纤维转盘滤池, 冷却塔, 鼓风机]
+        note: 当前只收 World Water Works RSP-6L 2012 年 Mountaire Selbyville 项目版（Manual rev 3.0）一条 active 系列；不含其他 DAF 厂家/系列、传统溶气罐+独立释放器系列、CAF/电絮凝/隔油气浮、独立泵/空压机/控制柜或加药装置；RSP-6L 供货清单为 without flocculator，化学加药仅按手册 r21 作为本机配套运行检查/接口，不扩成独立加药装置。
+        lines:
+          - id: dissolved-air-flotation-worldwaterworks-rsp6l
+            brand: World Water Works, Inc.
+            series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+            models: ["RSP-6L"]
+            status: active
+            manual: dissolved-air-flotation-worldwaterworks-rsp6l
+            aliases: [World Water Works, World Water Works DAF, World Water Works RSP-6L, RSP-6L, RSP6L, RSP-6L DAF, WWW RSP-6L, 高负荷溶气气浮, 溶气气浮 RSP-6L, 溶气气浮装置 RSP-6L, dissolved-air-flotation-worldwaterworks-rsp6l]
+            note: >-
+              主审裁定：接受 A 岗选源 World Water Works, Inc.《Operation and Maintenance Manual — Dissolved Air Flotation (DAF)》（RSP-6L，Mountaire Selbyville, DE，Job # WWW 11-225，P.O. # 10-275-0001，Manual revision 3.0，封面签署 2012-05-25，英文；DNREC 公开听证卷宗 2020-P-W-0014 托管的厂商完整 O&M 手册扫描 PDF，provenance 登记 official_pdf）作为首条 active 主源；主手册印刷页 1–61 + 未连续编号表单/图纸 + 嵌入 Nikuni 泵手册等附件，DNREC 为 Part 1 分卷、整卷 PDF 总页数未核，按已有摘录接受并如实标注。只收 2012 年 Mountaire Selbyville 项目 RSP-6L 高负荷溶气气浮成套装置（供货范围原文 `1 DAF unit (model RSP-6L) without flocculator`，含斜板 Lamella 分离、2 台运行 + 1 台安装备用 Nikuni M80SP-1 40 HP 溶气泵、3 台 Boerger PL200 5 HP 污泥泵 VFD、1 台 Motovario CB123-160.23 5 HP 刮渣减速电机 VFD + 链条刮板、6" Orbinox 底部集泥锥自动阀 + SMC 电磁阀、出水堰/集水、NEMA 4 控制柜 + CompactLogix L30ER PLC/C-More HMI/仪表/VFD/定时器）；不并入其他厂家/系列、传统溶气罐+独立释放器 DAF、隔油/斜板隔油、旋流气浮、涡凹/诱导气浮 CAF、电絮凝/电气浮、MBR/超滤/反渗透、沉淀池/澄清池、污泥浓缩机、独立加药装置/加药泵/泵类/空压机/鼓风机/控制柜或实验室小试气浮。主审边界：项目供货不含絮凝器，化学加药属项目配套接口/运行检查，仅按 r21 保留“检查/调整本机配套加药”，不写成 RSP-6L 自带完整絮凝器或独立加药装置；不把 RSP-6L 参数写成行业通用阈值（设计平均 1,800 gpm/最大 2,400 gpm/最大额定 3,000 gpm，封面 2400/2100 GPM MAX 并存；Nikuni 泵压力 <20 psi 持续 60 s 报警停机、>100 psi 持续 1 s 立即停机；白水 60–80 psig、真空 5–10 inch Hg、集泥锥气动压缩空气最低 60 psi、r10 输出 >20 Hz、r23 池中部浮渣层 about 6" 与正文 1–2" 并存、附录 D pH 6–10 为排放限值非 r22 控制设定值，均仅按 RSP-6L 手册/项目原文）；手册无完整 PLC 报警代码表、轴承温度/振动/油位在线传感器或集泥锥吹扫周期，不补造；OCR `roto meter`、`Solids build up`、r1 处置列序错位等照录并注疑。第 6.E.c 节 Troubleshooting（印刷 p.56–57，表 A NIKUNI AIR SYSTEM / 表 B SLUDGE REMOVAL / 表 C WATER QUALITY）3 张表共 26 条原因行 `6.E.c-r1`–`6.E.c-r26` 全部入线，按原表现象建 8 条条目 / 26 条原因：`daf-wws-rsp6l-nikuni-pump-fail-alarm` 4（r1 低压、r2 高压、r3 PS-2 故障、r4 电机过载）、`daf-wws-rsp6l-insufficient-dissolved-air` 3（r5 供气不足、r6 真空不足、r7 排出压力不足）、`daf-wws-rsp6l-solenoid-failure` 1（r8 溶气泵吸入侧电磁阀，仅问题=原因=电磁阀故障，不补写新原因）、`daf-wws-rsp6l-rake-motor-not-running` 4（r9 VFD 异常、r10 输出转速过低、r11 定时器设置不当、r12 电机无电）、`daf-wws-rsp6l-rake-stalling` 2（r13 固体过稠、r14 刮板卡滩台/链条松弛）、`daf-wws-rsp6l-bottom-cone-not-opening` 4（r15 定时器设置不当、r16 排泥气源不足 60 psi min、r17 排泥电磁阀故障、r18 自动阀污堵）、`daf-wws-rsp6l-water-level-rising` 2（r19 进水流量增大、r20 池内积泥）、`daf-wws-rsp6l-solids-carryover-effluent` 6（r21 化学加药不当、r22 pH 超范围、r23 浮渣层过薄、r24 浮渣层过厚、r25 池内积泥、r26 超负荷）。案例主审裁决：C 岗 2 篇新增跨品牌/跨结构/无型号低置信弱旁证、采 3 次引用、覆盖 3/26 原因、2/8 条目（nikuni-pump-fail-alarm 整条零案例；其余 5 条条目整条零案例）：`dalian-petrochem-daf-abnormal-operation-2010`（《中外能源》2010年第2期 103–105 页，雷斌、邓超，journal_article）挂 r5（空气量小→薄渣/调压缩风阀，仅借供气不足→浮选变差/调供气，不借传统溶气罐+释放器结构、回流泵关阀或 500 m³/h 等数值）与 r21（出水超标时调整混凝/絮凝剂投加量及溶气/回流，多措施并发、未单归因加药、未做烧杯试验，仅低置信弱旁证）；主审不采纳 r19（原文只写进水流量增大→停留时间不足/气浮效果变差，未记录 DAF 液位上升，留 C3 近失）。`churchill-abattoir-daf-tank-tallow-build-up-2007`（MLA 最终报告 P.PIP.0141，Mike Spence/Churchill Abattoirs，official_public，行业研发机构公开报告非政府监管/同行评议）挂 r25（旧 100 kL DAF 池底 1–2 m 部分堆肥化牛油/固废板结→停机清空；仅借池底积泥/固废→停机清理，不证明出水带泥、液位上升或集泥锥吹扫不足/延长吹扫有效，不借 1–2 m、100 kL、磷酸/单宁酸/食品级环氧等数值/工艺）。既有 `grundfos-dda-fethard-pac-foot-valve-2022` 不复用为 r21（无 improper dosage/烧杯试验直接证据，且已在 DDA 线裁定不挂）；r1–r4、r6–r8、r9–r20、r22–r24、r26 无合格挂载案例；同品牌同系列 RSP-6L 四要素公开案例 0 篇、不计型号级覆盖；跨结构不新增原因、不套数值。
+            entries:
+              - daf-wws-rsp6l-nikuni-pump-fail-alarm
+              - daf-wws-rsp6l-insufficient-dissolved-air
+              - daf-wws-rsp6l-solenoid-failure
+              - daf-wws-rsp6l-rake-motor-not-running
+              - daf-wws-rsp6l-rake-stalling
+              - daf-wws-rsp6l-bottom-cone-not-opening
+              - daf-wws-rsp6l-water-level-rising
+              - daf-wws-rsp6l-solids-carryover-effluent
+

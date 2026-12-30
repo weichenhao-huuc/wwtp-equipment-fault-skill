@@ -250,3 +250,10 @@
 {"id": "up250", "type": "chlorine-dioxide-generator", "answers": ["clo2_leak"], "expect_outcome": "o_clo2_leak", "expect_level": "safety"}
 {"id": "up251", "type": "chlorine-dioxide-generator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
 {"id": "up252", "type": "chlorine-dioxide-generator", "answers": ["water_high", "none"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up253", "type": "dissolved-air-flotation", "answers": ["pump_alarm", "overload"], "expect_outcome": "o_pump_overload", "expect_level": "confirmed"}
+{"id": "up254", "type": "dissolved-air-flotation", "answers": ["low_dissolved_air", "vacuum_off"], "expect_outcome": "o_vacuum", "expect_level": "suspected"}
+{"id": "up255", "type": "dissolved-air-flotation", "answers": ["rake_not_run", "no_power"], "expect_outcome": "o_rake_no_power", "expect_level": "confirmed"}
+{"id": "up256", "type": "dissolved-air-flotation", "answers": ["cone_not_open", "timer_fault"], "expect_outcome": "o_cone_timer", "expect_level": "confirmed"}
+{"id": "up257", "type": "dissolved-air-flotation", "answers": ["solids_carryover", "dosing_fault"], "expect_outcome": "o_eff_dosing", "expect_level": "suspected"}
+{"id": "up258", "type": "dissolved-air-flotation", "answers": ["rake_not_run", "powered", "vfd_fault"], "expect_outcome": "o_rake_vfd", "expect_level": "suspected"}
+{"id": "up259", "type": "dissolved-air-flotation", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

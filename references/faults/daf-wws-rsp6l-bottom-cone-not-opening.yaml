@@ -1,0 +1,122 @@
+id: daf-wws-rsp6l-bottom-cone-not-opening
+equipment: 溶气气浮设备（高负荷溶气气浮 DAF 成套装置）
+applies_to:
+  brand: World Water Works, Inc.
+  series: RSP-6L 高负荷溶气气浮（DAF）装置（2012 Mountaire Selbyville 项目版，Manual rev 3.0）
+  models:
+  - RSP-6L
+title: RSP-6L 溶气气浮装置底部集泥锥打不开（定时器、排泥气源、电磁阀或自动阀污堵）
+phenomenon:
+- 溶气气浮底部集泥锥打不开
+- DAF 排泥阀不动作
+- 底部集泥锥不排泥
+- Bottom cone not opening
+- 自动排泥阀打不开
+- 集泥锥排泥阀故障
+
+triage:
+- id: q1
+  ask: 看排泥定时器/程序：是否未到开启时段或定时器设置不当（手动强制时自动阀可开启）？
+  why: 先排除定时器/运行窗口，再查气源、电磁阀和阀体。
+  options:
+  - key: timer_fault
+    text: 是，排泥定时器未设好/未到开启时段，手动强制时阀能打开
+    conclude:
+    - c1
+  - key: timer_ok
+    text: 否，定时器设置正常且已到排泥开启时段
+    then: q2
+  - key: unknown
+    text: 不确定，没看排泥定时器/程序
+    then: q2
+- id: q2
+  ask: 看集泥锥气动压缩空气压力：供气压力是否低于手册最低 60 psi，或气源不足/未开？
+  why: 对应本原因组的气动供气不足；60 psi min 是集泥锥排泥气源，不是溶气供气。
+  options:
+  - key: low_air
+    text: 是，集泥锥压缩空气压力低于 60 psi 或气源不足
+    conclude:
+    - c2
+  - key: air_ok
+    text: 否，集泥锥压缩空气压力不低于 60 psi、气源正常
+    then: q3
+  - key: unknown
+    text: 不确定，未查集泥锥压缩空气压力
+    then: q3
+- id: q3
+  ask: 检查集泥锥排泥电磁阀动作：是否不动作、无换向或卡滞？
+  why: 区分电磁阀故障与自动阀本体污堵。
+  options:
+  - key: solenoid_fault
+    text: 是，排泥电磁阀不动作/无换向或卡滞
+    conclude:
+    - c3
+  - key: solenoid_ok
+    text: 否，排泥电磁阀动作正常
+    then: q4
+  - key: unknown
+    text: 不确定，未确认电磁阀动作
+    then: q4
+- id: q4
+  ask: 隔离/泄压后检查 6" 自动排泥阀：阀体/阀芯是否污堵、卡涩导致打不开？
+  why: 对应自动阀污堵；需停机隔离后检查。
+  options:
+  - key: fouled
+    text: 是，自动排泥阀污堵/卡涩打不开
+    conclude:
+    - c4
+  - key: valve_ok
+    text: 否，自动排泥阀阀体/阀芯未污堵、动作正常
+    other: 手册底部集泥锥打不开组列出的定时器、压缩空气、电磁阀、自动阀污堵 4 条原因均未确认。请复核排泥程序、气路压力与阀门机械连接，不要强行敲击或带压拆阀。
+  - key: unknown
+    text: 不确定，未拆检自动阀
+    other: 尚未确认自动阀本体。请在隔离气源/排泥管路并泄压后，由设备人员检查自动阀；未确认前不要带压拆卸，也不要短接电磁阀。
+causes:
+- id: c1
+  cause: 定时器设置不当（Timers not set properly）
+  prior: high
+  confirm: 排泥定时器未设置或未到开启时段；手动强制时自动阀能正常开启，恢复定时设置后按周期排泥
+  fix: 按手册原文：检查定时器设置（Check timer settings）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r15（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Timers not set properly
+- id: c2
+  cause: 排泥气动供气不足（Insufficient air supply）
+  prior: high
+  confirm: 集泥锥气动压缩空气压力低于手册最低 60 psi，或气源阀未开、供气不足；恢复气源后自动阀可开启
+  fix: 按手册原文：检查压缩空气供应（最低 60 psi）（Check compressed air supply (60 psi min).）。该值仅适用于底部集泥锥气动排泥阀，不套用到 r5 的溶气空气供气。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r16（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Insufficient air supply
+- id: c3
+  cause: 排泥电磁阀故障（Malfunctioning solenoid）
+  prior: medium
+  confirm: 排泥电磁阀不动作/无换向或卡滞；检查线圈、供电与阀芯后确认，必要时更换
+  fix: 按手册原文：检查电磁阀动作，必要时更换（Check solenoid operation; replace if necessary.）。
+  note: 只对应底部集泥锥排泥电磁阀（6.E.c-r17），不是溶气泵吸入侧电磁阀（6.E.c-r8）；手册未给电磁阀型号/电压，不推算。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r17（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Malfunctioning solenoid
+- id: c4
+  cause: 自动排泥阀污堵（Fouled valve）
+  prior: medium
+  confirm: 隔离/泄压后检查发现 6" 自动排泥阀阀体/阀芯污堵、卡涩打不开；清理/检修后阀门可开启
+  fix: 按手册原文：检修自动阀（Service automatic valve.）。
+  sources:
+  - type: manual
+    doc: dissolved-air-flotation-worldwaterworks-rsp6l
+    section: 6.E.c-r18（§6.E.c Troubleshooting，p.56，表 B SLUDGE REMOVAL）
+    quote: Fouled valve
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 查排泥电磁阀/自动阀前先隔离压缩空气与排泥管路、泄压并断电挂牌上锁（LOTO）；出现大量漏水、异常振动或严重电气故障时立即停机；不得带压拆卸 6" 自动排泥阀。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查排泥定时器、集泥锥气动阀/电磁阀动作及气源压力，确保排泥机构处于良好状态；不把 60 psi min 套到溶气空气路。

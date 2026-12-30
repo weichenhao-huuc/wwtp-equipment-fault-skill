@@ -454,3 +454,6 @@
 {"id": "i460", "text": "Bello Zon CDLb 搅拌罐过满 液位开关故障", "expect": "line:chlorine-dioxide-generator-prominent-cdlb"}
 {"id": "i461", "text": "二氧化氯发生器 酸储罐空报警", "expect": "type:chlorine-dioxide-generator"}
 {"id": "i462", "text": "ClO2 发生器 水流量过低报警", "expect": "type:chlorine-dioxide-generator"}
+{"id": "i463", "text": "World Water Works RSP-6L 溶气气浮池出水带泥", "expect": "line:dissolved-air-flotation-worldwaterworks-rsp6l"}
+{"id": "i464", "text": "RSP-6L DAF 溶气泵低压报警", "expect": "line:dissolved-air-flotation-worldwaterworks-rsp6l"}
+{"id": "i465", "text": "溶气气浮装置刮渣机堵转", "expect": "type:dissolved-air-flotation"}

@@ -78,6 +78,7 @@ CARD_TO_TYPE = {
     "uv_disinfection": "uv-disinfection",
     "sodium_hypochlorite_generator": "sodium-hypochlorite-generator",
     "chlorine_dioxide_generator": "chlorine-dioxide-generator",
+    "daf_flotation": "dissolved-air-flotation",
     "bio_odor_control": "bio-odor-control",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",

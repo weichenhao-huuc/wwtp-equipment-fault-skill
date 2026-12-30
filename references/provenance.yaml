@@ -630,6 +630,12 @@ manuals:
     note: >-
       ProMinent 官方公开英文《Chlorine Dioxide Systems Bello Zon® type CDLb with external storage — Operating instructions》（Part no. 985312，BA LZ 019 10/20 EN，80 页，2020-10）；第 12 章 Troubleshooting（p50–51）12.2 警告 2 行、12.3 故障 9 行，共 11 个 cause_key 逐行摘录；仅覆盖外置 30 l 预储液模块（Equipment code 3）的 CDLb 6/12/22/55/120 g/h（盐酸 25% 版本），硫酸 25% 版本仅作边界；2025-05 英文版 985312_LZ_020_05_25_EN（68 页，Ch12 p43–45）内容与 2020 版第 12 章逐行一致，仅作版本核对，quote 锚定 2020 版。
     excerpt_date: '2026-12-30'
+  dissolved-air-flotation-worldwaterworks-rsp6l:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2020-P-W-0014/operations/2012-Operation-and-Maintenance-Manual-Part-1.pdf
+    note: 'World Water Works, Inc.《Operation and Maintenance Manual — Dissolved Air Flotation (DAF)》（RSP-6L，Mountaire Selbyville, DE，Job # WWW 11-225，P.O. # 10-275-0001，Manual revision 3.0，封面签署 2012-05-25，英文；DNREC 公开听证卷宗 2020-P-W-0014 托管的厂商完整 O&M 手册扫描 PDF，带网页文本抽取层/OCR；非厂商官网直链；主手册印刷页 1–61 + 未连续编号表单/图纸 + 嵌入 Nikuni 泵手册/Roots 鼓风机手册等附件，DNREC 为 Part 1 分卷、整卷 PDF 总页数未核）。只覆盖 RSP-6L 2012 年 Mountaire Selbyville 项目成套装置（供货范围 without flocculator；2 运行 + 1 安装备用 Nikuni M80SP-1 40 HP 溶气泵、3 台 Boerger PL200 5 HP 污泥泵、Motovario 5 HP 刮渣减速电机、斜板/链条刮板/底部集泥锥/出水堰、NEMA 4 控制柜），不含 World Water Works 其他系列/项目、传统溶气罐+释放器 DAF、CAF/电絮凝/隔油气浮及独立加药/泵/鼓风机/控制柜。第 6.E.c 节 Troubleshooting（p.56–57）3 表 26 行 6.E.c-r1–r26 逐行摘录；OCR `roto meter`、`Solids build up`、r1 处置列序错位、封面 2400/2100 GPM MAX 并存、正文 1–2" 与 r23 about 6" 并存、Part 1 总页数未确认均照录标注。'
+    excerpt_date: '2026-12-30'
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3454,4 +3460,20 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://plastomatic.com/technical-article/case-history-3
     note: 'Mike Johnson（Harrington Industrial Plastics, Jacksonville）《Case History: Water Utility Problems Solved in Florida》，Plast-O-Matic Valves 官网 Technical Articles；阀门厂商自述客户案例、无发布日期、无独立验证；JEA 玻璃钢盐水储罐软水补给金属电磁阀腐蚀卡开→溢流→4 罐换非金属电磁阀；仅挂 EASYCHLORGEN 13-r9 低置信弱旁证，不挂 r10，不套 6 个月/4 罐/EASMT/CKM 型号。'
+    excerpt_date: '2026-12-30'
+
+  dalian-petrochem-daf-abnormal-operation-2010:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=32682627
+    note: '雷斌、邓超《大连石化污水气浮工艺存在的问题与对策》，《中外能源》2010年第15卷第2期，103–105页（维普题录；期刊官网目录及 book118 阅读副本交叉核对）。对象为中国石油大连石化公司污水处理场一期工程 500 m³/h 溶气气浮单元（ONDEO-Degremont 工艺包，传统溶气罐+释放器，无品牌型号；非 World Water Works RSP-6L）；记录进水流量增大、压缩空气量小、出水超标等异常现象、原因与运行处置。跨行业、跨品牌/无型号低置信弱旁证：主审仅采纳 r5（供气不足→薄渣/调压缩风阀）与 r21（出水超标→调整混凝/絮凝剂投加量，多措施并发不单归因加药）；不采纳 r19（原文未记录 DAF 液位上升），不新增原因、不套 500 m³/h、回流 90–150 m³/h 或任何药量，不计型号级覆盖。另见期刊官网目录 https://syzw.cbpt.cnki.net/WKE/WebPublication/wkTextContent.aspx?colType=4&st=02&yt=2010 与阅读页 https://m.book118.com/html/2015/0325/13746137.shtm。'
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://syzw.cbpt.cnki.net/WKE/WebPublication/wkTextContent.aspx?colType=4&st=02&yt=2010
+    - https://m.book118.com/html/2015/0325/13746137.shtm
+  churchill-abattoir-daf-tank-tallow-build-up-2007:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://www.mla.com.au/contentassets/8cd0b83194e24a619438fb690759a5a0/p.pip.0141_final_report.pdf
+    note: 'Meat & Livestock Australia Limited（MLA）官网公开项目最终报告《Churchill Abattoir (CA) large scale demonstration wastewater recycling plant — Final Report P.PIP.0141》，Mike Spence（Churchill Abattoirs）；MLA 为澳大利亚肉类畜牧行业研发机构（行业官方公开报告，非政府监管报告、非同行评议）；报告封面 2006-04、正文数据截至 2007-06（文件按 2007 登记）。对象为昆士兰 Churchill Abattoir 100 kL 旧 DAF 池（无品牌型号）：池底约 1–2 m 部分堆肥化牛油/其他固废板结、池壁大量脂肪沉积与锈蚀，停机清空、去除多余牛油、磷酸/单宁酸处理并食品级环氧重涂；处置结果仅称 treatment worked exceptionally well 与改作储水，无停运前出水/液位数据。跨行业、无品牌型号低置信弱旁证：主审仅采纳 r25（底部积泥/固废→停机清理），不挂 r20/r24/r26，不证明出水带泥、液位上升或集泥锥吹扫不足/延长吹扫有效，不借 1–2 m、100 kL、磷酸/单宁酸/食品级环氧等数值与工艺，不计型号级覆盖。'
     excerpt_date: '2026-12-30'

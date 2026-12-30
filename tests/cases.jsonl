@@ -926,3 +926,11 @@
 {"id": "c926", "kind": "diagnose", "text": "Bello Zon CDLb 二氧化氯发生器 预储液罐过满 Overfilling of the pre-storage vessel ClO2 电磁阀关不严", "expect": "chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel"}
 {"id": "c927", "kind": "diagnose", "text": "Bello Zon CDLb 搅拌罐过满 Overfilling of mixer vessel 液位开关故障 进水压力过高 进水电磁阀脏污", "expect": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel"}
 {"id": "c928", "kind": "diagnose", "text": "Bello Zon CDLb 预储液位 ClO2 transfer level pre-storage 电磁阀打不开", "expect": "chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage"}
+{"id": "c929", "kind": "diagnose", "text": "溶气气浮 Nikuni 泵故障报警 压力变送器 PS-2 故障", "expect": "daf-wws-rsp6l-nikuni-pump-fail-alarm"}
+{"id": "c930", "kind": "diagnose", "text": "溶气气浮溶气不足 空气进口转子流量计脏堵 真空不足", "expect": "daf-wws-rsp6l-insufficient-dissolved-air"}
+{"id": "c931", "kind": "diagnose", "text": "溶气气浮电磁阀故障 溶气泵吸入侧电磁阀不动作", "expect": "daf-wws-rsp6l-solenoid-failure"}
+{"id": "c932", "kind": "diagnose", "text": "溶气气浮刮渣电机不运行 VFD 异常 输出转速过低", "expect": "daf-wws-rsp6l-rake-motor-not-running"}
+{"id": "c933", "kind": "diagnose", "text": "溶气气浮刮渣机堵转 刮板卡在滩台 链条松弛", "expect": "daf-wws-rsp6l-rake-stalling"}
+{"id": "c934", "kind": "diagnose", "text": "溶气气浮底部集泥锥打不开 排泥电磁阀故障 自动阀污堵", "expect": "daf-wws-rsp6l-bottom-cone-not-opening"}
+{"id": "c935", "kind": "diagnose", "text": "溶气气浮池液位上升 进水流量增大 池内积泥", "expect": "daf-wws-rsp6l-water-level-rising"}
+{"id": "c936", "kind": "diagnose", "text": "溶气气浮出水带泥 化学加药不当 pH 超出范围 浮渣层过厚", "expect": "daf-wws-rsp6l-solids-carryover-effluent"}

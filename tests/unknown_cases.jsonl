@@ -63,3 +63,5 @@
 {"id": "un63", "text": "ProMinent CDLb 外部故障报警 External fault", "expect": "type:chlorine-dioxide-generator"}
 {"id": "un64", "text": "二氧化氯发生器 搅拌罐过满 Overfilling of mixer vessel", "expect": "type:chlorine-dioxide-generator"}
 {"id": "un65", "text": "ClO2 发生器 预储液罐过满 电磁阀关不严", "expect": "type:chlorine-dioxide-generator"}
+{"id": "un66", "text": "溶气气浮池出水带泥，顶部浮渣层过薄", "expect": "type:dissolved-air-flotation"}
+{"id": "un67", "text": "DAF 溶气泵压力报警，刮渣电机不转", "expect": "type:dissolved-air-flotation"}

@@ -1,0 +1,413 @@
+# 通用溶气气浮设备（DAF）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: dissolved-air-flotation
+name: 溶气气浮设备（DAF，未确认系列/型号）
+category: flotation
+catalog_status: active
+safety:
+  - 气浮池/溶气系统可能带电、带压并含污水与化学药剂；检查溶气泵、控制柜、VFD、压力/真空仪表或拆检管路前必须停机、断电、验电并挂牌上锁（LOTO），隔离溶气水路/压缩空气并泄压，电气与仪控由合格电工/受训人员处理，不得短接压力、过载或安全联锁。
+  - 进入气浮池内、池边平台或清理集泥锥/出水支管前，执行停水/隔离、有限空间、通风、气体检测、防坠落和监护要求，禁止单独入池或运行中伸手清理刮板/链条。
+  - 接触污水、浮渣、pH 调节剂或混凝/絮凝药剂时佩戴手套、护目镜/面罩和相应防护；检查加药供应/加药泵前先隔离化学品并防喷溅，药液配制与处置按项目化学品规程。
+  - 出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或刮渣机卡死时立即按急停/停机程序处置并撤人；未知型号不输出压力、真空、液位、VFD 频率、定时器、药量或 pH 等具体阈值，不套用其他项目或品牌数值，不自行拆泵、拆阀或补造手册未列原因。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      pump_alarm:
+        text: 溶气泵/溶气系统故障报警、压力异常或电机过载
+        next: q_pump_alarm
+      low_dissolved_air:
+        text: 溶气不足、微气泡少或浮渣薄
+        next: q_air
+      solenoid_fail:
+        text: 溶气/气路电磁阀不动作或延时异常
+        next: q_solenoid
+      rake_not_run:
+        text: 刮渣电机不转、刮渣机不运行
+        next: q_rake_run
+      rake_stall:
+        text: 刮渣机堵转、卡阻或失速
+        next: q_rake_stall
+      cone_not_open:
+        text: 底部集泥锥/自动排泥阀打不开
+        next: q_cone
+      level_rise:
+        text: 气浮池液位上升/满水
+        next: q_level
+      solids_carryover:
+        text: 出水带泥、出水悬浮物超标或出水浑浊
+        next: q_effluent
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_pump_alarm:
+    ask: 先不拆线，查看控制柜过载热继电器和泵出口压力表/HMI 压力读数：最符合哪项？
+    options:
+      overload:
+        text: 泵电机过载热继电器已动作/跳开
+        result: o_pump_overload
+      transmitter_mismatch:
+        text: 压力表正常但 HMI/压力变送器无信号、故障或与就地压力表明显不一致
+        result: o_pump_ps2
+      pressure_low:
+        text: 压力表与 HMI 读数一致且偏低，泵流量不足/未灌注或吸入不足
+        result: o_pump_low_pressure
+      pressure_high:
+        text: 压力表与 HMI 读数一致且偏高，出口/白水注射侧阻力大
+        result: o_pump_high_pressure
+      unknown:
+        text: 不确定或未对比压力表/变送器/热继电器
+        result: o_pump_teardown
+  q_air:
+    ask: 先看空气进口流量计、真空表和白水压力表：哪一项明显偏离设备正常范围？
+    options:
+      air_low:
+        text: 空气进口流量低/无读数，或流量计脏堵、浮子卡滞
+        result: o_air_supply
+      vacuum_off:
+        text: 真空表偏离设备允许范围（不足或超限）
+        result: o_vacuum
+      discharge_low:
+        text: 白水排出压力不足，或压力表与变送器读数明显不一致
+        result: o_discharge_pressure
+      unknown:
+        text: 不确定或没有读数
+        result: o_air_teardown
+  q_solenoid:
+    ask: 溶气泵启动后，检查泵吸入侧电磁阀是否按设备程序延时动作？
+    options:
+      no_action:
+        text: 否，电磁阀不动作/卡滞，或未按延时开启
+        result: o_solenoid_fault
+      works:
+        text: 是，电磁阀能按延时动作、阀位正常
+        result: o_solenoid_teardown
+      unknown:
+        text: 不确定，未确认电磁阀动作
+        result: o_solenoid_teardown
+  q_rake_run:
+    ask: 先看控制柜隔离开关与供电（不拆线）：刮渣电机是否完全无电？
+    options:
+      no_power:
+        text: 隔离开关未合上，或确认刮渣电机完全无电
+        result: o_rake_no_power
+      powered:
+        text: 隔离开关已合上、电机有电
+        next: q_rake_run2
+      unknown:
+        text: 不确定，未查隔离开关/供电
+        next: q_rake_run2
+  q_rake_run2:
+    ask: 看 VFD 与输出转速/定时器设置：是否 VFD 报警/无输出，或输出转速设定过低、定时器不在运行窗口？
+    options:
+      vfd_fault:
+        text: VFD 不工作、报警或无输出
+        result: o_rake_vfd
+      low_speed:
+        text: VFD/面板输出转速设定明显过低
+        result: o_rake_low_speed
+      timer_fault:
+        text: 刮渣定时器未设好或当前不在运行窗口
+        result: o_rake_timer
+      settings_normal:
+        text: VFD、输出转速与定时器设置看着正常
+        result: o_rake_teardown
+      unknown:
+        text: 不确定，未查 VFD/转速/定时器
+        result: o_rake_teardown
+  q_rake_stall:
+    ask: 停机断电挂牌后检查刮板、滩台/链条与浮渣状态：最符合哪项？
+    options:
+      hung_or_slack:
+        text: 刮板卡在滩台，或刮渣链条明显松弛
+        result: o_rake_chain
+      solids_thick:
+        text: 浮渣/固体过稠、过干，刮渣负荷明显偏大
+        result: o_rake_solids_thick
+      unclear:
+        text: 看不清或尚未停机检查
+        result: o_rake_stall_teardown
+  q_cone:
+    ask: 先看排泥定时器和集泥锥气动压缩空气压力：是否定时器未到开启时段/设置不当，或气源压力低于设备要求？
+    options:
+      timer_fault:
+        text: 排泥定时器未设好/未到开启时段，手动强制时阀能开启
+        result: o_cone_timer
+      air_low:
+        text: 集泥锥排泥气源压力不足或气源未开
+        result: o_cone_air
+      timer_air_normal:
+        text: 定时器和排泥气源压力正常
+        next: q_cone2
+      unknown:
+        text: 不确定，未查定时器或气源
+        next: q_cone2
+  q_cone2:
+    ask: 隔离气源/排泥管路并泄压后检查排泥电磁阀与自动阀：电磁阀是否不动作，或自动阀阀体污堵？
+    options:
+      solenoid_fault:
+        text: 排泥电磁阀不动作/无换向或卡滞
+        result: o_cone_solenoid
+      valve_fouled:
+        text: 自动排泥阀阀体/阀芯污堵、卡涩打不开
+        result: o_cone_valve
+      normal:
+        text: 电磁阀和自动阀动作、阀体看着正常
+        result: o_cone_teardown
+      unknown:
+        text: 看不清或未拆检
+        result: o_cone_teardown
+  q_level:
+    ask: 看进水流量与池内/出水支管：进水流量是否明显增大，或池内/出水支管是否积泥堵塞？
+    options:
+      high_flow:
+        text: 进水流量明显大于正常或设计流量
+        result: o_level_flow
+      buildup:
+        text: 池内有明显积泥或出水支管/集水管堵塞
+        result: o_level_buildup
+      neither:
+        text: 进水流量正常，池内/出水支管未见积泥堵塞
+        result: o_level_teardown
+      unknown:
+        text: 不确定，未看流量或未检查池内
+        result: o_level_teardown
+  q_effluent:
+    ask: 按顺序核对进水负荷、池内积泥、顶部浮渣层、pH 与配套化学加药：最符合哪项？
+    options:
+      overload:
+        text: 实际进水流量/负荷明显超过设计或正常负荷
+        result: o_eff_overload
+      buildup:
+        text: 池内/底部集泥锥有明显积泥，或出水支管堵塞
+        result: o_eff_buildup
+      mat_light:
+        text: 顶部浮渣层过薄/薄渣
+        result: o_eff_mat_light
+      mat_heavy:
+        text: 顶部浮渣层过厚/堆积厚
+        result: o_eff_mat_heavy
+      ph_fault:
+        text: pH 超出范围，或 pH 仪表读数异常/需校准
+        result: o_eff_ph
+      dosing_fault:
+        text: 药剂不足/断供、加药泵失灌/不投加、实际投加量与目标不符或烧杯试验显示加药不当
+        result: o_eff_dosing
+      none:
+        text: 以上未见明显异常
+        result: o_eff_teardown
+      unknown:
+        text: 不确定，尚未逐项核对
+        result: o_eff_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补充现场观察
+    finding: 描述不足以判断是溶气泵、溶气供气、电磁阀、刮渣、集泥锥、液位还是出水水质问题。
+    action: 安全观察并记录溶气泵压力/报警、空气流量计/真空表、刮渣机/链条、集泥锥排泥、池液位与出水状态，拍铭牌和控制柜报警画面。
+    needs: 至少补充“溶气泵是否报警、是否有溶气/浮渣、刮渣机是否转、集泥锥是否排泥、池液位和出水是否带泥”。
+  o_pump_overload:
+    level: confirmed
+    title: 溶气泵电机过载
+    finding: 控制柜过载热继电器已动作/跳开。
+    action: 断电挂牌后检查接线、泵是否卡滞/轴承异常及运行电流，由合格电工复位热继电器；运行中监视电机温度和电流。
+    needs: 复位后测电流/温度并查机械卡滞原因；不得反复强行复位。
+  o_pump_ps2:
+    level: confirmed
+    title: 溶气泵压力变送器/信号故障
+    finding: 就地压力表读数正常，但 HMI/压力变送器无信号、故障或与压力表明显不一致。
+    action: 停机断电后检查变送器接线与供电，必要时更换压力变送器；更换后与就地压力表比对。
+    needs: 变送器接线检查结果和更换后比对读数。
+  o_pump_low_pressure:
+    level: suspected
+    title: 溶气泵低压/流量不足或未灌注
+    finding: 就地压力表与 HMI 读数一致且偏低，泵流量不足/未灌注或吸入不足。
+    action: 检查进水阀开度与泵灌注，核对压力变送器，检查机械密封并视情更换；确认无气蚀/未灌注后再运行。
+    needs: 进水阀/灌注状态、压力表与变送器比对、机械密封检查结果。
+  o_pump_high_pressure:
+    level: suspected
+    title: 溶气泵出口压力偏高
+    finding: 就地压力表与 HMI 读数一致且偏高，出口/白水注射侧阻力大。
+    action: 核对压力表与变送器，检查白水注射阀/出口管路是否节流或堵塞，按设备资料缓慢调节。
+    needs: 白水注射阀/出口管路检查结果和调整后压力。
+  o_pump_teardown:
+    level: teardown
+    title: 溶气泵报警原因未确认
+    finding: 尚未区分过载、变送器故障、低压或高压。
+    action: 先核对过载热继电器、就地压力表与 HMI/变送器读数及泵灌注状态，再按设备资料检查；不要反复启停。
+    needs: 过载状态、压力表/变送器读数、泵灌注与电气检查结果。
+  o_air_supply:
+    level: confirmed
+    title: 溶气供气不足或空气流量计脏堵
+    finding: 空气进口流量低/无读数，或流量计脏堵、浮子卡滞。
+    action: 检查空气进口转子流量计并清理，确认供气阀开启和气路畅通。
+    needs: 清理/恢复后观察溶气与浮渣是否改善。
+  o_vacuum:
+    level: suspected
+    title: 溶气真空不足或超限
+    finding: 真空表偏离设备允许范围。
+    action: 按设备资料调节吸入侧闸阀，使真空回到允许范围；检查真空表/管路是否泄漏或堵塞。
+    needs: 调整后真空读数与溶气效果。
+  o_discharge_pressure:
+    level: suspected
+    title: 溶气白水排出压力不足或压力变送器不一致
+    finding: 白水压力低于设备允许范围，或压力表与变送器读数不一致。
+    action: 核对压力表与变送器、检查接线/必要时更换变送器；按设备资料调节白水注射阀。
+    needs: 表/变送器比对、注射阀调整后压力与溶气效果。
+  o_air_teardown:
+    level: teardown
+    title: 溶气不足原因未确认
+    finding: 尚未分清供气不足、真空不足还是排出压力不足。
+    action: 依次记录空气进口流量、真空和白水压力，与设备资料允许范围比对；无读数时先校表/查表管。
+    needs: 空气流量计、真空表、白水压力表/HMI 读数。
+  o_solenoid_fault:
+    level: confirmed
+    title: 溶气泵吸入侧电磁阀不动作/未延时开启
+    finding: 溶气泵启动后，泵吸入侧电磁阀不动作、卡滞或未按程序延时开启。
+    action: 停机断电挂牌并隔离气路后，由电工/仪控检查电磁阀线圈、供电和阀芯，必要时更换；不要短接强制。
+    needs: 电磁阀动作/阀芯检查结果与更换后测试。
+  o_solenoid_teardown:
+    level: teardown
+    title: 电磁阀故障未确认或动作正常
+    finding: 电磁阀能正常动作，或尚未确认其动作状态。
+    action: 确认电磁阀是否按泵启动程序延时动作；若动作正常，转查溶气供气/压力/真空及电气控制回路。
+    needs: 电磁阀动作确认结果；不要把排泥电磁阀与溶气泵吸入侧电磁阀混查。
+  o_rake_no_power:
+    level: confirmed
+    title: 刮渣电机无电/隔离开关未合
+    finding: 隔离开关未合上或刮渣电机进线无电。
+    action: 由合格电工确认隔离开关与供电回路后恢复送电；检查是否还有过载/短路保护动作。
+    needs: 送电后确认电机/VFD 是否正常，不带病强行启动。
+  o_rake_vfd:
+    level: suspected
+    title: VFD/变频器异常
+    finding: VFD 不工作、报警或无输出。
+    action: 停机断电后按随机电气资料检查 VFD 报警、接线与参数，由合格电工处理；不要擅自短接或复位多次。
+    needs: VFD 报警原文/代码、接线与电机检查结果。
+  o_rake_low_speed:
+    level: confirmed
+    title: 刮渣机输出转速设定过低
+    finding: VFD/面板输出转速设定明显过低。
+    action: 按设备资料逐步提高输出转速并观察刮渣效果与电机电流，不照搬其他项目频率值。
+    needs: 调整后转速设定与刮渣效果；具体下限按设备资料确认。
+  o_rake_timer:
+    level: confirmed
+    title: 刮渣定时器设置不当或不在运行窗口
+    finding: 刮渣定时器未设好或当前不在运行时段。
+    action: 按运行需要检查/调整定时器运行与停止时段，确认手动/自动模式正确。
+    needs: 定时器设定和运行窗口确认；具体整定值按设备资料与现场需要。
+  o_rake_teardown:
+    level: teardown
+    title: 刮渣电机不运行原因未确认
+    finding: 供电、VFD、转速与定时器未见明显异常，或尚未查全。
+    action: 继续检查控制回路、电机本体与刮渣机机械卡阻/链条；停机断电挂牌后再盘查机械部分。
+    needs: 控制回路、电机与刮渣机机械检查结果。
+  o_rake_chain:
+    level: confirmed
+    title: 刮板卡滩台或刮渣链条松弛
+    finding: 停机断电挂牌后看到刮板卡在滩台或链条明显松弛。
+    action: 张紧刮渣链条，必要时按设备资料拆去一节链节；检查刮板与滩台间隙，处理后在安全条件下点动确认。
+    needs: 处理后可正常盘动并观察刮渣效果；链条断裂/连接失效需另按机械损坏处理。
+  o_rake_solids_thick:
+    level: suspected
+    title: 浮渣/固体过稠导致刮渣机堵转
+    finding: 浮渣/固体过稠、过干，刮渣负荷明显偏大。
+    action: 按设备资料调整出水堰管使固体更湿、适当延长刮渣机开启时间，并在烧杯试验/工艺确认后调整聚合物投加量；不要只降药而不查排渣。
+    needs: 调整后浮渣稠度、刮渣电流与排渣状态；具体设定按设备资料/工艺确认。
+  o_rake_stall_teardown:
+    level: teardown
+    title: 刮渣机堵转原因未确认
+    finding: 尚未分清刮板卡滩台/链条松弛、固体过稠还是其他机械卡阻。
+    action: 停机断电挂牌后检查刮板/链条/链轮与浮渣状态，排除机械卡阻后再点动试运行。
+    needs: 刮板/链条/浮渣检查结果；不得运行中伸手清理。
+  o_cone_timer:
+    level: confirmed
+    title: 排泥定时器设置不当/未到开启时段
+    finding: 排泥定时器未设好或未到开启时段，手动强制时自动阀能开启。
+    action: 按排泥需要检查/调整定时器设置，确认自动模式与排泥周期。
+    needs: 定时器设定与下一周期排泥确认；具体周期按设备资料/运行需要。
+  o_cone_air:
+    level: confirmed
+    title: 集泥锥排泥气源压力不足
+    finding: 集泥锥气动压缩空气压力低于设备要求或气源未开。
+    action: 检查排泥气源阀、过滤减压阀与压缩空气管路，恢复气源压力后再试排泥；此气路不是溶气空气路。
+    needs: 恢复后压力与自动阀开启情况；具体最低压力按设备铭牌/资料确认。
+  o_cone_solenoid:
+    level: confirmed
+    title: 排泥电磁阀不动作/无换向
+    finding: 排泥电磁阀不动作、无换向或卡滞。
+    action: 停机断电挂牌并隔离气路后，由电工/仪控检查线圈、供电与阀芯，必要时更换；不要带压拆阀或短接。
+    needs: 电磁阀动作/阀芯检查与更换后测试。
+  o_cone_valve:
+    level: confirmed
+    title: 自动排泥阀污堵/卡涩
+    finding: 隔离泄压后检查发现自动排泥阀阀体/阀芯污堵、卡涩打不开。
+    action: 隔离气源与排泥管路并泄压后，按设备资料检修/清理自动排泥阀，恢复排泥后复测。
+    needs: 清通/检修后阀门开闭与排泥效果；不敲击、不带压拆阀。
+  o_cone_teardown:
+    level: teardown
+    title: 底部集泥锥打不开原因未确认
+    finding: 定时器、气源、电磁阀或自动阀尚未查清，或外观均正常但阀仍不开。
+    action: 按“定时器→排泥气源→电磁阀→自动阀”顺序补查，隔离泄压后由设备人员拆检。
+    needs: 定时器/气源/电磁阀动作与自动阀拆检结果。
+  o_level_flow:
+    level: confirmed
+    title: 进水流量增大导致气浮池液位上升
+    finding: 进水流量明显大于正常或设计流量。
+    action: 核对进水流量计/进水阀，协调上游降低或稳定进水流量，观察液位是否回落；不要把流量增大与固体超负荷混为一谈。
+    needs: 降低/稳定进水后液位与出水观察；设计流量按设备资料确认。
+  o_level_buildup:
+    level: confirmed
+    title: 气浮池内积泥或出水支管堵塞
+    finding: 池内有明显积泥或出水支管/集水管堵塞。
+    action: 停机/低水位并落实有限空间与防坠落措施后清洗池体、清理出水支管/集水管，恢复后排泥与出水。
+    needs: 清理后液位与出水确认；不得单独入池或运行中清池。
+  o_level_teardown:
+    level: teardown
+    title: 气浮池液位上升原因未确认
+    finding: 进水流量和池内/出水支管未见明显异常，或尚未检查。
+    action: 核对液位仪表/液位开关与实际液位是否一致，检查出水堰/下游管路及进水流量记录。
+    needs: 实际液位、液位仪表读数、进水流量与出水支管检查结果。
+  o_eff_overload:
+    level: suspected
+    title: 进水流量/固体负荷超过设计或正常负荷
+    finding: 实际进水流量/负荷明显超过设计或正常负荷。
+    action: 对比设备设计负荷与实际进水流量/悬浮物负荷，协调降低/稳定进水负荷后再观察出水。
+    needs: 实际流量/固体负荷记录与设备设计值比对；设计值按铭牌/资料确认。
+  o_eff_buildup:
+    level: confirmed
+    title: 气浮池内积泥导致出水带泥
+    finding: 池内/底部集泥锥有明显积泥，或出水支管堵塞。
+    action: 按设备资料延长集泥锥吹扫时间并停机清洗池体、清理出水支管；检查排泥周期与排泥阀动作。
+    needs: 清理/排泥后出水与池内观察；吹扫周期按设备资料/现场确认。
+  o_eff_mat_light:
+    level: confirmed
+    title: 顶部浮渣层过薄
+    finding: 池中部浮渣层明显过薄/薄渣。
+    action: 按设备资料缩短刮渣机运行时间，观察池中部浮渣层厚度是否恢复；具体刮渣时间按设备资料/现场确认。
+    needs: 调整后浮渣层与出水观察；不套用固定厚度值。
+  o_eff_mat_heavy:
+    level: confirmed
+    title: 顶部浮渣层过厚
+    finding: 池顶部浮渣层明显过厚、堆积。
+    action: 按设备资料延长刮渣机运行时间并观察浮渣层厚度与出水；检查刮渣机/排渣是否畅通。
+    needs: 调整后浮渣层与出水观察；具体刮渣时间按设备资料/现场确认。
+  o_eff_ph:
+    level: suspected
+    title: pH 超出范围或 pH 仪表读数异常
+    finding: pH 超出运行范围，或在线 pH 与手工比对异常/需校准。
+    action: 清洗/校准 pH 分析仪并与手工比对，确认实际 pH 后按工艺调整；pH 控制范围按现场工艺/设备资料确认。
+    needs: 校准后 pH 与手工比对结果；不要把排放限值当工艺控制设定值。
+  o_eff_dosing:
+    level: suspected
+    title: 配套化学加药不当
+    finding: 药剂不足/断供、加药泵失灌/不投加、实际投加量与目标不符或烧杯试验显示加药不当。
+    action: 检查药剂供应、加药泵灌注，用液位下降法核对实际投加量并做烧杯试验；按试验调整投加量，必要时检查混合/加药点。
+    needs: 药量核对与烧杯试验结果；仅限成套配套加药检查，不扩成独立加药装置，药量按现场试验确认。
+  o_eff_teardown:
+    level: teardown
+    title: 出水带泥原因未确认
+    finding: 进水负荷、池内积泥、浮渣层、pH 与加药均未见明显异常，或尚未逐项核对。
+    action: 逐项复核进水水质/负荷、溶气效果与微气泡、斜板/出水堰、刮渣排泥和加药量，并取样验证出水悬浮物。
+    needs: 进水与出水水质、溶气/微气泡状态、池内/斜板/出水堰检查结果。
