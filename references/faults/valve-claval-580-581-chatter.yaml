@@ -1,0 +1,45 @@
+id: valve-claval-580-581-chatter
+equipment: Cla-Val 580/581 静音止回阀
+applies_to:
+  brand: Cla-Val
+  series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+  models:
+  - "Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"
+title: Cla-Val 580/581 静音止回阀颤振（弹簧过硬）
+phenomenon:
+- Cla-Val 580 止回阀颤振
+- Cla-Val 581 止回阀颤振
+- Cla-Val 580 静音止回阀哒哒响
+- Cla-Val 581 静音止回阀连续振动异响
+- Cla-Val 580/581 止回阀颤振噪声
+- Cla-Val 580 止回阀弹簧过硬
+triage:
+- id: q1
+  ask: 确认阀门为颤振（chatters/连续哒哒响），而非停泵瞬间单次猛烈关闭；按 Cla-Val 580/581 配置或订单核对，是否装用了过重弹簧（或曾被换用更重弹簧）？
+  why: 手册 “Valve chatters.” 只列“弹簧过硬”一条原因（troubleshooting-r5），处置为安装较轻弹簧；先与“猛烈关闭/弹簧过软”（troubleshooting-r6）区分，避免把两边弹簧方向弄反。
+  options:
+  - key: "yes"
+    text: 是，颤振/连续哒哒响，且弹簧规格偏重或曾被换用更重弹簧
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，不是颤振，或弹簧配置未见偏重
+    other: 手册 troubleshooting-r5 仅列“弹簧过硬→颤振→安装较轻弹簧”一条原因。若症状是停泵/关阀瞬间猛烈关闭（slams），请转本系列“猛烈关闭”条目；若弹簧配置正常仍颤振，请核对安装姿态/管线流态并联系 Cla-Val 技术服务，不得自行改变弹簧刚度；严禁带压拆阀。
+  - key: "unknown"
+    text: 不确定，无法区分颤振与猛烈关闭，或无法核对弹簧配置
+    other: 尚未确认症状类型和弹簧配置。请记录发生时机（连续振动还是停泵/关阀瞬间撞击）、核对订单/弹簧配置后再判断；不得在带压或运行中拆弹簧，不得套用 Cla-Val 585 重锤/缓冲气缸或其他厂家弹簧；联系 Cla-Val 技术服务。
+causes:
+- id: c1
+  cause: 弹簧过硬
+  prior: medium
+  confirm: 阀门出现颤振/连续哒哒响；按 Cla-Val 580/581 配置/订单核对弹簧规格偏重或曾被换用更重弹簧；换装较轻弹簧后颤振消失
+  fix: 按 Cla-Val 580/581 该系列配置安装较轻弹簧（Install lighter spring.）；按手册第 6 页泄压、锁定泵、入口面朝上拆装阀塞(3)/弹簧(4)/衬套(5)，拆装后确认流向箭头朝流向；不得自行改变弹簧刚度，不得套用 Cla-Val 585 或其他系列弹簧/调节方式
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r5（第 9 页 Troubleshooting 第 5 条原因行）
+    quote: Spring is too heavy.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀体、法兰、阀座固定螺钉或弹簧。手册第 6 页警告阀门可能因泵启停流量变化而无预警开闭，检修前必须泄压并锁定泵；弹簧与阀座固定球拆装有储能释放/零件弹出风险，按手册步骤缓慢压放并佩戴护目镜。手册未给弹簧刚度/零件号，须按 Cla-Val 该系列配置选择，不得自行改刚度或套用其他系列；手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

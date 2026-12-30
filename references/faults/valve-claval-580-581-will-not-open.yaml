@@ -1,0 +1,45 @@
+id: valve-claval-580-581-will-not-open
+equipment: Cla-Val 580/581 静音止回阀
+applies_to:
+  brand: Cla-Val
+  series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+  models:
+  - "Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"
+title: Cla-Val 580/581 静音止回阀打不开（安装不当，流向箭头未指向流向）
+phenomenon:
+- Cla-Val 580 止回阀打不开
+- Cla-Val 581 止回阀打不开
+- Cla-Val 580 静音止回阀无法开启
+- Cla-Val 581 静音止回阀无法打开
+- Cla-Val 580/581 止回阀不出水
+- Cla-Val 580 止回阀流向装反
+triage:
+- id: q1
+  ask: 核对阀体流向箭头与实际水流方向（可查安装记录、管线流向标识或拆检前外观）：阀门是否装反，或阀体流向箭头未指向实际流向？
+  why: 手册 “Valve won’t open.” 只列一条可能原因：安装不当，处置为阀体流向箭头应指向流向（troubleshooting-r7）；先查安装方向，不先归因于弹簧、阀座或执行器。
+  options:
+  - key: "yes"
+    text: 是，阀门装反或阀体流向箭头未指向实际流向
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，流向箭头与实际流向一致，或未见装反
+    other: 手册 troubleshooting-r7 仅列“安装不当（流向箭头应指向流向）”一条“打不开”原因。若流向正确仍打不开，请复核是否确为阀门本体开启问题、上下游隔离/管路是否通畅，并联系 Cla-Val 技术服务；不要带压拆阀，不要自行拆弹簧或改变结构。
+  - key: "unknown"
+    text: 不确定，无法确认流向或安装方向
+    other: 尚未确认阀门安装方向。请核对管线流向标识、安装记录和阀体箭头后再判断；如需拆检，必须先隔离、泄压、排空并挂牌上锁；联系 Cla-Val 技术服务。
+causes:
+- id: c1
+  cause: 安装不当（阀体流向箭头未指向流向）
+  prior: high
+  confirm: 核对发现阀体流向箭头与实际流向相反/未指向流向，阀门不能开启；按流向重新安装后开启恢复正常
+  fix: 按流向重新安装，确保阀体上的流向箭头指向实际流向（Flow arrow on valve body should be pointing in direction of flow.）；同时核对可水平或垂直安装（垂直时流向向上）、使用全平面法兰和全平面垫片、不得使用柔性接头、管-阀接头不得偏折；法兰螺栓交叉、至少分四阶段拧紧
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r7（第 9 页 Troubleshooting 第 7 条原因行）
+    quote: Improper installation.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；重新安装/拆检前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀体、法兰或阀座固定螺钉。手册第 6 页警告阀门可能因泵启停流量变化而无预警开闭，检修前必须泄压并锁定泵；吊装不得穿过阀体阀座开口，应兜吊阀体或法兰螺栓孔；安装必须全平面法兰+全平面垫片，垂直安装时流向向上；手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

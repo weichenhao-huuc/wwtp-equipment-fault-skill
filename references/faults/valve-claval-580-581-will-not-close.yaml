@@ -1,0 +1,45 @@
+id: valve-claval-580-581-will-not-close
+equipment: Cla-Val 580/581 静音止回阀
+applies_to:
+  brand: Cla-Val
+  series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+  models:
+  - "Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"
+title: Cla-Val 580/581 静音止回阀关不上（阀塞杆磨损并可能脱出导向）
+phenomenon:
+- Cla-Val 580 静音止回阀关不上
+- Cla-Val 580 止回阀关不上
+- Cla-Val 581 止回阀关不上
+- Cla-Val 580/581 止回阀无法关闭
+- Cla-Val 580 止回阀关不严无法回座
+- Cla-Val 581 阀门关不上
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并挂牌上锁后，按手册拆检阀塞(3)与导向：阀塞杆是否磨损，或已脱出导向（导致阀塞无法回座）？
+  why: 手册 “Valve will not close.” 只列一条可能原因：阀塞杆磨损并可能脱出导向（troubleshooting-r1）；先按此直接检查，不先套阀座磨损或异物卡涩。
+  options:
+  - key: "yes"
+    text: 是，阀塞杆磨损或已脱出导向，阀塞无法正常回座
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，阀塞杆和导向未见磨损或脱出
+    other: 手册 troubleshooting-r1 仅列“阀塞杆可能磨损并可能脱出导向”这一条“关不上”原因。若已排除仍关不上，请复核是否确为阀门本体无法回座，并按本系列其他条目检查内漏/异物/阀座（troubleshooting-r2～r4）或联系 Cla-Val 技术服务；严禁带压拆阀。
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断
+    other: 尚未确认阀塞杆/导向状态。请隔离、泄压、排空并挂牌上锁后由受训人员按手册第 6 页 Disassembly Procedure 检查，或联系 Cla-Val 技术服务；严禁带压拆阀。
+causes:
+- id: c1
+  cause: 阀塞杆可能已磨损并可能已脱出导向
+  prior: high
+  confirm: 拆检发现阀塞杆磨损或已脱出导向，阀门无法回座/关不上；按手册更换阀塞后关闭功能恢复
+  fix: 更换阀塞（Replace Plug.）；按手册第 6 页 Disassembly/Assembly Procedure 拆装：泄压并锁定泵→从管线拆下→入口面朝上→拆阀座固定螺钉(7)→快速下压并释放阀塞(3)数次震松阀座固定球(6)并敲出阀座(2)→取出阀塞(3)、弹簧(4)、衬套(5)；装配按相反顺序，确认流向箭头朝流向、入口侧全平面垫片覆盖阀座与阀体间隙
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r1（第 9 页 Troubleshooting 第 1 条原因行）
+    quote: Plug stem may be worn and may have come out of the guide.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水/关不上导致大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀体、法兰或阀座固定螺钉。手册第 6 页警告阀门可能因泵启停流量变化而无预警开闭，检修前必须泄压并锁定泵；拆装弹簧/阀座固定球有储能释放和零件弹出风险，按手册步骤缓慢压放并佩戴护目镜。手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

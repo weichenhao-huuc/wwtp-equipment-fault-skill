@@ -883,3 +883,9 @@
 {"id": "c883", "kind": "diagnose", "text": "VAG BETA 200 闸阀阀盖处漏水", "expect": "valve-vag-beta200-bonnet-leak"}
 {"id": "c884", "kind": "diagnose", "text": "VAG BETA 200 闸阀阀杆轴承处漏水", "expect": "valve-vag-beta200-stem-bearing-leak"}
 {"id": "c885", "kind": "diagnose", "text": "VAG BETA 200 闸阀刮垢环缺陷", "expect": "valve-vag-beta200-stem-bearing-scraper-ring"}
+{"id": "c886", "kind": "diagnose", "text": "Cla-Val 580 静音止回阀关不上", "expect": "valve-claval-580-581-will-not-close"}
+{"id": "c887", "kind": "diagnose", "text": "Cla-Val 580 止回阀内漏", "expect": "valve-claval-580-581-internal-leak"}
+{"id": "c888", "kind": "diagnose", "text": "Cla-Val 580 止回阀颤振", "expect": "valve-claval-580-581-chatter"}
+{"id": "c889", "kind": "diagnose", "text": "Cla-Val 581 止回阀猛烈关闭", "expect": "valve-claval-580-581-slam"}
+{"id": "c890", "kind": "diagnose", "text": "Cla-Val 581 止回阀打不开", "expect": "valve-claval-580-581-will-not-open"}
+{"id": "c891", "kind": "diagnose", "text": "Cla-Val 580 止回阀法兰漏水", "expect": "valve-claval-580-581-flange-leak"}

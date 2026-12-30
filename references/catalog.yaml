@@ -1657,7 +1657,7 @@ categories:
         typical_locations: [出水管道, 泵出口, 加药管]
         traits: [阀体在管道中, 有手轮/电动执行器, 止回阀靠介质推开]
         excludes: [渠道闸门/启闭机]
-        note: 当前收录 4 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）、AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）、AVK Serie 756 双偏心蝶阀（valve-avk-756）与 VAG BETA 200 弹性座封楔式闸阀（valve-vag-beta200）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列（754 等）、VAG 其他系列及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
+        note: 当前收录 5 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）、AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）、AVK Serie 756 双偏心蝶阀（valve-avk-756）、VAG BETA 200 弹性座封楔式闸阀（valve-vag-beta200）与 Cla-Val 580/581 静音止回阀（valve-claval-580-581）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列（754 等）、VAG 其他系列、Cla-Val 其他系列（584/585 等）及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
         lines:
           - id: valve-hugong-hd741h
             brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
@@ -1719,6 +1719,21 @@ categories:
               - valve-vag-beta200-bonnet-leak
               - valve-vag-beta200-stem-bearing-leak
               - valve-vag-beta200-stem-bearing-scraper-ring
+          - id: valve-claval-580-581
+            brand: Cla-Val
+            series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+            models: ["Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"]
+            status: active
+            manual: valve-claval-580-581
+            aliases: [Cla-Val 580, Cla-Val 581, Cla-Val 580/581, Cla-Val 580 静音止回阀, Cla-Val 581 静音止回阀, Cla-Val 580/581 静音止回阀, Cla-Val 对夹式静音止回阀, Cla-Val 球式静音止回阀, 580 静音止回阀, 581 静音止回阀, valve-claval-580-581]
+            note: "主审裁定：按设备实际归入 gate-valve 第五 active 系列（独立普通止回阀），不并入 valve-hugong-hd741h 液动缓闭止回蝶阀、valve-avk-s36-s570 / valve-vag-beta200 闸阀、valve-avk-756 蝶阀、Cla-Val 584/585 及其他系列、其他厂家阀门、执行器及闸门/启闭机。主源为 Cla-Val 官网直链英文原版《580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve — Instruction Manual》（封面 N-580_581_(R-02/2016)，第 9 页页脚 N-580_581_2019，PDF ModDate 2019-11-20，9 页，official_pdf）。只收 580 对夹式静音止回阀 / 581 球式壳体静音止回阀；Table A 列 Valve Size 3 in–42 in 的配合法兰最大内径，不据此宣称两系列 3–42 in 全供货（Cla-Val 样册 E-580 2021 列 580 为 1–10 in，中国产品页列 580P 为 2–10 in，口径冲突，具体按铭牌/订单与厂家确认）；手册未给 PN/ANSI 压力等级、运行温度、阀体材质牌号、弹簧刚度/件号、螺栓扭矩，不推算；手册未明示适用介质/是否耐含固污水，不推定用于污水/含固工况。第 9 页 Troubleshooting 为 3 列完整故障表，6 类现象拆 11 条原因行 troubleshooting-r1–r11；建 6 条条目/11 条原因：关不上 1（阀塞杆磨损/脱出导向）、内漏/关不严 3（未用全平面法兰/垫片、异物或矿物质沉积卡在阀塞与阀座之间、阀座磨损/损坏）、颤振 1（弹簧过硬）、猛烈关闭 1（弹簧过软）、打不开 1（安装不当/流向箭头未指向流向）、法兰接头泄漏 4（螺栓松动、垫片吹脱、管道/支架不对中或损坏、法兰面损坏或法兰连接不当）。主审裁决：r5 颤振=弹簧过硬→安装较轻弹簧、r6 猛烈关闭=弹簧过软→安装较重弹簧，按原文照录，不按直觉互换，不套 585 重锤/缓冲气缸或 HD741H 快关缓闭；r2 即使 580 名为 Wafer Style 仍要求 Full Face 法兰/Full Face 垫片且不得用柔性接头；r7 打不开仅列流向箭头/安装不当，不补造其他原因；r11 仅法兰面损坏或法兰连接不当，处置中的“更换阀体”不扩写成“阀体裂纹”原因；r4 处置 seat ring 与零件表 Seat(2)/Resilient Seat(8) 对应未写明，B 写“修理或更换阀座环/阀座，按零件图与件号确认”；本 IOM 第 4 页写水平或垂直安装且垂直流向向上（flow upward），样册 E-580 写 flow up or flow down，本线以 IOM 为准只写流向向上；M&M Control 托管的旧版经销商手册（2–10 in、铸铁）所列 3 ft/s 最低流速、上游 3D 直管段阈值不在当前官方 IOM，仅列手册 A3/C3 边界，不写成条目阈值；手册无执行器/电气/液压/传感器/报警阈值/位置指示、无阀体裂纹/腐蚀穿孔/弹簧断裂/冰冻等条目，不补造，不从 HD741H/AVK/VAG/585 搬运；unknown-tree 未单列不改树。案例覆盖：新增 1 篇跨品牌、未知型号、未知结构、雨水处理厂低置信弱旁证 toronto-cherry-street-check-valve-fouling-2026（ESEMag 2026-12-23，止回阀长期停用污堵→停泵倒流→清洗后泵轮换测试确认止回），仅挂 troubleshooting-r3，覆盖 1/11 条原因、1/6 条条目；其余 10 条原因零案例，will-not-close、chatter、slam、will-not-open、flange-leak 5/6 条条目整条零案例；同品牌同系列 Cla-Val 580/581 四要素公开案例仍 0 篇，不套数值、不计型号级覆盖。"
+            entries:
+              - valve-claval-580-581-will-not-close
+              - valve-claval-580-581-internal-leak
+              - valve-claval-580-581-chatter
+              - valve-claval-580-581-slam
+              - valve-claval-580-581-will-not-open
+              - valve-claval-580-581-flange-leak
       - id: penstock
         name: 闸门与启闭机
         status: active

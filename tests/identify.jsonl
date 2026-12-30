@@ -435,3 +435,6 @@
 {"id": "i441", "text": "VAG BETA 200 弹性座封楔式闸阀阀盖漏水", "expect": "line:valve-vag-beta200"}
 {"id": "i442", "text": "VAG BETA200 闸阀打不开", "expect": "line:valve-vag-beta200"}
 {"id": "i443", "text": "VAG 楔式闸阀关不上", "expect": "line:valve-vag-beta200"}
+{"id": "i444", "text": "Cla-Val 580 静音止回阀关不上", "expect": "line:valve-claval-580-581"}
+{"id": "i445", "text": "Cla-Val 581 止回阀法兰漏水", "expect": "line:valve-claval-580-581"}
+{"id": "i446", "text": "Cla-Val 580/581 止回阀内漏", "expect": "line:valve-claval-580-581"}

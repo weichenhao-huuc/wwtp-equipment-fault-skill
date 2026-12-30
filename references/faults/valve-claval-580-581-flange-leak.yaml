@@ -1,0 +1,117 @@
+id: valve-claval-580-581-flange-leak
+equipment: Cla-Val 580/581 静音止回阀
+applies_to:
+  brand: Cla-Val
+  series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+  models:
+  - "Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"
+title: Cla-Val 580/581 静音止回阀法兰接头泄漏（螺栓松动、垫片吹脱、管道/支架不对中或损坏、法兰面损坏或连接不当）
+phenomenon:
+- Cla-Val 580 止回阀法兰漏水
+- Cla-Val 581 止回阀法兰漏水
+- Cla-Val 580 静音止回阀法兰接头泄漏
+- Cla-Val 581 静音止回阀法兰垫片漏水
+- Cla-Val 580/581 止回阀法兰连接处泄漏
+- Cla-Val 580 止回阀法兰垫片吹脱
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并挂牌上锁后，检查法兰连接螺栓：是否有螺栓松动（可核对紧固记录/扭矩）？
+  why: 先查最直接的 troubleshooting-r8“法兰螺栓松动→紧固法兰螺栓”；再依次排查垫片、管道/支架和法兰面/连接。
+  options:
+  - key: "yes"
+    text: 是，法兰螺栓松动
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，法兰螺栓未见松动
+    then: q2
+  - key: "unknown"
+    text: 不确定，未检查或无法判断螺栓是否松动
+    then: q2
+- id: q2
+  ask: 检查法兰垫片：是否发现垫片被吹脱、破损、挤出或失效？
+  why: 排除螺栓松动后检查 troubleshooting-r9“法兰垫片吹脱/损坏→更换法兰垫片”。
+  options:
+  - key: "yes"
+    text: 是，法兰垫片被吹脱、破损、挤出或失效
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，法兰垫片外观完好
+    then: q3
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断垫片状态
+    then: q3
+- id: q3
+  ask: 检查现场管道及支架：是否不对中、变形、损坏，或存在明显管道应力/法兰偏折？
+  why: 排除螺栓和垫片后检查 troubleshooting-r10“现场管道及支架不对中或损坏→调整不对中或修理管道/支架”。
+  options:
+  - key: "yes"
+    text: 是，现场管道/支架不对中、损坏或存在明显应力
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，管道及支架未见不对中或损坏
+    then: q4
+  - key: "unknown"
+    text: 不确定，未检查或无法判断管道/支架状态
+    then: q4
+- id: q4
+  ask: 检查法兰密封面及连接：法兰面是否损坏/划伤，或法兰连接本身不当（如法兰型式/规格不匹配、偏心等，且非单纯螺栓松动、垫片吹脱或管道不对中）？
+  why: 最后检查 troubleshooting-r11“法兰面损坏或法兰连接不当→修理法兰、更换阀体或调整法兰连接”；这是表中唯一提到更换阀体的处置，不代表另有“阀体裂纹”原因行。
+  options:
+  - key: "yes"
+    text: 是，法兰面损坏或法兰连接不当
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，法兰面与连接未见异常
+    other: 手册法兰接头泄漏条目 troubleshooting-r8～r11 仅列“螺栓松动、垫片吹脱、管道/支架不对中或损坏、法兰面损坏或法兰连接不当”四条原因。若均已排除仍漏，请复核泄漏点是否确在法兰接头（手册不覆盖阀体裂纹、腐蚀穿孔、执行器/电气/液压故障），并联系 Cla-Val 技术服务；严禁带压紧固或拆阀。
+  - key: "unknown"
+    text: 不确定，未检查或无法判断法兰面/连接
+    other: 尚未确认法兰面及连接状态。请隔离、泄压、排空并挂牌上锁后由受训人员检查，或联系 Cla-Val 技术服务；严禁带压紧固螺栓或拆法兰。
+causes:
+- id: c1
+  cause: 法兰螺栓松动
+  prior: high
+  confirm: 检查法兰螺栓发现松动，且法兰接头泄漏；按手册交叉、至少分四阶段紧固法兰螺栓后泄漏消失
+  fix: 紧固法兰螺栓（Tighten flange bolting.）；按交叉（crisscross）顺序至少分四阶段拧紧；紧固后若仍漏，继续检查垫片、管道/支架和法兰面/连接，不要只反复加大扭矩；涂层阀门法兰螺母下加平垫圈
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r8（第 9 页 Troubleshooting 第 8 条原因行）
+    quote: Loose flange bolting.
+- id: c2
+  cause: 法兰垫片被吹脱/损坏
+  prior: high
+  confirm: 检查发现法兰垫片被吹脱、破损、挤出或失效，且法兰接头泄漏；更换法兰垫片后泄漏消失
+  fix: 更换法兰垫片（Replace flange gasket.）；使用全平面垫片，入口侧（阀座侧）全平面垫片必须完全盖住阀座与阀体法兰面间隙；不得使用柔性接头；检查法兰面有无损伤并按要求交叉、至少分四阶段拧紧
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r9（第 9 页 Troubleshooting 第 9 条原因行）
+    quote: Blown flange gasket.
+- id: c3
+  cause: 现场管道及支架不对中或损坏
+  prior: medium
+  confirm: 检查发现现场管道/支架不对中、变形、损坏或明显管道应力/法兰偏折，且法兰接头泄漏；调整不对中或修复管道/支架、消除阀门处附加应力后泄漏消失
+  fix: 调整不对中或修理管道/支架（Adjust miss-alignment or repair piping or supports.）；不得用紧固法兰螺栓把偏折管道强行拉正；确保阀门与管道法兰同心、管-阀接头不得偏折，管道载荷引起的弯曲应力降至最低
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r10（第 9 页 Troubleshooting 第 10 条原因行）
+    quote: Miss-alignment or damage to field piping and supports.
+- id: c4
+  cause: 法兰面损坏或法兰连接不当
+  prior: medium
+  confirm: 检查发现法兰密封面损坏/划伤，或法兰连接不当（法兰型式/规格不匹配、偏心、连接方式不当等），且法兰接头泄漏；修理法兰、更换阀体或调整法兰连接后泄漏消失
+  fix: 修理法兰、更换阀体或调整法兰连接（Repair flange, replace valve body or adjust flange connections.）；确认使用全平面法兰和全平面垫片、阀门与管道法兰同心、螺栓交叉至少分四阶段拧紧；是否更换阀体须由 Cla-Val 技术服务/厂家确认，不得把本行扩写成“阀体裂纹”故障
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r11（第 9 页 Troubleshooting 第 11 条原因行）
+    quote: Damaged flange face/s or improper flange connections.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；紧固或拆卸法兰前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压紧固法兰螺栓或拆法兰。手册要求使用全平面法兰和全平面垫片、不得使用柔性接头、管-阀接头不得偏折；第 6 页警告阀门可能因泵启停流量变化而无预警开闭，检修前必须泄压并锁定泵；吊装不得穿过阀体阀座开口。手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

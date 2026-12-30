@@ -1,0 +1,102 @@
+id: valve-claval-580-581-internal-leak
+equipment: Cla-Val 580/581 静音止回阀
+applies_to:
+  brand: Cla-Val
+  series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+  models:
+  - "Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"
+title: Cla-Val 580/581 静音止回阀内漏/关不严（未用全平面法兰或垫片、异物/矿物质沉积、阀座磨损或损坏）
+phenomenon:
+- Cla-Val 580 止回阀内漏
+- Cla-Val 581 止回阀内漏
+- Cla-Val 580 静音止回阀关不严
+- Cla-Val 581 静音止回阀关不严
+- Cla-Val 580 止回阀一侧到另一侧泄漏
+- Cla-Val 581 止回阀阀座漏水
+- Cla-Val 580/581 止回阀倒流
+triage:
+- id: q1
+  ask: 核对安装连接（可先查图纸/现场法兰与垫片，不必拆阀）：是否未使用“全平面（Full Face）”法兰或“全平面”垫片，或使用了柔性接头/普通对夹垫片？
+  why: 先查无需拆阀的安装原因 troubleshooting-r2（未用 Full Face 法兰或 Full Face 垫片→内漏）；即使 580 名为 Wafer Style，手册仍要求全平面法兰+全平面垫片，且不得用柔性接头。
+  options:
+  - key: "yes"
+    text: 是，未用全平面法兰/全平面垫片，或用了柔性接头/普通对夹垫片
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，已使用全平面法兰和全平面垫片，且无柔性接头
+    then: q2
+  - key: "unknown"
+    text: 不确定，现场无法确认法兰/垫片型式
+    then: q2
+- id: q2
+  ask: 隔离、泄压、排空并挂牌上锁后，拆检阀塞(3)与阀座(2)：两者之间是否夹有焊渣、泥砂、纤维或矿物质沉积等异物？
+  why: 排除安装问题后检查 troubleshooting-r3（异物或矿物质沉积物卡在阀塞与阀座之间→清除）；异物/沉积物会造成阀塞不能贴合阀座而内漏。
+  options:
+  - key: "yes"
+    text: 是，阀塞与阀座之间夹有异物或矿物质沉积物
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，阀塞与阀座之间未见异物或沉积物
+    then: q3
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断
+    then: q3
+- id: q3
+  ask: 检查阀座(2)（及弹性阀座(8)）密封面：是否发现磨损、划伤、冲蚀或损坏？
+  why: 最后检查 troubleshooting-r4（阀座磨损或损坏→修理或更换阀座环）；手册未给具体件号，seat ring 对应关系需按零件图/零件号确认。
+  options:
+  - key: "yes"
+    text: 是，阀座密封面磨损、划伤、冲蚀或损坏
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，阀座密封面外观完好
+    other: 手册内漏条目 troubleshooting-r2～r4 仅列“未用全平面法兰/垫片、异物或矿物质沉积、阀座磨损/损坏”三条原因。若均已排除仍内漏，请复核泄漏点是否确为阀瓣一侧到另一侧内漏（手册不覆盖执行器、电气、液压、阀体裂纹/腐蚀穿孔等），并联系 Cla-Val 技术服务；严禁带压拆阀。
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断阀座状态
+    other: 尚未确认阀座是否磨损或损坏。请隔离、泄压、排空并挂牌上锁后由受训人员按手册第 6 页检查，或联系 Cla-Val 技术服务；严禁带压拆阀。
+causes:
+- id: c1
+  cause: 未使用“全平面”法兰或“全平面”垫片
+  prior: high
+  confirm: 检查安装法兰/垫片，发现未用 Full Face 法兰或 Full Face 垫片（或用柔性接头/普通对夹垫片），且阀门从阀瓣一侧到另一侧过量泄漏；改用全平面法兰和全平面垫片后内漏消失
+  fix: 使用全平面法兰和全平面垫片重新安装（Install valve using a “Full Face” flange and gasket.）；安装前清除管内焊渣、油、脂、污物；不得使用柔性接头；阀门与管道法兰同心、管-阀接头不得偏折；法兰螺栓交叉、至少分四阶段拧紧；确认入口侧（阀座侧）全平面垫片完全盖住阀座与阀体法兰面间隙
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r2（第 9 页 Troubleshooting 第 2 条原因行）
+    quote: “Full Face” Flange or “Full Face” gasket NOT used.
+- id: c2
+  cause: 异物或矿物质沉积物可能卡在阀塞与阀座之间
+  prior: medium
+  confirm: 隔离、泄压、排空并拆检，发现异物或矿物质沉积物卡在阀塞与阀座之间；清除异物/沉积物后阀门止回/密封恢复
+  fix: 清除异物或沉积物（Remove foreign matter or deposits.）；检查阀座密封面有无被异物划伤；按手册第 6 页拆装步骤复装，确认流向箭头朝流向、全平面法兰和全平面垫片到位
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r3（第 9 页 Troubleshooting 第 3 条原因行）
+    quote: Foreign matter or mineral deposits may be caught between plug and seat.
+  - type: case
+    case_id: toronto-cherry-street-check-valve-fouling-2026
+    title: Evaluating two years of operating Toronto’s Cherry Street Stormwater Treatment Facility
+    author: Chelsey Yang、Benjamin Cooper、Bernardo Majano（R.V. Anderson Associates Limited）
+    year: 2026
+    venue: Environmental Science & Engineering Magazine（ESEMag），2026-12-23
+    note: "跨品牌、未知型号、未知结构、雨水处理厂低置信弱旁证：多伦多 Cherry Street 雨水处理厂 SAT 时泵出口止回阀在长期停用期间污堵（fouled），停泵后水从重力格栅倒流；清洗并限制无人自动运行，后续泵轮换测试确认止回阀 holding。只旁证“止回阀污堵/异物沉积→关不严/止回失效→清除后恢复密封”的机理方向，支持 troubleshooting-r3 的清除异物/沉积物方向；不证明污物是矿物质或位于 plug 与 seat 之间，不适用于 Cla-Val 580/581 型号级覆盖，不套数值、不把 fouled 写成矿物质沉积。"
+    quote: The check valves had fouled during the extended inactive period.
+- id: c3
+  cause: 阀座磨损或损坏
+  prior: medium
+  confirm: 隔离、泄压、排空并拆检，发现阀座密封面磨损、划伤、冲蚀或损坏，且阀门内漏；修理或更换阀座/阀座环后密封恢复
+  fix: 修理或更换阀座环/阀座（Repair or replace seat ring.）；按手册第 6 页拆装步骤复装，确认流向箭头朝流向、全平面法兰和全平面垫片到位。手册零件表列 Seat(2) 与 Resilient Seat(8)，troubleshooting 未写具体件号，更换前须按零件图/零件号与 Cla-Val 确认，不得擅自指定 2 号或 8 号件
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r4（第 9 页 Troubleshooting 第 4 条原因行）
+    quote: Seat is worn or damaged.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀体、法兰或阀座固定螺钉。手册要求全平面法兰和全平面垫片、不得用柔性接头、不得偏折管-阀接头；第 6 页警告阀门可能因泵启停流量变化而无预警开闭，检修前必须泄压并锁定泵；拆装弹簧/阀座固定球有储能释放和零件弹出风险，按手册步骤缓慢压放并佩戴护目镜。手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。

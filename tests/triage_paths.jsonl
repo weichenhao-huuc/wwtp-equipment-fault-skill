@@ -3175,3 +3175,26 @@
 {"id": "t3175", "fault": "valve-vag-beta200-stem-bearing-scraper-ring", "answers": {"q1": "scraper"}, "expect": "conclude:c1"}
 {"id": "t3176", "fault": "valve-vag-beta200-stem-bearing-scraper-ring", "answers": {"q1": "o_ring"}, "expect": "see:valve-vag-beta200-stem-bearing-leak"}
 {"id": "t3177", "fault": "valve-vag-beta200-stem-bearing-scraper-ring", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3178", "fault": "valve-claval-580-581-will-not-close", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3179", "fault": "valve-claval-580-581-will-not-close", "answers": {"q1": "no"}, "expect": "other"}
+{"id": "t3180", "fault": "valve-claval-580-581-will-not-close", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3181", "fault": "valve-claval-580-581-internal-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3182", "fault": "valve-claval-580-581-internal-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3183", "fault": "valve-claval-580-581-internal-leak", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3184", "fault": "valve-claval-580-581-internal-leak", "answers": {"q1": "no", "q2": "no", "q3": "no"}, "expect": "other"}
+{"id": "t3185", "fault": "valve-claval-580-581-internal-leak", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown"}, "expect": "other"}
+{"id": "t3186", "fault": "valve-claval-580-581-chatter", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3187", "fault": "valve-claval-580-581-chatter", "answers": {"q1": "no"}, "expect": "other"}
+{"id": "t3188", "fault": "valve-claval-580-581-chatter", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3189", "fault": "valve-claval-580-581-slam", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3190", "fault": "valve-claval-580-581-slam", "answers": {"q1": "no"}, "expect": "other"}
+{"id": "t3191", "fault": "valve-claval-580-581-slam", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3192", "fault": "valve-claval-580-581-will-not-open", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3193", "fault": "valve-claval-580-581-will-not-open", "answers": {"q1": "no"}, "expect": "other"}
+{"id": "t3194", "fault": "valve-claval-580-581-will-not-open", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3195", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3196", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3197", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3198", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3199", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3200", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}

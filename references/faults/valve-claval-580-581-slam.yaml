@@ -1,0 +1,45 @@
+id: valve-claval-580-581-slam
+equipment: Cla-Val 580/581 静音止回阀
+applies_to:
+  brand: Cla-Val
+  series: 580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve
+  models:
+  - "Cla-Val 580 Series / 581 Series 静音止回阀（580 对夹式、581 球式壳体；手册 Table A 列配合法兰 3 in–42 in 最大内径，具体系列、口径、连接、压力等级按铭牌与订单，不据此宣称 3–42 in 全供货；不并入 Cla-Val 584/585、上海沪工 HD741H、AVK、VAG 及其他厂家阀门）"
+title: Cla-Val 580/581 静音止回阀停泵/关阀时猛烈关闭（弹簧过软）
+phenomenon:
+- Cla-Val 580 止回阀猛烈关闭
+- Cla-Val 581 止回阀猛烈关闭
+- Cla-Val 580 静音止回阀水锤撞阀
+- Cla-Val 581 静音止回阀关阀撞击声
+- Cla-Val 580/581 止回阀关阀水锤
+- Cla-Val 580 止回阀弹簧过软
+triage:
+- id: q1
+  ask: 确认阀门在停泵/关阀时猛烈关闭（slams/水锤撞阀声），而非连续颤振；按 Cla-Val 580/581 配置或订单核对，是否装用了过轻弹簧（或曾被换用更轻弹簧）？
+  why: 手册 “Valve slams.” 只列“弹簧过软”一条原因（troubleshooting-r6），处置为安装较重弹簧；先与“颤振/弹簧过硬”（troubleshooting-r5）区分，按原文方向判断，不按直觉互换。
+  options:
+  - key: "yes"
+    text: 是，停泵/关阀瞬间猛烈关闭/撞击，且弹簧规格偏轻或曾被换用更轻弹簧
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，不是猛烈关闭，或弹簧配置未见偏轻
+    other: 手册 troubleshooting-r6 仅列“弹簧过软→猛烈关闭→安装较重弹簧”一条原因。若症状是连续颤振（chatters），请转本系列“颤振”条目；若弹簧配置正常仍猛烈关闭，请核对安装姿态/管线流态并联系 Cla-Val 技术服务，不得自行改变弹簧刚度或套用 HD741H 缓闭/585 重锤等做法；严禁带压拆阀。
+  - key: "unknown"
+    text: 不确定，无法区分猛烈关闭与颤振，或无法核对弹簧配置
+    other: 尚未确认症状类型和弹簧配置。请记录发生时机（停泵/关阀瞬间撞击还是连续颤振）、核对订单/弹簧配置后再判断；不得在带压或运行中拆弹簧，不得套用 Cla-Val 585 重锤/缓冲气缸或其他系列弹簧；联系 Cla-Val 技术服务。
+causes:
+- id: c1
+  cause: 弹簧过软
+  prior: medium
+  confirm: 停泵/关阀瞬间阀门猛烈关闭/水锤撞阀；按 Cla-Val 580/581 配置/订单核对弹簧规格偏轻或曾被换用更轻弹簧；换装较重弹簧后猛烈关闭消失
+  fix: 按 Cla-Val 580/581 该系列配置安装较重弹簧（Install heavier spring.）；按手册第 6 页泄压、锁定泵、入口面朝上拆装阀塞(3)/弹簧(4)/衬套(5)，拆装后确认流向箭头朝流向；不得自行改变弹簧刚度，不得把 HD741H 快关/缓闭或 Cla-Val 585 重锤/缓冲气缸做法套入本系列
+  sources:
+  - type: manual
+    doc: valve-claval-580-581
+    section: troubleshooting-r6（第 9 页 Troubleshooting 第 6 条原因行）
+    quote: Spring is too light.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀体、法兰、阀座固定螺钉或弹簧。手册第 6 页警告阀门可能因泵启停流量变化而无预警开闭，检修前必须泄压并锁定泵；弹簧与阀座固定球拆装有储能释放/零件弹出风险，按手册步骤缓慢压放并佩戴护目镜。手册未给弹簧刚度/零件号，须按 Cla-Val 该系列配置选择，不得自行改刚度或套用其他系列；手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质去污与防喷溅条款，按项目安全门补充。
