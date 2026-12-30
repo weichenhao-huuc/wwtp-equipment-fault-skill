@@ -510,6 +510,19 @@ for _tid, _nm in {
     TYPE_CARDS[_tid]["name"] = _nm
 
 
+TYPE_CARDS["dewatering_rotary_drum"] = {
+    "name": "转鼓式污泥浓缩机（转鼓浓缩机，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先分清现象：转鼓筛筒不转/不启动；转鼓转动忽快忽慢或打滑；喷嘴堵塞/喷淋不足；进转鼓筛筒布水不均；托轮不转；正常运行中溢流/跑泥。其他如滤网破损、减速机漏油、控制回路问题不在这六类故障内，只提示按随机手册维护/故障章节检查。",
+        "不拆线先查供电与外观：停机断电挂牌后查断路器/熔断器是否跳开或熔断、接线是否松脱；查驱动链条是否断裂、松弛/拉长，链轮齿是否磨损/剥落；查托轮是否卡死/损坏/转动不顺；查减速机输出轴/减速机有无异响或损坏迹象（仅作外观/盘车初筛）。",
+        "停机断电挂牌并确认转鼓停稳后查机械与喷淋：转鼓内有无障碍物/堵料、筛网是否堵网过载；喷嘴外表面是否污泥干结，清理外表面/转动手轮后是否仍堵（怀疑喷嘴孔堵塞）；跌水分配头内有无杂物；托轮是否仅与转鼓轻微不接触（轻微不接触属可接受，不应据此更换托轮）。",
+        "核对进泥与加药：进泥泵或管路供泥是否波动/异常，进泥污泥性状或流量是否明显变化，聚合物是否投加过少或过多；转鼓运行时喷淋水系统必须保持开启。未确认型号不输出电压/电流、链条张力、托轮直径/间隙、滤网孔径、转速、喷淋压力/流量、聚合物投加量、轴承/减速机型号或报警整定值。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号）、控制柜/断路器/接线、驱动链条与链轮、托轮与轮径、转鼓筛网、喷嘴与喷淋管、跌水分配头、进泥泵/管路、聚合物投加与进泥记录照片或视频；拿到型号与随机手册后再按对应系列条目继续。",
+    "safety": "检查转鼓、链条、链轮、托轮、喷嘴、分配头或减速机前必须停机、切断电源、验电并挂牌上锁（LOTO），确认转鼓与运动部件完全停稳；转鼓运行时喷淋水系统应始终保持开启，检查喷淋管/喷嘴前先停机、隔离供水并泄压；出现漏电、冒烟、焦糊、电机严重过热、异常声响/振动、大量漏水、链条断裂或转鼓卡死立即停机断电撤人；接触污泥/絮凝剂/污水按现场规程佩戴防护；进入絮凝罐、槽体或转鼓内部按有限空间、防坠落与吊装规程执行；未知型号不输出供电电压/电流、链条张力、托轮直径/间隙、滤网孔径、转速、喷淋压力/流量、聚合物投加量、轴承/减速机型号或报警整定值，不套用其他品牌/型号数值。",
+}
+
 TYPE_CARDS["continuous_sand_filter"] = {
     "name": "连续砂滤器（未确认系列/型号）",
     "status": "active",
@@ -532,6 +545,8 @@ def classify_type(text: str):
         return "self_cleaning_filter"
     if any(k in text for k in ("微滤机", "转鼓微滤", "鼓式微滤", "转鼓式微滤", "微孔过滤机", "转鼓过滤机", "转鼓过滤器", "Hydrotech", "HYDROTECH", "hydrotech", "HDF12", "HDF 12", "HDF12 series", "HDF 12 series", "HDF16", "HDF16-1G", "HDF 16", "HDF 16 series", "HDF20", "HDF 20", "HDF 20 series", "HDF24", "HDF 24", "HDF 24 series", "Drumfilter", "drumfilter", "microfilter", "Microfilter")):
         return "microfilter"
+    if any(k in text for k in ("转鼓浓缩机", "转鼓污泥浓缩机", "转鼓式污泥浓缩机", "转鼓式浓缩机", "转鼓浓缩脱水机", "转鼓污泥浓缩", "rotary drum thickener", "Rotary Drum Thickener", "RDT400", "Hycor ThickTech", "ThickTech", "rotary-drum-thickener")):
+        return "dewatering_rotary_drum"
     if "隔油" not in text and "涡凹" not in text and "电絮凝" not in text and "电气浮" not in text and any(k in text for k in ("溶气气浮", "压力溶气", "加压溶气", "溶气气浮设备", "溶气气浮装置", "溶气气浮系统", "溶气气浮机", "DAF", "Dissolved Air Flotation", "dissolved air flotation", "气浮池", "气浮机", "气浮装置", "气浮设备", "气浮系统", "气浮出水", "气浮浮渣", "溶气泵")):
         return "daf_flotation"
     if any(k in text for k in ("生物除臭", "生物滤池", "生物滤床", "生物滴滤", "生物脱臭", "除臭生物滤池", "除臭生物床", "臭气生物滤池", "一体化生物除臭", "生物除臭成套", "CleanTeQ", "Caswell St", "bio-odor-control")):

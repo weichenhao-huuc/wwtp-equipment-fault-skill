@@ -1,0 +1,81 @@
+id: rotary-drum-thickener-parkson-rdt400-nozzles-obstructed
+equipment: 转鼓式污泥浓缩机（PARKSON Hycor ThickTech RDT400）
+applies_to:
+  brand: PARKSON Corporation（PARKSON）
+  series: Hycor ThickTech RDT400
+  models:
+  - RDT400
+title: PARKSON Hycor ThickTech RDT400 喷嘴堵塞（喷嘴外表面污泥干结，或清洗后喷嘴孔仍堵塞）
+phenomenon:
+- 喷嘴堵塞
+- 喷嘴外表面污泥干结
+- 喷嘴孔堵塞
+- 冲洗喷淋管
+- 软钢丝刷清理
+- PARKSON Hycor ThickTech RDT400 喷嘴堵塞
+- RDT400 喷淋喷嘴不出水或喷淋不足
+- Hycor ThickTech 转鼓浓缩机喷嘴堵塞
+- 转鼓浓缩机喷淋头堵了
+- 转鼓浓缩机喷嘴外部结泥
+triage:
+- id: q1
+  ask: 按 7.1-r9 核对：停机断电挂牌/隔离喷淋水并泄压后检查喷嘴，是否确认「喷嘴外表面污泥干结」？
+  why: 手册第 51 页 7.1 设备专用故障表 7.1-r9：NOZZLES OBSTRUCTED — Solids dried on outside surface of nozzles. / Rinse spray bars thoroughly and clean with soft wire brush.
+  options:
+  - key: a
+    text: 确认：喷嘴外表面有污泥干结
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合（外表面无干结）
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 按 7.1-r10 核对：清洗喷嘴外表面/转动喷淋管手轮后仍堵，是否确认「喷嘴孔堵塞（Nozzle orifice plugged）」？
+  why: 手册第 52 页 7.1 设备专用故障表 7.1-r10：AFTER CLEANING NOZZLES STILL OBSTRUCTED — Nozzle orifice plugged. / Turn spray bar handwheel to clean nozzles and flush header. If necessary, remove nozzles, clean nozzles, flush spray bar and supply lines. Re-assemble and test.
+  options:
+  - key: a
+    text: 确认：清洗后仍堵，喷嘴孔堵塞
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    other: 手册 7.1 设备专用表本条针对的原因均未对上；请按安全门停机断电、挂牌上锁，关闭喷淋水并泄压、待喷淋管与转鼓停稳后，核对手册 Section Seven 7.1、第 35 页喷淋头自清洗说明及随机资料，联系 PARKSON 售后；不得在转鼓运行时把手或工具伸入转鼓、喷嘴或喷淋管区域；手册仅给喷淋系统最低流量/压力 19.0 GPM @ 100 PSIG，不把该参数当现场通用报警值，不套用其他转鼓浓缩机参数。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 7.1 设备专用表本条针对的原因均未对上；请按安全门停机断电、挂牌上锁，关闭喷淋水并泄压、待喷淋管与转鼓停稳后，核对手册 Section Seven 7.1、第 35 页喷淋头自清洗说明及随机资料，联系 PARKSON 售后；不得在转鼓运行时把手或工具伸入转鼓、喷嘴或喷淋管区域；手册仅给喷淋系统最低流量/压力 19.0 GPM @ 100 PSIG，不把该参数当现场通用报警值，不套用其他转鼓浓缩机参数。
+causes:
+- id: c1
+  cause: 喷嘴外表面污泥干结
+  prior: high
+  confirm: 停机断电挂牌并隔离喷淋水、泄压后检查喷嘴外表面是否有污泥干结
+  fix: 彻底冲洗喷淋管，用软钢丝刷清理喷嘴外表面
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r9
+    quote: Solids dried on outside surface of nozzles.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r9
+    quote: Rinse spray bars thoroughly and clean with soft wire brush.
+- id: c2
+  cause: 喷嘴孔堵塞
+  prior: high
+  confirm: 清洗喷嘴外表面/转动喷淋管手轮后仍不出水或喷淋不足，检查确认喷嘴孔堵塞
+  fix: 转动喷淋管手轮清洗喷嘴并冲洗集管；必要时拆下喷嘴清理、冲洗喷淋管与供水管，复装并试验（第 35 页：转动手轮可旋转喷淋管内的钢丝刷扫除喷嘴处固体；旁通阀保持开启至少 15 秒排尽固体）
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r10
+    quote: Nozzle orifice plugged.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r10
+    quote: Turn spray bar handwheel to clean nozzles and flush header. If necessary, remove nozzles, clean nozzles, flush spray bar and supply lines. Re-assemble and test.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；本手册第 13 页警告 MACHINE MAY START AUTOMATICALLY，检修前须按 LOCK OUT PROCEDURES 用专属挂锁挂牌上锁（LOTO）；第 30 页要求转鼓运行时喷淋水系统必须始终开启（The water spray system should always be ON when the rotary drum is running）；第 33 页设拉绳急停与面板急停，触发后转鼓、絮凝搅拌和喷淋增压泵接触器均断电；第 35 页喷淋头清洗应在停机断电挂牌并隔离喷淋水、泄压、确认喷淋管与转鼓停稳后进行，旁通阀开启至少 15 秒排尽固体；拆装喷嘴、冲洗喷淋管前必须停机断电挂牌上锁并隔离/泄压喷淋水，严禁运行中把手或工具伸入转鼓、喷嘴或喷淋管；第 21 页喷淋系统最低 19.0 GPM @ 100 PSIG 仅为本项目 RDT400 参数，不作其他型号通用值。

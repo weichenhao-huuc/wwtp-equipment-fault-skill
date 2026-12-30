@@ -1,0 +1,109 @@
+id: rotary-drum-thickener-parkson-rdt400-overflow
+equipment: 转鼓式污泥浓缩机（PARKSON Hycor ThickTech RDT400）
+applies_to:
+  brand: PARKSON Corporation（PARKSON）
+  series: Hycor ThickTech RDT400
+  models:
+  - RDT400
+title: PARKSON Hycor ThickTech RDT400 正常运行中溢流（喷淋头未正常清洗转鼓、污泥性状或流量变化、聚合物投加过少或过多）
+phenomenon:
+- 正常运行中溢流
+- 运行中溢流
+- 溢流跑泥
+- 聚合物投加过多
+- 调整聚合物投加量
+- PARKSON Hycor ThickTech RDT400 正常运行中溢流
+- RDT400 转鼓浓缩机溢流
+- Hycor ThickTech 转鼓浓缩机运行中跑泥/溢流
+- 转鼓浓缩机正常运行时溢流
+- 转鼓浓缩机溢流跑泥
+triage:
+- id: q1
+  ask: 按 7.1-r15 核对：检查喷淋头，是否确认「喷淋头未正常清洗转鼓（喷淋头喷嘴可能堵塞）」？
+  why: 手册第 52 页 7.1 设备专用故障表 7.1-r15：OVERFLOWS DURING NORMAL OPERATION — Spray header not properly cleaning drum. / Check for blocked spray header nozzles.
+  options:
+  - key: a
+    text: 确认：喷淋头未正常清洗转鼓，喷嘴可能堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 按 7.1-r16 核对：核对进泥记录与现场，是否确认「污泥性状或进泥流量发生变化」？
+  why: 手册第 52 页 7.1 设备专用故障表 7.1-r16：OVERFLOWS DURING NORMAL OPERATION — Solids composition or flow changed. / Review system process and adjust operation of unit.
+  options:
+  - key: a
+    text: 确认：污泥性状或进泥流量发生变化
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 按 7.1-r17 核对：核对聚合物投加记录与絮凝情况，是否确认「聚合物投加过少或过多」？
+  why: 手册第 52 页 7.1 设备专用故障表 7.1-r17：OVERFLOWS DURING NORMAL OPERATION — Insufficient or too much polymer added. / Adjust polymer dosage.
+  options:
+  - key: a
+    text: 确认：聚合物投加过少或过多
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    other: 手册 7.1 设备专用表本条针对的原因均未对上；请按安全门停机断电、挂牌上锁并确认转鼓停稳后，核对手册 Section Seven 7.1、第 30 页聚合物投加调节说明（过少则出泥稀、回流水带固体；过多则筛网堵塞/盲堵、出泥稀且夹絮体；筛网严重盲堵可能需最多 15 分钟才清）及随机资料，联系 PARKSON 售后；不要运行中把手或工具伸入转鼓、喷淋管；手册未给进泥流量、含固率、聚合物投加量、喷淋压力等报警/停机阈值，不套用其他转鼓浓缩机参数。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 7.1 设备专用表本条针对的原因均未对上；请按安全门停机断电、挂牌上锁并确认转鼓停稳后，核对手册 Section Seven 7.1、第 30 页聚合物投加调节说明（过少则出泥稀、回流水带固体；过多则筛网堵塞/盲堵、出泥稀且夹絮体；筛网严重盲堵可能需最多 15 分钟才清）及随机资料，联系 PARKSON 售后；不要运行中把手或工具伸入转鼓、喷淋管；手册未给进泥流量、含固率、聚合物投加量、喷淋压力等报警/停机阈值，不套用其他转鼓浓缩机参数。
+causes:
+- id: c1
+  cause: 喷淋头未正常清洗转鼓（喷淋头喷嘴可能堵塞）
+  prior: high
+  confirm: 检查喷淋头是否正常清洗转鼓、喷淋头喷嘴是否堵塞（喷淋不足时按喷嘴堵塞流程检查）
+  fix: 检查并清理堵塞的喷淋头喷嘴，恢复喷淋清洗；转鼓运行时喷淋水系统必须始终开启
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r15
+    quote: Spray header not properly cleaning drum.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r15
+    quote: Check for blocked spray header nozzles.
+- id: c2
+  cause: 污泥性状或进泥流量发生变化
+  prior: medium
+  confirm: 核对进泥流量、含固率/污泥性状记录与现场变化，确认是否偏离原工况
+  fix: 复核系统工艺工况并调整设备运行（手册第 21 页：性能以稳定流量和污泥浓度为前提，瞬时变化会使性能恶化）
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r16
+    quote: Solids composition or flow changed.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r16
+    quote: Review system process and adjust operation of unit.
+- id: c3
+  cause: 聚合物投加过少或过多
+  prior: high
+  confirm: 核对聚合物投加量与絮凝/出泥状态：过少读出泥稀、絮体少、回流水带固体；过多读筛网堵塞/盲堵、出泥稀且夹絮体
+  fix: 调整聚合物投加量（过少时逐步增投；确认过量时按手册第 30 页大幅度递减，筛网严重盲堵可能需最多 15 分钟才清）
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r17
+    quote: Insufficient or too much polymer added.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r17
+    quote: Adjust polymer dosage.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；本手册第 13 页警告 MACHINE MAY START AUTOMATICALLY，检修前须按 LOCK OUT PROCEDURES 用专属挂锁挂牌上锁（LOTO）；第 30 页要求转鼓运行时喷淋水系统必须始终开启（The water spray system should always be ON when the rotary drum is running）；第 33 页设拉绳急停与面板急停，触发后转鼓、絮凝搅拌和喷淋增压泵接触器均断电；第 35–36 页要求每天检查链条、托轮加脂及喷嘴/滤网堵塞/破损；第 41 页张紧链条前须查托轮轮径；检查喷淋头/喷嘴前必须停机断电挂牌上锁并隔离喷淋水、泄压，严禁运行中把手或工具伸入转鼓、喷嘴或喷淋管；异常声响、振动或电机故障时立即停机断电并联系专业人员。

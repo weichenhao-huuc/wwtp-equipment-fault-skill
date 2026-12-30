@@ -981,3 +981,9 @@
 {"kind": "diagnose", "text": "Parkson DynaSand 连续砂滤器洗沙机堵塞不下砂，顶部被塑料袋堵住", "expect": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "id": "c981"}
 {"kind": "diagnose", "text": "Parkson DSF-50 连续砂滤器流量极大降低，未运行气举时进料导致完全阻塞，气举无法清除", "expect": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "id": "c982"}
 {"kind": "diagnose", "text": "Parkson DSF-50 连续砂滤器空气回压高", "expect": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "id": "c983"}
+{"kind": "diagnose", "text": "PARKSON RDT400 转鼓筛筒不转，驱动链条断裂，需要更换链条", "expect": "rotary-drum-thickener-parkson-rdt400-drum-not-turn", "id": "c984"}
+{"kind": "diagnose", "text": "RDT400 转鼓筛筒转动忽快忽慢，链条拉长，调整链条张紧", "expect": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "id": "c985"}
+{"kind": "diagnose", "text": "Hycor ThickTech 喷嘴外表面污泥干结，冲洗喷淋管并用软钢丝刷清理", "expect": "rotary-drum-thickener-parkson-rdt400-nozzles-obstructed", "id": "c986"}
+{"kind": "diagnose", "text": "PARKSON RDT400 进转鼓筛筒布水不均，跌水分配头内有杂物", "expect": "rotary-drum-thickener-parkson-rdt400-uneven-influent", "id": "c987"}
+{"kind": "diagnose", "text": "RDT400 托轮不转，托轮轴承卡死，更换托轮", "expect": "rotary-drum-thickener-parkson-rdt400-trunnion-not-turn", "id": "c988"}
+{"kind": "diagnose", "text": "Hycor ThickTech 正常运行中溢流，聚合物投加过多，调整聚合物投加量", "expect": "rotary-drum-thickener-parkson-rdt400-overflow", "id": "c989"}

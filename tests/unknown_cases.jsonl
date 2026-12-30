@@ -83,3 +83,6 @@
 {"text": "DynaSand 气举不泵砂，提砂管不出砂", "expect": "type:continuous-sand-filter", "id": "un83"}
 {"text": "Parkson DSF-50 压头损失高", "expect": "type:continuous-sand-filter", "id": "un84"}
 {"text": "活性砂滤池洗沙机堵塞不下砂", "expect": "type:continuous-sand-filter", "id": "un85"}
+{"text": "转鼓浓缩机转鼓不转，驱动链条断裂", "expect": "type:rotary-drum-thickener", "id": "un86"}
+{"text": "PARKSON RDT400 转鼓污泥浓缩机喷嘴堵了", "expect": "type:rotary-drum-thickener", "id": "un87"}
+{"text": "Hycor ThickTech 转鼓浓缩机运行时溢流", "expect": "type:rotary-drum-thickener", "id": "un88"}

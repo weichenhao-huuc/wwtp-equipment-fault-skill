@@ -1072,7 +1072,7 @@ categories:
 
   - id: dewatering
     name: 污泥脱水设备
-    aka: [脱水机, 压滤机, 污泥脱水机]
+    aka: [脱水机, 压滤机, 污泥脱水机, 转鼓浓缩机, 转鼓污泥浓缩机, 转鼓式污泥浓缩机]
     typical_locations: [污泥脱水机房, 污泥浓缩脱水车间]
     traits: [前端有加药絮凝, 进泥是含水率高的污泥, 出泥是泥饼, 有滤液回流]
     types:
@@ -1283,6 +1283,30 @@ categories:
               - screw-press-techase-tech-cake-moisture-high
               - screw-press-techase-tech-excess-sludge-extrusion
               - screw-press-techase-tech-no-floc
+      - id: rotary-drum-thickener
+        name: 转鼓式污泥浓缩机（转鼓浓缩机）
+        status: active
+        aka: [转鼓浓缩机, 转鼓污泥浓缩机, 转鼓式污泥浓缩机, 转鼓式浓缩机, 转鼓浓缩脱水机, 转鼓污泥浓缩设备, Hycor ThickTech, ThickTech, RDT400]
+        typical_locations: [污泥浓缩脱水车间, 污泥脱水机房]
+        traits: [絮凝罐加絮凝剂后污泥进入旋转的多级转鼓筛筒，靠筛网过滤浓缩，配链轮链条驱动、托轮支撑和连续喷淋清洗，滤液回流]
+        excludes: [带式压滤机/带式浓缩脱水机, 卧螺离心机, 叠螺脱水机, 板框压滤机, 转鼓微滤机/微滤机, 转鼓格栅, 重力浓缩池刮泥机, 独立加药装置]
+        note: 当前仅收录 PARKSON Corporation《HYCOR THICKTECH UNIT MODEL RDT400 INSTALLATION, OPERATION AND MAINTENANCE MANUAL》一条 active 系列（rotary-drum-thickener-parkson-rdt400）；主源为 ManualsLib 托管的 198 页原厂项目 O&M 手册 PDF 副本（third_party_copy，非 Parkson 官网直链），日期 July 29, 2011 / Revision 2，项目号 510325（Clinton, IA 新建污水厂，设备位号 29TS-RDT01 & 29TS-RDT02，序列号 51032502 & 51032503，2 台 MODEL RDT400）。只收本手册覆盖的 2011-07-29 Rev 2 RDT400 配置，不扩展到其他 RDT 型号、2011-07-29 之后设计变更的 RDT400、带式压滤/带式浓缩脱水机（belt-filter）、卧螺离心机（decanter）、叠螺脱水机（screw-press）、板框压滤机（plate-filter）、微滤机（microfilter）、转鼓格栅（drum-screen）、重力浓缩池刮泥机（scraper）或独立 PAM 制备/加药装置；仅手册明确列为本机组成的絮凝罐、搅拌叶轮、跌水分配头、转鼓与滤网、链轮链条驱动、托轮/稳定轮、喷淋清洗管路及增压泵、滤液收集槽纳入本机范围。Section Seven 第 51–52 页 7.1 设备专用表为 7 个 PROBLEM 标题 / 17 条原因行（cause_key 7.1-r1–7.1-r17）；第 53–56 页 7.2 MOTOR 通用电机表（11 组 / 42 条）不单独建条目、不作为 B/C cause_key 挂载依据，仅在手册摘录保留备查。主审裁定 7.1-r14「Slight non-contact with drum. / Acceptable occurrence.」为正常可接受边界，不建原因、不挂载；第 51 页 NOZZLES OBSTRUCTED（r9）与第 52 页 AFTER CLEANING NOZZLES STILL OBSTRUCTED（r10）合并为 1 条“喷嘴堵塞”条目、两条原因不合并。最终 6 条条目 / 16 条原因（drum-not-turn r1–r3、drum-erratic r4–r8、nozzles-obstructed r9–r10、uneven-influent r11–r12、trunnion-not-turn r13、overflow r15–r17）；C 岗两轮检索同品牌同型号 Parkson RDT400 公开四要素案例 0 篇、可挂载跨品牌同机理弱旁证 0 篇，16 条原因全部零案例。
+        lines:
+          - id: rotary-drum-thickener-parkson-rdt400
+            brand: PARKSON Corporation（PARKSON）
+            series: Hycor ThickTech RDT400
+            models: ["RDT400"]
+            status: active
+            manual: rotary-drum-thickener-parkson-rdt400
+            aliases: [PARKSON RDT400, PARKSON 转鼓浓缩机, PARKSON 转鼓污泥浓缩机, PARKSON Hycor ThickTech, PARKSON Hycor ThickTech RDT400, Hycor ThickTech, Hycor ThickTech RDT400, ThickTech RDT400, PARKSON ThickTech RDT400, RDT400, RDT400 转鼓浓缩机, Hycor RDT400, 帕克森 RDT400, 帕克森转鼓浓缩机]
+            note: 主源为 ManualsLib 托管的 PARKSON Hycor ThickTech RDT400 原厂项目 O&M 手册副本（198 页，封面/第 2 页 PARKSON CORPORATION，562 BUNKER COURT, VERNON HILLS, IL 60061-1831 U.S.A.，July 29, 2011、Revision 2，项目号 510325，Clinton, IA，2 台 MODEL RDT400）；third_party_copy，非官网直链，官网只有产品页/样本。项目性能：400 GPM、进泥 0.5% TSS、1000 lbs/hr(dry wt.)、浓缩后最低 5% TSS、捕集率 95%、聚合物 9 lbs.、喷淋最低 19.0 GPM @ 100 PSIG、主驱动 3.0 HP @ 4.3 FLA、絮凝搅拌 0.5 HP @ 0.9 FLA、增压泵 5.0 HP @ 6.0 FLA（460 VAC/3 Ph/60 HZ）；轮径不得小于 7.50"（RDT200/300/400）、稳定轮衬套内径不得超过 0.56"、链条最多拆 1 节后必须更换；第 30 页要求转鼓运行时喷淋水系统必须始终开启。7.1 设备专用表 17 条中剔除 r14 可接受边界，按 6 条条目 / 16 条原因收录（r1–r13、r15–r17）；7.2 通用 MOTOR 表 42 条不建条目、不挂载；r9/r10 合并为 1 条“喷嘴堵塞”条目但两原因保留。手册未给转鼓直径/转速/滤网孔径/轴承与减速机型号/PLC 报警代码/振动温度阈值，不补造、不套官网样本或其他 RDT 型号参数。C 岗两轮（含中文故障词、英文、法西德多语种及水务/协会/期刊/市政年报/议会/厂商渠道）同品牌同型号 0 篇、可挂载跨品牌同机理弱旁证 0 篇；16 条原因全部零案例，近失（Guelph 2024 转鼓裂纹整机大修、RVSA 2020 转鼓/驱动更换、Nelson Smith & Loveless EM 139SM1A 性能未达设计值等）仅记 C3 边界。
+            entries:
+              - rotary-drum-thickener-parkson-rdt400-drum-not-turn
+              - rotary-drum-thickener-parkson-rdt400-drum-erratic
+              - rotary-drum-thickener-parkson-rdt400-nozzles-obstructed
+              - rotary-drum-thickener-parkson-rdt400-uneven-influent
+              - rotary-drum-thickener-parkson-rdt400-trunnion-not-turn
+              - rotary-drum-thickener-parkson-rdt400-overflow
 
   - id: filtration-membrane
     name: 过滤膜与深度处理设备

@@ -3740,3 +3740,26 @@
 {"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c3", "id": "t3740"}
 {"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "no"}, "expect": "other", "id": "t3741"}
 {"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3742"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-not-turn", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3743"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-not-turn", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3744"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-not-turn", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3745"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-not-turn", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other", "id": "t3746"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-not-turn", "answers": {"q1": "c", "q2": "c", "q3": "c"}, "expect": "other", "id": "t3747"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3748"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3749"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3750"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3751"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3752"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-drum-erratic", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other", "id": "t3753"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-nozzles-obstructed", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3754"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-nozzles-obstructed", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3755"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-nozzles-obstructed", "answers": {"q1": "b", "q2": "b"}, "expect": "other", "id": "t3756"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-uneven-influent", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3757"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-uneven-influent", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3758"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-uneven-influent", "answers": {"q1": "b", "q2": "b"}, "expect": "other", "id": "t3759"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-trunnion-not-turn", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3760"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-trunnion-not-turn", "answers": {"q1": "b"}, "expect": "other", "id": "t3761"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3762"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3763"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3764"}
+{"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other", "id": "t3765"}

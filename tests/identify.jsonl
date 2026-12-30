@@ -476,3 +476,6 @@
 {"text": "DynaSand 气举不泵砂，空气控制面板流量为零", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i482"}
 {"text": "Parkson DSF-50 压头损失读数高，气举输砂少", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i483"}
 {"text": "Parkson DynaSand 洗沙机堵塞，气举顶部堆砂不下砂", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i484"}
+{"text": "PARKSON RDT400 转鼓浓缩机转鼓不转", "expect": "line:rotary-drum-thickener-parkson-rdt400", "id": "i485"}
+{"text": "Hycor ThickTech 转鼓污泥浓缩机喷嘴堵塞", "expect": "line:rotary-drum-thickener-parkson-rdt400", "id": "i486"}
+{"text": "转鼓浓缩机托轮不转", "expect": "type:rotary-drum-thickener", "id": "i487"}

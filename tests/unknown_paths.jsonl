@@ -346,3 +346,28 @@
 {"id": "up346", "type": "continuous-sand-filter", "answers": ["backpressure", "high", "clogged"], "expect_outcome": "o_air_screen_clog", "expect_level": "confirmed"}
 {"id": "up347", "type": "continuous-sand-filter", "answers": ["backpressure", "high", "clean"], "expect_outcome": "o_bp_other", "expect_level": "teardown"}
 {"id": "up348", "type": "continuous-sand-filter", "answers": ["other"], "expect_outcome": "o_other_symptom", "expect_level": "teardown"}
+{"id": "up349", "type": "rotary-drum-thickener", "answers": ["not_turn", "power"], "expect_outcome": "o_power", "expect_level": "confirmed"}
+{"id": "up350", "type": "rotary-drum-thickener", "answers": ["not_turn", "chain"], "expect_outcome": "o_chain", "expect_level": "confirmed"}
+{"id": "up351", "type": "rotary-drum-thickener", "answers": ["not_turn", "obstruction"], "expect_outcome": "o_obstructed", "expect_level": "confirmed"}
+{"id": "up352", "type": "rotary-drum-thickener", "answers": ["not_turn", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up353", "type": "rotary-drum-thickener", "answers": ["erratic", "chain_stretched"], "expect_outcome": "o_chain_stretched", "expect_level": "confirmed"}
+{"id": "up354", "type": "rotary-drum-thickener", "answers": ["erratic", "sprocket"], "expect_outcome": "o_sprocket", "expect_level": "confirmed"}
+{"id": "up355", "type": "rotary-drum-thickener", "answers": ["erratic", "trunnion_bad"], "expect_outcome": "o_trunnion_erratic", "expect_level": "suspected"}
+{"id": "up356", "type": "rotary-drum-thickener", "answers": ["erratic", "overload"], "expect_outcome": "o_screen_overload", "expect_level": "confirmed"}
+{"id": "up357", "type": "rotary-drum-thickener", "answers": ["erratic", "gear"], "expect_outcome": "o_gear", "expect_level": "suspected"}
+{"id": "up358", "type": "rotary-drum-thickener", "answers": ["erratic", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up359", "type": "rotary-drum-thickener", "answers": ["nozzle", "outside"], "expect_outcome": "o_nozzle_outside", "expect_level": "confirmed"}
+{"id": "up360", "type": "rotary-drum-thickener", "answers": ["nozzle", "orifice"], "expect_outcome": "o_nozzle_orifice", "expect_level": "confirmed"}
+{"id": "up361", "type": "rotary-drum-thickener", "answers": ["nozzle", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up362", "type": "rotary-drum-thickener", "answers": ["uneven", "debris"], "expect_outcome": "o_header_debris", "expect_level": "confirmed"}
+{"id": "up363", "type": "rotary-drum-thickener", "answers": ["uneven", "feed"], "expect_outcome": "o_feed", "expect_level": "suspected"}
+{"id": "up364", "type": "rotary-drum-thickener", "answers": ["uneven", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up365", "type": "rotary-drum-thickener", "answers": ["trunnion", "frozen"], "expect_outcome": "o_trunnion_frozen", "expect_level": "confirmed"}
+{"id": "up366", "type": "rotary-drum-thickener", "answers": ["trunnion", "slight"], "expect_outcome": "o_trunnion_acceptable", "expect_level": "confirmed"}
+{"id": "up367", "type": "rotary-drum-thickener", "answers": ["trunnion", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up368", "type": "rotary-drum-thickener", "answers": ["overflow", "spray"], "expect_outcome": "o_overflow_spray", "expect_level": "suspected"}
+{"id": "up369", "type": "rotary-drum-thickener", "answers": ["overflow", "feed"], "expect_outcome": "o_overflow_feed", "expect_level": "confirmed"}
+{"id": "up370", "type": "rotary-drum-thickener", "answers": ["overflow", "polymer"], "expect_outcome": "o_overflow_polymer", "expect_level": "confirmed"}
+{"id": "up371", "type": "rotary-drum-thickener", "answers": ["overflow", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up372", "type": "rotary-drum-thickener", "answers": ["other"], "expect_outcome": "o_other", "expect_level": "teardown"}
+{"id": "up373", "type": "rotary-drum-thickener", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

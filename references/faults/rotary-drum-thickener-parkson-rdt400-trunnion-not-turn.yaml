@@ -1,0 +1,52 @@
+id: rotary-drum-thickener-parkson-rdt400-trunnion-not-turn
+equipment: 转鼓式污泥浓缩机（PARKSON Hycor ThickTech RDT400）
+applies_to:
+  brand: PARKSON Corporation（PARKSON）
+  series: Hycor ThickTech RDT400
+  models:
+  - RDT400
+title: PARKSON Hycor ThickTech RDT400 托轮不转（托轮轴承卡死，需更换托轮；与转鼓轻微不接触属可接受情况，不作故障）
+phenomenon:
+- 托轮不转
+- 托轮卡死
+- 托轮轴承卡死
+- 更换托轮
+- 托轮不转动
+- PARKSON Hycor ThickTech RDT400 托轮不转
+- RDT400 托轮卡死
+- Hycor ThickTech 转鼓浓缩机托轮不转
+- 转鼓浓缩机支撑托轮不转动
+triage:
+- id: q1
+  ask: 按 7.1-r13 核对：停机断电挂牌并确认转鼓停稳后检查托轮，是否确认「托轮轴承卡死（Frozen bearing）」导致托轮不转？
+  why: 手册第 52 页 7.1 设备专用故障表 7.1-r13：TRUNNION NOT TURNING — Frozen bearing. / Replace wheel.
+  options:
+  - key: a
+    text: 确认：托轮轴承卡死，托轮不转
+    conclude:
+    - c1
+  - key: b
+    text: 不符合：不是轴承卡死；若只是托轮与转鼓轻微不接触，按手册 7.1-r14 属可接受情况，不应据此更换托轮
+    other: 手册 7.1 设备专用表本条只收录 7.1-r13「托轮轴承卡死—更换托轮」；7.1-r14「Slight non-contact with drum. / Acceptable occurrence.」是正常可接受情况，不作为故障原因，也不应据此导出更换托轮。请按安全门停机断电、挂牌上锁并确认转鼓与托轮停稳后，核对手册 Section Seven 7.1、Section Five 托轮润滑与轮径磨损限值、Section Six Trunnion Wheel Replacement 及随机资料；不要带电拆检或运行中把手伸入转鼓与托轮之间；手册未给轴承型号/润滑脂牌号/间隙数值，不套用其他转鼓浓缩机参数。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 7.1 设备专用表本条只收录 7.1-r13「托轮轴承卡死—更换托轮」；7.1-r14「Slight non-contact with drum. / Acceptable occurrence.」是正常可接受情况，不作为故障原因，也不应据此导出更换托轮。请按安全门停机断电、挂牌上锁并确认转鼓与托轮停稳后，核对手册 Section Seven 7.1、Section Five 托轮润滑与轮径磨损限值、Section Six Trunnion Wheel Replacement 及随机资料；不要带电拆检或运行中把手伸入转鼓与托轮之间；手册未给轴承型号/润滑脂牌号/间隙数值，不套用其他转鼓浓缩机参数。
+causes:
+- id: c1
+  cause: 托轮轴承卡死（Frozen bearing）
+  prior: high
+  confirm: 停机断电挂牌并确认转鼓停稳后检查托轮是否因轴承卡死而不转；注意与“托轮和转鼓轻微不接触（可接受）”区分
+  fix: 更换托轮（手册 7.1-r13：Replace wheel；第 36 页要求检查托轮轮径不小于 7.50"（RDT200/300/400）及稳定轮衬套内径不超过 0.56"，超限会导致转鼓严重损坏）
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r13
+    quote: Frozen bearing.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r13
+    quote: Replace wheel.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；本手册第 13 页警告 MACHINE MAY START AUTOMATICALLY，检修前须按 LOCK OUT PROCEDURES 用专属挂锁挂牌上锁（LOTO）；第 30 页要求转鼓运行时喷淋水系统必须始终开启；第 33 页设拉绳急停与面板急停，触发后转鼓、絮凝搅拌和喷淋增压泵接触器均断电；第 36 页要求托轮加脂 2–3 泵、磨蚀性污泥每班加脂，轮径不得小于 7.50"（RDT200/300/400）、稳定轮衬套内径不得超过 0.56"；第 41 页张紧链条前须查托轮轮径；拆检或更换托轮前必须停机断电挂牌上锁并确认转鼓停稳，严禁运行中把手或工具伸入转鼓与托轮之间；异常声响、振动或电机故障时立即停机断电并联系专业人员。

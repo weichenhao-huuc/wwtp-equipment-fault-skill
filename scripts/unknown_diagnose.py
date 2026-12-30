@@ -91,6 +91,7 @@ CARD_TO_TYPE = {
     "dewatering_plate": "plate-filter",
     "dewatering_decanter": "decanter",
     "dewatering_screw": "screw-press",
+    "dewatering_rotary_drum": "rotary-drum-thickener",
     "mixer_sub": "submersible-mixer",
     "mixer": "mixer",
     "conveyor_screw": "screw-conveyor",
@@ -104,6 +105,7 @@ GENERIC_CHOICES = {
     "dewatering": ("污泥脱水设备（需要细分类型）", [
         ("belt-filter", "带式压滤机"), ("plate-filter", "板框压滤机"),
         ("decanter", "离心脱水机（卧螺）"), ("screw-press", "叠螺脱水机"),
+        ("rotary-drum-thickener", "转鼓式污泥浓缩机（转鼓浓缩机）"),
     ]),
     "conveyor": ("输送设备（需要细分类型）", [
         ("screw-conveyor", "螺旋输送机"), ("belt-conveyor", "皮带输送机"),

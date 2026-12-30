@@ -1,0 +1,108 @@
+id: rotary-drum-thickener-parkson-rdt400-drum-not-turn
+equipment: 转鼓式污泥浓缩机（PARKSON Hycor ThickTech RDT400）
+applies_to:
+  brand: PARKSON Corporation（PARKSON）
+  series: Hycor ThickTech RDT400
+  models:
+  - RDT400
+title: PARKSON Hycor ThickTech RDT400 转鼓筛筒不转（电机无电、驱动链条断裂或转鼓卡阻）
+phenomenon:
+- 转鼓筛筒不转
+- 转鼓不转
+- 驱动链条断裂
+- 转鼓无法转动
+- PARKSON Hycor ThickTech RDT400 转鼓筛筒不转
+- RDT400 转鼓不转
+- Hycor ThickTech 转鼓浓缩机转鼓不转
+- 转鼓浓缩机筛筒不转动
+- 转鼓浓缩机转鼓无法转动
+triage:
+- id: q1
+  ask: 按 7.1-r1 核对：停机断电挂牌后，是否确认「电机无电」（断路器/熔断器跳开或熔断、接线松脱）？
+  why: 手册第 51 页 7.1 设备专用故障表 7.1-r1：DRUM SCREEN CYLINDER DOES NOT TURN — No power to motor. / Check circuit breakers and fuses. Check connections.
+  options:
+  - key: a
+    text: 确认：电机无电（断路器/熔断器跳开或熔断，或接线松脱/断开）
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合（供电、断路器、熔断器和接线未见异常）
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 按 7.1-r2 核对：停机断电挂牌后检查驱动链条，是否确认「驱动链条断裂」？
+  why: 手册第 51 页 7.1 设备专用故障表 7.1-r2：DRUM SCREEN CYLINDER DOES NOT TURN — Broken drive chain. / Replace chain.
+  options:
+  - key: a
+    text: 确认：驱动链条断裂
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合（链条完整）
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 按 7.1-r3 核对：断电挂牌并确认转鼓停稳后检查，是否确认转鼓内有障碍物卡阻（Obstructed drum）？
+  why: 手册第 51 页 7.1 设备专用故障表 7.1-r3：DRUM SCREEN CYLINDER DOES NOT TURN — Obstructed drum. / Remove obstruction.
+  options:
+  - key: a
+    text: 确认：转鼓卡阻，内有障碍物或堵料
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    other: 手册 7.1 设备专用表本条针对的原因均未对上；请按安全门停机断电、挂牌上锁并确认转鼓、链条、链轮停稳后，复核供电、驱动链条与转鼓卡阻，核对手册 Section Seven 7.1 及随机资料，联系 PARKSON 售后；不要带电拆检，不要把手或工具伸入转鼓、链条、链轮等运动部位；手册未给电压/电流/转速等数值阈值，不套用其他转鼓浓缩机参数。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 7.1 设备专用表本条针对的原因均未对上；请按安全门停机断电、挂牌上锁并确认转鼓、链条、链轮停稳后，复核供电、驱动链条与转鼓卡阻，核对手册 Section Seven 7.1 及随机资料，联系 PARKSON 售后；不要带电拆检，不要把手或工具伸入转鼓、链条、链轮等运动部位；手册未给电压/电流/转速等数值阈值，不套用其他转鼓浓缩机参数。
+causes:
+- id: c1
+  cause: 电机无电（断路器/熔断器跳开或熔断、接线松脱）
+  prior: high
+  confirm: 停机断电挂牌后检查主驱动电机供电回路：断路器、熔断器是否跳开或熔断，接线/连接是否松脱
+  fix: 按手册检查断路器、熔断器和接线；查明跳闸/熔断原因并排除后，由合格电工恢复供电
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r1
+    quote: No power to motor.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r1
+    quote: Check circuit breakers and fuses. Check connections.
+- id: c2
+  cause: 驱动链条断裂
+  prior: high
+  confirm: 停机断电挂牌并确认转鼓停稳后检查驱动链条是否断裂
+  fix: 更换链条
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r2
+    quote: Broken drive chain.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r2
+    quote: Replace chain.
+- id: c3
+  cause: 转鼓卡阻（内有障碍物或堵料）
+  prior: medium
+  confirm: 停机断电挂牌并确认转鼓停稳后检查转鼓内是否有障碍物卡阻
+  fix: 清除障碍物
+  sources:
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r3
+    quote: Obstructed drum.
+  - type: manual
+    doc: rotary-drum-thickener-parkson-rdt400
+    section: 7.1-r3
+    quote: Remove obstruction.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 设备检修必须在切断电源并停机状态下进行；本手册第 13 页警告 MACHINE MAY START AUTOMATICALLY，检修前须按 LOCK OUT PROCEDURES 用专属挂锁挂牌上锁（LOTO）；第 30 页要求转鼓运行时喷淋水系统必须始终开启（The water spray system should always be ON when the rotary drum is running）；第 33 页设拉绳急停与面板急停，触发后转鼓、絮凝搅拌和喷淋增压泵接触器均断电，未排除急停原因并复位前不得重启；第 41 页要求维修前 LOTO，张紧链条前先查托轮直径是否在磨损限内，链条最多允许拆 1 节后必须更换；检查链条、链轮、转鼓或清除卡阻前必须停机断电挂牌上锁并确认运动部件停稳，严禁运行中把手或工具伸入转鼓、链条、链轮等运动部位；异常声响、振动或电机严重故障时立即停机断电并联系专业人员。
