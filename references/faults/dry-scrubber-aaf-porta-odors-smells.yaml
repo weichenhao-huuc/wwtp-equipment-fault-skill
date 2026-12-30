@@ -1,0 +1,93 @@
+# 干式化学除臭装置：出口异味/臭味（Odors and Smells）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.1 节（PDF p11），6.1-r1–6.1-r3
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-odors-smells
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：出口异味/臭味（Odors and Smells）"
+phenomenon:
+- AAF PORTA-Scrubber 出口有异味
+- AAF 干式化学除臭装置 臭味明显
+- SAAF PORTA-Scrubber 除臭效果差
+- 干式化学洗涤塔 排气有臭味
+- 干式除臭装置 出口臭气浓度高
+- 化学介质除臭装置 异味反弹
+- AAF SAAF PORTA-Scrubber 干式化学除臭装置出口有异味臭味
+- AAF PORTA-Scrubber 出口有异味臭味
+triage:
+- id: q1
+  ask: 先不拆机，核对化学介质运行/换料记录、滤材是否缺失或破损、介质是否按设计选型：最符合哪项？
+  why: 6.1 Odors and Smells 列 3 条原因：Chemical media is spent、Missing or damaged filters、Incorrect media installed；先查换料记录与滤材/介质状态。
+  options:
+  - key: "a"
+    text: 化学介质已到寿命、长期未换或出口异味在介质耗尽后出现
+    conclude:
+    - c1
+  - key: "b"
+    text: 滤材缺失、破损、未装好或明显旁通
+    conclude:
+    - c2
+  - key: "c"
+    text: 装入了与设计不符的介质（错型号/错介质）
+    conclude:
+    - c3
+  - key: "d"
+    text: 三项都未确认或看不出来
+    other: 手册 6.1 Odors and Smells 列出的 3 条原因（化学介质耗尽、滤材缺失或损坏、介质装错）尚未确认。请先核对换料/运行记录、滤材安装与介质选型；不要自行补造手册未列原因，也不要运行中打开介质床。
+causes:
+- id: c1
+  cause: 化学介质耗尽（Chemical media is spent.）
+  prior: high
+  confirm: 出口仍有异味或臭味，结合介质运行时间、换料记录、介质类型和现场检查确认化学介质已耗尽/失效；手册未给通用寿命或出口浓度阈值，不能以颜色变化单独判定剩余寿命。
+  fix: 按手册 5.2–5.4 更换化学介质并处置废介质，换料后按 4.0 重新启动。介质更换前按现场规程停机、断电挂牌（LOTO）、隔离气流并做粉尘/化学品防护；不套用其他项目或品牌更换周期、装填量。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.1 Odors and Smells（PDF p11），6.1-r1
+    quote: Chemical media is spent.
+  - type: case
+    case_id: chuanwei-odor-system-carbon-saturation-2023
+    title: "川维化工：消除环保设施隐患，助力“无异味工厂”建设"
+    author: "中国石化川维化工公司（官方澎湃号，未署个人作者）"
+    year: 2023
+    venue: "澎湃新闻·澎湃号·政务，2023-04-06"
+    note: 跨行业、跨设备、无型号低置信弱旁证（中国石化川维化工水务西区 3# 臭气系统，生物+活性炭工艺，非 AAF PORTA-Scrubber）；原文活性炭吸附饱和/失效→除臭能力下降，处置为更换全部失效活性炭并检查设备，重新投运后控制参数达到要求；只支持“化学介质耗尽/失效→更换介质”的定性方向，原文无出口 H2S 浓度、品牌/型号、更换周期或装填量，不套数值，不计型号级覆盖，不挂其他 cause_key。
+    quote: 装置运行一段时间后，活性碳吸附能力下降，因“吸附饱和”而失去功效，不能起到过滤有毒有害物质的作用。
+  - type: case
+    case_id: rock-creek-wrrf-carbon-breakthrough-2025
+    title: "TM 7 - Rock Creek WRRF Odor Control Evaluation"
+    author: "Clean Water Services / Carollo Engineers（PDF 元数据作者 Michelle Mattox，未在封面署名）"
+    year: 2025
+    venue: "Clean Water Services 公开技术备忘录（Final，September 2025），第 7.2.1 节"
+    note: 跨设备低置信弱旁证（美国 Rock Creek WRRF 进水泵站 Calgon Carbon Phoenix 活性炭吸附系统，非 AAF PORTA-Scrubber）；原文出口 H2S 传感器监测到穿透、介质耗尽并更换全部炭罐活性炭；只支持“介质耗尽→换料”的定性方向，不套 5–30 ppm、9–12 个月、$20,000、8,000 cfm、自动反洗等数值/步骤，不计型号级覆盖，不挂其他 cause_key。
+    quote: "Odor breakthroughs, with H2S concentrations of 5 to 30 parts per million (ppm), are observed once every 9 to 12 months. These occurrences indicate the media is spent and must be replaced."
+- id: c2
+  cause: 滤材缺失或损坏（Missing or damaged filters.）
+  prior: high
+  confirm: 停机、断电挂牌后检查滤材，确认是否缺失、破损、未安装到位或旁通；手册未给滤材压差阈值以外的通用判据，不自行套用。
+  fix: 按手册 5.6.1 检查滤材，按 3.4–3.6 补装/更换并保证方向、压紧和固定正确；拆装前按现场规程断电挂牌（LOTO），按粉尘防护要求处理旧滤材。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.1 Odors and Smells（PDF p11），6.1-r2
+    quote: Missing or damaged filters.
+- id: c3
+  cause: 安装介质错误（Incorrect media installed.）
+  prior: medium
+  confirm: 核对设计选型、介质包装/标识和床层装填记录，确认是否装错介质；不把其他厂家/其他介质当替代。
+  fix: 按手册 1.3.1/3.7 核对介质选型并更换为设计所选介质；不混用不同厂家/介质，不自行改变介质装填量或粒径。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.1 Odors and Smells（PDF p11），6.1-r3
+    quote: Incorrect media installed.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（GPF-3-1208 02/24）；出现漏电、冒烟、焦糊、严重过热、异常声响/振动或大量漏水时立即停机断电撤人。更换化学介质/滤材前必须停机、断电挂牌上锁（LOTO）、隔离气流，按受限空间、粉尘/化学品防护和废介质处置要求执行；NP 无风机型号不适用风机相关检查。手册未给完整 LOTO/受限空间/介质 SDS 条文，按项目安全门补充；不得运行中打开介质床，不自行编造出口浓度、介质寿命或装填量阈值。

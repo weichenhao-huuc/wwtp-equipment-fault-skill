@@ -1,0 +1,91 @@
+# 干式化学除臭装置：风量过高（Airflow (CFM) Too High）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.3 节（PDF p11），6.3-r1–6.3-r4
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-airflow-high
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：风量过高（Airflow Too High）"
+phenomenon:
+- AAF PORTA-Scrubber 风量过高
+- SAAF PORTA-Scrubber 风量偏大
+- 干式化学除臭装置 风量过大
+- 干式洗涤塔 抽风量过大
+- 化学除臭装置 风量高报警
+- 除臭装置 风量超过设计值
+- AAF PORTA-Scrubber 干式化学除臭装置风量过高
+- 干式化学除臭装置风量过高
+triage:
+- id: q1
+  ask: 检查系统静压、滤材是否缺装、风阀/阀门开度；带电型号再查电机转速/供电：最符合哪项？
+  why: 6.3 Airflow (CFM) Too High 列 4 条原因：实际系统静压低于预期、电机转速过高、滤材未装、风阀/阀门未调好。
+  options:
+  - key: "a"
+    text: 实际系统静压明显低于预期（阻力过小/旁通）
+    conclude:
+    - c1
+  - key: "b"
+    text: 带电型号，电机转速高于正常或供电电压异常
+    conclude:
+    - c2
+  - key: "c"
+    text: 滤材未安装或漏装，存在旁通
+    conclude:
+    - c3
+  - key: "d"
+    text: 风阀或阀门未调好、开度过大
+    conclude:
+    - c4
+  - key: "e"
+    text: 以上均未确认或无法判断
+    other: 手册 6.3 Airflow (CFM) Too High 列出的 4 条原因（系统静压偏低、电机转速过高、滤材未装、风阀/阀门未调好）尚未确认。请先核对系统静压、滤材安装和风阀开度；不要自行补造手册未列原因，不要为降风量擅自堵死排气口或运行中拆滤材。
+causes:
+- id: c1
+  cause: 实际系统静压低于预期（Actual system static pressure is lower than expected.）
+  prior: medium
+  confirm: 测量系统静压，检查是否因滤材缺失、旁通或系统阻力偏低导致；不套用其他项目静压值。
+  fix: 按手册 3.3/5.6 复核系统阻力与安装完整性，恢复滤材/密封并调整系统；由责任方核对设计，不擅自封堵排气口或改动安全联锁。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.3 Airflow (CFM) Too High（PDF p11），6.3-r1
+    quote: Actual system static pressure is lower than expected.
+- id: c2
+  cause: 电机转速过高（Motor speed (RPM) too high.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；按 3.10 检查供电电压、接线和电机转速，确认转速明显高于正常/铭牌要求；NP 无风机不适用。
+  fix: 断电后按手册 3.10 检查电源与接线，按 5.6 检查电机；由合格电工或受训人员纠正供电/维修或更换电机，不编造转速或电压阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.3 Airflow (CFM) Too High（PDF p11），6.3-r2
+    quote: Motor speed (RPM) too high.
+- id: c3
+  cause: 滤材未安装（Filters not in place.）
+  prior: high
+  confirm: 停机断电挂牌后检查滤材槽/框架，确认滤材缺失、漏装或未压紧造成旁通。
+  fix: 按手册 3.4–3.6/5.6.1 安装全部滤材并压紧固定，检查密封和旁通；拆装前停机断电挂牌（LOTO），按粉尘防护要求处理旧滤材。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.3 Airflow (CFM) Too High（PDF p11），6.3-r3
+    quote: Filters not in place.
+- id: c4
+  cause: 风阀或阀门未调整好（Dampers or valves not adjusted properly.）
+  prior: medium
+  confirm: 核对风阀/阀门实际开度与设定位置，确认开度过大或未按要求调整。
+  fix: 按手册 3.8/4.0 检查并调整风阀/阀门开度；调整前确认系统状态，不擅自改变未给出的整定值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.3 Airflow (CFM) Too High（PDF p11），6.3-r4
+    quote: Dampers or valves not adjusted properly.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（GPF-3-1208 02/24）；出现漏电、冒烟、焦糊、严重过热、异常声响/振动或大量漏水时立即停机断电撤人。调整风机/电机/风阀/滤材前必须停机、断电挂牌上锁（LOTO），确认风机停转并防止误启动；NP 无风机型号不适用风机条目；不得为降风量堵死排气口、不得运行中拆滤材，不短接安全联锁，不自行编造风量、静压或转速阈值。

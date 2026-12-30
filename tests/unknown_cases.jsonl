@@ -104,3 +104,7 @@
 {"id": "un104", "text": "在线溶解氧分析仪读数不准", "expect": "type:dissolved-oxygen-analyzer"}
 {"id": "un105", "text": "Hach LDO sc Model 2 报 RED AMPL LOW", "expect": "type:dissolved-oxygen-analyzer"}
 {"id": "un106", "text": "哈希荧光法溶解氧传感器 CAP CODE FAULT", "expect": "type:dissolved-oxygen-analyzer"}
+{"id": "un104", "text": "干式化学除臭装置 出口有异味", "expect": "type:dry-scrubber"}
+{"id": "un105", "text": "AAF PORTA-Scrubber 风机不转", "expect": "type:dry-scrubber"}
+{"id": "un106", "text": "干式洗涤塔 振动大", "expect": "type:dry-scrubber"}
+{"id": "un107", "text": "生物除臭设备 出口臭气", "expect": "type:bio-odor-control"}

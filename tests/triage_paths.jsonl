@@ -4031,3 +4031,58 @@
 {"id": "t4031", "fault": "dissolved-oxygen-analyzer-hach-ldo-temp-below-zero", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t4032", "fault": "dissolved-oxygen-analyzer-hach-ldo-temp-above-50", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t4033", "fault": "dissolved-oxygen-analyzer-hach-ldo-cap-code-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4021", "fault": "dry-scrubber-aaf-porta-odors-smells", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4022", "fault": "dry-scrubber-aaf-porta-odors-smells", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4023", "fault": "dry-scrubber-aaf-porta-odors-smells", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4024", "fault": "dry-scrubber-aaf-porta-odors-smells", "answers": {"q1": "d"}, "expect": "other"}
+{"id": "t4025", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4026", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "b"}, "expect": "conclude:c3"}
+{"id": "t4027", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "c"}, "expect": "conclude:c4"}
+{"id": "t4028", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "a"}, "expect": "conclude:c5"}
+{"id": "t4029", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "b"}, "expect": "conclude:c6"}
+{"id": "t4030", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "c"}, "expect": "conclude:c7"}
+{"id": "t4031", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "d"}, "expect": "conclude:c10"}
+{"id": "t4032", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "e"}, "expect": "conclude:c11"}
+{"id": "t4033", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "f", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t4034", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "f", "q3": "b"}, "expect": "conclude:c8"}
+{"id": "t4035", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "f", "q3": "c"}, "expect": "conclude:c9"}
+{"id": "t4036", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {"q1": "d", "q2": "f", "q3": "d"}, "expect": "other"}
+{"id": "t4037", "fault": "dry-scrubber-aaf-porta-airflow-low", "answers": {}, "expect": "need_answer"}
+{"id": "t4038", "fault": "dry-scrubber-aaf-porta-airflow-high", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4039", "fault": "dry-scrubber-aaf-porta-airflow-high", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4040", "fault": "dry-scrubber-aaf-porta-airflow-high", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4041", "fault": "dry-scrubber-aaf-porta-airflow-high", "answers": {"q1": "d"}, "expect": "conclude:c4"}
+{"id": "t4042", "fault": "dry-scrubber-aaf-porta-airflow-high", "answers": {"q1": "e"}, "expect": "other"}
+{"id": "t4043", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4044", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4045", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4046", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "d"}, "expect": "conclude:c4"}
+{"id": "t4047", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "e"}, "expect": "conclude:c5"}
+{"id": "t4048", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "f"}, "expect": "conclude:c6"}
+{"id": "t4049", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "g", "q2": "a"}, "expect": "conclude:c7"}
+{"id": "t4050", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "g", "q2": "b"}, "expect": "conclude:c8"}
+{"id": "t4051", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "g", "q2": "c"}, "expect": "conclude:c9"}
+{"id": "t4052", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "g", "q2": "d"}, "expect": "conclude:c10"}
+{"id": "t4053", "fault": "dry-scrubber-aaf-porta-excessive-vibration", "answers": {"q1": "g", "q2": "e"}, "expect": "other"}
+{"id": "t4054", "fault": "dry-scrubber-aaf-porta-motor-overheating", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4055", "fault": "dry-scrubber-aaf-porta-motor-overheating", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4056", "fault": "dry-scrubber-aaf-porta-motor-overheating", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4057", "fault": "dry-scrubber-aaf-porta-motor-overheating", "answers": {"q1": "d"}, "expect": "conclude:c4"}
+{"id": "t4058", "fault": "dry-scrubber-aaf-porta-motor-overheating", "answers": {"q1": "e"}, "expect": "conclude:c5"}
+{"id": "t4059", "fault": "dry-scrubber-aaf-porta-motor-overheating", "answers": {"q1": "f"}, "expect": "other"}
+{"id": "t4060", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4061", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4062", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4063", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "d"}, "expect": "conclude:c4"}
+{"id": "t4064", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "e"}, "expect": "conclude:c5"}
+{"id": "t4065", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "f"}, "expect": "conclude:c6"}
+{"id": "t4066", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "g"}, "expect": "conclude:c7"}
+{"id": "t4067", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "h"}, "expect": "conclude:c8"}
+{"id": "t4068", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "i"}, "expect": "conclude:c9"}
+{"id": "t4069", "fault": "dry-scrubber-aaf-porta-excessive-noise", "answers": {"q1": "j"}, "expect": "other"}
+{"id": "t4070", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4071", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4072", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4073", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "d"}, "expect": "conclude:c4"}
+{"id": "t4074", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "e"}, "expect": "conclude:c5"}
+{"id": "t4075", "fault": "dry-scrubber-aaf-porta-fan-not-operating", "answers": {"q1": "f"}, "expect": "other"}

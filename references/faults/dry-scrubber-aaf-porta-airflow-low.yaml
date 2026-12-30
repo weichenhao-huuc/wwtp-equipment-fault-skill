@@ -1,0 +1,201 @@
+# 干式化学除臭装置：风量过低（Airflow (CFM) Too Low）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.2 节（PDF p11），6.2-r1–6.2-r11
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-airflow-low
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：风量过低（Airflow Too Low）"
+phenomenon:
+- AAF PORTA-Scrubber 风量低
+- SAAF PORTA-Scrubber 出风量不足
+- 干式化学除臭装置 风量不足
+- 干式洗涤塔 抽风量低
+- 除臭装置 出口风量小
+- 化学除臭装置 风量报警
+triage:
+- id: q1
+  ask: 仅带电型号（PS-200/PS-500；PS-200NP/PS-500NP 无风机，选 d 跳过）：检查风机叶轮转向、电机转速/供电、风阀或阀门开度：最符合哪项？
+  why: 6.2 Airflow (CFM) Too Low 的 6.2-r1 叶轮反转、6.2-r3 电机转速过低、6.2-r4 风阀/阀门未调好；先排除风机侧和阀门开度问题。
+  options:
+  - key: "a"
+    text: 带电型号，风机叶轮转向相反（或纠正转向后风量恢复）
+    conclude:
+    - c1
+  - key: "b"
+    text: 带电型号，电机转速低于正常/供电电压异常（或电机故障）
+    conclude:
+    - c3
+  - key: "c"
+    text: 风阀或阀门未调好、开度不足/误关
+    conclude:
+    - c4
+  - key: "d"
+    text: 以上未发现，或为无风机 NP 型号，或不确定
+    then: q2
+- id: q2
+  ask: 检查风管、滤材、进出风口防护网及冷凝水/结冰：是否漏风/堵塞、滤材脏堵、防护网堵塞，或介质/滤材受潮结冰？
+  why: 6.2-r5 风管泄漏/堵塞、6.2-r6 滤材脏、6.2-r7 进出风口防护网堵塞、6.2-r10 冷凝水遮堵滤材/介质、6.2-r11 滤材含水结冰。
+  options:
+  - key: "a"
+    text: 风管漏风、堵塞、塌陷或有异物
+    conclude:
+    - c5
+  - key: "b"
+    text: 滤材脏堵（压差表向 3.0 in. w.g. 升高）
+    conclude:
+    - c6
+  - key: "c"
+    text: 进风口或出风口防护网被杂物堵塞
+    conclude:
+    - c7
+  - key: "d"
+    text: 介质/滤材受潮、冷凝水遮堵或排水不畅
+    conclude:
+    - c10
+  - key: "e"
+    text: 滤材含水且在低温下结冰，造成通风受阻
+    conclude:
+    - c11
+  - key: "f"
+    text: 以上均未发现或无法判断
+    then: q3
+- id: q3
+  ask: 最后核对系统静压和风管布置：实际系统静压是否高于预期，或风管弯头离风机出口太近、风管设计不合理？
+  why: 6.2-r2 实际系统静压高于预期、6.2-r8 风管弯头距风机出口太近、6.2-r9 风管设计不合理；这些属系统/安装边界。
+  options:
+  - key: "a"
+    text: 实际系统静压明显高于预期
+    conclude:
+    - c2
+  - key: "b"
+    text: 风管弯头离风机出口太近
+    conclude:
+    - c8
+  - key: "c"
+    text: 风管设计不合理（管径/阻力/走向明显不当）
+    conclude:
+    - c9
+  - key: "d"
+    text: 都不确定或尚未测量
+    other: 手册 6.2 Airflow (CFM) Too Low 列出的 11 条原因均尚未确认。请复核风机/风阀、滤材/介质、风管/防护网、冷凝水/结冰及系统静压；不要自行补造手册未列原因，也不要运行中拆开介质床或风管。
+causes:
+- id: c1
+  cause: 风机叶轮转向错误（Blower wheel turning in wrong direction.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；核对电机接线/相序和叶轮实际转向，确认与设计转向相反；NP 无风机型号不适用。
+  fix: 断电挂牌后按手册 3.10/5.6.1 检查并纠正风机叶轮转向；由合格电工处理电源/接线，不拆下联轴器试旋向。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r1
+    quote: Blower wheel turning in wrong direction.
+- id: c2
+  cause: 实际系统静压高于预期（Actual system static pressure is higher than expected.）
+  prior: medium
+  confirm: 测量系统静压并检查滤材、介质床、风管、阀门/风阀等阻力，确认系统静压高于设计预期；不套用其他项目数值。
+  fix: 按手册 3.3/5.6 检查并排除系统异常阻力（滤材/介质床/风管/阀件）；系统设计或风管问题需由责任方复核整改，不擅自改动介质床或安全联锁。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r2
+    quote: Actual system static pressure is higher than expected.
+- id: c3
+  cause: 电机转速过低（Motor speed (RPM) too low.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；按 3.10 检查供电电压、接线和电机转速，确认转速明显低于正常/铭牌要求；NP 无风机型号不适用。
+  fix: 断电后按手册 3.10 检查电源与接线，按 5.6 检查电机；由合格电工或受训人员维修/更换电机，不编造转速或电压阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r3
+    quote: Motor speed (RPM) too low.
+- id: c4
+  cause: 风阀或阀门未调整好（Dampers or valves not adjusted properly.）
+  prior: medium
+  confirm: 现场检查风阀/阀门的实际开度和设定位置，确认未按设计/调试要求调整；NP 型号无风机也应检查系统风阀。
+  fix: 按手册 3.8/4.0 检查并调整风阀/阀门开度；调整前确认系统状态，不擅自改变未给出的整定值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r4
+    quote: Dampers or valves not adjusted properly.
+- id: c5
+  cause: 风管泄漏或堵塞（Leaks or obstructions in duct work.）
+  prior: high
+  confirm: 检查风管连接、软接、法兰和管路内部，确认漏风、堵塞、塌陷或异物；同时核对负压侧漏风。
+  fix: 按手册 2.1/3.3 检查并消除风管漏风、堵塞、塌陷或异物，恢复风管连接密封；拆风管前停机断电挂牌并确认系统无有毒气体，按受限空间/气体检测要求执行。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r5
+    quote: Leaks or obstructions in duct work.
+- id: c6
+  cause: 滤材脏堵（Filters dirty.）
+  prior: high
+  confirm: 检查滤材及压差表，确认滤材脏堵（手册 5.1 提示压差表向 3.0 in. w.g. 升高）；若有冷凝水使压差表持续约 2.5 in. w.g.，先排冷凝水再判断。
+  fix: 按手册 5.1/5.6.1 更换或清洁滤材，换化学介质时同步更换滤材；拆过滤器前停机断电挂牌，按粉尘防护要求处理旧滤材，不编造更换周期。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r6
+    quote: Filters dirty.
+- id: c7
+  cause: 进风口和/或出风口防护网堵塞（Inlet and/or discharge guards are clogged.）
+  prior: medium
+  confirm: 检查进风口/出风口防护网及周围杂物，确认被堵塞或积尘。
+  fix: 按手册 5.6.1 清理进/出风口防护网和杂物；拆卸防护网前停机断电挂牌，确认风机停转。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r7
+    quote: Inlet and/or discharge guards are clogged.
+- id: c8
+  cause: 风管弯头距风机出口太近（Duct elbow too close to blower discharge.）
+  prior: low
+  confirm: 现场核对风机出口到第一个弯头的距离和风管走向，确认弯头过近；仅与带电型号风机出口相关，属安装边界。
+  fix: 属风管安装边界：按手册 3.3 与设计方要求调整弯头距离/风管走向；不改动设备本体，不自行改动安全联锁。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r8
+    quote: Duct elbow too close to blower discharge.
+- id: c9
+  cause: 风管设计不合理（Improperly designed duct work.）
+  prior: low
+  confirm: 复核风管管径、阻力、走向和连接是否符合设计，确认风管设计不合理；属系统设计边界。
+  fix: 属系统设计边界：由设计/责任方按手册 3.3 复核并整改风管设计；不计设备本体故障，不编造风量/静压限值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r9
+    quote: Improperly designed duct work.
+- id: c10
+  cause: 冷凝水遮堵滤材和/或化学介质（Condensation of moisture blinding the particulate and/or chemical media.）
+  prior: medium
+  confirm: 检查风管/设备内冷凝水、排水和滤材/介质受潮状态，确认冷凝水遮堵滤材或化学介质。
+  fix: 按手册 5.6.2 排除冷凝水、检查排水并干燥系统；受潮板结/失效的介质按 5.2–5.4 更换，滤材按 5.1 更换；不编造排水周期或湿度阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r10
+    quote: Condensation of moisture blinding the particulate and/or chemical media.
+- id: c11
+  cause: 滤材含水并遇低温结冰导致无法通气（Presence of moisture in the filters combined with freezing temperatures can cause the filters to become impassible.）
+  prior: medium
+  confirm: 检查环境温度、滤材是否含水/结冰及通风是否受阻，确认低温加含水导致滤材冻结堵塞；手册未给防冻温度阈值，不自行编造。
+  fix: 按手册 5.6.2 停机化冰、排除水分并更换冻结/破损滤材；户外低温按现场防冻规程处理，不编造加热温度或防冻阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.2 Airflow (CFM) Too Low（PDF p11），6.2-r11
+    quote: Presence of moisture in the filters combined with freezing temperatures can cause the filters to become impassible.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（GPF-3-1208 02/24）；出现漏电、冒烟、焦糊、严重过热、异常声响/振动或大量漏水时立即停机断电撤人。检查风机/电机/风阀/滤材/介质/风管前必须停机、断电挂牌上锁（LOTO），确认风机停转并防止误启动；带电型号风机由合格电工或受训人员处理， NP 无风机型号不适用风机条目；风管/介质床检查按受限空间、气体检测和粉尘防护要求执行；不短接安全联锁，不自行编造风量、静压、转速或防冻阈值。

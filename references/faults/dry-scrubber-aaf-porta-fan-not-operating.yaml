@@ -1,0 +1,108 @@
+# 干式化学除臭装置：风机不运转（Fan Doesn't Operate）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.7 节（PDF p11），6.7-r1–6.7-r5
+# 仅适用带电型号 PS-200/PS-500（PS-200NP/PS-500NP 无风机，不适用）
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-fan-not-operating
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：风机不运转（Fan Doesn't Operate）"
+phenomenon:
+- AAF PORTA-Scrubber 风机不转
+- SAAF PORTA-Scrubber 风机不启动
+- 干式化学除臭装置 风机无法启动
+- 干式洗涤塔 风机停转
+- 化学除臭装置 风机跳闸后不启动
+- 除臭装置 带风机型号 电机不转
+- AAF PORTA-Scrubber PS-500 风机不转
+- AAF PORTA-Scrubber 风机不转
+- SAAF PORTA-Scrubber 风机不转
+- PS-500 风机不转
+triage:
+- id: q1
+  ask: 仅适用带电型号 PS-200/PS-500（PS-200NP/PS-500NP 无风机，不适用本条目）：检查接线、供电电压、熔断器/断路器、上游电源及电机：最符合哪项？
+  why: 6.7 Fan Doesn't Operate 列 5 条原因：电机接线错误或松动、供电电压不正确、熔断器或断路器损坏、别处电源被关闭、电机故障；全部只适用带电型号。
+  options:
+  - key: "a"
+    text: 电机接线错误或接线端子/连接松动
+    conclude:
+    - c1
+  - key: "b"
+    text: 供电电压不正确（过高/过低/缺相）
+    conclude:
+    - c2
+  - key: "c"
+    text: 熔断器或断路器损坏/跳闸
+    conclude:
+    - c3
+  - key: "d"
+    text: 上游电源被关断（开关、急停或联锁未复位）
+    conclude:
+    - c4
+  - key: "e"
+    text: 电机本身故障/烧损
+    conclude:
+    - c5
+  - key: "f"
+    text: 以上均未确认，或设备为无风机 NP 型号
+    other: 手册 6.7 Fan Doesn't Operate 的 5 条原因未确认；若为 PS-200NP/PS-500NP，则设备本身无风机，本条目和“风机不转”现象不适用，应检查系统供电/上游联锁或由主审确认是否选错条目。带电型号请停机断电后由合格电工查接线、电压、熔断器/断路器、上游开关和电机；不要自行补造手册未列原因，不要短接保护或联锁。
+causes:
+- id: c1
+  cause: 电机接线错误或接线连接松动（Motor wired incorrectly or loose wiring connections.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；停机断电挂牌后由合格电工检查电机接线、端子、接触器/电缆连接，确认接线错误或松动。
+  fix: 断电挂牌后按手册 3.10 和电机接线图纠正接线、紧固端子；不编造线径、端子扭矩或电压值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.7 Fan Doesn't Operate（PDF p11），6.7-r1
+    quote: Motor wired incorrectly or loose wiring connections.
+- id: c2
+  cause: 供电电压不正确（Incorrect voltage supply.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；由合格电工按 3.10 测量供电电压并核对电机铭牌/接线，确认电压不正确。
+  fix: 断电后按手册 3.10 检查并纠正供电电源/线路；由合格电工处理，不编造电压阈值或保护整定值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.7 Fan Doesn't Operate（PDF p11），6.7-r2
+    quote: Incorrect voltage supply.
+- id: c3
+  cause: 熔断器或断路器损坏（Defective fuses or circuit breakers.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；断电后由合格电工检查熔断器/断路器状态，并排查短路、过载或电机故障等上游原因，确认损坏或跳闸。
+  fix: 按手册 3.10 及电气图排查短路/过载后，由合格电工更换熔断器或复位/更换断路器；不擅自加大熔断器/断路器规格，不短接保护，不编造额定值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.7 Fan Doesn't Operate（PDF p11），6.7-r3
+    quote: Defective fuses or circuit breakers.
+- id: c4
+  cause: 电源在别处被关闭（Power turned off elsewhere.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；检查上游配电开关、急停、联锁、控制电源和检修挂牌状态，确认是否在别处被切断。
+  fix: 按手册 3.10/4.0 查找并恢复上游供电/复位允许启动的联锁；恢复前确认设备具备启动条件、检修挂牌已解除；不短接急停或联锁，不编造联锁逻辑。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.7 Fan Doesn't Operate（PDF p11），6.7-r4
+    quote: Power turned off elsewhere.
+- id: c5
+  cause: 电机故障（Defective motor.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；在确认供电、接线、保护正常后，由合格电工/受训人员按 3.9/3.10/5.6 检查电机绕组、绝缘和机械状态，确认电机故障。
+  fix: 按手册 5.6/7.1 维修或更换电机；按型号/序列号向厂家订购备件，不编造电机功率、绕组电阻或轴承型号（PS-200 与 PS-500 电机功率按手册型号表分别为 1/2 hp、3.0 hp）。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.7 Fan Doesn't Operate（PDF p11），6.7-r5
+    quote: Defective motor.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber 带电型号 PS-200/PS-500（GPF-3-1208 02/24）；PS-200NP/PS-500NP 无风机，不适用。出现漏电、冒烟、焦糊、异常声响/振动或大量漏水时立即停机断电撤人；检查接线/电源/保护/电机前必须停机、断电挂牌上锁（LOTO）并验电，由合格电工处理；不短接熔断器、断路器、急停或联锁，不擅自加大保护规格，不编造电压、电阻、扭矩或功率保护阈值。

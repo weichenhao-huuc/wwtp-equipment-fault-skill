@@ -555,3 +555,17 @@
 {"id": "up555", "type": "dissolved-oxygen-analyzer", "answers": ["cap_code", "confirmed"], "expect_outcome": "o_cap_code_fault", "expect_level": "confirmed"}
 {"id": "up556", "type": "dissolved-oxygen-analyzer", "answers": ["quality", "checked_no_anomaly"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
 {"id": "up557", "type": "dissolved-oxygen-analyzer", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up547", "type": "dry-scrubber", "answers": ["odors", "spent"], "expect_outcome": "o_odors_media_spent", "expect_level": "confirmed"}
+{"id": "up548", "type": "dry-scrubber", "answers": ["airflow_low", "rpm"], "expect_outcome": "o_low_rpm", "expect_level": "confirmed"}
+{"id": "up549", "type": "dry-scrubber", "answers": ["airflow_low", "neither", "filters"], "expect_outcome": "o_low_filters_dirty", "expect_level": "confirmed"}
+{"id": "up550", "type": "dry-scrubber", "answers": ["airflow_low", "neither", "neither", "static_high"], "expect_outcome": "o_low_static_high", "expect_level": "suspected"}
+{"id": "up551", "type": "dry-scrubber", "answers": ["airflow_high", "filters_missing"], "expect_outcome": "o_high_filters_missing", "expect_level": "confirmed"}
+{"id": "up552", "type": "dry-scrubber", "answers": ["vibration", "bearing"], "expect_outcome": "o_vib_bearing", "expect_level": "teardown"}
+{"id": "up553", "type": "dry-scrubber", "answers": ["vibration", "neither", "bracing"], "expect_outcome": "o_vib_bracing", "expect_level": "suspected"}
+{"id": "up554", "type": "dry-scrubber", "answers": ["motor_hot", "wiring"], "expect_outcome": "o_hot_wiring", "expect_level": "confirmed"}
+{"id": "up555", "type": "dry-scrubber", "answers": ["motor_hot", "density"], "expect_outcome": "o_hot_air_density", "expect_level": "suspected"}
+{"id": "up556", "type": "dry-scrubber", "answers": ["noise", "lube"], "expect_outcome": "o_noise_lube", "expect_level": "confirmed"}
+{"id": "up557", "type": "dry-scrubber", "answers": ["noise", "resonance"], "expect_outcome": "o_noise_resonance", "expect_level": "suspected"}
+{"id": "up558", "type": "dry-scrubber", "answers": ["fan_stop", "protection"], "expect_outcome": "o_fan_protection", "expect_level": "confirmed"}
+{"id": "up559", "type": "dry-scrubber", "answers": ["fan_stop", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up560", "type": "dry-scrubber", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

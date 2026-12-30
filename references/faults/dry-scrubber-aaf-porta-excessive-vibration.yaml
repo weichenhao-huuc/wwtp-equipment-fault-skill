@@ -1,0 +1,180 @@
+# 干式化学除臭装置：振动过大（Excessive Vibration）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.4 节（PDF p11），6.4-r1–6.4-r10
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-excessive-vibration
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：振动过大（Excessive Vibration）"
+phenomenon:
+- AAF PORTA-Scrubber 振动大
+- SAAF PORTA-Scrubber 异常振动
+- 干式化学除臭装置 振动超标
+- 干式洗涤塔 风机振动
+- 化学除臭装置 机体抖动
+- 除臭装置 风机叶轮振动
+triage:
+- id: q1
+  ask: 先看风机本体及紧固/叶轮/轴/轴承（带电型号 PS-200/PS-500；NP 无风机选 g 跳过）：最符合哪项？
+  why: 6.4 Excessive Vibration 的 6.4-r1–r6 为安装螺栓/顶丝/锥套松动、叶轮磨损腐蚀、叶轮积垢、电机轴弯曲、电机轴承磨损、电机不平衡。
+  options:
+  - key: "a"
+    text: 安装螺栓、叶轮顶丝或锥套（taper-lock hub）松动
+    conclude:
+    - c1
+  - key: "b"
+    text: 叶轮磨损或腐蚀
+    conclude:
+    - c2
+  - key: "c"
+    text: 叶轮上积垢或异物附着
+    conclude:
+    - c3
+  - key: "d"
+    text: 电机轴弯曲
+    conclude:
+    - c4
+  - key: "e"
+    text: 电机轴承磨损
+    conclude:
+    - c5
+  - key: "f"
+    text: 电机转子不平衡
+    conclude:
+    - c6
+  - key: "g"
+    text: 以上未发现、无风机 NP 型号或不确定
+    then: q2
+- id: q2
+  ask: 再查支撑结构和基础：支撑是否不足、缺少交叉支撑、基础薄弱/共振，或基础不平不水平？
+  why: 6.4-r7 支撑结构不足、6.4-r8 支撑结构交叉支撑不足、6.4-r9 基础薄弱或共振、6.4-r10 基础不平/不水平；属安装与系统边界。
+  options:
+  - key: "a"
+    text: 安装结构/支撑不足
+    conclude:
+    - c7
+  - key: "b"
+    text: 支撑结构交叉支撑不足
+    conclude:
+    - c8
+  - key: "c"
+    text: 基础薄弱或存在共振
+    conclude:
+    - c9
+  - key: "d"
+    text: 基础不平、不水平
+    conclude:
+    - c10
+  - key: "e"
+    text: 均未确认或无法判断
+    other: 手册 6.4 Excessive Vibration 列出的 10 条原因均尚未确认。请停机断电后检查紧固件、叶轮、电机轴/轴承及支撑基础；不要自行补造手册未列原因，也不要运行中靠近旋转部件。
+causes:
+- id: c1
+  cause: 安装螺栓、叶轮顶丝或锥套松动（Loose mounting bolts, wheel set screws, taper-lock hubs.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500 的风机部件；停机断电挂牌后检查安装螺栓、叶轮顶丝、锥套是否松动，手动确认无松旷。
+  fix: 按手册 3.10/5.6 检查并按厂家要求紧固安装螺栓、顶丝和锥套；不编造螺栓扭矩值或备件号。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r1
+    quote: Loose mounting bolts, wheel set screws, taper-lock hubs.
+- id: c2
+  cause: 风机叶轮磨损或腐蚀（Worn or corroded blower wheel.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；停机断电检查叶轮是否磨损、腐蚀、变形；不适用 NP 无风机型号。
+  fix: 按手册 5.6 检查并更换/修复磨损或腐蚀的叶轮；更换前断电挂牌，按厂家备件要求选型，不编造叶轮尺寸或间隙。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r2
+    quote: Worn or corroded blower wheel.
+- id: c3
+  cause: 风机叶轮积垢/异物附着（Accumulation of foreign material on blower wheel.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后检查叶轮表面和壳体内部是否有积垢/异物。
+  fix: 按手册 5.6 清理叶轮积垢和异物，清理后确认叶轮无损伤和松动；断电挂牌，不编造清理周期。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r3
+    quote: Accumulation of foreign material on blower wheel.
+- id: c4
+  cause: 电机轴弯曲（Bent motor shaft.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后按 3.9 检查电机轴/联轴器同心度和弯曲，确认轴弯曲。
+  fix: 按手册 3.9/3.10/5.6 校准或更换弯曲的电机/轴；由受训人员处理，不编造轴径、跳动阈值或备件号。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r4
+    quote: Bent motor shaft.
+- id: c5
+  cause: 电机轴承磨损（Worn motor bearings.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后检查电机轴承有无异响、游隙过大或磨损；手册未给轴承型号和振动烈度阈值。
+  fix: 按手册 5.6 检查并更换磨损的电机轴承/电机；由受训人员维修，不编造轴承型号、润滑周期或振动烈度限值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r5
+    quote: Worn motor bearings.
+- id: c6
+  cause: 电机不平衡（Motor out of balance.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；按 3.9 检查电机转子/叶轮平衡状态，确认不平衡（必要时由专业人员做动平衡）。
+  fix: 按手册 3.9/5.6 对电机/风机做检查、平衡校正或更换；不编造剩余不平衡量或振动烈度限值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r6
+    quote: Motor out of balance.
+- id: c7
+  cause: 支撑结构不足（Inadequate structural support.）
+  prior: low
+  confirm: 检查安装基础/支架/平台是否满足设备支撑要求，确认支撑结构不足；属安装结构边界。
+  fix: 属安装结构边界：按手册 2.0/3.1/3.2 与结构设计方要求补强支撑；不计设备本体故障，不自行在承重结构上开孔/焊接。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r7
+    quote: Inadequate structural support.
+- id: c8
+  cause: 支撑结构交叉支撑不足（Support structure not sufficiently cross braced.）
+  prior: low
+  confirm: 检查支架/平台是否缺少交叉支撑或明显晃动，确认支撑结构交叉支撑不足；属安装结构边界。
+  fix: 属安装结构边界：按手册 3.2 与结构设计方要求增设/整改交叉支撑；不自行在承重结构上施焊，不编造型钢规格。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r8
+    quote: Support structure not sufficiently cross braced.
+- id: c9
+  cause: 基础薄弱或共振（Weak or resonant foundation.）
+  prior: low
+  confirm: 检查基础强度、刚度及是否与设备/系统发生共振，确认基础薄弱或共振；属土建/安装边界。
+  fix: 属土建/安装边界：按手册 3.2 与设计方要求加固基础、调整隔振；不做运行中加固，不编造基础尺寸或混凝土标号。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r9
+    quote: Weak or resonant foundation.
+- id: c10
+  cause: 基础不平或不水平（Foundation not flat and level.）
+  prior: low
+  confirm: 用水平仪检查设备基础平面度和水平度，确认基础不平/不水平；属安装边界。
+  fix: 属安装边界：按手册 3.2 对基础找平、垫实并紧固地脚；不编造水平度允许偏差，不运行时调整垫铁。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.4 Excessive Vibration（PDF p11），6.4-r10
+    quote: Foundation not flat and level.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（GPF-3-1208 02/24）；出现异常声响/振动、轴承温升过高、漏电、冒烟或大量漏水时立即停机断电撤人。检查紧固件/叶轮/电机/支撑基础前必须停机、断电挂牌上锁（LOTO），待旋转部件完全停转后再作业；NP 无风机型号不适用风机条目；不编造振动烈度、轴承型号、螺栓扭矩或基础尺寸阈值，不运行时紧固或调整。

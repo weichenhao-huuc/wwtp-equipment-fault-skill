@@ -1,0 +1,161 @@
+# 干式化学除臭装置：噪声过大（Excessive Noise）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.6 节（PDF p11），6.6-r1–6.6-r9
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-excessive-noise
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：噪声过大（Excessive Noise）"
+phenomenon:
+- AAF PORTA-Scrubber 噪声大
+- SAAF PORTA-Scrubber 运行异响
+- 干式化学除臭装置 噪音超标
+- 干式洗涤塔 风机异响
+- 化学除臭装置 金属摩擦声
+- 除臭装置 运行声音异常
+- AAF SAAF PORTA-Scrubber 运行噪声过大
+- 运行噪声过大
+triage:
+- id: q1
+  ask: 仅带电型号 PS-200/PS-500（NP 无风机，选 j 跳过）：检查叶轮/壳体、叶轮状态、紧固件、电机轴/轴承/平衡和轴承润滑；或为系统共振：最符合哪项？
+  why: 6.6 Excessive Noise 列 9 条原因：叶轮擦壳、叶轮磨损/腐蚀、叶轮积垢、螺栓/顶丝/锥套松动、电机轴弯曲、电机轴承磨损、电机不平衡、电机轴承需润滑、系统共振/脉动。
+  options:
+  - key: "a"
+    text: 叶轮在壳体内摩擦/刮擦
+    conclude:
+    - c1
+  - key: "b"
+    text: 叶轮磨损或腐蚀
+    conclude:
+    - c2
+  - key: "c"
+    text: 叶轮上积垢或异物附着
+    conclude:
+    - c3
+  - key: "d"
+    text: 安装螺栓、叶轮顶丝或锥套松动
+    conclude:
+    - c4
+  - key: "e"
+    text: 电机轴弯曲
+    conclude:
+    - c5
+  - key: "f"
+    text: 电机轴承磨损
+    conclude:
+    - c6
+  - key: "g"
+    text: 电机不平衡
+    conclude:
+    - c7
+  - key: "h"
+    text: 电机轴承需要润滑
+    conclude:
+    - c8
+  - key: "i"
+    text: 怀疑系统共振或气流脉动（风管/支架/系统）
+    conclude:
+    - c9
+  - key: "j"
+    text: 以上均未确认、无风机 NP 型号或不确定
+    other: 手册 6.6 Excessive Noise 列出的 9 条原因均尚未确认。请停机断电后检查叶轮、紧固件、电机轴/轴承及风管/支架共振；不要运行中伸手或拆护罩，不要自行补造手册未列原因，不编造噪声 dB 限值。
+causes:
+- id: c1
+  cause: 风机叶轮在壳体内摩擦（Wheel rubbing inside of housing.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；停机断电挂牌后检查叶轮与壳体间隙、叶轮/壳体变形或松动，确认擦壳。
+  fix: 按手册 5.6/7.1 检查并调整、修复或更换叶轮/损坏部件；断电挂牌，确认无金属摩擦和异物，不编造间隙值或备件号。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r1
+    quote: Wheel rubbing inside of housing.
+- id: c2
+  cause: 风机叶轮磨损或腐蚀（Worn or corroded blower wheel.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后检查叶轮磨损、腐蚀、变形，确认损伤。
+  fix: 按手册 5.6/7.1 更换磨损/腐蚀叶轮；按型号/序列号向厂家订购备件，不编造叶轮尺寸、材质或部件号。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r2
+    quote: Worn or corroded blower wheel.
+- id: c3
+  cause: 风机叶轮积垢/异物附着（Accumulation of foreign material on blower wheel.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后检查叶轮表面是否有积垢或异物。
+  fix: 按手册 5.6 清理叶轮积垢/异物并确认无损伤、无松动；断电挂牌，不编造清理周期。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r3
+    quote: Accumulation of foreign material on blower wheel.
+- id: c4
+  cause: 安装螺栓、叶轮顶丝或锥套松动（Loose mounting bolts, wheel set screws, or taper-lock hubs.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；停机断电挂牌后检查安装螺栓、叶轮顶丝、锥套是否松动或缺失。
+  fix: 按手册 5.6 检查并按厂家要求紧固/更换螺栓、顶丝、锥套；不编造螺栓扭矩值或螺纹规格。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r4
+    quote: Loose mounting bolts, wheel set screws, or taper-lock hubs.
+- id: c5
+  cause: 电机轴弯曲（Bent motor shaft.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后检查电机轴/联轴器同心度和弯曲，确认轴弯曲。
+  fix: 按手册 5.6 修复或更换电机/轴；由受训人员处理，不编造轴径、跳动阈值或备件号。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r5
+    quote: Bent motor shaft.
+- id: c6
+  cause: 电机轴承磨损（Worn motor bearings.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；停机断电后检查电机轴承有无异常游隙、磨损或过热痕迹。
+  fix: 按手册 5.6 更换磨损的电机轴承/电机；由受训人员处理，不编造轴承型号或润滑周期。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r6
+    quote: Worn motor bearings.
+- id: c7
+  cause: 电机不平衡（Motor out of balance.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；按手册 5.6 检查电机转子/叶轮平衡状态，确认不平衡。
+  fix: 按手册 5.6 做平衡检查/校正或更换电机；不编造剩余不平衡量或振动烈度限值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r7
+    quote: Motor out of balance.
+- id: c8
+  cause: 电机轴承需要润滑（Motor bearings need lubrication.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；按电机说明/手册 5.6 检查轴承润滑状态，确认缺油或润滑不良；手册未给润滑脂牌号、加注量或周期。
+  fix: 按电机说明和手册 5.6 对电机轴承进行润滑或更换；不混用润滑脂，不编造润滑周期、牌号或加注量。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r8
+    quote: Motor bearings need lubrication.
+- id: c9
+  cause: 系统共振或气流脉动（System resonance or pulsation.）
+  prior: low
+  confirm: 检查风管、支架和连接是否与风机发生共振或气流脉动，确认噪声随系统布置/工况变化；属系统边界。
+  fix: 属系统边界：按手册 3.2/3.3 检查并采取隔振、加固或调整风管措施；由责任方处理，不计设备本体故障，不编造噪声 dB 限值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.6 Excessive Noise（PDF p11），6.6-r9
+    quote: System resonance or pulsation.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（GPF-3-1208 02/24）；出现异常声响/振动、轴承温升过高、漏电、冒烟或大量漏水时立即停机断电撤人。检查叶轮/紧固件/电机/风管前必须停机、断电挂牌上锁（LOTO），待旋转部件完全停转后再作业；NP 无风机型号不适用风机条目；不编造噪声 dB、振动烈度、轴承型号或润滑周期阈值，不运行中拆护罩或伸手。

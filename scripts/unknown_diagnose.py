@@ -90,6 +90,7 @@ CARD_TO_TYPE = {
     "continuous_sand_filter": "continuous-sand-filter",
     "double_suction_pump": "double-suction-pump",
     "bio_odor_control": "bio-odor-control",
+    "dry_scrubber": "dry-scrubber",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",
     "dewatering_belt": "belt-filter",

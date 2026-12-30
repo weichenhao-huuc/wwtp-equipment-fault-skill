@@ -498,3 +498,8 @@
 {"id": "i504", "text": "哈希 LDO sc 溶解氧探头 CAP CODE FAULT", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
 {"id": "i505", "text": "在线溶解氧分析仪读数不准", "expect": "type:dissolved-oxygen-analyzer"}
 {"id": "i506", "text": "LDO sc Model 2 报 TEMP > 50 C", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
+{"id": "i503", "text": "AAF SAAF PORTA-Scrubber 干式化学除臭装置", "expect": "line:dry-scrubber-aaf-porta"}
+{"id": "i504", "text": "SAAF PORTA-Scrubber PS-500 出口异味", "expect": "line:dry-scrubber-aaf-porta"}
+{"id": "i505", "text": "干式化学洗涤塔 风量低", "expect": "type:dry-scrubber"}
+{"id": "i506", "text": "干式除臭装置", "expect": "type:dry-scrubber"}
+{"id": "i507", "text": "生物除臭设备 出口臭气", "expect": "type:bio-odor-control"}

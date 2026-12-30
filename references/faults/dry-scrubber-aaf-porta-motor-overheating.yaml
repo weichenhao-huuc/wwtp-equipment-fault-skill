@@ -1,0 +1,104 @@
+# 干式化学除臭装置：电机过热（Motor Overheating）；AAF SAAF PORTA-Scrubber 手册 6.0 第 6.5 节（PDF p11），6.5-r1–6.5-r5
+# 原文 NOTE：A normal motor will operate at 174ºF.
+# 知识源：references/manuals/dry-scrubber-aaf-porta.md
+id: dry-scrubber-aaf-porta-motor-overheating
+equipment: 干式化学除臭装置
+applies_to:
+  brand: AAF International（AAF）
+  series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+  models:
+  - "PS-200（带电型号，集成风机 1/2 hp）"
+  - "PS-500（带电型号，集成风机 3.0 hp）"
+  - "PS-200NP（无风机）"
+  - "PS-500NP（无风机）"
+title: "AAF SAAF PORTA-Scrubber 干式化学除臭装置：电机过热（Motor Overheating）"
+phenomenon:
+- AAF PORTA-Scrubber 电机过热
+- SAAF PORTA-Scrubber 电机温度高
+- 干式化学除臭装置 电机发烫
+- 干式洗涤塔 风机电机过热跳闸
+- 化学除臭装置 电机热保护动作
+- 除臭装置 电机温度报警
+triage:
+- id: q1
+  ask: 仅带电型号 PS-200/PS-500（PS-200NP/PS-500NP 无风机，选 f 跳过）：核对系统静压、供电电压、电机转速/电机状态、空气密度及接线：最符合哪项？
+  why: 6.5 Motor Overheating 列 5 条原因：实际系统静压低于预期、供电电压过高/过低、电机转速过高或电机故障、空气密度高于预期、电机接线错误/松动（原文为 Motor wired correctly or loose wiring connections.）。
+  options:
+  - key: "a"
+    text: 实际系统静压低于预期（阻力过小/旁通）
+    conclude:
+    - c1
+  - key: "b"
+    text: 供电电压过高或过低
+    conclude:
+    - c2
+  - key: "c"
+    text: 电机转速过高，或电机本身故障
+    conclude:
+    - c3
+  - key: "d"
+    text: 空气密度高于预期（如环境温度/海拔/气体条件变化）
+    conclude:
+    - c4
+  - key: "e"
+    text: 电机接线错误或接线端子/连接松动
+    conclude:
+    - c5
+  - key: "f"
+    text: 以上均未确认、无风机 NP 型号或不确定
+    other: 手册 6.5 Motor Overheating 列出的 5 条原因均尚未确认。请立即检查电机是否冒烟/焦糊/严重过热，必要时停机断电；再复核系统静压、供电电压、电机转速/状态、空气密度和接线。不要自行补造手册未列原因，也不要带电测接线端子。
+causes:
+- id: c1
+  cause: 实际系统静压低于预期（Actual system static pressure is lower than expected.）
+  prior: medium
+  confirm: 仅带电型号 PS-200/PS-500；测量系统静压并检查滤材是否缺失、旁通或系统阻力偏低，确认静压低于预期；不套用其他项目数值。
+  fix: 按手册 3.3/5.6 复核并恢复系统阻力/滤材安装，按设计调整风阀/系统；不擅自封堵排气口或改动安全联锁，不编造静压阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.5 Motor Overheating（PDF p11），6.5-r1
+    quote: Actual system static pressure is lower than expected.
+- id: c2
+  cause: 供电电压过高或过低（Voltage supplied to motor is too high or too low.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；由合格电工按 3.10 测量供电电压并核对电机铭牌/接线，确认电压过高或过低；不编造电压允许偏差。
+  fix: 断电后由合格电工按手册 3.10 检查电源、线路和接线，排除过/欠压；不编造电压阈值或保护整定值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.5 Motor Overheating（PDF p11），6.5-r2
+    quote: Voltage supplied to motor is too high or too low.
+- id: c3
+  cause: 电机转速过高或电机故障（Motor speed (RPM) too high or defective motor.）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；按 3.9/3.10 检查电机转速、运转电流/温升和电机本体状态，确认转速过高或电机故障；手册未给电流/温度保护定值。
+  fix: 断电后按手册 3.9/3.10/5.6 检查、维修或更换电机；由合格电工/受训人员处理，不编造转速、电流或温度阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.5 Motor Overheating（PDF p11），6.5-r3
+    quote: Motor speed (RPM) too high or defective motor.
+- id: c4
+  cause: 空气密度高于预期（Air density higher than expected.）
+  prior: low
+  confirm: 仅带电型号 PS-200/PS-500；核对环境温度、海拔、介质/气体工况是否使空气密度高于设计预期；属工况边界，不套用其他项目密度值。
+  fix: 属工况/设计边界：由责任方按手册 1.0/3.1 复核设备选型与工况；先降低负荷/停机保护电机，不擅自改造叶轮或电机，不编造空气密度/温度阈值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.5 Motor Overheating（PDF p11），6.5-r4
+    quote: Air density higher than expected.
+- id: c5
+  cause: 电机接线错误或接线连接松动（原文：Motor wired correctly or loose wiring connections.；原文如此，疑为 incorrectly）
+  prior: high
+  confirm: 仅带电型号 PS-200/PS-500；断电挂牌后由合格电工检查电机接线、端子、接触器和电缆连接，确认接线错误或连接松动；原文措辞按原样保留，不擅改为“correctly”。
+  fix: 断电挂牌后按手册 3.10 及电机接线图由合格电工纠正接线并紧固连接；不编造线径、端子扭矩或电压值。
+  sources:
+  - type: manual
+    doc: dry-scrubber-aaf-porta
+    section: 第 6 章 Troubleshooting，6.5 Motor Overheating（PDF p11），6.5-r5
+    quote: Motor wired correctly or loose wiring connections.
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（GPF-3-1208 02/24）；出现冒烟、焦糊、漏电、轴承/电机温升过高、异常声响/振动或大量漏水时立即停机断电撤人。检查电机/电源/接线前必须停机、断电挂牌上锁（LOTO）并验电，由合格电工处理；NP 无风机型号不适用风机条目；手册 NOTE 写正常电机运行温度为 174ºF，但未给保护整定或停机阈值，不编造温度/电压/电流阈值。

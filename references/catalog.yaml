@@ -1953,9 +1953,9 @@ categories:
 
   - id: odor-control
     name: 除臭设备
-    aka: [除臭设备, 臭气处理设备, 除臭系统, 生物除臭, 生物滤池, 生物滴滤, 生物脱臭]
+    aka: [除臭设备, 臭气处理设备, 除臭系统, 生物除臭, 生物滤池, 生物滴滤, 生物脱臭, 干式化学除臭, 干式化学洗涤塔, 干式洗涤塔, 化学除臭装置]
     typical_locations: [污水厂预处理区, 进水泵站/提升泵站, 格栅间, 污泥处理区, 除臭装置区]
-    traits: [生物滤池/生物滴滤或一体化成套生物除臭装置, 含生物填料、喷淋加湿/循环水、风机与压差/气体分析仪, 可集成活性炭抛光段]
+    traits: [生物滤池/生物滴滤或一体化成套生物除臭装置，或干式化学介质床/滤材干式洗涤塔；通常含臭气收集/进出风口，可配风机、压差表、气体分析仪及控制柜]
     types:
       - id: bio-odor-control
         name: 生物除臭设备（生物滤池/生物除臭成套装置）
@@ -1988,6 +1988,38 @@ categories:
               - bio-odor-control-cleanteq-caswell-gas-analyser-no-reading
               - bio-odor-control-cleanteq-caswell-outlet-h2s-high
               - bio-odor-control-cleanteq-caswell-sump-ph-low
+      - id: dry-scrubber
+        name: 干式化学除臭装置（干式化学洗涤塔）
+        status: active
+        aka: [干式化学除臭装置, 干式化学洗涤塔, 干式洗涤塔, 干式除臭装置, 干式化学除臭, 化学除臭装置, PORTA-Scrubber, SAAF PORTA-Scrubber]
+        typical_locations: [污水厂预处理区, 进水泵站/提升泵站, 格栅间, 污泥处理区, 除臭装置区]
+        traits:
+          - 干式化学介质床/滤材除臭，无喷淋循环水，不是生物滤池或活性炭吸附箱
+          - 罐体/壳体设底部进气、顶部出气、化学介质床和可选滤材，部分型号带集成风机/电机/叶轮，其余为无风机型号
+          - 常见故障：出口异味、风量低/高、振动大、电机过热、噪声大、风机不转
+        excludes:
+          - 生物除臭滤池/生物滴滤塔（归 bio-odor-control）、湿式化学洗涤塔/循环水泵/加药系统
+          - 独立活性炭吸附箱、离子/光催化/UV/植物液/臭氧除臭设备
+          - 独立风管、烟囱/排气筒、独立控制柜/PLC、独立风机/电机、加药撬或现场基础（仅作风管安装/基础/系统边界提示）
+          - Purafil ESD Vessel Scrubber / Purafil DBS 等其他品牌或未取证干式除臭装置
+        note: "当前只收 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP（dry-scrubber-aaf-porta）1 条 active 系列。主源为 AAF《SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP INSTALLATION, OPERATION, AND MAINTENANCE INSTRUCTIONS》（GPF-3-1208，02/24，英文，PDF 12 页）；AAF 官网产品页列 IOM GPF-3-120B，因未取回官网 120B 版 PDF 字节，实际核对的是 GPF-3-1208 02/24 公开副本并经 ManualsLib 第 11 页交叉核对，provenance 保守登记 third_party_copy，不标 official_pdf；主审按技术内容完整、故障表可逐行核对接受为 160 主源，版次差异保留。只覆盖 PS-200/PS-200NP/PS-500/PS-500NP：PS-200/PS-500 带集成风机（1/2 hp、3.0 hp），PS-200NP/PS-500NP 无风机；6.2-r1/r3、6.4-r1–r6、6.5 全部、6.6-r1–r8、6.7 全部仅适用带电型号，不套 NP。第 6 章 Troubleshooting（PDF p11）只有 Problem/Cause 两列、无 remedy 列，7 类现象/47 条原因按 6.1-r1–6.7-r5 全部入线建 7 条条目；条目 fix 是按原因及手册 3.x/4.0/5.x 归纳，不冒充原文 remedy。6.2-r8/r9、6.4-r7–r10、6.6-r9 属风管/安装结构/系统边界，6.5-r4 属空气密度工况边界，保留为边界检查、不计装置本体故障。6.5-r5 原文 Motor wired correctly or loose wiring connections. 疑为 incorrectly，按原文照录不改；手册仅注正常电机运行 174ºF、最大压降 3.0 in. w.g.、滤材脏堵压差向 3.0 in. w.g. 升高及冷凝水时约 2.5 in. w.g. 假偏高，不把出口 H2S/NH3、介质寿命/装填量、滤材周期、振动烈度、噪声 dB 等写成通用阈值，不套其他手册。C 岗无同品牌同系列公开四要素案例；既有低置信弱旁证 chuanwei-odor-system-carbon-saturation-2023、rock-creek-wrrf-carbon-breakthrough-2025 仅挂 6.1-r1，均跨品牌/跨设备且非型号级，不套数值；其余 46 条原因零案例，无整条零案例。"
+        lines:
+          - id: dry-scrubber-aaf-porta
+            brand: AAF International（AAF）
+            series: SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP 干式化学除臭装置（GPF-3-1208 02/24）
+            models: ["PS-200（带电型号，集成风机 1/2 hp）", "PS-500（带电型号，集成风机 3.0 hp）", "PS-200NP（无风机）", "PS-500NP（无风机）"]
+            status: active
+            manual: dry-scrubber-aaf-porta
+            aliases: [AAF, SAAF, PORTA-Scrubber, SAAF PORTA-Scrubber, AAF PORTA-Scrubber, AAF 干式化学除臭装置, SAAF 干式洗涤塔, PS-200, PS-200NP, PS-500, PS-500NP, dry-scrubber-aaf-porta]
+            note: "主源为 AAF International《SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP INSTALLATION, OPERATION, AND MAINTENANCE INSTRUCTIONS》（文档号 GPF-3-1208，版次 02/24，英文，12 页；官方产品页列 IOM GPF-3-120B，官网 120B PDF 未取回，实际核对 manuals.plus 公开副本并以 manualslib 第 11 页交叉核对，来源性质 third_party_copy）。主审接受为 160 主源，只收 PS-200/PS-200NP/PS-500/PS-500NP；PS-200/PS-500 带集成风机（1/2 hp、3.0 hp），PS-200NP/PS-500NP 无风机，风机相关 6.2-r1/r3、6.4-r1–r6、6.5 全部、6.6-r1–r8、6.7 全部不套 NP。第 6 章 6.0 Troubleshooting（p11）7 类现象/47 条原因，按 6.1-r1–6.7-r5 建 7 条条目；原文只有 Problem/Cause 两列无 remedy 列，条目的 fix 由原因与手册 3.x/4.0/5.x 维护章节归纳，不冒充原文处置、不编造数值；6.2-r8/r9、6.4-r7–r10、6.6-r9 属风管/安装结构/系统边界，6.5-r4 属空气密度工况边界；6.5-r5 原文 Motor wired correctly or loose wiring connections. 按原样保留（疑为 incorrectly）。手册无出口 H2S/NH3、介质寿命、装填量、滤材周期、振动烈度、噪声 dB 等阈值，不套其他手册。C 岗无同品牌同系列公开四要素案例；两条低置信弱旁证 chuanwei-odor-system-carbon-saturation-2023、rock-creek-wrrf-carbon-breakthrough-2025 仅挂 6.1-r1，不套数值、不计型号级覆盖；其余 46 条原因零案例。"
+            entries:
+              - dry-scrubber-aaf-porta-odors-smells
+              - dry-scrubber-aaf-porta-airflow-low
+              - dry-scrubber-aaf-porta-airflow-high
+              - dry-scrubber-aaf-porta-excessive-vibration
+              - dry-scrubber-aaf-porta-motor-overheating
+              - dry-scrubber-aaf-porta-excessive-noise
+              - dry-scrubber-aaf-porta-fan-not-operating
 
   - id: conveying
     name: 输送设备

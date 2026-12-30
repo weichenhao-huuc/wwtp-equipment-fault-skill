@@ -615,6 +615,16 @@ manuals:
     note: 'Queensland Urban Utilities（QUU）受控公开技术手册《SP011 Caswell Street East Brisbane SPS Biological Odour Control Facility OM Manual》（封面 O&M Manual-1676-220210，Project 1676，内页日期 April 2010，Q-Pulse Id TMS1121，Active 10/12/2014；PDF 338 页，第 1–33 页为 CleanTeQ 完整 O&M，含 CleanTeQ 标志/责任人/第 4 章故障表）。实际取得途径为 device.report 第三方 PDF 镜像（Cloudflare 浏览器验证后下载 18,362,676 bytes PDF，正文/页眉/页脚与 QUU 受控页一致），未取得 QUU 官网直链，故保守登记 third_party_copy；PDF 元数据标题误为无关的 Magnehelic Differential Pressure Gages，不采信。只覆盖 Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置，不外推 CleanTeQ 其他项目、独立活性炭吸附、化学洗涤或其他品牌。'
     excerpt_date: '2026-12-30'
 
+  dry-scrubber-aaf-porta:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://manuals.plus/aaf/porta-dry-gas-scrubber-manual
+    extra_urls:
+      - https://www.aafintl.com/en/commercial/browse-products/commercial/gas-phase-standard-equipment/saaf-porta-scrubber
+      - https://www.manualslib.com/manual/1640933/Aaf-Saaf-Porta-Scrubber-Ps-200.html?page=11
+    note: 'AAF International《SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP INSTALLATION, OPERATION, AND MAINTENANCE INSTRUCTIONS》（文档号 GPF-3-1208，版次 02/24，英文，12 页）。AAF 官网产品页公开列出 IOM 文件 GPF-3-120B，但本次未取回官网 120B 版 PDF 字节；实际逐页核对的是 manuals.plus 公开副本 GPF-3-1208 02/24，并用 ManualsLib 第 11 页对第 6 章故障表交叉核对，来源性质保守登记 third_party_copy，不改标 official_pdf。只覆盖 PS-200/PS-200NP/PS-500/PS-500NP：PS-200/PS-500 带集成风机（1/2 hp、3.0 hp），PS-200NP/PS-500NP 无风机。第 6 章 6.0 Troubleshooting（p11）只有 Problem/Cause 两列，7 类现象/47 条原因（6.1-r1–6.7-r5），无独立 remedy 列；条目 fix 由原因及手册 3.x/4.0/5.x 归纳，不冒充原文。6.5-r5 原文 Motor wired correctly or loose wiring connections. 按原文保留；不把 174ºF 电机注、3.0 in. w.g. 压降、2.5 in. w.g. 冷凝水假偏高等写成跨型号通用阈值。'
+    excerpt_date: '2026-12-30'
+
   sodium-hypochlorite-generator-jesco-easychlorgen:
     source_tier: official_pdf
     verified_at: '2026-12-30'

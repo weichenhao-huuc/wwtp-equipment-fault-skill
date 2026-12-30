@@ -1034,3 +1034,10 @@
 {"id": "c1034", "kind": "diagnose", "text": "Hach LDO sc Model 2 溶解氧传感器过程温度高于 50 °C", "expect": "dissolved-oxygen-analyzer-hach-ldo-temp-above-50"}
 {"id": "c1035", "kind": "diagnose", "text": "哈希 LDO sc Model 2 溶解氧传感器 CAP CODE FAULT 报警", "expect": "dissolved-oxygen-analyzer-hach-ldo-cap-code-fault"}
 {"id": "c1036", "kind": "vague", "text": "Hach LDO sc Model 2 溶解氧传感器读数漂移", "expect": null, "note": "该手册第10章未把读数漂移单列为故障条目，不硬凑"}
+{"id": "c1029", "kind": "diagnose", "text": "AAF SAAF PORTA-Scrubber 干式化学除臭装置出口有异味臭味", "expect": "dry-scrubber-aaf-porta-odors-smells"}
+{"id": "c1030", "kind": "diagnose", "text": "AAF PORTA-Scrubber 风量低", "expect": "dry-scrubber-aaf-porta-airflow-low"}
+{"id": "c1031", "kind": "diagnose", "text": "AAF PORTA-Scrubber 干式化学除臭装置风量过高", "expect": "dry-scrubber-aaf-porta-airflow-high"}
+{"id": "c1032", "kind": "diagnose", "text": "SAAF PORTA-Scrubber 振动大", "expect": "dry-scrubber-aaf-porta-excessive-vibration"}
+{"id": "c1033", "kind": "diagnose", "text": "AAF PORTA-Scrubber 电机过热", "expect": "dry-scrubber-aaf-porta-motor-overheating"}
+{"id": "c1034", "kind": "diagnose", "text": "SAAF PORTA-Scrubber 运行噪声过大", "expect": "dry-scrubber-aaf-porta-excessive-noise"}
+{"id": "c1035", "kind": "diagnose", "text": "AAF PORTA-Scrubber PS-500 风机不转", "expect": "dry-scrubber-aaf-porta-fan-not-operating"}

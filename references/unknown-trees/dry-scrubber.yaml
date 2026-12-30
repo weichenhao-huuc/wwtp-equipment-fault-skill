@@ -1,0 +1,530 @@
+# 通用干式化学除臭装置未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: dry-scrubber
+name: 干式化学除臭装置（干式化学洗涤塔，未确认系列/型号）
+category: odor-control
+catalog_status: active
+safety:
+  - 干式化学除臭装置可能处理含 H2S、NH3 等有毒有害或有异味的臭气，化学介质/滤材可能含氧化剂、碱或重金属成分；检查、换料或打开检修口前先确认系统状态，按有限空间、气体检测、通风、防坠落和监护要求办理许可，禁止单独进入或运行中打开介质床。
+  - 检修风机、电机、电气控制或转动部件前必须停机、断电、验电、挂牌上锁（LOTO），确认叶轮完全停转并防止误启动；电气作业由合格电工或受训人员处理，不短接过流、风量、气体报警或急停联锁。
+  - 更换化学介质/滤材时按粉尘、化学品和眼睛皮肤防护要求佩戴手套、护目镜、口罩/呼吸防护；废介质、废滤材分类收集并按项目及 SDS 要求处置；不得把不同介质或不同厂家滤材混用。
+  - 出现漏电、冒烟、焦糊、严重电机/轴承过热、异常声响/振动、大量漏水或臭气大量外逸时立即按急停/停机程序处置并撤人；未知型号不输出风量、静压、出口 H2S/NH3 浓度、介质寿命、装填量、滤材更换周期、振动烈度、噪声 dB、电压/转速/温度保护等具体阈值，不套用其他项目或品牌数值，不自行拆介质床、叶轮或补造手册未列原因。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      odors:
+        text: 出口有异味/臭味、除臭效果差或出口臭气浓度高
+        next: q_odors
+      airflow_low:
+        text: 风量不足、抽风量低或风量低报警
+        next: q_airflow_low
+      airflow_high:
+        text: 风量过大、风量高报警或风量超过设计值
+        next: q_airflow_high
+      vibration:
+        text: 设备/风机异常振动、机体抖动或振动超标
+        next: q_vibration_fan
+      motor_hot:
+        text: 电机过热、发烫、温度高或热保护动作（仅带风机型号）
+        next: q_motor_hot
+      noise:
+        text: 噪声过大、异响或金属摩擦声
+        next: q_noise_fan
+      fan_stop:
+        text: 带风机型号的风机不转、不启动或跳停
+        next: q_fan_stop
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_odors:
+    ask: 先不拆机，核对化学介质运行/换料记录、滤材是否缺失或破损、介质是否按设计选型：最符合哪项？
+    options:
+      spent:
+        text: 化学介质已到寿命、长期未换或出口异味在介质耗尽后出现
+        result: o_odors_media_spent
+      filters:
+        text: 滤材缺失、破损、未装好或明显旁通
+        result: o_odors_filters
+      wrong_media:
+        text: 装入了与设计不符的介质（错型号/错介质）
+        result: o_odors_wrong_media
+      unknown:
+        text: 三项都未确认或看不出来
+        result: o_need_observation
+  q_airflow_low:
+    ask: 先看风阀/阀门开度；带风机型号再查叶轮转向和电机转速（无风机型号跳过风机项）：最符合哪项？
+    options:
+      direction:
+        text: 带风机型号，风机叶轮转向相反
+        result: o_low_direction
+      rpm:
+        text: 带风机型号，电机转速低于正常或供电异常/电机故障
+        result: o_low_rpm
+      damper:
+        text: 风阀或阀门未调好、开度不足或误关
+        result: o_low_damper
+      neither:
+        text: 都未发现、无风机型号或不确定
+        next: q_airflow_low_duct
+  q_airflow_low_duct:
+    ask: 检查风管、滤材、进出风口防护网及冷凝水/结冰：是否漏风/堵塞、滤材脏堵、防护网堵塞，或介质/滤材受潮结冰？
+    options:
+      duct:
+        text: 风管漏风、堵塞、塌陷或有异物
+        result: o_low_duct
+      filters:
+        text: 滤材脏堵（压差表读数向高值升高）
+        result: o_low_filters_dirty
+      guards:
+        text: 进风口或出风口防护网被杂物堵塞
+        result: o_low_guards
+      condensation:
+        text: 介质/滤材受潮、冷凝水遮堵或排水不畅
+        result: o_low_condensation
+      freezing:
+        text: 滤材含水且在低温下结冰，造成通风受阻
+        result: o_low_freezing
+      neither:
+        text: 以上均未发现或无法判断
+        next: q_airflow_low_system
+  q_airflow_low_system:
+    ask: 最后核对系统静压和风管布置：实际系统静压是否高于预期，或风管弯头离风机出口太近、风管设计不合理？
+    options:
+      static_high:
+        text: 实际系统静压明显高于预期
+        result: o_low_static_high
+      elbow:
+        text: 风管弯头离风机出口太近
+        result: o_low_elbow
+      design:
+        text: 风管设计不合理（管径/阻力/走向明显不当）
+        result: o_low_design
+      unknown:
+        text: 都不确定或尚未测量
+        result: o_need_observation
+  q_airflow_high:
+    ask: 检查系统静压、滤材是否缺装、风阀/阀门开度；带风机型号再查电机转速：最符合哪项？
+    options:
+      static_low:
+        text: 实际系统静压明显低于预期（阻力过小/旁通）
+        result: o_high_static_low
+      rpm_high:
+        text: 带风机型号，电机转速高于正常或供电异常
+        result: o_high_rpm
+      filters_missing:
+        text: 滤材未安装或漏装，存在旁通
+        result: o_high_filters_missing
+      damper:
+        text: 风阀或阀门未调好、开度过大
+        result: o_high_damper
+      unknown:
+        text: 以上均未确认或无法判断
+        result: o_need_observation
+  q_vibration_fan:
+    ask: 带风机型号（无风机型号跳过风机项）：检查安装螺栓、叶轮顶丝/锥套、叶轮、电机轴、轴承和平衡：最符合哪项？
+    options:
+      fasteners:
+        text: 安装螺栓、叶轮顶丝或锥套松动
+        result: o_vib_fasteners
+      wheel_worn:
+        text: 叶轮磨损或腐蚀
+        result: o_vib_wheel_worn
+      wheel_debris:
+        text: 叶轮积垢或异物附着
+        result: o_vib_wheel_debris
+      shaft:
+        text: 电机轴弯曲
+        result: o_vib_shaft
+      bearing:
+        text: 电机轴承磨损
+        result: o_vib_bearing
+      balance:
+        text: 电机不平衡
+        result: o_vib_motor_balance
+      neither:
+        text: 都未发现、无风机型号或不确定
+        next: q_vibration_base
+  q_vibration_base:
+    ask: 再查支撑结构和基础：支撑是否不足、缺少交叉支撑、基础薄弱/共振，或基础不平不水平？
+    options:
+      support:
+        text: 安装结构/支撑不足
+        result: o_vib_support
+      bracing:
+        text: 支撑结构交叉支撑不足
+        result: o_vib_bracing
+      foundation:
+        text: 基础薄弱或存在共振
+        result: o_vib_foundation
+      level:
+        text: 基础不平、不水平
+        result: o_vib_level
+      unknown:
+        text: 均未确认或无法判断
+        result: o_need_observation
+  q_motor_hot:
+    ask: 仅带风机型号：核对系统静压、供电电压、电机转速/状态、空气密度及接线：最符合哪项？
+    options:
+      static_low:
+        text: 实际系统静压低于预期（阻力过小/旁通）
+        result: o_hot_static_low
+      voltage:
+        text: 供电电压过高或过低
+        result: o_hot_voltage
+      rpm_motor:
+        text: 电机转速过高，或电机本身故障
+        result: o_hot_rpm_motor
+      density:
+        text: 空气密度高于预期（环境温度/海拔/气体条件变化）
+        result: o_hot_air_density
+      wiring:
+        text: 电机接线错误或接线端子/连接松动
+        result: o_hot_wiring
+      unknown:
+        text: 以上均未确认、无风机型号或不确定
+        result: o_need_observation
+  q_noise_fan:
+    ask: 带风机型号（无风机型号跳过风机项）：检查叶轮是否擦壳/磨损/积垢，紧固件、电机轴、轴承、平衡和润滑：最符合哪项？
+    options:
+      rubbing:
+        text: 叶轮在壳体内摩擦/刮擦
+        result: o_noise_rub
+      wheel_worn:
+        text: 叶轮磨损或腐蚀
+        result: o_noise_wheel_worn
+      debris:
+        text: 叶轮有积垢或异物
+        result: o_noise_debris
+      loose:
+        text: 安装螺栓、叶轮顶丝或锥套松动
+        result: o_noise_loose
+      shaft:
+        text: 电机轴弯曲
+        result: o_noise_shaft
+      bearing:
+        text: 电机轴承磨损
+        result: o_noise_bearing
+      balance:
+        text: 电机不平衡
+        result: o_noise_balance
+      lube:
+        text: 电机轴承需要润滑
+        result: o_noise_lube
+      resonance:
+        text: 怀疑系统共振或气流脉动（风管/支架/系统）
+        result: o_noise_resonance
+      unknown:
+        text: 以上均未确认、无风机型号或不确定
+        result: o_need_observation
+  q_fan_stop:
+    ask: 仅适用带风机型号：检查接线、供电电压、熔断器/断路器、上游电源及电机：最符合哪项？
+    options:
+      wiring:
+        text: 电机接线错误或接线端子/连接松动
+        result: o_fan_wiring
+      voltage:
+        text: 供电电压不正确（过高/过低/缺相）
+        result: o_fan_voltage
+      protection:
+        text: 熔断器或断路器损坏/跳闸
+        result: o_fan_protection
+      power_off:
+        text: 上游电源被关断（开关、急停或联锁未复位）
+        result: o_fan_power_off
+      motor:
+        text: 电机本身故障/烧损
+        result: o_fan_motor
+      unknown:
+        text: 以上均未确认，或设备为无风机型号
+        result: o_need_observation
+outcomes:
+  o_odors_media_spent:
+    level: confirmed
+    title: 化学介质耗尽/失效
+    finding: 出口有异味，结合运行/换料记录及现场检查确认化学介质耗尽或失效。
+    action: 按手册更换化学介质并处置废介质，换料后按启动程序恢复运行；更换前停机断电挂牌（LOTO）、隔离气流，按粉尘/化学品防护执行；不套用其他项目寿命、装填量或出口浓度阈值。
+    needs: 介质运行/换料记录、介质类型和设备铭牌。
+  o_odors_filters:
+    level: confirmed
+    title: 滤材缺失或损坏
+    finding: 停机检查发现滤材缺失、破损、未装到位或旁通，导致除臭效果下降。
+    action: 按手册补装/更换滤材并保证方向、压紧和固定正确；拆装前停机断电挂牌（LOTO），按粉尘防护处理旧滤材。
+    needs: 滤材检查照片和更换记录。
+  o_odors_wrong_media:
+    level: suspected
+    title: 安装了错误介质
+    finding: 核对设计选型、介质标识和装填记录，发现介质与设计不符。
+    action: 按设计/手册核对并更换为设计所选介质，不混用不同厂家或介质；更换前落实停机断电、隔离和化学品防护，不自行改变装填量或粒径。
+    needs: 设计选型、介质标识和装填记录。
+  o_low_direction:
+    level: confirmed
+    title: 风机叶轮转向错误（带风机型号）
+    finding: 核对电机接线/相序和叶轮实际转向，确认叶轮转向与设计相反，风量偏低。
+    action: 断电挂牌后由合格电工检查并纠正风机叶轮转向；无风机型号不适用。
+    needs: 电机接线和叶轮转向检查记录。
+  o_low_rpm:
+    level: confirmed
+    title: 电机转速过低或供电/电机异常（带风机型号）
+    finding: 供电电压、接线或电机转速异常，电机转速低于正常，风量偏低。
+    action: 断电挂牌后由合格电工检查供电、接线和电机，必要时维修/更换电机；不编造转速或电压阈值，无风机型号不适用。
+    needs: 供电电压、接线和电机检查记录。
+  o_low_damper:
+    level: confirmed
+    title: 风阀或阀门未调好
+    finding: 风阀/阀门开度不足或误关，导致系统风量偏低。
+    action: 按手册/设计检查并调整风阀或阀门开度；调整前确认系统状态，不擅自改变未给出的整定值。
+    needs: 风阀/阀门开度和系统调试记录。
+  o_low_duct:
+    level: confirmed
+    title: 风管泄漏或堵塞
+    finding: 风管连接、软接或管内有漏风、堵塞、塌陷或异物，导致风量偏低。
+    action: 停机断电挂牌后按手册检查并消除风管漏风、堵塞、塌陷或异物，恢复密封连接；拆风管前确认无有毒气体并按受限空间/气体检测要求执行。
+    needs: 风管漏点/堵塞位置照片和修复记录。
+  o_low_filters_dirty:
+    level: confirmed
+    title: 滤材脏堵
+    finding: 滤材脏堵、压差表读数向高值升高，导致风量偏低；已先排除冷凝水造成的压差假偏高。
+    action: 按手册更换或清洁滤材，换化学介质时同步更换滤材；拆过滤器前停机断电挂牌，按粉尘防护处理旧滤材，不编造更换周期。
+    needs: 滤材压差记录和更换照片。
+  o_low_guards:
+    level: confirmed
+    title: 进/出风口防护网堵塞
+    finding: 进风口或出风口防护网被杂物堵塞，导致风量偏低。
+    action: 停机断电挂牌并确认风机停转后，按手册清理防护网及杂物；不运行中伸手或拆护罩。
+    needs: 防护网清理照片。
+  o_low_elbow:
+    level: suspected
+    title: 风管弯头距风机出口太近（安装边界）
+    finding: 风管第一个弯头距风机出口过近，导致风量偏低；属安装/风管边界。
+    action: 由责任方按手册和设计调整弯头距离或风管走向；不计设备本体故障，不自行改动安全联锁。
+    needs: 风管布置照片和设计图。
+  o_low_design:
+    level: suspected
+    title: 风管设计不合理（系统边界）
+    finding: 风管管径、阻力或走向不符合设计，系统风量偏低；属系统设计边界。
+    action: 由设计/责任方复核并整改风管设计；不计设备本体故障，不编造风量或静压限值。
+    needs: 风管设计图和系统静压/风量记录。
+  o_low_condensation:
+    level: confirmed
+    title: 冷凝水遮堵滤材/化学介质
+    finding: 系统冷凝水或排水不畅，使滤材和/或化学介质受潮遮堵，风量偏低。
+    action: 按手册排除冷凝水、检查排水并干燥系统；受潮板结或失效的介质按手册更换，滤材按手册更换；不编造排水周期或湿度阈值。
+    needs: 冷凝水/排水检查记录和介质照片。
+  o_low_freezing:
+    level: confirmed
+    title: 滤材含水低温结冰
+    finding: 滤材含水且环境低温，滤材结冰造成通风受阻、风量偏低。
+    action: 按手册停机化冰、排除水分并更换冻结/破损滤材；户外低温按现场防冻规程处理，不编造加热温度或防冻阈值。
+    needs: 现场温度、滤材结冰照片和更换记录。
+  o_low_static_high:
+    level: suspected
+    title: 实际系统静压高于预期
+    finding: 实测系统静压高于设计预期，滤材/介质床/风管/阀件等系统阻力过大，风量偏低。
+    action: 按手册检查并排除系统异常阻力；系统设计或风管问题由责任方复核整改，不擅自改动介质床或安全联锁，不套用静压阈值。
+    needs: 系统静压记录和阻力排查记录。
+  o_high_static_low:
+    level: suspected
+    title: 实际系统静压低于预期
+    finding: 实测系统静压低于设计预期（阻力过小、旁通或滤材缺失），风量偏高。
+    action: 按手册复核系统阻力与安装完整性，恢复滤材/密封并按设计调整系统；不擅自封堵排气口或改动安全联锁，不编造静压限值。
+    needs: 系统静压记录和滤材/密封检查记录。
+  o_high_rpm:
+    level: confirmed
+    title: 电机转速过高（带风机型号）
+    finding: 供电电压、接线或电机异常，电机转速明显高于正常，风量偏高。
+    action: 断电挂牌后由合格电工检查供电、接线和电机，必要时维修/更换电机；不编造转速或电压阈值，无风机型号不适用。
+    needs: 供电电压、接线和电机检查记录。
+  o_high_filters_missing:
+    level: confirmed
+    title: 滤材未安装或漏装
+    finding: 停机检查发现滤材缺失、漏装或未压紧，造成旁通和风量偏高。
+    action: 按手册安装全部滤材并压紧固定，检查密封和旁通；拆装前停机断电挂牌（LOTO），按粉尘防护处理旧滤材。
+    needs: 滤材安装照片和检查记录。
+  o_high_damper:
+    level: confirmed
+    title: 风阀或阀门开度过大/未调好
+    finding: 风阀或阀门开度过大、未按设计调整，导致风量偏高。
+    action: 按手册/设计检查并调整风阀或阀门开度；调整前确认系统状态，不擅自改变未给出的整定值。
+    needs: 风阀/阀门开度和调试记录。
+  o_vib_fasteners:
+    level: confirmed
+    title: 安装螺栓、叶轮顶丝或锥套松动（带风机型号）
+    finding: 停机检查发现安装螺栓、叶轮顶丝或锥套松动，设备/风机振动偏大。
+    action: 断电挂牌并确认叶轮停转后，按手册和厂家要求紧固或更换螺栓、顶丝、锥套；不编造螺栓扭矩或备件号。
+    needs: 紧固件检查/紧固记录。
+  o_vib_wheel_worn:
+    level: suspected
+    title: 风机叶轮磨损或腐蚀（带风机型号）
+    finding: 停机检查发现叶轮磨蚀、变形，导致振动偏大。
+    action: 按手册检查并更换磨损/腐蚀叶轮；断电挂牌，按厂家备件要求选型，不编造叶轮尺寸或间隙。
+    needs: 叶轮照片和更换记录。
+  o_vib_wheel_debris:
+    level: confirmed
+    title: 风机叶轮积垢或异物附着（带风机型号）
+    finding: 停机检查发现叶轮表面积垢/异物，动平衡破坏导致振动偏大。
+    action: 按手册清理叶轮积垢和异物，清理后确认无损伤和松动；断电挂牌，不编造清理周期。
+    needs: 叶轮清理前后照片。
+  o_vib_shaft:
+    level: teardown
+    title: 电机轴弯曲（带风机型号）
+    finding: 停机检查/测量发现电机轴弯曲，联轴器对中不良并引起振动。
+    action: 按手册检查、校准或更换弯曲的电机/轴；由受训人员处理，不编造轴径、跳动阈值或备件号。
+    needs: 电机轴检查记录。
+  o_vib_bearing:
+    level: teardown
+    title: 电机轴承磨损（带风机型号）
+    finding: 停机检查发现电机轴承磨损、游隙过大或异常，引起振动。
+    action: 按手册更换磨损的电机轴承/电机；由受训人员维修，不编造轴承型号、润滑周期或振动烈度限值。
+    needs: 电机轴承检查/更换记录。
+  o_vib_motor_balance:
+    level: teardown
+    title: 电机不平衡（带风机型号）
+    finding: 检查确认电机/转子不平衡，引起振动。
+    action: 按手册做平衡检查、校正或更换电机；由专业人员处理，不编造剩余不平衡量或振动烈度限值。
+    needs: 电机平衡检查记录。
+  o_vib_support:
+    level: suspected
+    title: 安装支撑/结构不足（安装边界）
+    finding: 安装基础、支架或平台支撑不足，设备振动偏大；属安装结构边界。
+    action: 由结构设计/安装责任方按手册补强支撑；不计设备本体故障，不自行在承重结构上开孔或焊接。
+    needs: 支撑结构照片和结构复核记录。
+  o_vib_bracing:
+    level: suspected
+    title: 支撑结构交叉支撑不足（安装边界）
+    finding: 支架或平台缺少交叉支撑、明显晃动，设备振动偏大；属安装结构边界。
+    action: 由结构设计/安装责任方按手册增设或整改交叉支撑；不自行在承重结构上施焊，不编造型钢规格。
+    needs: 支撑结构照片和整改记录。
+  o_vib_foundation:
+    level: suspected
+    title: 基础薄弱或共振（土建/安装边界）
+    finding: 基础强度/刚度不足或与设备发生共振，设备振动偏大；属土建/安装边界。
+    action: 由设计/土建责任方按手册加固基础、调整隔振；不做运行中加固，不编造基础尺寸或混凝土标号。
+    needs: 基础检查记录和振动观察记录。
+  o_vib_level:
+    level: confirmed
+    title: 基础不平或不水平（安装边界）
+    finding: 基础平面度或水平度超差，设备安装不水平，振动偏大；属安装边界。
+    action: 停机后由安装责任方按手册对基础找平、垫实并紧固地脚；不编造水平度允许偏差，不运行时调整垫铁。
+    needs: 基础水平检查记录。
+  o_hot_static_low:
+    level: suspected
+    title: 系统静压偏低导致电机过热（带风机型号）
+    finding: 实际系统静压低于预期（阻力过小/旁通/滤材缺失），风量偏大导致电机过热。
+    action: 按手册复核并恢复系统阻力/滤材安装，按设计调整风阀或系统；不擅自封堵排气口或改动安全联锁，不编造静压阈值。
+    needs: 系统静压记录和滤材/密封检查记录。
+  o_hot_voltage:
+    level: confirmed
+    title: 供电电压过高或过低（带风机型号）
+    finding: 供电电压超出电机铭牌要求，电机发热、过热。
+    action: 断电挂牌后由合格电工按手册检查电源、线路和接线，排除过/欠压；不编造电压阈值或保护整定值。
+    needs: 供电电压记录和电气检查记录。
+  o_hot_rpm_motor:
+    level: suspected
+    title: 电机转速过高或电机故障（带风机型号）
+    finding: 电机转速过高或电机本体故障，导致电机过热。
+    action: 断电挂牌后由合格电工/受训人员按手册检查转速、电机状态，维修或更换电机；不编造转速、电流或温度阈值。
+    needs: 转速/电机检查记录。
+  o_hot_air_density:
+    level: suspected
+    title: 空气密度高于预期（工况边界）
+    finding: 环境温度、海拔或气体工况使空气密度高于设计预期，电机负荷增大而过热；属工况边界。
+    action: 由责任方按手册复核设备选型与工况；先降低负荷或停机保护电机，不擅自改造叶轮或电机，不编造空气密度/温度阈值。
+    needs: 现场工况、环境温度和设计选型资料。
+  o_hot_wiring:
+    level: confirmed
+    title: 电机接线错误或连接松动（带风机型号）
+    finding: 电机接线错误或接线端子/连接松动，导致电机过热；原文故障表措辞按原样保留。
+    action: 断电挂牌并验电后，由合格电工按手册和电机接线图纠正接线、紧固连接；不编造线径、端子扭矩或电压值。
+    needs: 接线检查照片和电气检查记录。
+  o_noise_rub:
+    level: teardown
+    title: 风机叶轮擦壳/摩擦（带风机型号）
+    finding: 叶轮在壳体内摩擦或刮擦，运行噪声/金属摩擦声异常。
+    action: 断电挂牌并确认叶轮停转后，按手册检查并调整、修复或更换叶轮/损坏部件；不编造间隙值或备件号。
+    needs: 叶轮/壳体检查照片。
+  o_noise_wheel_worn:
+    level: suspected
+    title: 风机叶轮磨损或腐蚀（带风机型号）
+    finding: 叶轮磨损、腐蚀或变形，运行噪声异常。
+    action: 按手册更换磨损/腐蚀叶轮；按型号/序列号向厂家订购备件，不编造叶轮尺寸或部件号。
+    needs: 叶轮照片和更换记录。
+  o_noise_debris:
+    level: confirmed
+    title: 风机叶轮积垢/异物（带风机型号）
+    finding: 叶轮表面积垢或异物，运行噪声异常。
+    action: 断电挂牌后按手册清理叶轮积垢/异物并确认无损伤、无松动；不编造清理周期。
+    needs: 叶轮清理前后照片。
+  o_noise_loose:
+    level: confirmed
+    title: 紧固件松动（带风机型号）
+    finding: 安装螺栓、叶轮顶丝或锥套松动，运行噪声异常。
+    action: 断电挂牌并确认叶轮停转后，按手册和厂家要求紧固/更换螺栓、顶丝、锥套；不编造扭矩值或螺纹规格。
+    needs: 紧固件检查/紧固记录。
+  o_noise_shaft:
+    level: teardown
+    title: 电机轴弯曲（带风机型号）
+    finding: 电机轴弯曲，运行噪声异常。
+    action: 按手册修复或更换电机/轴；由受训人员处理，不编造轴径、跳动阈值或备件号。
+    needs: 电机轴检查记录。
+  o_noise_bearing:
+    level: teardown
+    title: 电机轴承磨损（带风机型号）
+    finding: 电机轴承磨损或异常，运行噪声异常。
+    action: 按手册更换磨损的电机轴承/电机；由受训人员处理，不编造轴承型号或润滑周期。
+    needs: 电机轴承检查/更换记录。
+  o_noise_balance:
+    level: teardown
+    title: 电机不平衡（带风机型号）
+    finding: 电机转子/叶轮不平衡，运行噪声异常。
+    action: 按手册做平衡检查/校正或更换电机；不编造剩余不平衡量或振动烈度限值。
+    needs: 电机平衡检查记录。
+  o_noise_lube:
+    level: confirmed
+    title: 电机轴承需要润滑（带风机型号）
+    finding: 按电机说明/手册检查确认电机轴承缺油或润滑不良，运行噪声异常。
+    action: 按电机说明和手册对轴承润滑或更换；不混用润滑脂，不编造润滑周期、牌号或加注量。
+    needs: 电机轴承润滑/检查记录。
+  o_noise_resonance:
+    level: suspected
+    title: 系统共振或气流脉动（系统边界）
+    finding: 风管、支架或连接与风机发生共振/气流脉动，噪声过大；属系统边界。
+    action: 由责任方按手册采取隔振、加固或调整风管措施；不计设备本体故障，不编造噪声 dB 限值。
+    needs: 风管/支架布置照片和噪声观察记录。
+  o_fan_wiring:
+    level: confirmed
+    title: 电机接线错误或连接松动（带风机型号）
+    finding: 电机接线错误或接线端子/连接松动，风机不能启动。
+    action: 断电挂牌并验电后，由合格电工按手册和电机接线图纠正接线、紧固端子；不编造线径、端子扭矩或电压值。
+    needs: 接线检查照片和电气检查记录。
+  o_fan_voltage:
+    level: confirmed
+    title: 供电电压不正确（带风机型号）
+    finding: 供电电压过高、过低或缺相，风机不能启动。
+    action: 断电后由合格电工按手册检查并纠正供电电源/线路；不编造电压阈值或保护整定值。
+    needs: 供电电压记录和电气检查记录。
+  o_fan_protection:
+    level: confirmed
+    title: 熔断器或断路器损坏/跳闸（带风机型号）
+    finding: 熔断器熔断或断路器跳闸/损坏，风机不能启动。
+    action: 由合格电工断电排查短路、过载或电机故障后更换熔断器或复位/更换断路器；不擅自加大保护规格，不短接保护，不编造额定值。
+    needs: 保护器件检查记录和跳闸原因排查记录。
+  o_fan_power_off:
+    level: confirmed
+    title: 上游电源被关断或联锁未复位（带风机型号）
+    finding: 上游配电开关、急停、联锁或检修挂牌状态导致电源被切断，风机不能启动。
+    action: 按手册查找并恢复上游供电/复位允许启动的联锁；恢复前确认设备具备启动条件、检修挂牌已解除；不短接急停或联锁，不编造联锁逻辑。
+    needs: 上游开关/急停/联锁状态检查记录。
+  o_fan_motor:
+    level: suspected
+    title: 电机故障（带风机型号）
+    finding: 供电、接线和保护正常，但电机不能运转，检查判断为电机故障。
+    action: 由合格电工/受训人员按手册检查电机绕组、绝缘和机械状态，维修或更换电机；按型号/序列号向厂家订购备件，不编造电机电阻、轴承型号或保护阈值。
+    needs: 电机检查记录和备件订购记录。
+  o_need_observation:
+    level: suspected
+    title: 现象或检查结果不足，需补充现场观察
+    finding: 目前描述无法确定属于哪一类现象，或关键检查尚未完成，或设备为无风机型号但按风机故障提问。
+    action: 在确保安全停机、断电挂牌（LOTO）并隔离气流的条件下，补充观察：出口是否有异味、滤材/介质是否缺失或受潮、风量/系统静压、风机转向/转速、电机温度和接线、振动/噪声位置及基础/风管状况；拍铭牌、控制柜报警和现场照片后再判断，不运行中拆开介质床或护罩。
+    needs: 现场照片/视频、设备铭牌、运行记录和随机手册。
