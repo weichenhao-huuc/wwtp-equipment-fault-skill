@@ -1,0 +1,131 @@
+# 报警/提示：Alarm: Komm. Fehler Rack（机架通信故障报警）；手册第 12.7 节报警表 12.7-r20（p107）
+# 知识源：Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（德语原版，12.07.2019，references/manuals/uv-disinfection-wedeco.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: uv-disinfection-wedeco-comm-fault-rack-alarm
+equipment: UV 消毒设备
+applies_to:
+  brand: Xylem / WEDECO（威德高）
+  series: Spektron 闭式管道 UV 反应器（EcoTouch 控制器，Vario / Wisch 选项）
+  models:
+  - Spektron 2e、5e、10e、15e–50e、75e、90e–4000e、6000e（手册示例；EVG 章节另提 160e、260e 及 2000 以上；具体型号/配置/电压/流量/UVT 限值按铭牌和随机技术数据表）
+title: 'WEDECO Spektron 报警“Alarm: Komm. Fehler Rack”（机架通信故障报警）'
+phenomenon:
+- WEDECO Spektron 机架通信故障报警
+- Spektron 机架通信故障报警
+- 'Alarm: Komm. Fehler Rack'
+- WEDECO UV 机架通信故障报警
+- Spektron UV 消毒 机架通信故障报警
+triage:
+- id: q1
+  ask: '针对报警“Alarm: Komm. Fehler Rack”（机架通信故障报警），检查是否为：电缆故障？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——电缆故障
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: '针对报警“Alarm: Komm. Fehler Rack”（机架通信故障报警），检查是否为：未接或接线不正确？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——未接或接线不正确
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: '针对报警“Alarm: Komm. Fehler Rack”（机架通信故障报警），检查是否为：Flex 板损坏？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——Flex 板损坏
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: '针对报警“Alarm: Komm. Fehler Rack”（机架通信故障报警），检查是否为：总线地址错误？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——总线地址错误
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: '针对报警“Alarm: Komm. Fehler Rack”（机架通信故障报警），检查是否为：EcoTouch 控制器损坏？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——EcoTouch 控制器损坏
+    conclude:
+    - c5
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: '报警“Alarm: Komm. Fehler Rack”下列出的 5 条原因均已排除；按手册核实 EcoTouch 报警与现场状态，联系 Wedeco 区域服务，不反复强制复位或绕过联锁。'
+causes:
+- id: c1
+  cause: 电缆故障
+  prior: medium
+  confirm: 由仪控/电工断电挂牌后查机架通信电缆是否破损、插头松动或受潮。
+  fix: 检查电缆和插头（Kabel und Stecker überprüfen），修复或更换后复核通信；处置 off-spec 水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）'
+    quote: Kabel defekt
+- id: c2
+  cause: 未接或接线不正确
+  prior: medium
+  confirm: 核对机架通信线/插头是否插到位、端子定义和屏蔽/接地是否正确。
+  fix: 检查电缆和插头，恢复正确连接。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）'
+    quote: kein bzw. kein korrekter Anschluss
+- id: c3
+  cause: Flex 板损坏
+  prior: medium
+  confirm: 检查 Flex 板供电、指示灯/诊断状态，排除外部接线后判断板卡是否损坏。
+  fix: 联系 Wedeco 区域服务检修/更换 Flex 板；处置 off-spec 水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）'
+    quote: Flex-Board defekt
+- id: c4
+  cause: 总线地址错误
+  prior: medium
+  confirm: 核对机架总线地址设置与工程配置/其他从站地址是否冲突。
+  fix: 按手册和工程配置改正总线地址并重新确认通信。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）'
+    quote: falsche Busadresse
+- id: c5
+  cause: EcoTouch 控制器损坏
+  prior: low
+  confirm: 检查 EcoTouch 控制器运行状态、供电及与机架通信口的诊断信息。
+  fix: 联系 Wedeco 区域服务检修/更换 EcoTouch；处置 off-spec 水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Komm. Fehler Rack（12.7-r20，p107）'
+    quote: EcoTouch defekt
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对可选擦拭电机/驱动等传动机构应定期检查；检修前按手册切断 UV 装置电源并挂牌上锁、防止误合闸，反应器先泄压，确认灯管停机冷却 10 min 后再更换；严禁灯管在反应器外点亮或用裸眼/裸肤接触运行中的 UV；灯管或石英套管破损时立即关闭下游阀并按含汞/玻璃废物处置；电气、EVG、流量/UVT/温度信号检查由合格电工或仪控处理；未知型号不输出型号级阈值。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现漏电、冒烟、焦糊、反应器/柜体严重过热、异常声响或大量漏水时立即停机断电撤人；UV 反应器必须完全充满水才能运行，不得干运行或超设计流量运行；消毒不达标/off-spec 水按现场规程妥善排放处置，不得未经许可直接供水；检修按手册断电挂牌、反应器泄压、灯管冷却 10 min 后操作，禁止裸眼/裸肤暴露于 UV。

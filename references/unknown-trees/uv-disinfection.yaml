@@ -1,0 +1,263 @@
+# 通用 UV 消毒设备未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: uv-disinfection
+name: UV 消毒设备（未确认系列/型号）
+category: dosing-disinfection
+catalog_status: active
+safety:
+  - UV 灯管和镇流器属带电/高压部件，检修前必须切断 UV 装置及控制柜电源、验电并挂牌上锁（LOTO），防止误合闸；灯管熄灭后按手册要求充分冷却再拆装，严禁灯管在反应器外点亮。
+  - UV 反应器必须完全充满水才能运行；检修反应器、石英套管、传感器或排空阀前先停水、关闭进/出口阀、隔离并泄压，确认无压力后再拆卸；不得干运行或超设计流量运行。
+  - 运行中的 UV 灯管会灼伤眼睛和皮肤，检查灯管/石英套管时不得裸眼或裸肤直视；灯管或石英套管破损时立即关闭下游阀并按含汞/玻璃废物规程处置。
+  - 出现漏电、冒烟、焦糊、严重过热、异常声响或大量漏水时立即停机断电撤人；消毒不达标/off-spec 水按现场规程妥善处置，不得未经许可直接供水；未知型号不输出具体流量、UVT、UVI、剂量、功率或灯管/镇流器型号参数。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的报警或现象是哪一类？
+    options:
+      uv_low:
+        text: UV 强度/剂量低、UV 低报警或警告、消毒不达标
+        next: q_uv
+      lamp:
+        text: UV 灯管故障、灯管不亮或灯管使用寿命到期
+        next: q_lamp
+      temp:
+        text: 控制柜、镇流器或反应器过温，或空调装置警告
+        next: q_temp
+      flow:
+        text: 流量过低、流量过高、超设计流量或流量信号故障
+        next: q_flow
+      uvt:
+        text: UVT 过低/警告，或 UVT 信号故障
+        next: q_uvt
+      wiper:
+        text: 擦拭系统故障，或擦拭环使用寿命到期
+        next: q_wiper
+      signal:
+        text: 温度/功率信号故障，或 EA 板、机架、镇流器通信故障
+        next: q_signal
+      offspec:
+        text: 消毒不达标/off-spec，或 UV 正在自动调整功率
+        next: q_offspec
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_uv:
+    ask: 先看灯管运行小时、灯管状态、石英套管/UV 传感器、进水 UVT 和流量：最符合哪一项？
+    options:
+      lamp_life:
+        text: 灯管运行小时接近或超过保证寿命/寿命提示
+        result: o_lamp_life
+      lamp_out:
+        text: 至少一支灯管熄灭、不亮或灯管故障报警
+        result: o_lamp_fault
+      fouled:
+        text: 石英套管或 UV 传感器表面结垢、脏污或附着物明显
+        result: o_quartz_sensor_fouled
+      low_uvt:
+        text: 进水 UVT 明显偏低或上游预处理/水质异常
+        result: o_low_uvt
+      high_flow:
+        text: 流量过高或超过设计流量
+        result: o_flow_high
+      unclear:
+        text: 以上均不能确认或无法区分
+        result: o_uv_weak_field_check
+  q_lamp:
+    ask: 核对灯管运行小时和灯管实际点亮情况：属于哪一种？
+    options:
+      life:
+        text: 仅提示灯管使用寿命到期/运行小时超保证值，灯管仍可点亮
+        result: o_lamp_life
+      fault:
+        text: 灯管不亮、熄灭、损坏或报灯管故障
+        result: o_lamp_fault
+      unclear:
+        text: 无法确认灯管是否点亮或不确定
+        result: o_need_observation
+  q_temp:
+    ask: 判断过温/温度报警的部位和散热条件：主要属于哪一种？
+    options:
+      cabinet:
+        text: 控制柜或镇流器过温，柜内风扇、过滤垫或空调异常
+        result: o_evg_cabinet_overtemp
+      reactor:
+        text: 反应器过温，流量过小或反应器内水量不足/未充满水
+        result: o_reactor_overtemp
+      cooling:
+        text: 仅出现空调/制冷装置工作不正常警告
+        result: o_cooling_unit
+      unclear:
+        text: 无法区分部位或不确定
+        result: o_need_observation
+  q_flow:
+    ask: 核对流量计显示、实际流量和设计流量：属于哪一种？
+    options:
+      low:
+        text: 流量低于报警限值（低流量报警）
+        result: o_flow_low
+      design_high:
+        text: 超过设计流量警告或流量不符合设计要求
+        result: o_flow_design_high
+      high:
+        text: 流量高于报警限值（高流量报警）
+        result: o_flow_high_alarm
+      signal:
+        text: 流量信号故障/4–20 mA 越界或流量计接线异常
+        result: o_flow_signal
+      unclear:
+        text: 无法确认或不确定
+        result: o_need_observation
+  q_uvt:
+    ask: 核对 UVT 仪表显示、实验室复核值和信号状态：属于哪一种？
+    options:
+      low:
+        text: 实际水体 UVT 低于设计/验证限值（含 UVT 低报警或警告）
+        result: o_low_uvt
+      signal:
+        text: UVT 仪表/信号/校准异常或 4–20 mA 越界
+        result: o_uvt_signal
+      unclear:
+        text: 无法确认或不确定
+        result: o_need_observation
+  q_wiper:
+    ask: 判断擦拭系统（如配置）和擦拭环状态：属于哪一种？
+    options:
+      life:
+        text: 擦拭环使用寿命到期/超过寿命计数
+        result: o_wiper_life
+      fault:
+        text: 擦拭系统故障、擦拭器卡阻或擦拭系统未开启
+        result: o_wiper_fault
+      unclear:
+        text: 无法确认或不确定
+        result: o_need_observation
+  q_signal:
+    ask: 查看报警原文和信号/通信状态：属于哪一种？
+    options:
+      analog:
+        text: 温度或功率模拟量信号故障（4–20 mA 越界、接线或 PLC 通信）
+        result: o_temp_power_signal
+      comm:
+        text: EA 板、机架或镇流器通信故障
+        result: o_comm_fault
+      unclear:
+        text: 无法区分或不确定
+        result: o_need_observation
+  q_offspec:
+    ask: 查看 UV 强度趋势和关联报警：属于哪一种？
+    options:
+      adjusting:
+        text: 仅 UV 正在调整/功率正在上调的过渡阶段
+        result: o_uv_adjusting
+      out_of_spec:
+        text: 消毒不达标，或伴随流量/灯管/UV 强度/UVT/通信等关联报警
+        result: o_offspec
+      unclear:
+        text: 无法判断或不确定
+        result: o_need_observation
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补齐现场信息
+    finding: 现有回答不足以把故障落到可控分支。
+    action: 拍铭牌、控制柜/HMI 报警原文与事件列表、灯管运行小时、流量/UVT/UV 强度趋势、灯管与石英套管照片；保持安全停机，不反复复位或绕过报警。
+  o_uv_weak_field_check:
+    level: teardown
+    title: UV 强度/剂量低，需现场逐项核查
+    finding: UV 强度或剂量低，但现有信息无法区分灯管寿命、灯管失效、石英套管脏、UVT 低或流量高。
+    action: 停机断电挂牌并冷却后核查灯管运行小时与点亮状态、石英套管/UV 传感器结垢、进水 UVT、实际流量和流量信号；未知型号不套用具体强度、UVT 或流量阈值。
+  o_lamp_life:
+    level: confirmed
+    title: UV 灯管达到或超过使用寿命
+    finding: 灯管运行小时接近或超过保证寿命，或出现灯管使用寿命到期提示。
+    action: 按手册断电挂牌、反应器泄压并冷却后更换灯管，复位维护提示；更换后复核 UV 强度，不把其他型号寿命小时数当本机阈值。
+  o_lamp_fault:
+    level: confirmed
+    title: UV 灯管失效/熄灭或灯管故障
+    finding: 至少一支灯管熄灭、损坏或报灯管故障，可能伴随镇流器故障。
+    action: 按手册断电挂牌、反应器泄压并冷却后检查灯管、灯管引线和镇流器指示；更换故障灯管/镇流器（由合格电工处理电气），妥善处置 off-spec 水。
+  o_quartz_sensor_fouled:
+    level: confirmed
+    title: 石英套管或 UV 传感器结垢/脏污
+    finding: 石英套管或 UV 传感器表面结垢、污染，导致 UV 强度读取或透光下降。
+    action: 按手册断电挂牌并冷却后清洁 UV 传感器、清洗石英套管，检查擦拭环（如配置）是否磨损；排查上游结垢/颗粒来源，不套用清洗周期或滤芯精度数值。
+  o_low_uvt:
+    level: suspected
+    title: 进水 UVT 偏低或水质异常
+    finding: 实际水体 UVT 低于设计/验证限值，或上游预处理异常导致透光率下降。
+    action: 用实验室方法复核 UVT，检查上游过滤/预处理与进水水质；必要时降流量或停供并妥善处置 off-spec 水，不套用其他型号 UVT 限值。
+  o_flow_high:
+    level: suspected
+    title: 流量过高或超过设计流量
+    finding: 实际流量超过设计流量/设计限值，导致 UV 强度或剂量报警。
+    action: 核对流量计显示与 EcoTouch 设计流量设定，降低流量并检查流量计/信号校准；妥善处置 off-spec 水。
+  o_evg_cabinet_overtemp:
+    level: suspected
+    title: 控制柜或镇流器过温
+    finding: 控制柜或 EVG 镇流器过温，柜内风扇、过滤垫或空调散热异常。
+    action: 断电挂牌后检查 EVG 风扇、过滤垫是否脏堵、风扇保险和空调（如配置）；恢复通风散热后按手册复位重启，不旁路过温保护。
+  o_reactor_overtemp:
+    level: confirmed
+    title: 反应器过温（流量过小或水量不足）
+    finding: 反应器内温度过高，可能因流量过小或反应器未完全充满水。
+    action: 确认反应器完全充满水并排除漏气/漏水，增大流量排除阀门误关/泵故障/堵塞；按手册按需重启，禁止干运行。
+  o_cooling_unit:
+    level: suspected
+    title: 空调/制冷装置工作不正常
+    finding: 空调或制冷装置不工作/故障警告（如配置）。
+    action: 检查空调电源、运行状态和故障显示，修复或联系服务；无空调配置时核对是否误报。
+  o_flow_low:
+    level: confirmed
+    title: 流量低于报警限值
+    finding: 流量低于报警限值，可能引起 UV 灯管过热。
+    action: 核对流量计与实际流量、上游泵/阀/过滤器，增大流量排除阀门误关或堵塞；按手册按需重启。
+  o_flow_design_high:
+    level: suspected
+    title: 超过设计流量警告
+    finding: 流量超过设计限值或不符合设计要求。
+    action: 核对设计流量设定、流量计显示与信号校准，降低流量后观察警告是否复位；不套用其他型号设计流量数值。
+  o_flow_high_alarm:
+    level: confirmed
+    title: 流量高于报警限值
+    finding: 流量超过报警限值，无法保证充分消毒。
+    action: 降低流量，核对流量计/信号校准和设计流量参数；妥善处置 off-spec 水，按手册按需重启。
+  o_flow_signal:
+    level: suspected
+    title: 流量信号故障/流量计异常
+    finding: 流量信号 4–20 mA 越界、流量计接线异常或与 PLC 通信受扰。
+    action: 由仪控/电工断电检查流量计信号电缆、插头、接线与信号校准，确认总线 Link 状态；更换故障仪表后复核，处置 off-spec 水。
+  o_uvt_signal:
+    level: suspected
+    title: UVT 仪表或信号异常
+    finding: UVT 测量仪故障、接线/校准异常或信号 4–20 mA 越界。
+    action: 由仪控/电工检查 UVT 仪表接线、信号校准与总线状态，并用实验室分光光度计复核 UVT；清洗/校准或更换故障仪表。
+  o_wiper_life:
+    level: confirmed
+    title: 擦拭环使用寿命到期
+    finding: 擦拭环超过寿命计数/限值（仅带擦拭选项机型）。
+    action: 按手册断电挂牌后更换擦拭环并复位寿命计数；不把其他型号擦洗次数当本机阈值。
+  o_wiper_fault:
+    level: suspected
+    title: 擦拭系统故障/卡阻或未开启
+    finding: 擦拭系统故障，可能为擦拭器卡阻或擦拭系统未开启。
+    action: 断电挂牌并确认停稳后检查擦拭机构是否卡阻；核对擦拭系统启用设置（仅适用于带擦拭箱配置的机型），需要拆修时联系厂家服务。
+  o_temp_power_signal:
+    level: suspected
+    title: 温度或功率信号故障
+    finding: 温度/功率 4–20 mA 信号越界、传感器/功率计接线异常或 PLC 通信受扰。
+    action: 由仪控/电工检查传感器/功率计接线、屏蔽和信号校准，确认总线 Link 状态；修复或更换故障件后复核信号。
+  o_comm_fault:
+    level: suspected
+    title: EA 板/机架/镇流器通信故障
+    finding: EA 板、机架或 EVG 镇流器通信中断，可能为电缆/插头、板卡、总线地址或控制器故障。
+    action: 由仪控/电工断电检查通信电缆、插头与总线地址，排查 Flex/EA 板与 EVG 状态；板卡或控制器损坏时联系厂家服务，妥善处置 off-spec 水。
+  o_uv_adjusting:
+    level: suspected
+    title: UV 正在自动调整功率
+    finding: UV 强度低于警告限值且功率正在上调的过渡阶段，消毒可能暂不充分。
+    action: 妥善处置 off-spec 水，观察 UV 强度和功率调整是否恢复达标；持续不恢复则按 UV 强度低分支检查灯管、石英套管、UVT 和流量。
+  o_offspec:
+    level: confirmed
+    title: 消毒不达标（off-spec）
+    finding: 消毒不满足要求，可能伴随流量、灯管、UV 强度、UVT 或通信等关联报警。
+    action: 按事件列表逐项排查关联报警，妥善处置 off-spec 水并停止供水/流量；确认消毒恢复达标后再按规程恢复供水。

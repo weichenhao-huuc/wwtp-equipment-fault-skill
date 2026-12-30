@@ -570,6 +570,13 @@ manuals:
     - https://max.book118.com/html/2020/0424/5211331302002241.shtm
     - https://chaoshi.zjtcn.com/classifydetails/1894869.html
 
+  uv-disinfection-wedeco:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.nanovita.de/pdfs/Manual_Spektron%20Baureihe_ger_12.07.2019.pdf
+    note: Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（文件 Manual_Spektron Baureihe_ger_12.07.2019，版本 12.07.2019，日期 15.07.2019，德语，PDF 154 页，© Xylem Water Solutions Herford GmbH 2019）。实际可下载 URL 为第三方经销商 nanovita 托管副本，非 xylem.com 官方域名，provenance 保守登记 third_party_copy；主审按“Xylem/WEDECO 原厂完整 IOM 且含逐行报警表”接受为 uv-disinfection 首条 active 主源，只收 Spektron 闭式管道 UV 反应器，不覆盖 TAK/Duron/Aquada/LBX/Quadron/K143、TrojanUV、明渠 UV 或化学消毒设备；第 12.7 节 Warn- und Alarmmeldungen p94–111 共 24 条报警/警告行逐行摘录，第 154 页技术数据表在可抽取文本中为空/图片，型号级阈值不编造。
+    excerpt_date: '2026-12-30'
+
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3254,4 +3261,30 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://www.hcbyjx.com/hangyexinwen/806.html
     note: 薛红梅、孔德刚《自动絮凝剂配制设备在污泥脱水中的应用》，《机械工程师》2011 年第 2 期 152–154 页；维普题录 http://lib.cqvip.com/Qikan/Article/Detail?id=36763958，全文仅核到江苏华铖宝亿机械有限公司网站转载页（2024-04-29），未取得期刊原文 PDF，按 third_party_copy 保守登记；对象为济宁市污水处理厂某进口 ATF4000 系列絮凝剂配制设备，原文未点名 ProMinent 品牌，只作 ULFa 跨型号低置信弱旁证，不计型号级覆盖、不套数值。
+    excerpt_date: '2026-12-30'
+  nanao-houjiang-wwtp-uv-ballast-fault-2024:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: http://www.nanao.gov.cn/na/zdly/hjbhxxgk/gkqywrwzdjkxx/content/post_2375943.html
+    note: 南澳县人民政府官网公开的南澳县广业环保有限公司加盖公章报告《关于南澳县后江污水处理厂出水紫外线消毒系统故障的报告》（落款 2024-07-18，官网发布 2024-10-08）：04:29 出水紫外线消毒系统故障，现场检查确认镇流器烧损导致无法运行，临时启用次氯酸钠并强化监测，更换镇流器后 10:23 恢复；无品牌/型号，作跨品牌低置信弱旁证，只挂 r10 的 EVG/镇流器损坏原因，不计型号级覆盖、不套数值。
+    excerpt_date: '2026-12-30'
+  boolavogue-wtp-uv-fouling-shutdown-2020:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/wexford/Boolavogue-water-treatment-plant-audit-27.08.20.pdf
+    note: 爱尔兰 EPA 饮用水现场审核报告 SV20490（Boolavogue Housing / Irish Water，现场 2020-08-27，签发 2020-09-09，撰写 Daryl Gunning）：原水铁锰未被 5 µm 滤芯截留，包覆 UV 石英套管和传感器导致 VISADES T130 UV 系统自动停机，维修/换滤芯后恢复但反复结垢；跨品牌低置信弱旁证，只挂 r11 石英套管/传感器结垢原因，不套 UVI/剂量/5 µm 数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  duvauchelle-wtp-wedeco-spektron25-low-uv-2017:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://www.waternz.org.nz/Resources/Article?Action=View&Article_id=1366
+    note: Water New Zealand Conference & Expo 2017 会议论文《WATER TREATMENT FOR SMALL SUPPLIES – BALANCING RISKS AND COSTS》（Philip La Roche、Andrew Watson、Craig Freeman，15 页）：新西兰 Duvauchelle WTP（500 m³/d）WEDECO Spektron 25 两台并联，UV 灯管因灯管结垢与低 UVT 经常低强度报警，需定期清洗；同品牌不同型号（Spektron 25 非 e 系列）低置信弱旁证，只挂 r11/r12 的石英套管脏与 UVT 原因，原文 fouling of the lamps 未逐词写 quartz sleeve，不区分 Warnung/Alarm，不套数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.waternz.org.nz/Attachment?Action=Download&Attachment_id=2808
+  parkes-wwtp-trojan-uv3000-lamp-wiper-fault-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-30'
+    source_url: https://uvguard.com/case-studies/central-west-nsw-council-ensures-reliable-uv-disinfection-at-wastewater-treatment-plant/
+    note: UV Guard 官方案例《Central West NSW Council Ensures Reliable UV Disinfection at Wastewater Treatment Plant》（2022 年中至 2022-09 服务）：澳大利亚 Parkes/Central West NSW 污水厂 Trojan UV3000（明渠）多支灯管熄灭、部分模块 UVi 低/无、机械擦拭系统故障、石英套管严重结垢/破损、至少 1 台镇流器故障、灯管超建议小时，更换 64 支灯管、清洗/更换石英套管、翻修擦拭接触系统、更换引线/镇流器并用模拟流量/UVT 验证；服务商自述、跨品牌跨结构低置信弱旁证，只挂 r10/r11/r12/r16 的灯管/镇流器/石英套管/寿命原因，不挂 r18 擦拭故障，不套数值，不计型号级覆盖。
     excerpt_date: '2026-12-30'

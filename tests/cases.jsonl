@@ -849,3 +849,27 @@
 {"id": "c849", "kind": "diagnose", "text": "纤维转盘滤池压力表和真空表无指示，取压管堵塞", "expect": "fiber-disc-filter-huadian-gauge-no-indication"}
 {"id": "c850", "kind": "diagnose", "text": "纤维转盘滤池反吸无负压，滤布破损", "expect": "fiber-disc-filter-huadian-backwash-no-vacuum"}
 {"id": "c851", "kind": "diagnose", "text": "纤维转盘滤池溢流，水位差小", "expect": "fiber-disc-filter-huadian-overflow-always"}
+{"id": "c852", "kind": "diagnose", "text": "WEDECO Spektron 空调装置警告", "expect": "uv-disinfection-wedeco-cooling-unit-warning"}
+{"id": "c853", "kind": "diagnose", "text": "WEDECO Spektron 控制柜过温报警", "expect": "uv-disinfection-wedeco-cabinet-overtemp-alarm"}
+{"id": "c854", "kind": "diagnose", "text": "WEDECO Spektron EVG 镇流器过温报警", "expect": "uv-disinfection-wedeco-evg-overtemp-alarm"}
+{"id": "c855", "kind": "diagnose", "text": "WEDECO Spektron 反应器过温报警", "expect": "uv-disinfection-wedeco-reactor-overtemp-alarm"}
+{"id": "c856", "kind": "diagnose", "text": "WEDECO Spektron 温度信号故障警告", "expect": "uv-disinfection-wedeco-temperature-signal-fault-warning"}
+{"id": "c857", "kind": "diagnose", "text": "WEDECO Spektron 功率信号故障警告", "expect": "uv-disinfection-wedeco-power-signal-fault-warning"}
+{"id": "c858", "kind": "diagnose", "text": "WEDECO Spektron 流量过低报警", "expect": "uv-disinfection-wedeco-flow-too-low-alarm"}
+{"id": "c859", "kind": "diagnose", "text": "WEDECO Spektron 超设计流量警告", "expect": "uv-disinfection-wedeco-design-flow-too-high-warning"}
+{"id": "c860", "kind": "diagnose", "text": "WEDECO Spektron 流量过高报警", "expect": "uv-disinfection-wedeco-flow-too-high-alarm"}
+{"id": "c861", "kind": "diagnose", "text": "WEDECO Spektron UV 灯管故障报警", "expect": "uv-disinfection-wedeco-lamp-fault-alarm"}
+{"id": "c862", "kind": "diagnose", "text": "WEDECO Spektron UV 强度过低报警", "expect": "uv-disinfection-wedeco-uv-too-low-alarm"}
+{"id": "c863", "kind": "diagnose", "text": "WEDECO Spektron UV 强度过低警告", "expect": "uv-disinfection-wedeco-uv-too-low-warning"}
+{"id": "c864", "kind": "diagnose", "text": "WEDECO Spektron UVT 过低报警", "expect": "uv-disinfection-wedeco-uvt-too-low-alarm"}
+{"id": "c865", "kind": "diagnose", "text": "WEDECO Spektron UVT 过低警告", "expect": "uv-disinfection-wedeco-uvt-too-low-warning"}
+{"id": "c866", "kind": "diagnose", "text": "WEDECO Spektron 消毒不达标警告", "expect": "uv-disinfection-wedeco-disinfection-out-of-spec-warning"}
+{"id": "c867", "kind": "diagnose", "text": "WEDECO Spektron 灯管使用寿命到期警告", "expect": "uv-disinfection-wedeco-lamp-lifetime-expired-warning"}
+{"id": "c868", "kind": "diagnose", "text": "WEDECO Spektron 擦拭环寿命到期警告", "expect": "uv-disinfection-wedeco-wiper-ring-lifetime-expired-warning"}
+{"id": "c869", "kind": "diagnose", "text": "WEDECO Spektron 擦拭系统故障警告", "expect": "uv-disinfection-wedeco-wiper-fault-warning"}
+{"id": "c870", "kind": "diagnose", "text": "WEDECO Spektron EA 板通信故障报警", "expect": "uv-disinfection-wedeco-comm-fault-ea-board-alarm"}
+{"id": "c871", "kind": "diagnose", "text": "WEDECO Spektron 机架通信故障报警", "expect": "uv-disinfection-wedeco-comm-fault-rack-alarm"}
+{"id": "c872", "kind": "diagnose", "text": "WEDECO Spektron EVG 通信故障报警", "expect": "uv-disinfection-wedeco-comm-fault-evg-alarm"}
+{"id": "c873", "kind": "diagnose", "text": "WEDECO Spektron 流量信号故障报警", "expect": "uv-disinfection-wedeco-flow-signal-fault-alarm"}
+{"id": "c874", "kind": "diagnose", "text": "WEDECO Spektron UVT 信号故障报警", "expect": "uv-disinfection-wedeco-uvt-signal-fault-alarm"}
+{"id": "c875", "kind": "diagnose", "text": "WEDECO Spektron UV 正在调整警告", "expect": "uv-disinfection-wedeco-uv-adjusting-warning"}

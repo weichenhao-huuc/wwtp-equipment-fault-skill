@@ -404,3 +404,27 @@
 {"id": "i410", "text": "纤维转盘滤池链条运转有异常声", "expect": "line:fiber-disc-filter-huadian"}
 {"id": "i411", "text": "纤维转盘滤池出水不清，滤盘破损", "expect": "line:fiber-disc-filter-huadian"}
 {"id": "i412", "text": "纤维转盘滤池反吸无负压", "expect": "line:fiber-disc-filter-huadian"}
+{"id": "i413", "text": "Spektron 空调装置警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i414", "text": "Spektron 控制柜过温报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i415", "text": "Spektron EVG 镇流器过温报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i416", "text": "Spektron 反应器过温报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i417", "text": "Spektron 温度信号故障警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i418", "text": "Spektron 功率信号故障警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i419", "text": "Spektron 流量过低报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i420", "text": "Spektron 超设计流量警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i421", "text": "Spektron 流量过高报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i422", "text": "Spektron UV 灯管故障报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i423", "text": "Spektron UV 强度过低报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i424", "text": "Spektron UV 强度过低警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i425", "text": "Spektron UVT 过低报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i426", "text": "Spektron UVT 过低警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i427", "text": "Spektron 消毒不达标警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i428", "text": "Spektron 灯管使用寿命到期警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i429", "text": "Spektron 擦拭环寿命到期警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i430", "text": "Spektron 擦拭系统故障警告", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i431", "text": "Spektron EA 板通信故障报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i432", "text": "Spektron 机架通信故障报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i433", "text": "Spektron EVG 通信故障报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i434", "text": "Spektron 流量信号故障报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i435", "text": "Spektron UVT 信号故障报警", "expect": "line:uv-disinfection-wedeco"}
+{"id": "i436", "text": "Spektron UV 正在调整警告", "expect": "line:uv-disinfection-wedeco"}

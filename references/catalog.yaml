@@ -1481,6 +1481,61 @@ categories:
               - powder-prominent-ulfa-profibus-fault
               - powder-prominent-ulfa-profinet-fault
 
+  - id: dosing-disinfection
+    name: 加药消毒与药液配制
+    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒]
+    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段]
+    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜]
+    types:
+      - id: uv-disinfection
+        name: UV 消毒设备（紫外线消毒装置）
+        status: active
+        aka: [紫外线消毒设备, 紫外线消毒装置, UV 消毒设备, UV 消毒装置, UV 消毒器, 紫外消毒设备, 紫外消毒装置, 紫外消毒器, 紫外线反应器, UV 反应器]
+        typical_locations: [水厂消毒间, 污水厂紫外消毒渠, 中水回用消毒间, 管道式 UV 消毒段]
+        traits:
+          - 管道式或明渠式 UV 反应器/消毒模块，靠紫外灯管照射消毒，不是化学加药
+          - 核心部件有 UV 灯管、石英套管、电子镇流器 EVG 与控制柜，可选机械擦拭系统
+          - 配 UV 强度传感器、可选 UVT 测量仪、流量/温度信号与报警
+        excludes:
+          - 次氯酸钠发生器、二氧化氯发生器、臭氧发生器（化学/电化学或放电制气消毒）
+          - 加氯机、加药装置、计量泵（药液配制与投加）
+          - 膜组件、自清洗过滤器或其他纯物理过滤设备
+        note: 当前只收 Xylem/WEDECO Spektron 闭式管道 UV 反应器（uv-disinfection-wedeco）1 条 active 系列；TrojanUV、其他品牌、明渠 UV（如 Trojan UV3000）、Spektron 25 非 e 系列、Wedeco TAK/Duron/Aquada/LBX/Quadron/K143 及化学消毒/加药设备未收录，不套用。
+        lines:
+          - id: uv-disinfection-wedeco
+            brand: Xylem / WEDECO（威德高）
+            series: Spektron 闭式管道 UV 反应器（EcoTouch 控制器，Vario / Wisch 选项）
+            models: ["Spektron 2e、5e、10e、15e–50e、75e、90e–4000e、6000e（手册示例；EVG 章节另提 160e、260e 及 2000 以上；具体型号/配置/电压/流量/UVT 限值按铭牌和随机技术数据表）"]
+            status: active
+            manual: uv-disinfection-wedeco
+            aliases: [WEDECO, Wedeco, wedeco, Xylem WEDECO, 威德高, Spektron, Spektron 系列, WEDECO Spektron, WEDECO UV, 紫外线消毒, 紫外线消毒设备, 紫外线消毒装置, UV 消毒, UV 消毒设备, UV 消毒装置, UV 消毒器, 紫外消毒, 紫外消毒设备, 紫外消毒装置, UV 反应器, 紫外线反应器, uv-disinfection, uv-disinfection-wedeco]
+            note: "主源为 Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（文件 Manual_Spektron Baureihe_ger_12.07.2019，版本 12.07.2019，日期 15.07.2019，德语，PDF 154 页，© Xylem Water Solutions Herford GmbH 2019）。实际可下载 URL 为第三方经销商 nanovita 托管的原厂全文副本，非 xylem.com 域名，provenance 保守登记 third_party_copy；主审按“Xylem/WEDECO 原厂完整 IOM 且含逐行报警表”接受为 uv-disinfection 首条 active 主源。只收 Spektron 闭式管道饮用水 UV 反应器（手册示例列 2e、5e、10e、15e–50e、75e、90e–4000e、6000e，EVG 章节另提 160e、260e 及 2000 以上；EcoTouch 控制器，可选 Vario 与 Wisch，自动擦拭仅 Spektron 30e 及以上可选）；不覆盖 TAK、Duron、Aquada、LBX、Quadron、K143、TrojanUV、其他品牌、明渠 UV、污水低 UVT 废水、臭氧/次氯酸钠/二氧化氯发生器、加氯机、加药装置、膜组件或过滤器。第 12.7 节 Warn- und Alarmmeldungen（p94–111）24 条报警/警告行逐行建 24 条条目、65 条原因（12.7-r1–12.7-r24）；r2/r3 的 EVG 风扇/过滤垫/空调故障、r11/r12 的灯管寿命/灯管失效/擦拭环/石英套管/UVT/流量、r15 的 10 项关联报警、r19–r23 的电缆/连接/板卡/通信等均按原文逐原因保留，不合并；r24 标题 Warnung、优先级低但系统动作原文写 Alarmmeldung und Off Specification-Signal，按原文保留并注明。第 154 页技术数据表在可抽取文本中为空/图片，型号级流量/UVT/UVI/功率/压力阈值无法核到，不编造、不套其他 UV 品牌或污水 UV 数值；仅引用正文明确数值：柜温 >50°C、灯管 >14,000 运行小时更换、擦拭环 30,000 次、UV 传感器至少每 15 个月更换/校准（认证系统 10,000 h/2 年）、流量过低延时 4 min、4–20 mA 越界 >20.5/<3.5 mA、存储 +5–40°C/<75% RH。C 岗 4 篇案例全部不计型号级覆盖、仅低置信弱旁证：nanao-houjiang-wwtp-uv-ballast-fault-2024（无品牌型号，挂 r10 c2 镇流器/EVG 烧损）、boolavogue-wtp-uv-fouling-shutdown-2020（跨品牌 VISADES T130，挂 r11 c4 石英套管/传感器结垢）、duvauchelle-wtp-wedeco-spektron25-low-uv-2017（同品牌不同型号 Spektron 25，挂 r11/r12 的 c 石英套管/UVT 原因）、parkes-wwtp-trojan-uv3000-lamp-wiper-fault-2022（跨品牌跨结构 Trojan UV3000，挂 r10 c1/c2、r11 c2/c4、r12 c2、r16 c1）；其余原因零案例，不挂采购公告、行业综述、匿名模板或非对应报警。"
+            entries:
+              - uv-disinfection-wedeco-cooling-unit-warning
+              - uv-disinfection-wedeco-cabinet-overtemp-alarm
+              - uv-disinfection-wedeco-evg-overtemp-alarm
+              - uv-disinfection-wedeco-reactor-overtemp-alarm
+              - uv-disinfection-wedeco-temperature-signal-fault-warning
+              - uv-disinfection-wedeco-power-signal-fault-warning
+              - uv-disinfection-wedeco-flow-too-low-alarm
+              - uv-disinfection-wedeco-design-flow-too-high-warning
+              - uv-disinfection-wedeco-flow-too-high-alarm
+              - uv-disinfection-wedeco-lamp-fault-alarm
+              - uv-disinfection-wedeco-uv-too-low-alarm
+              - uv-disinfection-wedeco-uv-too-low-warning
+              - uv-disinfection-wedeco-uvt-too-low-alarm
+              - uv-disinfection-wedeco-uvt-too-low-warning
+              - uv-disinfection-wedeco-disinfection-out-of-spec-warning
+              - uv-disinfection-wedeco-lamp-lifetime-expired-warning
+              - uv-disinfection-wedeco-wiper-ring-lifetime-expired-warning
+              - uv-disinfection-wedeco-wiper-fault-warning
+              - uv-disinfection-wedeco-comm-fault-ea-board-alarm
+              - uv-disinfection-wedeco-comm-fault-rack-alarm
+              - uv-disinfection-wedeco-comm-fault-evg-alarm
+              - uv-disinfection-wedeco-flow-signal-fault-alarm
+              - uv-disinfection-wedeco-uvt-signal-fault-alarm
+              - uv-disinfection-wedeco-uv-adjusting-warning
+
   - id: conveying
     name: 输送设备
     aka: [输送机, 输送设备]

@@ -46,3 +46,6 @@
 {"id": "un46", "text": "一体化加药装置压力管强烈振动敲击", "expect": "type:integrated-dosing-system"}
 {"id": "un47", "text": "纤维转盘滤池出水不清，滤布破损", "expect": "type:fiber-disc-filter"}
 {"id": "un48", "text": "纤维转盘过滤装置减速机不运转，链条异响", "expect": "type:fiber-disc-filter"}
+{"id": "un49", "text": "Spektron UV 消毒装置 UV 强度过低报警，石英套管结垢", "expect": "type:uv-disinfection"}
+{"id": "un50", "text": "紫外线消毒反应器灯管故障，控制柜 EVG 过温", "expect": "type:uv-disinfection"}
+{"id": "un51", "text": "UV 消毒设备流量计信号故障，4-20mA 越界", "expect": "type:uv-disinfection"}

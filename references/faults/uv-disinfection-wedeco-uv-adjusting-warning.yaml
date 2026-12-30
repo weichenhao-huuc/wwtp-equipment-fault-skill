@@ -1,0 +1,47 @@
+# 报警/提示：Warnung: UV wird angepasst（UV 正在调整警告）；手册第 12.7 节报警表 12.7-r24（p111）
+# 知识源：Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（德语原版，12.07.2019，references/manuals/uv-disinfection-wedeco.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: uv-disinfection-wedeco-uv-adjusting-warning
+equipment: UV 消毒设备
+applies_to:
+  brand: Xylem / WEDECO（威德高）
+  series: Spektron 闭式管道 UV 反应器（EcoTouch 控制器，Vario / Wisch 选项）
+  models:
+  - Spektron 2e、5e、10e、15e–50e、75e、90e–4000e、6000e（手册示例；EVG 章节另提 160e、260e 及 2000 以上；具体型号/配置/电压/流量/UVT 限值按铭牌和随机技术数据表）
+title: 'WEDECO Spektron 报警“Warnung: UV wird angepasst”（UV 正在调整警告）'
+phenomenon:
+- WEDECO Spektron UV 正在调整警告
+- Spektron UV 正在调整警告
+- 'Warnung: UV wird angepasst'
+- WEDECO UV UV 正在调整警告
+- Spektron UV 消毒 UV 正在调整警告
+triage:
+- id: q1
+  ask: '针对报警“Warnung: UV wird angepasst”（UV 正在调整警告），检查是否为：低于警告限值且 UV 功率正在上调的调节过渡阶段？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: UV wird angepasst（12.7-r24，p111）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——低于警告限值且 UV 功率正在上调的调节过渡阶段
+    conclude:
+    - c1
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: '报警“Warnung: UV wird angepasst”下列出的 1 条原因均已排除；按手册核实 EcoTouch 报警与现场状态，联系 Wedeco 区域服务，不反复强制复位或绕过联锁。'
+causes:
+- id: c1
+  cause: 低于警告限值且 UV 功率正在上调的调节过渡阶段
+  prior: medium
+  confirm: 查看 EcoTouch 事件列表/UV 强度趋势，确认是否处于功率自动上调的过渡阶段；原文系统动作写 Alarmmeldung und Off Specification-Signal，同时优先级为低，按原文保留。
+  fix: 妥善处置 off-spec 水（Das "Off Specification"-Wasser ordnungsgemäß entsorgen）；观察功率上调后是否恢复达标，持续不恢复则按 UV 强度低条目排查。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: UV wird angepasst（12.7-r24，p111）'
+    quote: Betriebsphase, in der die Warngrenze unterschritten wird und gleichzeitig die UV-Leistung zur Erreichung des Desinfektionsziels nachgeregelt wird.
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对可选擦拭电机/驱动等传动机构应定期检查；检修前按手册切断 UV 装置电源并挂牌上锁、防止误合闸，反应器先泄压，确认灯管停机冷却 10 min 后再更换；严禁灯管在反应器外点亮或用裸眼/裸肤接触运行中的 UV；灯管或石英套管破损时立即关闭下游阀并按含汞/玻璃废物处置；电气、EVG、流量/UVT/温度信号检查由合格电工或仪控处理；未知型号不输出型号级阈值。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现漏电、冒烟、焦糊、反应器/柜体严重过热、异常声响或大量漏水时立即停机断电撤人；UV 反应器必须完全充满水才能运行，不得干运行或超设计流量运行；消毒不达标/off-spec 水按现场规程妥善排放处置，不得未经许可直接供水；检修按手册断电挂牌、反应器泄压、灯管冷却 10 min 后操作，禁止裸眼/裸肤暴露于 UV。

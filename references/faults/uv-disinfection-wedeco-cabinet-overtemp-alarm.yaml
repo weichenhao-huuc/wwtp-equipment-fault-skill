@@ -1,0 +1,89 @@
+# 报警/提示：Alarm: Übert. Schrank (optional)（控制柜过温报警）；手册第 12.7 节报警表 12.7-r2（p95）
+# 知识源：Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（德语原版，12.07.2019，references/manuals/uv-disinfection-wedeco.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: uv-disinfection-wedeco-cabinet-overtemp-alarm
+equipment: UV 消毒设备
+applies_to:
+  brand: Xylem / WEDECO（威德高）
+  series: Spektron 闭式管道 UV 反应器（EcoTouch 控制器，Vario / Wisch 选项）
+  models:
+  - Spektron 2e、5e、10e、15e–50e、75e、90e–4000e、6000e（手册示例；EVG 章节另提 160e、260e 及 2000 以上；具体型号/配置/电压/流量/UVT 限值按铭牌和随机技术数据表）
+title: 'WEDECO Spektron 报警“Alarm: Übert. Schrank (optional)”（控制柜过温报警）'
+phenomenon:
+- WEDECO Spektron 控制柜过温报警
+- Spektron 控制柜过温报警
+- 'Alarm: Übert. Schrank (optional)'
+- WEDECO UV 控制柜过温报警
+- Spektron UV 消毒 控制柜过温报警
+triage:
+- id: q1
+  ask: '针对报警“Alarm: Übert. Schrank (optional)”（控制柜过温报警），检查是否为：EVG 风扇未运行？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Übert. Schrank (optional)（12.7-r2，p95）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——EVG 风扇未运行
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: '针对报警“Alarm: Übert. Schrank (optional)”（控制柜过温报警），检查是否为：过滤器脏污/堵塞？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Übert. Schrank (optional)（12.7-r2，p95）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——过滤器脏污/堵塞
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: '针对报警“Alarm: Übert. Schrank (optional)”（控制柜过温报警），检查是否为：空调故障（如配置）？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Alarm: Übert. Schrank (optional)（12.7-r2，p95）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——空调故障（如配置）
+    conclude:
+    - c3
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: '报警“Alarm: Übert. Schrank (optional)”下列出的 3 条原因均已排除；按手册核实 EcoTouch 报警与现场状态，联系 Wedeco 区域服务，不反复强制复位或绕过联锁。'
+causes:
+- id: c1
+  cause: EVG 风扇未运行
+  prior: high
+  confirm: 断电挂牌后检查控制柜 EVG 风扇是否运转、叶片是否卡阻、接线/风扇保险是否正常。
+  fix: 检查 EVG 风扇（EVG-Lüfter überprüfen），修复或更换故障风扇/保险，确认柜内通风恢复。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Übert. Schrank (optional)（12.7-r2，p95）'
+    quote: EVG-Lüfter nicht in Betrieb
+- id: c2
+  cause: 过滤器脏污/堵塞
+  prior: high
+  confirm: 检查控制柜过滤垫/过滤器是否积尘堵塞，比较柜内外通风路径。
+  fix: 检查并清洗/更换过滤垫（Filter überprüfen und reinigen），恢复柜内散热风道。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Übert. Schrank (optional)（12.7-r2，p95）'
+    quote: Verschmutzte / blockierte Filter
+- id: c3
+  cause: 空调故障（如配置）
+  prior: medium
+  confirm: 如控制柜配空调，检查空调是否断电、故障或不制冷。
+  fix: 检查空调（Klimagerät überprüfen, falls vorhanden）；必要时按手册按 -Neustart 或 -Fern-Start-Signal 重启。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Alarm: Übert. Schrank (optional)（12.7-r2，p95）'
+    quote: Klimagerät ist ausgefallen (wenn vorhanden)
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对可选擦拭电机/驱动等传动机构应定期检查；检修前按手册切断 UV 装置电源并挂牌上锁、防止误合闸，反应器先泄压，确认灯管停机冷却 10 min 后再更换；严禁灯管在反应器外点亮或用裸眼/裸肤接触运行中的 UV；灯管或石英套管破损时立即关闭下游阀并按含汞/玻璃废物处置；电气、EVG、流量/UVT/温度信号检查由合格电工或仪控处理；未知型号不输出型号级阈值。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现漏电、冒烟、焦糊、反应器/柜体严重过热、异常声响或大量漏水时立即停机断电撤人；UV 反应器必须完全充满水才能运行，不得干运行或超设计流量运行；消毒不达标/off-spec 水按现场规程妥善排放处置，不得未经许可直接供水；检修按手册断电挂牌、反应器泄压、灯管冷却 10 min 后操作，禁止裸眼/裸肤暴露于 UV。

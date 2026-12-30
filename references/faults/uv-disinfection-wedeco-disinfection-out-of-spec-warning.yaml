@@ -1,0 +1,236 @@
+# 报警/提示：Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（消毒不达标警告）；手册第 12.7 节报警表 12.7-r15（p105）
+# 知识源：Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（德语原版，12.07.2019，references/manuals/uv-disinfection-wedeco.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: uv-disinfection-wedeco-disinfection-out-of-spec-warning
+equipment: UV 消毒设备
+applies_to:
+  brand: Xylem / WEDECO（威德高）
+  series: Spektron 闭式管道 UV 反应器（EcoTouch 控制器，Vario / Wisch 选项）
+  models:
+  - Spektron 2e、5e、10e、15e–50e、75e、90e–4000e、6000e（手册示例；EVG 章节另提 160e、260e 及 2000 以上；具体型号/配置/电压/流量/UVT 限值按铭牌和随机技术数据表）
+title: 'WEDECO Spektron 报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告）'
+phenomenon:
+- WEDECO Spektron 消毒不达标警告
+- Spektron 消毒不达标警告
+- 'Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)'
+- WEDECO UV 消毒不达标警告
+- Spektron UV 消毒 消毒不达标警告
+triage:
+- id: q1
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联流量过高报警（Alarm: Durchfluss hoch）？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: '是——关联流量过高报警（Alarm: Durchfluss hoch）'
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联灯管故障报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联灯管故障报警
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联 UV 强度过低报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联 UV 强度过低报警
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联 Logi 过低报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联 Logi 过低报警
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联 UVT 过低报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联 UVT 过低报警
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联 EA 板通信故障报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联 EA 板通信故障报警
+    conclude:
+    - c6
+  - key: b
+    text: 否 / 未发现
+    then: q7
+- id: q7
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联机架通信故障报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联机架通信故障报警
+    conclude:
+    - c7
+  - key: b
+    text: 否 / 未发现
+    then: q8
+- id: q8
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联 EVG 通信故障报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联 EVG 通信故障报警
+    conclude:
+    - c8
+  - key: b
+    text: 否 / 未发现
+    then: q9
+- id: q9
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联流量信号故障报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联流量信号故障报警
+    conclude:
+    - c9
+  - key: b
+    text: 否 / 未发现
+    then: q10
+- id: q10
+  ask: '针对报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”（消毒不达标警告），检查是否为：关联 UVT 信号故障报警？'
+  why: '手册 12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）列此原因/触发条件；按原文顺序逐项排除，处置见对应条款。'
+  options:
+  - key: a
+    text: 是——关联 UVT 信号故障报警
+    conclude:
+    - c10
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: '报警“Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)”下列出的 10 条原因均已排除；按手册核实 EcoTouch 报警与现场状态，联系 Wedeco 区域服务，不反复强制复位或绕过联锁。'
+causes:
+- id: c1
+  cause: '关联流量过高报警（Alarm: Durchfluss hoch）'
+  prior: high
+  confirm: 核对流量计显示、实际流量与设计流量设定，确认流量高报警是否触发。
+  fix: 降低流量并核对流量计/信号校准；妥善处置 off-spec 水并停止供水/流量。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Durchfluss hoch'
+- id: c2
+  cause: 关联灯管故障报警
+  prior: high
+  confirm: 核对 HMI 事件列表是否同时出现灯管故障报警，检查灯管/EVG。
+  fix: 按灯管故障条目排查并更换故障灯管/EVG 板；妥善处置 off-spec 水并停止供水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Fehler Strahler'
+- id: c3
+  cause: 关联 UV 强度过低报警
+  prior: high
+  confirm: 核对 HMI 是否同时出现 UV 强度过低报警，检查灯管寿命、石英套管、传感器与 UVT。
+  fix: 按 UV 强度过低条目排查清洗/更换；妥善处置 off-spec 水并停止供水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: UV zu gering'
+- id: c4
+  cause: 关联 Logi 过低报警
+  prior: medium
+  confirm: 核对 HMI 是否同时出现 Logi 过低报警及对应传感器/信号状态。
+  fix: 按对应 Logi 报警排查并处置 off-spec 水；必要时联系 Wedeco 服务。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Logi zu niedrig'
+- id: c5
+  cause: 关联 UVT 过低报警
+  prior: high
+  confirm: 核对 HMI 是否同时出现 UVT 过低报警，复核进水 UVT 与测量仪。
+  fix: 按 UVT 过低条目排查并处置 off-spec 水，停止供水直至消毒达标。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: UVT zu gering'
+- id: c6
+  cause: 关联 EA 板通信故障报警
+  prior: medium
+  confirm: 核对 HMI 是否同时出现 EA 板通信故障报警与对应接插件/板卡状态。
+  fix: 按 EA 板通信故障条目检查线缆/接头并联系 Wedeco 服务；处置 off-spec 水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Komm. Fehler EA-Board'
+- id: c7
+  cause: 关联机架通信故障报警
+  prior: medium
+  confirm: 核对 HMI 是否同时出现机架通信故障报警与总线地址/接线状态。
+  fix: 按机架通信故障条目检查线缆/接头/总线地址并联系服务；处置 off-spec 水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Komm. Fehler Rack'
+- id: c8
+  cause: 关联 EVG 通信故障报警
+  prior: medium
+  confirm: 核对 HMI 是否同时出现 EVG 通信故障报警与 Flex 板/EVG 状态。
+  fix: 按 EVG 通信故障条目检查线缆/接头并联系服务；处置 off-spec 水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Komm. Fehler EVG'
+- id: c9
+  cause: 关联流量信号故障报警
+  prior: medium
+  confirm: 核对 HMI 是否同时出现流量信号故障报警及 4–20 mA 信号是否越界。
+  fix: 按流量信号故障条目检查线缆、流量计与信号校准；处置 off-spec 水并停止供水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: Durchfl. Signalfehler'
+- id: c10
+  cause: 关联 UVT 信号故障报警
+  prior: medium
+  confirm: 核对 HMI 是否同时出现 UVT 信号故障报警及 4–20 mA 信号是否越界。
+  fix: 按 UVT 信号故障条目检查线缆、UVT 仪表与信号校准；处置 off-spec 水并停止供水。
+  sources:
+  - type: manual
+    doc: uv-disinfection-wedeco
+    section: '12.7 Warn- und Alarmmeldungen，Warnung: Disinf. Out of Spec. (verfügbar bei UVDGM)（12.7-r15，p105）'
+    quote: 'Alarm: UVT Signalfehler'
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对可选擦拭电机/驱动等传动机构应定期检查；检修前按手册切断 UV 装置电源并挂牌上锁、防止误合闸，反应器先泄压，确认灯管停机冷却 10 min 后再更换；严禁灯管在反应器外点亮或用裸眼/裸肤接触运行中的 UV；灯管或石英套管破损时立即关闭下游阀并按含汞/玻璃废物处置；电气、EVG、流量/UVT/温度信号检查由合格电工或仪控处理；未知型号不输出型号级阈值。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现漏电、冒烟、焦糊、反应器/柜体严重过热、异常声响或大量漏水时立即停机断电撤人；UV 反应器必须完全充满水才能运行，不得干运行或超设计流量运行；消毒不达标/off-spec 水按现场规程妥善排放处置，不得未经许可直接供水；检修按手册断电挂牌、反应器泄压、灯管冷却 10 min 后操作，禁止裸眼/裸肤暴露于 UV。
