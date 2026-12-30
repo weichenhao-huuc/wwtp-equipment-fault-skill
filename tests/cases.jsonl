@@ -897,3 +897,10 @@
 {"id": "c897", "kind": "diagnose", "text": "WEY 刀闸阀供气/供液管网失压", "expect": "valve-knife-wey-mf-mg-mh-supply-pressure-loss"}
 {"id": "c898", "kind": "diagnose", "text": "ORBINOX RR 拍门关闭后，水从门框与混凝土墙之间的结合缝渗漏", "expect": "flap-gate-orbinox-rr-rc-wall-leak"}
 {"id": "c899", "kind": "diagnose", "text": "ORBINOX RC 拍门关闭后，水从门板与门框密封条接触处渗漏", "expect": "flap-gate-orbinox-rr-rc-seal-leak"}
+{"id": "c900", "kind": "diagnose", "text": "CleanTeQ 生物除臭 生物滤床压差大于 550 Pa", "expect": "bio-odor-control-cleanteq-caswell-biofilter-dp-high"}
+{"id": "c901", "kind": "diagnose", "text": "CleanTeQ 生物除臭 生物滤床压差小于 200 Pa", "expect": "bio-odor-control-cleanteq-caswell-biofilter-dp-low"}
+{"id": "c902", "kind": "diagnose", "text": "CleanTeQ 生物除臭 活性炭床压差大于 150 Pa", "expect": "bio-odor-control-cleanteq-caswell-carbon-dp-high"}
+{"id": "c903", "kind": "diagnose", "text": "CleanTeQ 生物除臭 风机停机", "expect": "bio-odor-control-cleanteq-caswell-fan-shutdown"}
+{"id": "c904", "kind": "diagnose", "text": "CleanTeQ 生物除臭 气体分析仪无读数", "expect": "bio-odor-control-cleanteq-caswell-gas-analyser-no-reading"}
+{"id": "c905", "kind": "diagnose", "text": "CleanTeQ 生物除臭 出口 H2S 高", "expect": "bio-odor-control-cleanteq-caswell-outlet-h2s-high"}
+{"id": "c906", "kind": "diagnose", "text": "CleanTeQ 生物除臭 集水槽 pH 小于 3", "expect": "bio-odor-control-cleanteq-caswell-sump-ph-low"}

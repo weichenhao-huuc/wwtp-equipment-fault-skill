@@ -1,0 +1,362 @@
+# 通用生物除臭设备未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: bio-odor-control
+name: 生物除臭设备（未确认系列/型号）
+category: odor-control
+catalog_status: active
+safety:
+  - 生物除臭装置可能连接污水泵站/预处理/污泥区臭气，含 H2S 等有毒有害气体；检查前先确认系统状态，需打开生物滤池检查盖、活性炭罐或进入湿井/池体时，按有限空间、气体检测、通风、防坠落和监护要求办理许可，禁止单独进入或运行中开盖。
+  - 检修风机、喷淋泵、电磁阀、仪表或控制柜前必须停机、断电、验电、挂牌上锁（LOTO），确认风机叶轮完全停转并防止误启动；电气/VFD 由合格电工或受训人员处理，不短接过流、风量、水流量或气体报警联锁。
+  - 喷淋水、集水槽液体和生物填料可能接触污水，按生物/化学防护佩戴手套、护目镜、口罩/呼吸防护；酸性集水槽/碳酸钙填料更换时防酸液、粉尘和皮肤眼睛接触；活性炭更换注意粉尘和有限空间，废弃物按项目规程处置。
+  - 出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或臭气大量外逸时立即按急停/停机程序处置并撤人；未知型号不输出压差、pH、H2S、风量、电流、转速、寿命等具体阈值，不套用其他项目或品牌数值，不自行拆床、拆炭罐或补造手册未列原因。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      bio_dp_high:
+        text: 生物滤床压差明显升高（超过正常运行范围）
+        next: q_bio_high
+      bio_dp_low:
+        text: 生物滤床压差明显偏低、阻力很小
+        next: q_bio_low
+      carbon_dp_high:
+        text: 活性炭床/活性炭罐压差明显升高（如配置活性炭段）
+        next: q_carbon_high
+      fan_stop:
+        text: 除臭风机停机、跳停或不运行
+        next: q_fan_stop
+      analyser_none:
+        text: 气体分析仪无读数、不显示或无信号
+        next: q_analyser_none
+      outlet_high:
+        text: 出口气体分析仪读数高、出口 H2S 超标或出口异味明显
+        next: q_outlet_high
+      ph_low:
+        text: 集水槽/循环水 pH 明显偏低或酸化
+        next: q_ph_low
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_bio_high:
+    ask: 先不拆床，核对风门/风量是否过大、排气筒下方底罐是否满水/排水阀未开、滤床是否过湿或喷淋电磁阀/管道异常：最符合哪项？
+    options:
+      airflow:
+        text: 风门/风量过大，或调小风门后压差下降
+        result: o_bio_airflow
+      bottom_water:
+        text: 排气筒下方底罐满水或排水阀未开/排水不畅
+        result: o_bio_bottom_water
+      wet:
+        text: 滤床过湿，或喷淋电磁阀/运行状态/管道异常导致过量进水
+        result: o_bio_wet
+      visual:
+        text: 以上未见，需要停机后打开检查滤床
+        next: q_bio_high_bed
+      unknown:
+        text: 不确定，无法核对风量、底罐或湿度
+        next: q_bio_high_bed
+  q_bio_high_bed:
+    ask: 停机、断电挂牌并落实检查盖安全措施后检查滤床：是否被气溶胶/颗粒物堵塞，或滤床老化/降解（板结、腐烂、塌陷）？
+    options:
+      blocked:
+        text: 目视可见滤床被气溶胶或颗粒物堵塞
+        result: o_bio_blocked
+      degraded:
+        text: 滤床老化/降解，填料板结、腐烂、塌陷或明显破碎
+        result: o_bio_degraded
+      normal:
+        text: 滤床外观未见堵塞或老化/降解
+        result: o_bio_high_unclear
+      unknown:
+        text: 看不清或无法打开检查
+        result: o_bio_high_unclear
+  q_bio_low:
+    ask: 先核对风机转速/频率：风机是否低于设计转速运行？
+    options:
+      fan_low:
+        text: 是，风机转速/频率低于设计值
+        result: o_bio_fan_low
+      normal:
+        text: 否，风机转速/频率正常
+        next: q_bio_low_spray
+      unknown:
+        text: 不确定，尚未核对风机转速
+        next: q_bio_low_spray
+  q_bio_low_spray:
+    ask: 检查喷淋系统：滤床是否完全干燥、无喷淋？供水阀、过滤器、减压阀、喷淋电磁阀、水流量开关是否异常？
+    options:
+      dry:
+        text: 滤床完全干燥/无喷淋，或供水、过滤器、减压阀、电磁阀、水流量开关至少一项异常
+        result: o_bio_dry
+      normal:
+        text: 滤床有喷淋且湿度正常，供水/过滤/减压阀/电磁阀/水流量开关未见异常
+        next: q_bio_low_channel
+      unknown:
+        text: 不确定，尚未逐项检查喷淋系统
+        next: q_bio_low_channel
+  q_bio_low_channel:
+    ask: 停机、断电挂牌并落实检查盖安全措施后检查滤床：是否存在沟流/短路或滤料铺设不均？
+    options:
+      channel:
+        text: 是，滤床存在沟流/短路或滤料明显不均
+        result: o_bio_channel
+      normal:
+        text: 否，滤床未见沟流/短路，滤料铺设均匀
+        result: o_bio_low_unclear
+      unknown:
+        text: 无法打开检查或不能判断
+        result: o_bio_low_unclear
+  q_carbon_high:
+    ask: 先核对压差表/取压管是否故障、风机转速是否高于设计值、活性炭床是否受潮/积水或排水不畅：最符合哪项？
+    options:
+      gauge:
+        text: 压差表故障、取压管堵塞/泄漏或读数异常，检查仪表后压差正常
+        result: o_carbon_gauge
+      fan_high:
+        text: 风机转速/频率高于设计值，或调回设计值后压差下降
+        result: o_carbon_fan_high
+      wet:
+        text: 活性炭床受潮/积水或排水不畅
+        result: o_carbon_wet
+      blocked:
+        text: 以上排除后仍压差高，怀疑活性炭床堵塞
+        next: q_carbon_blocked
+      unknown:
+        text: 不确定，无法核对仪表、风机或炭床状态
+        next: q_carbon_blocked
+  q_carbon_blocked:
+    ask: 排除压差表故障、风机超速和活性炭床受潮后：是否确认活性炭床堵塞？
+    options:
+      blocked:
+        text: 是，确认活性炭床堵塞
+        result: o_carbon_blocked
+      normal:
+        text: 否，活性炭床未见堵塞
+        result: o_carbon_unclear
+      unknown:
+        text: 不确定，无法判断
+        result: o_carbon_unclear
+  q_fan_stop:
+    ask: 核对供电/断路器/熔断器、主供水阀与水流量、VFD 过载/风机电流、空气流量开关、实际风量：最符合哪项停机原因？
+    options:
+      power:
+        text: 供电中断、断路器跳闸或熔断器熔断
+        result: o_fan_power
+      water_low:
+        text: 主供水阀未打开或水流量低于设定值
+        result: o_fan_water_low
+      overload:
+        text: 风机电流过载、VFD 报过载，或轴承卡滞/风机积垢/进水
+        result: o_fan_overload
+      airflow_switch:
+        text: 空气流量开关故障、卡滞或信号异常
+        result: o_fan_airflow_switch
+      airflow_low:
+        text: 实际风量低于设定值
+        result: o_fan_airflow_low
+      unclear:
+        text: 以上均未发现或无法确认
+        result: o_fan_unclear
+  q_analyser_none:
+    ask: 检查气体分析仪供电、断路器和熔断器：是否电源故障？
+    options:
+      power:
+        text: 是，供电中断、断路器跳闸或熔断器熔断
+        result: o_analyser_power
+      normal:
+        text: 否，供电、断路器和熔断器正常
+        result: o_analyser_unclear
+      unknown:
+        text: 不确定，尚未检查供电
+        result: o_analyser_unclear
+  q_outlet_high:
+    ask: 先核对出口气体分析仪校准是否有效，再检查活性炭罐是否被旁通、蝶阀手柄是否在正确位置：最符合哪项？
+    options:
+      calibration:
+        text: 校准过期/未校准，或重新校准后读数恢复
+        result: o_outlet_calibration
+      bypass:
+        text: 活性炭罐被旁通或蝶阀手柄位置不正确
+        result: o_outlet_bypass
+      neither:
+        text: 校准有效、活性炭罐未被旁通，需继续判断活性炭是否耗尽
+        next: q_outlet_carbon
+      unknown:
+        text: 不确定，尚未核对校准或旁通阀
+        next: q_outlet_carbon
+  q_outlet_carbon:
+    ask: 排除校准和旁通后，结合活性炭运行时间、入口 H2S 负荷与采样点检测：是否确认或高度怀疑活性炭已耗尽？
+    options:
+      consumed:
+        text: 是，活性炭运行/检测记录符合耗尽或需更换判据
+        result: o_outlet_carbon_consumed
+      normal:
+        text: 否，活性炭仍有吸附能力或不符合更换判据
+        result: o_outlet_unclear
+      unknown:
+        text: 不确定，缺少运行/检测记录
+        result: o_outlet_unclear
+  q_ph_low:
+    ask: 用经校准的 pH 计或实验室方法复核集水槽/循环水：pH 是否确实明显偏低（低于正常运行范围，呈酸化）？
+    options:
+      confirmed:
+        text: 是，复核后 pH 确实明显偏低/酸化
+        result: o_ph_calcium
+      normal:
+        text: 否，复核后 pH 正常或 pH 计读数异常
+        result: o_ph_unclear
+      unknown:
+        text: 不确定，尚未复核
+        result: o_ph_unclear
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 信息不足，先补齐现场信息
+    finding: 现有回答不足以把故障落到可控分支。
+    action: 拍设备铭牌/成套说明、控制柜报警与事件记录、生物床/活性炭床压差、风机转速/电流、喷淋水流量、进出口 H2S 读数与集水槽 pH；保持安全停机，不反复复位或绕过联锁。
+  o_bio_airflow:
+    level: confirmed
+    title: 生物滤床风量过大 / 风门开度异常
+    finding: 风门/风量过大，或调小风门后生物滤床压差下降。
+    action: 由受训人员按随机资料调整风门/风量，复核风机转速与风量保护；不得运行中打开检查盖，不套用其他项目风量数值。
+  o_bio_bottom_water:
+    level: confirmed
+    title: 排气筒下方底罐满水或排水阀异常
+    finding: 底罐满水或排水阀未保持常开/排水不畅。
+    action: 检查排水阀并保持常开；拆排水管前停机断电挂牌（LOTO）并落实防污水外溢/生物防护，不自行改管。
+  o_bio_wet:
+    level: confirmed
+    title: 生物滤床过湿或喷淋电磁阀/管道过量进水
+    finding: 滤床湿度过大，或喷淋电磁阀、运行状态、管道异常导致过量进水。
+    action: 检查滤床湿度并检查喷淋电磁阀、运行状态或管道破损；拆检喷淋管路前停机断电挂牌（LOTO），按随机资料处理，不自行调整未给出的喷淋参数。
+  o_bio_blocked:
+    level: confirmed
+    title: 生物滤床被气溶胶或颗粒物堵塞
+    finding: 停机检查发现滤床被气溶胶或颗粒物堵塞，导致压差升高。
+    action: 保持停机并联系设备厂家/受训人员按随机资料检查处理；不要运行中打开检查盖，不自行拆床或补写未给处置。
+  o_bio_degraded:
+    level: suspected
+    title: 生物滤床老化/降解，需评估更换填料
+    finding: 滤床填料板结、腐烂、塌陷或明显破碎，结合运行/检查记录怀疑老化/降解。
+    action: 联系设备厂家按随机资料检查评估，必要时更换填料；更换时按检查盖/受限空间/生物防护和废弃物要求执行，不套用其他项目填料种类、体积或寿命。
+  o_bio_high_unclear:
+    level: teardown
+    title: 生物滤床压差高原因未确认，需复查滤床与仪表
+    finding: 常见风量、底罐、湿度、堵塞、老化原因未确认，但生物滤床压差仍高。
+    action: 核对压差表/取压管、实际风量/风机转速、滤床湿度与填料状态；停机断电挂牌后在安全条件下复查滤床或联系厂家，不反复复位或绕过联锁。
+  o_bio_fan_low:
+    level: confirmed
+    title: 风机低速运行导致生物滤床压差偏低
+    finding: 风机转速/频率低于设计值，生物滤床压差低于正常运行范围。
+    action: 由受训人员按随机资料将风机转速提高到设计值，核对风量保护；不得超设计转速运行，不套用其他项目转速/频率数值。
+  o_bio_dry:
+    level: confirmed
+    title: 生物滤床完全干燥、无喷淋或喷淋系统异常
+    finding: 滤床完全干燥/无喷淋，或供水阀、过滤器、减压阀、喷淋电磁阀、水流量开关至少一项异常。
+    action: 逐项检查供水是否开启、过滤器是否清洁、减压阀设定、喷淋电磁阀和水流量开关；拆洗过滤器/喷嘴/电磁阀前停机断电挂牌（LOTO），按随机资料处理，不套用其他项目压力/流量整定值。
+  o_bio_channel:
+    level: suspected
+    title: 生物滤床沟流/短路或滤料铺设不均
+    finding: 停机检查发现滤床存在沟流/短路或滤料明显不均。
+    action: 停机断电挂牌并落实检查盖安全措施后，检查滤料并铺匀；若填料破损/老化同步评估更换，不自行补造滤料种类或层厚数值。
+  o_bio_low_unclear:
+    level: teardown
+    title: 生物滤床压差低原因未确认，需复查风机与滤床
+    finding: 风机低速、喷淋干燥/异常、沟流均未确认，但生物滤床压差仍低。
+    action: 复核压差表/取压管、实际风量/风机转速、喷淋水流量与滤床状态；安全停机后联系设备厂家/受训人员检查，不绕过风量或水流量联锁。
+  o_carbon_gauge:
+    level: confirmed
+    title: 活性炭床压差表/取压异常
+    finding: 压差表故障、取压管堵塞/泄漏或读数异常，检查仪表后压差正常。
+    action: 由受训人员按随机资料检查/校准压差表与取压管，拆装前停机断电挂牌（LOTO），不套用其他项目压差阈值。
+  o_carbon_fan_high:
+    level: confirmed
+    title: 风机转速高于设计值导致活性炭床压差高
+    finding: 风机转速/频率高于设计值，或调回设计值后活性炭床压差下降。
+    action: 由受训人员按随机资料将风机转速调回设计值，核对 VFD/风量保护，不得擅自改上限或超设计转速运行。
+  o_carbon_wet:
+    level: confirmed
+    title: 活性炭床受潮/积水或排水不畅
+    finding: 活性炭床受潮/积水或排水不畅，同时活性炭床压差升高。
+    action: 检查排水是否畅通；拆排水管前停机断电挂牌（LOTO）并落实手册/项目防污水外溢和生物防护，不自行补写干燥/换炭步骤。
+  o_carbon_blocked:
+    level: suspected
+    title: 活性炭床堵塞（需厂家确认，未给现场处置）
+    finding: 排除压差表故障、风机超速和炭床受潮后，仍怀疑或确认活性炭床堵塞。
+    action: 保持安全停机并联系设备厂家/受训人员按随机资料处理；不要在运行中打开活性炭罐，不自行拆炭床、换炭或补写厂家未给处置。
+  o_carbon_unclear:
+    level: teardown
+    title: 活性炭床压差高原因未确认，需复查仪表与炭床
+    finding: 压差表故障、风机超速、受潮和堵塞均未确认，但活性炭床压差仍高。
+    action: 复核压差表/取压管、实际风量、风机转速、炭床湿度与排水；安全停机后联系设备厂家，不自行拆炭罐或绕过联锁。
+  o_fan_power:
+    level: confirmed
+    title: 除臭风机电源故障
+    finding: 供电中断、断路器跳闸或熔断器熔断导致风机停机。
+    action: 由合格电工检查供电、断路器和熔断器，查明跳闸/熔断原因前不反复送电或短接保护；恢复前按停机/急停程序确认现场安全。
+  o_fan_water_low:
+    level: confirmed
+    title: 喷淋水流量低导致风机停机
+    finding: 主供水阀未打开或水流量低于设定值。
+    action: 检查主供水阀是否打开并复位系统；若仍低流量，按喷淋系统检查供水、过滤器、减压阀、喷淋电磁阀与水流量开关，不套用其他项目流量值。
+  o_fan_overload:
+    level: confirmed
+    title: 风机过载/电流过大或机械卡滞、积垢、进水
+    finding: 风机电流过载、VFD 报过载，或检查发现轴承卡滞、风机积垢、进水。
+    action: 停机断电挂牌（LOTO）并确认叶轮完全停转后，检查风机/电机轴承、风机壳积垢和进水情况；按随机资料在 VFD/系统复位过载，仍过载联系厂家，不反复复位或增大保护整定值。
+  o_fan_airflow_switch:
+    level: suspected
+    title: 空气流量开关故障或信号异常
+    finding: 空气流量开关故障、卡滞或信号异常，风机停机。
+    action: 由受训/仪控人员按随机资料检查、调整或更换空气流量开关及取样/探头，不短接信号或绕过联锁。
+  o_fan_airflow_low:
+    level: suspected
+    title: 实际风量低于设定值
+    finding: 排除供电、水流量、风机过载和流量开关后，实际风量低于设定值。
+    action: 保持安全停机并联系设备厂家/受训人员，按随机资料核查风管、风机、风量设定与保护逻辑；不自行拆机、不绕过风量联锁，不补写厂家未给处置。
+  o_fan_unclear:
+    level: teardown
+    title: 风机停机原因未确认，需复查电气与联锁
+    finding: 供电、水流量、过载、流量开关和风量均未确认异常，但风机仍停机。
+    action: 复核报警记录、VFD/PLC 状态、供电与联锁，联系设备厂家/受训人员检查；保持停机，不反复复位或绕过任何保护。
+  o_analyser_power:
+    level: confirmed
+    title: 气体分析仪电源故障
+    finding: 分析仪供电中断、断路器跳闸或熔断器熔断导致无读数。
+    action: 由合格电工检查供电、断路器和熔断器，查明原因前不反复送电或短接保护；供电恢复仍无读数联系厂家/仪控人员，处理期间不得把无读数当作达标排放。
+  o_analyser_unclear:
+    level: teardown
+    title: 气体分析仪无读数原因未确认，需检查仪表与信号
+    finding: 供电、断路器和熔断器未见异常，但气体分析仪仍无读数。
+    action: 按随机资料联系设备厂家或受训仪控人员检查分析仪、取样管路和信号回路；无读数期间按项目规程人工监测、隔离或停运，不得当作达标排放。
+  o_outlet_calibration:
+    level: confirmed
+    title: 出口气体分析仪校准过期或失效
+    finding: 校准过期/未校准，或重新校准后出口读数恢复。
+    action: 由受训仪控人员按随机资料/厂家要求校准或送校；未确认前不用该读数判定达标，不套用其他仪表校准周期。
+  o_outlet_bypass:
+    level: confirmed
+    title: 活性炭罐被旁通或蝶阀手柄位置不正确
+    finding: 出口 H2S 高，现场发现活性炭罐被旁通或蝶阀手柄不在正确位置。
+    action: 由受训人员按设备阀门标识/随机资料恢复正确阀位，严禁运行中误动旁通或未经确认切断气流；恢复后复核出口读数。
+  o_outlet_carbon_consumed:
+    level: suspected
+    title: 活性炭耗尽，需评估更换
+    finding: 排除校准与旁通后，出口 H2S 高，结合运行时间、入口负荷和采样检测高度怀疑活性炭耗尽。
+    action: 联系设备厂家按随机资料确认并评估更换活性炭；更换时按粉尘/有限空间/废弃物防护要求执行，不套用其他项目活性炭型号、装填量、更换周期或出口阈值。
+  o_outlet_unclear:
+    level: teardown
+    title: 出口 H2S 高原因未确认，需复查仪表、阀门与生物段
+    finding: 校准、旁通和活性炭耗尽均未确认，但出口 H2S 仍高。
+    action: 复核分析仪校准/取样、入口 H2S 负荷、蝶阀位置、喷淋与生物段压差/pH；出口超标期间按项目规程处理，不直接当作达标；必要时联系厂家，不自行补造原因。
+  o_ph_calcium:
+    level: suspected
+    title: 集水槽 pH 明显偏低/酸化，疑碳酸钙耗尽
+    finding: 复核后集水槽/循环水 pH 明显偏低或呈酸化，结合运行与填料状态怀疑碳酸钙耗尽。
+    action: 联系设备厂家/受训人员按随机资料评估更换填料；复核 pH 时戴耐酸手套/护目镜，更换填料前停机断电挂牌（LOTO）并落实检查盖/生物防护，不自行加药回调，不套用其他项目 pH 或填料寿命数值。
+  o_ph_unclear:
+    level: teardown
+    title: 集水槽 pH 情况未确认，需复核测量与填料
+    finding: 复核后 pH 正常、pH 计异常或尚未复核，无法确认是否为碳酸钙耗尽。
+    action: 用经校准的 pH 计/实验室方法复核，检查 pH 计校准与取样；pH 接近或低于正常运行范围时结合运行记录联系厂家评估，不自行加药或补写未列原因。

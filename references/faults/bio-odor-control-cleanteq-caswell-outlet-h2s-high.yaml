@@ -1,0 +1,111 @@
+# 生物除臭成套装置：出口气体分析仪读数高 >1 ppm；CleanTeQ Caswell St O&M 第 4 章 Problem 6（PDF p27，印刷 p23），4-r19–4-r21
+# 知识源：references/manuals/bio-odor-control-cleanteq-caswell.md
+id: bio-odor-control-cleanteq-caswell-outlet-h2s-high
+equipment: 生物除臭设备
+applies_to:
+  brand: CleanTeQ
+  series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+  models:
+  - "Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"
+title: "CleanTeQ Caswell St 生物除臭成套装置：出口气体分析仪读数高 >1 ppm"
+phenomenon:
+- CleanTeQ 生物除臭 出口 H2S 高
+- 出口气体分析仪读数高超过 1 ppm
+- 除臭出口 H2S 超标
+- 生物除臭出口臭气浓度高
+- 除臭出口硫化氢报警
+- CleanTeQ 出口 H2S >1 ppm
+triage:
+- id: q1
+  ask: 先核对出口气体分析仪校准：校准是否在有效期内（Calibration）？
+  why: Problem 6（Outlet Gas analyser reading high >1 ppm）4-r19 列 Calibration，Action 为 Check calibration is up-to-date；先排除仪表校准问题，不拆炭罐。
+  options:
+  - key: "yes"
+    text: 是，校准已过期/未校准，或重新校准后读数恢复正常
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，校准在有效期内
+    then: q2
+  - key: "unknown"
+    text: 不确定，未核对校准状态
+    then: q2
+- id: q2
+  ask: 检查活性炭罐及其旁通蝶阀：活性炭罐是否被旁通，蝶阀手柄是否不在正确位置（Carbon tank is bypassed）？
+  why: 4-r20 列 Carbon tank is bypassed，Action 为 Check butterfly valves handles are in the right position；先查阀门位置，不拆炭罐。
+  options:
+  - key: "yes"
+    text: 是，活性炭罐被旁通，或蝶阀手柄位置不正确
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，活性炭罐未旁通、蝶阀手柄位置正确
+    then: q3
+  - key: "unknown"
+    text: 不确定，未检查蝶阀/旁通状态
+    then: q3
+- id: q3
+  ask: 排除校准和旁通后，结合活性炭运行时间、入口 H2S 和采样点检测：活性炭是否已耗尽（Carbon is consumed）？
+  why: 4-r21 列 Carbon is consumed，Action 为 Consider replacing carbon；手册 p18 写活性炭设计寿命 3 年，入口 H2S 超设计或采样点均检出 H2S 时至少 75% 已消耗，可考虑更换，但不得把 3 年当固定换炭周期。
+  options:
+  - key: "yes"
+    text: 是，结合运行记录/采样检测确认或高度怀疑活性炭已耗尽
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，活性炭仍有吸附能力或未达到更换判据
+    other: 手册 Problem 6（出口 >1 ppm）列出的 3 条原因（校准、活性炭罐旁通、活性炭耗尽）均已排除或无法确认；请复核出口分析仪校准/取样、入口 H2S 负荷、蝶阀位置、喷淋与生物段运行状态，联系 CleanTeQ 或厂家技术支持。出口 >1 ppm 期间按项目规程处理，不得未经确认直接当作达标；不要自行补造手册未列原因。
+  - key: "unknown"
+    text: 不确定，缺少活性炭运行/检测记录或无法判断
+    other: 尚未确认活性炭是否耗尽。请先复核分析仪校准与取样、旁通阀位置，并查阅运行时间和采样检测记录；按随机资料联系 CleanTeQ 或厂家确认后再决定是否换炭，不擅自拆炭罐或补写手册未列处置。
+causes:
+- id: c1
+  cause: 校准问题（Calibration）
+  prior: high
+  confirm: 核对出口气体分析仪校准记录/有效期，确认校准是否过期或失效；重新校准后观察读数是否恢复。手册 p20 写气体分析仪管路每 3 个月检查、每 6 个月送校，仅作维护背景，不替代本机校准状态确认。
+  fix: 检查校准是否有效/在有效期内（Check calibration is up-to-date）。由受训仪控人员按随机资料/厂家要求校准或送校，不用未经确认的读数判定达标。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 6（PDF p27，印刷 p23），4-r19
+    quote: Calibration
+- id: c2
+  cause: 活性炭罐被旁通（Carbon tank is bypassed）
+  prior: high
+  confirm: 现场核对活性炭罐旁通蝶阀及手柄位置，确认是否处于旁通或阀位不正确；手册 2.1 启动检查也列旁通蝶阀 No.3 关闭、No.2/4/5/7 全开等阀门位置，按现场标识核对，不混用编号。
+  fix: 检查蝶阀手柄是否在正确位置（Check butterfly valves handles are in the right position）。由受训人员按手册阀门编号/现场标识恢复，严禁在运行中误动旁通或未经确认关闭气流。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 6（PDF p27，印刷 p23），4-r20
+    quote: Carbon tank is bypassed
+- id: c3
+  cause: 活性炭耗尽（Carbon is consumed）
+  prior: low
+  confirm: 出口 H2S >1 ppm，排除校准与旁通后，结合活性炭运行时间、入口 H2S 是否超设计、采样点检测判断是否耗尽；手册 p18 写设计寿命 3 年、入口 H2S 超设计或采样点均检出 H2S 时至少 75% 已消耗，可考虑更换，但不把 3 年或 75% 当通用阈值。
+  fix: 考虑更换活性炭（Consider replacing carbon）。更换时按随机资料和厂家要求执行，不套用其他项目活性炭型号、装填量或更换周期；拆装活性炭罐按受限空间/粉尘防护/废弃物处置要求办理。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 6（PDF p27，印刷 p23），4-r21
+    quote: Carbon is consumed
+  - type: case
+    case_id: rock-creek-wrrf-carbon-breakthrough-2025
+    title: "TM 7 - Rock Creek WRRF Odor Control Evaluation"
+    author: "Clean Water Services / Carollo Engineers（PDF 元数据作者 Michelle Mattox，未在封面署名）"
+    year: 2025
+    venue: "Clean Water Services 公开技术备忘录（Final，September 2025），第 7.2.1 节"
+    note: 跨设备、低置信弱旁证（美国 Rock Creek WRRF 进水泵站 Calgon Carbon Phoenix 独立活性炭吸附系统，非 CleanTeQ 生物滤池+活性炭抛光罐）；原文出口 H2S 传感器监测到每 9–12 个月穿透、出口 H2S 5–30 ppm，判定介质耗尽并更换全部炭罐活性炭；只支持“出口 H2S 升高/穿透→活性炭耗尽→换炭”的定性方向，不支撑 CleanTeQ 的 >1 ppm 阈值，不套 5–30 ppm、9–12 个月、$20,000、8,000 cfm、40 个炭罐、自动反洗等数值/处置，不计型号级覆盖。
+    quote: "Odor breakthroughs, with H2S concentrations of 5 to 30 parts per million (ppm), are observed once every 9 to 12 months. These occurrences indicate the media is spent and must be replaced."
+  - type: case
+    case_id: chuanwei-odor-system-carbon-saturation-2023
+    title: "川维化工：消除环保设施隐患，助力“无异味工厂”建设"
+    author: "中国石化川维化工公司（官方澎湃号，未署个人作者）"
+    year: 2023
+    venue: "澎湃新闻·澎湃号·政务，2023-04-06"
+    note: 跨行业、无型号低置信弱旁证（中国石化川维化工水务西区 3# 臭气系统，石化企业污水收集系统，非 CleanTeQ Caswell St）；原文活性炭吸附能力下降、因“吸附饱和”失去功效，处置为更换全部失效活性炭并检查设备，重新投运后控制参数达标；只支持“活性炭吸附饱和/失效→更换活性炭”的定性方向，原文无出口 H2S >1 ppm、穿透检测、压差或品牌型号数据，不套装填量/周期/去除率/控制参数，不计型号级覆盖。
+    quote: 装置运行一段时间后，活性碳吸附能力下降，因“吸附饱和”而失去功效，不能起到过滤有毒有害物质的作用。
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 CleanTeQ Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置；出现漏电、冒烟、焦糊、严重过热、异常声响或大量漏水时立即按手册 2.3 急停并断电撤人。出口 H2S >1 ppm 时不得当作达标，按项目规程加强监测/隔离或停运；操作旁通蝶阀、拆活性炭罐或取样前必须由受训人员确认工艺状态，停机/断电挂牌（LOTO）并落实手册 3.9/3.14 安全措施；活性炭更换按粉尘/有限空间/废弃物防护要求执行，不运行中拆罐。

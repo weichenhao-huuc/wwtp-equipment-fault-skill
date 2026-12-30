@@ -188,3 +188,30 @@
 {"id": "up188", "type": "flap-gate", "answers": ["seal_leak", "seal_damaged"], "expect_outcome": "o_seal_damaged", "expect_level": "confirmed"}
 {"id": "up189", "type": "flap-gate", "answers": ["stuck", "hinge_stuck"], "expect_outcome": "o_hinge_stuck", "expect_level": "confirmed"}
 {"id": "up190", "type": "flap-gate", "answers": ["wall_leak", "flange", "bolt_loose"], "expect_outcome": "o_flange_bolt_loose", "expect_level": "confirmed"}
+{"id": "up191", "type": "bio-odor-control", "answers": ["bio_dp_high", "airflow"], "expect_outcome": "o_bio_airflow", "expect_level": "confirmed"}
+{"id": "up192", "type": "bio-odor-control", "answers": ["bio_dp_high", "bottom_water"], "expect_outcome": "o_bio_bottom_water", "expect_level": "confirmed"}
+{"id": "up193", "type": "bio-odor-control", "answers": ["bio_dp_high", "wet"], "expect_outcome": "o_bio_wet", "expect_level": "confirmed"}
+{"id": "up194", "type": "bio-odor-control", "answers": ["bio_dp_high", "visual", "blocked"], "expect_outcome": "o_bio_blocked", "expect_level": "confirmed"}
+{"id": "up195", "type": "bio-odor-control", "answers": ["bio_dp_high", "visual", "degraded"], "expect_outcome": "o_bio_degraded", "expect_level": "suspected"}
+{"id": "up196", "type": "bio-odor-control", "answers": ["bio_dp_low", "fan_low"], "expect_outcome": "o_bio_fan_low", "expect_level": "confirmed"}
+{"id": "up197", "type": "bio-odor-control", "answers": ["bio_dp_low", "normal", "dry"], "expect_outcome": "o_bio_dry", "expect_level": "confirmed"}
+{"id": "up198", "type": "bio-odor-control", "answers": ["bio_dp_low", "normal", "normal", "channel"], "expect_outcome": "o_bio_channel", "expect_level": "suspected"}
+{"id": "up199", "type": "bio-odor-control", "answers": ["carbon_dp_high", "gauge"], "expect_outcome": "o_carbon_gauge", "expect_level": "confirmed"}
+{"id": "up200", "type": "bio-odor-control", "answers": ["carbon_dp_high", "fan_high"], "expect_outcome": "o_carbon_fan_high", "expect_level": "confirmed"}
+{"id": "up201", "type": "bio-odor-control", "answers": ["carbon_dp_high", "wet"], "expect_outcome": "o_carbon_wet", "expect_level": "confirmed"}
+{"id": "up202", "type": "bio-odor-control", "answers": ["carbon_dp_high", "blocked", "blocked"], "expect_outcome": "o_carbon_blocked", "expect_level": "suspected"}
+{"id": "up203", "type": "bio-odor-control", "answers": ["fan_stop", "power"], "expect_outcome": "o_fan_power", "expect_level": "confirmed"}
+{"id": "up204", "type": "bio-odor-control", "answers": ["fan_stop", "water_low"], "expect_outcome": "o_fan_water_low", "expect_level": "confirmed"}
+{"id": "up205", "type": "bio-odor-control", "answers": ["fan_stop", "overload"], "expect_outcome": "o_fan_overload", "expect_level": "confirmed"}
+{"id": "up206", "type": "bio-odor-control", "answers": ["fan_stop", "airflow_switch"], "expect_outcome": "o_fan_airflow_switch", "expect_level": "suspected"}
+{"id": "up207", "type": "bio-odor-control", "answers": ["fan_stop", "airflow_low"], "expect_outcome": "o_fan_airflow_low", "expect_level": "suspected"}
+{"id": "up208", "type": "bio-odor-control", "answers": ["fan_stop", "unclear"], "expect_outcome": "o_fan_unclear", "expect_level": "teardown"}
+{"id": "up209", "type": "bio-odor-control", "answers": ["analyser_none", "power"], "expect_outcome": "o_analyser_power", "expect_level": "confirmed"}
+{"id": "up210", "type": "bio-odor-control", "answers": ["analyser_none", "normal"], "expect_outcome": "o_analyser_unclear", "expect_level": "teardown"}
+{"id": "up211", "type": "bio-odor-control", "answers": ["outlet_high", "calibration"], "expect_outcome": "o_outlet_calibration", "expect_level": "confirmed"}
+{"id": "up212", "type": "bio-odor-control", "answers": ["outlet_high", "bypass"], "expect_outcome": "o_outlet_bypass", "expect_level": "confirmed"}
+{"id": "up213", "type": "bio-odor-control", "answers": ["outlet_high", "neither", "consumed"], "expect_outcome": "o_outlet_carbon_consumed", "expect_level": "suspected"}
+{"id": "up214", "type": "bio-odor-control", "answers": ["outlet_high", "neither", "normal"], "expect_outcome": "o_outlet_unclear", "expect_level": "teardown"}
+{"id": "up215", "type": "bio-odor-control", "answers": ["ph_low", "confirmed"], "expect_outcome": "o_ph_calcium", "expect_level": "suspected"}
+{"id": "up216", "type": "bio-odor-control", "answers": ["ph_low", "normal"], "expect_outcome": "o_ph_unclear", "expect_level": "teardown"}
+{"id": "up217", "type": "bio-odor-control", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

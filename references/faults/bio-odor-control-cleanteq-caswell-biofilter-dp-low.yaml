@@ -1,0 +1,122 @@
+# 生物除臭成套装置：生物滤床压差 <200 Pa；CleanTeQ Caswell St O&M 第 4 章 Problem 2（PDF p26，印刷 p22），4-r6–4-r8
+# 知识源：references/manuals/bio-odor-control-cleanteq-caswell.md
+id: bio-odor-control-cleanteq-caswell-biofilter-dp-low
+equipment: 生物除臭设备
+applies_to:
+  brand: CleanTeQ
+  series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+  models:
+  - "Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"
+title: "CleanTeQ Caswell St 生物除臭成套装置：生物滤床压差小于 200 Pa"
+phenomenon:
+- CleanTeQ 生物除臭 生物滤床压差小于 200 Pa
+- 生物滤池压差低低于 200 Pa
+- 除臭生物滤床阻力低
+- 生物滤床压差上不去
+- 生物除臭 200 Pa 低压差
+- CleanTeQ 生物滤池压差过低
+triage:
+- id: q1
+  ask: 先核对风机转速/频率和风量：风机是否在低速运行（Fan is running at low speed）？
+  why: Problem 2（<200 Pa）4-r8 列 Fan is running at low speed，Action 为 Increase fan speed to the designed level；先查不拆机的风机转速。
+  options:
+  - key: "yes"
+    text: 是，风机转速/频率低于设计值，或调至设计转速后压差恢复
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，风机转速/频率正常
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未核对风机转速/频率
+    then: q2
+- id: q2
+  ask: 检查喷淋系统：滤床是否完全干燥、无喷淋；并核对供水是否开启、过滤器是否清洁、减压阀是否设定到所需压力、喷淋电磁阀和水流量开关是否正常？
+  why: 4-r7 列 Media completely dry, No spray on filter bed，Action 为检查供水、过滤器、减压阀、喷淋电磁阀、水流量开关；手册 2.6 另列水流量 <7.8 L/min 持续 5 s 报警停机，但本条目按 Problem 2 原因“完全干燥/无喷淋”判断。
+  options:
+  - key: "yes"
+    text: 是，滤床完全干燥/无喷淋，或供水、过滤器、减压阀、电磁阀、水流量开关至少一项异常
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，滤床有喷淋且湿度正常，供水/过滤器/减压阀/电磁阀/水流量开关未见异常
+    then: q3
+  - key: "unknown"
+    text: 不确定，尚未逐项检查喷淋系统
+    then: q3
+- id: q3
+  ask: 停机、断电挂牌并落实检查盖安全措施后打开检查滤床：是否存在沟流/短路（Channelling through the media bed）或滤料铺设不均？
+  why: 4-r6 列 Channelling through the media bed，Action 为 Check filter media and spread it evenly；需打开检查，放在风机转速和喷淋检查之后。
+  options:
+  - key: "yes"
+    text: 是，滤床存在沟流/短路或滤料明显不均
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，滤床未见沟流/短路，滤料铺设均匀
+    other: 手册 Problem 2（<200 Pa）列出的 3 条原因（滤床沟流、填料完全干燥/无喷淋、风机低速运行）均已排除或无法确认；请复核压差表/取压管、实际风量、喷淋水流量与滤床状态，联系 CleanTeQ 或厂家技术支持。不要自行补造手册未列原因，禁止运行中打开检查盖。
+  - key: "unknown"
+    text: 不确定，无法打开检查或不能判断沟流/铺料
+    other: 尚未确认滤床是否沟流/短路。请保持安全停机并联系 CleanTeQ 或厂家，按随机资料安排检查；不要自行补写手册未列原因或处置，也不要绕过风量/水流量联锁。
+causes:
+- id: c1
+  cause: 滤床沟流/短路（Channelling through the media bed）
+  prior: low
+  confirm: 压差小于 200 Pa；停机、断电挂牌并落实检查盖安全措施后检查滤床，确认存在沟流/短路或滤料铺设不均。
+  fix: 检查滤料并铺匀（Check filter media and spread it evenly）。打开检查盖前按手册 3.9 落实安全措施，不自行补造滤料种类或层厚数值。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 2（PDF p26，印刷 p22），4-r6
+    quote: Channelling through the media bed
+- id: c2
+  cause: 填料完全干燥、滤床无喷淋（Media completely dry, No spray on filter bed）
+  prior: high
+  confirm: 压差小于 200 Pa，检查发现滤床完全干燥/无喷淋；逐项核对供水是否开启、过滤器是否清洁、减压阀是否设定到所需压力、喷淋电磁阀和水流量开关。
+  fix: 逐项检查供水是否开启、过滤器是否清洁、减压阀是否设定到所需压力、喷淋电磁阀、水流量开关（Check water supply is ON；Check strainer is clean；Check pressure reducing valve is set up to the required pressure；Check spray solenoid；Check water flow switch）。原表未给压力/流量整定值，不套用其他项目数值；拆洗过滤器或喷嘴前按手册停机/断电挂牌。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 2（PDF p26，印刷 p22），4-r7 及 Action 5 行
+    quote: Media completely dry, No spray on filter bed
+  - type: case
+    case_id: qinghe-wwtp-biofilter-media-spray-2007
+    title: 污水厂生物除臭设施运行及影响因素的研究
+    author: 李慧丽、张建新、张荣兵、崔希龙、文洋、李琳
+    year: 2007
+    venue: "《环境工程学报》2007, 1(5): 25–30"
+    note: 跨品牌、无型号低置信弱旁证（北京清河污水处理厂生物除臭滤池，非 CleanTeQ Caswell St）；原文为喷淋管仅 1 条、布水不均、部分填料长期干燥，处置为增加喷淋管并加三通均匀布水，改造后含水率差异减小；原文不是“完全无喷淋/完全干燥”，未测压差 <200 Pa，不套 40 m³、2 年、36.5%→62.9% 等数值，不计型号级覆盖。
+    quote: 原生物除臭滤池顶部的喷淋管只有1条（图5），布水不均，填料层内部的含水率有显著差异，部分填料长期处于干燥状态。
+  - type: case
+    case_id: qige-wwtp-phase3-biofilter-spray-2017
+    title: 七格污水处理厂三期工程除臭系统运行维护
+    author: 姚旭峰、董卫华、严国奇
+    year: 2017
+    venue: "《中国给水排水》2017, 33(4): 100–102"
+    note: 跨品牌、无型号低置信弱旁证（杭州七格污水处理厂三期生物除臭系统，非 CleanTeQ Caswell St）；原文为回用水转盘过滤器故障导致喷淋用水不稳、针孔喷头易堵，处置含单设回用水管线、加装二次过滤箱/过滤框、改螺旋喷头、清洗补水管路/喷头/滤网；只支持“喷淋水供给不稳/过滤堵塞→检查供水与过滤”的方向，原文未写滤床完全干燥或压差 <200 Pa，不套风量、喷头、清洗频次等数值，不计型号级覆盖。
+    quote: 加装二次过滤箱及过滤框，确保了喷淋水的水质。
+  - type: case
+    case_id: mogden-stw-biofilter-strainer-snail-2021
+    title: Thames Water, Mogden STW — OCU REFURBISHMENTS 2021 CASE STUDY
+    author: OSIL（Odour Services International Ltd）
+    year: 2021
+    venue: "OSIL 承包商项目案例（PDF 2021-07-20）"
+    note: 跨品牌、无型号低置信弱旁证（英国 Thames Water Mogden STW OCU12 生物滤池，非 CleanTeQ）；原文为灌溉水带蜗牛幼虫使 8 台 Y 型过滤器清洗后数小时内再堵，升级大容量篮式过滤器并检修 Bollfilter 恢复供水压力；只支持“喷淋水杂质→在线过滤器堵塞/供水压力不足→检查清洗/更换过滤器”的方向，原文无“完全干燥/无喷淋”或压差 <200 Pa 读数，改造效果为预期、无连续监测，不套蜗牛、25 ml、100 倍、43/14 m³、每周清洗等数值，不计型号级覆盖。
+    quote: Since OCU 12 was initially installed at Mogden the effluent feeding the Biofilters has consistently had issues with snail larvae within the irrigation stream which resulted in the existing Y-strainers in the 8-off Biofilters becoming blocked almost always within a few hours after cleaning.
+- id: c3
+  cause: 风机低速运行（Fan is running at low speed）
+  prior: high
+  confirm: 核对风机转速/频率或 VFD 输出，确认风机是否低于设计值运行；手册 p16 的 2550 RPM/42 Hz（设计）与 3000 RPM/54 Hz（实际）仅为本项目记录，不当作全系列阈值。
+  fix: 将风机转速提高到设计值（Increase fan speed to the designed level.）。禁止超过设计值运行；涉及 VFD 参数由受训人员按手册操作。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 2（PDF p26，印刷 p22），4-r8
+    quote: Fan is running at low speed
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 CleanTeQ Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置；出现漏电、冒烟、焦糊、严重过热、异常声响或大量漏水时立即按手册 2.3 急停并断电撤人。检查滤床/喷淋前停机断电验电挂牌上锁（LOTO），打开检查盖按手册 3.9、拆管按 3.14 落实安全措施；喷淋水/滤床可能接触污水，按生物防护；手册未给完整 LOTO/有限空间/气体检测/防坠条款，按项目安全门补充。
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 调整风机转速/核对 VFD 前先确认无异常振动、噪声或过流；风机转速和风量保护按手册 2.6（启动后 40 s 检测风量，<400 m³/hr 持续 40 s 报警停机）由受训人员确认，不绕过联锁；未知型号或未确认故障时不擅自提高转速或改上限。

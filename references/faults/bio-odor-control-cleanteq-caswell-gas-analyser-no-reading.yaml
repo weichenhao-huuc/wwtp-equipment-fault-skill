@@ -1,0 +1,47 @@
+# 生物除臭成套装置：气体分析仪无读数；CleanTeQ Caswell St O&M 第 4 章 Problem 5（PDF p27，印刷 p23），4-r18
+# 知识源：references/manuals/bio-odor-control-cleanteq-caswell.md
+id: bio-odor-control-cleanteq-caswell-gas-analyser-no-reading
+equipment: 生物除臭设备
+applies_to:
+  brand: CleanTeQ
+  series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+  models:
+  - "Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"
+title: "CleanTeQ Caswell St 生物除臭成套装置：气体分析仪无读数（Gas analyser not reading）"
+phenomenon:
+- CleanTeQ 生物除臭 气体分析仪无读数
+- 除臭气体分析仪没读数
+- 进出口 H2S 气体分析仪无显示
+- Gas analyser not reading
+- 生物除臭气体分析仪黑屏
+- CleanTeQ 除臭分析仪无信号
+triage:
+- id: q1
+  ask: 检查气体分析仪供电、断路器和熔断器：是否电源故障（Power failure）？
+  why: Problem 5（Gas analyser not reading）只有 4-r18 一条原因：Cause 为 Power failure,，Action 为 Check power supply, circuit breakers/fuses.
+  options:
+  - key: "yes"
+    text: 是，分析仪供电中断、断路器跳闸或熔断器熔断
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，分析仪供电、断路器和熔断器正常
+    other: 手册 Problem 5（Gas analyser not reading）仅列出电源故障 1 条原因（4-r18）；供电、断路器与熔断器均正常时，请按随机资料联系 CleanTeQ 或仪表厂家/受训仪控人员检查分析仪与信号回路。不要把“无读数”当作达标排放，处理期间按项目规程人工监测或采取停运/隔离措施，不自行补写手册未列原因。
+  - key: "unknown"
+    text: 不确定，尚未检查供电
+    other: 尚未确认分析仪供电状态。请由合格电工/受训人员检查供电、断路器与熔断器；未恢复读数前不得把无读数当作达标排放，按项目规程处置并联系 CleanTeQ 或厂家。不要反复强制送电或短接保护。
+causes:
+- id: c1
+  cause: 电源故障（Power failure,）
+  prior: high
+  confirm: 检查分析仪供电电源、断路器和熔断器，确认是否停电、跳闸或熔断导致分析仪无读数；供电正常仍无读数时不扩大为手册未列原因。
+  fix: 检查供电、断路器/熔断器（Check power supply, circuit breakers/fuses.）。由合格电工处理，查明跳闸/熔断原因前不反复送电或短接保护；供电恢复后仍无读数，联系 CleanTeQ 或仪表厂家按随机资料处理。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 5（PDF p27，印刷 p23），4-r18
+    quote: Power failure,
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 CleanTeQ Caswell St 项目成套装置；检查供电、断路器、熔断器前停电验电挂牌上锁（LOTO）并由合格电工执行，禁止带电拆分析仪或短接保护。气体分析仪无读数不等于达标排放；检查/处理期间按项目规程人工监测、隔离或停运，防止臭气超标外排并注意 H2S 等有毒气体防护；进入取样管线/受限空间按许可和气体检测要求执行。手册未给分析仪校准/检修步骤，不自行补写。

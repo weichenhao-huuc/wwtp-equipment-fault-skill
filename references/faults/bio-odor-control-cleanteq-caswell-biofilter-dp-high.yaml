@@ -1,0 +1,151 @@
+# 生物除臭成套装置：生物滤床压差 >550 Pa；CleanTeQ Caswell St O&M 第 4 章 Problem 1（PDF p26，印刷 p22），4-r1–4-r5
+# 知识源：references/manuals/bio-odor-control-cleanteq-caswell.md
+id: bio-odor-control-cleanteq-caswell-biofilter-dp-high
+equipment: 生物除臭设备
+applies_to:
+  brand: CleanTeQ
+  series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+  models:
+  - "Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"
+title: "CleanTeQ Caswell St 生物除臭成套装置：生物滤床压差大于 550 Pa"
+phenomenon:
+- CleanTeQ 生物除臭 生物滤床压差大于 550 Pa
+- 生物滤池压差高超过 550 Pa
+- 除臭生物滤床压力高
+- 生物除臭箱体压差高
+- 生物滤床压差报警
+- CleanTeQ 生物滤池压差高
+triage:
+- id: q1
+  ask: 先不拆床，核对风门开度、风量和风机转速：是否风量过大（Excessive airflow）？
+  why: Problem 1（>550 Pa）4-r3 列 Excessive airflow，Action 为 Adjust damper；先排除不拆机的风量/风门问题。
+  options:
+  - key: "yes"
+    text: 是，风门开度/风量过大或调整风门后压差可下降
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，风门开度与风量未见明显过大
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未核对风门/风量
+    then: q2
+- id: q2
+  ask: 检查排气筒下方底罐及排水阀：底罐是否满水、排水阀是否未保持常开？
+  why: 4-r4 列 Bottom tank below stack is full of water，Action 为 Check drainage valve. Keep it open。
+  options:
+  - key: "yes"
+    text: 是，底罐满水或排水阀未打开/未保持常开
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，底罐无满水、排水阀状态正常
+    then: q3
+  - key: "unknown"
+    text: 不确定，未检查底罐/排水阀
+    then: q3
+- id: q3
+  ask: 检查滤床湿度及喷淋电磁阀、运行状态、管道：滤床是否过湿（Excessively wet），或存在电磁阀/管道异常导致过量水进入？
+  why: 4-r1 列 Filter beds are excessively wet，Action 为 Check moisture, if excessive investigate solenoid valve, operation, or pipe break。
+  options:
+  - key: "yes"
+    text: 是，滤床过湿，或喷淋电磁阀/运行状态/管道异常导致过量水
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，滤床湿度正常，未见电磁阀/管道过量进水
+    then: q4
+  - key: "unknown"
+    text: 不确定，无法判断滤床湿度或喷淋状态
+    then: q4
+- id: q4
+  ask: 停机、断电挂牌并落实手册 3.9 检查盖安全措施后，目视检查滤床：是否被气溶胶或颗粒物堵塞（blocked with aerosol or particulate）？
+  why: 4-r2 列 Bed has been blocked with aerosol or particulate.，Action 为 Check bed visually；需打开检查盖，必须先落实停机/断电挂牌和安全措施。
+  options:
+  - key: "yes"
+    text: 是，目视可见滤床被气溶胶或颗粒物堵塞
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，滤床未见气溶胶/颗粒物堵塞
+    then: q5
+  - key: "unknown"
+    text: 不确定，尚未打开检查或无法判断
+    then: q5
+- id: q5
+  ask: 结合运行年限、日常检查和填料现状：滤床是否已老化/降解（Bed has degraded）？
+  why: 4-r5 列 Bed has degraded，Action 为 Replace bed；它是更换床层的较大处置，排在压差表/风门/底罐/湿度/目视堵塞之后确认。
+  options:
+  - key: "yes"
+    text: 是，滤床已老化/降解（含填料板结、腐烂、塌陷等现场证据）
+    conclude:
+    - c5
+  - key: "no"
+    text: 否，滤床未见老化/降解
+    other: 手册 Problem 1（>550 Pa）列出的 5 条原因（滤床过湿、气溶胶/颗粒物堵塞、风量过大、底罐满水、滤床老化）均已排除或无法确认；请复核压差表/取压管、实际风量与滤床状态，联系 CleanTeQ 或厂家技术支持。不要自行补造手册未列原因，禁止在运行中打开检查盖或绕过联锁。
+  - key: "unknown"
+    text: 不确定，缺少填料检查记录或无法判断老化程度
+    other: 尚未确认滤床是否老化/降解。请先核对运行与检查记录，按随机资料/厂家要求安排打开检查并评估；不要自行补写手册未列的处置，也不要强行继续运行。
+causes:
+- id: c1
+  cause: 生物滤床过湿（Filter beds are excessively wet）
+  prior: medium
+  confirm: 压差大于 550 Pa，检查滤床湿度/含水状态确认过湿；如确认过湿，按手册进一步检查喷淋电磁阀、运行状态或管道破损。
+  fix: 检查湿度；若过量，检查电磁阀、运行状态或管道破损（Check moisture, if excessive investigate solenoid valve, operation, or pipe break）。处置前按手册落实检查盖安全措施，不自行调整未给出的喷淋参数。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 1（PDF p26，印刷 p22），4-r1
+    quote: Filter beds are excessively wet
+- id: c2
+  cause: 滤床被气溶胶或颗粒物堵塞（Bed has been blocked with aerosol or particulate.）
+  prior: medium
+  confirm: 压差大于 550 Pa；停机、断电挂牌并落实手册 3.9 检查盖安全措施后，目视检查滤床是否被气溶胶或颗粒物堵塞。
+  fix: 目视检查滤床（Check bed visually）；原表未给进一步清理/更换处置，若确认堵塞请按随机资料联系 CleanTeQ 或厂家处理，不自行拆床或补写手册未列步骤。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 1（PDF p26，印刷 p22），4-r2
+    quote: Bed has been blocked with aerosol or particulate.
+- id: c3
+  cause: 风量过大（Excessive airflow.）
+  prior: high
+  confirm: 核对风门开度、风量和风机转速，确认风量过大；调整风门后观察压差是否下降。手册未给全系列风量上限，不编造阈值。
+  fix: 调整风门（Adjust damper.）。涉及风机/风量保护整定值时按手册 2.6 节由受训人员处理，不绕过联锁。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 1（PDF p26，印刷 p22），4-r3
+    quote: Excessive airflow.
+- id: c4
+  cause: 排气筒下方底罐满水（Bottom tank below stack is full of water）
+  prior: high
+  confirm: 检查排气筒下方底罐是否积水满罐，排水阀是否关闭/堵塞或未保持常开。
+  fix: 检查排水阀并保持常开（Check drainage valve. Keep it open）。拆排水管前按手册 3.14 落实安全措施。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 1（PDF p26，印刷 p22），4-r4
+    quote: Bottom tank below stack is full of water
+- id: c5
+  cause: 滤床老化/降解（Bed has degraded）
+  prior: low
+  confirm: 压差大于 550 Pa，结合运行年限、日常检查和现场填料状态确认滤床老化/降解；手册 p18 仅写每年由 CleanTeQ 人员检查、设计寿命 3 年且实际寿命取决于平均 H2S，不把 3 年当判废阈值。
+  fix: 更换滤床填料（Replace bed.）。更换时按随机资料和厂家要求执行，不套用其他项目填料种类、体积或寿命数值。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 1（PDF p26，印刷 p22），4-r5
+    quote: Bed has degraded
+  - type: case
+    case_id: qinghe-wwtp-biofilter-media-spray-2007
+    title: 污水厂生物除臭设施运行及影响因素的研究
+    author: 李慧丽、张建新、张荣兵、崔希龙、文洋、李琳
+    year: 2007
+    venue: "《环境工程学报》2007, 1(5): 25–30"
+    note: 跨品牌、无型号低置信弱旁证（北京清河污水处理厂木片/树皮生物滤床，非 CleanTeQ Caswell St）；原文使用 2 年后木片/树皮腐烂、板结塌陷、压力损失升高，处置为全部更换聚氨酯泡沫块，更换后压力损失明显降低；只支持“填料老化/降解→更换床层”机理，不支撑 CleanTeQ 550 Pa 阈值，不套 40 m³、2 年、聚氨酯泡沫块、36.5%→62.9% 等数值，不计型号级覆盖。
+    quote: 使用了2年后，部分木片和树皮腐烂，填料层发生板结和塌陷，导致除臭滤池内的压力损失升高，能耗增大。
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 CleanTeQ Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置，不外推到其他品牌/项目；出现漏电、冒烟、焦糊、严重过热、异常声响或大量漏水时立即按手册 2.3 急停并断电撤人。打开检查盖（手册 3.9）或拆排水管（手册 3.14）前必须停机、断电验电挂牌上锁（LOTO），按受限空间/生物接触防护要求执行；手册未给完整 LOTO/有限空间/气体检测/防坠条款，按项目安全门补充。Check moisture 涉及喷淋水/污水，戴防护；不得运行中打开检查盖，不自行补造 550 Pa 之外阈值。

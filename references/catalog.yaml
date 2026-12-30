@@ -1536,6 +1536,44 @@ categories:
               - uv-disinfection-wedeco-uvt-signal-fault-alarm
               - uv-disinfection-wedeco-uv-adjusting-warning
 
+  - id: odor-control
+    name: 除臭设备
+    aka: [除臭设备, 臭气处理设备, 除臭系统, 生物除臭, 生物滤池, 生物滴滤, 生物脱臭]
+    typical_locations: [污水厂预处理区, 进水泵站/提升泵站, 格栅间, 污泥处理区, 除臭装置区]
+    traits: [生物滤池/生物滴滤或一体化成套生物除臭装置, 含生物填料、喷淋加湿/循环水、风机与压差/气体分析仪, 可集成活性炭抛光段]
+    types:
+      - id: bio-odor-control
+        name: 生物除臭设备（生物滤池/生物除臭成套装置）
+        status: active
+        aka: [生物除臭设备, 生物除臭装置, 生物除臭成套装置, 生物滤池, 生物滤床, 生物滴滤池, 生物滴滤塔, 除臭生物滤池, 生物脱臭装置]
+        typical_locations: [污水厂预处理区, 进水泵站/提升泵站, 格栅间, 污泥处理区, 除臭装置区]
+        traits:
+          - 生物滤池/生物滴滤塔或一体化成套生物除臭装置，靠填料上微生物降解 H2S/臭味，不是化学洗涤或独立活性炭吸附
+          - 成套通常含生物滤床、喷淋加湿/循环水、风机、压差表/气体分析仪与 PLC，可能集成活性炭抛光段
+          - 常见故障：生物床/活性炭床压差高或低、风机停机、气体分析仪无读数或出口 H2S 高、集水槽 pH 低
+        excludes:
+          - 独立活性炭吸附装置、化学洗涤塔、离子/光催化/植物液除臭
+          - 除臭系统配套的独立风机、水泵、加药装置、计量泵或控制柜（不单独建本类型条目）
+          - 其他品牌/其他项目生物滤池、生物滴滤塔或未取证生物除臭装置
+        note: "当前只收 CleanTeQ Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐一体化成套装置（bio-odor-control-cleanteq-caswell）1 条 active 系列；活性炭抛光段为本成套集成段，不并入独立活性炭吸附设备；不覆盖其他 CleanTeQ 项目/型号、其他品牌生物滤池/生物滴滤、化学洗涤、离子/光催化/植物液除臭或未取证设备；故障表 7 现象/22 原因全部入线，4-r5/4-r7/4-r21 仅有跨品牌/跨设备低置信弱旁证，不计型号级覆盖。"
+        lines:
+          - id: bio-odor-control-cleanteq-caswell
+            brand: CleanTeQ
+            series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+            models: ["Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"]
+            status: active
+            manual: bio-odor-control-cleanteq-caswell
+            aliases: [CleanTeQ, Caswell St Biofilter, CleanTeQ Caswell St, Caswell St 生物除臭, Caswell St 生物滤池, CleanTeQ 生物除臭, CleanTeQ 生物滤池, bio-odor-control-cleanteq-caswell]
+            note: "主源为 Queensland Urban Utilities（QUU）《SP011 Caswell Street East Brisbane SPS Biological Odour Control Facility OM Manual》中的 CleanTeQ O&M（封面/页眉 O&M Manual-1676-220210，Project Number 1676，日期 April 2010，受控标识 Q-Pulse Id TMS1121、Active 10/12/2014；PDF 共 338 页，第 1–33 页为 CleanTeQ 完整 O&M，印刷页 1–29；第三方镜像 device.report 取得，provenance 保守登记 third_party_copy）。主审按“具名 CleanTeQ 原厂编制、QUU 受控公开 O&M 且含逐行故障表”接受为新大类 odor-control / 新类型 bio-odor-control 首条 active 主源；只收 Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐一体化成套装置（Project 1676；无独立产品型号代码，不编造型号）。一体化成套中的活性炭抛光段（4-r9–4-r12、4-r20–4-r21）作为本成套集成段保留，不并入独立活性炭吸附设备；不覆盖 CleanTeQ 其他项目/产品、其他品牌生物滤池/生物滴滤塔、化学洗涤、离子/光催化/植物液除臭、独立风机/水泵/加药装置/控制柜。第 4 章 Troubleshooting（PDF p26–27，印刷页 22–23）7 组问题/22 条原因，按 4-r1–4-r22 建 7 条条目/22 条原因；4-r11（Carbon bed is blocked）与 4-r15（Air flow rate is less than set point）原表 Action 栏空白，条目不补写处置；4-r13 Action 跨 p26→p27 合并为 Check power supply and circuit breakers/fuses；4-r18 原因原文 Power failure, 带逗号照录；4-r19=Calibration、4-r20=Carbon tank is bypassed、4-r21=Carbon is consumed，按原表顺序不改。参数/保护仅按本项目原文：生物床压差 >550 Pa / <200 Pa、活性炭床 >150 Pa、出口 H2S >1 ppm、集水槽 pH <3；风机启动后 40 s 检测风量、<400 m³/hr 持续 40 s 报警停机、6 h 自动重启、18 h 内连续 3 次锁死；水流量 <7.8 L/min 持续 5 s 报警停机（p9/p15 另有 6 h 自启表述，未统一）；风机电流 >6 A 停机；电磁阀关闭后水流量开关仍接通 10 min 停机；低水位停机。p6 正文 filled with 6.4 m 与 p16/p27 的 6.2 m³ 不一致，照录不统一；不把 p16 的 2550 RPM/42 Hz（设计）、3000 RPM/54 Hz（实际）、3 年填料/活性炭寿命、75% 消耗等当作全系列阈值。手册无完整 LOTO/有限空间/气体检测/防坠安全门，B 条目标项目补充并保留手册 3.9/3.14/2.3 原文要求。C 岗 5 篇跨品牌/跨设备/跨行业低置信弱旁证全部采纳：qinghe-wwtp-biofilter-media-spray-2007 挂 4-r5（填料腐烂/板结塌陷、压力损失升高→更换填料）及 4-r7（喷淋 1 条管线布水不均、部分填料长期干燥→加喷淋管/三通均布）、qige-wwtp-phase3-biofilter-spray-2017 挂 4-r7（回用水转盘过滤故障→喷淋用水不稳、针孔喷头易堵→单设管线/二次过滤/螺旋喷头/清洗）、mogden-stw-biofilter-strainer-snail-2021 挂 4-r7（喷淋水蜗牛幼虫→Y 型过滤器数小时堵塞→升级篮式过滤器、Bollfilter 检修；效果为预期无连续监测）、rock-creek-wrrf-carbon-breakthrough-2025 挂 4-r21（出口 H2S 穿透 5–30 ppm→活性炭耗尽→换炭；独立活性炭系统，非 CleanTeQ）、chuanwei-odor-system-carbon-saturation-2023 挂 4-r21（生物+活性炭成套系统活性炭吸附饱和→换炭；企业官方宣传稿、无品牌型号/出口数据）；全部不套数值、不计型号级覆盖、不新增原因；同品牌同系列 CleanTeQ Caswell St 公开四要素案例 0 篇；其余 19 条原因零案例、无整条零案例。"
+            entries:
+              - bio-odor-control-cleanteq-caswell-biofilter-dp-high
+              - bio-odor-control-cleanteq-caswell-biofilter-dp-low
+              - bio-odor-control-cleanteq-caswell-carbon-dp-high
+              - bio-odor-control-cleanteq-caswell-fan-shutdown
+              - bio-odor-control-cleanteq-caswell-gas-analyser-no-reading
+              - bio-odor-control-cleanteq-caswell-outlet-h2s-high
+              - bio-odor-control-cleanteq-caswell-sump-ph-low
+
   - id: conveying
     name: 输送设备
     aka: [输送机, 输送设备]

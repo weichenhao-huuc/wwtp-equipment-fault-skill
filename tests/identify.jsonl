@@ -444,3 +444,6 @@
 {"id": "i450", "text": "拍门漏水，出口倒灌", "expect": "type:flap-gate"}
 {"id": "i451", "text": "ORBINOX RR 拍门门框与混凝土墙漏水", "expect": "line:flap-gate-orbinox-rr-rc"}
 {"id": "i452", "text": "ORBINOX RC 拍门密封处渗漏", "expect": "line:flap-gate-orbinox-rr-rc"}
+{"id": "i453", "text": "生物除臭成套装置生物滤床压差高", "expect": "type:bio-odor-control"}
+{"id": "i454", "text": "CleanTeQ Caswell St 生物滤池压差低", "expect": "line:bio-odor-control-cleanteq-caswell"}
+{"id": "i455", "text": "生物除臭装置出口 H2S 高，气体分析仪读数高", "expect": "type:bio-odor-control"}

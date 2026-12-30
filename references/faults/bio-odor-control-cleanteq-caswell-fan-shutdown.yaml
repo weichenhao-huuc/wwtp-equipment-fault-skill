@@ -1,0 +1,149 @@
+# 生物除臭成套装置：风机停机；CleanTeQ Caswell St O&M 第 4 章 Problem 4（PDF p26–27，印刷 p22–23），4-r13–4-r17
+# 知识源：references/manuals/bio-odor-control-cleanteq-caswell.md
+id: bio-odor-control-cleanteq-caswell-fan-shutdown
+equipment: 生物除臭设备
+applies_to:
+  brand: CleanTeQ
+  series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+  models:
+  - "Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"
+title: "CleanTeQ Caswell St 生物除臭成套装置：风机停机（Fan is shutdown）"
+phenomenon:
+- CleanTeQ 生物除臭 风机停机
+- 生物除臭风机跳停
+- 除臭风机不运行
+- 生物滤池风机停机
+- 除臭系统 Fan is shutdown
+- CleanTeQ 除臭风机故障停机
+triage:
+- id: q1
+  ask: 先检查供电：是否停电、断路器跳闸或熔断器熔断（Power failure）？
+  why: Problem 4（Fan is shutdown）4-r13 列 Power failure，Action 为 Check power supply and circuit breakers/fuses；先排除供电，不拆机。
+  options:
+  - key: "yes"
+    text: 是，供电中断、断路器跳闸或熔断器熔断
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，供电、断路器和熔断器均正常
+    then: q2
+  - key: "unknown"
+    text: 不确定，未检查供电
+    then: q2
+- id: q2
+  ask: 检查喷淋主供水阀：主供水阀是否未打开或导致水流量低于设定值（Water flow rate is less than set point）？
+  why: 4-r17 列 Water flow rate is less than set point，Action 为 Check main water supply valve is open and reset the system；手册 2.6 另列水流量 <7.8 L/min 持续 5 s 报警停机，不把该值外推到其他项目。
+  options:
+  - key: "yes"
+    text: 是，主供水阀未打开或水流量低于设定值
+    conclude:
+    - c5
+  - key: "no"
+    text: 否，主供水阀已打开、水流量正常
+    then: q3
+  - key: "unknown"
+    text: 不确定，未检查主供水阀/水流量
+    then: q3
+- id: q3
+  ask: 查看 VFD/控制柜过载与电流记录：风机电流是否过载 >6 A（Fan current overload > 6 Amp），或 VFD 报过载？
+  why: 4-r16 列 Fan current overload > 6 Amp，Action 为检查风机/电机轴承、风机颗粒物污染与进水并在 VFD 及系统复位过载；手册 2.6 亦写 >6 A 停机。
+  options:
+  - key: "yes"
+    text: 是，风机电流 >6 A、VFD/系统报过载，或检查发现轴承卡滞/风机积垢/进水
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，风机电流未过载、无过载报警
+    then: q4
+  - key: "unknown"
+    text: 不确定，未查看 VFD 电流/过载记录
+    then: q4
+- id: q4
+  ask: 检查空气流量开关及其信号：是否流量开关故障/误动作（Airflow switch faulty）？
+  why: 4-r14 列 Airflow switch faulty，Action 为 Adjust/ replace airflow switch；手册配 IFM SL5101 空气流量开关，风机启动后 40 s 才检测风量。
+  options:
+  - key: "yes"
+    text: 是，空气流量开关故障、卡滞或信号异常
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，空气流量开关及信号正常
+    then: q5
+  - key: "unknown"
+    text: 不确定，未检查空气流量开关
+    then: q5
+- id: q5
+  ask: 排除供电、水流量、风机过载和流量开关后，核对实际风量：是否低于设定值（Air flow rate is less than set point）？
+  why: 4-r15 列 Air flow rate is less than set point，但原表 Action 栏空白；手册 2.6 另列 <400 m³/hr 持续 40 s 报警停机、6 h 后自动重启、18 h 内连续 3 次锁死，仅作保护背景，不补写为 4-r15 处置。
+  options:
+  - key: "yes"
+    text: 是，实际风量低于设定值
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，实际风量达到设定值
+    other: 手册 Problem 4（Fan is shutdown）列出的 5 条原因（电源故障、空气流量开关故障、风量低于设定值、风机电流过载 >6 A、水流量低于设定值）均已排除或无法确认；请复核报警记录、VFD/PLC 状态、供电与联锁，联系 CleanTeQ 或厂家技术支持。不要自行补造手册未列原因，禁止绕过过流/风量/水流量联锁。
+  - key: "unknown"
+    text: 不确定，无法判断实际风量是否低于设定值
+    other: 尚未确认风量是否低于设定值。请保持安全停机并联系 CleanTeQ 或厂家，按随机资料和手册 2.6 节由受训人员检查；原表对 4-r15 未给处置，不要自行补写或反复复位/绕过联锁。
+causes:
+- id: c1
+  cause: 电源故障（Power failure）
+  prior: high
+  confirm: 检查供电电源、断路器和熔断器，确认是否停电、跳闸或熔断导致风机停机。
+  fix: 检查供电及断路器/熔断器（Check power supply and circuit breakers/fuses）。由合格电工处理；未查明跳闸原因前不得反复送电或短接保护。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 4（PDF p26–27，印刷 p22–23），4-r13（Action 跨 p26→p27）
+    quote: Power failure
+- id: c2
+  cause: 空气流量开关故障（Airflow switch faulty）
+  prior: medium
+  confirm: 核对空气流量开关动作、信号与取压/探头状态，确认是否故障或误动作；手册 2.6 写风机启动后 40 s 才检测风量，IFM SL5101 为手册配置，不编造动作整定值。
+  fix: 调整/更换空气流量开关（Adjust/ replace airflow switch）。由受训人员/仪控人员按随机资料执行，不短接信号或绕过联锁。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 4（PDF p26–27，印刷 p22–23），4-r14
+    quote: Airflow switch faulty
+- id: c3
+  cause: 风量低于设定值（Air flow rate is less than set point）
+  prior: medium
+  confirm: 核对实际风量与设定值；手册 2.6 写风机启动后 40 s 检测风量，<400 m³/hr 持续 40 s 报警停机、6 h 后自动重启、18 h 内连续 3 次锁死；该 400 m³/hr 仅为 2.6 节保护值，不等同所有现场设定值。
+  fix: 原表 Action 栏空白，手册未给处置，不自行补写；请保持安全停机并联系 CleanTeQ 或厂家，按随机资料与手册 2.6 节由受训人员核查，禁止绕过风量联锁或反复强制复位。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 4（PDF p26–27，印刷 p22–23），4-r15（Action 栏原表空白）
+    quote: Air flow rate is less than set point
+- id: c4
+  cause: 风机电流过载 >6 A（Fan current overload > 6 Amp）
+  prior: high
+  confirm: 查看 VFD/系统过载记录及风机电流是否 >6 A（手册 2.6 写 >6 A 停机）；在停机、断电挂牌并确认风机叶轮完全停转后，检查风机和电机轴承是否运转自如、风机是否被颗粒物污染、水是否进入风机壳。
+  fix: 检查风机和电机轴承是否运转自如、风机是否被颗粒物污染、水是否进入风机壳；在 VFD 和系统上复位过载（Check that the fan and motor bearings are running freely and that the fan is not fouled with particulates and water has pushed in the fan housing. Reset Overload on VFD & system）。若复位后仍过载，联系厂家检查，不反复复位或增大保护整定值。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 4（PDF p26–27，印刷 p22–23），4-r16
+    quote: Fan current overload > 6 Amp
+- id: c5
+  cause: 水流量低于设定值（Water flow rate is less than set point）
+  prior: high
+  confirm: 检查主供水阀是否打开、水流量是否低于设定值；手册 2.6 写水流量 <7.8 L/min 持续 5 s 报警停机，p9/p15 对停水后的自动重启表述存在不一致，本条目不以 6 h 作为确认/处置阈值。
+  fix: 检查主供水阀是否打开并复位系统（Check main water supply valve is open and reset the system）。若仍低流量，按 4-r7 检查供水、过滤器、减压阀、喷淋电磁阀与水流量开关。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 4（PDF p26–27，印刷 p22–23），4-r17
+    quote: Water flow rate is less than set point
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 CleanTeQ Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置；出现漏电、冒烟、焦糊、严重过热、异常声响或大量漏水时立即按手册 2.3 急停并断电撤人。检查风机轴承、风机壳、空气流量开关、VFD 或复位过载前必须停机、断电验电挂牌上锁（LOTO），确认叶轮完全停转并防止意外启动；风机检查盖按手册 3.9 落实安全措施；电气与 VFD 由合格电工/受训人员处理，不短接过流、风量或水流量联锁。
+- clause: 3.10.2
+  quote: 当鼓风机及水(油)冷却系统因突然断电或发生故障时，应立即采取措施。
+  note: 风机因断电或故障停机时立即按手册 2.3 急停/停机并防止臭气/污水异常外逸，通知相关岗位；恢复前查明停电/故障原因，不盲目自动重启。手册 2.6 的 6 h 自动重启及 18 h 内连续 3 次停机锁死仅作保护逻辑说明，不替代现场检查确认。
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 风机重启前后核对电流、风量、振动、噪声和轴承状态；发现异常按操作程序停机，不强行复位；手册未给轴承温度、振动烈度、绝缘电阻或热继电器整定值，不推算、不套用其他风机条目阈值。

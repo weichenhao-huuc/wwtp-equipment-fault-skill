@@ -608,6 +608,12 @@ manuals:
     note: ORBINOX 官方中国站 orbinox.cn 直链英文原版《RR/RC FLAP GATES — Installation, Operation and Maintenance Manual》（文件名 man-rr-rc_en-06.2024.pdf，EDITION 06-2024，PDF 10 页，PDF 元数据 CreationDate 2024-07-01；正文无独立文档号）；只覆盖 RR 圆形/RC 方形拍门，壁挂/标准法兰/墙洞三种安装；第 10 页 §5 TROUBLE SHOOTING 为 2 类现象、6 条原因行完整三列表格。中国站 RC 产品页另链 man-rc_en_09.2020.pdf 旧版，本线采用 06-2024 官方直链新版、不拼版；p2/p4/p10 的 weir gate、p2 的 slide gates 措辞及 p6 Operation 开启水头方向与样本 p2 相反均按手册摘录保留疑点，不据此改称堰门/滑闸门或写开启条件。
     excerpt_date: '2026-12-30'
 
+  bio-odor-control-cleanteq-caswell:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://device.report/m/f9200b1a2d5ea3f02767f43d6b2b970c442e6b7f7c2a3e1b22384a286045c9d5.pdf
+    note: 'Queensland Urban Utilities（QUU）受控公开技术手册《SP011 Caswell Street East Brisbane SPS Biological Odour Control Facility OM Manual》（封面 O&M Manual-1676-220210，Project 1676，内页日期 April 2010，Q-Pulse Id TMS1121，Active 10/12/2014；PDF 338 页，第 1–33 页为 CleanTeQ 完整 O&M，含 CleanTeQ 标志/责任人/第 4 章故障表）。实际取得途径为 device.report 第三方 PDF 镜像（Cloudflare 浏览器验证后下载 18,362,676 bytes PDF，正文/页眉/页脚与 QUU 受控页一致），未取得 QUU 官网直链，故保守登记 third_party_copy；PDF 元数据标题误为无关的 Magnehelic Differential Pressure Gages，不采信。只覆盖 Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置，不外推 CleanTeQ 其他项目、独立活性炭吸附、化学洗涤或其他品牌。'
+    excerpt_date: '2026-12-30'
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3377,4 +3383,34 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://slj.ahsz.gov.cn/ztzl/yjgl/196469011.html
     note: 崔思佳《消除泵站水下隐患 筑牢管理安全根基》，宿州市水利局官网“专题专栏 > 安全生产”工作报道，2026-07-28 08:38（市级政府水利主管部门官网，非期刊、非厂家 IOM）。对象为安徽省宿州市淮水北调管理中心娄宋站出水流道水下拍门；原文未写品牌/型号/材质/口径，该站为调水/水利泵站而非污水处理厂。原文写水下检查发现锈蚀、密封破损、转轴卡滞，更换老化破损止水橡胶密封件、校正变形门体转轴、除锈打磨并调试试运行后关闭严密、启闭顺滑、无回水渗漏；未写术前漏水率/渗漏量，同修锈蚀和转轴卡滞，不能把验收全归因于换密封件；虽清杂但未写夹在门框与密封条之间，故不挂 5-r5；跨品牌、未知型号、跨介质低置信弱旁证，仅挂 ORBINOX RR/RC 的 5-r6，不借除锈防腐/间隙调试/带负荷试运行工艺及数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  qinghe-wwtp-biofilter-media-spray-2007:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://files.h2o-china.com/paper/200911/241991258077568.pdf
+    note: '李慧丽、张建新、张荣兵、崔希龙、文洋、李琳《污水厂生物除臭设施运行及影响因素的研究》，《环境工程学报》2007 年第 1 卷第 5 期，2007 年 5 月，第 25–30 页，文章编号 1673-9108(2007)05-0025-06；同行评议期刊，本次取得 CNKI 页脚 PDF 的 h2o-china 镜像。对象为北京排水集团清河污水处理厂生物除臭滤池（品牌型号未写，木片+树皮混合填料 40 m³，原 3 台离心风机各 6000 m³/h，后调至 2750 m³/h）；填料使用 2 年后腐烂、板结塌陷、压力损失升高、除臭效率偏低，喷淋仅 1 条管线布水不均、部分填料长期干燥；处置为全部更换聚氨酯泡沫块、喷淋管增至 3 条并加三通、调整风量；改造后运行 7 个月压力损失降低、H2S 平均去除率 36.5%→62.9%、NH3 28.2%→100%。跨品牌、未知型号低置信弱旁证，仅挂 CleanTeQ Caswell St 的 4-r5（填料老化/降解）与 4-r7（喷淋布水不均/局部干燥），不挂 4-r3/4-r2，不套数值，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+  qige-wwtp-phase3-biofilter-spray-2017:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: http://zggsps.paperonce.org/OA/pdfdow.aspx?Sid=201704024
+    note: '姚旭峰、董卫华、严国奇《七格污水处理厂三期工程除臭系统运行维护》，《中国给水排水》2017 年 2 月第 33 卷第 4 期，第 100–102 页，文章编号 1000-4602(2017)04-0100-03；期刊开放 PDF。对象为杭州市七格污水处理厂三期生物除臭系统（预处理/生物处理/污泥处理三个区域，品牌型号未写）；回用水转盘过滤器故障导致喷淋用水不稳、原针孔形喷头易堵塞；处置含单设回用水管线、外部回用水与内部循环补水管连接加阀、加装二次过滤箱/过滤框、改螺旋形喷头、每天清洗补水管路/喷头/滤网、定期翻松填料和更换添加滤料；改造与加强维护后系统稳定达标，原文未给喷淋改造单独前后定量对比。跨品牌、未知型号低置信弱旁证，仅挂 CleanTeQ Caswell St 的 4-r7，不挂 4-r21（2014 年活性炭全部更新为计划性更新、无穿透/饱和证据），不套数值，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+  mogden-stw-biofilter-strainer-snail-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-30'
+    source_url: https://www.osiltd.com/wp-content/uploads/2021/07/Mogden-STW-OCU-Refurbishments-Thames-Water-Case-Study.pdf
+    note: 'OSIL（Odour Services International Ltd，承包商）自发布案例《Thames Water, Mogden STW — OCU REFURBISHMENTS 2021 CASE STUDY》，PDF 27 页，PDF 元数据作者 Bill Thompson、生成日期 2021-07-20，业主 Thames Water；非同行评议、非独立第三方检测。对象为英国 Mogden STW OCU12 的 8 台生物滤池及其灌溉/进水在线过滤器（滤池品牌型号未写）；灌溉水持续带蜗牛幼虫，现有 Y 型过滤器清洗后数小时内再堵；Bollfilter 持续清洗排导致 FE 供水压力低且不稳定；处置为升级 1½ 英寸大容量篮式过滤器、Bollfilter 检修（2021-02-26 完成）；原文称预期把堵塞从数小时延到数百小时、由业主每周清洗（hours now become days），无改造后连续监测数据；另更换废活性炭约 43 m³/14 m³ 属计划性翻新、PS14 电机/控制柜烧毁属其他单元，不挂。跨品牌、未知型号低置信弱旁证，仅挂 CleanTeQ Caswell St 的 4-r7，不挂 4-r21/4-r16/4-r17，不套数值/频次，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+  rock-creek-wrrf-carbon-breakthrough-2025:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://cleanwaterservices.org/wp-content/uploads/2025/10/04-TM07_RockCreekWRRFOdorControlEvaluation.pdf
+    note: 'Clean Water Services（CWS，公用事业业主）公开技术备忘录《TM 7 - Rock Creek WRRF Odor Control Evaluation》（Carollo Engineers 编制，Final，封面 June 2025/页眉 September 2025，12 页，第 7.2.1 节 Influent Pump Station 第 7-1 页）；PDF 元数据作者字段 Michelle Mattox 未在封面/正文署名，不按个人作者引用。对象为美国 Oregon Rock Creek WRRF 进水泵站 Calgon Carbon Phoenix 独立活性炭吸附系统（约 8,000 cfm，服务寿命 >20 年，另有 2 台 14,000 cfm VFD 风机一用一备；不含生物滤池）；出口 H2S 传感器监测到每 9–12 个月穿透、出口 H2S 5–30 ppm，判定介质耗尽并更换全部炭罐活性炭（成本约 $20,000），换炭间自动反洗。跨设备、未知同型号低置信弱旁证，仅挂 CleanTeQ Caswell St 的 4-r21，不挂 4-r19（校准）/4-r20（炭罐旁通）/4-r11，不把 5–30 ppm 当 CleanTeQ >1 ppm，不套周期/成本/风量/炭罐数/自动反洗，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+  chuanwei-odor-system-carbon-saturation-2023:
+    source_tier: industry_media
+    verified_at: '2026-12-30'
+    source_url: https://m.thepaper.cn/newsDetail_forward_22593584
+    note: '中国石化川维化工公司官方澎湃号文章《川维化工：消除环保设施隐患，助力“无异味工厂”建设》，澎湃新闻·澎湃号·政务，2023-04-06 10:05，重庆；企业官方宣传稿，未署个人作者、非技术论文、非第三方检测。对象为中国石化川维化工水务运行部西区 3# 臭气系统（废水收集池加盖收集，臭气经预处理段、生物处理段、汽水分离段和活性炭吸附处理，达标排放；设备/活性炭品牌型号未写）；运行一段时间后活性炭吸附能力下降、因吸附饱和失去功效，处置为更换全部失效活性炭、检查系统设备、监督新炭质量与装填；2023-03-21 当日重新投运，控制参数达到要求；原文无出口 H2S/穿透/压差数据。跨行业、无品牌型号低置信弱旁证，仅挂 CleanTeQ Caswell St 的 4-r21，不挂 4-r19/4-r20，不套装填量/周期/去除率，不计型号级覆盖。'
     excerpt_date: '2026-12-30'

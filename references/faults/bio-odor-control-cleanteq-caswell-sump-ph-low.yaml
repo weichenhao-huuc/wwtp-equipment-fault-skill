@@ -1,0 +1,47 @@
+# 生物除臭成套装置：集水槽 pH <3；CleanTeQ Caswell St O&M 第 4 章 Problem 7（PDF p27，印刷 p23），4-r22
+# 知识源：references/manuals/bio-odor-control-cleanteq-caswell.md
+id: bio-odor-control-cleanteq-caswell-sump-ph-low
+equipment: 生物除臭设备
+applies_to:
+  brand: CleanTeQ
+  series: Caswell St Biofilter（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing）
+  models:
+  - "Caswell St SPS 成套生物除臭装置（CleanTeQ 6.2 m3 Biofilter + 1.4 m3 Activated Carbon Housing；项目号 1676，文档号 O&M Manual-1676-220210；无独立产品型号代码，不编造型号）"
+title: "CleanTeQ Caswell St 生物除臭成套装置：集水槽 pH 小于 3"
+phenomenon:
+- CleanTeQ 生物除臭 集水槽 pH 小于 3
+- 生物滤池集水槽酸化
+- 生物除臭 pH 低
+- 除臭循环水 pH 低于 3
+- 生物滤床 pH 报警
+- CleanTeQ 生物滤池 pH <3
+triage:
+- id: q1
+  ask: 复核集水槽 pH 测量（含 pH 计校准/实验室复核）：pH 是否确实 <3？
+  why: Problem 7（Low pH < 3 in the sump）只有 4-r22 一条原因：Cause 为 Calcium carbonate is consumed，Action 为 Replace the media.；手册 p18 写 pH 6.5–7.5 为良好、更低说明处理能力开始下降、应考虑更换填料。
+  options:
+  - key: "yes"
+    text: 是，复核后集水槽 pH 确实 <3
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，复核后 pH 未低于 3 或 pH 计读数异常
+    other: 复核后 pH 未低于 3（或 pH 计故障/校准异常），不符合手册 Problem 7 的“Low pH < 3 in the sump”。请检查 pH 计校准/取样并继续观察；手册只列 1 条原因（碳酸钙耗尽），不自行补写其他原因。pH 低于 6.5 时手册 p18 已提示处理能力开始下降，应结合现场记录评估，不把 6.5 以下一律等同 4-r22。
+  - key: "unknown"
+    text: 不确定，尚未复核 pH 或无法判断
+    other: 尚未确认集水槽 pH 是否 <3。请用经校准的 pH 计/实验室方法复核后，再按手册 Problem 7 判断；检查或取样时注意酸性/污水接触防护，不擅自加药回调或补写手册未列处置。
+causes:
+- id: c1
+  cause: 碳酸钙耗尽（Calcium carbonate is consumed）
+  prior: medium
+  confirm: 复核确认集水槽 pH <3，并排除 pH 计/取样误差；结合运行时间与填料状态判断碳酸钙是否耗尽。手册 p18 写 pH 6.5–7.5 为良好、pH 更低说明处理能力开始下降、应考虑更换填料，但不把 pH 6.5 或任意 pH 值当 4-r22 唯一判据。
+  fix: 更换填料（Replace the media.）。按随机资料和厂家要求更换/处置填料，不套用其他项目填料种类、体积或寿命数值；打开检查盖/拆管前按手册 3.9/3.14 落实停机、断电挂牌和安全措施。
+  sources:
+  - type: manual
+    doc: bio-odor-control-cleanteq-caswell
+    section: 第 4 章 Troubleshooting，Problem 7（PDF p27，印刷 p23），4-r22
+    quote: Calcium carbonate is consumed
+safety:
+- clause: 3.2.5
+  quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条目只适用 CleanTeQ Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置；出现漏电、冒烟、焦糊、严重过热、异常声响或大量漏水时立即按手册 2.3 急停并断电撤人。复核 pH/取样时戴耐酸手套、护目镜等防护，避免皮肤/眼睛接触酸性水；更换填料前停机、断电验电挂牌上锁（LOTO），打开检查盖按手册 3.9、拆管按 3.14 落实安全措施；滤床/喷淋可能接触污水，按生物防护和项目有限空间/气体检测要求执行，不自行加药或排空。

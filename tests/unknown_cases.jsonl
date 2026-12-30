@@ -53,3 +53,6 @@
 {"id": "un53", "text": "气动刀闸阀开关行程中途停住", "expect": "type:knife-gate-valve"}
 {"id": "un54", "text": "泵站拍门关闭不严，出口回水", "expect": "type:flap-gate"}
 {"id": "un55", "text": "圆形拍门门框和混凝土墙接缝渗水", "expect": "type:flap-gate"}
+{"id": "un56", "text": "生物除臭装置生物滤池压差高，风机和喷淋正常", "expect": "type:bio-odor-control"}
+{"id": "un57", "text": "污水厂生物滤池出口 H2S 高，出口气体分析仪读数高", "expect": "type:bio-odor-control"}
+{"id": "un58", "text": "生物滴滤池风机停机", "expect": "type:bio-odor-control"}
