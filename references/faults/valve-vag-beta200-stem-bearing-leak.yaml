@@ -1,0 +1,58 @@
+id: valve-vag-beta200-stem-bearing-leak
+equipment: VAG BETA® 200 弹性座封楔式闸阀
+applies_to:
+  brand: VAG（VAG GmbH / VAG Group）
+  series: BETA® 200 Gate Valve 弹性座封楔式闸阀
+  models:
+  - "VAG BETA® 200 Gate Valve 弹性座封楔式闸阀（KAT-B 1010 Edition 1 - 12/2017；手册列 EN 558-1 Basic Series 14/15 及 TS Replacement Gate Valve（DN 80-200 公差 ±5 mm、DN 250-300 公差 -10/+5 mm），另有 BAIO® 承插/插口变型；手册未列全系列 DN/PN 矩阵与压力/温度上限，具体 DN、PN、连接、尺寸、材质按铭牌/合同与 KAT-A 1010；不并入 AVK S36/S570、AVK 756、上海沪工 HD741H、VAG EKO plus 等其他系列及其他厂家阀门）"
+title: VAG BETA 200 闸阀阀杆轴承处泄漏（O 形圈缺陷）
+phenomenon:
+- VAG BETA 200 闸阀阀杆轴承处漏水
+- VAG BETA 200 闸阀阀杆轴承处渗漏
+- VAG BETA 200 闸阀阀杆处漏水
+- VAG BETA 200 阀杆轴承O形圈漏水
+- VAG 闸阀阀杆处渗水
+- BETA 200 闸阀阀杆轴承泄漏
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并挂牌上锁、清理外部后，泄漏点是否在阀杆穿出阀盖的阀杆轴承处，而不是阀盖与阀体结合面？
+  why: 手册 §8 把 Gate valve leaky at the stem bearing（阀杆轴承处泄漏）与 Gate valve leaky at the bonnet（阀盖处泄漏）分列；先定位漏点，阀盖结合面漏转对应条目。
+  options:
+  - key: stem_bearing
+    text: 是，漏点在阀杆轴承处（阀杆穿出阀盖位置）
+    then: q2
+  - key: bonnet
+    text: 不是，漏点在阀盖与阀体结合面/阀盖处
+    see: valve-vag-beta200-bonnet-leak
+  - key: unknown
+    text: 看不清或无法确定漏点位置
+    then: q2
+- id: q2
+  ask: 隔离、泄压、排空并挂牌上锁后检查阀杆轴承处：O 形圈是否缺陷/损坏？还是发现刮垢环缺陷/阀杆脏污？
+  why: 手册 8-r11 为 O-rings defective（更换 O 形圈）；8-r12 原文 Problem 栏为 Defective O-rings in the stem bearing、原因栏为 Scraper ring defective (stem dirty)（更换刮垢环）；先核对是 O 形圈还是刮垢环/阀杆脏污，后者转独立条目，避免合并原文两行。
+  options:
+  - key: o_ring
+    text: 发现 O 形圈缺陷/损坏
+    conclude:
+    - c1
+  - key: scraper
+    text: O 形圈本体未见缺陷，但发现刮垢环缺陷/阀杆脏污
+    see: valve-vag-beta200-stem-bearing-scraper-ring
+  - key: none
+    text: 以上均未发现，或尚未拆检无法确认
+    other: 手册 §8 阀杆轴承处泄漏的 O 形圈缺陷条目（8-r11）只列 O-rings defective；若未见 O 形圈缺陷，请核对是否属于 8-r12 的刮垢环缺陷/阀杆脏污（转对应条目），或隔离、泄压、排空并挂牌上锁后由受训人员进一步检查，联系 VAG 技术服务。不得带压拆阀或阀杆轴承。
+causes:
+- id: c1
+  cause: O 形圈缺陷（O-rings defective）
+  prior: medium
+  confirm: 隔离、泄压、排空并挂牌上锁后检查阀杆轴承处，发现 O 形圈缺陷/损坏，且该处泄漏
+  fix: 更换 O 形圈（Replace o-rings）。隔离、泄压、排空并挂牌上锁后由受训人员按 VAG 要求执行；本手册未给拆装步骤、扭矩、O 形圈材质/尺寸或润滑脂要求，备件查 KAT 1010 E1/E2；不得带压拆阀或阀杆轴承。
+  sources:
+  - type: manual
+    doc: valve-vag-beta200
+    section: 8-r11（§8 Trouble-shooting，p7）
+    quote: O-rings defective
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀杆轴承处漏水时按阀门大量漏水处置并立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀盖、阀杆轴承、法兰或任何受压连接。手册 §1.1/§7.1 要求关闭带压管段并泄压、防止误动作、拆阀前排空，由有资质人员作业并佩戴安全鞋/安全帽/护目镜/防护手套；不得加长杆或超 1×DN Nm 操作。手册未给 LOTO 程序、有限空间许可、气体检测、临水/高处防坠、残余介质去污/防化/面屏及阀门突然动作防夹/防喷溅条款，按项目安全门补充；拆检前排空、冲洗去污并佩戴面屏/防化手套，确认无压无残余能量。

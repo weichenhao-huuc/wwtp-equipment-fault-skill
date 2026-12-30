@@ -431,3 +431,7 @@
 {"id": "i437", "text": "AVK Serie 756 双偏心蝶阀", "expect": "line:valve-avk-756"}
 {"id": "i438", "text": "AVK 756 蝶阀阀座漏水", "expect": "line:valve-avk-756"}
 {"id": "i439", "text": "AVK 756 阀门操作力矩大", "expect": "line:valve-avk-756"}
+{"id": "i440", "text": "VAG BETA 200 闸阀", "expect": "line:valve-vag-beta200"}
+{"id": "i441", "text": "VAG BETA 200 弹性座封楔式闸阀阀盖漏水", "expect": "line:valve-vag-beta200"}
+{"id": "i442", "text": "VAG BETA200 闸阀打不开", "expect": "line:valve-vag-beta200"}
+{"id": "i443", "text": "VAG 楔式闸阀关不上", "expect": "line:valve-vag-beta200"}

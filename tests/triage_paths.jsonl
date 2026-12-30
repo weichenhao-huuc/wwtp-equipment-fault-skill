@@ -3146,3 +3146,32 @@
 {"id": "t3146", "fault": "valve-avk-756-high-torque", "answers": {"q1": "heavy", "q2": "yes"}, "expect": "conclude:c1"}
 {"id": "t3147", "fault": "valve-avk-756-high-torque", "answers": {"q1": "heavy", "q2": "no"}, "expect": "other"}
 {"id": "t3148", "fault": "valve-avk-756-high-torque", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3149", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_close", "q2": "stem_nut"}, "expect": "conclude:c1"}
+{"id": "t3150", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_close", "q2": "sealing_foreign"}, "expect": "conclude:c2"}
+{"id": "t3151", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_close", "q2": "wedge"}, "expect": "conclude:c3"}
+{"id": "t3152", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_close", "q2": "stem_distorted"}, "expect": "conclude:c4"}
+{"id": "t3153", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_close", "q2": "deposits"}, "expect": "conclude:c5"}
+{"id": "t3154", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_close", "q2": "none"}, "expect": "other"}
+{"id": "t3155", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "still_flow"}, "expect": "other"}
+{"id": "t3156", "fault": "valve-vag-beta200-not-close", "answers": {"q1": "cannot_open"}, "expect": "see:valve-vag-beta200-not-open"}
+{"id": "t3157", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "cannot_open", "q2": "foreign_jam"}, "expect": "conclude:c1"}
+{"id": "t3158", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "cannot_open", "q2": "stem_distorted"}, "expect": "conclude:c2"}
+{"id": "t3159", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "cannot_open", "q2": "stem_nut"}, "expect": "conclude:c3"}
+{"id": "t3160", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "cannot_open", "q2": "none"}, "expect": "other"}
+{"id": "t3161", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "stiff_but_moves"}, "expect": "other"}
+{"id": "t3162", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "cannot_close"}, "expect": "see:valve-vag-beta200-not-close"}
+{"id": "t3163", "fault": "valve-vag-beta200-not-open", "answers": {"q1": "unknown", "q2": "none"}, "expect": "other"}
+{"id": "t3164", "fault": "valve-vag-beta200-bonnet-leak", "answers": {"q1": "bonnet", "q2": "loose"}, "expect": "conclude:c1"}
+{"id": "t3165", "fault": "valve-vag-beta200-bonnet-leak", "answers": {"q1": "bonnet", "q2": "profiled_seal"}, "expect": "conclude:c2"}
+{"id": "t3166", "fault": "valve-vag-beta200-bonnet-leak", "answers": {"q1": "bonnet", "q2": "none"}, "expect": "other"}
+{"id": "t3167", "fault": "valve-vag-beta200-bonnet-leak", "answers": {"q1": "stem_bearing"}, "expect": "see:valve-vag-beta200-stem-bearing-leak"}
+{"id": "t3168", "fault": "valve-vag-beta200-bonnet-leak", "answers": {"q1": "stem_bearing_o_ring_defect"}, "expect": "see:valve-vag-beta200-stem-bearing-scraper-ring"}
+{"id": "t3169", "fault": "valve-vag-beta200-bonnet-leak", "answers": {"q1": "unknown", "q2": "none"}, "expect": "other"}
+{"id": "t3170", "fault": "valve-vag-beta200-stem-bearing-leak", "answers": {"q1": "stem_bearing", "q2": "o_ring"}, "expect": "conclude:c1"}
+{"id": "t3171", "fault": "valve-vag-beta200-stem-bearing-leak", "answers": {"q1": "stem_bearing", "q2": "scraper"}, "expect": "see:valve-vag-beta200-stem-bearing-scraper-ring"}
+{"id": "t3172", "fault": "valve-vag-beta200-stem-bearing-leak", "answers": {"q1": "stem_bearing", "q2": "none"}, "expect": "other"}
+{"id": "t3173", "fault": "valve-vag-beta200-stem-bearing-leak", "answers": {"q1": "bonnet"}, "expect": "see:valve-vag-beta200-bonnet-leak"}
+{"id": "t3174", "fault": "valve-vag-beta200-stem-bearing-leak", "answers": {"q1": "unknown", "q2": "none"}, "expect": "other"}
+{"id": "t3175", "fault": "valve-vag-beta200-stem-bearing-scraper-ring", "answers": {"q1": "scraper"}, "expect": "conclude:c1"}
+{"id": "t3176", "fault": "valve-vag-beta200-stem-bearing-scraper-ring", "answers": {"q1": "o_ring"}, "expect": "see:valve-vag-beta200-stem-bearing-leak"}
+{"id": "t3177", "fault": "valve-vag-beta200-stem-bearing-scraper-ring", "answers": {"q1": "unknown"}, "expect": "other"}

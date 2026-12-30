@@ -1657,7 +1657,7 @@ categories:
         typical_locations: [出水管道, 泵出口, 加药管]
         traits: [阀体在管道中, 有手轮/电动执行器, 止回阀靠介质推开]
         excludes: [渠道闸门/启闭机]
-        note: 当前收录 3 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）、AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）与 AVK Serie 756 双偏心蝶阀（valve-avk-756）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列（754 等）及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
+        note: 当前收录 4 个 active 系列：上海沪工阀门厂（集团）有限公司 HD741H 液动止回蝶阀（valve-hugong-hd741h）、AVK S36 / S570 弹性座封楔式闸阀（valve-avk-s36-s570）、AVK Serie 756 双偏心蝶阀（valve-avk-756）与 VAG BETA 200 弹性座封楔式闸阀（valve-vag-beta200）；其他厂家闸阀/蝶阀/止回阀、沪工同厂其他阀型、AVK 其他系列（754 等）、VAG 其他系列及执行器、闸门启闭机、水泵控制阀、电磁阀、调节阀/减压阀未收录，不套用。
         lines:
           - id: valve-hugong-hd741h
             brand: 上海沪工（上海沪工阀门厂（集团）有限公司）
@@ -1705,6 +1705,20 @@ categories:
               - valve-avk-756-seat-leak
               - valve-avk-756-cavitation
               - valve-avk-756-high-torque
+          - id: valve-vag-beta200
+            brand: VAG（VAG GmbH / VAG Group）
+            series: BETA® 200 Gate Valve 弹性座封楔式闸阀
+            models: ["VAG BETA® 200 Gate Valve 弹性座封楔式闸阀（KAT-B 1010 Edition 1 - 12/2017；手册列 EN 558-1 Basic Series 14/15 及 TS Replacement Gate Valve（DN 80-200 公差 ±5 mm、DN 250-300 公差 -10/+5 mm），另有 BAIO® 承插/插口变型；手册未列全系列 DN/PN 矩阵与压力/温度上限，具体 DN、PN、连接、尺寸、材质按铭牌/合同与 KAT-A 1010；不并入 AVK S36/S570、AVK 756、上海沪工 HD741H、VAG EKO plus 等其他系列及其他厂家阀门）"]
+            status: active
+            manual: valve-vag-beta200
+            aliases: [VAG BETA 200, VAG BETA 200 闸阀, VAG BETA 200 楔式闸阀, VAG BETA 200 弹性座封楔式闸阀, VAG BETA 200 Gate Valve, VAG BETA200, VAG 楔式闸阀, BETA 200 闸阀, BETA 200 弹性座封楔式闸阀, valve-vag-beta200]
+            note: "主审裁定：按设备实际归入 gate-valve 第四 active 系列，只收 VAG BETA® 200 Gate Valve 弹性座封楔式闸阀，不并入 valve-avk-s36-s570、valve-avk-756、valve-hugong-hd741h、VAG EKO plus 等其他系列及其他厂家阀门、刀闸阀、闸门/启闭机与执行器。主源为 VAG 官网公开原版英文《VAG BETA® 200 Gate Valve — Operating and Maintenance Instructions》（文档号 KAT-B 1010，Edition 1 - 12/2017，PDF 8 页，official_pdf，非第三方转载）；手册正文使用 wedge/rubber coated wedge，属弹性座封楔式闸阀；列 EN 558-1 Basic Series 14/15、TS Replacement Gate Valve（DN 80-200 公差 ±5 mm、DN 250-300 公差 -10/+5 mm）及 BAIO® 承插/插口变型（另见 BAIO®plus 说明）。手册未给全系列 DN/PN 矩阵、温度/压力上限、零件图、螺栓扭矩与拆解步骤，具体参数按铭牌/合同与 KAT-A 1010；仅 §3.3 流速限值为 PN6=2.5、PN10=3、PN16=4、PN25=5 m/s；不得宣称全系列 DN/PN 或明杆/暗杆（手册未写 rising/non-rising，不套 AVK 暗杆结构）。§6.1 仅列手轮、DIN 3223 操作钥匙、安装设备，无电动/气动执行器内部排故；无传感器、无报警代码/定值；1×DN Nm 为最大允许操作扭矩，不是跳闸值。第 7 页 §8 Trouble-shooting 表格 12 行原因 8-r1–8-r12 建 5 条条目/12 条原因：关不上 5（阀杆螺母缺陷/密封面异物/楔板缺陷/阀杆变形/滑动面严重沉积）、打不开 3（异物卡楔板/阀杆变形/阀杆螺母缺陷）、阀盖处泄漏 2（阀杆轴承与轴承螺母未正确紧固/型面密封缺陷）、阀杆轴承处泄漏 1（O 形圈缺陷）、阀杆轴承处 O 形圈缺陷—刮垢环缺陷/阀杆脏污 1；8-r12 原文 Problem 栏为 Defective O-rings in the stem bearing、Possible cause 为 Scraper ring defective (stem dirty)、处置 Replace scraper ring，照录并单列，不改写成阀杆轴承漏、不与 8-r11 合并。手册无管道连接/法兰接头泄漏、承插插口纵向应力、独立阀难操作、内漏/关到位后泄漏、执行器故障等条目，不补造、不从 AVK/沪工搬运。案例覆盖：新增 1 篇跨品牌弱旁证 hvls-dukinfield-wedge-gate-valve-drive-nut-worn（服务商案例研究、无型号、未写阀杆型式），仅挂 8-r1/8-r8（2 次引用），覆盖 2/12 条原因、2/5 条条目；其余 10 条原因零案例，3/5 条条目整条零案例（bonnet-leak、stem-bearing-leak、stem-bearing-scraper-ring）；同品牌同系列 VAG BETA 200 具名水厂案例 0 篇，不计型号级覆盖。"
+            entries:
+              - valve-vag-beta200-not-close
+              - valve-vag-beta200-not-open
+              - valve-vag-beta200-bonnet-leak
+              - valve-vag-beta200-stem-bearing-leak
+              - valve-vag-beta200-stem-bearing-scraper-ring
       - id: penstock
         name: 闸门与启闭机
         status: active

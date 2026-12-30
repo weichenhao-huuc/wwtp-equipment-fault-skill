@@ -878,3 +878,8 @@
 {"id": "c878", "kind": "diagnose", "text": "AVK 756 蝶阀阀体阀座处泄漏", "expect": "valve-avk-756-seat-leak"}
 {"id": "c879", "kind": "diagnose", "text": "AVK 756 蝶阀阀内汽蚀", "expect": "valve-avk-756-cavitation"}
 {"id": "c880", "kind": "diagnose", "text": "AVK 756 蝶阀操作力矩增大", "expect": "valve-avk-756-high-torque"}
+{"id": "c881", "kind": "diagnose", "text": "VAG BETA 200 闸阀关不上", "expect": "valve-vag-beta200-not-close"}
+{"id": "c882", "kind": "diagnose", "text": "VAG BETA 200 闸阀打不开", "expect": "valve-vag-beta200-not-open"}
+{"id": "c883", "kind": "diagnose", "text": "VAG BETA 200 闸阀阀盖处漏水", "expect": "valve-vag-beta200-bonnet-leak"}
+{"id": "c884", "kind": "diagnose", "text": "VAG BETA 200 闸阀阀杆轴承处漏水", "expect": "valve-vag-beta200-stem-bearing-leak"}
+{"id": "c885", "kind": "diagnose", "text": "VAG BETA 200 闸阀刮垢环缺陷", "expect": "valve-vag-beta200-stem-bearing-scraper-ring"}

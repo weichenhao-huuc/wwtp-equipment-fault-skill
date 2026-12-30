@@ -1,0 +1,94 @@
+id: valve-vag-beta200-not-open
+equipment: VAG BETA® 200 弹性座封楔式闸阀
+applies_to:
+  brand: VAG（VAG GmbH / VAG Group）
+  series: BETA® 200 Gate Valve 弹性座封楔式闸阀
+  models:
+  - "VAG BETA® 200 Gate Valve 弹性座封楔式闸阀（KAT-B 1010 Edition 1 - 12/2017；手册列 EN 558-1 Basic Series 14/15 及 TS Replacement Gate Valve（DN 80-200 公差 ±5 mm、DN 250-300 公差 -10/+5 mm），另有 BAIO® 承插/插口变型；手册未列全系列 DN/PN 矩阵与压力/温度上限，具体 DN、PN、连接、尺寸、材质按铭牌/合同与 KAT-A 1010；不并入 AVK S36/S570、AVK 756、上海沪工 HD741H、VAG EKO plus 等其他系列及其他厂家阀门）"
+title: VAG BETA 200 闸阀打不开（异物卡楔板/阀杆变形/阀杆螺母缺陷）
+phenomenon:
+- VAG BETA 200 闸阀打不开
+- VAG BETA 200 闸阀无法打开
+- VAG BETA 200 闸阀不能开启
+- VAG BETA 200 楔式闸阀打不开
+- VAG 闸阀打不开
+- BETA 200 闸阀开不了
+triage:
+- id: q1
+  ask: 先确认阀门是完全打不开，还是只是操作费力/卡涩但还能开关，或其实是关不上？
+  why: 手册 §8 只列 Gate valve does not open（打不开）3 条原因，没有独立“操作困难/卡涩但还能动”条目；先区分完全打不开、仍能动作的卡涩和关不上，避免硬套。
+  options:
+  - key: cannot_open
+    text: 按开启方向（标准型逆时针）操作后，闸阀仍打不开/无法开启
+    then: q2
+  - key: stiff_but_moves
+    text: 操作费力/卡涩，但仍能开启或关闭
+    other: 本条目只覆盖手册 §8 的 Gate valve does not open（打不开）3 条原因，手册未列独立“操作困难但还能动”条目。请复核是否完全打不开、是否卡异物或沉积；不要套用 AVK“阀难操作”或蝶阀条目。隔离、泄压、排空并挂牌上锁后由受训人员拆检或联系 VAG 技术服务；不得强行加力或用加长杆。
+  - key: cannot_close
+    text: 阀门是关不上，不是打不开
+    see: valve-vag-beta200-not-close
+  - key: unknown
+    text: 不确定是完全打不开还是卡涩但能动
+    then: q2
+- id: q2
+  ask: 隔离、泄压、排空并挂牌上锁后检查：楔板处是否卡异物，阀杆是否变形，阀杆螺母是否有缺陷？
+  why: 这 3 项是手册 §8 对 Gate valve does not open 列出的全部可能原因（8-r6–8-r8），逐项核对后落到对应原因。
+  options:
+  - key: foreign_jam
+    text: 发现异物卡住楔板（闸板）
+    conclude:
+    - c1
+  - key: stem_distorted
+    text: 发现阀杆变形/弯曲
+    conclude:
+    - c2
+  - key: stem_nut
+    text: 发现阀杆螺母缺陷/损坏（如螺纹损坏或连接失效）
+    conclude:
+    - c3
+  - key: none
+    text: 以上 3 项均未发现，或尚未拆检无法确认
+    other: 手册 §8 打不开只列异物卡楔板、阀杆变形、阀杆螺母缺陷 3 条原因；若均未发现，请复核是否完全打不开及检查方法，隔离、泄压、排空并挂牌上锁后由受训人员进一步拆检，或联系 VAG 技术服务。不得强行加力或用加长杆，禁止带压拆阀。
+causes:
+- id: c1
+  cause: 异物卡住楔板（Foreign particle is jamming wedge）
+  prior: medium
+  confirm: 隔离、泄压、排空并挂牌上锁后检查，发现异物卡住楔板（闸板），阀门打不开
+  fix: 清除异物（Remove foreign particle）。隔离、泄压、排空并挂牌上锁后由受训人员清除卡阻异物；手册未给拆装步骤或冲洗方法，不得带压拆阀，不得用加长杆强开。
+  sources:
+  - type: manual
+    doc: valve-vag-beta200
+    section: 8-r6（§8 Trouble-shooting，p7）
+    quote: Foreign particle is jamming wedge
+- id: c2
+  cause: 阀杆变形（Stem distorted）
+  prior: medium
+  confirm: 隔离、泄压、排空并挂牌上锁后检查阀杆，发现变形/弯曲，阀门打不开
+  fix: 更换阀杆（Replace stem）。隔离、泄压、排空并挂牌上锁后由受训人员按 VAG 要求执行；本手册未给拆装步骤、扭矩或备件尺寸，备件查 KAT 1010 E1/E2；不得带压拆阀。
+  sources:
+  - type: manual
+    doc: valve-vag-beta200
+    section: 8-r7（§8 Trouble-shooting，p7）
+    quote: Stem distorted
+- id: c3
+  cause: 阀杆螺母缺陷（Stem nut defective）
+  prior: high
+  confirm: 隔离、泄压、排空并挂牌上锁后检查阀杆螺母，发现缺陷/损坏，阀门按开启方向操作时仍打不开
+  fix: 更换阀杆螺母（Replace stem nut）。隔离、泄压、排空并挂牌上锁后由受训人员按 VAG 要求执行；本手册未给拆装步骤、紧固扭矩或备件尺寸，备件查 KAT 1010 E1/E2；不得带压拆阀，不得用加长杆或超 1×DN Nm 操作。
+  sources:
+  - type: manual
+    doc: valve-vag-beta200
+    section: 8-r8（§8 Trouble-shooting，p7）
+    quote: Stem nut defective
+  - type: case
+    case_id: hvls-dukinfield-wedge-gate-valve-drive-nut-worn
+    title: In-situ overhaul of a 10" wedge gate valve
+    author: HVL Solutions
+    year: 未标注
+    venue: HVL Solutions 官网 case studies（服务商案例研究 PDF，客户 United Utilities）
+    note: "跨品牌、无型号、未写阀杆型式与密封结构的低置信弱旁证：英国 Dukinfield 水厂 PST 3 底部 10 英寸楔式闸阀操作不动，拆检发现阀杆与传动螺母螺纹严重磨损，更换传动螺母等后开关顺畅；只旁证“阀杆螺母/传动螺母螺纹严重磨损→阀门启闭失效→更换螺母”机理，支持 8-r8（打不开—阀杆螺母缺陷）；不套用 316 不锈钢/青铜/10 英寸/2 小时等材质尺寸与验收数值，不计型号级覆盖，不挂 8-r4/8-r5/8-r9–8-r12。"
+    quote: Spindle and drive nut threads were severely worn.
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 阀门大量漏水时立即停机；拆卸、检修前必须隔离、泄压、排空并挂牌上锁（LOTO），严禁带压拆阀盖、阀杆轴承、法兰或任何受压连接。手册 §1.1/§7.1 要求关闭带压管段并泄压、防止误动作、拆阀前排空，由有资质人员作业并佩戴安全鞋/安全帽/护目镜/防护手套；手册 §1.2/§3.3 要求仅全开/全关，不得加长杆或超 1×DN Nm 操作，试压超过关闭方向公称压力须用旁通补偿。手册未给 LOTO 程序、有限空间许可、气体检测、临水/高处防坠、残余介质去污/防化/面屏及阀门突然动作防夹/防喷溅条款，按项目安全门补充；拆检前排空、冲洗去污并佩戴面屏/防化手套，确认无压无残余能量。

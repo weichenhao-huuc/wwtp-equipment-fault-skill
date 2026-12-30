@@ -505,6 +505,12 @@ manuals:
     verified_at: '2026-12-29'
     source_url: http://www.hgvalve.com/tech/df/1163.html
     note: 厂家官网直链（上海沪工阀门厂（集团）有限公司官网“技术白皮书 / 蝶阀文章”）
+  valve-vag-beta200:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.vag-group.com/Resources/Common/Products/Kat-B/KAT-B-1010_BETA200_Edition1_13-12-2017_EN.pdf
+    note: VAG Group 官网公开原版英文《VAG BETA® 200 Gate Valve — Operating and Maintenance Instructions》（文档号 KAT-B 1010，Edition 1 - 12/2017，PDF 8 页，正文 p3–7；官方 PDF、非第三方文库转载/非样本报价单）；第 7 页 §8 Trouble-shooting 12 行原因 8-r1–8-r12 已逐行核对；手册未给全系列 DN/PN 矩阵、温度/压力上限、零件图、扭矩与拆解步骤（指向 KAT-A 1010 与 KAT 1010 E1/E2），且未写明明杆/暗杆，均在摘录与 catalog note 披露。
+    excerpt_date: '2026-12-30'
   vogelsang-vx136q:
     source_tier: third_party_copy
     verified_at: '2026-12-30'
@@ -3311,6 +3317,12 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://www.singervalve.com/blog/custom-anti-cav-control-valve-solution.html
     note: Singer Valve Inc. 官网博客项目案例，2016-05-04；厂商自述、非独立第三方，澳大利亚 Shannon Creek Dam 进水 DN750 蝶阀长期约 8–9% 小开度运行→汽蚀损伤/密封失效→改用 DN600 电子双电磁控制阀+抗汽蚀内件；跨品牌、跨行业、无型号低置信弱旁证，仅挂 AVK 756 8-r9/8-r10，不套数值，不计型号级覆盖；处置不是更换同型蝶阀。
+    excerpt_date: '2026-12-30'
+  hvls-dukinfield-wedge-gate-valve-drive-nut-worn:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-30'
+    source_url: https://www.hvlsolutions.co.uk/wp-content/plugins/hvl-website/site/case-studies/dukinfield-united-utilities.pdf
+    note: HVL Solutions（英国阀门检修服务商）官网 case studies PDF《In-situ overhaul of a 10" wedge gate valve》；PDF 未标注发布日期，客户 United Utilities，地点 Dukinfield Water Treatment Works PST 3 Bottom Valve，10 英寸楔式闸阀，报告操作不动，拆检发现阀杆与传动螺母螺纹严重磨损，更换阀杆/传动螺母/压盖板/填料/螺栓等后开关顺畅、2 小时保压无可见泄漏；服务商自述、非独立第三方检测报告，跨品牌、无型号、未写阀杆型式与密封结构，低置信弱旁证，仅挂 VAG BETA 200 8-r1/8-r8，不套数值，不计型号级覆盖。
     excerpt_date: '2026-12-30'
   parkes-wwtp-trojan-uv3000-lamp-wiper-fault-2022:
     source_tier: manufacturer_article
