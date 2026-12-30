@@ -1,0 +1,144 @@
+# 现象：SSI-AFD 盘式微孔曝气器全池溶解氧剖面不理想
+# 知识源：SSI Aeration, Inc.《SSI-AFD Aeration/Mixing System — Installation Instructions for the SSI-AFD Disc Diffuser》Trouble Shooting（references/manuals/ssi-afd.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 SSI Aeration AFD 盘式微孔曝气器 AFD270-1、AFD270-2、AFD350-1、AFD350-2；不覆盖 SSI ECD/ECO、管式/板式/粗气泡/陶瓷曝气器、表面曝气机、鼓风机或其他品牌
+id: diffuser-ssi-afd-poor-do-profile
+equipment: 微孔曝气器
+applies_to:
+  brand: SSI Aeration, Inc.
+  series: SSI-AFD Disc Diffuser（盘式微孔曝气器）
+  models:
+  - AFD270-1
+  - AFD270-2
+  - AFD350-1
+  - AFD350-2
+title: SSI-AFD 盘式微孔曝气器全池溶解氧剖面不理想
+phenomenon:
+- SSI-AFD 盘式微孔曝气器全池溶解氧剖面不理想
+- SSI AFD 微孔曝气器溶解氧分布不均
+- SSI-AFD 曝气盘溶解氧剖面不达标
+- 盘式微孔曝气器全池 DO 不均
+- 微孔曝气器溶解氧剖面不满意
+- SSI-AFD 曝气器溶解氧不均
+- 微孔曝气盘池内溶解氧分布不理想
+- SSI-AFD dissolved oxygen profile not satisfactory
+triage:
+- id: q1
+  ask: 核对进水水量和水质负荷：进入系统的水量/COD/氨氮等负荷是否明显增加，超出正常/设计范围？
+  why: 7-r6 为系统负荷增加，处置为核实进入系统的负荷；若无法判断可先继续核对鼓风机运行。
+  options:
+  - key: a
+    text: 进水负荷明显增加，超出正常/设计范围
+    conclude:
+    - c1
+  - key: b
+    text: 进水负荷正常，未见明显增加
+    then: q2
+  - key: c
+    text: 无法判断/不确定
+    then: q2
+- id: q2
+  ask: 核对鼓风机运行（转速、运行工况点、出口压力、风量）：鼓风机运行是否异常，或排出风量不足？
+  why: 7-r7 为鼓风机排出风量减少，处置为核实鼓风机运行；按 CJJ 60 3.10.5 核对运行参数。
+  options:
+  - key: a
+    text: 鼓风机运行异常、排出风量不足或运行点明显偏离正常
+    conclude:
+    - c2
+  - key: b
+    text: 鼓风机运行正常，风量未见不足
+    then: q3
+  - key: c
+    text: 无法核对/不确定
+    then: q3
+- id: q3
+  ask: 检查系统空气分配：池面是否明显局部过强/过弱、支管阀门开度不均，或发现曝气器堵塞/膜片损坏/管路堵塞等空气分配不均迹象？
+  why: 7-r8 为系统内空气分配不均/不当，原手册处置为参考上文第 1、2 项检查；不在这里补造新的原因。
+  options:
+  - key: a
+    text: 存在明显空气分配不均/不当（局部过强/过弱、阀门开度不均、曝气器堵塞/膜片损坏或管路堵塞等）
+    conclude:
+    - c3
+  - key: b
+    text: 池面空气分配基本均匀，未见明显不均
+    then: q4
+  - key: c
+    text: 无法判断/不确定
+    then: q4
+- id: q4
+  ask: 检查系统漏气：空气总管、支管或接头是否有漏气迹象（池边观察/听音或按安全规程检查）？
+  why: 7-r9 为系统漏气，原手册处置为参考上文第 1、2 项检查。
+  options:
+  - key: a
+    text: 发现系统漏气
+    conclude:
+    - c4
+  - key: b
+    text: 未发现系统漏气
+    other: 手册第 7 章该现象列出的 4 条原因（系统负荷增加、鼓风机排出风量减少、系统内空气分配不均、系统漏气）均已排除；联系 SSI 或设备厂家进一步检查，不得凭经验加大风量或增加曝气器。
+  - key: c
+    text: 无法检查/不确定
+    other: 停机停气并按现场安全规程检查空气总管、支管及接头；手册未给漏气量/DO 剖面判定阈值，不套用其他机型数值。
+causes:
+- id: c1
+  cause: 系统负荷增加。
+  prior: medium
+  confirm: 核对进水水量、COD、氨氮等负荷是否明显增加并超出正常/设计范围；手册未给具体负荷阈值，按厂内运行记录和设计参数判断。
+  fix: 核实进入系统的负荷（原手册 Procedure：Confirm loading to system.）；按厂内工艺调度、上游来水管控和运行调整处理，不把负荷增加误判为曝气器本体故障，不盲目提高风量超过设计/最大允许值。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r6"
+    quote: Increased loading to system.
+  cause_key: 7-r6
+- id: c2
+  cause: 鼓风机排出风量减少。
+  prior: medium
+  confirm: 核对鼓风机运行工况、转速、出口压力和风量是否异常或不足；按鼓风机随机手册和运行记录判断，不套用本手册未给的阈值。
+  fix: 核实鼓风机运行（原手册 Procedure：Confirm blower operations.）；按鼓风机 O&M 排查并恢复风量，异常不能排除时按 CJJ 60 3.10.5 停机检查。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r7"
+    quote: Reduced blower discharge air volume.
+  cause_key: 7-r7
+- id: c3
+  cause: 系统内空气分配不均/不当。
+  prior: medium
+  confirm: 查看池面曝气分布、支管阀门开度，检查曝气器是否堵塞/膜片损坏、空气总管/下降管是否堵塞；结合 DO 剖面（进水端/出水端/中点）判断。
+  fix: 按原手册 Procedure：Reference items 1 and 2 above. 即回头按本手册现象 1（局部空气量过大：7-r1 管路漏气/7-r2 膜片破损或缺失）和现象 2（曝气活性下降/背压升高：7-r3 曝气器堵塞/7-r4 鼓风机风量减少/7-r5 总管节流或堵塞）逐项检查处置，不新增原因。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r8"
+    quote: Improper distribution of air in system.
+  - type: case
+    case_id: nanyang-wwtp-aeration-inspection-2016
+    title: 工程实例：污水处理厂曝气系统的正确维护方式！
+    author: 未署名
+    year: 2016
+    venue: 土木工程网（转载，原刊/作者待核）
+    note: 跨品牌同结构类型（ITT Sanitaire 9" 盘式微孔橡胶曝气膜→SSI AFD 盘式）低置信弱旁证：只旁证北池好氧段Ⅱ区约 2/3 面积曝气极其微弱、检修后气泡均匀，支持“空气分配不均/不当”的观察与处置方向；原文未写 DO 剖面实测值/判定值，不套用 DO 高出 40~60%、10 万 m³/d、50 mm、30%、2%/5~10%、7.5~13 万元等数值；来源为未署名转载稿，不计型号级覆盖。
+    quote: 今年以来，曝气池北池好氧段Ⅱ区2/3面积出现曝气极其微弱的现象，初步判断系膜片严重堵塞或管道泄漏所致。
+  cause_key: 7-r8
+- id: c4
+  cause: 系统漏气。
+  prior: low
+  confirm: 检查空气总管、支管和接头是否漏气；可池边观察气泡/听音或按安全规程隔离后检查，不得无防护带压入池。
+  fix: 按原手册 Procedure：Reference items 1 and 2 above. 即参考现象 1（7-r1 曝气管路漏气检查）和现象 2（7-r5 空气总管/下降管隔离阀及堵塞检查）排查并修复漏点；确认漏点前不得盲目提高风量。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r9"
+    quote: Air leak in system.
+  cause_key: 7-r9
+safety:
+- clause: 3.10.9
+  quote: 使用微孔曝气装置时，应进行空气过滤，并应对微孔曝气器、单孔膜曝气器进行定期清洗。
+  note: DO 异常先排查负荷、鼓风机和空气分配；检查/清洗曝气器前隔离气源，按手册和规程执行。
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 核对鼓风机风量/风压/运行点并记录；异常不能排除时按程序停机，不得超设计风量强行运行。
+- clause: 3.10.4
+  quote: 鼓风机房应保证良好的通风。正常运行时，出风管压力不应超过设计压力值。停止运行后，应关闭进、出气闸阀或调节阀。长期停用的水冷却鼓风机，应将水冷却系统的存水放空。
+  note: 检查空气总管、支管或曝气器前停鼓风机并关闭进、出气阀/调节阀，执行停气隔离、LOTO 和临水/有限空间防护。

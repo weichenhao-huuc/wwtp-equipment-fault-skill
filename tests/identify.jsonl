@@ -345,37 +345,37 @@
 {"id": "i345", "text": "同臣 TECH 叠螺式污泥脱水机", "expect": "line:screw-press-techase-tech"}
 {"id": "i346", "text": "同臣 TECW 叠螺脱水机", "expect": "type:screw-press"}
 {"id": "i347", "text": "TECH-131 叠螺脱水机", "expect": "type:screw-press"}
-{"id":"i348","text":"WASTEX RDS 转鼓格栅","expect":"line:drum-screen-wastex-rds"}
-{"id":"i349","text":"GOT CORP RDS 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
-{"id":"i350","text":"WASTEX 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
-{"id":"i351","text":"WASTEX 转鼓格栅","expect":"line:drum-screen-wastex-rds"}
-{"id":"i352","text":"RDS 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
-{"id":"i353","text":"WASTEX IRDS 内进流转鼓格栅","expect":"type:drum-screen"}
-{"id":"i354","text":"如克 RZGS 转鼓格栅","expect":"line:ruke-drum-screen"}
-{"id":"i355","text":"转鼓格栅处理量减少","expect":"type:drum-screen"}
-{"id":"i356","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
-{"id":"i357","text":"TEIO ZDY 型带式压滤机","expect":"line:belt-filter-teio-zdy"}
-{"id":"i358","text":"YIXING TEIO ZDY 压滤机","expect":"line:belt-filter-teio-zdy"}
-{"id":"i359","text":"帝王 ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
-{"id":"i360","text":"TEIO HTE3 带式浓缩脱水机","expect":"type:belt-filter"}
-{"id":"i361","text":"龙粤 DYJ2000P1 带式压滤机","expect":"line:longyue-belt-filter"}
-{"id":"i362","text":"TEIO ZDY 带式压滤机滤布跑偏","expect":"line:belt-filter-teio-zdy"}
-{"id":"i363","text":"带式浓缩脱水机滤布跑偏","expect":"type:belt-filter"}
-{"id":"i364","text":"TEIO HTE3 带式压滤机","expect":"type:belt-filter"}
-{"id":"i365","text":"带式压滤机滤布跑偏","expect":"type:belt-filter"}
-{"id":"i366","text":"龙粤带式压滤机","expect":"line:longyue-belt-filter"}
-{"id":"i367","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
-{"id":"i368","text":"Fudi 卧螺离心机无法启动","expect":"line:decanter-fudi"}
-{"id":"i369","text":"济南福的卧螺离心机振动大","expect":"line:decanter-fudi"}
-{"id":"i370","text":"泰默 LS 型螺旋输送机减速器漏油","expect":"line:screw-conveyor-ls-ramsey"}
-{"id":"i371","text":"拉姆齐 LS 有轴螺旋输送机电机发热","expect":"line:screw-conveyor-ls-ramsey"}
-{"id":"i372","text":"KSB Amaprop 潜水搅拌机不出流","expect":"line:mixer-ksb-amaprop"}
-{"id":"i373","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"line:mixer-ksb-amaprop"}
-{"id":"i374","text":"Cincinnati Fan Arrangement 4D 离心鼓风机振动大","expect":"line:centrifugal-blower-cincinnati-4d"}
-{"id":"i375","text":"辛辛那提 4D 鼓风机风量不足","expect":"line:centrifugal-blower-cincinnati-4d"}
-{"id":"i376","text":"AVK S36 弹性座封楔式闸阀阀杆漏","expect":"line:valve-avk-s36-s570"}
-{"id":"i377","text":"AVK S570 闸阀操作困难","expect":"line:valve-avk-s36-s570"}
-{"id":"i378","text":"AVK 软密封闸阀法兰连接漏水","expect":"line:valve-avk-s36-s570"}
+{"id": "i348", "text": "WASTEX RDS 转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
+{"id": "i349", "text": "GOT CORP RDS 外进流转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
+{"id": "i350", "text": "WASTEX 外进流转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
+{"id": "i351", "text": "WASTEX 转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
+{"id": "i352", "text": "RDS 外进流转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
+{"id": "i353", "text": "WASTEX IRDS 内进流转鼓格栅", "expect": "type:drum-screen"}
+{"id": "i354", "text": "如克 RZGS 转鼓格栅", "expect": "line:ruke-drum-screen"}
+{"id": "i355", "text": "转鼓格栅处理量减少", "expect": "type:drum-screen"}
+{"id": "i356", "text": "TEIO ZDY 带式压滤机", "expect": "line:belt-filter-teio-zdy"}
+{"id": "i357", "text": "TEIO ZDY 型带式压滤机", "expect": "line:belt-filter-teio-zdy"}
+{"id": "i358", "text": "YIXING TEIO ZDY 压滤机", "expect": "line:belt-filter-teio-zdy"}
+{"id": "i359", "text": "帝王 ZDY 带式压滤机", "expect": "line:belt-filter-teio-zdy"}
+{"id": "i360", "text": "TEIO HTE3 带式浓缩脱水机", "expect": "type:belt-filter"}
+{"id": "i361", "text": "龙粤 DYJ2000P1 带式压滤机", "expect": "line:longyue-belt-filter"}
+{"id": "i362", "text": "TEIO ZDY 带式压滤机滤布跑偏", "expect": "line:belt-filter-teio-zdy"}
+{"id": "i363", "text": "带式浓缩脱水机滤布跑偏", "expect": "type:belt-filter"}
+{"id": "i364", "text": "TEIO HTE3 带式压滤机", "expect": "type:belt-filter"}
+{"id": "i365", "text": "带式压滤机滤布跑偏", "expect": "type:belt-filter"}
+{"id": "i366", "text": "龙粤带式压滤机", "expect": "line:longyue-belt-filter"}
+{"id": "i367", "text": "TEIO ZDY 带式压滤机", "expect": "line:belt-filter-teio-zdy"}
+{"id": "i368", "text": "Fudi 卧螺离心机无法启动", "expect": "line:decanter-fudi"}
+{"id": "i369", "text": "济南福的卧螺离心机振动大", "expect": "line:decanter-fudi"}
+{"id": "i370", "text": "泰默 LS 型螺旋输送机减速器漏油", "expect": "line:screw-conveyor-ls-ramsey"}
+{"id": "i371", "text": "拉姆齐 LS 有轴螺旋输送机电机发热", "expect": "line:screw-conveyor-ls-ramsey"}
+{"id": "i372", "text": "KSB Amaprop 潜水搅拌机不出流", "expect": "line:mixer-ksb-amaprop"}
+{"id": "i373", "text": "凯士比 Amaprop 潜水推流器电流过大", "expect": "line:mixer-ksb-amaprop"}
+{"id": "i374", "text": "Cincinnati Fan Arrangement 4D 离心鼓风机振动大", "expect": "line:centrifugal-blower-cincinnati-4d"}
+{"id": "i375", "text": "辛辛那提 4D 鼓风机风量不足", "expect": "line:centrifugal-blower-cincinnati-4d"}
+{"id": "i376", "text": "AVK S36 弹性座封楔式闸阀阀杆漏", "expect": "line:valve-avk-s36-s570"}
+{"id": "i377", "text": "AVK S570 闸阀操作困难", "expect": "line:valve-avk-s36-s570"}
+{"id": "i378", "text": "AVK 软密封闸阀法兰连接漏水", "expect": "line:valve-avk-s36-s570"}
 {"id": "i379", "text": "Martin 皮带输送机胶带打滑", "expect": "line:belt-conveyor-martin"}
 {"id": "i380", "text": "马丁皮带输送机改向滚筒积料", "expect": "line:belt-conveyor-martin"}
 {"id": "i381", "text": "Chemineer GTA 顶入式涡轮搅拌机噪音异常", "expect": "line:mixer-chemineer-gta-gtl-gtnt"}
@@ -390,3 +390,5 @@
 {"id": "i390", "text": "HYDROPRESS SSL 1000 阶梯式格栅停放位置不对", "expect": "line:huber-stepscreen"}
 {"id": "i391", "text": "OR-TEC LOFLO 螺旋格栅一体机不启动", "expect": "line:ortec-loflow-sc"}
 {"id": "i392", "text": "螺旋格栅一体机空机振动", "expect": "line:ortec-loflow-sc"}
+{"id": "i393", "text": "SSI AFD 盘式微孔曝气器局部区域气量过大", "expect": "line:ssi-afd"}
+{"id": "i394", "text": "SSI-AFD 盘式微孔曝气器曝气活性下降", "expect": "line:ssi-afd"}

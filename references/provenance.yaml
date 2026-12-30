@@ -537,6 +537,15 @@ manuals:
     source_url: https://cms.media.wilo.com/dcidocpfinder/wilo791393/11798381/wilo791393.pdf
     note: WILO SE 官方文档服务器公开的完整《安装及操作说明》（含产品说明、安装、电气连接、试运行、维护维修、第 10 章故障表、备件、附件、防爆认证），属独立成册 IOM，满足主源条件。
     excerpt_date: '2026-12-25'
+  ssi-afd:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://azure-na-assets.contentstack.com/v3/assets/blt30548cbd52588fc6/blt54965dca2bf42aa3/6889d71077c1b009c1412935/SSI-En-Manual-AFDDisc-OM-manuals.pdf
+    note: SSI Aeration 官网官方下载页直链的原厂完整英文 O&M PDF（12 页，官方站点使用的 Contentstack CDN 托管）；封面无印刷文档号/版本/发布日期，PDF 元数据 CreationDate=2021-06-11；第 7–8 页 Trouble Shooting 共 3 现象 9 原因；官方页称 Disc or Plate Diffuser – General Guide，正文只覆盖 SSI-AFD 盘式 AFD270-1、AFD270-2、AFD350-1、AFD350-2
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.ssiaeration.com/en/download/installation-and-manuals/
+
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3189,4 +3198,18 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://journal.aritekin.or.id/index.php/Jupiter/article/view/1675
     note: Jupiter 期刊论文（2026，4(5)，326–348，DOI 10.61132/jupiter.v4i5.1675）；本轮只核到期刊官网题录与公开摘要，未取得全文逐页核对，引用以摘要为限。
+    excerpt_date: '2026-12-30'
+  shouguang-haixia-aeration-tank-repair-2025:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://cuwa.org.cn/category/zonghexinwen/40605.html
+    note: 中国城镇供水排水协会官网综合新闻（来源标注山东水协，2025-11-21；同文见山东省城镇供排水协会官网 2025-11-10），行业协会官网公开材料，非期刊；未署名，含具体厂名、设备、故障现象、检查原因、处置与结果
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - http://www.sduwa.org.cn/htmls/news/4485.html
+  nanyang-wwtp-aeration-inspection-2016:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://m.gc5.com/gps/gpslw/10288861.html
+    note: 土木工程网“给排水论文”栏目转载工程实例文章（页面日期 2016-10-07，作者栏空白，原刊/作者待核）；含具体厂名、设备、故障现象、检查、处置、结果，但属无明确出处转载页，按低置信来源登记
     excerpt_date: '2026-12-30'

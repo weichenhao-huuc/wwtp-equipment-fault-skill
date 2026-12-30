@@ -999,6 +999,27 @@ categories:
               - surface-aerator-aqua-jet-not-floating-level
               - surface-aerator-aqua-jet-moving-location
 
+      - id: microporous-diffuser
+        name: 微孔曝气器
+        status: active
+        aka: [微孔曝气器, 微孔曝气头, 微孔曝气盘, 盘式微孔曝气器, 管式微孔曝气器, 膜片式微孔曝气器, 膜片曝气器, 曝气盘]
+        typical_locations: [好氧池, 曝气池, MBR 池]
+        traits: [池底固定安装, 橡胶膜片或微孔盘/管, 无运动部件, 靠鼓风机送气穿过膜片或微孔]
+        excludes: [表面曝气机, 鼓风机, 曝气器附件/布气支管, 射流曝气机, 潜水曝气机, 氧化沟曝气机, MBR 膜组件]
+        lines:
+          - id: ssi-afd
+            brand: SSI Aeration, Inc.
+            series: SSI-AFD Disc Diffuser（盘式微孔曝气器）
+            models: [AFD270-1, AFD270-2, AFD350-1, AFD350-2]
+            status: active
+            manual: ssi-afd
+            aliases: [SSI, SSI Aeration, SSI AFD, SSI-AFD, SSI 微孔曝气器, SSI 盘式微孔曝气器, SSI 曝气盘, AFD, AFD270, AFD350, AFD270-1, AFD270-2, AFD350-1, AFD350-2, ssi-afd]
+            note: "新设备类型首线。主源为 SSI Aeration 官网官方下载页（Disc or Plate Diffuser – General Guide）直链的原厂 12 页英文 O&M PDF（Contentstack CDN 托管，封面无印刷文档号/版本/发布日期，元数据 CreationDate=2021-06-11）；正文仅覆盖 AFD 盘式 AFD270-1、AFD270-2、AFD350-1、AFD350-2，不含 ECD/ECO/板式/管式/粗气泡等其他系列。第 7–8 页 Trouble Shooting 共 3 现象、9 原因，建 3 条条目/9 条原因：局部区域空气量过大 2（7-r1 曝气管路漏气、7-r2 膜片/护套破损或缺失）、曝气活性下降且鼓风机背压升高 3（7-r3 曝气器堵塞/结垢、7-r4 鼓风机排出风量减少、7-r5 空气总管/下降管节流或堵塞）、全池溶解氧剖面不理想 4（7-r6 系统负荷增加、7-r7 鼓风机排出风量减少、7-r8 系统内空气分配不均/不当、7-r9 系统漏气）；7-r4/r7 同句但分属不同现象与 Procedure，保留两条 cause_key。安装水平公差 ±3/8 英寸、表 1 风量（SCFM）、启动检漏淹没 1–2 英寸、进气过滤 99.5% 去除 2 μm 为手册原文；无电流/电压/振动/温度/漏气/背压/DO 剖面判定阈值，不推算。原候选川源 GSD 下载详情页仅返回列表、未取得 PDF，改选 SSI 官方直链并登记 official_pdf。任务 134 同品牌同型号公开案例 0 条；主审采纳 5 条跨品牌/跨结构低置信弱旁证（均为非型号级、不套数值）：寿光海峡 r2/r3、南阳 r5/r8、既有塘厦 r3；4 条原因有案例（7-r2/r3/r5/r8），5 条零案例（7-r1/r4/r6/r7/r9）。安全门含 CJJ 60 3.10.9/3.10.4/3.10.5，下池停气隔离/LOTO/有限空间/临水防坠为项目补充。"
+            entries:
+              - diffuser-ssi-afd-localized-air
+              - diffuser-ssi-afd-low-activity-high-backpressure
+              - diffuser-ssi-afd-poor-do-profile
+
   - id: sludge-scraper
     name: 排泥/刮泥设备
     aka: [刮泥机, 吸泥机, 排泥设备]

@@ -1,0 +1,135 @@
+# 现象：SSI-AFD 盘式微孔曝气器曝气活性下降且鼓风机背压升高
+# 知识源：SSI Aeration, Inc.《SSI-AFD Aeration/Mixing System — Installation Instructions for the SSI-AFD Disc Diffuser》Trouble Shooting（references/manuals/ssi-afd.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 SSI Aeration AFD 盘式微孔曝气器 AFD270-1、AFD270-2、AFD350-1、AFD350-2；不覆盖 SSI ECD/ECO、管式/板式/粗气泡/陶瓷曝气器、表面曝气机、鼓风机或其他品牌
+id: diffuser-ssi-afd-low-activity-high-backpressure
+equipment: 微孔曝气器
+applies_to:
+  brand: SSI Aeration, Inc.
+  series: SSI-AFD Disc Diffuser（盘式微孔曝气器）
+  models:
+  - AFD270-1
+  - AFD270-2
+  - AFD350-1
+  - AFD350-2
+title: SSI-AFD 盘式微孔曝气器曝气活性下降且鼓风机背压升高
+phenomenon:
+- SSI-AFD 盘式微孔曝气器曝气活性下降且鼓风机背压升高
+- SSI AFD 微孔曝气器曝气变弱、鼓风机背压升高
+- SSI-AFD 曝气盘曝气活性下降
+- 盘式微孔曝气器鼓风机出口压力升高
+- 微孔曝气器曝气气泡变少、背压升高
+- SSI-AFD 曝气器堵塞导致鼓风机压力高
+- 微孔曝气盘活性下降
+- SSI-AFD decreased diffuser activity and increased backpressure
+triage:
+- id: q1
+  ask: 停鼓风机、关闭进出气阀并隔离气源、挂牌上锁后，按安全规程接近曝气器：表面是否可见明显外部结垢、生物膜/污垢堵塞？
+  why: 7-r3 为曝气器逐渐堵塞/结垢，先检查曝气器外部污垢；进入池内前必须完成有限空间/临水防坠等措施。
+  options:
+  - key: a
+    text: 曝气器表面有明显外部结垢、生物膜或污垢堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 曝气器表面未见明显外部污垢或堵塞
+    then: q2
+  - key: c
+    text: 无法检查/不确定
+    other: 按现场安全规程降水位或由设备人员检查曝气器外部污垢；确认前不得无防护下池，不得用其他品牌清洗周期/药剂浓度套用。
+- id: q2
+  ask: 核对鼓风机运行：当前运行工况点、转速和排出风量是否明显低于正常/设计，或运行点偏离正常？
+  why: 7-r4 为鼓风机排出风量减少，处置为核对鼓风机运行点与转速读数；手册未给具体风量/压力判定值。
+  options:
+  - key: a
+    text: 鼓风机排出风量明显减少、转速或运行点异常偏低
+    conclude:
+    - c2
+  - key: b
+    text: 鼓风机转速、运行点和排出风量未见异常
+    then: q3
+  - key: c
+    text: 无法核对/不确定
+    other: 由运行人员按 CJJ 60 3.10.5 核对鼓风机风量、风压、转速/运行点并记录；未确认前不得仅凭经验调整曝气阀门。
+- id: q3
+  ask: 核对空气总管和下降管：隔离阀是否误关/关小，或总管/下降管是否存在明显节流、堵塞？
+  why: 7-r5 为空气总管/下降管节流或堵塞，处置为核对总管及下降管隔离阀位置。
+  options:
+  - key: a
+    text: 隔离阀误关/关小，或总管/下降管存在节流、堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 隔离阀位置正常，总管/下降管未见节流或堵塞
+    other: 手册第 7 章该现象列出的 3 条原因（曝气器堵塞/结垢、鼓风机排出风量减少、空气总管/下降管节流或堵塞）均已排除；联系 SSI 或设备厂家进一步检查，不得自行超风量运行。
+  - key: c
+    text: 无法核对/不确定
+    other: 停机隔离后核对总管、下降管隔离阀开度指示和管路；手册未给阀门开度/压力阈值，不套用其他系统数值。
+causes:
+- id: c1
+  cause: 曝气器逐渐堵塞/结垢（外部污垢）。
+  prior: high
+  confirm: 停气隔离并挂牌后，按安全规程接近曝气器检查膜片/盘面外部是否有生物膜、污垢或无机结垢；手册未给污垢厚度或清洗周期阈值。
+  fix: 接近曝气器检查外部堵塞/污垢（原手册 Procedure：Access diffusers and inspect for external fouling.）；生物膜可按手册用软刷或低压/高压水冲洗（冲洗时保持最低风量），无机结垢刷洗/冲洗无法去除时联系 SSI，不自行使用强酸或套用其他品牌药剂浓度。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r3"
+    quote: Diffusers becoming fouled.
+  - type: case
+    case_id: shouguang-haixia-aeration-tank-repair-2025
+    title: 山东寿光海峡环保科技有限公司顺利完成曝气池专项维修
+    author: 未署名
+    year: 2025
+    venue: 中国城镇供水排水协会官网（来源：山东水协）
+    note: 跨品牌、跨结构（管式微孔曝气器→SSI AFD 盘式）低置信弱旁证：仅旁证微孔曝气器结垢堵塞的部件级机理；原文未写 SSI 品牌/型号，未写鼓风机背压升高或曝气活性下降，不套用全盐量、清淤 1888 m²、淤泥量、PVC 支管更换做法，不计型号级覆盖。
+    quote: 池内原有的管式微孔曝气器由于进水全盐量（二价态钙、镁等金属离子）浓度较高，导致曝气器微孔结垢堵塞腐蚀严重
+  - type: case
+    case_id: tangxia-wwtp-aeration-retrofit-2022
+    title: 东莞市塘厦污水处理厂曝气系统改造
+    author: 殷国财
+    year: 2022
+    venue: 期刊网（原刊待核）
+    note: 跨品牌、跨结构（管式微孔曝气器→SSI AFD 盘式）低置信弱旁证：仅旁证曝气器堵塞及系统压力升高/风机过载；原文未写 SSI 品牌/型号或外部污垢检查，不套用 66~72 kPa、56 m³/min、70 kPa、90 kW 等数值，不计型号级覆盖。
+    quote: 曝气器堵塞致使风机压力长期处于66~72 kPa，且风机多次出现过载跳停的情况，影响风量提升，导致污水处理电耗较高。
+  cause_key: 7-r3
+- id: c2
+  cause: 鼓风机排出风量减少。
+  prior: medium
+  confirm: 核对鼓风机运行工况点、转速读数和排出风量是否低于正常/设计；手册未给具体判定值，按鼓风机随机手册和现场运行记录判断。
+  fix: 核对鼓风机运行点和转速读数（原手册 Procedure：Confirm blower operating point and rpm reading.）；按鼓风机 O&M 排查并恢复，不得在未确认前超设计风量运行或旁路保护。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r4"
+    quote: Reduced blower discharge air volume.
+  cause_key: 7-r4
+- id: c3
+  cause: 空气总管/下降管节流或堵塞。
+  prior: medium
+  confirm: 核对空气总管及下降管隔离阀位置、开度指示和管路是否节流/堵塞；手册未给阀门开度阈值。
+  fix: 核对总管和下降管隔离阀位置（原手册 Procedure：Confirm isolation valve position on header and drops.）；确认误关/关小则按需要恢复，若管路堵塞则停机隔离后按现场规程清理/检修，不得带压拆卸。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r5"
+    quote: Restriction in air header.
+  - type: case
+    case_id: nanyang-wwtp-aeration-inspection-2016
+    title: 工程实例：污水处理厂曝气系统的正确维护方式！
+    author: 未署名
+    year: 2016
+    venue: 土木工程网（转载，原刊/作者待核）
+    note: 跨品牌（ITT Sanitaire 9" 盘式微孔橡胶曝气膜→SSI AFD）低置信弱旁证：只旁证池底布气管道/竖管及与布气干管连接处被锈蚀物堵死导致供气通道不畅、曝气微弱；原文未写鼓风机背压升高或 SSI 型号，不套用 10 万 m³/d、9"、50 mm、30%、DO 40~60%、2%/5~10%、7.5~13 万元等数值；来源为未署名转载稿，不计型号级覆盖。
+    quote: 抽样检查竖管法兰盘及与布气干管连接处，发现管内几乎被锈蚀物堵死。
+  cause_key: 7-r5
+safety:
+- clause: 3.10.9
+  quote: 使用微孔曝气装置时，应进行空气过滤，并应对微孔曝气器、单孔膜曝气器进行定期清洗。
+  note: 检查/清洗曝气器前按手册隔离气源；进气过滤和定期清洗按手册及规程执行，不凭经验套用清洗周期。
+- clause: 3.10.4
+  quote: 鼓风机房应保证良好的通风。正常运行时，出风管压力不应超过设计压力值。停止运行后，应关闭进、出气闸阀或调节阀。长期停用的水冷却鼓风机，应将水冷却系统的存水放空。
+  note: 查曝气器/总管前先停鼓风机并关闭进、出气闸阀或调节阀，防止误启动或带压作业。
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 鼓风机背压升高、风量下降时按规程核对运行参数；异常不能排除时立即按程序停机，不得强行运行。

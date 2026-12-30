@@ -1,0 +1,94 @@
+# 现象：SSI-AFD 盘式微孔曝气器局部区域空气量过大
+# 知识源：SSI Aeration, Inc.《SSI-AFD Aeration/Mixing System — Installation Instructions for the SSI-AFD Disc Diffuser》Trouble Shooting（references/manuals/ssi-afd.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 SSI Aeration AFD 盘式微孔曝气器 AFD270-1、AFD270-2、AFD350-1、AFD350-2；不覆盖 SSI ECD/ECO、管式/板式/粗气泡/陶瓷曝气器、表面曝气机、鼓风机或其他品牌
+id: diffuser-ssi-afd-localized-air
+equipment: 微孔曝气器
+applies_to:
+  brand: SSI Aeration, Inc.
+  series: SSI-AFD Disc Diffuser（盘式微孔曝气器）
+  models:
+  - AFD270-1
+  - AFD270-2
+  - AFD350-1
+  - AFD350-2
+title: SSI-AFD 盘式微孔曝气器局部区域空气量过大
+phenomenon:
+- SSI-AFD 盘式微孔曝气器局部区域空气量过大
+- SSI AFD 微孔曝气器局部气量过大
+- SSI-AFD 曝气盘局部气量集中
+- 盘式微孔曝气器局部空气量过大
+- 微孔曝气器局部区域气泡明显变大
+- SSI-AFD 盘式曝气器局部曝气过强
+- 微孔曝气盘局部翻腾明显
+- SSI-AFD localized large volume of air
+triage:
+- id: q1
+  ask: 池边观察（不要无防护下池）：局部大气量处是否见曝气支管或接头明显漏气、破损或松动？
+  why: 7-r1 为曝气管路漏气，先查池边可见的管路/接头漏气或破损迹象。
+  options:
+  - key: a
+    text: 见曝气支管或接头漏气、破损或明显松动
+    conclude:
+    - c1
+  - key: b
+    text: 未见管路或接头漏气、破损
+    then: q2
+  - key: c
+    text: 无法观察/不确定
+    other: 停鼓风机、关闭进出气阀并隔离气源、挂牌上锁后，按现场安全规程降水位或由设备人员检查空气支管、接头和曝气器；不得无防护下池。
+- id: q2
+  ask: 按停气隔离和现场安全规程降水位后检查曝气器：膜片/护套是否撕裂、脱落、缺失或明显破损？
+  why: 7-r2 为曝气器膜片/护套破损或缺失；排除管路漏气后检查曝气器膜片。
+  options:
+  - key: a
+    text: 膜片/护套撕裂、脱落、缺失或明显破损
+    conclude:
+    - c2
+  - key: b
+    text: 膜片完整，未见撕裂、脱落或缺失
+    other: 手册第 7 章该现象列出的 2 条原因（曝气管路漏气、膜片/护套破损或缺失）均已排除；联系 SSI 或设备厂家进一步检查，不得无依据调大/关小风量或拆改曝气器。
+  - key: c
+    text: 无法检查/不确定
+    other: 按停气隔离和有限空间/临水防坠要求降水位后由设备人员检查膜片；确认前不得无防护下池，也不得套用其他机型膜片规格。
+causes:
+- id: c1
+  cause: 曝气管路漏气。
+  prior: high
+  confirm: 先看池面局部大气量区，再检查对应曝气支管、接头是否漏气、破损或松动；检查前按现场规程停鼓风机、关闭进出气阀/隔离气源并挂牌上锁，不得无防护带气下池。
+  fix: 排空/降低池水位接近问题区域，在受控查漏条件下检查管路和接头破损处并修复或更换（原手册 Procedure：Drain basin to access area in question. Maintain airflow to units. Inspect joints for evidence of breakage.）；现场进入池内前必须完成停气隔离、LOTO、有限空间审批、临水防坠和监护，不得把带气入池写成无防护普适操作。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r1"
+    quote: Air leak in aeration piping.
+  cause_key: 7-r1
+- id: c2
+  cause: 曝气器膜片/护套破损或缺失。
+  prior: medium
+  confirm: 按安全规程降水位后检查曝气器膜片/护套是否撕裂、脱落、缺失或明显破损；不得无防护下池。
+  fix: 检查曝气单元膜片/护套是否损坏，按需修复或更换（原手册 Procedure：Inspect diffuser units for sheath damage. Repair as required.）；更换膜片按手册维护章节，使用适配 AFD 的膜片备件，不套用其他品牌/型号规格。
+  sources:
+  - type: manual
+    doc: ssi-afd
+    section: "7-r2"
+    quote: Diffuser sheath damaged or missing.
+  - type: case
+    case_id: shouguang-haixia-aeration-tank-repair-2025
+    title: 山东寿光海峡环保科技有限公司顺利完成曝气池专项维修
+    author: 未署名
+    year: 2025
+    venue: 中国城镇供水排水协会官网（来源：山东水协）
+    note: 跨品牌、跨结构（管式微孔曝气器→SSI AFD 盘式）低置信弱旁证：只旁证“膜片撕裂、部分膜片脱落”这一膜片破损/缺失状态，原文症状为“曝气不均”未写“局部空气量过大”，不套用盐浓度、清淤面积、淤泥量、PVC 支管更换做法，不计型号级覆盖。
+    quote: 造成西侧3#、4#、5#曝气区大面积出现膜片撕裂、曝气不均等情况，严重区域甚至部分膜片脱落。
+  cause_key: 7-r2
+safety:
+- clause: 3.10.9
+  quote: 使用微孔曝气装置时，应进行空气过滤，并应对微孔曝气器、单孔膜曝气器进行定期清洗。
+  note: 检查膜片破损/泄漏前按手册要求维持进气过滤并安排定期清洗；停气、隔离气源和进入池内按现场安全规程执行。
+- clause: 3.10.4
+  quote: 鼓风机房应保证良好的通风。正常运行时，出风管压力不应超过设计压力值。停止运行后，应关闭进、出气闸阀或调节阀。长期停用的水冷却鼓风机，应将水冷却系统的存水放空。
+  note: 查漏/检修前必须停鼓风机并关闭进、出气阀或调节阀；手册“查漏时保持供气”只能作为经风险评估、停气隔离与监护条件下的受控步骤，不得无防护进入池内。
+- clause: 3.10.5
+  quote: 鼓风机在运行中，应定时巡查风机及电机的油温、油压、风量、风压、外界温度、电流、电压等参数，并填写记录报表。当遇到异常情况不能排除时，应立即按操作程序停机。
+  note: 局部气量异常伴鼓风机参数异常时，先按规程核对鼓风机参数，不能排除异常时按程序停机检查。

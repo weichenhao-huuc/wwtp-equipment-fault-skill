@@ -98,3 +98,16 @@
 {"id": "up98", "type": "spiral-screen", "answers": ["poor_removal", "neither", "excess_solids"], "expect_outcome": "o_excess_solids", "expect_level": "suspected"}
 {"id": "up99", "type": "spiral-screen", "answers": ["rapid_stop", "blocked"], "expect_outcome": "o_screw_blocked", "expect_level": "confirmed"}
 {"id": "up100", "type": "spiral-screen", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up101", "type": "microporous-diffuser", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up102", "type": "microporous-diffuser", "answers": ["localized", "leak"], "expect_outcome": "o_air_leak_pipe", "expect_level": "confirmed"}
+{"id": "up103", "type": "microporous-diffuser", "answers": ["localized", "no_leak", "damaged"], "expect_outcome": "o_sheath_damage", "expect_level": "confirmed"}
+{"id": "up104", "type": "microporous-diffuser", "answers": ["low_activity", "fouled"], "expect_outcome": "o_fouled", "expect_level": "confirmed"}
+{"id": "up105", "type": "microporous-diffuser", "answers": ["low_activity", "clean", "low_air"], "expect_outcome": "o_blower_low_air", "expect_level": "suspected"}
+{"id": "up106", "type": "microporous-diffuser", "answers": ["low_activity", "clean", "blower_ok", "valve_closed"], "expect_outcome": "o_valve_throttled", "expect_level": "confirmed"}
+{"id": "up107", "type": "microporous-diffuser", "answers": ["low_activity", "clean", "blower_ok", "blocked"], "expect_outcome": "o_header_blockage", "expect_level": "confirmed"}
+{"id": "up108", "type": "microporous-diffuser", "answers": ["poor_do", "high_load"], "expect_outcome": "o_high_load", "expect_level": "suspected"}
+{"id": "up109", "type": "microporous-diffuser", "answers": ["poor_do", "normal_load", "abnormal"], "expect_outcome": "o_blower_op", "expect_level": "suspected"}
+{"id": "up110", "type": "microporous-diffuser", "answers": ["poor_do", "normal_load", "normal", "uneven"], "expect_outcome": "o_bad_distribution", "expect_level": "suspected"}
+{"id": "up111", "type": "microporous-diffuser", "answers": ["poor_do", "normal_load", "normal", "even", "leak"], "expect_outcome": "o_system_leak", "expect_level": "confirmed"}
+{"id": "up112", "type": "microporous-diffuser", "answers": ["localized", "unknown"], "expect_outcome": "o_field_check", "expect_level": "teardown"}
+{"id": "up113", "type": "microporous-diffuser", "answers": ["low_activity", "clean", "blower_ok", "normal"], "expect_outcome": "o_teardown", "expect_level": "teardown"}

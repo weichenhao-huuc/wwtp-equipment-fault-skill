@@ -708,54 +708,54 @@
 {"id": "c708", "kind": "diagnose", "text": "同臣 TECH 叠螺机泥饼含水率高", "expect": "screw-press-techase-tech-cake-moisture-high"}
 {"id": "c709", "kind": "diagnose", "text": "同臣 TECH 叠螺机外挤污泥多", "expect": "screw-press-techase-tech-excess-sludge-extrusion"}
 {"id": "c710", "kind": "diagnose", "text": "同臣 TECH 叠螺机无矾花", "expect": "screw-press-techase-tech-no-floc"}
-{"id":"c711","kind":"diagnose","text":"WASTEX RDS 转鼓格栅电机不转","expect":"drum-screen-wastex-rds-motor-not-rotate"}
-{"id":"c712","kind":"diagnose","text":"WASTEX RDS 转鼓格栅电气故障","expect":"drum-screen-wastex-rds-electrical-malfunction"}
-{"id":"c713","kind":"diagnose","text":"WASTEX RDS 转鼓格栅电机转但设备不转","expect":"drum-screen-wastex-rds-motor-runs-device-not-rotate"}
-{"id":"c714","kind":"diagnose","text":"WASTEX RDS 转鼓格栅处理量减少","expect":"drum-screen-wastex-rds-capacity-reduced"}
-{"id":"c715","kind":"diagnose","text":"WASTEX RDS 转鼓格栅轴不转","expect":"drum-screen-wastex-rds-shaft-not-rotate"}
-{"id":"c716","kind":"diagnose","text":"WASTEX RDS 转鼓格栅异常噪声","expect":"drum-screen-wastex-rds-abnormal-noise"}
-{"id":"c717","kind":"diagnose","text":"TEIO ZDY 带式压滤机整机不工作","expect":"belt-filter-teio-zdy-not-work"}
-{"id":"c718","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布驱动电机不工作","expect":"belt-filter-teio-zdy-drive-motor-mixer-drum-not-work"}
-{"id":"c719","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布跑偏","expect":"belt-filter-teio-zdy-cloth-deviation"}
-{"id":"c720","kind":"diagnose","text":"TEIO ZDY 带式压滤机纠偏辊不工作","expect":"belt-filter-teio-zdy-rectification-roller-not-work"}
-{"id":"c721","kind":"diagnose","text":"TEIO ZDY 带式压滤机纠偏辊异响","expect":"belt-filter-teio-zdy-rectification-roller-noise"}
-{"id":"c722","kind":"diagnose","text":"TEIO ZDY 带式压滤机泥饼刮不干净","expect":"belt-filter-teio-zdy-cake-not-scraped"}
-{"id":"c723","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布不能使用","expect":"belt-filter-teio-zdy-cloth-unusable"}
-{"id":"c724","kind":"diagnose","text":"TEIO ZDY 带式压滤机转鼓浓缩机内网不能使用","expect":"belt-filter-teio-zdy-drum-mesh-unusable"}
-{"id":"c725","kind":"diagnose","text":"TEIO ZDY 带式压滤机排水管堵塞","expect":"belt-filter-teio-zdy-drain-blockage-overflow"}
-{"id":"c726","kind":"diagnose","text":"TEIO ZDY 带式压滤机滤布清洗不彻底","expect":"belt-filter-teio-zdy-cloth-not-cleaned"}
-{"id":"c727","kind":"diagnose","text":"KSB Amarex KRT 功率消耗过大","expect":"pump-ksb-amarex-krt-overcurrent"}
-{"id":"c728","kind":"diagnose","text":"Fudi 卧螺离心机处理量变小","expect":"decanter-fudi-low-throughput"}
-{"id":"c729","kind":"diagnose","text":"Fudi 卧螺离心机排除固相变稀","expect":"decanter-fudi-cake-wet"}
-{"id":"c730","kind":"diagnose","text":"Fudi 卧螺离心机排液口的清液变浑","expect":"decanter-fudi-clarified-solids"}
-{"id":"c731","kind":"diagnose","text":"Fudi 卧螺离心机絮凝剂用量变大","expect":"decanter-fudi-flocculant-high"}
-{"id":"c732","kind":"diagnose","text":"Fudi 卧螺离心机振动过大","expect":"decanter-fudi-vibration"}
-{"id":"c733","kind":"diagnose","text":"Fudi 卧螺离心机噪音过大","expect":"decanter-fudi-noise"}
-{"id":"c734","kind":"diagnose","text":"Fudi 卧螺离心机扭矩过大停机","expect":"decanter-fudi-torque-high-stop"}
-{"id":"c735","kind":"diagnose","text":"Fudi 卧螺离心机主电机电流大过热","expect":"decanter-fudi-main-motor-overcurrent"}
-{"id":"c736","kind":"diagnose","text":"Fudi 卧螺离心机无法启动","expect":"decanter-fudi-unable-start"}
-{"id":"c737","kind":"diagnose","text":"泰默 LS 螺旋输送机电动机启动不起来","expect":"screw-conveyor-ls-ramsey-motor-not-start"}
-{"id":"c738","kind":"diagnose","text":"拉姆齐 LS 螺旋输送机电动机发热","expect":"screw-conveyor-ls-ramsey-motor-overheat"}
-{"id":"c739","kind":"diagnose","text":"LS 有轴螺旋输送机电动机声音不正常","expect":"screw-conveyor-ls-ramsey-motor-noise"}
-{"id":"c740","kind":"diagnose","text":"泰默 LS 螺旋输送机减速器漏油","expect":"screw-conveyor-ls-ramsey-gearbox-leak"}
-{"id":"c741","kind":"diagnose","text":"LS 型螺旋输送机减速器声音不正常","expect":"screw-conveyor-ls-ramsey-gearbox-noise"}
-{"id":"c742","kind":"diagnose","text":"泰默 LS 螺旋输送机减速器油温过高","expect":"screw-conveyor-ls-ramsey-gearbox-overheat"}
-{"id":"c743","kind":"diagnose","text":"LS 有轴螺旋输送机轴组温度过高","expect":"screw-conveyor-ls-ramsey-shaft-temp-high"}
-{"id":"c744","kind":"diagnose","text":"KSB Amaprop 潜水搅拌机不出流","expect":"mixer-ksb-amaprop-no-flow"}
-{"id":"c745","kind":"diagnose","text":"Amaprop 潜水搅拌器推流不足","expect":"mixer-ksb-amaprop-insufficient-flow"}
-{"id":"c746","kind":"diagnose","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"mixer-ksb-amaprop-overcurrent"}
-{"id":"c747","kind":"diagnose","text":"KSB Amaprop 潜水搅拌机振动大","expect":"mixer-ksb-amaprop-vibration-noise"}
-{"id":"c748","kind":"diagnose","text":"Cincinnati Fan 4D 离心鼓风机振动大","expect":"centrifugal-blower-cincinnati-4d-vibration"}
-{"id":"c749","kind":"diagnose","text":"辛辛那提 4D 鼓风机风量不足","expect":"centrifugal-blower-cincinnati-4d-low-airflow"}
-{"id":"c750","kind":"diagnose","text":"Cincinnati Fan Arrangement 4D 离心鼓风机风量过大","expect":"centrifugal-blower-cincinnati-4d-high-airflow"}
-{"id":"c751","kind":"diagnose","text":"辛辛那提 4D 离心鼓风机电机过热","expect":"centrifugal-blower-cincinnati-4d-motor-overheating"}
-{"id":"c752","kind":"diagnose","text":"Cincinnati Fan 4D 鼓风机噪声大","expect":"centrifugal-blower-cincinnati-4d-excessive-noise"}
-{"id":"c753","kind":"diagnose","text":"Cincinnati Fan Arrangement 4D 鼓风机启动不了","expect":"centrifugal-blower-cincinnati-4d-fan-not-operate"}
-{"id":"c754","kind":"diagnose","text":"AVK S36 闸阀阀杆漏","expect":"valve-avk-s36-s570-stem-leak"}
-{"id":"c755","kind":"diagnose","text":"AVK S570 阀盖结合面漏","expect":"valve-avk-s36-s570-bonnet-leak"}
-{"id":"c756","kind":"diagnose","text":"AVK S570 法兰连接漏水","expect":"valve-avk-s36-s570-pipe-connection-leak"}
-{"id":"c757","kind":"diagnose","text":"AVK S570 插口漏水","expect":"valve-avk-s36-s570-socket-spigot-leak"}
-{"id":"c758","kind":"diagnose","text":"AVK S570 闸阀操作困难","expect":"valve-avk-s36-s570-hard-to-operate"}
+{"id": "c711", "kind": "diagnose", "text": "WASTEX RDS 转鼓格栅电机不转", "expect": "drum-screen-wastex-rds-motor-not-rotate"}
+{"id": "c712", "kind": "diagnose", "text": "WASTEX RDS 转鼓格栅电气故障", "expect": "drum-screen-wastex-rds-electrical-malfunction"}
+{"id": "c713", "kind": "diagnose", "text": "WASTEX RDS 转鼓格栅电机转但设备不转", "expect": "drum-screen-wastex-rds-motor-runs-device-not-rotate"}
+{"id": "c714", "kind": "diagnose", "text": "WASTEX RDS 转鼓格栅处理量减少", "expect": "drum-screen-wastex-rds-capacity-reduced"}
+{"id": "c715", "kind": "diagnose", "text": "WASTEX RDS 转鼓格栅轴不转", "expect": "drum-screen-wastex-rds-shaft-not-rotate"}
+{"id": "c716", "kind": "diagnose", "text": "WASTEX RDS 转鼓格栅异常噪声", "expect": "drum-screen-wastex-rds-abnormal-noise"}
+{"id": "c717", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机整机不工作", "expect": "belt-filter-teio-zdy-not-work"}
+{"id": "c718", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机滤布驱动电机不工作", "expect": "belt-filter-teio-zdy-drive-motor-mixer-drum-not-work"}
+{"id": "c719", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机滤布跑偏", "expect": "belt-filter-teio-zdy-cloth-deviation"}
+{"id": "c720", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机纠偏辊不工作", "expect": "belt-filter-teio-zdy-rectification-roller-not-work"}
+{"id": "c721", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机纠偏辊异响", "expect": "belt-filter-teio-zdy-rectification-roller-noise"}
+{"id": "c722", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机泥饼刮不干净", "expect": "belt-filter-teio-zdy-cake-not-scraped"}
+{"id": "c723", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机滤布不能使用", "expect": "belt-filter-teio-zdy-cloth-unusable"}
+{"id": "c724", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机转鼓浓缩机内网不能使用", "expect": "belt-filter-teio-zdy-drum-mesh-unusable"}
+{"id": "c725", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机排水管堵塞", "expect": "belt-filter-teio-zdy-drain-blockage-overflow"}
+{"id": "c726", "kind": "diagnose", "text": "TEIO ZDY 带式压滤机滤布清洗不彻底", "expect": "belt-filter-teio-zdy-cloth-not-cleaned"}
+{"id": "c727", "kind": "diagnose", "text": "KSB Amarex KRT 功率消耗过大", "expect": "pump-ksb-amarex-krt-overcurrent"}
+{"id": "c728", "kind": "diagnose", "text": "Fudi 卧螺离心机处理量变小", "expect": "decanter-fudi-low-throughput"}
+{"id": "c729", "kind": "diagnose", "text": "Fudi 卧螺离心机排除固相变稀", "expect": "decanter-fudi-cake-wet"}
+{"id": "c730", "kind": "diagnose", "text": "Fudi 卧螺离心机排液口的清液变浑", "expect": "decanter-fudi-clarified-solids"}
+{"id": "c731", "kind": "diagnose", "text": "Fudi 卧螺离心机絮凝剂用量变大", "expect": "decanter-fudi-flocculant-high"}
+{"id": "c732", "kind": "diagnose", "text": "Fudi 卧螺离心机振动过大", "expect": "decanter-fudi-vibration"}
+{"id": "c733", "kind": "diagnose", "text": "Fudi 卧螺离心机噪音过大", "expect": "decanter-fudi-noise"}
+{"id": "c734", "kind": "diagnose", "text": "Fudi 卧螺离心机扭矩过大停机", "expect": "decanter-fudi-torque-high-stop"}
+{"id": "c735", "kind": "diagnose", "text": "Fudi 卧螺离心机主电机电流大过热", "expect": "decanter-fudi-main-motor-overcurrent"}
+{"id": "c736", "kind": "diagnose", "text": "Fudi 卧螺离心机无法启动", "expect": "decanter-fudi-unable-start"}
+{"id": "c737", "kind": "diagnose", "text": "泰默 LS 螺旋输送机电动机启动不起来", "expect": "screw-conveyor-ls-ramsey-motor-not-start"}
+{"id": "c738", "kind": "diagnose", "text": "拉姆齐 LS 螺旋输送机电动机发热", "expect": "screw-conveyor-ls-ramsey-motor-overheat"}
+{"id": "c739", "kind": "diagnose", "text": "LS 有轴螺旋输送机电动机声音不正常", "expect": "screw-conveyor-ls-ramsey-motor-noise"}
+{"id": "c740", "kind": "diagnose", "text": "泰默 LS 螺旋输送机减速器漏油", "expect": "screw-conveyor-ls-ramsey-gearbox-leak"}
+{"id": "c741", "kind": "diagnose", "text": "LS 型螺旋输送机减速器声音不正常", "expect": "screw-conveyor-ls-ramsey-gearbox-noise"}
+{"id": "c742", "kind": "diagnose", "text": "泰默 LS 螺旋输送机减速器油温过高", "expect": "screw-conveyor-ls-ramsey-gearbox-overheat"}
+{"id": "c743", "kind": "diagnose", "text": "LS 有轴螺旋输送机轴组温度过高", "expect": "screw-conveyor-ls-ramsey-shaft-temp-high"}
+{"id": "c744", "kind": "diagnose", "text": "KSB Amaprop 潜水搅拌机不出流", "expect": "mixer-ksb-amaprop-no-flow"}
+{"id": "c745", "kind": "diagnose", "text": "Amaprop 潜水搅拌器推流不足", "expect": "mixer-ksb-amaprop-insufficient-flow"}
+{"id": "c746", "kind": "diagnose", "text": "凯士比 Amaprop 潜水推流器电流过大", "expect": "mixer-ksb-amaprop-overcurrent"}
+{"id": "c747", "kind": "diagnose", "text": "KSB Amaprop 潜水搅拌机振动大", "expect": "mixer-ksb-amaprop-vibration-noise"}
+{"id": "c748", "kind": "diagnose", "text": "Cincinnati Fan 4D 离心鼓风机振动大", "expect": "centrifugal-blower-cincinnati-4d-vibration"}
+{"id": "c749", "kind": "diagnose", "text": "辛辛那提 4D 鼓风机风量不足", "expect": "centrifugal-blower-cincinnati-4d-low-airflow"}
+{"id": "c750", "kind": "diagnose", "text": "Cincinnati Fan Arrangement 4D 离心鼓风机风量过大", "expect": "centrifugal-blower-cincinnati-4d-high-airflow"}
+{"id": "c751", "kind": "diagnose", "text": "辛辛那提 4D 离心鼓风机电机过热", "expect": "centrifugal-blower-cincinnati-4d-motor-overheating"}
+{"id": "c752", "kind": "diagnose", "text": "Cincinnati Fan 4D 鼓风机噪声大", "expect": "centrifugal-blower-cincinnati-4d-excessive-noise"}
+{"id": "c753", "kind": "diagnose", "text": "Cincinnati Fan Arrangement 4D 鼓风机启动不了", "expect": "centrifugal-blower-cincinnati-4d-fan-not-operate"}
+{"id": "c754", "kind": "diagnose", "text": "AVK S36 闸阀阀杆漏", "expect": "valve-avk-s36-s570-stem-leak"}
+{"id": "c755", "kind": "diagnose", "text": "AVK S570 阀盖结合面漏", "expect": "valve-avk-s36-s570-bonnet-leak"}
+{"id": "c756", "kind": "diagnose", "text": "AVK S570 法兰连接漏水", "expect": "valve-avk-s36-s570-pipe-connection-leak"}
+{"id": "c757", "kind": "diagnose", "text": "AVK S570 插口漏水", "expect": "valve-avk-s36-s570-socket-spigot-leak"}
+{"id": "c758", "kind": "diagnose", "text": "AVK S570 闸阀操作困难", "expect": "valve-avk-s36-s570-hard-to-operate"}
 {"id": "c759", "kind": "diagnose", "text": "Martin 皮带输送机与胶带接触的附件损坏", "expect": "belt-conveyor-martin-accessory-damage"}
 {"id": "c760", "kind": "diagnose", "text": "Martin 皮带输送机胶带在接头处或接头后方断裂、接头撕裂松脱", "expect": "belt-conveyor-martin-belt-breaks-at-fasteners"}
 {"id": "c761", "kind": "diagnose", "text": "Martin 皮带输送机胶带硬化或开裂", "expect": "belt-conveyor-martin-belt-hardens-cracks"}
@@ -810,3 +810,6 @@
 {"id": "c810", "kind": "diagnose", "text": "HUBER 阶梯格栅减速机异响发热", "expect": "screen-huber-stepscreen-drive-noise-heat"}
 {"id": "c811", "kind": "diagnose", "text": "OR-TEC LOFLO 螺旋格栅一体机合闸没反应，电机不工作", "expect": "screen-ortec-loflow-sc-no-start"}
 {"id": "c812", "kind": "diagnose", "text": "OR-TEC LOFLO 螺旋格栅除渣差，螺旋一直在转", "expect": "screen-ortec-loflow-sc-solids-not-removed"}
+{"id": "c813", "kind": "diagnose", "text": "SSI AFD 盘式微孔曝气器局部空气量过大，膜片撕裂", "expect": "diffuser-ssi-afd-localized-air"}
+{"id": "c814", "kind": "diagnose", "text": "SSI-AFD 盘式微孔曝气器曝气活性下降且鼓风机背压升高", "expect": "diffuser-ssi-afd-low-activity-high-backpressure"}
+{"id": "c815", "kind": "diagnose", "text": "SSI-AFD 盘式微孔曝气器全池溶解氧剖面不理想", "expect": "diffuser-ssi-afd-poor-do-profile"}

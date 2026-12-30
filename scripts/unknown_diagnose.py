@@ -70,6 +70,7 @@ CARD_TO_TYPE = {
     "blower_centrifugal": "centrifugal-blower",
     "cooling_tower": "cooling-tower",
     "surface_aerator": "surface-aerator",
+    "diffuser_microporous": "microporous-diffuser",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",
     "dewatering_belt": "belt-filter",
