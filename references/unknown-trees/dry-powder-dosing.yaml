@@ -1,0 +1,428 @@
+# 通用干粉投加/制备装置未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: dry-powder-dosing
+name: 干粉投加/制备装置（未确认系列/型号）
+category: dosing-mixing
+catalog_status: active
+safety:
+- 主电源每次上电时搅拌器可能立即启动、制备模式可能自动开始，必须保持所有检查盖/观察口关闭；检修前断开主电源并防止重新上电，关闭上游供水截止阀并把系统置于 [Stop]。
+- 拆检干粉投加机、润湿锥、搅拌器或储液箱前先断电挂牌并确认运动部件停稳；进入储箱/受限空间按有限空间作业审批、监护和防坠落要求执行。
+- 接触干粉按化学品防护要求佩戴防尘用品；清粉/清理结块用工具，不得将手伸入螺旋给料/搅拌部件；地面湿滑区域按防滑要求处理。
+- 电气、变频器、熔断器、压力传感器和总线检查由合格电工或仪控断电挂牌后执行；未知型号只做通用初筛，不输出校准允差、针阀开度、压力传感器动作值、熔断器额定电流或保护整定值等型号级结论。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      feed:
+        text: 干粉投加量/浓度不准，或投加机/进料斗/变频器报警
+        next: q_feed
+      water:
+        text: 供水不足、低流量报警，或因此停机
+        next: q_water
+      cone:
+        text: 润湿锥过满、溢水、粉料结块或堵塞
+        next: q_cone
+      tank:
+        text: 储液箱空/取不出液，或储液箱过满/溢流
+        next: q_tank
+      stirrer:
+        text: 搅拌器电机保护动作或搅拌异常
+        next: q_stirrer
+      elec:
+        text: 控制柜熔断器动作或 PROFIBUS/PROFINET 通信报警
+        next: q_elec
+      unclear:
+        text: 说不清具体现象或现场无法分类
+        result: o_field_check
+  q_feed:
+    ask: 先看进料斗：是否有粉料，料位/粉料检测显示是否与实际一致？
+    options:
+      empty:
+        text: 进料斗空或无粉，投加机确实无料
+        result: o_feed_empty
+      has_powder:
+        text: 进料斗有粉且料位检测基本正常
+        next: q_feed2
+      sensor:
+        text: 进料斗有粉但显示空，或粉料传感器明显脏污/可疑
+        result: o_feed_sensor
+      unknown:
+        text: 无法确认或不确定
+        result: o_field_check
+  q_feed2:
+    ask: 查看 HMI/投加机报警与运行状态：属于哪一种？
+    options:
+      calibration:
+        text: 提示投加机未校准，或换粉料品牌/批次后未复校、浓度偏差
+        result: o_feed_calibration
+      capacity:
+        text: 提示投加机达到最大能力，或投加量与供水/浓度设定明显不匹配
+        result: o_feed_capacity
+      vfd:
+        text: 变频器报警、参数异常或投加机驱动不转
+        result: o_feed_vfd
+      unknown:
+        text: 无法判断或报警不属于以上
+        result: o_field_check
+  q_water:
+    ask: 供水不足相关报警目前的状态是哪一种？
+    options:
+      stop:
+        text: 已触发“供水不足，系统停机”报警
+        next: q_water_stop
+      low:
+        text: 仅提示供水不足/低流量，尚未停机
+        next: q_water_low
+      unknown:
+        text: 无法确认是否停机
+        result: o_field_check
+  q_water_low:
+    ask: 按安全规程将系统置 [Stop]、关闭减压阀上游截止阀并泄压后，检查过滤杯/过滤器是否明显脏堵？
+    options:
+      blocked:
+        text: 过滤杯或过滤器明显脏堵
+        result: o_water_filter
+      clear:
+        text: 过滤杯/过滤器未见明显脏堵
+        next: q_water_low2
+      unknown:
+        text: 无法检查或不确定
+        result: o_field_check
+  q_water_low2:
+    ask: 核对供水压力/流量、减压阀设定、水表/流量计显示和最小供水参数：哪一项异常？
+    options:
+      unstable:
+        text: 供水压力/流量明显波动或上游供水不稳
+        result: o_water_supply
+      meter_valve:
+        text: 减压阀设置不当，或水表/流量计显示/信号异常
+        result: o_water_meter_valve
+      parameter:
+        text: 最小供水参数设置过高或与实际供水能力不匹配
+        result: o_water_parameter
+      normal:
+        text: 以上均未见明显异常
+        result: o_field_check
+  q_water_stop:
+    ask: 检查总进水阀、供水泵/管网和过滤器：是否发现停水、阀门误关或过滤堵塞？
+    options:
+      no_water:
+        text: 停水、总进水阀误关或管路断开/大量漏水
+        result: o_water_no_supply
+      blocked:
+        text: 进水过滤器明显堵塞
+        result: o_water_filter
+      regulator_meter:
+        text: 供水正常但减压阀设置不当或水表/流量计异常
+        result: o_water_meter_valve
+      normal:
+        text: 供水、阀门、过滤器和减压阀均未见明显异常
+        next: q_water_stop2
+  q_water_stop2:
+    ask: 核对最小供水参数与实际可用供水，并检查供水相关数字量输入信号：哪一项异常？
+    options:
+      parameter:
+        text: 最小供水参数高于实际可用供水，或浓度/供水设定明显不匹配
+        result: o_water_parameter
+      input:
+        text: 数字量输入信号异常或接线松动
+        result: o_water_input
+      normal:
+        text: 参数与输入信号均未见异常
+        result: o_field_check
+  q_cone:
+    ask: 润湿锥区域现场情况如何？
+    options:
+      full:
+        text: 润湿锥过满/溢水，或湿锥液位明显偏高
+        next: q_cone_full
+      blocked:
+        text: 润湿锥可见干粉结块、沉积或堵塞
+        result: o_cone_blocked
+      clear:
+        text: 润湿锥未见结块、堵塞或过满
+        result: o_field_check
+      unknown:
+        text: 无法检查或不确定
+        result: o_field_check
+  q_cone_full:
+    ask: 停系统断电挂牌并确认搅拌器停稳后，查润湿锥针阀、锥形冲洗面和传感器：主要问题是什么？
+    options:
+      needle:
+        text: 针阀开度被误调或设置不当，锥面冲洗不均
+        result: o_cone_needle
+      deposits:
+        text: 锥面有干粉沉积、结块或冲洗不良
+        result: o_cone_blocked
+      sensor:
+        text: 传感器脏污、松动或明显误报
+        result: o_cone_sensor
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+  q_tank:
+    ask: 储液箱异常属于哪一种？
+    options:
+      empty:
+        text: 储液箱空、取不出液或下游缺液
+        next: q_tank_empty
+      full:
+        text: 储液箱过满或溢流
+        next: q_tank_full
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+  q_tank_empty:
+    ask: 核对下游取液量、供水量和压力/液位显示：主要原因是什么？
+    options:
+      extraction:
+        text: 下游取液量明显大于制备能力或取液设定过高
+        result: o_tank_empty_extraction
+      water:
+        text: 供水不足/进水量明显偏低
+        result: o_tank_empty_water
+      sensor:
+        text: 实际液位不低但显示空，压力传感器/液位信号可疑
+        result: o_pressure_sensor
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+  q_tank_full:
+    ask: 核对后冲洗/冲洗时间参数、电磁阀和压力传感器：哪一项异常？
+    options:
+      flush:
+        text: 后冲洗/冲洗时间参数明显过长
+        result: o_tank_full_flush
+      valve:
+        text: 电磁阀卡开、关不严或持续进水
+        result: o_tank_full_valve
+      sensor:
+        text: 实际液位不高但显示过满，压力传感器/液位信号可疑
+        result: o_pressure_sensor
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+  q_stirrer:
+    ask: 搅拌器电机保护开关是否已经动作/跳闸？
+    options:
+      tripped:
+        text: 已动作/跳闸
+        next: q_stirrer_trip
+      sluggish:
+        text: 未跳闸，但搅拌器转动明显阻滞、异响或搅拌无力
+        result: o_stirrer_mechanical
+      unknown:
+        text: 无法确认或不确定
+        result: o_field_check
+  q_stirrer_trip:
+    ask: 停系统、断开主电源并挂牌后，由电工/设备人员检查电机、搅拌器机械和保护整定：主要问题是什么？
+    options:
+      motor:
+        text: 电机供电/绝缘/绕组异常或电机损坏
+        result: o_stirrer_motor
+      mechanical:
+        text: 搅拌器被结块/沉淀卡住，或轴承/减速机阻滞
+        result: o_stirrer_mechanical
+      setting:
+        text: 保护开关整定值不当或与电机不匹配
+        result: o_stirrer_setting
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+  q_elec:
+    ask: 控制柜报警属于哪一类？
+    options:
+      fuse:
+        text: 熔断器动作（如 1F2/1F6 等）
+        next: q_fuse
+      bus:
+        text: PROFIBUS/PROFINET 总线通信报警
+        next: q_bus
+      unknown:
+        text: 无法区分或不确定
+        result: o_field_check
+  q_fuse:
+    ask: 由合格电工断电挂牌后检查该熔断器回路：主要发现是什么？
+    options:
+      short:
+        text: 回路短路、进水受潮或线缆绝缘破损
+        result: o_fuse_short
+      device:
+        text: 所接设备短路、损坏或进液
+        result: o_fuse_device
+      input:
+        text: 数字量输入模块/接线异常，未见主回路短路
+        result: o_electrical_input
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+  q_bus:
+    ask: 核对总线报警类型和现场网络：属于哪一种？
+    options:
+      profibus_hw:
+        text: PROFIBUS 报警，且电缆/插头/终端/屏蔽异常
+        result: o_bus_profibus_hw
+      profibus_param:
+        text: PROFIBUS 报警，且地址或通信参数不一致/冲突
+        result: o_bus_profibus_param
+      profinet_hw:
+        text: PROFINET 报警，且网线/插头/交换机端口异常
+        result: o_bus_profinet_hw
+      profinet_alloc:
+        text: PROFINET 报警，且 IP 地址/设备名未分配或与工程不一致
+        result: o_bus_profinet_alloc
+      unknown:
+        text: 无法判断或不确定
+        result: o_field_check
+outcomes:
+  o_field_check:
+    level: teardown
+    title: 信息不足，先补齐现场信息
+    finding: 现有回答不足以把故障落到可控分支。
+    action: 拍铭牌、控制柜/HMI 报警原文、停机状态、进料斗/润湿锥/过滤杯/储液箱照片，核对是否刚投料、换粉、停水或清堵；保持设备安全停机，不反复复位。
+  o_feed_empty:
+    level: confirmed
+    title: 进料斗无粉料或未下料
+    finding: 进料斗空或粉料未进入投加机，导致粉料投加机空报警。
+    action: 按安全规程向进料斗加料，查粉料是否受潮架桥；恢复后观察投加量与料位，不代填具体料位值。
+  o_feed_sensor:
+    level: suspected
+    title: 粉料/料位传感器误报或故障
+    finding: 进料斗有粉但显示空，可能是粉料传感器脏污、松动或灵敏度过高误触发。
+    action: 断电挂牌后清洁/检查粉料传感器和接线；按现场调试规程校正，不长期旁路；仍误报则更换并复核。
+  o_feed_calibration:
+    level: confirmed
+    title: 干粉投加机未校准或换粉后未复校
+    finding: HMI 报警干粉投加机未校准，或换粉料品牌/批次后投加量与浓度偏差。
+    action: 按手册重新执行干粉投加机校准，换粉后重新校对；核对投加量与进水量匹配后再投运。
+  o_feed_capacity:
+    level: suspected
+    title: 干粉投加机超能力或设定不匹配
+    finding: 投加机达到最大能力，可能为校准有误、供水过大或浓度参数过高。
+    action: 复核干粉投加机校准，核对进水量/浓度设定与粉料投加能力；按手册调整设定，不套用其他型号数值。
+  o_feed_vfd:
+    level: suspected
+    title: 干粉投加机变频器或驱动异常
+    finding: 投加机变频器报警、参数异常或驱动不转。
+    action: 断电挂牌后由合格电工查变频器故障显示、接线与参数；按手册恢复正确参数，必要时检修/更换。
+  o_water_filter:
+    level: confirmed
+    title: 过滤杯/过滤器脏堵
+    finding: 停系统隔离后见过滤杯或进水过滤器明显脏堵，导致供水不足。
+    action: 按手册置 [Stop]、关闭减压阀上游截止阀并泄压，清洗过滤杯/过滤器；按手册要求检查滤芯，不套用其他型号压差或水位值。
+  o_water_supply:
+    level: suspected
+    title: 供水压力/流量波动
+    finding: 供水压力或流量不稳、上游供水异常，导致低供水报警。
+    action: 检查上游供水阀、供水泵/管网和管路进气；稳定水压/流量后观察，必要时由工艺专业人员处理。
+  o_water_meter_valve:
+    level: suspected
+    title: 水表/流量计或减压阀异常
+    finding: 水表/流量计显示异常或减压阀设置不当，导致低供水报警。
+    action: 对比实际流量与显示，检查水表/流量计卡滞、接线及减压阀设定；按手册正确设置减压阀，仪控/电工处理信号。
+  o_water_no_supply:
+    level: confirmed
+    title: 供水中断或阀门误关
+    finding: 总进水阀误关、停水或管路断开，导致供水不足停机。
+    action: 恢复供水、打开误关阀门并查漏；确认流量/压力正常后按 Reset 确认报警。
+  o_water_parameter:
+    level: suspected
+    title: 最小供水/浓度等参数设置过高
+    finding: 最小供水参数高于实际可用供水，导致低供水或停机报警。
+    action: 核对实际供水能力与 HMI 最小供水/浓度设定，按手册和工艺要求调整，不套用他型数值。
+  o_water_input:
+    level: suspected
+    title: 供水相关数字量输入异常
+    finding: 数字量输入模块/端子接线异常，误报供水不足。
+    action: 由电工断电检查对应数字量输入模块与接线；复位后观察，不长期强制旁路。
+  o_cone_blocked:
+    level: confirmed
+    title: 润湿锥干粉结块/堵塞
+    finding: 润湿锥可见干粉结块、沉积或堵塞，锥形冲洗面冲洗不良。
+    action: 停系统、断开主电源并防再上电，确认搅拌器停稳后清洗润湿锥；清理料斗/吸管并做好粉料防潮、加盖，按时清理。
+  o_cone_needle:
+    level: suspected
+    title: 润湿锥针阀设置不正确
+    finding: 润湿锥针阀被误调，导致润湿锥过满或冲洗不均。
+    action: 按手册调整润湿锥针阀，确认锥形冲洗面被水均匀冲洗且无粉料沉积；不套用其他型号开度或水位值。
+  o_cone_sensor:
+    level: suspected
+    title: 润湿锥相关传感器误报/故障
+    finding: 润湿锥传感器脏污、松动或误触发，误报润湿锥过满。
+    action: 清洁、检查并校正润湿锥相关传感器与接线；仍异常则更换，不将其改称压力传感器故障。
+  o_tank_empty_extraction:
+    level: confirmed
+    title: 取液量过大导致储液箱空
+    finding: 下游取液量大于制备能力或取液设定过高，储液箱被抽空。
+    action: 降低取液量/取液设定，使下游取液与制备能力匹配；观察储液箱液位恢复。
+  o_tank_empty_water:
+    level: suspected
+    title: 供水过小导致储液箱空
+    finding: 供水量低于制备需求，储液箱液位下降并报空。
+    action: 查过滤杯/过滤器、减压阀与供水压力，增大或恢复供水；确认储液箱液位回升。
+  o_pressure_sensor:
+    level: suspected
+    title: 压力传感器或液位信号异常
+    finding: 压力传感器脏污、接线/信号异常或误报，导致储液箱空/过满或压力传感器报警。
+    action: 由仪控/电工检查压力传感器接线、供电与模拟量信号，清洁或更换后复核；核对相关模拟量输入通道。
+  o_tank_full_flush:
+    level: suspected
+    title: 后冲洗/冲洗时间参数过高
+    finding: 后冲洗/冲洗时间参数过长，储液箱/储液腔进液过多。
+    action: 核对 HMI 后冲洗/冲洗时间参数与工艺要求，按手册调整，不套用其他型号时间值。
+  o_tank_full_valve:
+    level: suspected
+    title: 电磁阀卡开/关不严
+    finding: 电磁阀故障导致持续进水，储液箱过满。
+    action: 断电、关闭上游截止阀并隔离/泄压后检查电磁阀，清洗或更换损坏部件。
+  o_stirrer_motor:
+    level: suspected
+    title: 搅拌器电机故障
+    finding: 搅拌电机保护动作或电机供电/绝缘/绕组异常。
+    action: 断电挂牌后由合格电工检查电机及供电；不要反复复位，修复或更换电机前先确认机械部分无卡阻。
+  o_stirrer_mechanical:
+    level: confirmed
+    title: 搅拌器机械卡阻/阻滞
+    finding: 搅拌轴、桨叶被结块/沉淀卡住，或轴承/减速机阻滞。
+    action: 停系统断电挂牌并确认搅拌器停稳，清除结块/卡阻，检修轴承/减速机并手动盘车确认灵活。
+  o_stirrer_setting:
+    level: suspected
+    title: 电机保护开关整定不当
+    finding: 电机保护开关整定值偏低/被误调或与实际电机不匹配。
+    action: 由电工按电机铭牌/手册核对并恢复保护开关整定值；不套用其他型号整定值。
+  o_fuse_short:
+    level: suspected
+    title: 熔断器回路短路/绝缘下降
+    finding: 熔断器动作，回路可能存在短路、进水受潮或线缆破损。
+    action: 由合格电工断电挂牌后查绝缘与短路点，排除后恢复原规格熔断器；严禁带电查短路或加大熔断器试送。
+  o_fuse_device:
+    level: suspected
+    title: 熔断器所接设备故障
+    finding: 所接设备短路/损坏/进液导致熔断器动作。
+    action: 按电气图逐路隔离排查并修复/更换故障设备，确认后恢复供电。
+  o_electrical_input:
+    level: suspected
+    title: 数字量输入模块/接线异常
+    finding: 数字量输入模块或接线异常，误报报警。
+    action: 由电工断电检查对应数字量输入模块与接线，修复后复位；不长期强制旁路。
+  o_bus_profibus_hw:
+    level: suspected
+    title: PROFIBUS 总线物理层故障
+    finding: PROFIBUS 电缆、插头、终端或屏蔽存在问题。
+    action: 由仪控检查 PROFIBUS 电缆、插头与终端电阻，断电改线/更换损坏件后复核通信。
+  o_bus_profibus_param:
+    level: suspected
+    title: PROFIBUS 地址/参数错误
+    finding: PROFIBUS 地址或通信参数不一致/冲突。
+    action: 核对 PLC 与从站地址和参数，改正后重新确认通信。
+  o_bus_profinet_hw:
+    level: suspected
+    title: PROFINET 总线物理层故障
+    finding: PROFINET 网线、RJ45 插头或交换机端口异常。
+    action: 由仪控检查网线、插头与交换机端口，修复/更换后确认链路。
+  o_bus_profinet_alloc:
+    level: suspected
+    title: PROFINET IP/设备名未正确分配
+    finding: 设备 IP 地址或 PROFINET 设备名未分配或与工程不一致。
+    action: 核对并在工程中分配正确 IP 地址与设备名称后重新连接。

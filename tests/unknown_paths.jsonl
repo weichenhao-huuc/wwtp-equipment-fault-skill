@@ -111,3 +111,33 @@
 {"id": "up111", "type": "microporous-diffuser", "answers": ["poor_do", "normal_load", "normal", "even", "leak"], "expect_outcome": "o_system_leak", "expect_level": "confirmed"}
 {"id": "up112", "type": "microporous-diffuser", "answers": ["localized", "unknown"], "expect_outcome": "o_field_check", "expect_level": "teardown"}
 {"id": "up113", "type": "microporous-diffuser", "answers": ["low_activity", "clean", "blower_ok", "normal"], "expect_outcome": "o_teardown", "expect_level": "teardown"}
+{"id": "up114", "type": "dry-powder-dosing", "answers": ["feed", "has_powder", "unknown"], "expect_outcome": "o_field_check", "expect_level": "teardown"}
+{"id": "up115", "type": "dry-powder-dosing", "answers": ["feed", "empty"], "expect_outcome": "o_feed_empty", "expect_level": "confirmed"}
+{"id": "up116", "type": "dry-powder-dosing", "answers": ["feed", "sensor"], "expect_outcome": "o_feed_sensor", "expect_level": "suspected"}
+{"id": "up117", "type": "dry-powder-dosing", "answers": ["feed", "has_powder", "calibration"], "expect_outcome": "o_feed_calibration", "expect_level": "confirmed"}
+{"id": "up118", "type": "dry-powder-dosing", "answers": ["feed", "has_powder", "capacity"], "expect_outcome": "o_feed_capacity", "expect_level": "suspected"}
+{"id": "up119", "type": "dry-powder-dosing", "answers": ["feed", "has_powder", "vfd"], "expect_outcome": "o_feed_vfd", "expect_level": "suspected"}
+{"id": "up120", "type": "dry-powder-dosing", "answers": ["water", "stop", "blocked"], "expect_outcome": "o_water_filter", "expect_level": "confirmed"}
+{"id": "up121", "type": "dry-powder-dosing", "answers": ["water", "low", "clear", "unstable"], "expect_outcome": "o_water_supply", "expect_level": "suspected"}
+{"id": "up122", "type": "dry-powder-dosing", "answers": ["water", "stop", "regulator_meter"], "expect_outcome": "o_water_meter_valve", "expect_level": "suspected"}
+{"id": "up123", "type": "dry-powder-dosing", "answers": ["water", "stop", "no_water"], "expect_outcome": "o_water_no_supply", "expect_level": "confirmed"}
+{"id": "up124", "type": "dry-powder-dosing", "answers": ["water", "stop", "normal", "parameter"], "expect_outcome": "o_water_parameter", "expect_level": "suspected"}
+{"id": "up125", "type": "dry-powder-dosing", "answers": ["water", "stop", "normal", "input"], "expect_outcome": "o_water_input", "expect_level": "suspected"}
+{"id": "up126", "type": "dry-powder-dosing", "answers": ["cone", "full", "deposits"], "expect_outcome": "o_cone_blocked", "expect_level": "confirmed"}
+{"id": "up127", "type": "dry-powder-dosing", "answers": ["cone", "full", "needle"], "expect_outcome": "o_cone_needle", "expect_level": "suspected"}
+{"id": "up128", "type": "dry-powder-dosing", "answers": ["cone", "full", "sensor"], "expect_outcome": "o_cone_sensor", "expect_level": "suspected"}
+{"id": "up129", "type": "dry-powder-dosing", "answers": ["tank", "empty", "extraction"], "expect_outcome": "o_tank_empty_extraction", "expect_level": "confirmed"}
+{"id": "up130", "type": "dry-powder-dosing", "answers": ["tank", "empty", "water"], "expect_outcome": "o_tank_empty_water", "expect_level": "suspected"}
+{"id": "up131", "type": "dry-powder-dosing", "answers": ["tank", "empty", "sensor"], "expect_outcome": "o_pressure_sensor", "expect_level": "suspected"}
+{"id": "up132", "type": "dry-powder-dosing", "answers": ["tank", "full", "flush"], "expect_outcome": "o_tank_full_flush", "expect_level": "suspected"}
+{"id": "up133", "type": "dry-powder-dosing", "answers": ["tank", "full", "valve"], "expect_outcome": "o_tank_full_valve", "expect_level": "suspected"}
+{"id": "up134", "type": "dry-powder-dosing", "answers": ["stirrer", "tripped", "motor"], "expect_outcome": "o_stirrer_motor", "expect_level": "suspected"}
+{"id": "up135", "type": "dry-powder-dosing", "answers": ["stirrer", "tripped", "mechanical"], "expect_outcome": "o_stirrer_mechanical", "expect_level": "confirmed"}
+{"id": "up136", "type": "dry-powder-dosing", "answers": ["stirrer", "tripped", "setting"], "expect_outcome": "o_stirrer_setting", "expect_level": "suspected"}
+{"id": "up137", "type": "dry-powder-dosing", "answers": ["elec", "fuse", "short"], "expect_outcome": "o_fuse_short", "expect_level": "suspected"}
+{"id": "up138", "type": "dry-powder-dosing", "answers": ["elec", "fuse", "device"], "expect_outcome": "o_fuse_device", "expect_level": "suspected"}
+{"id": "up139", "type": "dry-powder-dosing", "answers": ["elec", "fuse", "input"], "expect_outcome": "o_electrical_input", "expect_level": "suspected"}
+{"id": "up140", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profibus_hw"], "expect_outcome": "o_bus_profibus_hw", "expect_level": "suspected"}
+{"id": "up141", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profibus_param"], "expect_outcome": "o_bus_profibus_param", "expect_level": "suspected"}
+{"id": "up142", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profinet_hw"], "expect_outcome": "o_bus_profinet_hw", "expect_level": "suspected"}
+{"id": "up143", "type": "dry-powder-dosing", "answers": ["elec", "bus", "profinet_alloc"], "expect_outcome": "o_bus_profinet_alloc", "expect_level": "suspected"}

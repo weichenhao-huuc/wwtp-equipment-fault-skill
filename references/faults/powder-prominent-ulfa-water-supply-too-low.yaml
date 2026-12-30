@@ -1,0 +1,162 @@
+# 现象/报警：Water supply too low（供水不足）；手册第 15.3 节故障信息 5（15-r10–15-r15，p83–86）
+# Stop preparation: NO；Stop Extraction blocked: NO（状态列，不作原因）
+# 知识源：ProMinent《Ultromat ULFa — Continuous Flow System — Assembly and operating instructions》Part no. 985956 / BA UL 039 02/18 EN（references/manuals/powder-dosing-prominent-ulfa.md，英文原文；只收配置粉料投加机 P1–P4 的 ULFa 0400–8000 干粉模式）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: powder-prominent-ulfa-water-supply-too-low
+equipment: 干粉投加/制备装置
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Ultromat ULFa 连续流干粉絮凝剂制备装置（Powder feeder P1–P4）
+  models:
+  - Ultromat ULFa 0400、1000、2000、4000、6000、8000（配置粉料投加机 P1–P4 的干粉机型；具体配置、电压、控制与加料斗/振动器按铭牌和订货资料）
+title: ProMinent Ultromat ULFa 报警“Water supply too low”（供水不足）
+phenomenon:
+- ProMinent Ultromat ULFa 报警“Water supply too low”（供水不足）
+- ProMinent ULFa 供水不足但未停机
+- Ultromat ULFa 供水不足、过滤杯堵塞或减压阀异常
+- ProMinent Ultromat ULFa Water supply too low
+- Ultromat ULFa 供水不足
+- ULFa Water supply too low
+triage:
+- id: q1
+  ask: 针对报警“Water supply too low”（供水不足），检查是否为：最小供水参数过高？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r10，p83–86） 列此原因，处置为“Minimum water supply parameter too high”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——最小供水参数过高
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 针对报警“Water supply too low”（供水不足），检查是否为：供水波动？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r11，p83–86） 列此原因，处置为“Variations in the water supply”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——供水波动
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 针对报警“Water supply too low”（供水不足），检查是否为：过滤杯堵塞？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r12，p83–86） 列此原因，处置为“Filter bowl blocked”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——过滤杯堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 针对报警“Water supply too low”（供水不足），检查是否为：减压阀设置不正确？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r13，p83–86） 列此原因，处置为“Pressure reducer set incorrectly”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——减压阀设置不正确
+    conclude:
+    - c4
+  - key: b
+    text: 否 / 未发现
+    then: q5
+- id: q5
+  ask: 针对报警“Water supply too low”（供水不足），检查是否为：水表故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r14，p83–86） 列此原因，处置为“Water meter defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——水表故障
+    conclude:
+    - c5
+  - key: b
+    text: 否 / 未发现
+    then: q6
+- id: q6
+  ask: 针对报警“Water supply too low”（供水不足），检查是否为：数字输入故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r15，p83–86） 列此原因，处置为“Digital input defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——数字输入故障
+    conclude:
+    - c6
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: 故障信息“Water supply too low”下列出的 6 条原因均已排除；按手册 15.1 联系 ProMinent 服务，不要反复强制复位或绕过联锁。
+causes:
+- id: c1
+  cause: 最小供水参数过高。
+  prior: medium
+  confirm: 查 HMI 最小供水/最小流量参数是否高于实际可用供水；核对设定与现场供水能力，不套用他型数值。
+  fix: 检查并调整最小供水参数（Check minimum water supply parameter），使之与实际供水匹配。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r10，p83–86）
+    quote: Minimum water supply parameter too high
+- id: c2
+  cause: 供水波动。
+  prior: medium
+  confirm: 观察进水压力和流量是否忽高忽低、上游阀门/供水泵是否不稳或管路进气。
+  fix: 检查供水（Check the water supply），稳定水压/流量并排除上游波动。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r11，p83–86）
+    quote: Variations in the water supply
+- id: c3
+  cause: 过滤杯堵塞。
+  prior: high
+  confirm: 按手册 14.2 将系统置 [Stop]（按 F1）、关闭减压阀上游截止阀并泄压后，拆检减压阀过滤杯/滤芯是否脏堵；应在滤芯通流面积脏污达 2/3 前清洗。
+  fix: 清洗过滤杯/滤芯（Clean the filter bowl），装回后缓慢恢复供水并确认无泄漏；不把其他型号的 10–20 mm 水位等经验值当作本机阈值。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r12，p83–86）
+    quote: Filter bowl blocked
+  - type: case
+    case_id: jining-wwtp-atf4000-polymer-prep-2011
+    title: 自动絮凝剂配制设备在污泥脱水中的应用
+    author: 薛红梅、孔德刚
+    year: 2011
+    venue: 《机械工程师》2011 年第 2 期，152–154 页
+    note: 济宁市污水处理厂某进口 ATF4000 系列絮凝剂配制设备（原文未点名 ProMinent 品牌）：跨型号、低置信弱旁证，只借“过滤芯脏堵→进水量下降→无法配液→清洗”机理；不套用原文 2/3、6000 L/h、10–20 mm 等数值（ULFa 自身 14.2 的 2/3 清洁要求按手册执行），不支撑 Ultromat stop 报警分支，不套数值、不计型号级覆盖。
+    quote: 当有2/3的过滤芯被脏物堵住时，过滤芯就该被清洗了。随着过滤芯堵塞情况加重，进入设备的水量就会下降，可导致没有充足的进水，无法配制溶液。
+- id: c4
+  cause: 减压阀设置不正确。
+  prior: medium
+  confirm: 查减压阀设定和前后压力，确认是否被误调或未按手册设置。
+  fix: 按手册正确设置减压阀（Set pressure reducer correctly），恢复后查供水流量。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r13，p83–86）
+    quote: Pressure reducer set incorrectly
+- id: c5
+  cause: 水表故障。
+  prior: medium
+  confirm: 对比实际进水流量与 HMI 显示，查水表/流量计叶轮是否卡滞、接线是否松动、信号是否异常。
+  fix: 检查水表/流量计（Check water meter），清理或检修后确认流量显示正常。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r14，p83–86）
+    quote: Water meter defective
+- id: c6
+  cause: 数字输入故障。
+  prior: medium
+  confirm: 由电工查供水相关数字量输入模块/端子与接线是否正常；不得长期强制旁路。
+  fix: 检查数字输入（Check digital input），恢复接线或更换故障模块。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 5“Water supply too low”（15-r15，p83–86）
+    quote: Digital input defective
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对干粉投加机、螺旋给料、搅拌器等传动机构应定期检查；检修前按手册将主电源置 0 并防止重新上电，系统置 [Stop]，关闭减压阀上游截止阀并确认搅拌器停稳。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、异常声响/振动、电压/电流/流量显示异常或大量漏水/漏药时立即停机；主电源每次上电时搅拌器可能立即启动、制备模式可能自动开始，必须保持检查盖/观察口关闭；电气、变频器、熔断器和总线检查由合格电工或仪控断电挂牌后处理。

@@ -392,3 +392,5 @@
 {"id": "i392", "text": "螺旋格栅一体机空机振动", "expect": "line:ortec-loflow-sc"}
 {"id": "i393", "text": "SSI AFD 盘式微孔曝气器局部区域气量过大", "expect": "line:ssi-afd"}
 {"id": "i394", "text": "SSI-AFD 盘式微孔曝气器曝气活性下降", "expect": "line:ssi-afd"}
+{"id": "i395", "text": "ProMinent Ultromat ULFa 干粉制备装置报警 Dry feeder is not calibrated", "expect": "line:powder-dosing-prominent-ulfa"}
+{"id": "i396", "text": "Ultromat ULFa 干粉投加制备装置润湿锥堵塞", "expect": "line:powder-dosing-prominent-ulfa"}

@@ -1,0 +1,70 @@
+# 现象/报警：Check pressure sensor（检查压力传感器）；手册第 15.3 节故障信息 10（15-r33–15-r34，p83–86）
+# Stop preparation: YES；Stop Extraction blocked: YES（状态列，不作原因）
+# 知识源：ProMinent《Ultromat ULFa — Continuous Flow System — Assembly and operating instructions》Part no. 985956 / BA UL 039 02/18 EN（references/manuals/powder-dosing-prominent-ulfa.md，英文原文；只收配置粉料投加机 P1–P4 的 ULFa 0400–8000 干粉模式）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: powder-prominent-ulfa-check-pressure-sensor
+equipment: 干粉投加/制备装置
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Ultromat ULFa 连续流干粉絮凝剂制备装置（Powder feeder P1–P4）
+  models:
+  - Ultromat ULFa 0400、1000、2000、4000、6000、8000（配置粉料投加机 P1–P4 的干粉机型；具体配置、电压、控制与加料斗/振动器按铭牌和订货资料）
+title: ProMinent Ultromat ULFa 报警“Check pressure sensor”（检查压力传感器）
+phenomenon:
+- ProMinent Ultromat ULFa 报警“Check pressure sensor”（检查压力传感器）
+- ProMinent ULFa 检查压力传感器
+- Ultromat ULFa 传感器或模拟量输入故障
+- ProMinent Ultromat ULFa Check pressure sensor
+- Ultromat ULFa 检查压力传感器
+- ULFa Check pressure sensor
+triage:
+- id: q1
+  ask: 针对报警“Check pressure sensor”（检查压力传感器），检查是否为：传感器故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 10“Check pressure sensor”（15-r33，p83–86） 列此原因，处置为“Sensor defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——传感器故障
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 针对报警“Check pressure sensor”（检查压力传感器），检查是否为：模拟量输入故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 10“Check pressure sensor”（15-r34，p83–86） 列此原因，处置为“Analogue input defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——模拟量输入故障
+    conclude:
+    - c2
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: 故障信息“Check pressure sensor”下列出的 2 条原因均已排除；按手册 15.1 联系 ProMinent 服务，不要反复强制复位或绕过联锁。
+causes:
+- id: c1
+  cause: 传感器故障。
+  prior: medium
+  confirm: 本条原文为 Sensor defective（传感器故障，故障信息 Check pressure sensor），查相关传感器及接线；不要与 15-r29/15-r32 的 Pressure sensor defective 合并或混写。
+  fix: 检查传感器（Check sensors），按检查结果清洁、校正或更换。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 10“Check pressure sensor”（15-r33，p83–86）
+    quote: Sensor defective
+- id: c2
+  cause: 模拟量输入故障。
+  prior: medium
+  confirm: 由仪控查 PLC 模拟量输入模块/通道、4–20 mA 回路、屏蔽接地与端子是否松动或受潮。
+  fix: 检查模拟量输入（Check analogue input），恢复接线或更换模块后确认读数正常。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 10“Check pressure sensor”（15-r34，p83–86）
+    quote: Analogue input defective
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对干粉投加机、螺旋给料、搅拌器等传动机构应定期检查；检修前按手册将主电源置 0 并防止重新上电，系统置 [Stop]，关闭减压阀上游截止阀并确认搅拌器停稳。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、异常声响/振动、电压/电流/流量显示异常或大量漏水/漏药时立即停机；主电源每次上电时搅拌器可能立即启动、制备模式可能自动开始，必须保持检查盖/观察口关闭；电气、变频器、熔断器和总线检查由合格电工或仪控断电挂牌后处理。

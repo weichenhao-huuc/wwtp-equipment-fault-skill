@@ -1,0 +1,112 @@
+# 现象/报警：PROFIBUS®（PROFIBUS 总线故障）；手册第 15.3 节故障信息 15（15-r48–15-r51，p83–86）
+# Stop preparation: YES；Stop Extraction blocked: NO（状态列，不作原因）
+# 知识源：ProMinent《Ultromat ULFa — Continuous Flow System — Assembly and operating instructions》Part no. 985956 / BA UL 039 02/18 EN（references/manuals/powder-dosing-prominent-ulfa.md，英文原文；只收配置粉料投加机 P1–P4 的 ULFa 0400–8000 干粉模式）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: powder-prominent-ulfa-profibus-fault
+equipment: 干粉投加/制备装置
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Ultromat ULFa 连续流干粉絮凝剂制备装置（Powder feeder P1–P4）
+  models:
+  - Ultromat ULFa 0400、1000、2000、4000、6000、8000（配置粉料投加机 P1–P4 的干粉机型；具体配置、电压、控制与加料斗/振动器按铭牌和订货资料）
+title: ProMinent Ultromat ULFa 报警“PROFIBUS®”（PROFIBUS 总线故障）
+phenomenon:
+- ProMinent Ultromat ULFa 报警“PROFIBUS®”（PROFIBUS 总线故障）
+- ProMinent ULFa PROFIBUS 总线故障
+- Ultromat ULFa PROFIBUS 报警、电缆或插头故障/地址错误
+- ProMinent Ultromat ULFa PROFIBUS
+- Ultromat ULFa PROFIBUS 总线故障
+- ULFa PROFIBUS®
+triage:
+- id: q1
+  ask: 针对报警“PROFIBUS®”（PROFIBUS 总线故障），检查是否为：PROFIBUS 故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r48，p83–86） 列此原因，处置为“PROFIBUS® faulty”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——PROFIBUS 故障
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 针对报警“PROFIBUS®”（PROFIBUS 总线故障），检查是否为：电缆故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r49，p83–86） 列此原因，处置为“Cable defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——电缆故障
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 针对报警“PROFIBUS®”（PROFIBUS 总线故障），检查是否为：插头故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r50，p83–86） 列此原因，处置为“Plug defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——插头故障
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 针对报警“PROFIBUS®”（PROFIBUS 总线故障），检查是否为：地址不正确？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r51，p83–86） 列此原因，处置为“Address not correct”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——地址不正确
+    conclude:
+    - c4
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: 故障信息“PROFIBUS®”下列出的 4 条原因均已排除；按手册 15.1 联系 ProMinent 服务，不要反复强制复位或绕过联锁。
+causes:
+- id: c1
+  cause: PROFIBUS 故障。
+  prior: medium
+  confirm: 由仪控查 PROFIBUS 主站/从站诊断、终端电阻、地址与通信参数，确认是总线本体故障还是外围接线问题。
+  fix: 检查 PROFIBUS（Check PROFIBUS®），按网络图排除总线故障后确认通信恢复。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r48，p83–86）
+    quote: PROFIBUS® faulty
+- id: c2
+  cause: 电缆故障。
+  prior: medium
+  confirm: 由仪控查 PROFIBUS 电缆是否破损、弯折、屏蔽/接地或终端异常；必要时测通断/信号质量（断电改线）。
+  fix: 检查电缆（Check cable），修复或更换电缆并恢复屏蔽/终端。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r49，p83–86）
+    quote: Cable defective
+- id: c3
+  cause: 插头故障。
+  prior: medium
+  confirm: 查 PROFIBUS 插头/接头是否松动、氧化、进潮或终端电阻开关位置不对。
+  fix: 检查插头（Check plug），重新压接/更换插头并确认终端设置正确。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r50，p83–86）
+    quote: Plug defective
+- id: c4
+  cause: 地址不正确。
+  prior: medium
+  confirm: 核对 PLC 与从站 PROFIBUS 地址/参数是否一致、是否存在地址冲突。
+  fix: 检查 PROFIBUS 参数（Check PROFIBUS® parameters），改正地址并重新下载/确认。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 15“PROFIBUS®”（15-r51，p83–86）
+    quote: Address not correct
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对干粉投加机、螺旋给料、搅拌器等传动机构应定期检查；检修前按手册将主电源置 0 并防止重新上电，系统置 [Stop]，关闭减压阀上游截止阀并确认搅拌器停稳。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、异常声响/振动、电压/电流/流量显示异常或大量漏水/漏药时立即停机；主电源每次上电时搅拌器可能立即启动、制备模式可能自动开始，必须保持检查盖/观察口关闭；电气、变频器、熔断器和总线检查由合格电工或仪控断电挂牌后处理。

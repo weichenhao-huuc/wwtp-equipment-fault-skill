@@ -545,6 +545,14 @@ manuals:
     excerpt_date: '2026-12-30'
     extra_urls:
     - https://www.ssiaeration.com/en/download/installation-and-manuals/
+  powder-dosing-prominent-ulfa:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.prominent.com/resources/OperatingInstructions/English/9158/985956-BA-UL-039-02-18-EN-Ultromat-ULFa-S7-EN.pdf
+    note: ProMinent 官网公开的原厂完整《Ultromat ULFa — Continuous Flow System — Assembly and operating instructions》，Part no. 985956、BA UL 039 02/18 EN、图号 A0777、英文、100 页、版本 02/18（2018-02）；只摘录配置粉料投加机 P1–P4 的 ULFa 0400–8000 干粉模式第 15.3 节 16 个故障信息/55 条原因（15-r1–15-r55）及安全/维护原文；ATF 2009 手册无故障表，已被本手册替代，不混用。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.prominent.de/resources/OperatingInstructions/English/7270/BA-UL-016-04-09-GB.pdf
 
 cases:
   allied-marley-27t-driveshaft-2018:
@@ -3212,4 +3220,10 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://m.gc5.com/gps/gpslw/10288861.html
     note: 土木工程网“给排水论文”栏目转载工程实例文章（页面日期 2016-10-07，作者栏空白，原刊/作者待核）；含具体厂名、设备、故障现象、检查、处置、结果，但属无明确出处转载页，按低置信来源登记
+    excerpt_date: '2026-12-30'
+  jining-wwtp-atf4000-polymer-prep-2011:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.hcbyjx.com/hangyexinwen/806.html
+    note: 薛红梅、孔德刚《自动絮凝剂配制设备在污泥脱水中的应用》，《机械工程师》2011 年第 2 期 152–154 页；维普题录 http://lib.cqvip.com/Qikan/Article/Detail?id=36763958，全文仅核到江苏华铖宝亿机械有限公司网站转载页（2024-04-29），未取得期刊原文 PDF，按 third_party_copy 保守登记；对象为济宁市污水处理厂某进口 ATF4000 系列絮凝剂配制设备，原文未点名 ProMinent 品牌，只作 ULFa 跨型号低置信弱旁证，不计型号级覆盖、不套数值。
     excerpt_date: '2026-12-30'

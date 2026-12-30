@@ -71,6 +71,7 @@ CARD_TO_TYPE = {
     "cooling_tower": "cooling-tower",
     "surface_aerator": "surface-aerator",
     "diffuser_microporous": "microporous-diffuser",
+    "powder_dosing": "dry-powder-dosing",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",
     "dewatering_belt": "belt-filter",

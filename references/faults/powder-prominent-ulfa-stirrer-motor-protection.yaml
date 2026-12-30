@@ -1,0 +1,112 @@
+# 现象/报警：Stirrer motor protection switch triggered（搅拌器电机保护开关动作）；手册第 15.3 节故障信息 11（15-r35–15-r38，p83–86）
+# Stop preparation: YES；Stop Extraction blocked: NO（状态列，不作原因）
+# 知识源：ProMinent《Ultromat ULFa — Continuous Flow System — Assembly and operating instructions》Part no. 985956 / BA UL 039 02/18 EN（references/manuals/powder-dosing-prominent-ulfa.md，英文原文；只收配置粉料投加机 P1–P4 的 ULFa 0400–8000 干粉模式）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+id: powder-prominent-ulfa-stirrer-motor-protection
+equipment: 干粉投加/制备装置
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Ultromat ULFa 连续流干粉絮凝剂制备装置（Powder feeder P1–P4）
+  models:
+  - Ultromat ULFa 0400、1000、2000、4000、6000、8000（配置粉料投加机 P1–P4 的干粉机型；具体配置、电压、控制与加料斗/振动器按铭牌和订货资料）
+title: ProMinent Ultromat ULFa 报警“Stirrer motor protection switch triggered”（搅拌器电机保护开关动作）
+phenomenon:
+- ProMinent Ultromat ULFa 报警“Stirrer motor protection switch triggered”（搅拌器电机保护开关动作）
+- ProMinent ULFa 搅拌器电机保护开关动作
+- Ultromat ULFa 搅拌电机故障或搅拌器阻滞
+- ProMinent Ultromat ULFa Stirrer motor protection switch triggered
+- Ultromat ULFa 搅拌器电机保护开关动作
+- ULFa Stirrer motor protection switch triggered
+triage:
+- id: q1
+  ask: 针对报警“Stirrer motor protection switch triggered”（搅拌器电机保护开关动作），检查是否为：电机故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r35，p83–86） 列此原因，处置为“Defective motor”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——电机故障
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现
+    then: q2
+- id: q2
+  ask: 针对报警“Stirrer motor protection switch triggered”（搅拌器电机保护开关动作），检查是否为：搅拌器转动阻滞？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r36，p83–86） 列此原因，处置为“Stirrer sluggish”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——搅拌器转动阻滞
+    conclude:
+    - c2
+  - key: b
+    text: 否 / 未发现
+    then: q3
+- id: q3
+  ask: 针对报警“Stirrer motor protection switch triggered”（搅拌器电机保护开关动作），检查是否为：电机保护开关设置不正确？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r37，p83–86） 列此原因，处置为“Motor protection switch set incorrectly”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——电机保护开关设置不正确
+    conclude:
+    - c3
+  - key: b
+    text: 否 / 未发现
+    then: q4
+- id: q4
+  ask: 针对报警“Stirrer motor protection switch triggered”（搅拌器电机保护开关动作），检查是否为：数字输入故障？
+  why: 手册 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r38，p83–86） 列此原因，处置为“Digital input defective”对应条款；按表列顺序逐项排除
+  options:
+  - key: a
+    text: 是——数字输入故障
+    conclude:
+    - c4
+  - key: b
+    text: 以上均未发现 / 不确定
+    other: 故障信息“Stirrer motor protection switch triggered”下列出的 4 条原因均已排除；按手册 15.1 联系 ProMinent 服务，不要反复强制复位或绕过联锁。
+causes:
+- id: c1
+  cause: 电机故障。
+  prior: high
+  confirm: 断电挂牌后由合格电工查搅拌器电机供电、缺相、接线、绝缘/绕组及是否过热烧损；不要反复强制复位合闸。
+  fix: 检查电机（Check motor），按检查结果检修或更换；确认搅拌器机械部分无卡阻后再试运。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r35，p83–86）
+    quote: Defective motor
+- id: c2
+  cause: 搅拌器转动阻滞。
+  prior: high
+  confirm: 停系统、断开主电源并防止重新上电，确认搅拌器停稳后，查搅拌轴/桨叶是否被结块、沉淀或异物卡阻，轴承/减速机是否阻滞。
+  fix: 对搅拌器做机械检查（Mechanically check stirrer），清除结块/卡阻并检修轴承/减速机后手动盘车确认灵活。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r36，p83–86）
+    quote: Stirrer sluggish
+- id: c3
+  cause: 电机保护开关设置不正确。
+  prior: medium
+  confirm: 核对电机保护开关整定值是否与电机铭牌/手册一致、是否被误调；按铭牌核对，不套用其他型号整定值。
+  fix: 检查电机保护开关设置（Check motor protection switch setting），由电工按铭牌/手册恢复正确整定。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r37，p83–86）
+    quote: Motor protection switch set incorrectly
+- id: c4
+  cause: 数字输入故障。
+  prior: medium
+  confirm: 由电工查搅拌器电机保护相关数字量输入模块/端子与接线；不得长期强制旁路。
+  fix: 检查数字输入（Check digital input）。
+  sources:
+  - type: manual
+    doc: powder-dosing-prominent-ulfa
+    section: 15.3 Faults - Cause - Remedy，故障信息 11“Stirrer motor protection switch triggered”（15-r38，p83–86）
+    quote: Digital input defective
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 对干粉投加机、螺旋给料、搅拌器等传动机构应定期检查；检修前按手册将主电源置 0 并防止重新上电，系统置 [Stop]，关闭减压阀上游截止阀并确认搅拌器停稳。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、异常声响/振动、电压/电流/流量显示异常或大量漏水/漏药时立即停机；主电源每次上电时搅拌器可能立即启动、制备模式可能自动开始，必须保持检查盖/观察口关闭；电气、变频器、熔断器和总线检查由合格电工或仪控断电挂牌后处理。

@@ -1376,6 +1376,40 @@ categories:
               - mixer-chemineer-gta-gtl-gtnt-noisy-operation
               - mixer-chemineer-gta-gtl-gtnt-abnormal-heating
               - mixer-chemineer-gta-gtl-gtnt-leaking
+      - id: dry-powder-dosing
+        name: 干粉投加/制备装置
+        status: active
+        aka: [干粉投加装置, 干粉制备装置, 干粉投加制备装置, 干粉絮凝剂制备装置, PAM 干粉制备装置, PAM 制备装置, 三槽式 PAM 制备装置, 絮凝剂配制装置]
+        typical_locations: [脱水机房加药间, 污泥调理加药间, 水厂/污水厂 PAM 制备间]
+        traits: [干粉投加机/螺旋给料与进料斗, 润湿锥, 三腔储液箱, 搅拌器, 供水减压阀与过滤杯, PLC/变频器控制柜]
+        excludes: [独立计量泵/加药泵, 独立螺旋输送机, 独立搅拌机, 单台料仓, 一体化液态/多药剂加药装置, 叠螺/带式/离心脱水机随机配套的絮凝混合槽]
+        note: 当前只收 ProMinent Ultromat ULFa 连续流干粉絮凝剂制备装置（powder-dosing-prominent-ulfa）1 条 active 系列；其他品牌干粉/三槽式 PAM 制备装置、ATF/AF/ULP 旧系列、P0 无粉料投加机的液相浓缩液机型及独立部件未收录，不套用。
+        lines:
+          - id: powder-dosing-prominent-ulfa
+            brand: ProMinent（普罗名特）
+            series: Ultromat ULFa 连续流干粉絮凝剂制备装置（Powder feeder P1–P4）
+            models: ["Ultromat ULFa 0400、1000、2000、4000、6000、8000（配置粉料投加机 P1–P4 的干粉机型；具体配置、电压、控制与加料斗/振动器按铭牌和订货资料）"]
+            status: active
+            manual: powder-dosing-prominent-ulfa
+            aliases: [ProMinent Ultromat ULFa, Ultromat ULFa, ProMinent ULFa, 普罗名特 Ultromat ULFa, 普罗名特 ULFa, ULFa 干粉制备装置, Ultromat 干粉投加装置, Ultromat 干粉制备装置, 干粉投加制备装置, 干粉投加装置, 干粉制备装置, PAM 干粉制备装置, PAM 制备装置, 絮凝剂制备装置, 絮凝剂配制装置, powder-dosing-prominent-ulfa]
+            note: "主审裁决：任务 136 原候选 ProMinent Ultromat ATF 的官方 2009 英文手册 BA-UL-016-04-09-GB（Part no. 986397，34 页）第 11 章只有故障排除总则和传感器说明、无故障—原因—处置表，不满足完整故障表门槛；改选同厂同 Ultromat 产品线、更新且完整的 2018 年官方 ULFa 手册作为干粉投加/制备装置首线，line id 由 task 单原建议改为 powder-dosing-prominent-ulfa。主源为 ProMinent 官网公开 PDF《Ultromat ULFa — Continuous Flow System — Assembly and operating instructions》Part no. 985956、BA UL 039 02/18 EN、图号 A0777、英文、100 页、版本 02/18（2018-02），来源层级 official_pdf。只收配置粉料投加机 P1–P4 的 ULFa 0400/1000/2000/4000/6000/8000 干粉模式；不覆盖 P0 none 液相浓缩液机型、ATF/AF/ULP、其他品牌干粉或三槽式制备装置、独立计量泵/螺旋输送机/搅拌机/料仓以及脱水机随机絮凝混合槽。第 15.3 节 Faults - Cause - Remedy（p83–86）原表 23 个故障信息/71 条原因；按干粉线边界剔除 7 个仅液相浓缩液泵/储罐/流量计专有故障信息（16 条原因），保留 16 个故障信息/55 条原因，逐行编号 15-r1–15-r55，建 16 条条目、55 条原因全覆盖；故障信息 5 Water supply too low（NO/NO）与故障信息 6 Water supply too low. Ultromat stop（YES/NO）、15-r12 Filter bowl blocked 与 15-r19 Filter blocked、以及在不同故障信息下重复出现的 Digital input defective 等均保留独立 cause_key，不合并；r33 Sensor defective 不改写成压力传感器故障；Stop preparation/Stop Extraction 停机状态列不当作原因。手册给出的 0.05–1.0% 浓度范围、≤1500 mPas 黏度、产能 400–8000 l/h、最大供水 600–12000 l/h、TGD 11–110 kg/h、功率 1.5–9.5 kW、外接熔断器 32 A、压力传感器 PL 2658（0–250 mbar，4–20 mA）、14.2 滤芯通流面积脏污达 2/3 前清洗等只按原文适用条件记录，不写成通用停机/报警阈值；手册未给干粉含水率、湿锥堵塞判定值、针阀开度、校准允差、搅拌电机电流/温度、熔断器回路额定值等，不推算、不套用 ATF 或论文数值。C 岗同品牌同型号四要素公开 L2 案例 0 篇；采纳 1 篇跨型号、低置信弱旁证 jining-wwtp-atf4000-polymer-prep-2011（济宁市污水处理厂某进口 ATF4000 系列絮凝剂配制设备，原文未点名 ProMinent 品牌，仅按 third_party_copy 登记），只挂 15-r1（换粉料品牌后重新校准干粉供给）、15-r12（过滤芯堵塞→进水不足→清洗）、15-r24（干粉受潮结块→湿锥体堵塞→防潮清理）；15-r23 与 15-r19 按 C 岗建议不挂；其余 52 条原因零案例、13 条条目整条零案例（仅 dry-feeder-not-calibrated、water-supply-too-low、wetting-cone-too-full 各 1 条有案例）；不计型号级覆盖、不新增原因、不套数值。安全门保留手册 15.1/14.1–14.3 原文（上电搅拌器可能自动启动、制备可能自动启动、保持检查盖关闭；检修断主电源并防重新上电、系统置 [Stop]、关闭减压阀上游截止阀、确认搅拌器停稳）并叠加项目 LOTO/有限空间/防滑防坠/化学品 PPE；引 CJJ 60-2011 3.1.6 与 3.2.5。"
+            entries:
+              - powder-prominent-ulfa-dry-feeder-not-calibrated
+              - powder-prominent-ulfa-check-dry-feeder-vfd
+              - powder-prominent-ulfa-powder-feeder-empty
+              - powder-prominent-ulfa-dry-feeder-max-capacity
+              - powder-prominent-ulfa-water-supply-too-low
+              - powder-prominent-ulfa-water-supply-too-low-ultromat-stop
+              - powder-prominent-ulfa-wetting-cone-too-full
+              - powder-prominent-ulfa-storage-tank-empty
+              - powder-prominent-ulfa-reservoir-too-full
+              - powder-prominent-ulfa-check-pressure-sensor
+              - powder-prominent-ulfa-stirrer-motor-protection
+              - powder-prominent-ulfa-redilution-water-low
+              - powder-prominent-ulfa-fuse-1f2
+              - powder-prominent-ulfa-fuse-1f6
+              - powder-prominent-ulfa-profibus-fault
+              - powder-prominent-ulfa-profinet-fault
 
   - id: conveying
     name: 输送设备

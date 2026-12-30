@@ -40,3 +40,5 @@
 {"id": "un40", "text": "螺旋格栅除污机不启动，电机不工作", "expect": "type:spiral-screen"}
 {"id": "un41", "text": "SSI AFD 盘式微孔曝气器局部气量过大，怀疑膜片破损", "expect": "type:microporous-diffuser"}
 {"id": "un42", "text": "微孔曝气器膜片结垢堵塞，鼓风机背压升高", "expect": "type:microporous-diffuser"}
+{"id": "un43", "text": "Ultromat ULFa 干粉制备装置配制浓度不准，干粉投加机未校准", "expect": "type:dry-powder-dosing"}
+{"id": "un44", "text": "PAM 干粉投加装置湿锥堵塞，润湿锥结块", "expect": "type:dry-powder-dosing"}
