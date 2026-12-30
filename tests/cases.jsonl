@@ -1026,3 +1026,11 @@
 {"id": "c1026", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵接头处漏液", "expect": "pump-graco-husky-1050-fluid-leak-joints"}
 {"id": "c1027", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵歧管或流体盖漏液", "expect": "pump-graco-husky-1050-fluid-leak-manifold"}
 {"id": "c1028", "kind": "vague", "text": "Graco Husky 1050 气动隔膜泵出口流量低", "expect": null, "note": "该手册未把流量低/出口压力低列为独立 Problem，不硬凑条目"}
+{"id": "c1029", "kind": "diagnose", "text": "Hach LDO sc Model 2 溶解氧传感器红光幅值过低，怀疑传感器帽没装好", "expect": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low"}
+{"id": "c1030", "kind": "diagnose", "text": "哈希 LDO sc Model 2 溶解氧传感器蓝光幅值过低", "expect": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low"}
+{"id": "c1031", "kind": "diagnose", "text": "Hach LDO sc Model 2 溶解氧传感器红光幅值过高", "expect": "dissolved-oxygen-analyzer-hach-ldo-amplitude-high"}
+{"id": "c1032", "kind": "diagnose", "text": "哈希 LDO sc Model 2 溶解氧传感器 EEPROM 错误", "expect": "dissolved-oxygen-analyzer-hach-ldo-eeprom-error"}
+{"id": "c1033", "kind": "diagnose", "text": "Hach LDO sc Model 2 溶解氧传感器过程温度低于 0 °C", "expect": "dissolved-oxygen-analyzer-hach-ldo-temp-below-zero"}
+{"id": "c1034", "kind": "diagnose", "text": "Hach LDO sc Model 2 溶解氧传感器过程温度高于 50 °C", "expect": "dissolved-oxygen-analyzer-hach-ldo-temp-above-50"}
+{"id": "c1035", "kind": "diagnose", "text": "哈希 LDO sc Model 2 溶解氧传感器 CAP CODE FAULT 报警", "expect": "dissolved-oxygen-analyzer-hach-ldo-cap-code-fault"}
+{"id": "c1036", "kind": "vague", "text": "Hach LDO sc Model 2 溶解氧传感器读数漂移", "expect": null, "note": "该手册第10章未把读数漂移单列为故障条目，不硬凑"}

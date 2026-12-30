@@ -1,0 +1,63 @@
+id: dissolved-oxygen-analyzer-hach-ldo-eeprom-error
+equipment: 在线溶解氧传感器（Hach LDO sc Model 2 荧光法溶解氧传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: LDO sc Model 2 荧光法溶解氧传感器（01/2025 Edition 7）
+  models:
+  - LDO sc Model 2（标准型）
+  - LDO sc Model 2（海水型）
+  - LDO sc Model 2 Class 1-Div 2（9020000-C1D2）
+title: Hach LDO sc Model 2 溶解氧传感器 EEPROM 错误（EE SETUP ERR / EE RSRVD ERR，存储损坏）
+phenomenon:
+- 溶解氧传感器 EEPROM 错误
+- 溶解氧传感器 EE SETUP ERR 报警
+- 溶解氧传感器 EE RSRVD ERR 报警
+- 溶解氧传感器存储损坏
+- 溶解氧参数被恢复为出厂默认
+- EEPROM setup error / EEPROM error
+triage:
+- id: q1
+  ask: 控制器 WARNING LIST 是否显示 EE SETUP ERR（EEPROM setup error）或 EE RSRVD ERR（EEPROM error）？
+  why: 手册表 4 将两条 EEPROM 警告合并在同一行定义/处置中，先确认报警原文是否属于这两条
+  options:
+  - key: a
+    text: 确认：显示 EE SETUP ERR 或 EE RSRVD ERR
+    conclude:
+    - c1
+  - key: b
+    text: 否，是其他警告
+    other: 本条只覆盖 EEPROM setup error（EE SETUP ERR）与 EEPROM error（EE RSRVD ERR）；其他报警请按对应条目或控制器手册排查，不套用本条。
+  - key: c
+    text: 未查看/说不清
+    other: 尚未核对 WARNING LIST；请先记录控制器报警原文，确认是否为 EE SETUP ERR 或 EE RSRVD ERR，再按对应条目处理。
+causes:
+- id: c1
+  cause: 传感器存储损坏，参数已设为出厂默认（手册要求联系技术支持）
+  prior: medium
+  confirm: 控制器 WARNING LIST 显示 EE SETUP ERR 或 EE RSRVD ERR；手册定义为存储损坏且数值已设为出厂默认，未给出用户现场自行修复的步骤。
+  fix: 联系技术支持；不要仅靠“恢复出厂默认/重新上电”当作修复，也不要自行拆解传感器。
+  note: 表 4 中 EEPROM setup error 与 EEPROM error 两行共用合并单元格“Storage is corrupt. The values have been set to the factory default. / Contact technical support.”，不拆成两个不同原因，也不把“报警不影响继电器和输出”误写成可继续长期运行。
+  sources:
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r4/r5（10.3 Warning list 表 4 EEPROM 合并行；PDF p18）
+    quote: EEPROM setup error (or EE SETUP ERR)
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r4/r5（10.3 Warning list 表 4 EEPROM 合并行；PDF p18）
+    quote: EEPROM error (or EE RSRVD ERR)
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r4/r5（10.3 Warning list 表 4 EEPROM 合并行；PDF p18）
+    quote: Storage is corrupt. The values have been set to the factory default.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r4/r5（10.3 Warning list 表 4 EEPROM 合并行；PDF p18）
+    quote: Contact technical support.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线溶解氧传感器，不套用泵的断轴/轴承项；但出现仪表显示值异常、漏电/冒烟/焦糊、异常声响振动或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：传感器仅配合控制器使用，用于工艺/加药监测时使用方须确保故障时仍符合相关法规；连接/断开传感器或接线前必须切断电源，不得带电作业；Class 1 Division 2 区域必须使用经危险场所认证的传感器和电缆锁（该版本不满足 ATEX），拆装前确认已断电或区域非危险，硬接线不适用于 C1D2；setup cap 不适用于危险场所；维护前仅由合格人员按手册执行，不得为维护/清洗拆解传感器；若拆下传感器帽清洁，不得让帽内部长时间暴露在直射阳光下；只使用厂家认可备件。未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 9.1 维护：每 90 天清洁传感器外部并检查损伤，每 2 年更换传感器帽（或检查发现明显侵蚀时提前更换），校准按监管要求；日常清洁只用柔软湿布，清洁提醒默认 0 天，清洗周期按现场工况设置；不得用有机溶剂或硬物刮擦传感器帽/透镜。具体周期、阈值、备件号与危险场所要求以随机手册和铭牌为准，未知型号不套用 Hach 数值。

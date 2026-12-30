@@ -494,3 +494,7 @@
 {"id": "i500", "text": "Graco Husky 1050 气动隔膜泵不上水", "expect": "line:air-operated-diaphragm-pump-graco-husky-1050"}
 {"id": "i501", "text": "固瑞克 Husky 1050 不循环", "expect": "line:air-operated-diaphragm-pump-graco-husky-1050"}
 {"id": "i502", "text": "气动隔膜泵不动作", "expect": "type:air-operated-diaphragm-pump"}
+{"id": "i503", "text": "Hach LDO sc Model 2 溶解氧传感器 RED AMPL LOW 报警", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
+{"id": "i504", "text": "哈希 LDO sc 溶解氧探头 CAP CODE FAULT", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
+{"id": "i505", "text": "在线溶解氧分析仪读数不准", "expect": "type:dissolved-oxygen-analyzer"}
+{"id": "i506", "text": "LDO sc Model 2 报 TEMP > 50 C", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}

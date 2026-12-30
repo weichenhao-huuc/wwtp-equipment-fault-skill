@@ -1,0 +1,137 @@
+id: dissolved-oxygen-analyzer-hach-ldo-amplitude-low
+equipment: 在线溶解氧传感器（Hach LDO sc Model 2 荧光法溶解氧传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: LDO sc Model 2 荧光法溶解氧传感器（01/2025 Edition 7）
+  models:
+  - LDO sc Model 2（标准型）
+  - LDO sc Model 2（海水型）
+  - LDO sc Model 2 Class 1-Div 2（9020000-C1D2）
+title: Hach LDO sc Model 2 溶解氧传感器红/蓝光幅值过低（传感器帽未装好、光路受阻或传感器未正常工作）
+phenomenon:
+- 溶解氧传感器红光幅值过低
+- 溶解氧传感器蓝光幅值过低
+- RED AMPL LOW 报警
+- BLUE AMPL LOW 报警
+- 溶解氧探头报 RED AMPL LOW / BLUE AMPL LOW
+- 溶解氧读数停止并红屏闪烁
+- 幅值低于 0.01 错误 / 低于 0.03 警告
+triage:
+- id: q1
+  ask: 控制器 ERROR LIST 或 WARNING LIST 是否显示 RED AMPL LOW 或 BLUE AMPL LOW（错误阈值 <0.01、测量停止；警告阈值 <0.03、输出不受影响）？
+  why: 先确认报警落在手册表 3/表 4 的幅值低条目；错误与警告共用同一组 3 条原因
+  options:
+  - key: a
+    text: 确认：显示 RED AMPL LOW 或 BLUE AMPL LOW（错误或警告）
+    then: q2
+  - key: b
+    text: 否，是其他报警
+    other: 本条只覆盖手册表 3/表 4 的 RED AMPL LOW / BLUE AMPL LOW；其他报警请按对应条目或控制器手册排查，不套用本条原因。
+  - key: c
+    text: 未查看/说不清
+    then: q2
+- id: q2
+  ask: 检查传感器帽：是否未安装、松动或安装不到位？
+  why: 区分传感器帽安装原因与光路/本体原因（表 3 原因 1）
+  options:
+  - key: a
+    text: 确认：传感器帽未安装、松动或安装不到位
+    conclude:
+    - c1
+  - key: b
+    text: 未见：传感器帽已安装到位
+    then: q3
+  - key: c
+    text: 未检查
+    then: q3
+- id: q3
+  ask: 拆下传感器帽检查帽内部和透镜：光路是否被污泥/沉积物/异物遮挡？
+  why: 排除传感器帽内光路受阻（表 3 原因 2）；只检查帽内和透镜，不拆解传感器本体
+  options:
+  - key: a
+    text: 确认：帽内或透镜有遮挡/污染
+    conclude:
+    - c2
+  - key: b
+    text: 未见：帽内和透镜无明显遮挡
+    then: q4
+  - key: c
+    text: 未检查
+    then: q4
+- id: q4
+  ask: 按手册确认传感器 LED 是否闪烁（若无法安全观察，不要拆解传感器）？
+  why: 区分传感器本体未正常工作（表 3 原因 3）
+  options:
+  - key: a
+    text: 确认：LED 不闪或异常
+    conclude:
+    - c3
+  - key: b
+    text: LED 闪烁正常
+    other: 表 3 的 3 条可能原因均已排除；请按手册联系制造商/技术支持，不自行拆解传感器或补造其他原因。
+  - key: c
+    text: 未检查/无法观察
+    other: 尚未完成 LED 检查；请按手册在安全条件下确认 LED 是否闪烁后再联系制造商/技术支持，不自行拆解。
+causes:
+- id: c1
+  cause: 传感器帽未安装或安装不正确
+  prior: high
+  confirm: 检查传感器帽是否缺装、松动或安装不到位；按手册卸下传感器帽并重新安装。幅值低于 0.01 为错误（测量停止、输出按控制器设置保持），低于 0.03 为警告（不影响继电器和输出）。
+  fix: 卸下传感器帽并重新安装。
+  note: 手册表 3 错误（RED/BLUE AMPL LOW，<0.01）与表 4 警告（RED/BLUE AMPL LOW，<0.03）共用此原因；错误时测量停止且输出按控制器设置保持，警告不影响继电器和输出。
+  sources:
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r1（10.2 Errors 表 3 第 1 条可能原因；PDF p17）
+    quote: The sensor cap is not installed, or is not installed correctly.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r1（10.2 Errors 表 3 第 1 条处置；PDF p17）
+    quote: Remove the sensor cap and install it again.
+- id: c2
+  cause: 传感器帽内光路受阻
+  prior: medium
+  confirm: 拆下传感器帽检查帽内部和透镜是否有污泥、沉积物或异物阻挡光路；清洁时只按手册 9.3 用柔软湿布擦传感器外部，不拆解传感器本体，不刮擦帽内光学面。
+  fix: 检查并清除确认的光路遮挡；按手册 9.3 用柔软湿布清洁传感器外部，确认帽内光路受阻且无法清洁时按 9.4 更换传感器帽组件（9021100），换帽后核对帽上批次号与 Modbus 读取批次号一致。
+  sources:
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r2（10.2 Errors 表 3 第 2 条可能原因；PDF p17）
+    quote: The light path is blocked in the sensor cap.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r2（10.2 Errors 表 3 第 2 条处置；PDF p17）
+    quote: Inspect the inside of the sensor cap and lens.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 9.3 Clean the sensor（PDF p16）
+    quote: Clean the exterior of the sensor with a soft, wet cloth.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 9.1 Maintenance schedule NOTICE（PDF p16）
+    quote: Do not disassemble the sensor for maintenance or cleaning.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 9.4 Replace the sensor cap（PDF p16）
+    quote: After the new sensor cap is installed, make sure that the lot number on the sensor cap is the same lot number that is read by Modbus.
+- id: c3
+  cause: 传感器未正常工作（LED 不闪烁或本体异常）
+  prior: low
+  confirm: 按手册确认传感器 LED 是否闪烁；LED 不闪或异常时不要自行拆解传感器。
+  fix: 确认 LED 是否闪烁；仍异常时联系制造商/技术支持。
+  sources:
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r3（10.2 Errors 表 3 第 3 条可能原因；PDF p17）
+    quote: The sensor is not operating correctly.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r3（10.2 Errors 表 3 第 3 条处置；PDF p17）
+    quote: Make sure that the LED is flashing. Contact the manufacturer.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线溶解氧传感器，不套用泵的断轴/轴承项；但出现仪表显示值异常、漏电/冒烟/焦糊、异常声响振动或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：传感器仅配合控制器使用，用于工艺/加药监测时使用方须确保故障时仍符合相关法规；连接/断开传感器或接线前必须切断电源，不得带电作业；Class 1 Division 2 区域必须使用经危险场所认证的传感器和电缆锁（该版本不满足 ATEX），拆装前确认已断电或区域非危险，硬接线不适用于 C1D2；setup cap 不适用于危险场所；维护前仅由合格人员按手册执行，不得为维护/清洗拆解传感器；若拆下传感器帽清洁，不得让帽内部长时间暴露在直射阳光下；只使用厂家认可备件。未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 9.1 维护：每 90 天清洁传感器外部并检查损伤，每 2 年更换传感器帽（或检查发现明显侵蚀时提前更换），校准按监管要求；日常清洁只用柔软湿布，清洁提醒默认 0 天，清洗周期按现场工况设置；不得用有机溶剂或硬物刮擦传感器帽/透镜。具体周期、阈值、备件号与危险场所要求以随机手册和铭牌为准，未知型号不套用 Hach 数值。

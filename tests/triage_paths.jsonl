@@ -4018,3 +4018,16 @@
 {"id": "t4018", "fault": "pump-graco-husky-1050-fluid-leak-manifold", "answers": {"q1": "b"}, "expect": "other"}
 {"id": "t4019", "fault": "pump-graco-husky-1050-fluid-leak-manifold", "answers": {}, "expect": "need_answer"}
 {"id": "t4020", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "a"}, "expect": "other"}
+{"id": "t4021", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t4022", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t4023", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t4024", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t4025", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t4026", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-low", "answers": {}, "expect": "need_answer"}
+{"id": "t4027", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-high", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4028", "fault": "dissolved-oxygen-analyzer-hach-ldo-amplitude-high", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t4029", "fault": "dissolved-oxygen-analyzer-hach-ldo-eeprom-error", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4030", "fault": "dissolved-oxygen-analyzer-hach-ldo-eeprom-error", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t4031", "fault": "dissolved-oxygen-analyzer-hach-ldo-temp-below-zero", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4032", "fault": "dissolved-oxygen-analyzer-hach-ldo-temp-above-50", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4033", "fault": "dissolved-oxygen-analyzer-hach-ldo-cap-code-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}

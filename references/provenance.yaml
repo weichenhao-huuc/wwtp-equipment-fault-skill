@@ -710,6 +710,15 @@ manuals:
     note: 'Chlorinators Incorporated（REGAL，1044 SE Dixie Cutoff Road, Stuart, Florida 34994 USA）《Instruction Bulletin 1211 - REGAL Gas Chlorinator, Sulphonator, and Ammoniator Systems》，封面文档号 Instruction Bulletin 1211，PDF 元数据标题 Bulletin 1211 rev 8/2003，英文 60 页，official_pdf（官网产品资料页公开下载，GET 200 application/pdf 1,868,387 B；本地副本 C:\Users\31315\AppData\Local\Temp\task157\regal1211_official.pdf）。封面 Chlorinator Models 210, 210-1, 220, 220-1, 250, 250-1 and 2101；同册另列 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1，不并入本线。只收 REGAL 气体加氯机本体及手册所列整机组成（真空调节器、内置安全切断/vent、计量管/调节阀、选配远程计量面板、带止回阀的水射器/扩散器及接口；氯瓶/汇流排/外部水/投加管路不属于本线），不并入次氯酸钠发生器、二氧化氯、臭氧、UV、计量泵、一体化加药、干粉投加、成品次氯酸钠投加、氯瓶、蒸发器、中和塔、泄漏检测仪、余氯仪、独立控制柜或独立水射器管路。第 4 章 4.0 Troubleshooting Hints（PDF p13–15）为分条叙述式（非三列表格），4.1–4.7 共 7 故障现象，按每个编号 4.x.y 一条可逐条核对的原因/处置抽取 17 条原因：4.1-r1–r4、4.2-r1–r5、4.3-r1–r2、4.4-r1、4.5-r1–r2、4.6-r1–r2、4.7-r1（4.5.1 出厂真空测试、4.5.2 真空保持试验为确认方法/B 区依据，不单列为原因；4.5.3 修后装配不当、4.5.4 常见漏点建 c1/c2）；建 7 条条目/17 条原因。仅按手册原文记录 50°F minimum（p6 氯/氨瓶存放使用环境经验值，不当作加氯机本体允许温度）、10 PPD 及以下小容量清洗提示、1000/2000 PPD 活接头 O 形圈等，不给出 210/220/250/2101 型号与 PPD 容量映射，不编造压力/真空/温度/报警阈值或部件号。C 岗同品牌同系列 REGAL 公开四要素案例 0 篇；4 篇跨品牌/无型号低置信弱旁证均不套数值、不计型号级：guicheng→4.7-r1、baoding→4.2-r2/4.4-r1、shanghai→4.4-r1、chongqing→4.1-r2；其余 13 条原因零案例。'
     excerpt_date: '2026-12-30'
 
+  dissolved-oxygen-analyzer-hach-ldo-sc-model-2:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://cdn.hach.com/7FYZVWYB/at/vn438hmnx8jkkn7s5b65kw7/DOC3439880170_7ed.pdf
+    extra_urls:
+    - https://cdn.hach.com/7FYZVWYB/at/9rkgc4skt82jq4vrb96s9s9/DOC3439780170_7ed.pdf
+    note: 'Hach（哈希）《LDO sc Model 2 Sensor User Manual》，封面印刷文档号 DOC343.98.80170（官方文件名 DOC3439880170_7ed.pdf；任务单写作 DOC343.9880170），01/2025 Edition 7，多语合订本共 454 页，英文部分 PDF p1–p19；official_pdf，cdn.hach.com 官方直链，2026-12-30 本机下载核对（GET 200，application/pdf，3,208,459 B；本地副本 C:\Users\31315\AppData\Local\Temp\task159\hach_ldo_DOC3439880170_7ed.pdf）。同版 144 页 DOC343.97.80170（DOC3439780170_7ed.pdf）英文正文一致，作为 extra_url 交叉核对，不另立主源。覆盖仅 Hach LDO sc Model 2 传感器本体：标准传感器、海水传感器、Class 1 Division 2 型 9020000-C1D2（传感器帽、温度传感器、1-inch NPT、快速接头电缆；可选延长电缆、数字接线盒、安装硬件、校准袋、更换传感器帽组件 9021100），不含 SC200/SC1000/SC4500 控制器、独立清洗系统、采样系统、便携式/实验室 DO 仪、BOD、pH/ORP、余氯、浊度、COD/氨氮分析仪及加药/曝气设备。第 10 章：10.1 诊断/测试菜单、10.2 Errors 表 3（RED/BLUE AMPL LOW <0.01 共用 3 条原因）、10.3 Warning list 表 4（9 条警告：EEPROM setup/EEPROM 两条合并定义、TEMP <0 °C、TEMP > 50 °C、RED/BLUE AMPL LOW <0.03 转表 3、RED/BLUE AMPL HIGH >0.35 联系技术支持、CAP CODE FAULT 完成 setup cap 程序）、10.4 Event list 表 5（仅事件不改故障条目）。表 4 原文 50 °C 括注 120 °F 与换算 122 °F 不一致，照录；表 3/4 阈值与 90 天清洁、2 年换帽、清洁提醒默认 0 天仅限本型号。案例：同品牌同型号公开四要素案例 0 篇，跨品牌同机理可挂弱旁证 0 篇，6 条目/8 原因全部零案例；C3 记录 8 类渠道与边界候选，不硬挂、不套数值、不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article

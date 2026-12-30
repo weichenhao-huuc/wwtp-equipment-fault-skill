@@ -586,8 +586,24 @@ TYPE_CARDS["double_suction_pump"] = {
 }
 
 
+TYPE_CARDS["dissolved_oxygen_analyzer"] = {
+    "name": "在线溶解氧分析仪（荧光法 LDO 传感器，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录控制器报警原文并分清错误与警告：RED/BLUE AMPL LOW（错误时测量停止、输出按控制器设置保持；警告时不影响继电器和输出）、RED/BLUE AMPL HIGH、EE SETUP ERR、EE RSRVD ERR、TEMP < 0 C、TEMP > 50 C、CAP CODE FAULT 等；控制器主机、供电、继电器、通信报警不按传感器本体原因处理，输出保持期间按现场规程改人工监测。",
+        "不拆传感器本体先查外部：传感器帽是否未安装/松动/安装不到位，帽内部与透镜光路是否有污泥、沉积物、异物遮挡；过程温度是否超出该型号铭牌/随机手册规定范围；诊断/测试菜单的幅值、相位、帽批次码，以及电缆/快速接头是否进水、松动或破损。只按手册用柔软湿布清洁外部，不用硬物/有机溶剂刮擦，不拆解传感器。",
+        "需要拆帽检查或更换时先断电并确认安全；危险场所先核对传感器/电缆锁的危险场所认证和现场分区，普通 setup cap 不得用于危险场所；轻取轻放，不让帽内部长时间暴露在直射阳光下；更换后核对帽上批次号/代码与控制器或数字通信读取值一致，需要 setup cap 时按帽随附说明，无 setup cap 联系厂家/技术支持。",
+        "核对工艺与控制器：传感器故障或输出保持时人工核对溶解氧、曝气与加药控制风险；未知品牌/型号不输出幅值阈值、温度限值、清洗/换帽周期、扭矩、备件号或替代品牌参数，不跨品牌套用具体数值；基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/危险场所标志）、传感器帽与透镜、电缆/快速接头、控制器报警页/ERROR LIST/WARNING LIST、诊断菜单幅值/相位/帽批次码、安装位置与过程温度读数照片或视频；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装传感器帽/电缆前必须切断电源并确认安全，不得带电作业；危险场所先核对传感器和电缆锁认证及现场分区，未确认防爆等级不得拆装，普通 setup cap 不得用于危险场所。出现漏电、冒烟、焦糊、进水、异常声响或大量漏水立即停机断电并通知合格人员；未知型号不输出阈值、周期、扭矩或备件号，不套用其他品牌/型号数值。不得为维护/清洗拆解传感器本体，不得用硬物或有机溶剂刮擦传感器帽/透镜；拆帽检查时不得让帽内部长时间暴露在直射阳光下；仅使用厂家认可备件。",
+}
+
+
 def classify_type(text: str):
     # ordered specific -> generic
+    if any(k in text for k in ("在线溶解氧分析仪", "在线溶解氧仪", "在线溶解氧", "溶解氧分析仪", "溶解氧传感器", "溶解氧探头", "溶解氧仪", "荧光法溶解氧", "荧光法溶氧", "光学溶解氧", "LDO 溶解氧", "LDO溶解氧", "LDO 传感器", "LDO传感器", "LDO 探头", "LDO探头", "LDO sc", "Hach LDO", "哈希 LDO", "哈希溶解氧", "DO 探头", "DO探头", "DO 传感器", "DO传感器", "optical dissolved oxygen", "luminescent dissolved oxygen", "dissolved oxygen analyzer", "dissolved-oxygen-analyzer")):
+        return "dissolved_oxygen_analyzer"
     if any(k in text for k in ("连续砂滤器", "连续砂滤池", "连续流砂过滤器", "连续上向流砂滤器", "连续上向流移动床", "连续反冲洗砂滤", "活性砂滤池", "活性砂滤器", "移动床砂滤器", "DynaSand", "DYNASAND", "dynasand", "DSF-50", "DSF50", "DSF-50 DBTF", "DSF-50FT2", "continuous sand filter", "continuous backwash sand filter")):
         return "continuous_sand_filter"
     if any(k in text for k in ("MBR膜组件", "MBR 膜组件", "MBR膜架", "MBR 膜架", "MBR膜箱", "MBR 膜箱", "MBR膜", "MBR 膜", "膜生物反应器膜组件", "膜生物反应器 膜组件", "膜生物反应器 膜", "浸没式平板膜", "浸没式膜组件", "平板膜组件", "平板膜MBR", "TMR140", "MEMBRAY", "东丽MBR", "东丽 MBR", "Toray MBR", "Toray MBR膜", "MBR膜池")):

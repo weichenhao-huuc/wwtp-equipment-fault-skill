@@ -2342,3 +2342,38 @@ categories:
               - daf-wws-rsp6l-water-level-rising
               - daf-wws-rsp6l-solids-carryover-effluent
 
+
+  - id: instrumentation
+    name: 在线监测仪表
+    aka: [在线监测仪表, 在线分析仪, 水质分析仪, 在线传感器, 分析仪表]
+    typical_locations: [生化池, 曝气池, 好氧区, 出水在线监测间, 仪表间, 流通池]
+    traits:
+      - 传感器浸没或管道/流通池安装，通过电缆/快速接头连接控制器
+      - 连续测量水质参数并输出模拟或数字信号
+      - 需定期清洗、校准或更换传感器帽等耗材
+    types:
+      - id: dissolved-oxygen-analyzer
+        name: 在线溶解氧分析仪（荧光法 LDO 传感器）
+        status: active
+        aka: [在线溶解氧仪, 在线溶解氧分析仪, 溶解氧传感器, 溶解氧探头, 荧光法溶解氧传感器, 荧光法溶解氧仪, 光学溶解氧传感器, LDO 溶解氧传感器, LDO 探头, dissolved oxygen analyzer, optical dissolved oxygen sensor, luminescent dissolved oxygen sensor]
+        typical_locations: [曝气池, 好氧区, 生化池, 缺氧区, 出水在线监测点, 仪表间, 流通池]
+        traits: [荧光法/发光法溶解氧测量, 传感器帽含荧光材料, 蓝光激发与红光测量/参比光路, 温度与气压补偿, 快速接头电缆连接控制器, 浸没或流通池安装]
+        excludes: [控制器/变送器主机, 便携式溶解氧仪, 实验室台式溶解氧仪, BOD 培养箱/测定仪, pH/ORP, 余氯, 浊度, COD/氨氮分析仪, 独立清洗系统, 采样系统, PLC/控制柜, 加药装置, 鼓风机, 曝气器/曝气盘]
+        note: 当前只收 Hach LDO sc Model 2 荧光法溶解氧传感器（01/2025 Edition 7）一条 active 系列；不含其他厂家/系列、便携式/实验室仪表（HQd/LDO101/LBOD 等）、控制器主机（SC200/SC1000/SC4500）、独立清洗系统、采样系统、PLC/控制柜、加药装置、鼓风机或曝气器。控制器只作为报警显示、诊断菜单与输出保持的人机界面背景，不把控制器主机、继电器或通信报警并入传感器条目。
+        lines:
+          - id: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+            brand: Hach（哈希）
+            series: LDO sc Model 2 荧光法溶解氧传感器（01/2025 Edition 7）
+            models: ["LDO sc Model 2（标准型）", "LDO sc Model 2（海水型）", "LDO sc Model 2 Class 1-Div 2（9020000-C1D2）"]
+            status: active
+            manual: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+            aliases: [Hach, 哈希, Hach LDO, Hach LDO sc, Hach LDO sc Model 2, LDO sc Model 2, LDO sc Model 2 Sensor, Hach LDO 传感器, 哈希 LDO, 哈希 LDO sc Model 2, 哈希溶解氧传感器, 哈希荧光法溶解氧传感器, Hach 9020000-C1D2, 9020000-C1D2, dissolved-oxygen-analyzer-hach-ldo-sc-model-2]
+            note: >-
+              主审裁定：以 Hach 官方 cdn.hach.com 公开 PDF《LDO sc Model 2 Sensor User Manual》（封面印刷文档号 DOC343.98.80170，官方文件名 DOC3439880170_7ed.pdf；任务单写作 DOC343.9880170；01/2025 Edition 7；多语合订本 454 页，英文部分 PDF p1–p19）作为首条 active 主源，provenance 登记 official_pdf。同版 144 页 DOC343.97.80170（DOC3439780170_7ed.pdf）英文内容一致，只做交叉核对，不另立主源。只收 Hach LDO sc Model 2 传感器本体（标准型、海水型、Class 1 Division 2 型 9020000-C1D2；传感器帽、温度传感器、1-inch NPT、快速接头电缆；含手册所列校准袋、更换传感器帽组件 9021100、延长电缆/数字接线盒/安装硬件接口）；不并入 SC200/SC1000/SC4500 控制器或变送器主机、独立清洗系统、采样泵/采样系统、PLC/控制柜、加药装置、鼓风机/曝气器/曝气盘、便携式/实验室溶解氧仪（HQd/LDO101/LBOD）、BOD 培养箱、pH/ORP、余氯、浊度、COD/氨氮分析仪；控制器仅作报警显示/诊断菜单/输出保持背景。手册第 10 章完整入线：10.2 Errors 表 3 为 RED AMPL LOW 或 BLUE AMPL LOW（<0.01，测量停止、输出按控制器设置保持）共用 3 条可能原因（r1 传感器帽未装/安装不正确、r2 帽内光路受阻、r3 传感器未正常工作）；10.3 Warning list 表 4 为 9 条警告行（r4 EE SETUP ERR、r5 EE RSRVD ERR 共用合并定义“存储损坏、数值设为出厂默认、联系技术支持”；r6 TEMP < 0 °C、r7 TEMP > 50 °C；r8 RED AMPL LOW <0.03 与 r10 BLUE AMPL LOW <0.03 转表 3 错误；r9 RED AMPL HIGH >0.35、r11 BLUE AMPL HIGH >0.35 联系技术支持；r12 CAP CODE FAULT 帽代码损坏并自动重置为默认帽/批次码，完成 setup cap 程序，无 setup cap 联系技术支持）；10.4 Event list 表 5 只是事件记录（改单位/改盐度/改默认值等），不立条目。按原表建 6 条条目 / 8 条原因：`dissolved-oxygen-analyzer-hach-ldo-amplitude-low`（c1 10-r1/r8/r10 帽未装好、c2 10-r2/r8/r10 帽内光路受阻、c3 10-r3/r8/r10 传感器未正常工作；合并错误与两色低幅值警告）、`dissolved-oxygen-analyzer-hach-ldo-amplitude-high`（c1 10-r9/r11 幅值过高 >0.35，手册未列根因只要求联系技术支持）、`dissolved-oxygen-analyzer-hach-ldo-eeprom-error`（c1 10-r4/r5 存储损坏，两条警告共用）、`dissolved-oxygen-analyzer-hach-ldo-temp-below-zero`（c1 10-r6 <0 °C）、`dissolved-oxygen-analyzer-hach-ldo-temp-above-50`（c1 10-r7 >50 °C；原文括注 120 °F 与 50 °C 换算 122 °F 不一致，照录不改阈值）、`dissolved-oxygen-analyzer-hach-ldo-cap-code-fault`（c1 10-r12 帽代码损坏/批次码缺失，完成 setup cap 程序）。阈值与维护仅限本型号手册：错误幅值 <0.01、警告幅值 <0.03、幅值过高 >0.35、温度 0–50 °C、每 90 天清洁外部、每 2 年或明显侵蚀时换帽、清洁提醒默认 0 天；不写成行业通用值。表 4 警告不影响继电器和输出，错误时测量停止且输出按控制器设置保持；不把控制器报警/输出保持当传感器本体原因。案例主审裁决：C 岗新增合格公开案例 0 篇（C1 空，C2 无合格挂载），同品牌同型号 Hach LDO sc Model 2 四要素公开案例 0 篇、无跨品牌同机理弱旁证可挂、覆盖 0/8 原因、0/6 条目；C3 已记录 8 类渠道及中英文/德法西语关键词，边界候选包括 Hach 官方支持 FAQ“LDO II 探头换帽”（同厂异型号、无具体厂/四要素）、深圳环水集团“哈希溶解氧传感器维修服务结果公告”与天津静海西城/北区污水厂自控维修询价（仅采购/维修公告，无型号与检查原因）、广西水协某厂在线溶解氧仪故障（无品牌/型号/根因/处置）、Oneida/Rock Creek/GRU/Longmont 等 LDO 投运效益报道（非故障维修案例）、E+H COS61D 未维护传感器研究（跨品牌、研究比较非排故处置）、MDPI 光学 DO 污堵漂移研究（机理一般性文献非具体厂案例），均不硬挂；不套用任何他牌数值，不计型号级覆盖。
+            entries:
+              - dissolved-oxygen-analyzer-hach-ldo-amplitude-low
+              - dissolved-oxygen-analyzer-hach-ldo-amplitude-high
+              - dissolved-oxygen-analyzer-hach-ldo-eeprom-error
+              - dissolved-oxygen-analyzer-hach-ldo-temp-below-zero
+              - dissolved-oxygen-analyzer-hach-ldo-temp-above-50
+              - dissolved-oxygen-analyzer-hach-ldo-cap-code-fault

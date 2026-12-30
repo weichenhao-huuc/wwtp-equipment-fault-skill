@@ -1,0 +1,57 @@
+id: dissolved-oxygen-analyzer-hach-ldo-temp-above-50
+equipment: 在线溶解氧传感器（Hach LDO sc Model 2 荧光法溶解氧传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: LDO sc Model 2 荧光法溶解氧传感器（01/2025 Edition 7）
+  models:
+  - LDO sc Model 2（标准型）
+  - LDO sc Model 2（海水型）
+  - LDO sc Model 2 Class 1-Div 2（9020000-C1D2）
+title: Hach LDO sc Model 2 溶解氧传感器过程温度高于 50 °C（TEMP > 50 C）
+phenomenon:
+- 溶解氧传感器 TEMP > 50 C 报警
+- 溶解氧传感器过程温度高于 50 °C
+- 溶解氧探头高温警告
+- 水温高于 50 摄氏度
+triage:
+- id: q1
+  ask: 控制器 WARNING LIST 是否显示 TEMP > 50 C，且现场过程温度高于 50 °C？
+  why: 手册表 4 将该警告定义为过程温度高于 50 °C，高于传感器规定温度范围上限
+  options:
+  - key: a
+    text: 确认：报警为 TEMP > 50 C，且过程温度高于 50 °C
+    conclude:
+    - c1
+  - key: b
+    text: 否：未见该报警或过程温度不高于 50 °C
+    other: 当前现象不符合 TEMP > 50 C 的定义；请按实际报警或过程温度另行排查，不套用本条。
+  - key: c
+    text: 未查看/说不清
+    other: 尚未核对 WARNING LIST 与现场过程温度；请先记录报警原文和温度读数，确认是否高于 50 °C 后再处理。
+causes:
+- id: c1
+  cause: 过程温度高于 50 °C（高于传感器规定温度范围）
+  prior: high
+  confirm: 控制器 WARNING LIST 显示 TEMP > 50 C，现场过程温度高于 50 °C；对照传感器规格温度范围 0 to 50 °C（32 to 122 °F）。
+  fix: 降低过程温度，或停止使用直到过程温度进入传感器规格范围（0 to 50 °C）。
+  note: 表 4 原文将 50 °C 括注为 (120 °F)，与 50 °C 换算 122 °F 不一致；照录原文，不据此修改 50 °C 阈值。
+  sources:
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r7（10.3 Warning list 表 4 TEMP > 50 C；PDF p18）
+    quote: The process temperature is above 50 °C (120 °F)
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 10-r7（10.3 Warning list 表 4 TEMP > 50 C；PDF p18）
+    quote: Decrease the process temperature or stop use until the process temperature is in the sensor specification range.
+  - type: manual
+    doc: dissolved-oxygen-analyzer-hach-ldo-sc-model-2
+    section: 3.1 Specifications（Temperature range；PDF p3）
+    quote: Temperature range 0 to 50 °C (32 to 122 °F)
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线溶解氧传感器，不套用泵的断轴/轴承项；但出现仪表显示值异常、漏电/冒烟/焦糊、异常声响振动或大量漏水时，按规程立即停机并通知合格人员处理。手册安全门：传感器仅配合控制器使用，用于工艺/加药监测时使用方须确保故障时仍符合相关法规；连接/断开传感器或接线前必须切断电源，不得带电作业；Class 1 Division 2 区域必须使用经危险场所认证的传感器和电缆锁（该版本不满足 ATEX），拆装前确认已断电或区域非危险，硬接线不适用于 C1D2；setup cap 不适用于危险场所；维护前仅由合格人员按手册执行，不得为维护/清洗拆解传感器；若拆下传感器帽清洁，不得让帽内部长时间暴露在直射阳光下；只使用厂家认可备件。未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册 9.1 维护：每 90 天清洁传感器外部并检查损伤，每 2 年更换传感器帽（或检查发现明显侵蚀时提前更换），校准按监管要求；日常清洁只用柔软湿布，清洁提醒默认 0 天，清洗周期按现场工况设置；不得用有机溶剂或硬物刮擦传感器帽/透镜。具体周期、阈值、备件号与危险场所要求以随机手册和铭牌为准，未知型号不套用 Hach 数值。

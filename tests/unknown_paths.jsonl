@@ -544,3 +544,14 @@
 {"id": "up544", "type": "air-operated-diaphragm-pump", "answers": ["fluid_leak", "manifold_cover"], "expect_outcome": "o_fluid_leak_manifold_cover", "expect_level": "suspected"}
 {"id": "up545", "type": "air-operated-diaphragm-pump", "answers": ["other"], "expect_outcome": "o_other", "expect_level": "suspected"}
 {"id": "up546", "type": "air-operated-diaphragm-pump", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up547", "type": "dissolved-oxygen-analyzer", "answers": ["amplitude_low", "cap_install"], "expect_outcome": "o_cap_install", "expect_level": "confirmed"}
+{"id": "up548", "type": "dissolved-oxygen-analyzer", "answers": ["amplitude_low", "light_blocked"], "expect_outcome": "o_light_path", "expect_level": "confirmed"}
+{"id": "up549", "type": "dissolved-oxygen-analyzer", "answers": ["amplitude_low", "continue", "abnormal"], "expect_outcome": "o_sensor_not_operating", "expect_level": "suspected"}
+{"id": "up550", "type": "dissolved-oxygen-analyzer", "answers": ["amplitude_low", "continue", "normal"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
+{"id": "up551", "type": "dissolved-oxygen-analyzer", "answers": ["amplitude_high", "confirmed"], "expect_outcome": "o_amplitude_high", "expect_level": "suspected"}
+{"id": "up552", "type": "dissolved-oxygen-analyzer", "answers": ["eeprom", "confirmed"], "expect_outcome": "o_eeprom_error", "expect_level": "confirmed"}
+{"id": "up553", "type": "dissolved-oxygen-analyzer", "answers": ["temperature", "below"], "expect_outcome": "o_temp_below", "expect_level": "confirmed"}
+{"id": "up554", "type": "dissolved-oxygen-analyzer", "answers": ["temperature", "above"], "expect_outcome": "o_temp_above", "expect_level": "confirmed"}
+{"id": "up555", "type": "dissolved-oxygen-analyzer", "answers": ["cap_code", "confirmed"], "expect_outcome": "o_cap_code_fault", "expect_level": "confirmed"}
+{"id": "up556", "type": "dissolved-oxygen-analyzer", "answers": ["quality", "checked_no_anomaly"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
+{"id": "up557", "type": "dissolved-oxygen-analyzer", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

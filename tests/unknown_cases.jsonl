@@ -101,3 +101,6 @@
 {"id": "un101", "text": "气动隔膜泵不动作", "expect": "type:air-operated-diaphragm-pump"}
 {"id": "un102", "text": "Graco Husky 1050 不上水", "expect": "type:air-operated-diaphragm-pump"}
 {"id": "un103", "text": "固瑞克气动隔膜泵出料带气泡", "expect": "type:air-operated-diaphragm-pump"}
+{"id": "un104", "text": "在线溶解氧分析仪读数不准", "expect": "type:dissolved-oxygen-analyzer"}
+{"id": "un105", "text": "Hach LDO sc Model 2 报 RED AMPL LOW", "expect": "type:dissolved-oxygen-analyzer"}
+{"id": "un106", "text": "哈希荧光法溶解氧传感器 CAP CODE FAULT", "expect": "type:dissolved-oxygen-analyzer"}
