@@ -1,0 +1,232 @@
+# 现象：KSB Etanorm 轴封泄漏量过大
+# 知识源：KSB Etanorm 英文安装/操作手册 1311.8/08-EN 第 8 章 Table 31（references/manuals/ksb-etanorm.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：ETN/ETNF，具体型号/材质/密封按铭牌；同原因跨多现象时分别入对应条目
+id: pump-ksb-etanorm-seal-leak
+equipment: 干式安装端吸离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Etanorm
+  models:
+  - KSB Etanorm ETN/ETNF 单级端吸蜗壳泵（手册 1311.8/08-EN；尺寸覆盖 040-025-160 至 200-150-400 等 EN 733 规格；具体尺寸、材质代码、轴封、轴承架、润滑、电机和防爆配置按铭牌与订单）
+title: KSB Etanorm 轴封泄漏量过大
+phenomenon:
+- KSB Etanorm 轴封泄漏量过大
+- Etanorm 轴封漏
+- KSB Etanorm 机械密封泄漏
+- KSB Etanorm 填料泄漏
+- KSB Etanorm 轴封漏水量大
+- ETN 轴封泄漏
+- 端吸离心泵 轴封泄漏
+- 干式端吸泵 轴封漏水
+- KSB Etanorm excessive shaft seal leakage
+triage:
+- id: q1
+  ask: 检查填料压盖：是否压偏、过紧或发热，填料处漏量异常或几乎无滴液？
+  why: Table 31-r13 列“填料压盖过紧或压偏”，同时勾选 B。
+  options:
+  - key: a
+    text: 是，填料压盖过紧或压偏
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 检查轴封冲洗/循环液管路：流量是否不足、通道截面过小、接错或堵塞？
+  why: Table 31-r29 列“循环/冲洗液体流入不正确”。
+  options:
+  - key: a
+    text: 是，循环/冲洗液流入不正确
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 核对轴封材质与现场介质/温度/浓度：是否使用了不相容的轴封材料，导致短期腐蚀老化或异常泄漏？
+  why: Table 31-r12 列“使用了不合适的轴封材料”。
+  options:
+  - key: a
+    text: 是，轴封材料不相容
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 检查轴封泄漏量和密封件：机械密封/填料是否明显磨损、损坏？
+  why: Table 31-r16 列“轴封磨损”。
+  options:
+  - key: a
+    text: 是，轴封磨损
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 停机拆检轴保护套/轴套：表面是否有划痕、沟槽或粗糙并划伤轴封？
+  why: Table 31-r17 列“轴保护套/轴套有划痕或粗糙”，同时勾选 A。
+  options:
+  - key: a
+    text: 是，轴套/轴保护套有划痕或粗糙
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 泵运行中是否明显振动（并已排除吸入条件/汽蚀）？
+  why: Table 31-r19 列“泵运行中振动”。
+  options:
+  - key: a
+    text: 是，泵运行振动明显
+    conclude:
+    - c6
+  - key: b
+    text: 否，未发现该情况
+    then: q7
+- id: q7
+  ask: 检查泵与电机联轴器对中：是否对中不良或底座松动？
+  why: Table 31-r20 列“泵机组对中不良”，同时勾选 D/G。
+  options:
+  - key: a
+    text: 是，泵机组对中不良
+    conclude:
+    - c7
+  - key: b
+    text: 否，未发现该情况
+    then: q8
+- id: q8
+  ask: 检查泵体/底座和管路支架：泵是否变形或管路共振/牵连振动？
+  why: Table 31-r21 列“泵变形或管路共振/牵连振动”，同时勾选 D/G。
+  options:
+  - key: a
+    text: 是，泵变形或管路共振
+    conclude:
+    - c8
+  - key: b
+    text: 否，未发现该情况
+    then: q9
+- id: q9
+  ask: 前述外部原因均已排除，停机隔离泄压后拆检轴封：是否发现密封损坏/装配问题而需拆检确定？
+  why: Table 31-r18 列“需拆检确定”。
+  options:
+  - key: a
+    text: 是，已拆检并发现轴封损坏/装配问题
+    conclude:
+    - c9
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 Table 31 所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮或提高转速。
+causes:
+- id: c1
+  cause: 填料压盖过紧或压偏。
+  prior: medium
+  confirm: 检查填料压盖是否压偏、压紧力过大或发热；填料处是否几乎不滴液或局部冒烟/磨损。
+  fix: 停泵泄压后按手册调整填料压盖，使压盖不偏斜并保持规定微滴泄漏。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r13
+    quote: Gland follower over-tightened or cocked
+  cause_key: 8-r13
+- id: c2
+  cause: 循环/冲洗液体流入不正确。
+  prior: medium
+  confirm: 检查轴封冲洗/循环液管路：流量不足、通道截面过小、接错或堵塞。
+  fix: 增大流通截面或恢复正确的冲洗/循环液流入。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r29
+    quote: Incorrect inflow of circulation liquid
+  cause_key: 8-r29
+- id: c3
+  cause: 使用了不合适的轴封材料。
+  prior: low
+  confirm: 核对轴封材质与现场介质、温度、浓度是否相容；检查轴封是否短期内反复腐蚀、老化或异常泄漏。
+  fix: 联系 KSB 更换相容的轴封材料组合；不得仅按尺寸随意替换材质。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r12
+    quote: Use of unsuitable shaft seal materials
+  cause_key: 8-r12
+- id: c4
+  cause: 轴封磨损。
+  prior: high
+  confirm: 检查轴封泄漏量是否明显增大、密封端面/填料是否磨损或损坏；同时核对冲洗液/屏障液是否正常。
+  fix: 更换轴封；检查并恢复冲洗液/屏障液供给。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r16
+    quote: Worn shaft seal
+  cause_key: 8-r16
+- id: c5
+  cause: 轴保护套/轴套有划痕或粗糙。
+  prior: low
+  confirm: 停机拆检轴保护套/轴套表面：有无划痕、沟槽、粗糙或磨损，是否划伤轴封。
+  fix: 更换轴保护套/轴套，并同时更换轴封。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r17
+    quote: Score marks or roughness on shaft protecting sleeve / shaft sleeve
+  cause_key: 8-r17
+- id: c6
+  cause: 泵运行中振动。
+  prior: medium
+  confirm: 检查泵运行振动是否明显、是否与流量/汽蚀或管路共振同时出现；先排除吸入条件和汽蚀。
+  fix: 纠正吸入条件；重新对中泵机组；叶轮失衡时重新平衡；必要时提高泵吸入口压力。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r19
+    quote: Vibrations during pump operation
+  cause_key: 8-r19
+- id: c7
+  cause: 泵机组对中不良。
+  prior: high
+  confirm: 检查泵与电机联轴器对中、底座/地脚螺栓和垫片：有无偏移、松动或温升后中心变化。
+  fix: 停泵断电后重新对中泵机组，紧固底座并复查。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r20
+    quote: Pump set is misaligned.
+  cause_key: 8-r20
+- id: c8
+  cause: 泵变形或管路产生共振/牵连振动。
+  prior: medium
+  confirm: 检查泵体/底座是否变形、管路连接是否强行对口、管道支架是否松动或与泵产生共振。
+  fix: 检查管路连接和泵固定；必要时缩小管卡间距、在管道上加防振材料。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r21
+    quote: Pump is warped or sympathetic vibrations in the piping.
+  cause_key: 8-r21
+- id: c9
+  cause: 需拆检确定。
+  prior: low
+  confirm: 外部检查未发现明确漏点，停机隔离泄压后拆检轴封，才发现密封损坏或装配问题。
+  fix: 按拆检结果纠正并更换轴封（如需要）。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r18
+    quote: Dismantle to find out.
+  cause_key: 8-r18
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常振动噪声；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

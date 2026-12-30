@@ -59,6 +59,7 @@ CARD_TO_TYPE = {
     "pump_cutting": "submersible-cutting-pump",
     "pump_screw": "screw-pump",
     "pump_dosing": "dosing-pump",
+    "pump_end_suction": "end-suction-pump",
     "screen_bar": "bar-screen",
     "screen_drum": "drum-screen",
     "blower_roots": "roots-blower",

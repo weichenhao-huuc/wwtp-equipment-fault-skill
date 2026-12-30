@@ -272,6 +272,14 @@ manuals:
     source_url: https://www.sevnz.com/storage/6414/files/20181120/20181120153318_24509.pdf
     note: 厂家官网域名 sevnz.com 直接托管的正式 PDF 说明书；说明书未标版本号/发布日期，本摘录逐字核对 PDF 全文（本机已下载原 PDF 核对）。
     excerpt_date: '2026-12-24'
+  ksb-etanorm:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.bluetec.com.tr/wp-content/uploads/2024/03/KSB-Etanorm-Isletme-Talimati.pdf
+    note: KSB 原厂英文 Installation/Operating Manual Etanorm（1311.8/08-EN，2023-02-14，88 页，封面/版权/页眉均为 KSB SE & Co. KGaA），由土耳其经销商 Bluetec 托管，不是 KSB 官网直链，故记第三方副本；已下载并逐页核对第 71–72 页 Table 31。旧版 1311.8/05_EN（84 页，2018-06-04，ks-co.net）仅作交叉核对，不拼版。本地副本：`C:\Users\31315\AppData\Local\Temp\etanorm_task122\bluetec_etanorm.pdf`。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.ks-co.net/catalog/standard-catalog-etanorm.pdf
   ksb-amarex-krt:
     source_tier: third_party_copy
     verified_at: '2026-12-29'

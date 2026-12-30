@@ -382,3 +382,5 @@
 {"id": "i382", "text": "Chemineer GTNT 搅拌机泄漏", "expect": "line:mixer-chemineer-gta-gtl-gtnt"}
 {"id": "i383", "text": "Aqua-Jet 表面曝气机电机热保护跳闸", "expect": "line:surface-aerator-aqua-jet"}
 {"id": "i384", "text": "Aqua-Aerobic 表曝机喷雾减小", "expect": "line:surface-aerator-aqua-jet"}
+{"id": "i385", "text": "KSB Etanorm 端吸离心泵流量不足", "expect": "line:ksb-etanorm"}
+{"id": "i386", "text": "KSB Etanorm ETN 端吸离心泵 电机过载", "expect": "line:ksb-etanorm"}

@@ -789,3 +789,11 @@
 {"id": "c789", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机电机热保护跳闸", "expect": "surface-aerator-aqua-jet-heater-trips"}
 {"id": "c790", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机浮筒不水平", "expect": "surface-aerator-aqua-jet-not-floating-level"}
 {"id": "c791", "kind": "diagnose", "text": "Aqua-Jet 表面曝气机位置漂移", "expect": "surface-aerator-aqua-jet-moving-location"}
+{"id": "c792", "kind": "diagnose", "text": "KSB Etanorm 端吸离心泵 流量不足", "expect": "pump-ksb-etanorm-low-flow"}
+{"id": "c793", "kind": "diagnose", "text": "KSB Etanorm 电机过载", "expect": "pump-ksb-etanorm-overload"}
+{"id": "c794", "kind": "diagnose", "text": "KSB Etanorm 排出压力过高", "expect": "pump-ksb-etanorm-high-pressure"}
+{"id": "c795", "kind": "diagnose", "text": "KSB Etanorm 轴承温度升高", "expect": "pump-ksb-etanorm-bearing-temp"}
+{"id": "c796", "kind": "diagnose", "text": "KSB Etanorm 泵体泄漏", "expect": "pump-ksb-etanorm-leak"}
+{"id": "c797", "kind": "diagnose", "text": "KSB Etanorm 轴封泄漏量过大", "expect": "pump-ksb-etanorm-seal-leak"}
+{"id": "c798", "kind": "diagnose", "text": "KSB Etanorm 运行振动", "expect": "pump-ksb-etanorm-vibration"}
+{"id": "c799", "kind": "diagnose", "text": "KSB Etanorm 泵温升不可允许", "expect": "pump-ksb-etanorm-pump-temp"}

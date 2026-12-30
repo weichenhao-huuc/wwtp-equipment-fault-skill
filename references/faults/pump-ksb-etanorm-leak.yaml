@@ -1,0 +1,55 @@
+# 现象：KSB Etanorm 泵体泄漏
+# 知识源：KSB Etanorm 英文安装/操作手册 1311.8/08-EN 第 8 章 Table 31（references/manuals/ksb-etanorm.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：ETN/ETNF，具体型号/材质/密封按铭牌；同原因跨多现象时分别入对应条目
+id: pump-ksb-etanorm-leak
+equipment: 干式安装端吸离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Etanorm
+  models:
+  - KSB Etanorm ETN/ETNF 单级端吸蜗壳泵（手册 1311.8/08-EN；尺寸覆盖 040-025-160 至 200-150-400 等 EN 733 规格；具体尺寸、材质代码、轴封、轴承架、润滑、电机和防爆配置按铭牌与订单）
+title: KSB Etanorm 泵体泄漏
+phenomenon:
+- KSB Etanorm 泵体泄漏
+- Etanorm 泵体泄漏
+- KSB Etanorm 泵壳漏
+- KSB Etanorm 结合面泄漏
+- ETN 泵体漏
+- 端吸离心泵 泵体泄漏
+- 干式端吸泵 泵壳漏水
+- KSB Etanorm leakage at pump
+triage:
+- id: q1
+  ask: 检查蜗壳与泵盖结合面、连接螺栓和密封垫：是否螺栓松动/缺失、垫片挤出或破损、结合面渗漏？
+  why: Table 31-r15 是 E 列“泵体泄漏”的唯一原因行。
+  options:
+  - key: a
+    text: 是，连接螺栓或结合面密封元件损坏
+    conclude:
+    - c1
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 Table 31 所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮或提高转速。
+causes:
+- id: c1
+  cause: 连接螺栓/密封元件损坏。
+  prior: high
+  confirm: 检查蜗壳与泵盖结合面、连接螺栓和密封垫：有无松动、缺失、垫片挤出/破损或结合面渗漏。
+  fix: 停泵隔离泄压后更换蜗壳与泵盖之间的密封元件，并按规定重新紧固连接螺栓。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r15
+    quote: Tie bolts/sealing element defective
+  cause_key: 8-r15
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常振动噪声；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

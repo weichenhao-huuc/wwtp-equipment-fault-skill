@@ -2877,3 +2877,56 @@
 {"id": "t2877", "fault": "surface-aerator-aqua-jet-not-floating-level", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
 {"id": "t2878", "fault": "surface-aerator-aqua-jet-moving-location", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t2879", "fault": "surface-aerator-aqua-jet-moving-location", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2880", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2881", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2882", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2883", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2884", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2885", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2886", "fault": "pump-ksb-etanorm-bearing-temp", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t2887", "fault": "pump-ksb-etanorm-high-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2888", "fault": "pump-ksb-etanorm-high-pressure", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2889", "fault": "pump-ksb-etanorm-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2890", "fault": "pump-ksb-etanorm-leak", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2891", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2892", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2893", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2894", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2895", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2896", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2897", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2898", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2899", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2900", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10"}
+{"id": "t2901", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11"}
+{"id": "t2902", "fault": "pump-ksb-etanorm-low-flow", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b"}, "expect": "other"}
+{"id": "t2903", "fault": "pump-ksb-etanorm-overload", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2904", "fault": "pump-ksb-etanorm-overload", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2905", "fault": "pump-ksb-etanorm-overload", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2906", "fault": "pump-ksb-etanorm-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2907", "fault": "pump-ksb-etanorm-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2908", "fault": "pump-ksb-etanorm-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t2909", "fault": "pump-ksb-etanorm-pump-temp", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2910", "fault": "pump-ksb-etanorm-pump-temp", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2911", "fault": "pump-ksb-etanorm-pump-temp", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2912", "fault": "pump-ksb-etanorm-pump-temp", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2913", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2914", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2915", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2916", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2917", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2918", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2919", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2920", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2921", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2922", "fault": "pump-ksb-etanorm-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t2923", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2924", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2925", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2926", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2927", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t2928", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6"}
+{"id": "t2929", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7"}
+{"id": "t2930", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8"}
+{"id": "t2931", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9"}
+{"id": "t2932", "fault": "pump-ksb-etanorm-vibration", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}

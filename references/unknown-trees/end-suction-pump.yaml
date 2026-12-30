@@ -1,0 +1,366 @@
+schema_version: 1
+id: end-suction-pump
+name: 干式安装端吸离心泵
+category: pump
+catalog_status: active
+safety:
+  - 停泵、断电、挂牌上锁，关闭进出口阀并泄压；拆泵壳、轴封或联轴器前确认泵已隔离且无残余压力。
+  - 运行中如出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道大量漏水，立即停机。
+  - 不得在未灌液/未排尽空气时启动；不得拆下联轴器来确认旋向；不得带电测量或擅自拆除防护罩。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      low_flow:
+        text: 流量不足、抽不上量或出口压力低
+        next: q_primed
+      overload:
+        text: 电机过载、电流高、热保护跳闸或频繁跳闸
+        next: q_electric
+      overheat:
+        text: 轴承温度高或泵体异常发热
+        next: q_lube
+      leak:
+        text: 泵体结合面或轴封处泄漏
+        next: q_leak_where
+      vibration:
+        text: 泵运行振动大、异响或管路抖动
+        next: q_vib_supply
+      unclear:
+        text: 说不清具体现象
+        result: o_need_observation
+  q_primed:
+    ask: 泵和吸入管路启动前是否灌满液体并排尽空气？
+    options:
+      not_primed:
+        text: 没灌泵、没排气，或排气后流量恢复
+        result: o_not_primed
+      primed:
+        text: 已灌泵并排尽空气
+        next: q_inlet
+      unknown:
+        text: 不确定
+        next: q_inlet
+  q_inlet:
+    ask: 检查吸入阀、过滤器、吸入管和泵壳：阀门是否全开、滤网/叶轮是否堵塞，管路是否有高点积气？
+    options:
+      blocked:
+        text: 阀门没开、滤网/叶轮堵塞或吸入管积气
+        result: o_inlet_blocked
+      clear:
+        text: 阀门全开、流道通畅且无气囊
+        next: q_npsh
+      unknown:
+        text: 没检查或看不到
+        next: q_npsh
+  q_npsh:
+    ask: 核对吸入液位、吸上高度和吸入阻力：液位是否过低、泵是否吸上过高、吸入管是否过细或过滤器压差大（可伴汽蚀噪声）？
+    options:
+      npsh_low:
+        text: 液位低、吸上高或吸入阻力大，怀疑 NPSH 不足
+        result: o_npsh
+      npsh_ok:
+        text: 液位、吸上高度和吸入阻力正常
+        next: q_drive
+      unknown:
+        text: 不会判断
+        next: q_drive
+  q_drive:
+    ask: 看电机接线、旋向和电源频率/变频器设定：从驱动端看是否顺时针旋转、转速是否达到铭牌值？
+    options:
+      wrong:
+        text: 旋向不对、接线/相序错误，或转速明显偏低/变频设定过低
+        result: o_drive
+      normal:
+        text: 旋向正确、转速正常
+        next: q_internal
+      unknown:
+        text: 不懂电或不敢判断
+        next: q_internal
+  q_internal:
+    ask: 若以上外部原因都排除，停机隔离泄压后拆检：叶轮/口环/泵壳是否磨损、轴套是否有划痕或轴封是否异常？
+    options:
+      wear:
+        text: 叶轮、口环、泵壳磨损，或轴套有划痕/轴封损坏
+        result: o_internal_wear
+      normal:
+        text: 拆检未见明显磨损或轴封损伤
+        result: o_low_flow_teardown
+      not_open:
+        text: 尚未拆检
+        result: o_low_flow_teardown
+  q_electric:
+    ask: 由合格电工检查三相电压/电流、熔断器和电缆接线：是否缺相、熔断器熔断或电压明显异常？
+    options:
+      electrical:
+        text: 缺相、熔断器熔断、电压异常或接线松动
+        result: o_electrical
+      electrical_ok:
+        text: 三相电源和接线正常
+        next: q_overload
+      unknown:
+        text: 不懂电或不敢开柜
+        next: q_overload
+  q_overload:
+    ask: 核对运行工况：出口背压是否明显低于设计/订单值、流量是否偏大、介质密度/黏度是否升高、转速是否过高、填料压盖是否过紧？
+    options:
+      process:
+        text: 背压过低、流量偏大、介质变稠/变重、转速高或压盖过紧
+        result: o_overload_process
+      process_ok:
+        text: 工况、转速和填料压盖均正常
+        next: q_overload_mech
+      unknown:
+        text: 不确定
+        next: q_overload_mech
+  q_overload_mech:
+    ask: 停泵断电后盘车并检查传动：泵/电机是否卡滞、轴承是否损坏、联轴器是否对中不良？
+    options:
+      mech:
+        text: 盘车卡滞、轴承异响/损坏或联轴器明显不对中
+        result: o_overload_mech
+      free:
+        text: 盘车灵活、轴承和联轴器外观正常
+        result: o_overload_teardown
+      unknown:
+        text: 不敢盘车或无法判断
+        result: o_overload_teardown
+  q_lube:
+    ask: 先看润滑和流量：轴承油位/脂量是否异常或油质变质、润滑剂牌号是否适用，泵流量是否低于允许最小流量？
+    options:
+      lube:
+        text: 润滑量不足/过多、油质变质或牌号不适用
+        result: o_lube
+      low_flow:
+        text: 流量过低或出口阀关得过小
+        result: o_low_flow_heat
+      normal:
+        text: 润滑和流量正常
+        next: q_heat_align
+      unknown:
+        text: 不确定
+        next: q_heat_align
+  q_heat_align:
+    ask: 检查联轴器对中、联轴器间距、底座和管路：是否对中不良、间距不对、泵变形或管路共振？
+    options:
+      align:
+        text: 对中不良、联轴器间距不对、泵变形或管路共振
+        result: o_alignment
+      align_ok:
+        text: 对中、间距和管路固定均正常
+        next: q_heat_bearing
+      unknown:
+        text: 看不清或未检查
+        next: q_heat_bearing
+  q_heat_bearing:
+    ask: 停机拆检轴承和转子：轴承是否损坏、转子/叶轮是否不平衡、平衡孔或口环是否异常？
+    options:
+      bearing:
+        text: 轴承损坏、转子不平衡或轴向推力异常
+        result: o_bearing_teardown
+      normal:
+        text: 拆检未见明显异常，温升原因仍未确认
+        result: o_bearing_teardown
+      not_open:
+        text: 尚未拆检
+        result: o_bearing_teardown
+  q_leak_where:
+    ask: 泄漏最明显的部位在哪里？
+    options:
+      casing:
+        text: 蜗壳与泵盖结合面、连接螺栓或垫片处泄漏
+        result: o_casing_leak
+      seal:
+        text: 轴封/填料处泄漏
+        next: q_seal
+      unknown:
+        text: 看不清漏点
+        result: o_leak_teardown
+  q_seal:
+    ask: 检查轴封及冲洗/循环液：填料压盖是否压偏/过紧、冲洗/循环液是否不足或接错、轴套是否有划痕、轴封是否磨损？
+    options:
+      obvious:
+        text: 压盖偏/紧、冲洗液异常、轴套有划痕或轴封明显磨损
+        result: o_seal_leak
+      normal:
+        text: 外观和冲洗液均正常，漏点仍未确认
+        result: o_seal_teardown
+      unknown:
+        text: 没拆开或看不到
+        result: o_seal_teardown
+  q_vib_supply:
+    ask: 先排除吸入和流量因素：泵是否未灌泵/排气、吸上过高或 NPSH 不足、流量过低、出口背压过低？
+    options:
+      supply:
+        text: 未排气、汽蚀/NPSH 不足、流量过低或背压过低
+        result: o_vib_supply
+      supply_ok:
+        text: 灌注、吸入条件和流量均正常
+        next: q_vib_align
+      unknown:
+        text: 不确定
+        next: q_vib_align
+  q_vib_align:
+    ask: 检查联轴器对中、底座和管路：是否对中不良、底座松动、泵变形或管路共振？
+    options:
+      align:
+        text: 对中不良、底座松动、泵变形或管路共振
+        result: o_vib_alignment
+      align_ok:
+        text: 对中、底座和管路固定正常
+        next: q_vib_rotor
+      unknown:
+        text: 看不清或未检查
+        next: q_vib_rotor
+  q_vib_rotor:
+    ask: 检查叶轮和轴承：叶轮是否结垢/附着杂物/磨损、轴承是否损坏或内部间隙是否过大？
+    options:
+      rotor:
+        text: 叶轮不平衡/磨损、轴承损坏或内部间隙大
+        result: o_vib_rotor
+      normal:
+        text: 外观未见异常，振动原因仍未确认
+        result: o_vib_teardown
+      not_open:
+        text: 尚未拆检
+        result: o_vib_teardown
+outcomes:
+  o_need_observation:
+    level: suspected
+    title: 现象不清楚，先补充现场观察
+    finding: 未能说清流量、电流、温度、泄漏或振动中的主要异常。
+    action: 先记录出口压力/流量、电机电流、轴承温度、泄漏点和振动情况，确认设备是否干式地面安装、能否看到联轴器；有异常声响/振动/大量漏水按安全红线先停机。
+    needs: 现场照片、仪表读数和铭牌。
+  o_not_primed:
+    level: confirmed
+    title: 泵或吸入管路未灌液/未排尽空气
+    finding: 启动前未灌泵或未排气，排气后流量恢复。
+    action: 停泵后给泵和吸入管路充分灌液、排尽空气，再按规程启动；检查吸入管是否存在高点气囊。
+    needs: 重新灌泵排气后确认流量和压力正常。
+  o_inlet_blocked:
+    level: confirmed
+    title: 吸入侧堵塞或管路气囊
+    finding: 吸入阀未全开、过滤器/叶轮堵塞，或吸入管路高点积气。
+    action: 停泵断电、关阀泄压后清理滤网、吸入管和叶轮；调整管路并加装/使用排气阀。
+    needs: 清理后复测流量和吸入真空/压力。
+  o_npsh:
+    level: confirmed
+    title: 吸上过高或有效汽蚀余量不足
+    finding: 液位过低、泵吸上过高、吸入阀未全开或吸入管阻力大，可伴汽蚀噪声和振动。
+    action: 提高吸入液位或降低泵安装高度，全开吸入阀，清理滤网，必要时加粗/缩短吸入管，降低吸入阻力。
+    needs: 调整后确认汽蚀声消失、流量恢复。
+  o_drive:
+    level: suspected
+    title: 旋向错误或转速偏低
+    finding: 从驱动端看未顺时针旋转、接线相序不对，或电源/变频器导致转速偏低。
+    action: 由合格电工检查电源电压、相序和变频器设定，在允许范围内纠正；严禁拆联轴器试转向。
+    needs: 电工确认旋向、电压和频率正常。
+  o_internal_wear:
+    level: confirmed
+    title: 内部过流件磨损或轴封/轴套损伤
+    finding: 拆检发现叶轮、口环、泵壳磨损，或轴套有划痕、轴封损坏。
+    action: 停机隔离泄压后更换磨损部件、轴套和轴封，按随机文件核对间隙并重新对中。
+    needs: 拆检记录和更换后试运数据。
+  o_low_flow_teardown:
+    level: teardown
+    title: 流量不足原因未确认，需拆检并核对工况
+    finding: 外部吸入、排气、旋向和转速检查均正常，流量仍不足。
+    action: 停机隔离泄压后拆检叶轮/口环/泵壳，核对实际工况点和泵铭牌；涉及叶轮改型或提高转速时联系厂家。
+    needs: 拆检结果和工况参数。
+  o_electrical:
+    level: confirmed
+    title: 电机缺相或电源/接线异常
+    finding: 三相电压/电流不平衡、熔断器熔断或电缆接线松动。
+    action: 由合格电工断电后更换熔断器、紧固接线并查明缺相原因，确认三相电源正常后再启动。
+    needs: 电工测量记录。
+  o_overload_process:
+    level: confirmed
+    title: 工况偏离或填料压盖过紧导致过载
+    finding: 出口背压过低、流量偏大、介质密度/黏度升高、转速过高或填料压盖过紧/压偏。
+    action: 按订单工况重新调整运行点，核对介质参数和转速；按手册调整填料压盖；需改变叶轮时联系厂家。
+    needs: 调整后复测电流、压力和流量。
+  o_overload_mech:
+    level: confirmed
+    title: 机械卡滞、轴承损坏或对中不良
+    finding: 停泵盘车卡滞、轴承异响/损坏或联轴器明显不对中。
+    action: 停机断电后检查并更换损坏轴承，清理卡滞部位，重新对中泵机组。
+    needs: 修复后盘车灵活、试运电流正常。
+  o_overload_teardown:
+    level: teardown
+    title: 电机过载原因未确认，需电气测量或拆检
+    finding: 电源和工况未见明显异常，机械外观也未确认故障。
+    action: 由电工测量电压、电流和绝缘，停泵隔离泄压后拆检轴承、叶轮和密封；不得反复强行复位热保护。
+    needs: 电气测量和拆检结果。
+  o_lube:
+    level: confirmed
+    title: 轴承润滑异常
+    finding: 润滑剂量不足/过多、油质变质或润滑剂牌号不适用。
+    action: 停泵断电后按手册补充、排出多余或更换适用润滑剂，检查油位/脂量。
+    needs: 更换后复测轴承温度和运行声音。
+  o_low_flow_heat:
+    level: confirmed
+    title: 流量过低导致泵体/轴承温升
+    finding: 泵长期低于允许最小流量运行，或出口阀关得过小。
+    action: 按工艺和手册要求提高最小流量，调整出口阀/回流或运行泵组合，禁止长时间憋泵。
+    needs: 调整后确认流量和温度正常。
+  o_alignment:
+    level: confirmed
+    title: 对中不良、联轴器间距不对或管路共振
+    finding: 联轴器对中/间距异常、底座松动、泵变形或管路共振。
+    action: 停机断电后按总布置图纠正联轴器间距并重新对中，紧固底座，检查管路支架并采取减振/防共振措施。
+    needs: 对中记录和试运振动/温度结果。
+  o_bearing_teardown:
+    level: teardown
+    title: 轴承温度高原因未确认，需拆检轴承和转子
+    finding: 润滑、流量、对中和管路检查未发现明确原因，轴承温度仍高。
+    action: 停泵断电后拆检轴承、转子和平衡孔/口环，更换损坏件并重新对中；不得在轴承温升过高时继续运行。
+    needs: 拆检记录和试运温度。
+  o_casing_leak:
+    level: confirmed
+    title: 泵体结合面/连接螺栓处泄漏
+    finding: 蜗壳与泵盖结合面、连接螺栓或密封垫处渗漏，螺栓可能松动或垫片损坏。
+    action: 停泵断电、关阀泄压后更换蜗壳与泵盖之间的密封元件，并按规定紧固连接螺栓。
+    needs: 修复后检查结合面无渗漏。
+  o_seal_leak:
+    level: confirmed
+    title: 轴封/填料泄漏
+    finding: 填料压盖压偏/过紧、冲洗或循环液异常、轴套有划痕，或轴封明显磨损。
+    action: 停泵隔离泄压后调整填料压盖或更换轴封/轴套，恢复冲洗/循环液；机械密封不得强行压紧止漏。
+    needs: 修复后确认泄漏量在允许范围。
+  o_leak_teardown:
+    level: teardown
+    title: 泄漏来源未确认，需隔离后检查
+    finding: 只看到泵附近渗漏，无法判断来自泵体结合面、轴封还是外部管路。
+    action: 停泵断电、关阀泄压并擦干外部，观察漏点；必要时拆检结合面密封或轴封。
+    needs: 漏点照片或拆检结果。
+  o_seal_teardown:
+    level: teardown
+    title: 轴封泄漏原因未确认，需拆检
+    finding: 轴封外观和冲洗液检查未见明显异常，但泄漏量仍大。
+    action: 停泵隔离泄压后拆检轴封、轴套和冲洗/循环通道，更换损坏件并恢复正确冲洗流量。
+    needs: 拆检记录和修复后泄漏检查。
+  o_vib_supply:
+    level: confirmed
+    title: 吸入条件/流量异常导致振动
+    finding: 未灌泵/未排气、吸上过高或 NPSH 不足、流量过低或出口背压过低。
+    action: 停泵后灌泵排气，调整液位/吸入管路和出口工况，清除滤网堵塞；确认汽蚀消除后再运行。
+    needs: 调整后复测流量、压力和振动。
+  o_vib_alignment:
+    level: confirmed
+    title: 对中不良、底座松动或管路共振
+    finding: 联轴器对中不良、底座松动、泵变形或管路产生共振/牵连振动。
+    action: 停机断电后重新对中泵机组，紧固底座和地脚螺栓，检查管路连接和支架，必要时缩短管卡间距或加防振材料。
+    needs: 对中记录和试运振动结果。
+  o_vib_rotor:
+    level: confirmed
+    title: 叶轮不平衡、磨损或轴承损坏
+    finding: 叶轮附着杂物/结垢/磨损，轴承损坏，或内部间隙过大。
+    action: 停泵断电后清理并检查叶轮，必要时重新平衡；更换损坏轴承和磨损件，按手册核对间隙。
+    needs: 拆检/动平衡记录和试运结果。
+  o_vib_teardown:
+    level: teardown
+    title: 振动原因未确认，需拆检并测振
+    finding: 吸入条件、对中、底座、管路和叶轮外观均未见明显异常，振动仍大。
+    action: 停泵断电后拆检轴承、转子和口环，测振动并核对基础刚性；不得在异常振动下继续运行。
+    needs: 拆检记录、振动测量和基础检查结果。

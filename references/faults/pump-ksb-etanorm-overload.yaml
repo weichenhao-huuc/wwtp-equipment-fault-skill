@@ -1,0 +1,143 @@
+# 现象：KSB Etanorm 电机过载
+# 知识源：KSB Etanorm 英文安装/操作手册 1311.8/08-EN 第 8 章 Table 31（references/manuals/ksb-etanorm.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：ETN/ETNF，具体型号/材质/密封按铭牌；同原因跨多现象时分别入对应条目
+id: pump-ksb-etanorm-overload
+equipment: 干式安装端吸离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Etanorm
+  models:
+  - KSB Etanorm ETN/ETNF 单级端吸蜗壳泵（手册 1311.8/08-EN；尺寸覆盖 040-025-160 至 200-150-400 等 EN 733 规格；具体尺寸、材质代码、轴封、轴承架、润滑、电机和防爆配置按铭牌与订单）
+title: KSB Etanorm 电机过载
+phenomenon:
+- KSB Etanorm 电机过载
+- Etanorm 电机过载
+- KSB Etanorm 电机跳闸
+- KSB Etanorm 电流过高
+- ETN 电机过载
+- 端吸离心泵 电机过载
+- 干式端吸泵 电机过载
+- KSB Etanorm motor overloaded
+triage:
+- id: q1
+  ask: 核对出口压力/流量：出口背压是否明显低于采购订单规定、流量和电流是否同时偏大？
+  why: Table 31-r10 列“泵出口背压低于采购订单规定”，同时勾选 G。
+  options:
+  - key: a
+    text: 是，出口背压低于订单值/流量偏大
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 核对介质密度、黏度或含固量：是否高于采购订单/铭牌规定？
+  why: Table 31-r11 列“输送液体密度或黏度高于采购订单规定”。
+  options:
+  - key: a
+    text: 是，介质密度或黏度高于订单规定
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查填料压盖：是否压得过紧、压偏或发热，填料处几乎无滴液？
+  why: Table 31-r13 列“填料压盖过紧或压偏”，同时勾选 F。
+  options:
+  - key: a
+    text: 是，填料压盖过紧或压偏
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 核对电机铭牌、电源频率和变频器上限：实际转速/频率是否超过允许值？
+  why: Table 31-r14 列“转速过高”，同时勾选 C。
+  options:
+  - key: a
+    text: 是，转速过高
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 由合格电工检查三相电压/电流、熔断器和电缆接线：电机是否仅两相运行（缺相）？
+  why: Table 31-r25 列“电机仅两相运行”，同时勾选 A。
+  options:
+  - key: a
+    text: 是，电机缺相运行
+    conclude:
+    - c5
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 Table 31 所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮或提高转速。
+causes:
+- id: c1
+  cause: 泵出口背压低于采购订单规定值。
+  prior: medium
+  confirm: 核对出口压力表和流量：出口压力明显低于订单规定背压、流量明显偏大或出口阀开度过大，电机电流同时升高。
+  fix: 按实际工况点重新调整运行点；持续过载时由 KSB 确认是否车削叶轮，不得自行切割。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r10
+    quote: Pump back pressure is lower than specified in the purchase order.
+  cause_key: 8-r10
+- id: c2
+  cause: 输送液体密度或黏度高于采购订单规定。
+  prior: medium
+  confirm: 核对现场介质密度/黏度（或含固量、温度变化）是否高于订单和铭牌规定，电机电流是否随之升高。
+  fix: 联系 KSB 按实际介质重新核算，不得擅自扩大叶轮或提高转速。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r11
+    quote: Density or viscosity of fluid handled higher than stated in purchase order
+  cause_key: 8-r11
+- id: c3
+  cause: 填料压盖过紧或压偏。
+  prior: medium
+  confirm: 检查填料压盖是否压偏、压紧力过大或发热；填料处是否几乎不滴液或局部冒烟/磨损。
+  fix: 停泵泄压后按手册调整填料压盖，使压盖不偏斜并保持规定微滴泄漏。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r13
+    quote: Gland follower over-tightened or cocked
+  cause_key: 8-r13
+- id: c4
+  cause: 转速过高。
+  prior: medium
+  confirm: 核对电机铭牌、电源频率和变频器上限：实际转速/频率是否超过订单或铭牌允许值。
+  fix: 将转速降至允许范围；需改变叶轮或最高转速时联系 KSB。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r14
+    quote: Speed is too high.
+  cause_key: 8-r14
+- id: c5
+  cause: 电机仅两相运行（缺相）。
+  prior: medium
+  confirm: 由合格电工检查电源三相电压/电流、熔断器和电缆接线：是否一相缺相、熔断器熔断或接线松动，常伴电机过载/电流异常。
+  fix: 更换损坏的熔断器并检查、紧固电缆接线；由电工确认三相电源正常后再启动。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r25
+    quote: Motor is running on two phases only.
+  cause_key: 8-r25
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常振动噪声；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

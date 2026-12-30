@@ -1,0 +1,275 @@
+# 现象：KSB Etanorm 泵流量不足
+# 知识源：KSB Etanorm 英文安装/操作手册 1311.8/08-EN 第 8 章 Table 31（references/manuals/ksb-etanorm.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：ETN/ETNF，具体型号/材质/密封按铭牌；同原因跨多现象时分别入对应条目
+id: pump-ksb-etanorm-low-flow
+equipment: 干式安装端吸离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Etanorm
+  models:
+  - KSB Etanorm ETN/ETNF 单级端吸蜗壳泵（手册 1311.8/08-EN；尺寸覆盖 040-025-160 至 200-150-400 等 EN 733 规格；具体尺寸、材质代码、轴封、轴承架、润滑、电机和防爆配置按铭牌与订单）
+title: KSB Etanorm 泵流量不足
+phenomenon:
+- Etanorm 流量不足
+- Etanorm 出水量小
+- KSB Etanorm 抽不上量
+- KSB Etanorm 泵流量不足
+- ETN 流量不足
+- 端吸离心泵 流量不足
+- 干式端吸泵 流量不足
+- KSB Etanorm insufficient flow rate
+triage:
+- id: q1
+  ask: 先看出口压力表：排出压力是否明显高于订单/设计工况，或出口管路/阀门有堵塞？
+  why: Table 31-r1 将“泵在过高压力下运行”列为 A 流量不足原因。
+  options:
+  - key: a
+    text: 是，排出压力过高或出口堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 启动前是否给泵和吸入管路灌液并排尽空气？打开排气阀是否见气排出、排气后流量恢复？
+  why: Table 31-r2 列“泵或管路未完全排气/灌液”。
+  options:
+  - key: a
+    text: 是，未灌泵/未排尽空气，排气后流量恢复
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 停机隔离后检查吸入过滤器、底阀、吸入管及泵壳：是否堵塞或积存杂物？
+  why: Table 31-r3 列“吸入管路或叶轮堵塞”。
+  options:
+  - key: a
+    text: 是，吸入管或叶轮堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 吸入管路是否有高点积气、无排气阀，或反复排气后流量又下降？
+  why: Table 31-r4 列“管路内形成气囊”。
+  options:
+  - key: a
+    text: 是，吸入管路存在气囊
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 核对液位、吸上高度、吸入阀开度和过滤器压差：液位是否过低、吸入阀是否未全开或吸入阻力过大（可伴汽蚀噪声）？
+  why: Table 31-r5 列“吸上高度过高/NPSHavailable 过低”，且同时勾选 G/H。
+  options:
+  - key: a
+    text: 是，吸上过高或 NPSH 不足
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 检查轴封处有无吸气声/气泡，外接屏障液或冲洗液是否不足？
+  why: Table 31-r6 列“轴封处吸入空气”。
+  options:
+  - key: a
+    text: 是，轴封处吸入空气
+    conclude:
+    - c6
+  - key: b
+    text: 否，未发现该情况
+    then: q7
+- id: q7
+  ask: 从驱动端看，泵和电机是否顺时针旋转？核对电机接线和相序。
+  why: Table 31-r7 列“旋向错误”。
+  options:
+  - key: a
+    text: 是，旋向错误或接线相序不对
+    conclude:
+    - c7
+  - key: b
+    text: 否，未发现该情况
+    then: q8
+- id: q8
+  ask: 核对电源电压/频率和变频器设定：转速/频率是否低于铭牌允许值或设定过低？
+  why: Table 31-r8 列“转速过低”（分变频和工频）。
+  options:
+  - key: a
+    text: 是，转速过低
+    conclude:
+    - c8
+  - key: b
+    text: 否，未发现该情况
+    then: q9
+- id: q9
+  ask: 对比历史流量/压力，停机拆检过流件：叶轮、口环、泵壳流道是否磨损或间隙增大？
+  why: Table 31-r9 列“内部部件磨损”，同时勾选 G。
+  options:
+  - key: a
+    text: 是，内部过流件磨损
+    conclude:
+    - c9
+  - key: b
+    text: 否，未发现该情况
+    then: q10
+- id: q10
+  ask: 拆检轴保护套/轴套表面：是否有划痕、沟槽或粗糙？
+  why: Table 31-r17 列“轴保护套/轴套有划痕或粗糙”，同时勾选 F；需拆检确认。
+  options:
+  - key: a
+    text: 是，轴套/轴保护套有划痕或粗糙
+    conclude:
+    - c10
+  - key: b
+    text: 否，未发现该情况
+    then: q11
+- id: q11
+  ask: 由合格电工检查三相电压/电流和熔断器：电机是否仅两相运行（缺相）？
+  why: Table 31-r25 列“电机仅两相运行”，同时勾选 B。
+  options:
+  - key: a
+    text: 是，电机缺相运行
+    conclude:
+    - c11
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 Table 31 所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮或提高转速。
+causes:
+- id: c1
+  cause: 泵在过高的排出压力下运行。
+  prior: medium
+  confirm: 核对出口压力表/管路阀门开度：排出压力明显高于订单工况或设计点，或出口管路/阀门局部堵塞。
+  fix: 按实际工况点重新调整运行点；检查并清除系统/管路杂质；确需更换更大叶轮或提高转速时联系 KSB。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r1
+    quote: Pump delivers against an excessively high pressure.
+  cause_key: 8-r1
+- id: c2
+  cause: 泵或管路未完全排气/灌液。
+  prior: high
+  confirm: 检查启动前是否灌泵、泵壳和吸入管路高点是否排尽空气；打开排气阀后有气体排出且流量恢复。
+  fix: 对泵和吸入管路充分灌液并排气；确认吸入管路无倒坡气囊。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r2
+    quote: Pump or piping are not completely vented or primed.
+  cause_key: 8-r2
+- id: c3
+  cause: 吸入管路或叶轮堵塞。
+  prior: high
+  confirm: 停机隔离后检查吸入过滤器/底阀/吸入管及泵壳内有无杂物、沉积物或纤维缠绕导致流通截面变小。
+  fix: 停机断电、关阀泄压后清除泵和管路内沉积物/堵塞物；检查吸入侧滤网。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r3
+    quote: Supply line or impeller clogged
+  cause_key: 8-r3
+- id: c4
+  cause: 管路内形成气囊。
+  prior: medium
+  confirm: 观察吸入管路是否有高点积气、反复排气后流量又下降，或吸入管布置存在明显高点且未设排气阀。
+  fix: 调整吸入管路布置避免形成气囊；在管路高点加装排气阀并排尽空气。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r4
+    quote: Formation of air pockets in the piping
+  cause_key: 8-r4
+- id: c5
+  cause: 吸上高度过高／有效汽蚀余量 NPSHavailable 过低。
+  prior: high
+  confirm: 核对吸入液位、吸上高度、吸入阀开度、吸入管阻力及滤网压差：液位过低、吸上过高、吸入阀未全开或滤网堵塞均会使 NPSHavailable 不足，可伴汽蚀噪声/振动。
+  fix: 检查并调整吸入液位；必要时降低泵安装高度；全开吸入管路阀门；吸入管阻力过大时改管；清理吸入滤网/吸入口。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r5
+    quote: Suction lift is too high/NPSHavailable (positive suction head) is too low.
+  cause_key: 8-r5
+- id: c6
+  cause: 轴封处吸入空气。
+  prior: medium
+  confirm: 检查轴封/填料或机械密封处是否吸入空气、有气泡或异常吸气声；检查外接屏障液/冲洗液是否不足。
+  fix: 按手册要求提供外部屏障液或提高屏障液压力；轴封已损坏时更换轴封。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r6
+    quote: Air intake at the shaft seal
+  cause_key: 8-r6
+- id: c7
+  cause: 旋向错误。
+  prior: medium
+  confirm: 从驱动端看泵/电机旋向是否为顺时针；核对电机接线和控制系统相序。
+  fix: 由合格电工检查并改正电机接线/控制系统相序，使从驱动端看为顺时针；不得拆联轴器试转向。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r7
+    quote: Wrong direction of rotation
+  cause_key: 8-r7
+- id: c8
+  cause: 转速过低。
+  prior: medium
+  confirm: 检查电源电压/频率；变频运行时核对变频器设定频率和输出电压是否在允许范围，工频运行时核对电压是否过低、电机是否欠速。
+  fix: 变频运行时在允许范围内提高电压/频率；工频运行时检查电源电压并由电工处理；不得超出铭牌允许范围。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r8
+    quote: Speed is too low.
+  cause_key: 8-r8
+- id: c9
+  cause: 内部部件磨损。
+  prior: low
+  confirm: 对比历史流量/压力趋势；停机拆检叶轮、口环、泵壳流道等内部过流件是否有冲蚀、磨损或间隙明显增大。
+  fix: 更换磨损的内部部件；按随机文件核对口环间隙和叶轮状态。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r9
+    quote: Wear of internal components
+  cause_key: 8-r9
+- id: c10
+  cause: 轴保护套/轴套有划痕或粗糙。
+  prior: low
+  confirm: 停机拆检轴保护套/轴套表面：有无划痕、沟槽、粗糙或磨损，是否划伤轴封。
+  fix: 更换轴保护套/轴套，并同时更换轴封。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r17
+    quote: Score marks or roughness on shaft protecting sleeve / shaft sleeve
+  cause_key: 8-r17
+- id: c11
+  cause: 电机仅两相运行（缺相）。
+  prior: medium
+  confirm: 由合格电工检查电源三相电压/电流、熔断器和电缆接线：是否一相缺相、熔断器熔断或接线松动，常伴电机过载/电流异常。
+  fix: 更换损坏的熔断器并检查、紧固电缆接线；由电工确认三相电源正常后再启动。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r25
+    quote: Motor is running on two phases only.
+  cause_key: 8-r25
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常振动噪声；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

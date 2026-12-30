@@ -1,0 +1,99 @@
+# 现象：KSB Etanorm 泵温升不可允许
+# 知识源：KSB Etanorm 英文安装/操作手册 1311.8/08-EN 第 8 章 Table 31（references/manuals/ksb-etanorm.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：ETN/ETNF，具体型号/材质/密封按铭牌；同原因跨多现象时分别入对应条目
+id: pump-ksb-etanorm-pump-temp
+equipment: 干式安装端吸离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Etanorm
+  models:
+  - KSB Etanorm ETN/ETNF 单级端吸蜗壳泵（手册 1311.8/08-EN；尺寸覆盖 040-025-160 至 200-150-400 等 EN 733 规格；具体尺寸、材质代码、轴封、轴承架、润滑、电机和防爆配置按铭牌与订单）
+title: KSB Etanorm 泵温升不可允许
+phenomenon:
+- KSB Etanorm 泵温升不可允许
+- Etanorm 泵温升高
+- KSB Etanorm 泵发热
+- KSB Etanorm 泵体温度高
+- ETN 泵温过高
+- 端吸离心泵 泵温过高
+- 干式端吸泵 泵体发热
+- KSB Etanorm impermissible pump temperature
+triage:
+- id: q1
+  ask: 检查灌泵和排气：泵或管路是否未完全灌液/排尽空气？
+  why: Table 31-r2 列“泵或管路未完全排气/灌液”，同时勾选 A/G。
+  options:
+  - key: a
+    text: 是，未灌泵/未排尽空气
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 核对液位、吸上高度、吸入阀和过滤器：是否吸上过高或 NPSHavailable 不足（可伴汽蚀噪声）？
+  why: Table 31-r5 列“吸上高度过高/NPSHavailable 过低”，同时勾选 A/G。
+  options:
+  - key: a
+    text: 是，吸上过高或 NPSH 不足
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 核对流量表和出口阀开度：是否长期低于手册允许最小流量运行？
+  why: Table 31-r28 列“流量过低”，同时勾选 D/G。
+  options:
+  - key: a
+    text: 是，流量过低
+    conclude:
+    - c3
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 Table 31 所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮或提高转速。
+causes:
+- id: c1
+  cause: 泵或管路未完全排气/灌液。
+  prior: high
+  confirm: 检查启动前是否灌泵、泵壳和吸入管路高点是否排尽空气；打开排气阀后有气体排出且流量恢复。
+  fix: 对泵和吸入管路充分灌液并排气；确认吸入管路无倒坡气囊。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r2
+    quote: Pump or piping are not completely vented or primed.
+  cause_key: 8-r2
+- id: c2
+  cause: 吸上高度过高／有效汽蚀余量 NPSHavailable 过低。
+  prior: high
+  confirm: 核对吸入液位、吸上高度、吸入阀开度、吸入管阻力及滤网压差：液位过低、吸上过高、吸入阀未全开或滤网堵塞均会使 NPSHavailable 不足，可伴汽蚀噪声/振动。
+  fix: 检查并调整吸入液位；必要时降低泵安装高度；全开吸入管路阀门；吸入管阻力过大时改管；清理吸入滤网/吸入口。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r5
+    quote: Suction lift is too high/NPSHavailable (positive suction head) is too low.
+  cause_key: 8-r5
+- id: c3
+  cause: 流量过低。
+  prior: medium
+  confirm: 核对流量表/出口阀开度：泵长期低于手册允许的最小流量运行（如出口阀关得过小或系统需求过低）。
+  fix: 提高最小流量（按手册和工艺条件调整出口阀/回流或运行泵组合）。
+  sources:
+  - type: manual
+    doc: ksb-etanorm
+    section: 8 Table 31-r28
+    quote: Flow rate is too low.
+  cause_key: 8-r28
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常振动噪声；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

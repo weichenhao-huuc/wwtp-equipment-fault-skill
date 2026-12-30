@@ -579,6 +579,32 @@ categories:
               - pump-grundfos-dda-ebox-fault-alarm
               - pump-grundfos-dda-sensor-signal-alarm
               - pump-grundfos-dda-maintenance-due-warning
+      - id: end-suction-pump
+        name: 干式安装端吸离心泵
+        status: active
+        aka: [端吸离心泵, 端吸泵, 干式离心泵, 卧式离心泵, 单级端吸泵, 清水离心泵, 反冲洗离心泵]
+        typical_locations: [泵房, 清水池, 反冲洗泵房, 送水泵房, 循环水系统, 消防泵房]
+        traits: [电机与泵分体、地面安装, 能看见联轴器、底座和泵壳, 吸入口轴向、排出口径向, 泵壳与电机水平排列]
+        excludes: [潜水泵（整套泡在液下、看不到联轴器）, 双吸中开泵（泵壳水平中开、两侧吸水）, 立式多级泵（立式筒形多级叶轮）, 自吸泵（带自吸腔/自吸罐）, 螺杆泵, 计量泵]
+        note: 当前收录 1 个 active 系列：KSB Etanorm（ksb-etanorm，手册 1311.8/08-EN，88 页英文原厂 I/O 手册，第三方经销商托管）。只收 ETN 标准水型与 ETNF 消防泵变型，具体尺寸、材质、密封、轴承架和电机按铭牌；不含 KSB Amarex、Multitec、Movitec、Etaline 等其他系列。故障表为第 8 章 Table 31（p71–72），8 个现象列 A–H、29 条原因行，按现象拆为 8 条条目；同一条原因跨多列时分别进入对应条目，cause_key 用 8-r1–8-r29。尚未检索到同型号同系列 L2 公开故障案例，不以跨品牌/跨型号案例冒充型号级覆盖。
+        lines:
+          - id: ksb-etanorm
+            brand: KSB（凯士比）
+            series: Etanorm
+            models: ["KSB Etanorm ETN/ETNF 单级端吸蜗壳泵（手册 1311.8/08-EN；尺寸覆盖 040-025-160 至 200-150-400 等 EN 733 规格；具体尺寸、材质代码、轴封、轴承架、润滑、电机和防爆配置按铭牌与订单）"]
+            status: active
+            manual: ksb-etanorm
+            aliases: [KSB Etanorm, 凯士比 Etanorm, 凯士比Etanorm, Etanorm, ETN, ETNF, KSB端吸泵, 凯士比端吸泵, ksb-etanorm]
+            note: 主源为 KSB 原厂英文《Installation/Operating Manual Etanorm》（1311.8/08-EN，2023-02-14，88 页；https://www.bluetec.com.tr/wp-content/uploads/2024/03/KSB-Etanorm-Isletme-Talimati.pdf，第三方经销商 bluetec.com.tr 托管原厂完整 PDF；references/manuals/ksb-etanorm.md）。只收手册 Table 31 覆盖的 ETN/ETNF，具体型号、密封和材质按铭牌。Table 31 在 p71–72，8 个现象列、29 条原因行，共建 8 条条目，原表每行均收录；同一条原因跨多个现象时分别进入对应条目，不跨型号套用。安全门引 CJJ 60-2011 3.2.4/3.2.5；手册未给振动、轴承温度、绝缘或变频器数值阈值，不编造。暂无同型号 L2 公开故障案例。
+            entries:
+              - pump-ksb-etanorm-low-flow
+              - pump-ksb-etanorm-overload
+              - pump-ksb-etanorm-high-pressure
+              - pump-ksb-etanorm-bearing-temp
+              - pump-ksb-etanorm-leak
+              - pump-ksb-etanorm-seal-leak
+              - pump-ksb-etanorm-vibration
+              - pump-ksb-etanorm-pump-temp
 
   - id: screening
     name: 格栅/拦污设备
