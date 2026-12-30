@@ -460,3 +460,9 @@
 {"id": "i466", "text": "自清洗过滤器不自动冲洗，压差到了也不动作", "expect": "type:self-cleaning-filter"}
 {"id": "i467", "text": "自清洗过滤器正常运行时压差超过 0.7 bar，怀疑粗滤网堵塞", "expect": "type:self-cleaning-filter"}
 {"id": "i468", "text": "Amiad Filtomat M104XLP 自清洗过滤器排污管不畅", "expect": "line:self-cleaning-filter-amiad-m100"}
+{"id": "i469", "text": "ProMinent OZONFILT OZMa 2O 臭氧发生器 气体流量过少", "expect": "line:ozone-generator-prominent-ozma"}
+{"id": "i470", "text": "OZMa 冷却水温度过高报警", "expect": "line:ozone-generator-prominent-ozma"}
+{"id": "i471", "text": "ProMinent OZMa 臭氧发生器 24 V 供电失灵", "expect": "line:ozone-generator-prominent-ozma"}
+{"id": "i472", "text": "臭氧发生器 气体流量过低", "expect": "type:ozone-generator"}
+{"id": "i473", "text": "臭氧消毒设备 冷却水流量过低", "expect": "type:ozone-generator"}
+{"id": "i474", "text": "臭氧发生系统 臭氧泄漏报警", "expect": "type:ozone-generator"}

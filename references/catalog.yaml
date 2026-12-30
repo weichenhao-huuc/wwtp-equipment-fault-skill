@@ -1329,6 +1329,7 @@ categories:
               - fiber-disc-filter-huadian-disc-not-submerged
               - fiber-disc-filter-huadian-electric-valve-no-action
               - fiber-disc-filter-huadian-gauge-no-indication
+
       - id: self-cleaning-filter
         name: 自清洗过滤器（自动反冲洗过滤器/自动自清洗滤水器）
         status: active
@@ -1518,9 +1519,9 @@ categories:
 
   - id: dosing-disinfection
     name: 加药消毒与药液配制
-    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒, 次氯酸钠发生器, 电解食盐水制次氯酸钠, 次氯酸钠电解装置, 二氧化氯发生器, 化学法二氧化氯发生器, ClO2 发生器]
-    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段, 水厂加氯间/次氯酸钠发生间, 二氧化氯发生间]
-    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜, 现场电解食盐水制次氯酸钠成套系统, 化学法（酸 + 亚氯酸钠）二氧化氯发生成套系统]
+    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒, 次氯酸钠发生器, 电解食盐水制次氯酸钠, 次氯酸钠电解装置, 二氧化氯发生器, 化学法二氧化氯发生器, ClO2 发生器, 臭氧发生器, 臭氧发生设备, 臭氧发生系统]
+    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段, 水厂加氯间/次氯酸钠发生间, 二氧化氯发生间, 臭氧发生间]
+    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜, 现场电解食盐水制次氯酸钠成套系统, 化学法（酸 + 亚氯酸钠）二氧化氯发生成套系统, 电晕放电臭氧发生主机/电源/冷却与监测控制成套系统]
     types:
       - id: uv-disinfection
         name: UV 消毒设备（紫外线消毒装置）
@@ -1642,6 +1643,60 @@ categories:
               - chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel
               - chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel
               - chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage
+
+      - id: ozone-generator
+        name: 臭氧发生器（臭氧发生设备/臭氧发生系统）
+        status: active
+        aka: [臭氧发生器, 臭氧发生设备, 臭氧发生系统, 臭氧发生装置, 臭氧消毒设备, 臭氧消毒装置, 臭氧氧化设备]
+        typical_locations: [水厂臭氧发生间, 水厂深度处理臭氧段, 污水厂臭氧氧化段, 中水回用臭氧消毒间]
+        traits:
+          - 电晕放电式臭氧发生主机及出厂集成电源/冷却/监测控制部分，靠氧气或压缩空气通过放电室产生臭氧，不是 UV、次氯酸钠、二氧化氯、加氯机或成品臭氧投加系统
+          - 成套含 OZONFILT OZMa 主机、功率件、HS 变压器、臭氧发生单元、冷却水/气体管路、流量/压力/温度/选装露点或氧气传感器、触摸面板与安全联锁
+          - 故障表为控制器/传感器/功率件/冷却水/气体压力/门联锁级信息，含选装件与 OZMa A/O 气源差异，不把独立制氧机、空压机、干燥机、冷却塔、尾气破坏器或接触池并入
+        excludes:
+          - UV 消毒设备、次氯酸钠发生器、二氧化氯发生器、加氯机、成品臭氧投加系统、独立计量泵/加药装置
+          - 独立制氧机/空压机/冷干机/吸附干燥机、独立冷却水系统/冷却塔、独立尾气破坏器、臭氧接触池、独立控制柜
+          - OZONFILT OZMb/OZVa/OZVb、WEDECO SMO、Ozonia、其他品牌/其他结构臭氧发生器；不得跨品牌套用原因、阈值、备件号或型号级结论
+        note: "主源为 ProMinent 官方公开中文完整操作说明书《Ozone Generation System OZONFILT OZMa — Operating Instructions》（部件号 983763，文档号 BA OF 003 03/21 ZH，版次 03/21，112 页，official_pdf，prominent.de 直链；英文版 986323 BA OF 035 03/21 EN 仅用于版本对照）。只收 OZONFILT OZMa 1-6 A/O 臭氧发生设备主机及手册所列出厂集成部分；第 6.1 节 p28 把剩余臭氧吸除器、臭氧报警器、氧气报警器、混合装置、压缩机、氧气供给设备、反应容器列为“扩展安装（附件）”，不计入本线主机范围，仅保留手册故障表已单列的选装传感器/臭氧报警器条目。第 12 章故障表 p80–83 共 29 个表行/29 个 cause_key（12-r1–12-r29），建 29 条条目/29 条原因；同故障编号 1/2/3/4/5/6,32/7 各两行按低/高或不同状态分别建条目，不按编号合并；p83 的 12-r27–r29（33/34/35）共用同一合并“原因/处置”单元格，保留 3 行 3 key、共用原文原因与处置；12-r18 原因栏“冷却水流量和最低值”照录，解释为低于最低值，quote 不补字；12-r22 补救措施末尾无句号照录。p7 识别码表 OZMa 2 O 臭氧产量写 150 g/h，p86 技术参数表写 158 g/h（英文版同样并存），两处照录不统一，不自行裁定；部件表与故障表对针阀 (6)、角阀 (9)、压力调节器 (27) 的编号不一致照录，现场按手册图核对；故障编号缺 15–18、20、22–24、26、29–30（32 已与 6 并列在“6, 32”行）。C 阶段 3 篇跨品牌/无型号级低置信弱旁证按低置信采纳、不计型号级覆盖、不套数值：changzhou-no2-waterworks-ozonia-cfl5-cabinet-filter-overheat 挂 12-r17（OZONIA CFL-5 柜体通风滤网脏堵→系统过热停机→清洗恢复，只借散热风路方向）、suzhou-xiangcheng-waterworks-ozone-cabinet-cooling-plate-scaling 挂 12-r18（相城水厂臭氧机柜水冷却板结垢堵塞→冷却水流量低→白醋浸泡疏通，只借冷却水通道结垢/堵塞→流量低→清除堵塞恢复机理，不挂温度高）、changshu-no3-waterworks-ozone-water-flow-interlock 挂 12-r20（常熟三水厂冬季工艺用水流量过低/断流→臭氧系统报警停机，只借流量过低方向，不把人工复位与 OZMa 自动重启混同）；其余 26 条原因零案例，同品牌同系列公开四要素案例 0 篇。此前 C3 所记《净水技术》2026-02-11《臭氧发生器运行期间跳闸故障诊断及处理》经复核在《净水技术》官网检索无结果、2026 年第 2 期目录及第 2 期文章摘要均无此文，题录不可核实，不采用、不计入案例或零结果依据。"
+        lines:
+          - id: ozone-generator-prominent-ozma
+            brand: ProMinent（普罗名特）
+            series: OZONFILT® OZMa 1-6 A/O 臭氧发生设备（臭氧发生器主机及出厂集成部分）
+            models: ["OZONFILT OZMa 1A / 2A / 3A / 4A / 5A / 6A（空气运行气体，臭氧产量 70/105/140/210/280/420 g/h）与 OZMa 1O / 2O / 3O / 4O / 5O / 6O（氧气运行气体，100 g/Nm³、15 °C 冷却水时 105/158/210/320/420/630 g/h；p7 识别码表 OZMa 2 O 写 150 g/h，与 p86 技术参数表 158 g/h 不一致，两处照录；具体型号/配置按铭牌）"]
+            status: active
+            manual: ozone-generator-prominent-ozma
+            aliases: [ProMinent OZONFILT, ProMinent OZMa, OZONFILT, OZONFILT OZMa, OZONFILT® OZMa, OZMa, 普罗名特臭氧发生器, 普罗名特 OZMa, ozone-generator, ozone-generator-prominent-ozma]
+            note: "主源为 ProMinent 官方公开中文完整操作说明书《Ozone Generation System OZONFILT OZMa — Operating Instructions》（部件号 983763，文档号 BA OF 003 03/21 ZH，版次 03/21，112 页，official_pdf；英文版 986323 BA OF 035 03/21 EN 仅版本对照）。只收 OZONFILT OZMa 1-6 A/O 臭氧发生设备主机及出厂集成部分；p28 扩展附件（剩余臭氧吸除器、臭氧报警器、氧气报警器、混合装置、压缩机、氧气供给设备、反应容器）不并入，仅保留手册故障表单列的选装传感器/臭氧报警器条目。第 12 章 p80–83 共 29 行/29 key（12-r1–12-r29），建 29 条条目/29 条原因；同故障编号 1/2/3/4/5/6,32/7 各两行分别建条目；p83 的 12-r27–r29 共用合并原因/处置单元格，保留 3 行 3 key；12-r18 原因原文“冷却水流量和最低值”照录，解释为低于最低值；12-r22 补救末尾无句号照录。p7 识别码表 OZMa 2 O 150 g/h 与 p86 技术参数表 158 g/h 并存，照录不裁定；针阀 (6)、角阀 (9)、压力调节器 (27) 编号与部件表不一致照录。C 阶段 3 篇跨品牌/无型号低置信弱旁证（changzhou-no2-waterworks-ozonia-cfl5-cabinet-filter-overheat→12-r17、suzhou-xiangcheng-waterworks-ozone-cabinet-cooling-plate-scaling→12-r18、changshu-no3-waterworks-ozone-water-flow-interlock→12-r20）低置信采纳、不计型号级覆盖、不套数值；其余 26 条原因零案例，同品牌同系列公开案例 0。此前 C3 所记《净水技术》2026-02-11 文经复核官网无结果、2026 年第 2 期目录与文章摘要均无此文，题录不可核实，不采用。"
+            entries:
+              - ozone-generator-prominent-ozma-gas-flow-too-low
+              - ozone-generator-prominent-ozma-gas-flow-too-high
+              - ozone-generator-prominent-ozma-ozone-pressure-too-low
+              - ozone-generator-prominent-ozma-ozone-pressure-too-high
+              - ozone-generator-prominent-ozma-inlet-pressure-too-low
+              - ozone-generator-prominent-ozma-inlet-pressure-too-high
+              - ozone-generator-prominent-ozma-cooling-water-temp-too-low
+              - ozone-generator-prominent-ozma-cooling-water-temp-too-high
+              - ozone-generator-prominent-ozma-primary-current-too-low
+              - ozone-generator-prominent-ozma-primary-current-too-high
+              - ozone-generator-prominent-ozma-primary-voltage-too-low
+              - ozone-generator-prominent-ozma-primary-voltage-too-high
+              - ozone-generator-prominent-ozma-supply-voltage-too-low
+              - ozone-generator-prominent-ozma-supply-voltage-too-high
+              - ozone-generator-prominent-ozma-dew-point-too-high
+              - ozone-generator-prominent-ozma-oxygen-content-too-low
+              - ozone-generator-prominent-ozma-system-temp-too-high
+              - ozone-generator-prominent-ozma-cooling-water-flow-too-low
+              - ozone-generator-prominent-ozma-ozone-leak-alarm
+              - ozone-generator-prominent-ozma-process-water-flow-too-low
+              - ozone-generator-prominent-ozma-control-valve-deviation-too-high
+              - ozone-generator-prominent-ozma-power-unit-pfc-voltage-fault
+              - ozone-generator-prominent-ozma-power-unit-temp-too-high
+              - ozone-generator-prominent-ozma-power-unit-no-voltage
+              - ozone-generator-prominent-ozma-control-24v-supply-fault
+              - ozone-generator-prominent-ozma-enclosure-door-open
+              - ozone-generator-prominent-ozma-check-dryer-pressure-sensor
+              - ozone-generator-prominent-ozma-check-ozone-generator-pressure-sensor
+              - ozone-generator-prominent-ozma-check-flow-sensor
 
   - id: odor-control
     name: 除臭设备

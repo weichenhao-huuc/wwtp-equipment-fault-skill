@@ -69,3 +69,8 @@
 {"id": "un69", "text": "Amiad Filtomat M100 转子腔压力过高，排水管堵塞", "expect": "type:self-cleaning-filter"}
 {"id": "un70", "text": "自清洗过滤器控制面板报警，控制器故障", "expect": "type:self-cleaning-filter"}
 {"id": "un71", "text": "纤维转盘滤池反冲洗泵不出水，滤布破损", "expect": "type:fiber-disc-filter"}
+{"id": "un72", "text": "臭氧发生器运行期间跳闸 气体流量过少", "expect": "type:ozone-generator"}
+{"id": "un73", "text": "OZONFILT OZMa 冷却水流量过低报警", "expect": "type:ozone-generator"}
+{"id": "un74", "text": "ProMinent OZMa 系统温度过高", "expect": "type:ozone-generator"}
+{"id": "un75", "text": "臭氧发生器臭氧泄漏报警", "expect": "type:ozone-generator"}
+{"id": "un76", "text": "臭氧消毒设备 氧气含量过小", "expect": "type:ozone-generator"}

@@ -273,3 +273,33 @@
 {"id": "up273", "type": "self-cleaning-filter", "answers": ["controller", "controller_fault"], "expect_outcome": "o_controller", "expect_level": "suspected"}
 {"id": "up274", "type": "self-cleaning-filter", "answers": ["controller", "external_fault"], "expect_outcome": "o_external_control", "expect_level": "confirmed"}
 {"id": "up275", "type": "self-cleaning-filter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up276", "type": "ozone-generator", "answers": ["r1"], "expect_outcome": "o_r1", "expect_level": "confirmed"}
+{"id": "up277", "type": "ozone-generator", "answers": ["r2"], "expect_outcome": "o_r2", "expect_level": "confirmed"}
+{"id": "up278", "type": "ozone-generator", "answers": ["r3"], "expect_outcome": "o_r3", "expect_level": "confirmed"}
+{"id": "up279", "type": "ozone-generator", "answers": ["r4"], "expect_outcome": "o_r4", "expect_level": "confirmed"}
+{"id": "up280", "type": "ozone-generator", "answers": ["r5"], "expect_outcome": "o_r5", "expect_level": "confirmed"}
+{"id": "up281", "type": "ozone-generator", "answers": ["r6"], "expect_outcome": "o_r6", "expect_level": "confirmed"}
+{"id": "up282", "type": "ozone-generator", "answers": ["r7"], "expect_outcome": "o_r7", "expect_level": "confirmed"}
+{"id": "up283", "type": "ozone-generator", "answers": ["r8"], "expect_outcome": "o_r8", "expect_level": "confirmed"}
+{"id": "up284", "type": "ozone-generator", "answers": ["r9"], "expect_outcome": "o_r9", "expect_level": "confirmed"}
+{"id": "up285", "type": "ozone-generator", "answers": ["r10"], "expect_outcome": "o_r10", "expect_level": "confirmed"}
+{"id": "up286", "type": "ozone-generator", "answers": ["r11"], "expect_outcome": "o_r11", "expect_level": "confirmed"}
+{"id": "up287", "type": "ozone-generator", "answers": ["r12"], "expect_outcome": "o_r12", "expect_level": "confirmed"}
+{"id": "up288", "type": "ozone-generator", "answers": ["r13"], "expect_outcome": "o_r13", "expect_level": "confirmed"}
+{"id": "up289", "type": "ozone-generator", "answers": ["r14"], "expect_outcome": "o_r14", "expect_level": "confirmed"}
+{"id": "up290", "type": "ozone-generator", "answers": ["r15"], "expect_outcome": "o_r15", "expect_level": "suspected"}
+{"id": "up291", "type": "ozone-generator", "answers": ["r16"], "expect_outcome": "o_r16", "expect_level": "suspected"}
+{"id": "up292", "type": "ozone-generator", "answers": ["r17"], "expect_outcome": "o_r17", "expect_level": "confirmed"}
+{"id": "up293", "type": "ozone-generator", "answers": ["r18"], "expect_outcome": "o_r18", "expect_level": "confirmed"}
+{"id": "up294", "type": "ozone-generator", "answers": ["r19"], "expect_outcome": "o_r19", "expect_level": "safety"}
+{"id": "up295", "type": "ozone-generator", "answers": ["r20"], "expect_outcome": "o_r20", "expect_level": "suspected"}
+{"id": "up296", "type": "ozone-generator", "answers": ["r21"], "expect_outcome": "o_r21", "expect_level": "suspected"}
+{"id": "up297", "type": "ozone-generator", "answers": ["r22"], "expect_outcome": "o_r22", "expect_level": "confirmed"}
+{"id": "up298", "type": "ozone-generator", "answers": ["r23"], "expect_outcome": "o_r23", "expect_level": "confirmed"}
+{"id": "up299", "type": "ozone-generator", "answers": ["r24"], "expect_outcome": "o_r24", "expect_level": "confirmed"}
+{"id": "up300", "type": "ozone-generator", "answers": ["r25"], "expect_outcome": "o_r25", "expect_level": "confirmed"}
+{"id": "up301", "type": "ozone-generator", "answers": ["r26"], "expect_outcome": "o_r26", "expect_level": "confirmed"}
+{"id": "up302", "type": "ozone-generator", "answers": ["r27"], "expect_outcome": "o_r27", "expect_level": "suspected"}
+{"id": "up303", "type": "ozone-generator", "answers": ["r28"], "expect_outcome": "o_r28", "expect_level": "suspected"}
+{"id": "up304", "type": "ozone-generator", "answers": ["r29"], "expect_outcome": "o_r29", "expect_level": "suspected"}
+{"id": "up305", "type": "ozone-generator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

@@ -940,3 +940,32 @@
 {"id": "c940", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器粗滤网堵塞，运行压差超过 0.7 bar", "expect": "self-cleaning-filter-amiad-m100-high-dp-coarse-filter"}
 {"id": "c941", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器水不流过，进出口隔离阀关闭", "expect": "self-cleaning-filter-amiad-m100-no-flow"}
 {"id": "c942", "kind": "diagnose", "text": "Amiad M100 自清洗过滤器控制器故障，控制面板无显示", "expect": "self-cleaning-filter-amiad-m100-controller-malfunction"}
+{"id": "c943", "kind": "diagnose", "text": "OZONFILT OZMa 气体流量过少", "expect": "ozone-generator-prominent-ozma-gas-flow-too-low"}
+{"id": "c944", "kind": "diagnose", "text": "OZONFILT OZMa 气体流量过高", "expect": "ozone-generator-prominent-ozma-gas-flow-too-high"}
+{"id": "c945", "kind": "diagnose", "text": "OZONFILT OZMa 臭氧压力过低", "expect": "ozone-generator-prominent-ozma-ozone-pressure-too-low"}
+{"id": "c946", "kind": "diagnose", "text": "OZONFILT OZMa 臭氧压力过高", "expect": "ozone-generator-prominent-ozma-ozone-pressure-too-high"}
+{"id": "c947", "kind": "diagnose", "text": "OZONFILT OZMa 设备初压力过低", "expect": "ozone-generator-prominent-ozma-inlet-pressure-too-low"}
+{"id": "c948", "kind": "diagnose", "text": "OZONFILT OZMa 设备初压力过高", "expect": "ozone-generator-prominent-ozma-inlet-pressure-too-high"}
+{"id": "c949", "kind": "diagnose", "text": "OZONFILT OZMa 冷却水温度过低", "expect": "ozone-generator-prominent-ozma-cooling-water-temp-too-low"}
+{"id": "c950", "kind": "diagnose", "text": "OZONFILT OZMa 冷却水温度过高", "expect": "ozone-generator-prominent-ozma-cooling-water-temp-too-high"}
+{"id": "c951", "kind": "diagnose", "text": "OZONFILT OZMa 初级电流过低", "expect": "ozone-generator-prominent-ozma-primary-current-too-low"}
+{"id": "c952", "kind": "diagnose", "text": "OZONFILT OZMa 初级电流过高", "expect": "ozone-generator-prominent-ozma-primary-current-too-high"}
+{"id": "c953", "kind": "diagnose", "text": "OZONFILT OZMa 初级电压过低，或者动态初级电压过低", "expect": "ozone-generator-prominent-ozma-primary-voltage-too-low"}
+{"id": "c954", "kind": "diagnose", "text": "OZONFILT OZMa 初级电压过高，或者动态初级电压过高", "expect": "ozone-generator-prominent-ozma-primary-voltage-too-high"}
+{"id": "c955", "kind": "diagnose", "text": "OZONFILT OZMa 电源电压过低", "expect": "ozone-generator-prominent-ozma-supply-voltage-too-low"}
+{"id": "c956", "kind": "diagnose", "text": "OZONFILT OZMa 电源电压过高", "expect": "ozone-generator-prominent-ozma-supply-voltage-too-high"}
+{"id": "c957", "kind": "diagnose", "text": "OZONFILT OZMa 露点过高", "expect": "ozone-generator-prominent-ozma-dew-point-too-high"}
+{"id": "c958", "kind": "diagnose", "text": "OZONFILT OZMa 氧气含量过小", "expect": "ozone-generator-prominent-ozma-oxygen-content-too-low"}
+{"id": "c959", "kind": "diagnose", "text": "OZONFILT OZMa 系统温度过高", "expect": "ozone-generator-prominent-ozma-system-temp-too-high"}
+{"id": "c960", "kind": "diagnose", "text": "OZONFILT OZMa 冷却水流量过小", "expect": "ozone-generator-prominent-ozma-cooling-water-flow-too-low"}
+{"id": "c961", "kind": "diagnose", "text": "OZONFILT OZMa 臭氧警报！！", "expect": "ozone-generator-prominent-ozma-ozone-leak-alarm"}
+{"id": "c962", "kind": "diagnose", "text": "OZONFILT OZMa 水流量过低", "expect": "ozone-generator-prominent-ozma-process-water-flow-too-low"}
+{"id": "c963", "kind": "diagnose", "text": "OZONFILT OZMa 调节阀调节偏差过高", "expect": "ozone-generator-prominent-ozma-control-valve-deviation-too-high"}
+{"id": "c964", "kind": "diagnose", "text": "OZONFILT OZMa 功率件：PFC 电压过低或者功率件：PFC 电压过高", "expect": "ozone-generator-prominent-ozma-power-unit-pfc-voltage-fault"}
+{"id": "c965", "kind": "diagnose", "text": "OZONFILT OZMa 功率件：温度过高", "expect": "ozone-generator-prominent-ozma-power-unit-temp-too-high"}
+{"id": "c966", "kind": "diagnose", "text": "OZONFILT OZMa 功率件没有电压", "expect": "ozone-generator-prominent-ozma-power-unit-no-voltage"}
+{"id": "c967", "kind": "diagnose", "text": "OZONFILT OZMa 控制系统 24 V 供电失灵", "expect": "ozone-generator-prominent-ozma-control-24v-supply-fault"}
+{"id": "c968", "kind": "diagnose", "text": "OZONFILT OZMa 防护门打开！！", "expect": "ozone-generator-prominent-ozma-enclosure-door-open"}
+{"id": "c969", "kind": "diagnose", "text": "OZONFILT OZMa 检查干燥压力传感器", "expect": "ozone-generator-prominent-ozma-check-dryer-pressure-sensor"}
+{"id": "c970", "kind": "diagnose", "text": "OZONFILT OZMa 检查臭氧发生器压力传感器", "expect": "ozone-generator-prominent-ozma-check-ozone-generator-pressure-sensor"}
+{"id": "c971", "kind": "diagnose", "text": "OZONFILT OZMa 检查流量传感器！！", "expect": "ozone-generator-prominent-ozma-check-flow-sensor"}

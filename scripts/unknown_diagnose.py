@@ -75,6 +75,7 @@ CARD_TO_TYPE = {
     "surface_aerator": "surface-aerator",
     "diffuser_microporous": "microporous-diffuser",
     "powder_dosing": "dry-powder-dosing",
+    "ozone_generator": "ozone-generator",
     "uv_disinfection": "uv-disinfection",
     "sodium_hypochlorite_generator": "sodium-hypochlorite-generator",
     "chlorine_dioxide_generator": "chlorine-dioxide-generator",

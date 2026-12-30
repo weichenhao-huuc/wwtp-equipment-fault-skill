@@ -642,6 +642,14 @@ manuals:
     source_url: https://amiad.com/wp-content/uploads/2021/11/M104XLP-M106XLP-M108LP-M110P_-Electronic_910101-000443_-CE_10.2021_EN.pdf
     note: 'Amiad Water Systems Ltd.《Filtomat M100 Series — Models: M104XLP, M106XLP, M108LP, M110P — Electronically-Controlled — Installation, Operation and Maintenance Instructions》（Ref: 910101-000443 / 10.2021，31 页，英文，封面 Original Instructions），Amiad 官网公开完整原厂 IOM PDF。只覆盖 M100 系列电子控制版 M104XLP/M106XLP/M108LP/M110P（4/6/8/10" 进出口）压力式自清洗过滤器，不含 Amiad 其他系列、AMC 控制器内部资料（控制器另见 910101-000499）、纤维转盘滤池/格栅/砂滤/膜系统/手动过滤器。Troubleshooting（p16，无章节号，主审核定 cause_key 16-r1–16-r8）为 6 问题/8 原因行；手册内部 p4 最小工作压力 2.5 bar 与 p14/p15/p16 r4 的 2 bar、p4 排气阀 40 mm 与 p14/p15 管径最小 75 mm、p4 冲洗 15 s 与 p13 8–15 s 不一致，p6–7/p17 疑留 Pneumatics/ADI-P 模板文字，均照录不统一；无分型号流量表、无控制器故障码、无预防性维护周期。'
     excerpt_date: '2026-12-30'
+  ozone-generator-prominent-ozma:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.prominent.de/resources/OperatingInstructions/Chinese/15930/983763-BA-OF-003-03-21-ZH-Ozone-Generation-System-OZMa-ZH.pdf
+    extra_urls: [https://www.prominent.fr/resources/OperatingInstructions/English/7307/986323-BA-OF-035-03-21-EN-Ozone-Generation-System-OZMa-EN.pdf]
+    note: >-
+      ProMinent 官方公开中文完整操作说明书《Ozone Generation System OZONFILT OZMa — Operating Instructions》（部件号 983763，文档号 BA OF 003 03/21 ZH，版次 03/21，112 页，中文，prominent.de 直链；英文版 986323 BA OF 035 03/21 EN，116 页，仅版本对照）。只覆盖 OZONFILT OZMa 1-6 A/O 臭氧发生设备主机及出厂集成部分；p28 扩展附件（剩余臭氧吸除器、臭氧报警器、氧气报警器、混合装置、压缩机、氧气供给设备、反应容器）不计入主机范围，仅保留故障表单列的选装传感器/臭氧报警器条目。第 12 章故障表 p80–83 共 29 行/29 个 cause_key（12-r1–12-r29）逐行摘录；同故障编号 1/2/3/4/5/6,32/7 各两行分别保留；p83 的 12-r27–r29（33/34/35）共用合并原因/处置单元格；12-r18 原因原文“冷却水流量和最低值”照录；12-r22 补救末尾无句号照录。p7 识别码表 OZMa 2 O 写 150 g/h，p86 技术参数表写 158 g/h（英文版并存），两处照录不统一；针阀 (6)、角阀 (9)、压力调节器 (27) 编号与部件表不一致照录。
+    excerpt_date: '2026-12-30'
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3492,3 +3500,23 @@ cases:
     extra_urls:
     - https://www.docin.com/p-357157684.html
     - http://lib.cqvip.com/Qikan/Article/Detail?id=30780312
+  changshu-no3-waterworks-ozone-water-flow-interlock:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.chinaqikan.com/thesis/view/7093497
+    note: 期刊网公开全文页（2023-04-25 发布；页面未标注原期刊名、卷期，不能确认是否为正式期刊论文，按第三方转载页保守登记 third_party_copy）。作者朱怡雯，题名《南方地区水厂深度处理工艺改造中臭氧系统冬季运行策略优化》；对象为常熟市第三水厂 3×15 kg/h 臭氧系统（品牌/型号未写）。跨品牌/无型号级低置信弱旁证，仅支持“冬季工艺用水流量过低/断流→臭氧系统报警停机”原因方向；不挂冷却水流量，不借 PLC 参数/8%/30 min/20–30 min 吹扫，不把人工复位方式与 OZMa 自动重启混同，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  changzhou-no2-waterworks-ozonia-cfl5-cabinet-filter-overheat:
+    source_tier: industry_media
+    verified_at: '2026-12-30'
+    source_url: http://www.gzkanli.com.cn/new_page_82.htm
+    extra_urls:
+    - https://max.book118.com/html/2020/0616/6212223050002211.shtm
+    note: 康利科技官网“科普园地”转载王坚勇（常州自来水集团公司）《浅谈臭氧发生器的使用和维护》，行业公司网站转载，非政府、非期刊、非厂家 IOM；日期未标注。对象为常州第二水厂 OZONIA CFL-5 臭氧发生器。跨品牌/无型号级低置信弱旁证，仅支持“柜体通风滤网脏堵→系统过热保护停机→清洗滤网后恢复”的散热风路方向；不拆成功率件/高压变压器/空调/降低臭氧功率，不套 12 h、15840 h 或 CFL-5 参数，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  suzhou-xiangcheng-waterworks-ozone-cabinet-cooling-plate-scaling:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://www.szzls.com.cn/news_show.aspx?id=5533
+    note: 苏州市自来水有限公司官网“供水动态/供水建设”2021-12-21《新思路巧解大难题》，用水企业官网公开报道，非期刊、非厂家 IOM；署名相城水厂专技组（未署个人作者）。对象为相城水厂臭氧发生器机柜水冷却板（品牌/型号未写）。跨品牌/无型号级低置信弱旁证，仅借“冷却水通道结垢/堵塞→冷却水流量低报警→清除堵塞恢复”的机理方向；与 OZMa 臭氧发生器冷却水路不完全同结构，不挂温度高/过温，不套白醋/三天两夜/2 万元，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
