@@ -1,0 +1,125 @@
+id: mbr-membrane-toray-tmr140-high-permeate-solids
+equipment: MBR 膜组件/膜架（浸没式平板膜组件）
+applies_to:
+  brand: Toray Industries, Inc.（东丽；TORAY MEMBRAY）
+  series: MEMBRAY TMR140 Series 浸没式平板膜组件（AIRE-064-1-6 / 2013-04）
+  models:
+  - TMR140-050S
+  - TMR140-100S
+  - TMR140-200W
+  - TMR140-200D
+  - TMR140-400DW
+title: Toray TMR140 故障：产水悬浮物/浊度升高（膜元件或软管破损、产水管路泄漏或膜/产水线菌类滋生）
+phenomenon:
+- TMR140 产水悬浮物升高
+- TMR140 产水浊度升高
+- MBR膜组件产水浊度高
+- MBR膜组件产水SS高
+- 膜组件产水带泥
+- 产水侧污泥泄漏
+- The concentration of suspended solids in the permeate water has increased
+triage:
+- id: q1
+  ask: 停机隔离并泄压后检查产水侧：膜元件或聚氨酯产水软管是否破损、断裂或接口泄漏？
+  why: 对应 X-r8 膜元件或产水软管破损/断裂；注意即使原因在软管，元件内部仍可能污染。
+  options:
+  - key: element_tube
+    text: 是，发现膜元件破损或产水软管破裂/断开
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否，未发现膜元件或产水软管破损/断裂
+    then: q2
+  - key: unknown
+    text: 不确定，未检查膜元件或产水软管
+    then: q2
+- id: q2
+  ask: 检查产水集管/产水管路、接头、焊缝及腐蚀/泄漏（按手册不得对膜组件加压检漏）：是否确认产水管路泄漏？
+  why: 对应 X-r9 产水管路泄漏；处置为检查故障部位并消除故障。
+  options:
+  - key: piping_leak
+    text: 是，发现产水集管/管路泄漏或腐蚀穿孔
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否，未发现产水管路泄漏
+    then: q3
+  - key: unknown
+    text: 不确定，未检查产水管路
+    then: q3
+- id: q3
+  ask: 检查膜表面与产水线：是否有菌类滋生/生物污堵迹象（需对膜或产水线用低浓度次氯酸钠清洗）？
+  why: 对应 X-r10 膜或产水线菌类滋生；产水管路清洗用 100–200 mg/L 有效氯，勿与药洗浓度混淆。
+  options:
+  - key: germs
+    text: 是，膜表面或产水线有菌类滋生/生物污堵迹象
+    conclude:
+    - c3
+  - key: none
+    text: 否，未见膜或产水线菌类滋生
+    other: 膜元件/软管破损、产水管路泄漏、膜或产水线菌类滋生三条原因均未确认。请复核产水 TSS/浊度测点、产水侧阀门/管路与膜是否完好，并联系厂家/授权服务；不编造其他原因。
+  - key: unknown
+    text: 不确定，未检查膜表面或产水线
+    other: 尚未完成膜表面/产水线检查。请停机隔离后由受训人员按手册检查，未确认前不输出其他原因。
+causes:
+- id: c1
+  cause: 膜元件或产水软管破损/断裂（An element or tube has fractured.）
+  prior: high
+  confirm: 检查发现膜元件破损或聚氨酯产水软管破裂/断开；注意即使原因在软管，膜元件内部仍可能存在污染。
+  fix: 按手册原文封堵膜元件和集管喷嘴（Seal the element and manifold nozzle）；按手册 p40，膜元件更换仅在 TORAY 服务人员在场时进行，不得自行更换元件；换下的旧产水管不得复用，产水管路检查不得对膜组件加压。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r8）
+    quote: An element or tube has fractured.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r8）
+    quote: Seal the element and manifold nozzle*1.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING 表注 *1，p56
+    quote: '*1: Even if a cause is found in the tube, there still is the possibility of contamination inside the element. Thus, seal the element and manifold nozzle.'
+- id: c2
+  cause: 产水管路/集管泄漏（A leakage has occurred in the permeated water piping.）
+  prior: high
+  confirm: 检查确认产水集管/产水管路、接头或焊缝腐蚀/泄漏；带压检漏时不得对膜组件加压。
+  fix: 按手册原文检查故障部位并消除故障（Inspect the faulty part*2 and correct the fault.）；不得对膜组件加压检漏。同型号 TMR140-400DW 梅窝案例为海水侵入致 SS316 集水管/框架腐蚀、污泥漏入产水侧，Toray 以 PP 替换部件恢复；该案例只作同型号厂商来源案例，不把 18,000 ppm 盐度、PP 部件或更换数量写成本系列通用阈值/强制方案。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r9）
+    quote: A leakage has occurred in the permeated water piping.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r9）
+    quote: Inspect the faulty part*2 and correct the fault.
+  - type: case
+    case_id: toray-tmr140-muiwo-seawater-manifold-corrosion-2021
+    title: Wastewater Treatment Upgrade with Toray's MEMBRAY™ Membrane Bioreactor at Mui Wo Sewage Treatment Works
+    author: Toray Industries, Inc.（Toray 官网案例研究，非独立第三方）
+    year: 2021
+    venue: Toray 官网案例 PDF（code 03-HK-MB2-MuiWo-202108）
+    note: 同品牌同型号（Toray TMR140-400DW）厂商官网自述案例（manufacturer_article），具体厂香港梅窝污水厂；仅支持产水管路/集水管腐蚀泄漏→污泥漏入产水侧→产水浊度升高→PP 替换部件恢复在线，不支撑 X-r8/X-r10 或其他原因；非独立第三方核验，无 TSS/NTU/修复时长数值，不套用 18,000 ppm 盐度、3,700/7,400 m³/d、4 trains×7 modules、560 m² 等项目参数；型号级不等同全系列，不计为独立第三方案例。
+    quote: Salinity levels in the feed increased to as high as 18,000 ppm causing corrosion of some stainless steel SS316 components throughout the plant including the manifolds on some of the MBR modules. Eventually, sludge leaked into the permeate side and resulted in high turbidity levels. In response, Toray provided replacement parts made of polypropylene and brought the MBR system online without interrupting operations for an extended amount of time.
+- id: c3
+  cause: 膜或产水线菌类滋生（Germs are generated on the membrane or the permeate line.）
+  prior: medium
+  confirm: 检查发现膜表面或产水线存在菌类滋生/生物污堵迹象，产水悬浮物/浊度升高。
+  fix: 按手册原文清洗产水管路：向产水管路注入有效氯浓度 100–200 mg/L 的次氯酸钠溶液（To clean the permeated water piping, inject into it a sodium hypochlorite solution with an effective chlorine concentration of 100 to 200 mg/L.）；该浓度是产水管路消毒浓度，不是膜元件化学清洗的 2,000–6,000 mg/L；NaClO 严禁与酸/草酸/柠檬酸混合，按化学品规程防护。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r10）
+    quote: Germs are generated on the membrane or the permeate line.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r10）
+    quote: To clean the permeated water piping, inject into it a sodium hypochlorite solution with an effective chlorine concentration of 100 to 200 mg/L.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、突然异常声响/振动、轴承温升过高或大量漏水时立即停机断电并撤人。检查鼓风机、曝气管、膜组件、产水管或化学清洗前必须停机、断电、验电并挂牌上锁（LOTO），关闭相关阀门并泄压；进入膜池按有限空间规程审批、通风检测并设监护人。安全门按本手册：无空气时抽吸泵绝不能运行，启动擦洗空气后延迟 1 分钟才允许抽吸；药洗时停止曝气、注药压力不得大于 10 kPa（100 mbar），NaClO 严禁与酸/草酸/柠檬酸混合；未知型号不输出型号级阈值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按本手册维护周期保持设备良好：每日检查擦洗曝气均匀/风量/压力并至少清洗曝气管一次；TMP 比初期升 5 kPa 或每 6 个月化学清洗（先到）；产水管和固定垫片每 3 年或劣化更换；元件由 TORAY 服务人员在场更换。具体参数、备件和检修资格以随机手册与铭牌为准；未知型号不输出型号级阈值，不套用其他品牌/系列。

@@ -1,0 +1,85 @@
+id: mbr-membrane-toray-tmr140-low-aeration
+equipment: MBR 膜组件/膜架（浸没式平板膜组件）
+applies_to:
+  brand: Toray Industries, Inc.（东丽；TORAY MEMBRAY）
+  series: MEMBRAY TMR140 Series 浸没式平板膜组件（AIRE-064-1-6 / 2013-04）
+  models:
+  - TMR140-050S
+  - TMR140-100S
+  - TMR140-200W
+  - TMR140-200D
+  - TMR140-400DW
+title: Toray TMR140 故障：曝气量低于标准（擦洗鼓风机故障或曝气管堵塞）
+phenomenon:
+- TMR140 曝气量低于标准
+- TMR140 擦洗风量不足
+- MBR膜组件曝气量低
+- 平板膜组件风量低
+- 膜组件擦洗风量低
+- 曝气量低于标准
+- The air diffusion rate is below the standard level
+triage:
+- id: q1
+  ask: 按手册检查擦洗鼓风机（停机隔离后由设备/电气人员检查）：是否确认鼓风机故障（停转、电机异常、风量不足等）？
+  why: 对应 X-r1 鼓风机故障；手册处置只写 Check the blower。
+  options:
+  - key: blower_fault
+    text: 是，确认鼓风机故障或不能正常供风
+    conclude:
+    - c1
+  - key: blower_ok
+    text: 否，鼓风机运行/出风看似正常
+    then: q2
+  - key: unknown
+    text: 不确定，未检查鼓风机
+    then: q2
+- id: q2
+  ask: 确认鼓风机出风正常后，停机隔离并检查膜组件曝气管/扩散器：是否确认曝气管堵塞？
+  why: 对应 X-r2 曝气管堵塞；清洗后用风量/曝气均匀性验证。
+  options:
+  - key: diffuser_clogged
+    text: 是，检查发现曝气管/扩散器孔堵塞
+    conclude:
+    - c2
+  - key: both_ok
+    text: 否，鼓风机与曝气管均未确认故障
+    other: 鼓风机与曝气管两条原因均未确认。请复核风量/压力测点、擦洗风管阀门和鼓风机运行状态，并对照本型号随机手册的擦洗风量标准（Table VII-1）检查；不要套用其他品牌或结构的风量/压力数值。
+  - key: unknown
+    text: 不确定，未检查曝气管
+    other: 尚未确认曝气管是否堵塞。请停机隔离后由受训人员检查并按手册清洗曝气管；未确认前不输出其他型号的风量/压力阈值。
+causes:
+- id: c1
+  cause: 擦洗鼓风机故障（The blower is broken）
+  prior: medium
+  confirm: 按手册检查鼓风机，确认鼓风机停转、电机异常或不能正常供风。
+  fix: 按手册原文检查鼓风机（Check the blower）；由设备/电气人员按鼓风机与电气规程处理，本故障表不展开鼓风机内部故障，不套用其他品牌参数。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r1）
+    quote: The blower is broken
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r1）
+    quote: Check the blower.
+- id: c2
+  cause: 曝气管堵塞（The air diffusers are clogged.）
+  prior: medium
+  confirm: 停机隔离后检查发现膜组件曝气管/扩散器孔堵塞，清洗后风量/曝气恢复。
+  fix: 按手册原文清洗曝气管（Clean the air diffusers）；按手册 §VIII.2 每日至少清洗一次，清洗时停止过滤，恢复曝气后再启动过滤，防止污泥倒流入鼓风机。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r2）
+    quote: The air diffusers are clogged.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r2）
+    quote: Clean the air diffusers.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、突然异常声响/振动、轴承温升过高或大量漏水时立即停机断电并撤人。检查鼓风机、曝气管、膜组件、产水管或化学清洗前必须停机、断电、验电并挂牌上锁（LOTO），关闭相关阀门并泄压；进入膜池按有限空间规程审批、通风检测并设监护人。安全门按本手册：无空气时抽吸泵绝不能运行，启动擦洗空气后延迟 1 分钟才允许抽吸；药洗时停止曝气、注药压力不得大于 10 kPa（100 mbar），NaClO 严禁与酸/草酸/柠檬酸混合；未知型号不输出型号级阈值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按本手册维护周期保持设备良好：每日检查擦洗曝气均匀/风量/压力并至少清洗曝气管一次；TMP 比初期升 5 kPa 或每 6 个月化学清洗（先到）；产水管和固定垫片每 3 年或劣化更换；元件由 TORAY 服务人员在场更换。具体参数、备件和检修资格以随机手册与铭牌为准；未知型号不输出型号级阈值，不套用其他品牌/系列。

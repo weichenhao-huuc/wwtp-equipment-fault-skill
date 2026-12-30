@@ -636,6 +636,12 @@ manuals:
     source_url: https://documents.dnrec.delaware.gov/Admin/Documents/dnrec-hearings/2020-P-W-0014/operations/2012-Operation-and-Maintenance-Manual-Part-1.pdf
     note: 'World Water Works, Inc.《Operation and Maintenance Manual — Dissolved Air Flotation (DAF)》（RSP-6L，Mountaire Selbyville, DE，Job # WWW 11-225，P.O. # 10-275-0001，Manual revision 3.0，封面签署 2012-05-25，英文；DNREC 公开听证卷宗 2020-P-W-0014 托管的厂商完整 O&M 手册扫描 PDF，带网页文本抽取层/OCR；非厂商官网直链；主手册印刷页 1–61 + 未连续编号表单/图纸 + 嵌入 Nikuni 泵手册/Roots 鼓风机手册等附件，DNREC 为 Part 1 分卷、整卷 PDF 总页数未核）。只覆盖 RSP-6L 2012 年 Mountaire Selbyville 项目成套装置（供货范围 without flocculator；2 运行 + 1 安装备用 Nikuni M80SP-1 40 HP 溶气泵、3 台 Boerger PL200 5 HP 污泥泵、Motovario 5 HP 刮渣减速电机、斜板/链条刮板/底部集泥锥/出水堰、NEMA 4 控制柜），不含 World Water Works 其他系列/项目、传统溶气罐+释放器 DAF、CAF/电絮凝/隔油气浮及独立加药/泵/鼓风机/控制柜。第 6.E.c 节 Troubleshooting（p.56–57）3 表 26 行 6.E.c-r1–r26 逐行摘录；OCR `roto meter`、`Solids build up`、r1 处置列序错位、封面 2400/2100 GPM MAX 并存、正文 1–2" 与 r23 about 6" 并存、Part 1 总页数未确认均照录标注。'
     excerpt_date: '2026-12-30'
+  mbr-membrane-toray-tmr140:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.water.toray/knowledge/manual/pdf/Instruction_Manual_TMR140Series_201304.pdf
+    note: 'Toray Industries, Inc.《Submerged Membrane Module for MBR TORAY “MEMBRAY” “TMR140 Series” Instruction Manual》（文档号 AIRE-064-1-6，封面 Published April 2013，69 个 PDF 页：主文封面/目录+印刷页 1–57，PDF 61–68 空白，PDF 69 附件 The paper filtration test measurement procedure；英文），Toray 官网公开完整原厂 IOM PDF。只覆盖 TMR140 Series 5 个型号（TMR140-050S/100S/200W/200D/400DW）浸没式平板膜组件（element block + aeration block；膜元件 TSP-50150，PVDF+PET 无纺布平板膜/ABS 支撑板，单张 1.4 m²，名义孔径 0.08 µm）及产水集管/聚氨酯产水管/曝气管/固定垫片；不含抽吸泵、鼓风机、PLC 控制柜、加药装置等外围设备，不含 Toray TMR090/NHP210/NHPA 等其他系列及 Kubota/三菱/Memstar/Koch/SUEZ/碧水源等其他厂家。Table X-1 Troubleshooting（p56 / PDF p59）4 问题/10 原因行，主审核定 cause_key X-r1–X-r10；Table III-3 运行范围（pH 5–10、温度 5–40°C、MLSS ≤18,000 mg/L、TMP ≤20 kPa、药洗注入 ≤10 kPa）与 Table VII-1 标准运行条件（pH 6–8、温度 15–40°C、MLSS 7,000–18,000 mg/L、DO ≥1.0 mg/L、通量 ≤0.75 m³/m²/d、擦洗风量 650/1,300/2,600/1,500/3,000 NL/min/Module）口径不同，均照录不统一；Appendix 仅含 paper filtration test，不含 Assembly/Guide Rail/Hangers 图纸；无控制器/PLC/传感器故障码，无泵/鼓风机/加药内部故障表。'
+    excerpt_date: '2026-12-30'
   self-cleaning-filter-amiad-m100:
     source_tier: official_pdf
     verified_at: '2026-12-30'
@@ -651,6 +657,16 @@ manuals:
       ProMinent 官方公开中文完整操作说明书《Ozone Generation System OZONFILT OZMa — Operating Instructions》（部件号 983763，文档号 BA OF 003 03/21 ZH，版次 03/21，112 页，中文，prominent.de 直链；英文版 986323 BA OF 035 03/21 EN，116 页，仅版本对照）。只覆盖 OZONFILT OZMa 1-6 A/O 臭氧发生设备主机及出厂集成部分；p28 扩展附件（剩余臭氧吸除器、臭氧报警器、氧气报警器、混合装置、压缩机、氧气供给设备、反应容器）不计入主机范围，仅保留故障表单列的选装传感器/臭氧报警器条目。第 12 章故障表 p80–83 共 29 行/29 个 cause_key（12-r1–12-r29）逐行摘录；同故障编号 1/2/3/4/5/6,32/7 各两行分别保留；p83 的 12-r27–r29（33/34/35）共用合并原因/处置单元格；12-r18 原因原文“冷却水流量和最低值”照录；12-r22 补救末尾无句号照录。p7 识别码表 OZMa 2 O 写 150 g/h，p86 技术参数表写 158 g/h（英文版并存），两处照录不统一；针阀 (6)、角阀 (9)、压力调节器 (27) 编号与部件表不一致照录。
     excerpt_date: '2026-12-30'
 cases:
+  toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-30'
+    source_url: https://www.water.toray/knowledge/casestudy/pdf/CaseStudies_WWT_MBR_MuiWoHK.pdf
+    extra_urls:
+    - https://www.water.toray/knowledge/casestudy/pdf/CaseStudies_MuiWoMBR.pdf
+    - https://www.water.toray/ja/knowledge/casestudy/pdf/CaseStudies_WWT_MBR_MuiWoHK_JP.pdf
+    - https://www.water.toray/knowledge/casestudy/
+    note: 'Toray Industries, Inc. 官网案例研究《Wastewater Treatment Upgrade with Toray''s MEMBRAY™ Membrane Bioreactor at Mui Wo Sewage Treatment Works》（2021 英文版 PDF，code 03-HK-MB2-MuiWo-202108；2020 英文版 code MC-CS-TMBJ-MUIWO-2002、日文版为同一事件，去重计 1 篇），厂商自述案例（manufacturer_article，非独立第三方核验）。对象为香港梅窝污水厂 Toray TMR140-400DW 浸没式平板膜组件（4 trains×7 modules）；海水侵入盐度最高 18,000 ppm 致部分 SS316 部件腐蚀（含部分 MBR 膜组件集水管；日文版明确“フレームおよび集水管(材質:SUS316)”），污泥漏入产水侧导致产水高浊度，Toray 提供 PP 替换部件恢复系统在线且较长时间未中断运行。同品牌同系列同型号、型号级；仅支持 X-r9 产水管路/集管泄漏，不支撑 X-r8/X-r10 或其他原因；无 TSS/NTU/修复时长/腐蚀部件数量数值，不套 18,000 ppm、3,700/7,400 m³/d、4 trains×7 modules、560 m² 等项目参数，不计为独立第三方。'
+    excerpt_date: '2026-12-30'
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
     verified_at: '2026-12-29'

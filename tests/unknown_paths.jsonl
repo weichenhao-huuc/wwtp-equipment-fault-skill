@@ -303,3 +303,6 @@
 {"id": "up303", "type": "ozone-generator", "answers": ["r28"], "expect_outcome": "o_r28", "expect_level": "suspected"}
 {"id": "up304", "type": "ozone-generator", "answers": ["r29"], "expect_outcome": "o_r29", "expect_level": "suspected"}
 {"id": "up305", "type": "ozone-generator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up306", "type": "mbr-membrane", "answers": ["high_solids", "piping_leak"], "expect_outcome": "o_piping_leak", "expect_level": "confirmed"}
+{"id": "up307", "type": "mbr-membrane", "answers": ["air_low", "blower"], "expect_outcome": "o_blower", "expect_level": "confirmed"}
+{"id": "up308", "type": "mbr-membrane", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

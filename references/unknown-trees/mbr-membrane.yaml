@@ -1,0 +1,151 @@
+schema_version: 1
+id: mbr-membrane
+name: MBR 膜组件/膜架（未确认系列/型号）
+category: filtration-membrane
+catalog_status: active
+safety:
+- 检查膜组件、产水集管/软管、曝气管、鼓风机、抽吸泵或化学清洗系统前必须停机、切断电源、验电并挂牌上锁（LOTO），关闭相关阀门并隔离/泄压；进入 MBR 膜池、膜车间或池边平台按有限空间、通风、气体检测、防坠落和监护规程执行，禁止单独入池或运行中伸手入池。
+- 安全门：无擦洗空气时抽吸泵绝不能运行；启动擦洗空气后应待足够延时后才允许抽吸（具体以随机手册为准）；膜池低液位或高 TMP 时按随机手册停抽；化学清洗时停止曝气，注药压力不得超过随机手册上限，严禁用泵直接强压注入；次氯酸钠严禁与酸、草酸、柠檬酸或重金属混合（产生有毒氯气）。
+- 污泥、产水、化学清洗液和膜湿润表面存在生物/化学与滑倒风险，按现场规程佩戴手套、护目镜/面罩、防化用品；接触污水或药剂后按规程洗消；出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水/漏泥或人员受伤时立即停机断电并撤人。
+- 未知型号不输出跨膜压差、流量、风量、MLSS、DO、pH、温度、药洗浓度/注入压力、污泥粘度、膜面积或轴承温度/振动等具体阈值，不套用 Toray TMR140 或其他品牌/系列数值；膜元件更换、化学清洗和电气/PLC 检查由受训人员/厂家授权服务按随机手册执行。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      air_low:
+        text: 擦洗曝气量低于标准、风量不足或曝气明显变弱
+        next: q_air_low
+      air_uneven:
+        text: 曝气不均匀（模块内或模块之间）
+        next: q_air_uneven
+      low_flow:
+        text: 产水流量下降、产水量降低或跨膜压差（TMP）升高
+        next: q_flow
+      high_solids:
+        text: 产水悬浮物/浊度升高、产水带泥或产水侧漏泥
+        next: q_solids
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_air_low:
+    ask: 停机隔离后按随机手册检查擦洗鼓风机与膜组件曝气管/扩散器：最符合哪项？
+    options:
+      blower:
+        text: 鼓风机故障、停转、过载或不能正常供风
+        result: o_blower
+      diffuser:
+        text: 鼓风机出风正常，但曝气管/扩散器堵塞、压损高或清洗后风量恢复
+        result: o_diffuser_low
+      unknown:
+        text: 不确定，未检查鼓风机或曝气管
+        result: o_need_observation
+  q_air_uneven:
+    ask: 逐模块检查曝气管/扩散器及膜组件元件箱/膜架底部：最符合哪项？
+    options:
+      module_diffuser:
+        text: 仅部分模块/模块内曝气管或扩散器堵塞导致曝气不均
+        result: o_uneven_diffuser
+      trash:
+        text: 元件箱/膜架底部卡有垃圾、杂物，或预处理系统异常
+        result: o_trash
+      unknown:
+        text: 不确定，未检查曝气管或元件箱底部
+        result: o_need_observation
+  q_flow:
+    ask: 核对曝气、膜面污泥、化学清洗记录和污泥性状（不拆膜元件）：最符合哪项？
+    options:
+      clogged:
+        text: 膜污染/膜堵塞加重，按随机手册化学清洗后可恢复
+        result: o_membrane_clogged
+      uneven_air:
+        text: 曝气不均或风量异常，膜面有污泥沉积
+        result: o_sludge_from_air
+      sludge:
+        text: 污泥性状异常（MLSS/粘度/DO/pH/水温/含油/负荷等）使过滤性变差
+        result: o_sludge_property
+      unknown:
+        text: 不确定，未完成曝气/药洗/污泥性状核对
+        result: o_need_observation
+  q_solids:
+    ask: 停机隔离并泄压后检查产水侧：最符合哪项？
+    options:
+      element_tube:
+        text: 膜元件破损或产水软管破裂/断开/接口泄漏
+        result: o_element_tube
+      piping_leak:
+        text: 产水集管/管路、接头或焊缝泄漏（含腐蚀穿孔）
+        result: o_piping_leak
+      germs:
+        text: 膜表面或产水线有菌类滋生/生物污堵迹象
+        result: o_germs
+      unknown:
+        text: 不确定，未检查膜元件、产水软管或产水管路
+        result: o_need_observation
+outcomes:
+  o_blower:
+    level: confirmed
+    title: 已发现擦洗鼓风机故障或供风异常
+    finding: 检查确认擦洗鼓风机故障、停转、过载或不能正常供风，可解释曝气量低于标准。
+    action: 由设备/电气人员按随机手册和鼓风机规程检查、修复或更换鼓风机；检查前停机断电挂牌上锁并隔离风管，恢复供风后确认曝气量与均匀性；不套用其他品牌鼓风机参数。
+    needs: 随机手册、鼓风机运行/过载记录、风量/压力读数
+  o_diffuser_low:
+    level: confirmed
+    title: 已发现膜组件曝气管/扩散器堵塞
+    finding: 鼓风机供风正常而曝气管/扩散器堵塞，清洗后风量或曝气恢复，可解释曝气量低于标准。
+    action: 按随机手册执行曝气管清洗（通常需停过滤、隔离曝气并防止污泥倒流），恢复曝气后再启动过滤；建立每日/定期清洗与检查记录，具体频次以随机手册为准。
+    needs: 随机手册、曝气管清洗记录、风量/压力读数
+  o_uneven_diffuser:
+    level: confirmed
+    title: 已发现模块/模块内曝气管堵塞导致曝气不均
+    finding: 逐模块检查发现部分模块或模块内曝气管/扩散器堵塞，可解释曝气不均匀。
+    action: 按随机手册清洗堵塞模块的曝气管/扩散器，清洗后逐模块核对曝气均匀性；同时排查供气分配与鼓风机，不擅自改动曝气支管。
+    needs: 随机手册、逐模块曝气检查记录、清洗后复查记录
+  o_trash:
+    level: confirmed
+    title: 已发现元件箱/膜架底部卡垃圾或预处理异常
+    finding: 检查发现膜组件元件箱/膜架底部卡有垃圾、杂物，和/或预处理系统存在需纠正的运行维护问题，可解释曝气不均。
+    action: 按随机手册检查预处理系统、检查膜组件并纠正预处理运行维护；需要清理/吊装膜组件时按有限空间和吊装规程由受训人员执行，不自行拆膜元件。
+    needs: 随机手册、预处理格栅/筛网检查记录、膜组件检查照片
+  o_membrane_clogged:
+    level: confirmed
+    title: 已确认膜污染/膜堵塞加重
+    finding: 产水流量下降或 TMP 升高，按随机手册药洗触发条件判断膜污染堵塞，且化学清洗后可恢复。
+    action: 按随机手册执行化学清洗（药种、浓度、注入压力、浸泡时间、停曝气及药洗后产水回流/检测全部按随机手册）；严禁用泵强压注入，次氯酸钠严禁与酸类混合；药洗由受训人员按化学品规程执行。
+    needs: 随机手册、TMP/流量趋势记录、化学清洗记录
+  o_sludge_from_air:
+    level: suspected
+    title: 高度怀疑曝气不均导致膜面污泥沉积
+    finding: 曝气不均匀或风量异常，膜面有污泥沉积，可解释产水流量下降或 TMP 升高。
+    action: 按随机手册检查鼓风机并清洗曝气管改善曝气，随后执行化学清洗；确认曝气均匀后再恢复按手册运行，不把膜面污泥沉积与单纯药洗混为一谈。
+    needs: 随机手册、曝气均匀性/风量检查记录、膜面照片、化学清洗方案
+  o_sludge_property:
+    level: confirmed
+    title: 已发现污泥性状异常使过滤性变差
+    finding: MLSS、污泥粘度、DO、pH、水温、含油异常组分、BOD 负荷或原水营养异常，污泥过滤性变差，可解释产水流量下降或 TMP 升高。
+    action: 按随机手册和工艺规程改善污泥性状：调整剩余污泥排放量、防止油类等异常组分进入、调整 BOD 负荷、调整原水水质（投加氮磷等）；不套用其他系列 MLSS/粘度/DO/pH 阈值。
+    needs: 随机手册、MLSS/DO/pH/温度/粘度/含油等化验记录
+  o_element_tube:
+    level: confirmed
+    title: 已发现膜元件破损或产水软管破裂/断开
+    finding: 产水悬浮物/浊度升高，检查发现膜元件破损或产水软管破裂/断开/接口泄漏；即使原因在软管，元件内部仍可能污染。
+    action: 按随机手册封堵膜元件和集管喷嘴；膜元件和产水软管更换由厂家/授权服务按随机手册执行，不得自行更换或复用旧软管；产水管路检查不得对膜组件加压。
+    needs: 随机手册、膜元件/产水软管检查结果、产水 TSS/浊度记录
+  o_piping_leak:
+    level: confirmed
+    title: 已发现产水集管/产水管路泄漏
+    finding: 产水悬浮物/浊度升高，检查发现产水集管/产水管路、接头或焊缝泄漏（含腐蚀穿孔），可解释污泥/悬浮物进入产水侧。
+    action: 按随机手册检查故障部位并由受训人员/厂家服务修复；带压检漏时不得对膜组件加压；同品牌同型号案例仅作该型号辅助证据，未知型号不套用其盐度、材质或更换数量。
+    needs: 随机手册、产水管路/集管检查记录、产水 TSS/浊度记录
+  o_germs:
+    level: suspected
+    title: 高度怀疑膜或产水线菌类滋生
+    finding: 膜表面或产水线存在菌类滋生/生物污堵迹象，产水悬浮物/浊度升高。
+    action: 按随机手册清洗膜/产水管路（消毒药剂、浓度、注入方式和接触时间按随机手册）；产水线消毒浓度与膜元件化学清洗浓度不同，不得混用；次氯酸钠严禁与酸类混合，清洗由受训人员按化学品规程执行。
+    needs: 随机手册、膜面/产水线检查记录、清洗方案
+  o_need_observation:
+    level: teardown
+    title: 现场信息不足，先观察并补齐关键读数
+    finding: 目前说不清现象或未完成鼓风机、曝气管、膜组件、产水管路或污泥性状检查，无法收敛到具体方向。
+    action: 保持安全运行或按规程停机，记录产水流量、TMP、产水浊度/TSS、擦洗风量/压力、膜池液位、MLSS/DO/pH/水温、鼓风机与抽吸泵状态及报警原文；按随机手册补齐检查，未知型号不套用具体阈值。
+    needs: 铭牌（品牌/系列/型号）、随机手册；产水流量/TMP/浊度/TSS 读数；曝气与污泥性状记录；膜组件/产水管路照片

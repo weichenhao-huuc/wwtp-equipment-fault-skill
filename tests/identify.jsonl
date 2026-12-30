@@ -466,3 +466,6 @@
 {"id": "i472", "text": "臭氧发生器 气体流量过低", "expect": "type:ozone-generator"}
 {"id": "i473", "text": "臭氧消毒设备 冷却水流量过低", "expect": "type:ozone-generator"}
 {"id": "i474", "text": "臭氧发生系统 臭氧泄漏报警", "expect": "type:ozone-generator"}
+{"id": "i475", "text": "MBR膜组件 产水悬浮物升高", "expect": "type:mbr-membrane"}
+{"id": "i476", "text": "平板膜组件 曝气量低", "expect": "type:mbr-membrane"}
+{"id": "i477", "text": "TMR140-400DW MBR膜组件 产水浊度升高", "expect": "line:mbr-membrane-toray-tmr140"}

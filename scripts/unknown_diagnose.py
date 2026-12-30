@@ -80,6 +80,7 @@ CARD_TO_TYPE = {
     "sodium_hypochlorite_generator": "sodium-hypochlorite-generator",
     "chlorine_dioxide_generator": "chlorine-dioxide-generator",
     "daf_flotation": "dissolved-air-flotation",
+    "mbr_membrane": "mbr-membrane",
     "self_cleaning_filter": "self-cleaning-filter",
     "bio_odor_control": "bio-odor-control",
     "sludge_scraper": "scraper",

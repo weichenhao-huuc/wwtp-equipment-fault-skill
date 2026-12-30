@@ -1286,9 +1286,9 @@ categories:
 
   - id: filtration-membrane
     name: 过滤膜与深度处理设备
-    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器]
-    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 进水前处理区, 循环冷却水/给水管道]
-    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污；不得把两类结构或故障混用]
+    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器, MBR膜组件, MBR膜架, MBR膜箱, 浸没式平板膜组件, 中空纤维膜组件]
+    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 进水前处理区, 循环冷却水/给水管道, 膜生物反应器(MBR)膜池]
+    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污，MBR膜组件/膜架为浸没在活性污泥液中的膜组件（平板膜或中空纤维膜）+产水集管/曝气擦洗，配抽吸泵/鼓风机/PLC等外围设备；不得把三类结构或故障混用]
     types:
       - id: fiber-disc-filter
         name: 纤维转盘滤池（纤维转盘过滤装置/微滤布过滤机）
@@ -1365,6 +1365,41 @@ categories:
               - self-cleaning-filter-amiad-m100-high-dp-coarse-filter
               - self-cleaning-filter-amiad-m100-no-flow
               - self-cleaning-filter-amiad-m100-controller-malfunction
+
+      - id: mbr-membrane
+        name: MBR 膜组件/膜架（浸没式膜生物反应器膜组件）
+        status: active
+        aka: [MBR膜组件, MBR膜架, MBR膜箱, 浸没式MBR膜组件, 浸没式膜组件, 膜生物反应器膜组件, 平板膜组件, 平板膜MBR, 中空纤维膜组件, 帘式膜组件, MEMBRAY, TMR140, TMR140 Series, 东丽MBR, Toray MBR]
+        typical_locations: [MBR膜池, 膜生物反应器, 膜车间, 中水/回用处理段]
+        traits:
+          - 浸没在活性污泥液中的膜组件/膜架（膜箱），由膜元件（平板膜或中空纤维帘式膜）与产水集管/软管、曝气擦洗装置（粗气泡曝气块或膜擦洗曝气管）及框架/膜架组成
+          - 靠抽吸泵或重力负压抽水产水，间歇过滤/松弛运行；连续空气擦洗膜面，配产水流量计、跨膜压差（TMP）压力测点、膜池液位计、空气流量计和 PLC 控制柜
+          - 配膜擦洗鼓风机、抽吸泵、反洗/药洗加药装置等外围设备；故障诊断按膜组件本体故障表（曝气量/曝气不均、产水流量下降/TMP升高、产水悬浮物升高）与外围泵/鼓风机/加药设备分开
+        excludes:
+          - 纤维转盘滤池/纤维滤布滤盘（属 fiber-disc-filter，池内圆盘滤布+反抽吸泵）
+          - 自清洗过滤器（属 self-cleaning-filter，压力式筒体粗/细滤网+水力转子/吸嘴扫描）
+          - 转鼓格栅/网板格栅/阶梯格栅/螺旋格栅（属 screening）
+          - 砂滤池/多介质过滤器/滤头滤板（颗粒滤料或滤头滤板过滤）
+          - 超滤/反渗透/NF 压力式膜系统（膜壳、卷式膜元件、高压泵/段间压差/阻垢剂加药）
+          - MBBR/悬浮填料、生物接触氧化填料（移动床生物膜或固定填料，无膜过滤）
+          - 独立鼓风机、独立抽吸泵、独立加药装置、独立 PLC 控制柜（属各自类型，不并入本类型）
+          - 污泥脱水机/叠螺/带式/离心脱水机、板框压滤机
+        note: 当前仅收录 Toray Industries, Inc.（东丽）MEMBRAY TMR140 Series 浸没式平板膜组件一条 active 系列（mbr-membrane-toray-tmr140；AIRE-064-1-6 / 2013-04；覆盖 TMR140-050S/100S/200W/200D/400DW 五个型号；元件 TSP-50150）。碧水源、Memstar、Koch PURON、Kubota、三菱化学、SUEZ/Veolia、Toray 其他系列（TMR090/NHP210/NHPA 等）及其他厂家/结构未收录，不套用；本类型是MBR 膜组件/膜架，平板膜与中空纤维膜结构不同、故障表/清洗参数不得互套；不并入纤维转盘滤池、自清洗过滤器、转鼓格栅、砂滤池、超滤/反渗透、MBBR 填料、独立鼓风机/抽吸泵/加药装置、脱水机。Table X-1（p56）4 问题/10 原因行按 4 条条目收录（X-r1–X-r10）：P1 曝气量低（X-r1 鼓风机故障、X-r2 曝气管堵塞）；P2 曝气不均（X-r3 模块曝气管堵塞、X-r4 元件箱底部卡垃圾）；P3 产水流量下降/TMP 升高（X-r5 膜堵塞、X-r6 曝气不均污泥沉积、X-r7 污泥性状异常）；P4 产水悬浮物升高（X-r8 元件或软管破损、X-r9 产水管路泄漏、X-r10 膜/产水线菌类滋生）。C 阶段同品牌同型号案例 1 篇（toray-tmr140-muiwo-seawater-manifold-corrosion-2021，Toray 官网自述 manufacturer_article，Mui Wo 厂 TMR140-400DW 海水侵入致 SS316 集水管腐蚀漏泥、换 PP 部件，仅挂 X-r9，不计独立第三方、不套 18,000 ppm/流量等数值）；其余 9 条原因同品牌同型号公开案例 0 条。手册 Table III-3 与 Table VII-1 的 pH 5–10 vs 6–8、温度 5–40°C vs 15–40°C、擦洗风量范围 vs 标准单值、PDF 附件仅有 paper filtration test 等内部差异均照录不统一；无控制器/PLC 故障码、无传感器故障码、无泵/鼓风机/加药内部故障表。
+        lines:
+          - id: mbr-membrane-toray-tmr140
+            brand: Toray Industries, Inc.（东丽；TORAY MEMBRAY）
+            series: MEMBRAY TMR140 Series 浸没式平板膜组件（AIRE-064-1-6 / 2013-04）
+            models: [TMR140-050S, TMR140-100S, TMR140-200W, TMR140-200D, TMR140-400DW]
+            status: active
+            manual: mbr-membrane-toray-tmr140
+            aliases: [Toray, 东丽, TORAY, MEMBRAY, MEMBRAY TMR140, TMR140, TMR140 Series, TMR140-050S, TMR140-100S, TMR140-200W, TMR140-200D, TMR140-400DW, TSP-50150, 东丽MBR, 东丽 MBR, 东丽平板膜, 东丽平板膜组件, Toray MBR, Toray TMR140, mbr-membrane-toray-tmr140]
+            note: >-
+              主源为 Toray Industries, Inc. 官网公开完整英文 IOM《Submerged Membrane Module for MBR TORAY “MEMBRAY” “TMR140 Series” Instruction Manual》（文档号 AIRE-064-1-6，封面 Published April 2013，69 个 PDF 页：主文封面/目录+印刷页 1–57、PDF 61–68 空白、PDF 69 附件 paper filtration test；来源性质 official_pdf）。只收 TMR140 Series 5 个型号（TMR140-050S/100S/200W/200D/400DW）浸没式平板膜组件（element block + aeration block；膜元件 TSP-50150，PVDF+PET 无纺布平板膜/ABS 支撑板，单张 1.4 m²，0.08 µm）及手册列出的产水集管/聚氨酯产水管/曝气管/固定垫片；不含抽吸泵、鼓风机、PLC 控制柜、加药装置等外围设备，不含 Toray TMR090/NHP210/NHPA 等其他系列，不含 Kubota/三菱/Memstar/Koch/SUEZ/碧水源等其他厂家。X. TROUBLESHOOTING Table X-1（p56 / PDF p59）4 个问题/10 条原因行，按 4 条条目收录（X-r1–X-r10）：P1 曝气量低（X-r1 鼓风机故障、X-r2 曝气管堵塞）、P2 曝气不均（X-r3 模块曝气管堵塞、X-r4 元件箱底部卡垃圾）、P3 产水流量下降或 TMP 升高（X-r5 膜污染堵塞、X-r6 曝气不均污泥沉积、X-r7 污泥性状异常）、P4 产水悬浮物升高（X-r8 元件或软管破损、X-r9 产水管路泄漏、X-r10 膜/产水线菌类滋生）。手册 Table III-3（运行范围 pH 5–10、温度 5–40°C、MLSS ≤18,000 mg/L、TMP ≤20 kPa、药洗注入 ≤10 kPa）与 Table VII-1 标准运行条件（pH 6–8、温度 15–40°C、MLSS 7,000–18,000 mg/L、DO ≥1.0 mg/L、通量 ≤0.75 m³/m²/d、擦洗风量 050S 650/100S 1,300/200W 2,600/200D 1,500/400DW 3,000 NL/min/Module）不同口径均照录不统一；TMP 较初期 +5 kPa 药洗报警、≥20 kPa 高报停抽；无控制器/PLC 故障码、无传感器故障码、无泵/鼓风机/加药内部故障表，Appendix 仅含 paper filtration test，不含 Assembly/Guide Rail/Hangers 图纸。C 区同品牌同型号案例 1 篇（toray-tmr140-muiwo-seawater-manifold-corrosion-2021，Toray 官网自述 manufacturer_article，Mui Wo 厂 TMR140-400DW 4 trains×7 modules，海水侵入盐度最高 18,000 ppm 致 SS316 集水管/框架腐蚀、污泥漏入产水侧产水高浊度，换 PP 部件恢复在线且长时间未中断运行；仅挂 X-r9，型号级、厂商自述非独立核验、无 TSS/NTU/修复时长数值，不套 18,000 ppm/3,700 与 7,400 m³/d/560 m²，不支撑 X-r8/X-r10 或其他原因）；其余 9 条原因同品牌同型号公开案例 0 条。其余 Toray 官方案例（Ordos TMR140-200D、Lanzhou TMR140-400DW、Ahmedabad 等）均为正运行无故障四要素，仅 C3 边界；CUWA/《净水技术》/《中国给水排水》中文论文为匿名厂/膜丝中空纤维/无型号研究，仅 C3 边界。
+            entries:
+              - mbr-membrane-toray-tmr140-low-aeration
+              - mbr-membrane-toray-tmr140-uneven-aeration
+              - mbr-membrane-toray-tmr140-low-permeate-high-tmp
+              - mbr-membrane-toray-tmr140-high-permeate-solids
 
   - id: dosing-mixing
     name: 加药与搅拌设备

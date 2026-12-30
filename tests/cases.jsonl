@@ -969,3 +969,7 @@
 {"id": "c969", "kind": "diagnose", "text": "OZONFILT OZMa 检查干燥压力传感器", "expect": "ozone-generator-prominent-ozma-check-dryer-pressure-sensor"}
 {"id": "c970", "kind": "diagnose", "text": "OZONFILT OZMa 检查臭氧发生器压力传感器", "expect": "ozone-generator-prominent-ozma-check-ozone-generator-pressure-sensor"}
 {"id": "c971", "kind": "diagnose", "text": "OZONFILT OZMa 检查流量传感器！！", "expect": "ozone-generator-prominent-ozma-check-flow-sensor"}
+{"id": "c972", "kind": "diagnose", "text": "TMR140 曝气量低于标准，鼓风机故障", "expect": "mbr-membrane-toray-tmr140-low-aeration"}
+{"id": "c973", "kind": "diagnose", "text": "TMR140 MBR膜组件曝气不均匀，模块曝气管堵塞", "expect": "mbr-membrane-toray-tmr140-uneven-aeration"}
+{"id": "c974", "kind": "diagnose", "text": "TMR140 产水流量下降跨膜压差升高，膜污染堵塞", "expect": "mbr-membrane-toray-tmr140-low-permeate-high-tmp"}
+{"id": "c975", "kind": "diagnose", "text": "Toray TMR140 产水浊度升高，集水管泄漏", "expect": "mbr-membrane-toray-tmr140-high-permeate-solids"}

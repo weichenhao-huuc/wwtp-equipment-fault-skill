@@ -1,0 +1,143 @@
+id: mbr-membrane-toray-tmr140-low-permeate-high-tmp
+equipment: MBR 膜组件/膜架（浸没式平板膜组件）
+applies_to:
+  brand: Toray Industries, Inc.（东丽；TORAY MEMBRAY）
+  series: MEMBRAY TMR140 Series 浸没式平板膜组件（AIRE-064-1-6 / 2013-04）
+  models:
+  - TMR140-050S
+  - TMR140-100S
+  - TMR140-200W
+  - TMR140-200D
+  - TMR140-400DW
+title: Toray TMR140 故障：产水流量下降或跨膜压差升高（膜堵塞、曝气不均污泥沉积或污泥性状异常）
+phenomenon:
+- TMR140 产水流量下降
+- TMR140 产水量下降
+- TMR140 跨膜压差升高
+- MBR膜组件产水量下降
+- MBR膜组件TMP升高
+- 膜组件压差高
+- The permeated water flow rate has decreased
+- the trans-membrane pressure has increased
+triage:
+- id: q1
+  ask: 查看擦洗曝气运行：模块内/模块间曝气是否均匀、风量与鼓风机是否正常（对照本型号手册）？
+  why: 先核对 X-r6 曝气不均导致膜面污泥沉积。
+  options:
+  - key: uneven_aeration
+    text: 是，曝气不均匀或风量异常/鼓风机或曝气管可疑
+    then: q2
+  - key: aeration_ok
+    text: 否，曝气均匀且风量记录正常
+    then: q3
+  - key: unknown
+    text: 不确定，未核对曝气均匀性/风量
+    then: q3
+- id: q2
+  ask: 若存在曝气不均：是否确认膜表面污泥沉积与曝气不均相关（鼓风机/曝气管异常，需改善曝气并药洗）？
+  why: 对应 X-r6：检查鼓风机并清洗曝气管改善曝气，随后化学清洗。
+  options:
+  - key: sludge_from_air
+    text: 是，确认曝气不均导致膜面污泥沉积
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否，不能确认与曝气不均相关
+    then: q3
+  - key: unknown
+    text: 不确定，未确认膜面污泥沉积与曝气的关系
+    then: q3
+- id: q3
+  ask: 核对药洗记录与压差：同产水量下 TMP 是否较初期上升至少 5 kPa（50 mbar）、或超过 6 个月未药洗，且膜污染堵塞经药洗可恢复？
+  why: 对应 X-r5 膜污染堵塞加重；触发值来自本手册 §VIII 化学清洗条件。
+  options:
+  - key: membrane_clogged
+    text: 是，确认膜污染堵塞加重
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否，未见膜污染堵塞证据或药洗不能恢复
+    then: q4
+  - key: unknown
+    text: 不确定，未核对药洗记录/压差
+    then: q4
+- id: q4
+  ask: 核对污泥性状：MLSS、污泥粘度、DO、pH、水温、含油异常组分、BOD 负荷或原水营养是否异常并使过滤性变差？
+  why: 对应 X-r7 污泥性质异常使过滤性变差。
+  options:
+  - key: sludge_abnormal
+    text: 是，污泥性状异常且过滤性变差
+    conclude:
+    - c3
+  - key: normal
+    text: 否，污泥性状未见异常
+    other: 膜污染堵塞、曝气不均污泥沉积、污泥性状异常三条原因均未确认。请复核 TMP/流量测点、曝气、药洗记录与污泥性状，并联系厂家/授权服务；不编造其他原因。
+  - key: unknown
+    text: 不确定，未核对污泥性状
+    other: 尚未完成污泥性状核对。请按手册监测 MLSS、污泥粘度、DO、pH、液温、含油及 BOD 负荷后再判断；未确认前不输出其他原因。
+causes:
+- id: c1
+  cause: 膜污染堵塞加重（Membrane clogging has worsened.）
+  prior: high
+  confirm: 同产水量下 TMP 较初期上升至少 5 kPa（50 mbar）或超过 6 个月未药洗，膜污染堵塞经药洗可恢复。
+  fix: 按手册原文执行化学清洗（Carry out chemical cleaning）；按 §VIII.3–6：NaClO 有效氯 2,000–6,000 mg/L（pH 约 12）或草酸 0.5–1.0 wt% 或柠檬酸 1.0–3.0 wt%，注药压力不大于 10 kPa（100 mbar），药洗时停止曝气，浸泡 1–3 小时，药洗后前 2 个以上间歇周期产水返回原水/按法规处置并检查 pH/Cl；NaClO 严禁与酸/草酸/柠檬酸混合。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r5）
+    quote: Membrane clogging has worsened.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r5）
+    quote: Carry out chemical cleaning.
+- id: c2
+  cause: 曝气不均导致膜面污泥沉积（Sludge accumulated on the membrane surface because of uneven air diffusion）
+  prior: medium
+  confirm: 曝气不均匀（鼓风机或曝气管异常），并确认膜表面污泥沉积与曝气不均相关。
+  fix: 按手册原文：检查鼓风机并清洗曝气管以改善曝气，随后执行化学清洗（Inspect the blower and clean the air diffusers to improve air diffusion. Carry out chemical cleaning.）。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r6）
+    quote: Sludge accumulated on the membrane surface because of uneven air diffusion
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r6）
+    quote: Inspect the blower and clean the air diffusers to improve air diffusion. Carry out chemical cleaning.
+- id: c3
+  cause: 污泥性质异常使过滤性变差（Abnormal properties of sludge have worsened its filterability.）
+  prior: medium
+  confirm: 污泥 MLSS、污泥粘度、DO、pH、水温、含油异常组分、BOD 负荷或原水营养异常，导致过滤性变差。
+  fix: 按手册原文改善污泥性质（Improve sludge properties）：调整剩余污泥排放量；防止油类等异常组分进入；调整 BOD 负荷；调整原水水质（投加氮、磷等）。
+  sources:
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r7）
+    quote: Abnormal properties of sludge have worsened its filterability.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r7）
+    quote: Improve sludge properties.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r7）
+    quote: Adjust the excess sludge discharge rate.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r7）
+    quote: Prevent entry of abnormal components, such as oils.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r7）
+    quote: Adjust the BOD load.
+  - type: manual
+    doc: mbr-membrane-toray-tmr140
+    section: X. TROUBLESHOOTING，Table X-1，p56（X-r7）
+    quote: Adjust the raw water quality (add nitrogen, phosphorous, etc.)
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 现场出现电机严重故障、突然异常声响/振动、轴承温升过高或大量漏水时立即停机断电并撤人。检查鼓风机、曝气管、膜组件、产水管或化学清洗前必须停机、断电、验电并挂牌上锁（LOTO），关闭相关阀门并泄压；进入膜池按有限空间规程审批、通风检测并设监护人。安全门按本手册：无空气时抽吸泵绝不能运行，启动擦洗空气后延迟 1 分钟才允许抽吸；药洗时停止曝气、注药压力不得大于 10 kPa（100 mbar），NaClO 严禁与酸/草酸/柠檬酸混合；未知型号不输出型号级阈值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按本手册维护周期保持设备良好：每日检查擦洗曝气均匀/风量/压力并至少清洗曝气管一次；TMP 比初期升 5 kPa 或每 6 个月化学清洗（先到）；产水管和固定垫片每 3 年或劣化更换；元件由 TORAY 服务人员在场更换。具体参数、备件和检修资格以随机手册与铭牌为准；未知型号不输出型号级阈值，不套用其他品牌/系列。

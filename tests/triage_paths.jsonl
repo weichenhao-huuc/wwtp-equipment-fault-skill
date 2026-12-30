@@ -3456,3 +3456,7 @@
 {"id": "t3456", "fault": "ozone-generator-prominent-ozma-check-ozone-generator-pressure-sensor", "answers": {"q1": "b"}, "expect": "other"}
 {"id": "t3457", "fault": "ozone-generator-prominent-ozma-check-flow-sensor", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3458", "fault": "ozone-generator-prominent-ozma-check-flow-sensor", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3459", "fault": "mbr-membrane-toray-tmr140-low-aeration", "answers": {"q1": "blower_fault"}, "expect": "conclude:c1"}
+{"id": "t3460", "fault": "mbr-membrane-toray-tmr140-uneven-aeration", "answers": {"q1": "module_diffuser"}, "expect": "conclude:c1"}
+{"id": "t3461", "fault": "mbr-membrane-toray-tmr140-low-permeate-high-tmp", "answers": {"q1": "aeration_ok", "q3": "membrane_clogged"}, "expect": "conclude:c1"}
+{"id": "t3462", "fault": "mbr-membrane-toray-tmr140-high-permeate-solids", "answers": {"q1": "no", "q2": "piping_leak"}, "expect": "conclude:c2"}

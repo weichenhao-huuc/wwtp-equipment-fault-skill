@@ -74,3 +74,5 @@
 {"id": "un74", "text": "ProMinent OZMa 系统温度过高", "expect": "type:ozone-generator"}
 {"id": "un75", "text": "臭氧发生器臭氧泄漏报警", "expect": "type:ozone-generator"}
 {"id": "un76", "text": "臭氧消毒设备 氧气含量过小", "expect": "type:ozone-generator"}
+{"id": "un77", "text": "MBR膜组件 产水浊度升高", "expect": "type:mbr-membrane"}
+{"id": "un78", "text": "TMR140 膜组件 曝气不均匀", "expect": "type:mbr-membrane"}
