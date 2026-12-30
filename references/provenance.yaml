@@ -614,6 +614,13 @@ manuals:
     source_url: https://device.report/m/f9200b1a2d5ea3f02767f43d6b2b970c442e6b7f7c2a3e1b22384a286045c9d5.pdf
     note: 'Queensland Urban Utilities（QUU）受控公开技术手册《SP011 Caswell Street East Brisbane SPS Biological Odour Control Facility OM Manual》（封面 O&M Manual-1676-220210，Project 1676，内页日期 April 2010，Q-Pulse Id TMS1121，Active 10/12/2014；PDF 338 页，第 1–33 页为 CleanTeQ 完整 O&M，含 CleanTeQ 标志/责任人/第 4 章故障表）。实际取得途径为 device.report 第三方 PDF 镜像（Cloudflare 浏览器验证后下载 18,362,676 bytes PDF，正文/页眉/页脚与 QUU 受控页一致），未取得 QUU 官网直链，故保守登记 third_party_copy；PDF 元数据标题误为无关的 Magnehelic Differential Pressure Gages，不采信。只覆盖 Caswell St 项目 6.2 m³ 生物滤池 + 1.4 m³ 活性炭抛光罐成套装置，不外推 CleanTeQ 其他项目、独立活性炭吸附、化学洗涤或其他品牌。'
     excerpt_date: '2026-12-30'
+
+  sodium-hypochlorite-generator-jesco-easychlorgen:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: http://www.jesco-asia.com/UpLoad/201909/%E5%8F%91%E7%94%9F%E5%99%A8%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%E4%B9%A6180-2200.pdf
+    note: Lutz-Jesco GmbH（JESCO）区域官网公开中文完整 IOM《次氯酸钠发生器 EASYCHLORGEN 180-2200 中文说明书》（文档号 BA-65002-02-V01，版本 1.0 11-2014，PDF 54 页）；Gaffey Technical Services Ltd OEM 文档及 Hyprolyser 手册同源；第 13 章故障检修表 p40–41 共 11 组 43 条原因（13-r1–13-r43）逐行摘录；只覆盖 2014 年 10 月后制造 EASYCHLORGEN 180/280/560/1100/2200，不含 T、4250/8500、MINICHLORGEN 及其他品牌；手册内温度/单位/章节号矛盾照录不统一。
+    excerpt_date: '2026-12-30'
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3413,4 +3420,29 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://m.thepaper.cn/newsDetail_forward_22593584
     note: '中国石化川维化工公司官方澎湃号文章《川维化工：消除环保设施隐患，助力“无异味工厂”建设》，澎湃新闻·澎湃号·政务，2023-04-06 10:05，重庆；企业官方宣传稿，未署个人作者、非技术论文、非第三方检测。对象为中国石化川维化工水务运行部西区 3# 臭气系统（废水收集池加盖收集，臭气经预处理段、生物处理段、汽水分离段和活性炭吸附处理，达标排放；设备/活性炭品牌型号未写）；运行一段时间后活性炭吸附能力下降、因吸附饱和失去功效，处置为更换全部失效活性炭、检查系统设备、监督新炭质量与装填；2023-03-21 当日重新投运，控制参数达到要求；原文无出口 H2S/穿透/压差数据。跨行业、无品牌型号低置信弱旁证，仅挂 CleanTeQ Caswell St 的 4-r21，不挂 4-r19/4-r20，不套装填量/周期/去除率，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+
+  greenmount-wtp-ossec-air-venturi-blocked-2019:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/louth/Audit-report-Greenmount-11.07.19.pdf
+    note: '爱尔兰 EPA Ireland 饮用水审计报告《Drinking Water Audit Report — Greenmount Water Treatment Plant, Co. Louth》（DW2019/122，审核 2019-07-11，签发 2019-07-25，5 页）；监管机构公开审计报告，含现场访谈与 SCADA 复核，非厂商宣传；OSEC 品牌/型号未写；仅挂 EASYCHLORGEN 13-r40 低置信弱旁证，不挂 r24/r35/r41–r43，不套数值/维护周期。'
+    excerpt_date: '2026-12-30'
+  guiyang-hospital-naocl-generator-low-brine-salinity-2023:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://www.build-tech-res.com/index.php/btr/article/download/4196/4029
+    note: '陈守应、陈豪、龚曲靖、孙财远《次氯酸钠发生器工程应用中盐耗及成本的研究》，《建筑技术研究》第 6 卷第 5 期 pp.51–53，2023，DOI 10.12238/btr.v6i5.4196；中文工程应用期刊论文，非顶级同行评议，品牌/型号未写；仅挂 EASYCHLORGEN 13-r28 低-中置信弱旁证，不挂 r29/r37/r38，不套流量/盐度/有效氯数值。'
+    excerpt_date: '2026-12-30'
+  asof-2019-seawater-chlorination-cell-scaling-acid-cleaning:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://media.neliti.com/media/publications/523087-none-dee009af.pdf
+    note: 'Ammar Asof、Nurmiati Pasra、Gilang Yuri Wibowo《Optimalisasi Acid Cleaning Pada Cell Generator Chlorination Plant Dengan Menggunakan Acuan Tegangan》，Jurnal Power Plant（ISSN 2356-1513）pp.20–25；PDF 未印出版年，检索记录/引用文献标 2019；印尼期刊工程案例，海水电解 cell generator，品牌/型号未写；仅挂 EASYCHLORGEN 13-r29 低-中置信弱旁证，不挂 r31/r28/r30/r32–r34，不套 82 V/900 A/周期/成本。'
+    excerpt_date: '2026-12-30'
+  jea-brine-tank-solenoid-valve-stuck-overflow:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-30'
+    source_url: https://plastomatic.com/technical-article/case-history-3
+    note: 'Mike Johnson（Harrington Industrial Plastics, Jacksonville）《Case History: Water Utility Problems Solved in Florida》，Plast-O-Matic Valves 官网 Technical Articles；阀门厂商自述客户案例、无发布日期、无独立验证；JEA 玻璃钢盐水储罐软水补给金属电磁阀腐蚀卡开→溢流→4 罐换非金属电磁阀；仅挂 EASYCHLORGEN 13-r9 低置信弱旁证，不挂 r10，不套 6 个月/4 罐/EASMT/CKM 型号。'
     excerpt_date: '2026-12-30'

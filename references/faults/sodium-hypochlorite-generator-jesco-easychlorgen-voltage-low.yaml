@@ -1,0 +1,100 @@
+id: sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low
+equipment: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+applies_to:
+  brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+  series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+  models:
+  - "EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"
+title: EASYCHLORGEN 次氯酸钠发生器系统故障/电压低（电解槽盐度过高、电源故障或运转继电器故障）
+phenomenon:
+- 次氯酸钠发生器低电压报警
+- EASYCHLORGEN Voltage Low 报警
+- 次氯酸钠发生器电解槽电压低
+- 电解次氯酸钠装置槽电压过低
+- EASYCHLORGEN 系统故障 电压低
+- 次氯酸钠发生器盐度太高
+- 电压低报警
+- 低电压报警
+- 电解槽盐度过高
+
+triage:
+- id: q1
+  ask: 控制面板显示“System Fault / Voltage Low（系统故障/电压低）”时，检查盐设置与电解槽盐度：是否盐度过高（盐设置不当/盐水过多）？
+  why: 对应 §13 13-r32“电解槽内的盐度高”；盐度过高会降低槽电压，先核对盐设置。
+  options:
+  - key: "yes"
+    text: 是，盐设置不当或电解槽盐度过高
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，盐设置与盐度未见过高
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未核对盐设置/盐度
+    then: q2
+- id: q2
+  ask: 由合格电工检查电源/整流供电：是否有电源故障（无输出、电压异常或电源模块损坏）？
+  why: 对应 §13 13-r33“电源故障”；排除盐度过高后检查供电电源。
+  options:
+  - key: "yes"
+    text: 是，电源故障
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，电源供电/输出正常
+    then: q3
+  - key: "unknown"
+    text: 不确定，尚未测量电源输出
+    then: q3
+- id: q3
+  ask: 断电挂牌后检查运转继电器：是否不吸合、触点烧蚀/损坏或动作异常？
+  why: 对应 §13 13-r34“运转继电器故障”；最后查控制回路中的运转继电器。
+  options:
+  - key: "yes"
+    text: 是，运转继电器故障
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，运转继电器未见故障
+    other: 手册 §13 低电压组列出的 3 条原因（电解槽盐度高、电源故障、运转继电器故障）均已排除；请核对实际槽电压/电流与盐度并联系经认可的 EASYCHLORGEN 服务商，不得短接保护或随意更改电源设置。
+  - key: "unknown"
+    text: 不确定，尚未检查运转继电器
+    other: 尚未确认运转继电器与电源。请保持安全停机，由合格电工断电挂牌后测量电源/检查继电器；未排除前不得短接继电器或强行送电。
+causes:
+- id: c1
+  cause: 电解槽内的盐度高
+  prior: high
+  confirm: 控制面板显示 Voltage Low；检查发现盐设置不当或盐水/软水配比导致电解槽盐度过高；按手册检查并调整盐设置、复位后电压恢复
+  fix: 检查盐设置，调整并复位
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r32（§13 故障检修表，p41，第9组第1行）
+    quote: 电解槽内的盐度高
+- id: c2
+  cause: 电源故障
+  prior: medium
+  confirm: 由合格电工测量电源/整流供电，确认电源无输出、电压异常或损坏；检查并更换电源后电压恢复、报警消除
+  fix: 检查并更换
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r33（§13 故障检修表，p41，第9组第2行）
+    quote: 电源故障
+- id: c3
+  cause: 运转继电器故障
+  prior: medium
+  confirm: 断电后检查运转继电器不吸合、触点损坏或动作异常；检查并更换继电器后电压恢复、报警消除
+  fix: 检查并更换
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r34（§13 故障检修表，p41，第9组第3行）
+    quote: 运转继电器故障
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 电压低/电源故障时先停止电解、切断电源并挂牌，防止带病复电；电源/继电器检查由合格电工在断电确认后进行，不得带电拆控制柜；手册要求先切断电源再开柜门、不得在潜在爆炸性区域使用；电源/继电器更换后复位并核对槽电压/电流。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期核对盐设置/盐度与槽电压，检查电源和运转继电器状态，确保电气控制处于良好状态；不得套用其他品牌电源模块规格或继电器型号。

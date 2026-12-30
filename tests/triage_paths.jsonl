@@ -3267,3 +3267,56 @@
 {"id": "t3267", "fault": "bio-odor-control-cleanteq-caswell-outlet-h2s-high", "answers": {"q1": "no", "q2": "no", "q3": "no"}, "expect": "other"}
 {"id": "t3268", "fault": "bio-odor-control-cleanteq-caswell-sump-ph-low", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
 {"id": "t3269", "fault": "bio-odor-control-cleanteq-caswell-sump-ph-low", "answers": {"q1": "no"}, "expect": "other"}
+{"id": "t3270", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-emergency-stop", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3271", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-emergency-stop", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3272", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-emergency-stop", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3273", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-emergency-stop", "answers": {"q1": "no", "q2": "no", "q3": "no"}, "expect": "other"}
+{"id": "t3274", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3275", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3276", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3277", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3278", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3279", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3280", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3281", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3282", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3283", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3284", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3285", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3286", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3287", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3288", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no", "q5": "yes"}, "expect": "conclude:c5"}
+{"id": "t3289", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no", "q5": "no", "q6": "yes"}, "expect": "conclude:c6"}
+{"id": "t3290", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no", "q5": "no", "q6": "no"}, "expect": "other"}
+{"id": "t3291", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-auxiliary-alarm", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3292", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-auxiliary-alarm", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3293", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-auxiliary-alarm", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3294", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-enclosure-door", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3295", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-enclosure-door", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3296", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-enclosure-door", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3297", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-enclosure-door", "answers": {"q1": "no", "q2": "no", "q3": "no"}, "expect": "other"}
+{"id": "t3298", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3299", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3300", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3301", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4,c5"}
+{"id": "t3302", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3303", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3304", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3305", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3306", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3307", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3308", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3309", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3310", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3311", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low", "answers": {"q1": "no", "q2": "no", "q3": "no"}, "expect": "other"}
+{"id": "t3312", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3313", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3314", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3315", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3316", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no", "q5": "yes"}, "expect": "conclude:c5"}
+{"id": "t3317", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no", "q5": "no"}, "expect": "other"}
+{"id": "t3318", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3319", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3320", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3321", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3322", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}

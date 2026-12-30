@@ -1,0 +1,140 @@
+id: sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high
+equipment: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+applies_to:
+  brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+  series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+  models:
+  - "EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"
+title: EASYCHLORGEN 次氯酸钠发生器系统故障/电压高（电解槽盐度不足、电极结垢、高电压报警点设置过低或接线异常）
+phenomenon:
+- 次氯酸钠发生器高电压报警
+- EASYCHLORGEN Voltage High 报警
+- 次氯酸钠发生器电解槽电压高
+- 电解次氯酸钠装置槽电压过高
+- EASYCHLORGEN 系统故障 电压高
+- 次氯酸钠发生器产氯量低 电压高
+- 电压高报警
+- 高电压报警
+- 电解槽盐度不足
+
+triage:
+- id: q1
+  ask: 控制面板显示“System Fault / Voltage High（系统故障/电压高）”时，检查盐水/软水实际流量与配比、S.G. 是否偏低或盐度不足（并确认盐水管路无堵塞、盐泵吸入正常）？
+  why: 对应 §13 13-r28“电解槽内的盐度不足”；先查盐度/配比与 S.G.，这是高电压最常见、最低成本的检查。
+  options:
+  - key: "yes"
+    text: 是，电解槽盐度不足/S.G. 偏低或配比异常
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，盐度、S.G. 与盐水/软水配比未见不足
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未核对盐度/S.G./配比
+    then: q2
+- id: q2
+  ask: 检查软水器运行和盐质量，并检查电解槽电极表面是否结垢/污染（排除盐度不足和接线后槽电压仍高）？
+  why: 对应 §13 13-r29“电极上结垢”；硬水/软水器异常或盐质量会使电极结垢，槽电压升高。
+  options:
+  - key: "yes"
+    text: 是，软水器/盐质量异常或电极已结垢
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，软水器/盐质量与电极未见异常
+    then: q3
+  - key: "unknown"
+    text: 不确定，尚未检查电极结垢/软水器
+    then: q3
+- id: q3
+  ask: 对照调试/正常运行电压，核对高电压报警设定值是否被设得过低（在正常电压附近即误报）？
+  why: 对应 §13 13-r30“报警点设置过低。”；盐度与结垢排除后核对报警设定。
+  options:
+  - key: "yes"
+    text: 是，高电压报警设定值过低
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，高电压报警设定值未见过低
+    then: q4
+  - key: "unknown"
+    text: 不确定，尚未核对报警设定
+    then: q4
+- id: q4
+  ask: 断电挂牌后检查高电压/电解回路接线：是否有导线断线、接头松动或氧化？
+  why: 对应 §13 13-r31“导线断线/接头松动”；最后排查接线与接头。
+  options:
+  - key: "yes"
+    text: 是，高电压/电解回路导线断线、接头松动或氧化
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，高电压/电解回路接线正常
+    other: 手册 §13 高电压组列出的 4 条原因（电解槽盐度不足、电极结垢、报警点设置过低、导线断线/接头松动）均已排除；请核对实际槽电压/电流与调试记录，并联系经认可的 EASYCHLORGEN 服务商，不得擅自提高报警点或短接过压保护。
+  - key: "unknown"
+    text: 不确定，尚未检查高电压回路接线
+    other: 尚未确认高电压回路。请先保持安全停机，由合格电工断电挂牌后测量/检查接线与接头；未排除前不得短接高电压报警或随意调高报警点。
+causes:
+- id: c1
+  cause: 电解槽内的盐度不足
+  prior: high
+  confirm: 控制面板显示 Voltage High；核对盐水/软水实际流量与配比及 S.G.，发现电解槽盐度不足/S.G. 偏低（并排除盐水管路堵塞）；按手册检查堵塞、校核 S.G. 并调整盐量后电压恢复、报警消除
+  fix: 检查是否堵塞，然后检查S.G.
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r28（§13 故障检修表，p40，第8组第1行）
+    quote: 电解槽内的盐度不足
+  - type: case
+    case_id: guiyang-hospital-naocl-generator-low-brine-salinity-2023
+    title: "次氯酸钠发生器工程应用中盐耗及成本的研究"
+    author: "陈守应、陈豪、龚曲靖、孙财远"
+    year: "2023"
+    venue: "《建筑技术研究》第 6 卷第 5 期，pp. 51–53"
+    note: "B 级低-中置信弱旁证（跨品牌，品牌/型号未写）：贵阳某医院废水站 1500 g/h 次氯酸钠发生器，盐水泵/软水泵实际流量远超设计、浓盐水:软水 1:10.6（设计 1:6–8），电解槽 NaCl 实测 25 g/L（设计 35 g/L）、有效氯 4.20–4.58 g/L；按体积测量法调盐水泵 30–35 L/h、软水泵 215–230 L/h 并调整软水器后，NaCl 30–35 g/L、有效氯 5.60–5.88 g/L。直接支持“盐度不足/配比偏差→有效氯偏低→按实测流量校核调整”的机理；原文未提高电压报警、S.G. 或堵塞检查，不借数值/阈值，不写成 EASYCHLORGEN 型号级证据。"
+    quote: "电解槽设计的进水流量为210L/h(盐水流量为30 L/h,软水流量为180L/h),实际的盐水泵流量为44.32L/h,软水泵的流量为332.79L/h,远超设计值；电解槽设计的浓盐水和软水的流量比为1:6～8,实际的浓盐水和软水的流量比为1:10.6,电解槽氯化钠浓度设计值为35g/L,电解槽氯化钠浓度实测值为25g/L。"
+- id: c2
+  cause: 电极上结垢
+  prior: high
+  confirm: 排除盐度不足与接线后，检查软水器运行/盐质量并检查电极表面发现结垢/污染，槽电压升高；按手册检查软水器、盐质量并处理结垢（定期酸洗/除垢）后电压恢复
+  fix: 检查软水器是否正常运行，检查盐的质量，然后（原表补救列止于“然后”，未给后续；§12.2 维护提示需定期酸洗去除硬水积垢/重金属沉积，不补写为原表补救原文）
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r29（§13 故障检修表，p40，第8组第2行；原表补救列止于“然后”，未补字）
+    quote: 电极上结垢
+  - type: case
+    case_id: asof-2019-seawater-chlorination-cell-scaling-acid-cleaning
+    title: "Optimalisasi Acid Cleaning Pada Cell Generator Chlorination Plant Dengan Menggunakan Acuan Tegangan"
+    author: "Ammar Asof、Nurmiati Pasra、Gilang Yuri Wibowo"
+    year: "2019（PDF 未印出版年，检索记录/引用文献标 2019）"
+    venue: "Jurnal Power Plant（ISSN 2356-1513），pp. 20–25"
+    note: "B 级低-中置信弱旁证（跨品牌、跨结构）：电厂海水直接电解制次氯酸钠 cell generator（9 个 8 inch 模块，品牌/型号未写），Mg/Ca 矿物沉积使槽电压在 900 A 下升高，为防 cell 烧损被迫降电流，NaOCl 浓度不足；以槽电压（约 82 V）为酸洗判据，HCl 酸洗后恢复 82 V，每月酸洗 3 次降为 1 次。只借“电极结垢→槽电阻/槽电压升高→酸洗除垢后电压恢复”的机理；海水电解结构不等同 EASYCHLORGEN 食盐水电解槽，不借 82 V/900 A、250 h、清洗周期、HCl/NaOH 用量或成本，不补写 EASYCHLORGEN r29 截断的补救原句。"
+    quote: "Endapan mineral ini mengakibatkan naiknya tegangan cell generator chlorine pada pemakaian arus yang sama. Untuk menghindari kerusakan pada cell generator chlorine akibat naiknya tegangan, arus yang digunakan untuk memproduksi cairan sodium hypochlorite harus diturunkan. Hal ini berakibat pada menurunnya konsentrasi cairan sodium hypochlorite sehingga injeksi chlorine menjadi tidak optimal. Oleh karenanya, perlu dilakukan proses acid cleaning agar cell generator Chlorine kembali bersih."
+- id: c3
+  cause: 报警点设置过低。
+  prior: medium
+  confirm: 对照调试/正常运行电压，确认高电压报警设定值被设得过低，在正常电压附近即误报；按手册调整报警点后不再误报
+  fix: 检查并调整
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r30（§13 故障检修表，p41，第8组第3行；原文带句号）
+    quote: 报警点设置过低。
+- id: c4
+  cause: 导线断线/接头松动
+  prior: low
+  confirm: 断电后检查高电压/电解回路发现导线断线、接头松动或氧化；更换电线、拧紧/清洁接头并复位后电压报警消除
+  fix: 更换电线/拧紧接头/清洁接头
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r31（§13 故障检修表，p41，第8组第4行）
+    quote: 导线断线/接头松动
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 电压高报警时防止电解槽过热/氢气风险，按手册先切断电解电源并保持通风，人员远离；检查电解槽/电极/接线前必须停机断电挂牌、泄压排空冲洗，穿戴耐酸碱手套、护目镜/面屏、耐酸碱围裙和防化学靴；酸洗由受训人员按手册在指定区域/穿戴 PPE 进行，不得带电检查电解槽或带电拆接线；手册要求先切断电源再开柜门、不得在潜在爆炸性区域使用；电气由合格电工处理。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册每年检查文丘里/盐水阀和水阀、每年清洗盐饱和器；每 2 年或超过 10,000 h 更换密封件/盐水阀座/脱气罐液位开关，5 年大修；定期核对盐度/软水器/S.G. 与槽电压趋势，防止结垢；不得把其他结构（海水电解、其他品牌）的电压/酸洗周期套用到本系列。

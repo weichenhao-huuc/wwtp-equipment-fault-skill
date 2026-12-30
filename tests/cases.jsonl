@@ -904,3 +904,14 @@
 {"id": "c904", "kind": "diagnose", "text": "CleanTeQ 生物除臭 气体分析仪无读数", "expect": "bio-odor-control-cleanteq-caswell-gas-analyser-no-reading"}
 {"id": "c905", "kind": "diagnose", "text": "CleanTeQ 生物除臭 出口 H2S 高", "expect": "bio-odor-control-cleanteq-caswell-outlet-h2s-high"}
 {"id": "c906", "kind": "diagnose", "text": "CleanTeQ 生物除臭 集水槽 pH 小于 3", "expect": "bio-odor-control-cleanteq-caswell-sump-ph-low"}
+{"id": "c907", "kind": "diagnose", "text": "EASYCHLORGEN 次氯酸钠发生器 急停按钮手动按下 系统故障", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-emergency-stop"}
+{"id": "c908", "kind": "diagnose", "text": "EASYCHLORGEN 面板温度高报警 控制柜超过50℃", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature"}
+{"id": "c909", "kind": "diagnose", "text": "EASYCHLORGEN 外部储罐高液位报警 储罐溢流", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high"}
+{"id": "c910", "kind": "diagnose", "text": "EASYCHLORGEN 外部储罐低液位报警", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low"}
+{"id": "c911", "kind": "diagnose", "text": "EASYCHLORGEN 辅助报警 系统故障", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-auxiliary-alarm"}
+{"id": "c912", "kind": "diagnose", "text": "EASYCHLORGEN 外壳门报警 门被移除", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-enclosure-door"}
+{"id": "c913", "kind": "diagnose", "text": "EASYCHLORGEN 氢气传感器报警 通风设备堵塞", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor"}
+{"id": "c914", "kind": "diagnose", "text": "EASYCHLORGEN 电压高报警 电解槽盐度不足", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high"}
+{"id": "c915", "kind": "diagnose", "text": "EASYCHLORGEN 电压低报警 电解槽盐度过高", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low"}
+{"id": "c916", "kind": "diagnose", "text": "EASYCHLORGEN 无水流报警 水压过低", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow"}
+{"id": "c917", "kind": "diagnose", "text": "EASYCHLORGEN 空气流量低报警 通风管道堵塞", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow"}

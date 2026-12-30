@@ -1,0 +1,171 @@
+id: sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low
+equipment: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+applies_to:
+  brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+  series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+  models:
+  - "EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"
+title: EASYCHLORGEN 次氯酸钠发生器系统故障/外部产品储罐液位低（启停开关失效、手动/远程禁止、系统故障状态、需求量太高或低液位开关失效）
+phenomenon:
+- 次氯酸钠发生器外部储罐低液位报警
+- EASYCHLORGEN Ext Tank Low 报警
+- 次氯酸钠外部产品储罐液位低
+- 电解次氯酸钠装置产品储罐液位低
+- EASYCHLORGEN 外部储罐液位低 不产次钠
+- 次氯酸钠发生器储罐抽空
+- 外部储罐低液位报警
+- 外部储罐低液位
+
+triage:
+- id: q1
+  ask: 控制面板显示“System Fault / Ext Tank Low（系统故障/外部储罐液位低）”且外部储罐液位达到低液位点时，检查外部储罐启动/停止开关是否失效、未按低液位动作？
+  why: 对应 §13 13-r12“启动/停止开关失效”；先查液位许可开关，再查运行模式/系统故障/需求量/低液位开关。
+  options:
+  - key: "yes"
+    text: 是，启动/停止开关失效或未按低液位动作
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，启动/停止开关动作正常
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未确认启停开关状态
+    then: q2
+- id: q2
+  ask: 查看控制面板：系统是否处于 MANUAL INHIBIT（手动禁止）模式？
+  why: 对应 §13 13-r13“系统处于手动禁止模式”；手动禁止会阻止自动生成，导致储罐液位下降。
+  options:
+  - key: "yes"
+    text: 是，系统处于手动禁止模式
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，系统未处于手动禁止模式
+    then: q3
+  - key: "unknown"
+    text: 不确定，尚未确认面板模式
+    then: q3
+- id: q3
+  ask: 检查外部远程开关/面板：系统是否处于 REMOTE INHIBIT（远程禁止）模式？
+  why: 对应 §13 13-r14“系统处于远程禁止模式”；远程禁止输入未解除时系统不恢复自动。
+  options:
+  - key: "yes"
+    text: 是，系统处于远程禁止模式
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，系统未处于远程禁止模式
+    then: q4
+  - key: "unknown"
+    text: 不确定，尚未确认远程禁止状态
+    then: q4
+- id: q4
+  ask: 查看控制面板：除外部储罐低液位外，是否还存在其他 System Fault（系统故障）报警且未复位？
+  why: 对应 §13 13-r15“系统处于故障状态下”；先检查并复位其他系统故障，再判断低液位。
+  options:
+  - key: "yes"
+    text: 是，系统同时存在其他故障状态/报警
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，系统无其他故障报警
+    then: q5
+  - key: "unknown"
+    text: 不确定，尚未核对其他故障
+    then: q5
+- id: q5
+  ask: 核对产品加药速率/外部取液量：是否需求量太高（加药速率超过发生器产水能力）导致储罐液位持续下降到低液位点？
+  why: 对应 §13 13-r16“需求量太高”；排除模式/故障/开关后，核对下游取液需求是否超过产水能力。
+  options:
+  - key: "yes"
+    text: 是，产品加药速率/取液量过高
+    conclude:
+    - c5
+  - key: "no"
+    text: 否，加药速率/取液量在正常范围
+    then: q6
+  - key: "unknown"
+    text: 不确定，尚未核对加药速率/取液量
+    then: q6
+- id: q6
+  ask: 检查外部产品储罐低液位开关：是否低液位开关失效，或其回路导线断线/接头松动（系统正常时开关应处于 NC 常闭位置）？
+  why: 对应 §13 13-r17“低液位开关失效”；最后查低液位开关本体与回路接线。
+  options:
+  - key: "yes"
+    text: 是，低液位开关失效或回路接线断线/松动
+    conclude:
+    - c6
+  - key: "no"
+    text: 否，低液位开关及接线正常
+    other: 手册 §13 外部储罐低液位组列出的 6 条原因（启动/停止开关失效、手动禁止、远程禁止、系统故障状态、需求量太高、低液位开关失效）均已排除；请检查外部储罐实际液位及下游取液管路并联系经认可的 EASYCHLORGEN 服务商，不得短接低液位开关。
+  - key: "unknown"
+    text: 不确定，尚未检查低液位开关及接线
+    other: 尚未确认低液位开关及回路。请先检查储罐实际液位与运行模式，再由合格电工断电挂牌后检查低液位开关/接线（正常应处于 NC 常闭位置）；未排除前不得短接低液位保护。
+causes:
+- id: c1
+  cause: 启动/停止开关失效
+  prior: high
+  confirm: 外部产品储罐已到低液位但启动/停止开关未动作；检查并更换开关、复位后低液位报警消除且恢复生成
+  fix: 检查并更换，然后复位
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r12（§13 故障检修表，p40，第4组第1行）
+    quote: 启动/停止开关失效
+- id: c2
+  cause: 系统处于手动禁止模式
+  prior: high
+  confirm: 控制面板显示 MANUAL INHIBIT（手动禁止），解除手动禁止后系统恢复自动生成、低液位报警消除
+  fix: 将系统从手动禁止模式移除
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r13（§13 故障检修表，p40，第4组第2行）
+    quote: 系统处于手动禁止模式
+- id: c3
+  cause: 系统处于远程禁止模式
+  prior: high
+  confirm: 外部远程开关/面板显示 REMOTE INHIBIT（远程禁止），解除远程禁止后系统恢复自动生成、低液位报警消除
+  fix: 将系统从远程禁止模式移除
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r14（§13 故障检修表，p40，第4组第3行）
+    quote: 系统处于远程禁止模式
+- id: c4
+  cause: 系统处于故障状态下
+  prior: medium
+  confirm: 控制面板显示其他 System Fault 报警，系统处于故障状态；检查并排除原发故障、复位后恢复生成、低液位报警消除
+  fix: 检查系统故障并复位
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r15（§13 故障检修表，p40，第4组第4行）
+    quote: 系统处于故障状态下
+- id: c5
+  cause: 需求量太高
+  prior: medium
+  confirm: 核对下游加药速率/取液量超过发生器产水能力，储罐液位持续下降；降低产品加药速率后液位恢复、报警消除
+  fix: 降低产品加药速率
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r16（§13 故障检修表，p40，第4组第5行）
+    quote: 需求量太高
+- id: c6
+  cause: 低液位开关失效
+  prior: low
+  confirm: 外部产品储罐液位未到低液位点但低液位开关误动作/失效，或检查发现回路导线断线、接头松动；系统正常时开关应处于 NC（常闭）位置，修复/更换并复位后报警消除
+  fix: 检查接线，确保在系统正常时开关处于NC（常闭）位置
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r17（§13 故障检修表，p40，第4组第6行）
+    quote: 低液位开关失效
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 外部储罐低液位/系统故障导致停运时，先确认加药/消毒不中断的应急措施，按现场规程处置未达标水；检修液位开关、电磁阀或接线前停机断电挂牌、隔离并泄压/排空/冲洗，穿戴耐化学品 PPE；手册要求先切断电源再开柜门、不得在潜在爆炸性区域使用；电气由合格电工处理。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查外部储罐液位开关、启停开关及手动/远程禁止回路，确保液位保护与自动运行模式正常；不得把其他品牌/罐体的设定或接线当本系列依据。

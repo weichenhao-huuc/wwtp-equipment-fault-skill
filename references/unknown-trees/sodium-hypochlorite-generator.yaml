@@ -1,0 +1,361 @@
+# 通用次氯酸钠发生器未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: sodium-hypochlorite-generator
+name: 次氯酸钠发生器（未确认系列/型号）
+category: dosing-disinfection
+catalog_status: active
+safety:
+  - 现场电解食盐水制次氯酸钠会产生氢气；氢气报警、排氢通风不足或闻到刺激性氯味时，立即停止电解、在安全位置切断电源/急停、强制通风、人员撤离至上风向并设警戒，禁止动火、开关非防爆电器或使用非防爆工具；由受训人员用便携式氢气检测确认安全后再排查。
+  - 严禁在潜在爆炸性区域使用非防爆设备；打开控制柜或电解槽护门、拆检电解槽/电极/管路/传感器前必须停机、切断电源、验电并挂牌上锁（LOTO），关闭进出液阀、隔离并泄压/排空/冲洗，确认氢气已排尽、无残压和残余药液后再作业。
+  - 次氯酸钠、盐酸、盐水及电解槽残液具腐蚀性/刺激性；穿戴耐酸碱手套、护目镜/面屏、耐酸碱围裙和防化靴，现场设洗眼器和围堰/收集措施，防止药液喷溅和外溢；酸洗由受训人员按规程进行。
+  - 电气检查、电源/继电器/接线/传感器回路检查由合格电工进行，不得带电拆线或短接急停、门开关、氢气/温度/流量/空气流量/液位等安全联锁；不得短接保护强行电解。
+  - 报警不能复位或原因不明时保持安全停机并联系经认可的服务商；未知型号不输出电压、电流、盐度、流量、压力、温度、报警整定值、酸洗周期或备件型号等型号级参数。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 控制面板显示的系统故障报警或现场最突出的人工现象是哪一类？
+    options:
+      estop:
+        text: 急停/系统故障急停报警
+        next: q_estop
+      panel_temp:
+        text: 面板温度/控制柜过温报警
+        next: q_panel_temp
+      tank_high:
+        text: 外部产品储罐高液位报警或储罐溢流
+        next: q_tank_high
+      tank_low:
+        text: 外部产品储罐低液位报警
+        next: q_tank_low
+      aux_door:
+        text: 辅助报警或外壳门报警
+        next: q_aux_door
+      hydrogen:
+        text: 氢气传感器报警或怀疑氢气积聚/排氢不畅
+        next: q_hydrogen
+      voltage:
+        text: 电压高或电压低报警
+        next: q_voltage
+      water:
+        text: 无水流/进水流量低报警
+        next: q_water
+      air:
+        text: 空气流量低/通风不足报警
+        next: q_air
+      unclear:
+        text: 说不清具体报警或无法分类
+        result: o_need_observation
+  q_estop:
+    ask: 查看急停按钮并断电挂牌后检查急停回路：最符合哪一项？
+    options:
+      manual:
+        text: 急停按钮被人员手动按下并锁存
+        result: o_estop_reset
+      accidental:
+        text: 无人员主动按下，急停按钮被意外碰触/误触发
+        result: o_estop_reset
+      wiring:
+        text: 断电后检查发现急停回路导线断线、端子松动或接头脱落
+        result: o_estop_wiring
+      no_fault:
+        text: 急停按钮与回路均正常，无法确认原因
+        result: o_need_observation
+  q_panel_temp:
+    ask: 控制柜面板温度报警时，按断电后可见检查判断最符合哪一项？
+    options:
+      filter:
+        text: 控制面板入口/出口过滤器积尘或堵塞
+        result: o_panel_filter_fan
+      fan:
+        text: 面板冷却风扇不转、卡滞或损坏
+        result: o_panel_filter_fan
+      switch_fault:
+        text: 柜温未超限但面板温度开关误动作或损坏
+        result: o_panel_temp_switch
+      wiring:
+        text: 温度开关回路导线断线、端子松动或接头脱落
+        result: o_panel_temp_wiring
+      no_fault:
+        text: 过滤器、风扇、温度开关和接线均未见异常
+        result: o_need_observation
+  q_tank_high:
+    ask: 外部产品储罐高液位/溢流时，先停止加注并隔离后检查：最符合哪一项？
+    options:
+      level_switch:
+        text: 储罐启动/停止开关失效，高液位时未动作
+        result: o_tank_high_switch
+      solenoid:
+        text: 该罐进液电磁阀内漏/卡在开启位，拆检见阀座或隔膜切屑/磨损
+        result: o_tank_high_solenoid
+      backflow:
+        text: 加药系统止回阀失效，药液经加药系统倒灌回储罐
+        result: o_tank_high_backflow
+      wiring:
+        text: 高液位/启停开关回路导线断线、端子松动或接头脱落
+        result: o_tank_high_wiring
+      no_fault:
+        text: 以上均不能确认或外部液位信号/开关未查清
+        result: o_need_observation
+  q_tank_low:
+    ask: 外部产品储罐低液位报警时，查看运行模式/报警并核对实际液位与取液量：最符合哪一项？
+    options:
+      mode:
+        text: 系统处于手动禁止或远程禁止模式，或同时存在其他系统故障未复位
+        result: o_tank_low_mode_fault
+      level_switch:
+        text: 储罐启停开关或低液位开关失效、回路接线断线/松动
+        result: o_tank_low_switch_wiring
+      demand:
+        text: 下游加药速率/取液量过高，超过发生器产水能力，储罐持续抽空
+        result: o_tank_low_demand
+      no_fault:
+        text: 模式、故障、液位开关与取液量均未见异常，实际液位正常
+        result: o_need_observation
+  q_aux_door:
+    ask: 出现辅助报警或外壳门报警时，先确认联锁输入与门体状态：最符合哪一项？
+    options:
+      aux_active:
+        text: 外部辅助报警/联锁输入已激活
+        result: o_aux_alarm
+      door_removed:
+        text: 电解槽/脱气室外壳门或窗被手动移除、未装回
+        result: o_door_fault
+      door_switch:
+        text: 门已关闭但门开关不动作或损坏
+        result: o_door_fault
+      wiring:
+        text: 辅助报警或门开关回路导线断线、端子松动或接头脱落
+        result: o_aux_door_wiring
+      no_fault:
+        text: 外部联锁与门开关均正常，无法确认原因
+        result: o_need_observation
+  q_hydrogen:
+    ask: 氢气报警时，在人员撤离、强制通风并由便携式氢气检测确认安全后，排查最符合哪一项？
+    options:
+      pipe:
+        text: 氢气传感器相关管道破裂或损坏（泄漏/破损）
+        result: o_h2_pipe
+      vent:
+        text: 通风设备或排气管路堵塞、通风不足
+        result: o_h2_vent
+      sensor:
+        text: 氢气传感器未连接、插头/电缆脱落
+        result: o_h2_sensor
+      wiring:
+        text: 氢气传感器回路导线断线、端子松动或接头脱落
+        result: o_h2_wiring
+      no_fault:
+        text: 管道、通风与传感器回路均正常或尚无法确认
+        result: o_h2_unclear
+  q_voltage:
+    ask: 控制面板显示电压高还是电压低？
+    options:
+      high:
+        text: 电压高报警
+        result: o_voltage_high
+      low:
+        text: 电压低报警
+        result: o_voltage_low
+      unclear:
+        text: 报警原文不清或不能区分电压高/低
+        result: o_need_observation
+  q_water:
+    ask: 无水流报警时，核对供水压力、管路与流量计：最符合哪一项？
+    options:
+      pressure:
+        text: 进水压力/供水压力过低或供水不足
+        result: o_water_pressure
+      pipe:
+        text: 水管路（进水阀/过滤器/管路）堵塞
+        result: o_water_pipe_softener
+      softener:
+        text: 软水器内堵塞、不产软水或压降异常
+        result: o_water_pipe_softener
+      flowmeter:
+        text: 实际有水但流量计卡滞、无信号或损坏
+        result: o_water_flowmeter
+      wiring:
+        text: 流量计/水回路导线断线、端子松动或接头脱落
+        result: o_water_wiring
+      no_fault:
+        text: 以上均不能确认或实际水流情况未查清
+        result: o_need_observation
+  q_air:
+    ask: 空气流量低报警时，检查通风路径、鼓风机与传感器：最符合哪一项？
+    options:
+      duct:
+        text: 通风管道/进排气口堵塞或空气受限
+        result: o_air_duct
+      blower:
+        text: 鼓风机不转、异响、风量明显不足或损坏
+        result: o_air_blower
+      sensor:
+        text: 空气流量传感器脏污/堵塞、损坏或读数异常
+        result: o_air_sensor
+      wiring:
+        text: 鼓风机/空气流量传感器回路导线断线、端子松动或接头脱落
+        result: o_air_wiring
+      no_fault:
+        text: 风管、鼓风机与传感器回路均正常或尚无法确认
+        result: o_air_unclear
+outcomes:
+  o_estop_reset:
+    level: confirmed
+    title: 急停按钮被手动或意外触发
+    finding: 急停按钮处于锁存状态，控制面板显示急停/系统故障。
+    action: 确认现场安全、人员远离运动部件后，按规程重置急停开关并复位；仍未消除则断电挂牌检查急停回路，不得短接急停。
+  o_estop_wiring:
+    level: suspected
+    title: 急停回路接线异常
+    finding: 断电检查发现急停回路导线断线、端子松动或接头脱落。
+    action: 由合格电工断电挂牌修复接线，确认系统正常时急停开关处于 NC 常闭位置后复位并试验；不得短接急停回路。
+  o_panel_filter_fan:
+    level: confirmed
+    title: 控制柜过滤器堵塞或冷却风扇故障
+    finding: 入口/出口过滤器积尘堵塞，或面板冷却风扇不转、卡滞、损坏。
+    action: 停机断电后清洁/更换过滤器，检查并更换故障风扇，复位后观察柜温恢复；不得短接温度保护。
+  o_panel_temp_switch:
+    level: suspected
+    title: 面板温度开关误动作或损坏
+    finding: 柜内实际温度未超限但温度开关误动作，或开关损坏。
+    action: 断电挂牌检查并更换温度开关，复位后观察柜温与报警；不得长期屏蔽面板温度报警。
+  o_panel_temp_wiring:
+    level: suspected
+    title: 温度开关回路接线异常
+    finding: 断电检查发现温度开关回路导线断线、端子松动或接头脱落。
+    action: 由合格电工断电挂牌修复接线，确认系统正常时开关处于 NC 常闭位置后复位。
+  o_tank_high_switch:
+    level: confirmed
+    title: 外部储罐启停开关失效
+    finding: 储罐已到高液位但启动/停止开关未动作。
+    action: 停止加注并隔离，检查并更换失效开关后复位；检查期间防止储罐溢流。
+  o_tank_high_solenoid:
+    level: confirmed
+    title: 储罐进液电磁阀内漏/卡开
+    finding: 储罐高液位伴随电磁阀内漏或卡在开启位，拆检见阀座/隔膜切屑或磨损。
+    action: 停机隔离、泄压排空并穿戴耐酸碱防护后，检查清洁/更换阀座或隔膜并复位；确认无持续补液。
+  o_tank_high_backflow:
+    level: suspected
+    title: 加药系统止回阀失效导致倒灌
+    finding: 加药系统止回阀失效，药液经加药系统倒灌回外部产品储罐。
+    action: 隔离加药管路，检查并清洁/更换加药系统止回阀，确认不再倒灌后复位；妥善处理溢流。
+  o_tank_high_wiring:
+    level: suspected
+    title: 高液位开关回路接线异常
+    finding: 断电检查发现高液位/启停开关回路导线断线、端子松动或接头脱落。
+    action: 由合格电工断电挂牌修复接线，确认系统正常时开关处于 NC 常闭位置后复位。
+  o_tank_low_mode_fault:
+    level: confirmed
+    title: 系统处于禁止模式或其他故障状态
+    finding: 系统处于手动禁止、远程禁止模式，或同时存在其他未复位系统故障，导致不产次氯酸钠。
+    action: 解除手动/远程禁止并检查排除其他系统故障后复位；确认消毒/加药不间断的应急措施，未达标水按规程处置。
+  o_tank_low_switch_wiring:
+    level: suspected
+    title: 储罐启停/低液位开关或回路异常
+    finding: 储罐液位未到低限但启停/低液位开关误动作，或回路导线断线、端子松动。
+    action: 核对储罐实际液位后，由合格电工断电挂牌检查/更换开关并修复接线，确认 NC 常闭状态后复位。
+  o_tank_low_demand:
+    level: confirmed
+    title: 下游取液/加药量过高
+    finding: 产品加药速率或外部取液量超过发生器产水能力，储罐液位持续下降。
+    action: 降低产品加药速率或平衡下游取液需求，确认储罐液位回升；不得短接低液位保护。
+  o_aux_alarm:
+    level: confirmed
+    title: 外部辅助报警/联锁输入激活
+    finding: 外部辅助报警或联锁触点处于激活状态，控制面板显示辅助报警。
+    action: 检查外部联锁设备并复位其报警，确认辅助报警输入恢复后复位；不得短接或屏蔽辅助报警。
+  o_door_fault:
+    level: confirmed
+    title: 外壳门被移除或门开关故障
+    finding: 电解槽/脱气室门被手动移除，或门已关闭但门开关不动作/损坏。
+    action: 停机断电并确认无氢气残留后，装回/更换门体或检查更换门开关并复位；不得短接门开关或开门运行。
+  o_aux_door_wiring:
+    level: suspected
+    title: 辅助报警/门开关回路接线异常
+    finding: 断电检查发现辅助报警或门开关回路导线断线、端子松动或接头脱落。
+    action: 由合格电工断电挂牌修复接线，确认开关处于 NC 常闭位置后复位。
+  o_h2_pipe:
+    level: confirmed
+    title: 氢气相关管道破裂或损坏
+    finding: 氢气传感器报警并确认相关管道破裂/损坏或存在氢气泄漏。
+    action: 立即停止电解、切断电源、强制通风并撤离人员；由受训人员隔绝泄漏源、更换损坏管道并试漏，便携式氢气检测确认安全后再复位；严禁动火。
+  o_h2_vent:
+    level: confirmed
+    title: 排氢通风堵塞、氢气积聚
+    finding: 通风设备或排气管路堵塞、通风不足，导致氢气滞留并触发氢气报警。
+    action: 立即停止电解、强制通风并撤离；在安全位置排查清理通风管道/排风机，确认氢气降至安全范围后由受训人员复位，严禁在爆炸危险区开关电器。
+  o_h2_sensor:
+    level: suspected
+    title: 氢气传感器未连接
+    finding: 便携式氢气检测确认现场安全后，检查发现氢气传感器插头/电缆未连接。
+    action: 确认无氢气泄漏后连接传感器并复位；仍报警则按回路/传感器故障继续排查，不得短接或屏蔽氢气报警。
+  o_h2_wiring:
+    level: suspected
+    title: 氢气传感器回路接线异常
+    finding: 确认现场氢气已降至安全范围后，断电检查发现氢气传感器回路导线断线、端子松动或接头脱落。
+    action: 由受训人员/合格电工在便携式氢气检测确认安全后断电挂牌修复接线并复位；不得短接或屏蔽氢气报警。
+  o_h2_unclear:
+    level: teardown
+    title: 氢气报警原因未明
+    finding: 管道、通风、传感器连接与接线均未确认异常，或尚未完成安全排查。
+    action: 保持停机、强制通风与人员撤离，禁止在爆炸危险区拆检；联系经认可的服务商，由受训人员用便携式氢气检测和泄漏检查进一步排查。
+  o_voltage_high:
+    level: suspected
+    title: 电压高报警
+    finding: 控制面板显示电压高，可能为电解槽盐度不足、电极结垢、报警点设置过低或回路接线异常。
+    action: 先核对盐水/软水实际流量配比与盐度、检查盐水管路是否堵塞；再检查软水器/盐质量与电极结垢并按规程处理；核对电压报警设定与回路接线；不得擅自调高报警点或短接过压保护。
+  o_voltage_low:
+    level: suspected
+    title: 电压低报警
+    finding: 控制面板显示电压低，可能为电解槽盐度过高、电源故障或运转继电器故障。
+    action: 核对盐设置与盐度；由合格电工断电挂牌检查电源/整流供电和运转继电器并按规程更换；不得短接继电器或强行送电。
+  o_water_pressure:
+    level: confirmed
+    title: 进水压力/供水不足
+    finding: 控制面板显示无水流，检查发现进水压力过低或供水不足。
+    action: 停止电解并保持通风，联系供水方/检查供水系统恢复压力与水量；不得短接流量保护强行电解。
+  o_water_pipe_softener:
+    level: confirmed
+    title: 水管路或软水器堵塞
+    finding: 停机隔离后检查发现水管路（进水阀/过滤器/管路）堵塞，或软水器内堵塞、不产软水/压降异常。
+    action: 停机断电挂牌、关闭进水阀并泄压排空后，清洁水管路/过滤器或检查维修/更换软水器，恢复水流后复位；穿戴耐酸碱防护。
+  o_water_flowmeter:
+    level: suspected
+    title: 流量计故障
+    finding: 实际有水流但流量计卡滞、无信号或损坏。
+    action: 由仪控/电工断电挂牌检查流量计与接线，确认损坏后更换并复位；不得短接流量保护。
+  o_water_wiring:
+    level: suspected
+    title: 流量计/水回路接线异常
+    finding: 断电检查发现流量计/水回路导线断线、端子松动或接头脱落。
+    action: 由合格电工断电挂牌修复接线并复位，确认对应开关处于 NC 常闭位置；不得短接流量保护。
+  o_air_duct:
+    level: confirmed
+    title: 通风管道堵塞/空气受限
+    finding: 控制面板显示空气流量低，检查发现通风管道/进排气口堵塞或空气受限。
+    action: 立即停止电解并保持安全通风，按规程断电挂牌后检查并移除堵塞物，确认通风恢复、无氢气滞留后复位；不得短接空气流量保护。
+  o_air_blower:
+    level: confirmed
+    title: 鼓风机故障
+    finding: 鼓风机不转、异响、风量明显不足或损坏，导致空气流量低。
+    action: 停止电解并确保通风/人员安全，断电挂牌检查并更换鼓风机，确认风量恢复后复位；由合格电工/受训人员处理。
+  o_air_sensor:
+    level: suspected
+    title: 空气流量传感器故障
+    finding: 通风正常但空气流量传感器脏污/堵塞、损坏或读数异常。
+    action: 停止电解并确认现场无氢气滞留后，断电挂牌检查、清洁或更换传感器并复位；不得短接空气流量保护。
+  o_air_wiring:
+    level: suspected
+    title: 鼓风机/空气流量传感器回路接线异常
+    finding: 断电检查发现鼓风机或空气流量传感器回路导线断线、端子松动或接头脱落。
+    action: 确保现场通风/无氢气滞留后，由合格电工断电挂牌修复接线并复位；不得短接空气流量保护。
+  o_air_unclear:
+    level: teardown
+    title: 空气流量低原因未明
+    finding: 风管、鼓风机与传感器回路均未确认异常或尚未完成安全排查。
+    action: 保持停机并确保安全通风、人员撤离，联系经认可的服务商排查；不得短接空气流量保护或强行电解。
+  o_need_observation:
+    level: teardown
+    title: 信息不足或原因未明
+    finding: 报警原文、现场现象或安全检查不足以定位故障组，或已排查项目均未见异常。
+    action: 保持安全停机并记录控制面板报警原文/事件记录，核对供电、通风、氢气检测、液位/流量/压力/接线与盐度；拍铭牌与控制面板照片，联系经认可的服务商，不得短接保护或强制复位；未知型号不输出型号级阈值。

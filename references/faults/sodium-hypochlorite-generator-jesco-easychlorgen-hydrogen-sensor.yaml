@@ -1,0 +1,135 @@
+id: sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor
+equipment: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+applies_to:
+  brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+  series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+  models:
+  - "EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"
+title: EASYCHLORGEN 次氯酸钠发生器系统故障/氢气传感器（管道破裂或损坏、通风设备堵塞、传感器未连接、传感器回路接线异常）
+phenomenon:
+- 次氯酸钠发生器氢气传感器报警
+- EASYCHLORGEN Hydrogen Sensor 报警
+- 次氯酸钠发生器氢气浓度高报警
+- 电解次氯酸钠装置氢气探测报警
+- EASYCHLORGEN 系统故障 氢气
+- 次氯酸钠发生器排氢不畅
+- 氢气传感器报警
+- 氢气报警
+- 通风设备堵塞
+
+triage:
+- id: q1
+  ask: 控制面板显示“System Fault / Hydrogen Sensor（系统故障/氢气传感器）”或出现氢气报警时，在确保人员已撤离/强制通风后，检查氢气传感器相关管道是否破裂或损坏（可闻泄漏、管路破损）？
+  why: 对应 §13 13-r23“管道破裂或损坏”；H2 报警首先按安全门撤离并强制通风，禁止在爆炸危险区直接动火/带电检查。
+  options:
+  - key: "yes"
+    text: 是，氢气传感器相关管道破裂/损坏
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，未发现管道破裂/损坏
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未检查管道
+    then: q2
+- id: q2
+  ask: 检查通风设备/排气管路是否堵塞（通风不足、排气管或通风口堵塞导致氢气滞留）？
+  why: 对应 §13 13-r24“通风设备堵塞”；排除管道破裂后查通风路径是否堵塞。
+  options:
+  - key: "yes"
+    text: 是，通风设备/排气管路堵塞
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，未发现通风堵塞
+    then: q3
+  - key: "unknown"
+    text: 不确定，尚未确认通风状态
+    then: q3
+- id: q3
+  ask: 在确认现场 H2 已降至安全范围后，检查氢气传感器插头/电缆是否未连接？
+  why: 对应 §13 13-r25“传感器未连接”；排除管道与通风问题后检查传感器连接状态。
+  options:
+  - key: "yes"
+    text: 是，氢气传感器未连接
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，传感器已连接
+    then: q4
+  - key: "unknown"
+    text: 不确定，尚未检查传感器连接
+    then: q4
+- id: q4
+  ask: 断电挂牌后检查氢气传感器回路接线：是否有导线断线、端子松动或接头脱落（对应原表 13-r26、13-r27 两条同文原因）？
+  why: 对应 §13 13-r26、13-r27“导线断线/接头松动”；两条同文，合并核对一次接线、结论同时覆盖两行出处。
+  options:
+  - key: "yes"
+    text: 是，H2 传感器回路导线断线/接头松动
+    conclude:
+    - c4
+    - c5
+  - key: "no"
+    text: 否，H2 传感器回路接线正常
+    other: 手册 §13 氢气传感器组列出的原因（管道破裂或损坏、通风设备堵塞、传感器未连接、导线断线/接头松动 13-r26/r27）均已排除；请保持强制通风，使用便携式 H2 检测确认安全后联系经认可的 EASYCHLORGEN 服务商，不得短接或屏蔽氢气报警。
+  - key: "unknown"
+    text: 不确定，尚未检查 H2 传感器回路接线
+    other: 尚未确认 H2 传感器回路。氢气报警未排除前必须保持停机、强制通风并撤离人员，禁止在爆炸危险区域拆线/带电检查；由受训人员在便携式 H2 检测确认安全后按手册检查接线，不得短接或屏蔽氢气报警。
+causes:
+- id: c1
+  cause: 管道破裂或损坏
+  prior: high
+  confirm: H2 报警并确认氢气传感器相关管道破裂/损坏；停机、隔离、更换损坏管道并试漏后报警消除
+  fix: 检查并更换
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r23（§13 故障检修表，p40，第7组第1行）
+    quote: 管道破裂或损坏
+- id: c2
+  cause: 通风设备堵塞
+  prior: high
+  confirm: H2 报警伴随通风设备/排气管路堵塞、通风不足；停机后清理堵塞、恢复通风并确认 H2 降至安全范围后报警消除
+  fix: 检查并清洁
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r24（§13 故障检修表，p40，第7组第2行）
+    quote: 通风设备堵塞
+- id: c3
+  cause: 传感器未连接
+  prior: medium
+  confirm: 氢气传感器插头/电缆未连接；在 H2 已降至安全范围后连接传感器并复位，报警消除
+  fix: 连接传感器
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r25（§13 故障检修表，p40，第7组第3行）
+    quote: 传感器未连接
+- id: c4
+  cause: 导线断线/接头松动
+  prior: low
+  confirm: 断电后检查 H2 传感器回路发现导线断线、端子松动或接头脱落；修复接线并复位后报警消除（对应原表 13-r26）
+  fix: 导线断线/接头松动（原表补救列与原因列同文；按手册故障检修原则检查 H2 传感器回路接线/接头并复位，不自行改写原表）
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r26（§13 故障检修表，p40，第7组第4行）
+    quote: 导线断线/接头松动
+- id: c5
+  cause: 导线断线/接头松动
+  prior: low
+  confirm: 断电后检查 H2 传感器回路发现导线断线、端子松动或接头脱落；修复接线并复位后报警消除（对应原表 13-r27，与 13-r26 同文，照原表保留两行出处）
+  fix: 导线断线/接头松动（原表补救列与原因列同文；按手册故障检修原则检查 H2 传感器回路接线/接头并复位，不自行改写原表）
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r27（§13 故障检修表，p40，第7组第5行）
+    quote: 导线断线/接头松动
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 氢气传感器报警/氢气滞留属高危边界：立即停止电解、切断电源/急停（在安全位置操作）、强制通风、人员撤离至上风向并设警戒，禁止动火/开关电器/使用非防爆工具；必须由受训人员用便携式 H2 检测确认安全后再排查管道/通风/传感器；手册要求不得在潜在爆炸性区域使用、操作前检查 H2 通风和泄漏、遵守 ATEX 动火许可；不得短接或屏蔽 H2 报警。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册每年由服务商检查 H2 探测器；定期检查排氢通风、氢气传感器连接和回路，确保 H2 监测与通风处于良好状态；不得以其他品牌传感器/报警值套用本系列。

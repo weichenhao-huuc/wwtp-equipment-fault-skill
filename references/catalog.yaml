@@ -1483,9 +1483,9 @@ categories:
 
   - id: dosing-disinfection
     name: 加药消毒与药液配制
-    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒]
-    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段]
-    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜]
+    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒, 次氯酸钠发生器, 电解食盐水制次氯酸钠, 次氯酸钠电解装置]
+    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段, 水厂加氯间/次氯酸钠发生间]
+    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜, 现场电解食盐水制次氯酸钠成套系统]
     types:
       - id: uv-disinfection
         name: UV 消毒设备（紫外线消毒装置）
@@ -1535,6 +1535,42 @@ categories:
               - uv-disinfection-wedeco-flow-signal-fault-alarm
               - uv-disinfection-wedeco-uvt-signal-fault-alarm
               - uv-disinfection-wedeco-uv-adjusting-warning
+
+      - id: sodium-hypochlorite-generator
+        name: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+        status: active
+        aka: [次氯酸钠发生器, 次氯酸钠生成器, 次钠发生器, 次氯酸钠电解装置, 电解次氯酸钠, 次氯酸钠电解, 次氯酸盐发生器, 现场电解食盐水制次氯酸钠]
+        typical_locations: [水厂加氯间, 污水厂消毒间, 中水回用消毒间, 次氯酸钠发生间]
+        traits:
+          - 现场电解食盐水（或经软水器配制的盐水）制取次氯酸钠溶液，靠电解槽/电极、整流电源和通风排氢运行，不是成品次氯酸钠储罐或单纯计量投加泵
+          - 成套含盐饱和器/盐水泵/软水器、电解槽、脱气/产品储罐、离心通风机、氢气探测器接口与控制面板，常见 System Fault 报警
+          - 控制面板报警按故障检修表分为急停、面板温度、外部储罐高/低、辅助报警、外壳门、氢气传感器、电压高/低、无水流、空气流量低 11 组
+        excludes:
+          - 成品次氯酸钠储罐、次氯酸钠计量投加泵/加药装置（不现场电解制钠）
+          - 二氧化氯发生器、臭氧发生器、紫外线消毒设备、加氯机
+          - EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN、其他品牌或其他系列/结构的发生器
+        note: 当前只收 Lutz-Jesco EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（sodium-hypochlorite-generator-jesco-easychlorgen）1 条 active 系列；主源为 JESCO 区域官网公开中文完整 IOM《次氯酸钠发生器 EASYCHLORGEN 180-2200 中文说明书》（文档号 BA-65002-02-V01，版本 1.0 11-2014，PDF 54 页，official_pdf；Gaffey Technical Services Ltd OEM 文档及 Hyprolyser 手册同源）。只收 2014 年 10 月之后制造、整体式或外部选装上述配置的 EASYCHLORGEN 180–2200；不覆盖 EASYCHLORGEN T、4250/8500、MINICHLORGEN、其他品牌、成品次氯酸钠投加或加药装置。第 13 章故障检修表（p40–41）11 组 43 条原因 13-r1–13-r43 全部入线，建 11 条条目/43 条原因；r26/r27 两行同文按原表保留 c4/c5 双 cause，r29 补救列原文止于“然后”不补字，r30 原文带句号照录；手册内部矛盾照录不统一：供水温度 5–20 ℃ vs +8–+20 ℃、环境温度行印作 +40t、功耗单位 kWh、§12.1.4/12.1.5 重号、OEM Gaffey/Hyprolyser 同源；不编造型号级电压/流量/压力/盐度/温度动作值。C 岗 4 篇跨品牌/跨结构 B 级低置信弱旁证全部采纳，不计型号级覆盖、不套数值：jea-brine-tank-solenoid-valve-stuck-overflow（无日期阀门厂商自述；挂 13-r9，JEA 盐水罐软水补给金属电磁阀腐蚀卡开→溢流，仅借电磁阀失效开启→储罐溢流上位机理，不挂 r10）、guiyang-hospital-naocl-generator-low-brine-salinity-2023（期刊；挂 13-r28，1500 g/h 医院废水站盐水/软水流量配比偏差→NaCl 25 vs 35 g/L→调流量后回升；不挂 r29/r37/r38）、asof-2019-seawater-chlorination-cell-scaling-acid-cleaning（期刊；挂 13-r29，海水电解 cell generator 结垢→槽压升高→酸洗恢复；不挂 r31/r28/r30/r32–r34）、greenmount-wtp-ossec-air-venturi-blocked-2019（EPA Ireland 审计报告；挂 13-r40，OSEC 空气文丘里管堵塞/气流受限→单元失效→清理恢复；不挂 r24/r35/r41–r43）；其余 39 条原因零案例，同品牌同系列 EASYCHLORGEN 四要素公开案例 0 篇，不硬挂采购公告、无日期厂商宣传、匿名模板或非对应报警。
+        lines:
+          - id: sodium-hypochlorite-generator-jesco-easychlorgen
+            brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+            series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+            models: ["EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"]
+            status: active
+            manual: sodium-hypochlorite-generator-jesco-easychlorgen
+            aliases: [次氯酸钠发生器, 次氯酸钠生成器, 次钠发生器, 次氯酸钠电解装置, 电解次氯酸钠, 次氯酸钠电解, 次氯酸盐发生器, 现场电解食盐水, EASYCHLORGEN, JESCO, Lutz-Jesco, Lutz Jesco, Hyprolyser, sodium-hypochlorite-generator-jesco-easychlorgen]
+            note: "主源为 Lutz-Jesco GmbH（JESCO）区域官网公开中文 IOM《次氯酸钠发生器 EASYCHLORGEN 180-2200 中文说明书》（文档号 BA-65002-02-V01，版本 1.0 11-2014，PDF 54 页，official_pdf；Gaffey Technical Services Ltd OEM 文档及 Hyprolyser 手册同源）。只收 2014 年 10 月之后制造、整体式或外部选装配置的 EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200；不含 EASYCHLORGEN T、4250/8500、MINICHLORGEN、其他品牌、成品次氯酸钠投加或加药装置。第 13 章故障检修表（p40–41）11 组 43 条原因 13-r1–13-r43 全部入线，建 11 条条目/43 条原因；r26/r27 同文按原表保留 c4/c5 双 cause；r29 补救列止于“然后”不补字；r30 原文带句号照录；手册内部矛盾（供水温度 5–20 ℃ vs +8–+20 ℃、环境温度行 +40t、功耗单位 kWh、§12.1.4/12.1.5 重号）照录不统一，不编造型号级动作阈值。C 岗 4 篇跨品牌/跨结构 B 级低置信弱旁证全部采纳、不计型号级覆盖、不套数值：jea-brine-tank-solenoid-valve-stuck-overflow 挂 13-r9（无日期厂商自述；电磁阀失效开启→储罐溢流上位机理，不挂 r10）；guiyang-hospital-naocl-generator-low-brine-salinity-2023 挂 13-r28（盐度不足/配比偏差，不挂 r29/r37/r38）；asof-2019-seawater-chlorination-cell-scaling-acid-cleaning 挂 13-r29（电极结垢→槽压升高→酸洗恢复，不挂 r31/r28/r30/r32–r34）；greenmount-wtp-ossec-air-venturi-blocked-2019 挂 13-r40（空气通路堵塞→气流受限→单元失效，不挂 r24/r35/r41–r43）；其余 39 条原因零案例，同品牌同系列 EASYCHLORGEN 四要素公开案例 0 篇。"
+            entries:
+              - sodium-hypochlorite-generator-jesco-easychlorgen-emergency-stop
+              - sodium-hypochlorite-generator-jesco-easychlorgen-panel-temperature
+              - sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-high
+              - sodium-hypochlorite-generator-jesco-easychlorgen-ext-tank-low
+              - sodium-hypochlorite-generator-jesco-easychlorgen-auxiliary-alarm
+              - sodium-hypochlorite-generator-jesco-easychlorgen-enclosure-door
+              - sodium-hypochlorite-generator-jesco-easychlorgen-hydrogen-sensor
+              - sodium-hypochlorite-generator-jesco-easychlorgen-voltage-high
+              - sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low
+              - sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow
+              - sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow
 
   - id: odor-control
     name: 除臭设备

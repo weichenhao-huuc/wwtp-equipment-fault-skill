@@ -1,0 +1,74 @@
+id: sodium-hypochlorite-generator-jesco-easychlorgen-auxiliary-alarm
+equipment: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+applies_to:
+  brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+  series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+  models:
+  - "EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"
+title: EASYCHLORGEN 次氯酸钠发生器系统故障/辅助报警（外部辅助报警输入激活或辅助报警回路接线异常）
+phenomenon:
+- 次氯酸钠发生器辅助报警
+- EASYCHLORGEN Auxiliary Alarm 报警
+- 次氯酸钠发生器外部联锁报警
+- 电解次氯酸钠装置辅助报警输入
+- EASYCHLORGEN 系统故障 辅助报警
+- 辅助报警
+- Auxiliary Alarm
+
+triage:
+- id: q1
+  ask: 控制面板显示“System Fault / Auxiliary Alarm（系统故障/辅助报警）”时，检查外部辅助报警输入/联锁触点是否已激活（外部设备报警、急停联锁或液位/通风等外部触点动作）？
+  why: 对应 §13 13-r18“辅助报警已激活”；先确认是否外部联锁主动输入，排除后再查接线。
+  options:
+  - key: "yes"
+    text: 是，外部辅助报警/联锁输入已激活
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，外部辅助报警输入未激活
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未确认外部联锁状态
+    then: q2
+- id: q2
+  ask: 断电挂牌后检查辅助报警输入回路：是否有导线断线、端子松动或接头脱落（系统正常时开关应处于 NC 常闭位置）？
+  why: 对应 §13 13-r19“导线断线/接头松动”；外部联锁未动作时查辅助报警回路接线。
+  options:
+  - key: "yes"
+    text: 是，辅助报警回路导线断线/接头松动
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，辅助报警回路接线正常
+    other: 手册 §13 辅助报警组列出的 2 条原因（辅助报警已激活、导线断线/接头松动）均已排除；请检查外部联锁设备/信号源并联系经认可的 EASYCHLORGEN 服务商，不得短接或屏蔽辅助报警输入。
+  - key: "unknown"
+    text: 不确定，尚未检查辅助报警回路接线
+    other: 尚未确认辅助报警回路。请先确认外部联锁设备状态，再由合格电工断电挂牌后检查辅助报警输入接线（正常应处于 NC 常闭位置）；未排除前不得短接或屏蔽辅助报警。
+causes:
+- id: c1
+  cause: 辅助报警已激活
+  prior: high
+  confirm: 外部辅助报警/联锁触点处于激活状态，面板显示 Auxiliary Alarm；外部联锁复位/恢复后辅助报警复位消除
+  fix: 检查并复位
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r18（§13 故障检修表，p40，第5组第1行）
+    quote: 辅助报警已激活
+- id: c2
+  cause: 导线断线/接头松动
+  prior: low
+  confirm: 断电后检查辅助报警输入回路发现导线断线、端子松动或接头脱落；系统正常时开关应处于 NC（常闭）位置，修复接线并复位后报警消除
+  fix: 检查接线，确保在系统正常时开关处于NC（常闭）位置
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r19（§13 故障检修表，p40，第5组第2行）
+    quote: 导线断线/接头松动
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 辅助报警伴随严重电气故障、异常声响/振动、仪表异常或大量泄漏时立即停机撤离；检查外部联锁/辅助报警回路前停机断电挂牌，由合格电工确认；手册要求先切断电源再开柜门、不得在潜在爆炸性区域使用；不得短接或屏蔽外部安全联锁。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查外部辅助报警/联锁触点与接线，确保联锁回路处于良好状态；不把其他设备的外部联锁逻辑套用到本系列。

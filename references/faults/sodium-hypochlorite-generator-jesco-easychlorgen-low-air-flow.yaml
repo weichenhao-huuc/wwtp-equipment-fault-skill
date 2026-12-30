@@ -1,0 +1,132 @@
+id: sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow
+equipment: 次氯酸钠发生器（电解食盐水现场制次氯酸钠成套系统）
+applies_to:
+  brand: Lutz-Jesco GmbH（JESCO；Gaffey Technical Services Ltd OEM 文档同源）
+  series: EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200 现场电解食盐水制次氯酸钠成套系统
+  models:
+  - "EASYCHLORGEN 180 / 280 / 560 / 1100 / 2200（2014 年 10 月之后制造；整体式或外部选装盐饱和器/产品储罐/内置双软水器/电解槽/离心通风机/氢气探测器接口；具体配置按铭牌；不含 EASYCHLORGEN T、High Capacity 4250/8500、MINICHLORGEN 及其他品牌）"
+title: EASYCHLORGEN 次氯酸钠发生器系统故障/空气流量低（通风管道内堵塞、鼓风机故障、空气流量传感器故障或接线异常）
+phenomenon:
+- 次氯酸钠发生器空气流量低报警
+- EASYCHLORGEN Low Air Flow 报警
+- 次氯酸钠发生器通风不足
+- 电解次氯酸钠装置鼓风机报警
+- EASYCHLORGEN System Fault Low Air Flow
+- 次氯酸钠发生器排氢通风堵塞
+- 空气流量低报警
+- 空气流量低
+- 通风管道堵塞
+
+triage:
+- id: q1
+  ask: 控制面板显示“System Fault / Low Air Flow（系统故障/空气流量低）”时，检查通风管道/进排气口是否堵塞或空气受限（滤网/风管/风口堵塞）？
+  why: 对应 §13 13-r40“通风管道内堵塞”；空气流量低首先查风管是否堵塞，防止氢气滞留。
+  options:
+  - key: "yes"
+    text: 是，通风管道内堵塞/空气受限
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，通风管道未见堵塞
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未检查通风管道
+    then: q2
+- id: q2
+  ask: 检查鼓风机：是否不转、异响、风量明显不足或已损坏？
+  why: 对应 §13 13-r41“鼓风机故障”；排除风管堵塞后查鼓风机本体。
+  options:
+  - key: "yes"
+    text: 是，鼓风机故障
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，鼓风机运转/风量正常
+    then: q3
+  - key: "unknown"
+    text: 不确定，尚未确认鼓风机状态
+    then: q3
+- id: q3
+  ask: 检查空气流量传感器：是否脏污/堵塞、损坏或读数异常（风量正常但传感器无信号）？
+  why: 对应 §13 13-r42“空气流量传感器故障”；通风正常时查传感器本体。
+  options:
+  - key: "yes"
+    text: 是，空气流量传感器故障/脏污
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，空气流量传感器正常
+    then: q4
+  - key: "unknown"
+    text: 不确定，尚未检查空气流量传感器
+    then: q4
+- id: q4
+  ask: 断电挂牌后检查鼓风机/空气流量传感器回路接线：是否有导线断线、端子松动或接头脱落？
+  why: 对应 §13 13-r43“导线断线/接头松动”；最后查鼓风机/传感器回路接线。
+  options:
+  - key: "yes"
+    text: 是，鼓风机/空气流量传感器回路导线断线/接头松动
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，鼓风机/空气流量传感器回路接线正常
+    other: 手册 §13 空气流量低组列出的 4 条原因（通风管道内堵塞、鼓风机故障、空气流量传感器故障、导线断线/接头松动）均已排除；请保持通风/停机并联系经认可的 EASYCHLORGEN 服务商，不得短接空气流量保护强行电解。
+  - key: "unknown"
+    text: 不确定，尚未检查鼓风机/空气流量传感器回路
+    other: 尚未确认鼓风机/传感器回路。空气流量低存在氢气滞留风险，请先保持停机并确保安全通风；由合格电工断电挂牌后检查接线，未排除前不得短接空气流量保护或强行电解。
+causes:
+- id: c1
+  cause: 通风管道内堵塞
+  prior: high
+  confirm: 面板显示 Low Air Flow；检查通风管道/进排气口发现堵塞或空气受限，检查并移除堵塞物后空气流量恢复、报警消除
+  fix: 检查并移除堵塞物
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r40（§13 故障检修表，p41，第11组第1行）
+    quote: 通风管道内堵塞
+  - type: case
+    case_id: greenmount-wtp-ossec-air-venturi-blocked-2019
+    title: "Drinking Water Audit Report — Greenmount Water Treatment Plant, Co. Louth"
+    author: "爱尔兰环境保护署（EPA Ireland）；审核人 Ruth Barrington、Daryl Gunning"
+    year: "2019"
+    venue: "EPA Ireland 饮用水审计报告（DW2019/122，2019-07-25）"
+    note: "B 级低置信弱旁证（跨品牌、跨结构）：爱尔兰 Greenmount 水厂 OSEC 现场电解盐水次氯酸钠消毒单元（品牌/型号未写）2019-06-27 因 OSEC 空气文丘里管堵塞、气流减少导致单元故障停机，未消毒水出厂；与“空气通路堵塞/受限→空气流量低→单元保护停机”的机理同源，但 OSEC 为文丘里空气进气结构，EASYCHLORGEN 为通风管道/鼓风机结构，只借堵塞→风量下降→停机的机理，不借具体日期/厂名/文丘里结构或设定值。"
+    quote: "27th June, caused by blockage and reduced flow in the air venturi pipe in the OSEC unit. In each of these cases, undisinfected water left the plant following the failure of the OSEC unit."
+- id: c2
+  cause: 鼓风机故障
+  prior: high
+  confirm: 检查鼓风机不转、异响、风量明显不足或损坏；检查并更换鼓风机后空气流量恢复、报警消除
+  fix: 检查并更换
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r41（§13 故障检修表，p41，第11组第2行）
+    quote: 鼓风机故障
+- id: c3
+  cause: 空气流量传感器故障
+  prior: medium
+  confirm: 检查空气流量传感器脏污/堵塞、损坏或读数异常；清洁、检查或更换后空气流量信号恢复、报警消除
+  fix: 检查、清洁或更换
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r42（§13 故障检修表，p41，第11组第3行）
+    quote: 空气流量传感器故障
+- id: c4
+  cause: 导线断线/接头松动
+  prior: low
+  confirm: 断电后检查鼓风机/空气流量传感器回路发现导线断线、端子松动或接头脱落；修复接线并复位后报警消除（对应原表 13-r43）
+  fix: 导线断线/接头松动（原表补救列与原因列同文；按手册故障检修原则检查鼓风机/空气流量传感器回路接线、接头并复位，不自行改写原表）
+  sources:
+  - type: manual
+    doc: sodium-hypochlorite-generator-jesco-easychlorgen
+    section: 13-r43（§13 故障检修表，p41，第11组第4行）
+    quote: 导线断线/接头松动
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 空气流量低/通风不足时立即停止电解，防止氢气滞留达到爆炸下限；保持强制通风、人员撤离、禁止动火/开关非防爆电器，并用便携式 H2 检测确认安全；清理风管/拆检鼓风机/传感器前断电挂牌，由合格电工处理接线；手册要求不得在潜在爆炸性区域使用、操作前确认 H2 通风/泄漏并在必要时疏散；不得短接空气流量保护强行电解。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查通风管道、鼓风机、空气流量传感器及回路，确保排氢通风处于良好状态；不得用其他品牌/结构的通风设定或传感器参数套用本系列。

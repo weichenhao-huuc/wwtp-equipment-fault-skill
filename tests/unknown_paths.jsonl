@@ -215,3 +215,21 @@
 {"id": "up215", "type": "bio-odor-control", "answers": ["ph_low", "confirmed"], "expect_outcome": "o_ph_calcium", "expect_level": "suspected"}
 {"id": "up216", "type": "bio-odor-control", "answers": ["ph_low", "normal"], "expect_outcome": "o_ph_unclear", "expect_level": "teardown"}
 {"id": "up217", "type": "bio-odor-control", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up218", "type": "sodium-hypochlorite-generator", "answers": ["estop", "manual"], "expect_outcome": "o_estop_reset", "expect_level": "confirmed"}
+{"id": "up219", "type": "sodium-hypochlorite-generator", "answers": ["estop", "wiring"], "expect_outcome": "o_estop_wiring", "expect_level": "suspected"}
+{"id": "up220", "type": "sodium-hypochlorite-generator", "answers": ["panel_temp", "filter"], "expect_outcome": "o_panel_filter_fan", "expect_level": "confirmed"}
+{"id": "up221", "type": "sodium-hypochlorite-generator", "answers": ["panel_temp", "switch_fault"], "expect_outcome": "o_panel_temp_switch", "expect_level": "suspected"}
+{"id": "up222", "type": "sodium-hypochlorite-generator", "answers": ["tank_high", "solenoid"], "expect_outcome": "o_tank_high_solenoid", "expect_level": "confirmed"}
+{"id": "up223", "type": "sodium-hypochlorite-generator", "answers": ["tank_high", "backflow"], "expect_outcome": "o_tank_high_backflow", "expect_level": "suspected"}
+{"id": "up224", "type": "sodium-hypochlorite-generator", "answers": ["tank_low", "mode"], "expect_outcome": "o_tank_low_mode_fault", "expect_level": "confirmed"}
+{"id": "up225", "type": "sodium-hypochlorite-generator", "answers": ["tank_low", "demand"], "expect_outcome": "o_tank_low_demand", "expect_level": "confirmed"}
+{"id": "up226", "type": "sodium-hypochlorite-generator", "answers": ["aux_door", "door_removed"], "expect_outcome": "o_door_fault", "expect_level": "confirmed"}
+{"id": "up227", "type": "sodium-hypochlorite-generator", "answers": ["hydrogen", "vent"], "expect_outcome": "o_h2_vent", "expect_level": "confirmed"}
+{"id": "up228", "type": "sodium-hypochlorite-generator", "answers": ["hydrogen", "wiring"], "expect_outcome": "o_h2_wiring", "expect_level": "suspected"}
+{"id": "up229", "type": "sodium-hypochlorite-generator", "answers": ["voltage", "high"], "expect_outcome": "o_voltage_high", "expect_level": "suspected"}
+{"id": "up230", "type": "sodium-hypochlorite-generator", "answers": ["voltage", "low"], "expect_outcome": "o_voltage_low", "expect_level": "suspected"}
+{"id": "up231", "type": "sodium-hypochlorite-generator", "answers": ["water", "pressure"], "expect_outcome": "o_water_pressure", "expect_level": "confirmed"}
+{"id": "up232", "type": "sodium-hypochlorite-generator", "answers": ["water", "flowmeter"], "expect_outcome": "o_water_flowmeter", "expect_level": "suspected"}
+{"id": "up233", "type": "sodium-hypochlorite-generator", "answers": ["air", "duct"], "expect_outcome": "o_air_duct", "expect_level": "confirmed"}
+{"id": "up234", "type": "sodium-hypochlorite-generator", "answers": ["air", "sensor"], "expect_outcome": "o_air_sensor", "expect_level": "suspected"}
+{"id": "up235", "type": "sodium-hypochlorite-generator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
