@@ -1483,9 +1483,9 @@ categories:
 
   - id: dosing-disinfection
     name: 加药消毒与药液配制
-    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒, 次氯酸钠发生器, 电解食盐水制次氯酸钠, 次氯酸钠电解装置]
-    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段, 水厂加氯间/次氯酸钠发生间]
-    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜, 现场电解食盐水制次氯酸钠成套系统]
+    aka: [消毒设备, 加药消毒设备, 紫外线消毒, UV 消毒, 紫外消毒, 次氯酸钠发生器, 电解食盐水制次氯酸钠, 次氯酸钠电解装置, 二氧化氯发生器, 化学法二氧化氯发生器, ClO2 发生器]
+    typical_locations: [水厂消毒间, 污水厂紫外消毒段, 中水回用消毒间, 管道式 UV 消毒段, 水厂加氯间/次氯酸钠发生间, 二氧化氯发生间]
+    traits: [UV 反应器或消毒模块, UV 灯管与石英套管, 紫外强度/UVT/流量监测, 镇流器与控制柜, 现场电解食盐水制次氯酸钠成套系统, 化学法（酸 + 亚氯酸钠）二氧化氯发生成套系统]
     types:
       - id: uv-disinfection
         name: UV 消毒设备（紫外线消毒装置）
@@ -1571,6 +1571,42 @@ categories:
               - sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low
               - sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow
               - sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow
+
+      - id: chlorine-dioxide-generator
+        name: 二氧化氯发生器（化学法 ClO2 发生成套系统）
+        status: active
+        aka: [二氧化氯发生器, 二氧化氯生成器, 二氧化氯消毒设备, 二氧化氯消毒装置, 化学法二氧化氯发生器, ClO2 发生器, ClO2发生器, 二氧化氯发生系统]
+        typical_locations: [水厂消毒间, 污水厂消毒间, 中水回用消毒间, 二氧化氯发生间]
+        traits:
+          - 化学法（盐酸 + 亚氯酸钠）现场生成 ClO2 溶液并投加，靠计量泵、反应/搅拌罐、稀释水与控制系统运行，不是 UV、次氯酸钠电解、臭氧或成品次氯酸钠/二氧化氯投加
+          - 成套含外置预储液模块、计量泵、搅拌罐、稀释水/ClO2 电磁阀、控制柜与报警继电器，常见缺水/缺料/搅拌罐过满/预储液罐过满/外部故障报警
+          - 本线故障表为控制器/执行器级消息，不含泵膜片、泵头结晶、浮子、加热管或保险丝等部件级故障行
+        excludes:
+          - UV 消毒设备、次氯酸钠发生器、臭氧发生器、加氯机、成品二氧化氯投加系统或独立计量泵/加药装置
+          - 内部储液 CDLb（Equipment code 0/1/2）、硫酸 25% 版本 CDLb 8/16/41/89 g/h、CDVb/CDVd、CDKc、CDEa/CDEb 及其他品牌/其他结构发生器
+          - 独立原料储罐/酸罐、独立分析仪、控制柜、排风管；不得用其他品牌或旧系列部件级原因补入本线
+        note: "主源为 ProMinent 官方公开英文《Chlorine Dioxide Systems Bello Zon® type CDLb with external storage — Operating instructions》（Part no. 985312，BA LZ 019 10/20 EN，80 页，official_pdf；2025-05 英文版 985312_LZ_020_05_25_EN 第 12 章与 2020 版逐行一致，本线摘录页码/quote 锚定 2020 版）。只收外置 30 l 预储液模块（Equipment code 3）的 CDLb 6/12/22/55/120 g/h（盐酸 25% 版本，用于饮用水消毒）；硫酸 25% 版本 8/16/41/89 g/h 仅作边界，p10 明示不得用于饮用水、p7 限定敏感不锈钢 critical disinfection，不并入本线；内部储液 0/1/2、CDVb/CDVd、CDKc、CDEa/CDEb 及其他品牌不并入。第 12.2/12.3 节（p50–51）共 2 条 Warning messages + 9 条 Fault messages = 11 个 cause_key（12.2-r1–r2、12.3-r1–r9），建 11 条条目/11 条原因；12.3-r8 的 Cause 单元格并列三项（搅拌罐液位开关故障；进水压力过高；进水电磁阀脏污），按一行一个 cause_key 保留为 1 条原因、共用原文处置 Have skilled personnel check the functions of the system.，不拆 key、不编造分别处置；12.3-r1/r2 酸桶空/亚氯酸钠桶空均按原文要求更换两个桶，不改写为只换一个桶；12.3-r7/r9 的 ClO2 电磁阀关不严/不打开均按原文由熟练人员更换，不改写为清洗。第 12 章只覆盖控制器/执行器级报警，无泵膜片、泵头结晶、浮子、加热管、保险丝等部件级故障行；12.4 All other faults 只按原文联系 ProMinent 代表与停电恢复说明，不生成 cause_key、不补写其他品牌/旧 CDVb 原因。待处理水温度按技术数据 p56 保守范围 5–60 °C，p16 的 0–60 °C 不一致，不把 0–5 °C 当安全运行区。C 阶段 C1/C2 为 0，无新增案例文件；同品牌 ProMinent Sigma 计量泵投加比例失衡、利川换件记录、匿名水厂技改、JCF 报警表等近失均不挂任何 cause_key。"
+        lines:
+          - id: chlorine-dioxide-generator-prominent-cdlb
+            brand: ProMinent（普罗名特）
+            series: Bello Zon® CDLb 外置储液模块（30 l external pre-storage module，Equipment code 3）二氧化氯发生系统
+            models: ["CDLb 6 / CDLb 12 / CDLb 22 / CDLb 55 / CDLb 120 g/h（外置 30 l 预储液模块，Equipment code 3；盐酸 25% 版本；不含内部储液 0/1/2、硫酸 25% 版本 8/16/41/89 g/h、CDVb/CDVd、CDKc、CDEa/CDEb 及其他品牌）"]
+            status: active
+            manual: chlorine-dioxide-generator-prominent-cdlb
+            aliases: [ProMinent Bello Zon, ProMinent CDLb, Bello Zon, Bello Zon CDLb, BelloZon, CDLb, 普罗名特二氧化氯发生器, 普罗名特 CDLb, chlorine-dioxide-generator, chlorine-dioxide-generator-prominent-cdlb]
+            note: "主源为 ProMinent《Chlorine Dioxide Systems Bello Zon® type CDLb with external storage — Operating instructions》（Part no. 985312，BA LZ 019 10/20 EN，80 页，official_pdf；Rev. 10/20 EN，2025-05 EN 同第 12 章）。只收外置 30 l 预储液模块（Equipment code 3）的 CDLb 6/12/22/55/120 g/h（盐酸 25% 版本）；硫酸 25% 版本 8/16/41/89 g/h 只作边界，不得用于饮用水/市政污水。第 12.2/12.3 节（p50–51）2 条警告 + 9 条故障共 11 个 cause_key 全入线，建 11 条条目/11 条原因；12.3-r8 三项原因并列保留为一条原因、共用原文处置，不拆 key；12.4 其他故障只联系 ProMinent 代表，不补造原因。第 12 章仅控制器/执行器级报警，无泵膜片/泵头结晶/浮子/加热管/保险丝等部件级故障行。待处理水温度按 p56 保守范围 5–60 °C（p16 的 0–60 °C 不一致）。C 阶段零案例，无新增案例文件；近失均不挂载。"
+            entries:
+              - chlorine-dioxide-generator-prominent-cdlb-chemical-low-warning
+              - chlorine-dioxide-generator-prominent-cdlb-maintenance-due-warning
+              - chlorine-dioxide-generator-prominent-cdlb-acid-storage-tank-empty
+              - chlorine-dioxide-generator-prominent-cdlb-chlorite-storage-tank-empty
+              - chlorine-dioxide-generator-prominent-cdlb-water-flow-too-high
+              - chlorine-dioxide-generator-prominent-cdlb-water-flow-too-low
+              - chlorine-dioxide-generator-prominent-cdlb-runtime-expired
+              - chlorine-dioxide-generator-prominent-cdlb-external-fault
+              - chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel
+              - chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel
+              - chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage
 
   - id: odor-control
     name: 除臭设备

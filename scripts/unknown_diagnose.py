@@ -77,6 +77,7 @@ CARD_TO_TYPE = {
     "powder_dosing": "dry-powder-dosing",
     "uv_disinfection": "uv-disinfection",
     "sodium_hypochlorite_generator": "sodium-hypochlorite-generator",
+    "chlorine_dioxide_generator": "chlorine-dioxide-generator",
     "bio_odor_control": "bio-odor-control",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",

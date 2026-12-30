@@ -233,3 +233,20 @@
 {"id": "up233", "type": "sodium-hypochlorite-generator", "answers": ["air", "duct"], "expect_outcome": "o_air_duct", "expect_level": "confirmed"}
 {"id": "up234", "type": "sodium-hypochlorite-generator", "answers": ["air", "sensor"], "expect_outcome": "o_air_sensor", "expect_level": "suspected"}
 {"id": "up235", "type": "sodium-hypochlorite-generator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up236", "type": "chlorine-dioxide-generator", "answers": ["chemical_low", "acid"], "expect_outcome": "o_chemical_low", "expect_level": "suspected"}
+{"id": "up237", "type": "chlorine-dioxide-generator", "answers": ["chemical_low", "chlorite"], "expect_outcome": "o_chemical_low", "expect_level": "suspected"}
+{"id": "up238", "type": "chlorine-dioxide-generator", "answers": ["maint_warning", "due"], "expect_outcome": "o_maintenance_due", "expect_level": "suspected"}
+{"id": "up239", "type": "chlorine-dioxide-generator", "answers": ["acid_empty", "empty"], "expect_outcome": "o_acid_empty", "expect_level": "confirmed"}
+{"id": "up240", "type": "chlorine-dioxide-generator", "answers": ["chlorite_empty", "empty"], "expect_outcome": "o_chlorite_empty", "expect_level": "confirmed"}
+{"id": "up241", "type": "chlorine-dioxide-generator", "answers": ["water_high", "high"], "expect_outcome": "o_water_high", "expect_level": "confirmed"}
+{"id": "up242", "type": "chlorine-dioxide-generator", "answers": ["water_low", "low"], "expect_outcome": "o_water_low", "expect_level": "confirmed"}
+{"id": "up243", "type": "chlorine-dioxide-generator", "answers": ["runtime_expired", "expired"], "expect_outcome": "o_runtime_expired", "expect_level": "confirmed"}
+{"id": "up244", "type": "chlorine-dioxide-generator", "answers": ["external_fault", "active"], "expect_outcome": "o_external_fault", "expect_level": "suspected"}
+{"id": "up245", "type": "chlorine-dioxide-generator", "answers": ["prefill_overfill", "valve"], "expect_outcome": "o_overfill_prestorage", "expect_level": "teardown"}
+{"id": "up246", "type": "chlorine-dioxide-generator", "answers": ["mixer_overfill", "level"], "expect_outcome": "o_overfill_mixer", "expect_level": "teardown"}
+{"id": "up247", "type": "chlorine-dioxide-generator", "answers": ["mixer_overfill", "pressure"], "expect_outcome": "o_overfill_mixer", "expect_level": "teardown"}
+{"id": "up248", "type": "chlorine-dioxide-generator", "answers": ["mixer_overfill", "valve"], "expect_outcome": "o_overfill_mixer", "expect_level": "teardown"}
+{"id": "up249", "type": "chlorine-dioxide-generator", "answers": ["transfer_level", "closed"], "expect_outcome": "o_transfer_level", "expect_level": "teardown"}
+{"id": "up250", "type": "chlorine-dioxide-generator", "answers": ["clo2_leak"], "expect_outcome": "o_clo2_leak", "expect_level": "safety"}
+{"id": "up251", "type": "chlorine-dioxide-generator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up252", "type": "chlorine-dioxide-generator", "answers": ["water_high", "none"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

@@ -1,0 +1,228 @@
+schema_version: 1
+id: chlorine-dioxide-generator
+name: 二氧化氯发生器（未确认系列/型号）
+category: dosing-disinfection
+catalog_status: active
+safety:
+- 二氧化氯（ClO2）为有毒、强氧化性气体；闻到刺激性气味或怀疑泄漏时，立即从安全位置停机（如远处急停开关）、人员撤离并设警戒、加强通风；仅穿戴规定 PPE 的受训人员可进入，禁止动火、开关非防爆电器或擅自开盖。
+- 原料酸与亚氯酸钠（NaClO2）除在搅拌罐内严禁相互接触，否则几乎瞬间生成有毒 ClO2 并可爆炸分解；只允许受训人员按颜色代码（红=酸、左；蓝=亚氯酸钠、右）换桶，严禁互倒、倒回原桶或两根吸液管放同一容器；严禁把亚氯酸钠与次氯酸钠混淆。
+- 系统无独立 On/Off 开关，通电即可能启动；检修前由合格人员从上级电源隔离、验电并挂牌上锁（LOTO）；简单故障由受训人员按手册处理，严重故障/维护/维修由厂家授权服务或经授权熟练人员处理，不得短接、屏蔽报警或强制复位。
+- 未知型号不输出型号级备件号、保险丝规格、电磁阀型号或压力/流量/温度阈值；待处理水温度仅按保守范围 5–60 °C 理解，不把 0–5 °C 当安全运行区；报警无法复位或不在上述 11 项控制器消息内时保持安全停机并联系厂家。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 控制面板显示的是哪一条报警/警告原文，或现场最突出的现象是什么？
+    options:
+      chemical_low:
+        text: 警告：↓Acid 或 ↓NaClO2（酸或亚氯酸钠缺料）
+        next: q_chemical_low
+      maint_warning:
+        text: 警告：Remaining runtime = xxx h（维护到期预警）
+        next: q_maint
+      acid_empty:
+        text: 故障：Acid storage tank empty（酸储罐空）
+        next: q_acid
+      chlorite_empty:
+        text: 故障：NaClO2 storage tank empty（亚氯酸钠储罐空）
+        next: q_chlorite
+      water_high:
+        text: 故障：Water flow too high（水流量过高）
+        next: q_water_high
+      water_low:
+        text: 故障：Water flow too low（水流量过低）
+        next: q_water_low
+      runtime_expired:
+        text: '故障：Runtime expired #（运行时间到期）'
+        next: q_runtime
+      external_fault:
+        text: 故障：External fault（外部故障）
+        next: q_external
+      prefill_overfill:
+        text: '故障：Overfilling of the pre-storage vessel #（预储液罐过满）'
+        next: q_prefill
+      mixer_overfill:
+        text: 故障：Overfilling of mixer vessel（搅拌罐过满）
+        next: q_mixer
+      transfer_level:
+        text: 故障：ClO2 transfer level pre-storage（预储液位/转输液位异常）
+        next: q_transfer
+      clo2_leak:
+        text: 现场闻到刺激性气味 / 怀疑二氧化氯泄漏
+        result: o_clo2_leak
+      unclear:
+        text: 报警原文看不清 / 不在这 11 项内 / 其他故障
+        result: o_need_observation
+  q_chemical_low:
+    ask: 出现 ↓Acid 或 ↓NaClO2 警告时，核对酸桶与亚氯酸钠桶液位及一级液位开关：最符合哪一项？
+    options:
+      acid:
+        text: 酸桶液位低或酸一级液位开关动作
+        result: o_chemical_low
+      chlorite:
+        text: 亚氯酸钠桶液位低或亚氯酸钠一级液位开关动作
+        result: o_chemical_low
+      none:
+        text: 两桶液位与液位开关均未见异常或无法确认
+        result: o_need_observation
+  q_maint:
+    ask: 出现 Remaining runtime = xxx h 警告时，核对维护计时与上次维护日期：最符合哪一项？
+    options:
+      due:
+        text: 距上次维护将满 1 年（8760 h）或已进入提前 4 周（672 h）预警窗口
+        result: o_maintenance_due
+      none:
+        text: 维护计时/上次维护记录无法核对或尚未到期
+        result: o_need_observation
+  q_acid:
+    ask: 出现 Acid storage tank empty 报警时，现场核对酸储罐实际液位：最符合哪一项？
+    options:
+      empty:
+        text: 现场确认酸储罐已空或处于低液位
+        result: o_acid_empty
+      none:
+        text: 酸储罐液位未见异常或无法确认
+        result: o_need_observation
+  q_chlorite:
+    ask: 出现 NaClO2 storage tank empty 报警时，现场核对亚氯酸钠储罐实际液位：最符合哪一项？
+    options:
+      empty:
+        text: 现场确认亚氯酸钠储罐已空或处于低液位
+        result: o_chlorite_empty
+      none:
+        text: 亚氯酸钠储罐液位未见异常或无法确认
+        result: o_need_observation
+  q_water_high:
+    ask: 出现 Water flow too high 报警时，检查稀释水进水压力与进水阀/减压装置：最符合哪一项？
+    options:
+      high:
+        text: 稀释水压力偏高或超出 3–6 bar 正常范围，或进水阀/减压装置使搅拌罐过早注水
+        result: o_water_high
+      none:
+        text: 稀释水压力在 3–6 bar 且未见偏高或无法确认
+        result: o_need_observation
+  q_water_low:
+    ask: 出现 Water flow too low 报警时，检查稀释水压力及管路/过滤器：最符合哪一项？
+    options:
+      low:
+        text: 稀释水压力过低、断水，或稀释水管路/过滤器堵塞
+        result: o_water_low
+      none:
+        text: 稀释水压力在 3–6 bar 且管路未见堵塞或无法确认
+        result: o_need_observation
+  q_runtime:
+    ask: '出现 Runtime expired # 报警时，核对报警原文与运行/维护计时：最符合哪一项？'
+    options:
+      expired:
+        text: '报警确为 Runtime expired #，系统已运行满 1 年（需专家代码）'
+        result: o_runtime_expired
+      none:
+        text: '报警原文不是 Runtime expired # 或运行计时无法确认'
+        result: o_need_observation
+  q_external:
+    ask: 出现 External fault 报警时，检查接在 External fault 输入端的外部设备：最符合哪一项？
+    options:
+      active:
+        text: 外部设备报故障或动作（如流量计旁路或 ClO2 测量点）
+        result: o_external_fault
+      none:
+        text: 外部接入设备未见故障或无法确认
+        result: o_need_observation
+  q_prefill:
+    ask: '出现 Overfilling of the pre-storage vessel # 报警时，检查预储液罐与 ClO2 电磁阀：最符合哪一项？'
+    options:
+      valve:
+        text: 预储液罐过满，且 ClO2 电磁阀关不严或内漏
+        result: o_overfill_prestorage
+      none:
+        text: 预储液罐未过满或电磁阀状态无法确认
+        result: o_need_observation
+  q_mixer:
+    ask: 出现 Overfilling of mixer vessel 报警并确认搅拌罐过满后，检查三项：哪一项异常？
+    options:
+      level:
+        text: 搅拌罐液位开关故障或卡滞
+        result: o_overfill_mixer
+      pressure:
+        text: 进水压力过高
+        result: o_overfill_mixer
+      valve:
+        text: 进水电磁阀脏污或动作异常
+        result: o_overfill_mixer
+      none:
+        text: 三项均未见异常或无法确认
+        result: o_need_observation
+  q_transfer:
+    ask: 出现 ClO2 transfer level pre-storage 报警时，检查预储液位/转输液位与 ClO2 电磁阀：最符合哪一项？
+    options:
+      closed:
+        text: 预储液位未建立/转输液位异常，且 ClO2 电磁阀不打开
+        result: o_transfer_level
+      none:
+        text: 预储液位与电磁阀状态未见异常或无法确认
+        result: o_need_observation
+outcomes:
+  o_chemical_low:
+    level: suspected
+    title: 化学品缺料预警（酸或亚氯酸钠）
+    finding: 控制面板出现警告“↓Acid or ↓NaClO2”，警告继电器已励磁；核对酸或亚氯酸钠桶液位低/一级液位开关动作。
+    action: 按手册准备更换化学品桶（Prepare to change the chemical storage tank.）；只由受训人员按颜色代码换桶，核对桶液位与吸液管，不得忽略警告继续运行；无法确认时联系厂家服务。
+  o_maintenance_due:
+    level: suspected
+    title: 维护到期预警（运行将满 1 年）
+    finding: 控制面板警告 Remaining runtime = xxx h；距上次维护将满 1 年（8760 h），控制器提前 4 周（672 h）预警。
+    action: 立即安排厂家授权服务维护（Arrange immediately for ProMinent Service to carry out maintenance.）；核对维护计时与上次维护日期，不得只清计时或屏蔽警告。
+  o_acid_empty:
+    level: confirmed
+    title: 酸储罐空
+    finding: 控制面板显示 Error 与 Acid storage tank empty，Alarm 继电器动作、系统停机；现场确认酸储罐为空。
+    action: 更换两个化学品桶（Replace both chemical storage tanks - refer to the "Operation" chapter；原文要求换两个桶，不仅补酸），由受训人员按手册 Operation 章和颜色代码执行；确认报警、检查吸液管气泡并按手册排气后启动；无法确认时联系厂家服务。
+  o_chlorite_empty:
+    level: confirmed
+    title: 亚氯酸钠储罐空
+    finding: 控制面板显示 Error 与 NaClO2 storage tank empty，Alarm 继电器动作、系统停机；现场确认亚氯酸钠储罐为空。
+    action: 更换两个化学品桶（Replace both chemical storage tanks - refer to the "Operation" chapter；原文要求换两个桶，不仅补亚氯酸钠），由受训人员按手册 Operation 章和颜色代码执行；确认报警、检查吸液管气泡并按手册排气后启动；无法确认时联系厂家服务。
+  o_water_high:
+    level: confirmed
+    title: 稀释水流量过高/搅拌罐过早注水
+    finding: 控制面板显示 Water flow too high，Alarm 动作、系统停机；稀释水压力偏高或进水阀/减压装置设置不当，使搅拌罐过早注水。
+    action: 降低稀释水压力（Reduce the pressure of the diluting water.）；核对稀释水压力在 3–6 bar（p16/p56），由受训人员调整供水减压装置，复位后观察搅拌罐注水时序。
+  o_water_low:
+    level: confirmed
+    title: 稀释水流量过低/搅拌罐过晚注水
+    finding: 控制面板显示 Water flow too low，Alarm 动作、系统停机；稀释水压力过低、断水或稀释水管路/过滤器堵塞，使搅拌罐过晚注水。
+    action: 检查稀释水压力与管路是否堵塞（Check the pressure of the diluting water (pipe blocked?).）；确认供水 3–6 bar、过滤器/管路无堵塞，复位后观察。
+  o_runtime_expired:
+    level: confirmed
+    title: 运行时间到期（需专家代码）
+    finding: '控制面板显示 Runtime expired #（# 表示需专家代码），Alarm 动作、系统停机；系统已运行满 1 年。'
+    action: 立即启动维护（Initiate system maintenance immediately!）；由厂家授权服务完成年度维护，不得只清计时或屏蔽报警。
+  o_external_fault:
+    level: suspected
+    title: 外部接入设备报故障
+    finding: 控制面板显示 External fault，Alarm 动作、系统停机；接在 External fault 输入端的外部设备（如流量计旁路或 ClO2 测量点）报故障或动作。
+    action: 排除外部接入设备故障（Rectify the fault）；查流量计旁路/ClO2 测量点等外部设备，修复前不得屏蔽 External fault 输入或强行复位。
+  o_overfill_prestorage:
+    level: teardown
+    title: 预储液罐过满（ClO2 电磁阀关不严）
+    finding: '控制面板显示 Overfilling of the pre-storage vessel #（# 表示需专家代码），Alarm 动作、系统停机；预储液罐过满，ClO2 电磁阀关不严或内漏。'
+    action: 由熟练人员检查并更换 ClO2 电磁阀（Have skilled personnel replace the ClO2 solenoid valve.）；不得自行拆洗或屏蔽报警；先隔离电源并安全处置过量 ClO2。
+  o_overfill_mixer:
+    level: teardown
+    title: 搅拌罐过满（三项原因并列，待熟练人员检查）
+    finding: 控制面板显示 Overfilling of mixer vessel，Alarm 动作、系统停机；确认搅拌罐过满，现场检查发现液位开关故障、进水压力过高或进水电磁阀脏污之一。
+    action: 由熟练人员检查系统功能（Have skilled personnel check the functions of the system.）；核对液位开关、进水压力和进水电磁阀三项，原文未给出分别处置，不得自行拆洗或编造单独维修步骤。
+  o_transfer_level:
+    level: teardown
+    title: 预储液位/ClO2 转输液位异常（电磁阀不打开）
+    finding: 控制面板显示 ClO2 transfer level pre-storage，Alarm 动作、系统停机；预储液位未建立或转输液位异常，ClO2 电磁阀不打开。
+    action: 由熟练人员检查并更换 ClO2 电磁阀（Have skilled personnel replace the ClO2 solenoid valve.）；不得自行拆洗或屏蔽报警。
+  o_clo2_leak:
+    level: safety
+    title: 怀疑二氧化氯泄漏（安全红线优先）
+    finding: 现场闻到刺激性气味或怀疑 ClO2 泄漏，尚未确认泄漏点与浓度。
+    action: 立即从安全位置停机断电（如远处急停），人员撤离至上风向并设警戒、加强通风；仅穿戴规定 PPE 的受训人员可进入，未确认安全前禁止进入或开盖；通知厂家授权服务。
+  o_need_observation:
+    level: teardown
+    title: 报警无法归类/信息不足
+    finding: 报警原文不在上述 11 项控制器消息内、无法看清，或现场确认信息不足。
+    action: 保持安全停机，记录控制面板报警原文/事件记录并拍铭牌、报警画面和现场照片；按手册 12.4 联系厂家代表处理，其他故障不得套用本系列 11 条控制器消息或补造部件级原因。

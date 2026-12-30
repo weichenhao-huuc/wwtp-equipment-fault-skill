@@ -58,3 +58,8 @@
 {"id": "un58", "text": "生物滴滤池风机停机", "expect": "type:bio-odor-control"}
 {"id": "un59", "text": "次氯酸钠发生器面板温度高报警，控制柜风扇不转", "expect": "type:sodium-hypochlorite-generator"}
 {"id": "un60", "text": "EASYCHLORGEN 次氯酸钠发生器 氢气传感器报警", "expect": "type:sodium-hypochlorite-generator"}
+{"id": "un61", "text": "二氧化氯发生器 酸储罐空报警 系统停机", "expect": "type:chlorine-dioxide-generator"}
+{"id": "un62", "text": "Bello Zon CDLb 二氧化氯发生器 水流量过高 搅拌罐过早注水", "expect": "type:chlorine-dioxide-generator"}
+{"id": "un63", "text": "ProMinent CDLb 外部故障报警 External fault", "expect": "type:chlorine-dioxide-generator"}
+{"id": "un64", "text": "二氧化氯发生器 搅拌罐过满 Overfilling of mixer vessel", "expect": "type:chlorine-dioxide-generator"}
+{"id": "un65", "text": "ClO2 发生器 预储液罐过满 电磁阀关不严", "expect": "type:chlorine-dioxide-generator"}

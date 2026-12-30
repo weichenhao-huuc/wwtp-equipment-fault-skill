@@ -915,3 +915,14 @@
 {"id": "c915", "kind": "diagnose", "text": "EASYCHLORGEN 电压低报警 电解槽盐度过高", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-voltage-low"}
 {"id": "c916", "kind": "diagnose", "text": "EASYCHLORGEN 无水流报警 水压过低", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-no-water-flow"}
 {"id": "c917", "kind": "diagnose", "text": "EASYCHLORGEN 空气流量低报警 通风管道堵塞", "expect": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow"}
+{"id": "c918", "kind": "diagnose", "text": "Bello Zon CDLb 二氧化氯发生器 缺料警告 ↓Acid ↓NaClO2 一级液位开关", "expect": "chlorine-dioxide-generator-prominent-cdlb-chemical-low-warning"}
+{"id": "c919", "kind": "diagnose", "text": "Bello Zon CDLb 二氧化氯发生器 剩余运行时间警告 Remaining runtime 维护到期 4 周", "expect": "chlorine-dioxide-generator-prominent-cdlb-maintenance-due-warning"}
+{"id": "c920", "kind": "diagnose", "text": "Bello Zon CDLb 酸储罐空 Acid storage tank empty 报警停机", "expect": "chlorine-dioxide-generator-prominent-cdlb-acid-storage-tank-empty"}
+{"id": "c921", "kind": "diagnose", "text": "Bello Zon CDLb 亚氯酸钠储罐空 NaClO2 storage tank empty 报警停机", "expect": "chlorine-dioxide-generator-prominent-cdlb-chlorite-storage-tank-empty"}
+{"id": "c922", "kind": "diagnose", "text": "Bello Zon CDLb 水流量过高 Water flow too high 搅拌罐过早注水", "expect": "chlorine-dioxide-generator-prominent-cdlb-water-flow-too-high"}
+{"id": "c923", "kind": "diagnose", "text": "Bello Zon CDLb 水流量过低 Water flow too low 搅拌罐过晚注水", "expect": "chlorine-dioxide-generator-prominent-cdlb-water-flow-too-low"}
+{"id": "c924", "kind": "diagnose", "text": "Bello Zon CDLb 二氧化氯发生器 运行时间到期报警 满一年 专家代码", "expect": "chlorine-dioxide-generator-prominent-cdlb-runtime-expired"}
+{"id": "c925", "kind": "diagnose", "text": "Bello Zon CDLb External fault 外部故障 流量计旁路 ClO2 测量点", "expect": "chlorine-dioxide-generator-prominent-cdlb-external-fault"}
+{"id": "c926", "kind": "diagnose", "text": "Bello Zon CDLb 二氧化氯发生器 预储液罐过满 Overfilling of the pre-storage vessel ClO2 电磁阀关不严", "expect": "chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel"}
+{"id": "c927", "kind": "diagnose", "text": "Bello Zon CDLb 搅拌罐过满 Overfilling of mixer vessel 液位开关故障 进水压力过高 进水电磁阀脏污", "expect": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel"}
+{"id": "c928", "kind": "diagnose", "text": "Bello Zon CDLb 预储液位 ClO2 transfer level pre-storage 电磁阀打不开", "expect": "chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage"}

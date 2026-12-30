@@ -621,6 +621,15 @@ manuals:
     source_url: http://www.jesco-asia.com/UpLoad/201909/%E5%8F%91%E7%94%9F%E5%99%A8%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%E4%B9%A6180-2200.pdf
     note: Lutz-Jesco GmbH（JESCO）区域官网公开中文完整 IOM《次氯酸钠发生器 EASYCHLORGEN 180-2200 中文说明书》（文档号 BA-65002-02-V01，版本 1.0 11-2014，PDF 54 页）；Gaffey Technical Services Ltd OEM 文档及 Hyprolyser 手册同源；第 13 章故障检修表 p40–41 共 11 组 43 条原因（13-r1–13-r43）逐行摘录；只覆盖 2014 年 10 月后制造 EASYCHLORGEN 180/280/560/1100/2200，不含 T、4250/8500、MINICHLORGEN 及其他品牌；手册内温度/单位/章节号矛盾照录不统一。
     excerpt_date: '2026-12-30'
+
+  chlorine-dioxide-generator-prominent-cdlb:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.prominent.co.uk/resources/OperatingInstructions/English/16229/985312-BA-LZ-019-10-20-EN-Chlorine-Dioxide-System-BelloZon-CDLb-ext-EN.pdf
+    extra_urls: [https://prominent.picturepark.com/v/ybEjahMB/20250806%2016229%20985312_LZ_020_05_25_Bello_Zon_CDLb_extern_EN.pdf]
+    note: >-
+      ProMinent 官方公开英文《Chlorine Dioxide Systems Bello Zon® type CDLb with external storage — Operating instructions》（Part no. 985312，BA LZ 019 10/20 EN，80 页，2020-10）；第 12 章 Troubleshooting（p50–51）12.2 警告 2 行、12.3 故障 9 行，共 11 个 cause_key 逐行摘录；仅覆盖外置 30 l 预储液模块（Equipment code 3）的 CDLb 6/12/22/55/120 g/h（盐酸 25% 版本），硫酸 25% 版本仅作边界；2025-05 英文版 985312_LZ_020_05_25_EN（68 页，Ch12 p43–45）内容与 2020 版第 12 章逐行一致，仅作版本核对，quote 锚定 2020 版。
+    excerpt_date: '2026-12-30'
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article

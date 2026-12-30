@@ -1,0 +1,46 @@
+id: chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel
+equipment: 二氧化氯发生器
+applies_to:
+  brand: ProMinent（普罗名特）
+  series: Bello Zon® CDLb 外置储液模块（30 l external pre-storage module，Equipment code 3）二氧化氯发生系统
+  models:
+  - CDLb 6 / CDLb 12 / CDLb 22 / CDLb 55 / CDLb 120 g/h（外置 30 l 预储液模块，Equipment code 3；盐酸 25% 版本；不含内部储液 0/1/2、硫酸 25% 版本 8/16/41/89 g/h、CDVb/CDVd、CDKc、CDEa/CDEb 及其他品牌）
+title: 'Bello Zon® CDLb 故障：Overfilling of the pre-storage vessel #（预储液罐过满，需专家代码）'
+phenomenon:
+- 'Overfilling of the pre-storage vessel #'
+- Bello Zon CDLb 预储液罐过满报警
+- 二氧化氯发生器 预储液罐溢流
+- 二氧化氯发生器 预储液罐过满 专家代码
+- ClO2 电磁阀关不严 预储液罐过满
+- Overfilling of the pre-storage vessel
+- 预储液罐过满
+triage:
+- id: q1
+  ask: '针对报警“Bello Zon CDLb 故障 Overfilling of the pre-storage vessel #（预储液罐过满）”，核实后是否确认：ClO2 电磁阀关不严？'
+  why: '手册第 12 章故障表（12.3 Fault messages，Overfilling of the pre-storage vessel #（12.3-r7，p50））本行仅列此一条原因，且原文处置与原因同表对应；先按原文确认，不扩展到泵膜片、泵头结晶、浮子或其他品牌原因。'
+  options:
+  - key: a
+    text: 是——ClO2 电磁阀关不严
+    conclude:
+    - c1
+  - key: b
+    text: 否 / 未发现 / 无法确认
+    other: 预储液罐液位或 ClO2 电磁阀关闭状态无法确认；按手册 12.4 联系 ProMinent 代表，不得自行拆洗电磁阀、强制复位或屏蔽报警。
+causes:
+- id: c1
+  cause: ClO2 solenoid valve does not close tightly.（ClO2 电磁阀关不严）
+  prior: high
+  confirm: '操作指示显示 Error 与 Overfilling of the pre-storage vessel #（# 表示需专家代码），Alarm 动作、系统停机；检查确认预储液罐过满，并由熟练人员核实 ClO2 电磁阀是否关不严/内漏。'
+  fix: Have skilled personnel replace the ClO2 solenoid valve.（由熟练人员更换 ClO2 电磁阀；不得改写成清洗电磁阀）
+  sources:
+  - type: manual
+    doc: chlorine-dioxide-generator-prominent-cdlb
+    section: '12.3 Fault messages，Overfilling of the pre-storage vessel #（12.3-r7，p50）'
+    quote: ClO2 solenoid valve does not close tightly.
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 本设备为化学法二氧化氯发生器，ClO2 为有毒、强氧化性气体；闻到刺激性气味或怀疑泄漏时，只有穿戴规定 PPE 的人员才可进入，应立即从安全位置停机（如远处急停开关），按现场规程通风、撤离并通知 ProMinent 服务，禁止动火或擅自开盖。酸与亚氯酸钠（NaClO2）除在搅拌罐内严禁相互接触；只允许受训人员按颜色代码（红=酸、左；蓝=亚氯酸钠、右）更换化学品桶，严禁将两种原料互倒、倒回原桶或把两根吸液管放入同一容器，严禁把亚氯酸钠与次氯酸钠混淆。系统无独立 On/Off 开关，通电即可能启动；检修前须由合格人员从上级电源隔离、验电并挂牌上锁（LOTO）；简单故障由受训人员按手册处理，严重故障/维护/维修仅限 ProMinent 授权服务或经授权熟练/技术人员，保险丝仅合格员工更换；不得强制复位、屏蔽报警或绕过安全联锁。仅盐酸 25% 版本用于饮用水消毒；硫酸 25% 版本不得用于饮用水或市政污水。待处理水温度按技术数据 p56 保守范围 5–60 °C，p16 的 0–60 °C 不一致，不把 0–5 °C 当安全运行区；未知型号不输出型号级备件号、保险丝或阈值。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现异常声响/振动、仪表或流量显示异常、大量漏水或怀疑 ClO2 泄漏时立即停机、从上级电源隔离并撤人；不得继续运行、强制复位或绕过安全联锁；具体化学/电气防护见上一条 note。

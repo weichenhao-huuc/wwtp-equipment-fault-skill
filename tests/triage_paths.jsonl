@@ -3320,3 +3320,27 @@
 {"id": "t3320", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
 {"id": "t3321", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
 {"id": "t3322", "fault": "sodium-hypochlorite-generator-jesco-easychlorgen-low-air-flow", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3323", "fault": "chlorine-dioxide-generator-prominent-cdlb-chemical-low-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3324", "fault": "chlorine-dioxide-generator-prominent-cdlb-chemical-low-warning", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3325", "fault": "chlorine-dioxide-generator-prominent-cdlb-maintenance-due-warning", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3326", "fault": "chlorine-dioxide-generator-prominent-cdlb-maintenance-due-warning", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3327", "fault": "chlorine-dioxide-generator-prominent-cdlb-acid-storage-tank-empty", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3328", "fault": "chlorine-dioxide-generator-prominent-cdlb-acid-storage-tank-empty", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3329", "fault": "chlorine-dioxide-generator-prominent-cdlb-chlorite-storage-tank-empty", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3330", "fault": "chlorine-dioxide-generator-prominent-cdlb-chlorite-storage-tank-empty", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3331", "fault": "chlorine-dioxide-generator-prominent-cdlb-water-flow-too-high", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3332", "fault": "chlorine-dioxide-generator-prominent-cdlb-water-flow-too-high", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3333", "fault": "chlorine-dioxide-generator-prominent-cdlb-water-flow-too-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3334", "fault": "chlorine-dioxide-generator-prominent-cdlb-water-flow-too-low", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3335", "fault": "chlorine-dioxide-generator-prominent-cdlb-runtime-expired", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3336", "fault": "chlorine-dioxide-generator-prominent-cdlb-runtime-expired", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3337", "fault": "chlorine-dioxide-generator-prominent-cdlb-external-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3338", "fault": "chlorine-dioxide-generator-prominent-cdlb-external-fault", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3339", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3340", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-pre-storage-vessel", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3341", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3342", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel", "answers": {"q1": "b"}, "expect": "conclude:c1"}
+{"id": "t3343", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel", "answers": {"q1": "c"}, "expect": "conclude:c1"}
+{"id": "t3344", "fault": "chlorine-dioxide-generator-prominent-cdlb-overfilling-mixer-vessel", "answers": {"q1": "d"}, "expect": "other"}
+{"id": "t3345", "fault": "chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3346", "fault": "chlorine-dioxide-generator-prominent-cdlb-clo2-transfer-level-pre-storage", "answers": {"q1": "b"}, "expect": "other"}
