@@ -1,0 +1,70 @@
+id: ph-orp-analyzer-hach-phd-analog-active-impedance-low
+equipment: 在线 pH/ORP 传感器（Hach pHD Analog Differential pH/ORP 传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: pHD Analog Differential pH/ORP 传感器（DOC343.97.80076，04/2025 Edition 6）
+  models:
+  - pHD Analog Differential pH Sensor
+  - pHD Analog Differential ORP Sensor
+title: Hach pHD 差分 pH 传感器工作电极阻抗过低（警告 <15 MΩ / 错误 <8 MΩ）
+phenomenon:
+- 工作电极阻抗过低
+- Active electrode impedance is too low!
+- Active electrode impedance is too low.
+- Active electrode impedance is too low
+- pH 电极阻抗过低
+- 工作电极损坏或脏污
+triage:
+- id: q1
+  ask: 仅 pH 传感器：控制器是否显示工作电极阻抗过低（错误 <8 MΩ 或警告 <15 MΩ）？
+  why: 手册表 5/表 6 该现象仅有 1 条原文原因；先核对控制器报警原文、类型（pH/ORP）与阈值，避免把警告、错误或其他型号阈值混用
+  options:
+  - key: a
+    text: 确认：报警原文与读数符合本条定义
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是该报警或读数未超本条阈值
+    other: 当前现象不符合本条定义；请按控制器实际报警原文、传感器类型（pH/ORP）与阈值另行排查，不套用本条原因。
+  - key: c
+    text: 未查看/说不清
+    other: 尚未核对控制器报警原文与读数；请先记录报警原文、传感器类型（pH/ORP）、诊断菜单读数与校准/维护记录后再处理。
+causes:
+- id: c1
+  cause: 工作电极阻抗过低（传感器脏污或损坏）
+  prior: medium
+  confirm: 仅 pH 传感器：查看诊断菜单/Impedance status 的工作电极阻抗，确认 <8 MΩ（Error）或 <15 MΩ（Warning）；按维护规程检查电极是否脏污、结垢或损坏。
+  fix: 按手册维护规程清洁传感器（必要时更换盐桥并加注新鲜标准电池液），不使用硬物刮擦玻璃球泡；原文处置：The sensor is damaged or dirty. Contact technical support. 清洁后仍低或确认损坏时联系技术支持/更换传感器。
+  note: 仅 pH 传感器适用；ORP 传感器不套用。错误阈值 <8 MΩ，警告阈值 <15 MΩ。
+  sources:
+  - type: manual
+    doc: ph-orp-analyzer-hach-phd-analog
+    section: 6.5-r13（Table 5 Error list 第 13 行；PDF p21）
+    quote: Active electrode impedance is too low!
+  - type: manual
+    doc: ph-orp-analyzer-hach-phd-analog
+    section: 6.5-r13（Table 5 Error list 第 13 行描述；PDF p21）
+    quote: The active electrode impedance is < 8 MΩ.
+  - type: manual
+    doc: ph-orp-analyzer-hach-phd-analog
+    section: 6.5-r13（Table 5 Error list 第 13 行处置；PDF p21）
+    quote: The sensor is damaged or dirty. Contact technical support.
+  - type: manual
+    doc: ph-orp-analyzer-hach-phd-analog
+    section: 6.6-r16（Table 6 Warning list 第 16 行；PDF p22）
+    quote: Active electrode impedance is too low.
+  - type: manual
+    doc: ph-orp-analyzer-hach-phd-analog
+    section: 6.6-r16（Table 6 Warning list 第 16 行描述；PDF p22）
+    quote: The active electrode impedance is < 15 MΩ.
+  - type: manual
+    doc: ph-orp-analyzer-hach-phd-analog
+    section: 6.6-r16（Table 6 Warning list 第 16 行处置；PDF p22）
+    quote: The sensor is damaged or dirty. Contact technical support.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 pH/ORP 传感器，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：仅具资格人员操作；非危险区才可带电插拔，危险区先确认区域与认证并断电；拆卸传感器前先将工艺压力降至 7.25 psi (50 kPa) 以下；玻璃球泡/ORP 玻璃柄避免撞击；化学品按 SDS/现场规程佩戴 PPE，废液按法规处置；仅用原厂认可备件。未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册维护：清洗传感器 1 年或必要时；更换盐桥 1 年或必要时；校准按监管要求或现场经验；短期停用（超过 1 小时）保护帽装 pH 4 缓冲液或蒸馏水保持湿润，长期停用每 2–4 周重复。具体周期、阈值、缓冲液与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

@@ -1,0 +1,275 @@
+# 通用在线 pH/ORP 分析仪（差分 pH/ORP 传感器）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: ph-orp-analyzer
+name: 在线 pH/ORP 分析仪（差分 pH/ORP 传感器，未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+  - 连接、断开传感器或接线前必须切断电源并确认安全，不得带电拆装；危险场所先核对传感器/电缆认证及现场分区，未确认防爆等级不得拆装；出现漏电、冒烟、焦糊、进水、异常声响或大量漏水时立即停机断电并通知合格人员处理。
+  - 拆卸传感器前必须先按随机手册将工艺压力降至允许值以下；接触污水、缓冲液、标准液或清洗化学品时按 SDS 和现场规程佩戴防护，废液按法规处置；玻璃球泡/玻璃柄易碎，轻取轻放，不得敲击或直接用手触碰破损玻璃。
+  - 用于工艺或加药控制的 pH/ORP 读数异常、测量保持或校准异常时，不得盲目继续自动控制；应按现场规程改为人工监测、核对工艺风险并通知运行人员。
+  - 控制器只作为报警显示、诊断菜单和输出保持的人机界面；模块、数字网关或控制器侧电子故障不写成电极本体损坏，不拆解传感器本体。
+  - 未知品牌/型号不输出 pH/ORP 阈值、温度限值、阻抗限值、缓冲液/标准液数值、维护/更换周期、扭矩或备件号；具体按铭牌和随机手册核对，不套用其他品牌/型号数值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 控制器报警/现象最接近哪一类？
+    options:
+      ph_high:
+        text: pH 读数过高或显示 pH 高限报警
+        next: q_ph_high
+      ph_low:
+        text: pH 读数过低或显示 pH 低限报警
+        next: q_ph_low
+      orp_high:
+        text: ORP 读数过高或显示 ORP 高限报警
+        next: q_orp_high
+      orp_low:
+        text: ORP 读数过低或显示 ORP 低限报警
+        next: q_orp_low
+      calibration:
+        text: 校准失败、校准 Offset/Slope 超限或缓冲液差值过小/拿错
+        next: q_cal
+      temperature:
+        text: 温度过高/过低、温度报警或温度传感器缺失
+        next: q_temp
+      impedance:
+        text: 电极阻抗过高/过低报警（仅支持阻抗诊断的型号）
+        next: q_impedance
+      missing:
+        text: 传感器未连接/缺失或温度传感器缺失
+        next: q_missing
+      electronics:
+        text: ADC/存储器/闪存等电子故障提示
+        next: q_electronics
+      status:
+        text: 校准逾期/未校准/校准进行中/更换提醒/温度未校准
+        next: q_status
+      quality:
+        text: 读数漂移、响应慢、校准不准、其他现象或说不清
+        result: o_observe
+  q_ph_high:
+    ask: 在安全条件下核对控制器报警原文，并用独立校准过的便携表/实验室分析比对水样：最符合哪一项？
+    options:
+      confirmed:
+        text: 确认控制器 pH 过高报警或读数超过该型号手册上限
+        result: o_ph_high
+      process_high:
+        text: 独立比对确认工艺水样本身为高 pH
+        result: o_ph_high
+      unclear:
+        text: 未核对报警原文/未比对水样或无法确认
+        result: o_observe
+  q_ph_low:
+    ask: 在安全条件下核对控制器报警原文，并用独立校准过的便携表/实验室分析比对水样：最符合哪一项？
+    options:
+      confirmed:
+        text: 确认控制器 pH 过低报警或读数低于该型号手册下限
+        result: o_ph_low
+      process_low:
+        text: 独立比对确认工艺水样本身为低 pH
+        result: o_ph_low
+      unclear:
+        text: 未核对报警原文/未比对水样或无法确认
+        result: o_observe
+  q_orp_high:
+    ask: 控制器是否显示 ORP 过高报警，且诊断/现场读数超过该型号手册上限？
+    options:
+      confirmed:
+        text: 是，确认 ORP 过高报警或读数超上限
+        result: o_orp_high
+      unclear:
+        text: 否、未核对或无法确认
+        result: o_observe
+  q_orp_low:
+    ask: 控制器是否显示 ORP 过低报警，且诊断/现场读数低于该型号手册下限？
+    options:
+      confirmed:
+        text: 是，确认 ORP 过低报警或读数超下限
+        result: o_orp_low
+      unclear:
+        text: 否、未核对或无法确认
+        result: o_observe
+  q_cal:
+    ask: 核对校准记录、校准液和控制器校准参数：最符合哪一项？
+    options:
+      offset:
+        text: 校准 Offset 超过该型号手册允许范围
+        result: o_offset
+      slope:
+        text: 校准 Slope 超过该型号手册允许范围
+        result: o_slope
+      buffer:
+        text: 校准液同值/拿错、过期或差值过小，或 2 点自动校准缓冲液选择错误
+        result: o_buffer
+      unclear:
+        text: 未核对校准记录/参数或无法确认
+        result: o_observe
+  q_temp:
+    ask: 核对工艺实际温度与控制器温度读数/报警：最符合哪一项？
+    options:
+      high:
+        text: 过程温度高于该型号手册允许上限
+        result: o_temp_high
+      low:
+        text: 过程温度低于该型号手册允许下限
+        result: o_temp_low
+      missing:
+        text: 显示温度传感器缺失或温度元件类型选择错误
+        result: o_temp_sensor_missing
+      unclear:
+        text: 未核对温度/报警原文或无法确认
+        result: o_observe
+  q_impedance:
+    ask: 仅当该型号手册明确支持电极阻抗诊断时，查看诊断菜单阻抗：最符合哪一项？
+    options:
+      high:
+        text: 工作电极或参比电极阻抗过高，或传感器在空气中/液位不足
+        result: o_impedance_high
+      low:
+        text: 工作电极或参比电极阻抗过低
+        result: o_impedance_low
+      unsupported:
+        text: 该型号/传感器类型不支持阻抗诊断，或为 ORP 传感器
+        result: o_observe
+      unclear:
+        text: 未查看诊断菜单/无法确认
+        result: o_observe
+  q_missing:
+    ask: 检查传感器与电缆连接：最符合哪一项？
+    options:
+      sensor:
+        text: 显示传感器缺失/未连接，或电缆/模块/数字网关连接异常
+        result: o_sensor_missing
+      temp_sensor:
+        text: 显示温度传感器缺失或温度传感器接线异常
+        result: o_temp_sensor_missing
+      unclear:
+        text: 未检查接线/无法确认
+        result: o_observe
+  q_electronics:
+    ask: 控制器是否显示模数转换、存储器或闪存等电子故障提示？
+    options:
+      adc:
+        text: 显示模数转换失败（ADC failure）等转换类故障
+        result: o_electronics
+      memory:
+        text: 显示 Flash/存储器类电子故障
+        result: o_electronics
+      unclear:
+        text: 否、未查看或无法确认
+        result: o_observe
+  q_status:
+    ask: 控制器提示最接近哪一项维护/校准状态？
+    options:
+      calibrate:
+        text: 校准逾期或设备尚未校准
+        result: o_cal_required
+      in_progress:
+        text: 校准进行中但未完成
+        result: o_cal_in_progress
+      replace:
+        text: 运行天数到更换提醒（如 Replace a sensor.）
+        result: o_replace
+      temp_uncal:
+        text: 温度未校准
+        result: o_temp_uncal
+      unclear:
+        text: 否、未查看或无法确认
+        result: o_observe
+outcomes:
+  o_ph_high:
+    level: confirmed
+    title: pH 读数过高（超过该型号手册上限或触发高限报警）
+    finding: 控制器显示 pH 高限报警/诊断读数超过该型号手册上限，或独立水样比对确认工艺高 pH。
+    action: 先核对报警原文与独立水样，确认是高 pH 工艺还是校准漂移；按随机手册清洁并检查传感器/盐桥后用新鲜缓冲液重新校准，校准失败或确认电极损坏时更换传感器；具体阈值按该型号铭牌/手册核对，不套用其他型号数值。
+  o_ph_low:
+    level: confirmed
+    title: pH 读数过低（低于该型号手册下限或触发低限报警）
+    finding: 控制器显示 pH 低限报警/诊断读数低于该型号手册下限，或独立水样比对确认工艺低 pH。
+    action: 先核对报警原文与独立水样，确认是低 pH 工艺/投酸异常还是校准漂移；按随机手册清洁并检查传感器/盐桥后用新鲜缓冲液重新校准，校准失败或确认电极损坏时更换传感器；不套用其他型号阈值。
+  o_orp_high:
+    level: confirmed
+    title: ORP 读数过高（超过该型号手册上限）
+    finding: 控制器显示 ORP 高限报警或诊断/现场读数超过该型号手册上限。
+    action: 核对报警原文与工艺氧化/加药状态；按随机手册用合适 ORP 标准液清洁并重新校准，仍超限或确认电极损坏时更换传感器；具体阈值和标准液按该型号手册核对，不套用他牌数值。
+  o_orp_low:
+    level: confirmed
+    title: ORP 读数过低（低于该型号手册下限）
+    finding: 控制器显示 ORP 低限报警或诊断/现场读数低于该型号手册下限。
+    action: 核对报警原文与工艺还原/缺氧状态；按随机手册用合适 ORP 标准液清洁并重新校准，仍超限或确认电极损坏时更换传感器；具体阈值和标准液按该型号手册核对，不套用他牌数值。
+  o_offset:
+    level: confirmed
+    title: 校准 Offset 超过该型号手册允许范围
+    finding: 校准记录/控制器参数显示 Offset 超过该型号手册规定范围，或出现 Offset 过高/过低报警。
+    action: 查看校准历史与 Offset；按随机手册维护规程清洁传感器、检查盐桥/参比液并加注新鲜标准液，使用新鲜缓冲液/标准液重新校准；仍超限则更换传感器，不自行拆解。
+  o_slope:
+    level: confirmed
+    title: 校准 Slope 超过该型号手册允许范围
+    finding: 校准记录/控制器参数显示 Slope 超过该型号手册规定范围，或出现 Slope 过高/过低报警。
+    action: 查看校准历史与 Slope；检查缓冲液/标准液是否新鲜有效，按手册维护规程清洁传感器（不用硬物刮玻璃球泡）后重新校准；仍超限则更换传感器，不自行拆解。
+  o_buffer:
+    level: confirmed
+    title: 校准液/缓冲液选择或状态异常
+    finding: 校准液同值、拿错、过期或差值过小，或出现缓冲液差值过小/2 点自动校准错误。
+    action: 核对传感器类型（pH/ORP）与校准方式，按随机手册使用正确的两种不同 pH 缓冲液或 ORP 标准液，确认未过期/未污染后完成 pH 传感器测试步骤并重新校准；具体缓冲液值按该型号手册核对，不套用其他型号。
+  o_temp_high:
+    level: confirmed
+    title: 过程温度高于该型号手册允许上限
+    finding: 工艺实际温度或控制器温度读数高于该型号手册允许上限，触发高温报警。
+    action: 核对工艺实际温度并确认控制器所选温度元件类型正确；按现场规程降温或停用传感器，待温度回到允许范围后复核读数与报警；具体温度限值按该型号铭牌/手册核对，不套用其他品牌数值。
+  o_temp_low:
+    level: confirmed
+    title: 过程温度低于该型号手册允许下限
+    finding: 工艺实际温度或控制器温度读数低于该型号手册允许下限，触发低温报警。
+    action: 核对工艺实际温度并确认控制器所选温度元件类型正确；按现场规程升温/保温或停用传感器，待温度回到允许范围后复核读数与报警；具体温度限值按该型号铭牌/手册核对，不套用其他品牌数值。
+  o_temp_sensor_missing:
+    level: confirmed
+    title: 温度传感器缺失/接线异常或温度元件类型选择错误
+    finding: 控制器显示温度传感器缺失/未连接，或温度读数异常且温度元件类型选择与传感器配置不符。
+    action: 断电并确认安全后检查温度传感器接线与连接器，核对控制器菜单所选温度元件类型与传感器铭牌/手册一致；修复后复电复核。未知型号不猜温度探头型号、不输出接线端子号。
+  o_impedance_high:
+    level: suspected
+    title: 电极阻抗过高（或传感器处于空气中/液位不足）
+    finding: 诊断菜单显示工作电极或参比电极阻抗高于该型号手册上限，或传感器在空气中/保护帽内、过程液位不足。
+    action: 仅对支持阻抗诊断的传感器按随机手册核查；若传感器在空气中/液位不足，先按安全规程返回工艺介质或保护液，复核阻抗与读数；若参比液泄漏/干涸，按手册更换盐桥并加注新鲜标准液；仍异常联系技术支持，不自行拆解。未知型号不输出阻抗限值。
+  o_impedance_low:
+    level: suspected
+    title: 电极阻抗过低（脏污、受潮或电极损坏）
+    finding: 诊断菜单显示工作电极或参比电极阻抗低于该型号手册下限，提示电极脏污、污染或损坏。
+    action: 仅对支持阻抗诊断的传感器按随机手册维护规程清洁（不用硬物刮擦），检查盐桥/参比液与连接器是否受潮；清洁后仍低或确认损坏时联系技术支持/更换传感器，不自行拆解，不套用他牌阻抗限值。
+  o_sensor_missing:
+    level: confirmed
+    title: 传感器未连接或电缆/模块/数字网关连接异常
+    finding: 控制器显示传感器缺失/未连接，或现场发现传感器电缆、连接器、模块或数字网关连接松脱/进水。
+    action: 断电并确认安全后检查传感器是否接入、电缆连接器是否插到位/进水/破损，以及传感器到模块或数字网关的接线；按随机手册恢复连接后复电复核。模块/数字网关/控制器内部维修按对应手册处理，不写成电极本体损坏。
+  o_electronics:
+    level: suspected
+    title: 模块/数字网关/控制器侧电子故障（ADC/存储器/闪存等）
+    finding: 控制器显示模数转换失败、Flash/存储器故障等电子故障提示；故障点在电子侧，不是电极本体。
+    action: 记录报警原文与控制器/模块状态，按随机手册对控制器断电再上电；仍报联系厂家/技术支持，不拆解传感器，不把电子故障写成电极老化/污染，不输出内部电路维修步骤。
+  o_cal_required:
+    level: confirmed
+    title: 校准逾期或传感器尚未校准
+    finding: 控制器显示校准逾期、校准提醒计时到期或设备尚未校准；手册默认提醒天数仅为菜单设置，不代表电极已损坏。
+    action: 查看校准历史与提醒设置，按随机手册及现场规程使用新鲜缓冲液/标准液完成校准并记录；完成后复核报警；若校准失败，再按校准失败/Offset/Slope 分支检查，不把提醒直接判为电极损坏。
+  o_cal_in_progress:
+    level: confirmed
+    title: 校准进行中但未完成
+    finding: 控制器显示校准进行中/校准已开始但未完成，通常停留在校准流程或等待稳定。
+    action: 按随机手册返回校准流程，核对缓冲液/标准液是否缺少、读数是否稳定、是否超时，完成校准并确认状态结束；不要误判为校准失败或更换传感器。
+  o_replace:
+    level: confirmed
+    title: 传感器运行天数到更换提醒间隔
+    finding: 控制器显示更换传感器/盐桥提醒，运行天数计数器超过菜单设定间隔；这是维护提醒，不是故障测量结论。
+    action: 查看运行天数计数器与菜单设定间隔（默认值仅为提醒，不是厂家强制寿命）；结合外观、校准与阻抗判断，按随机手册更换传感器或盐桥并复位计数器；未知型号不输出寿命/周期数值。
+  o_temp_uncal:
+    level: confirmed
+    title: 温度传感器未校准
+    finding: 控制器显示温度未校准或温度传感器尚未校准。
+    action: 按随机手册执行温度校准并记录，完成后复核报警；本条是温度校准状态，不是温度传感器损坏或 pH/ORP 电极故障。
+  o_observe:
+    level: suspected
+    title: 现象或原因尚不明确——先安全核对报警与基础信息
+    finding: 现有信息不足以确认报警类型、pH/ORP 类型、校准参数、温度、阻抗、接线或校准状态。
+    action: 保持安全运行或在输出保持期间采取人工监测，先记录控制器报警原文、传感器类型（pH/ORP）、诊断菜单读数、校准/维护记录、过程温度与接线/液位检查结果；危险场所先确认认证与断电条件；不得猜测原因、拆解传感器或输出未知型号的具体阈值/备件号。

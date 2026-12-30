@@ -112,3 +112,7 @@
 {"id": "un109", "text": "旋流沉砂池 桨叶卡阻", "expect": "type:vortex-grit-separator"}
 {"id": "un110", "text": "涡流沉砂器 电机过热", "expect": "type:vortex-grit-separator"}
 {"id": "un111", "text": "vortex grit separator abnormal vibration", "expect": "type:vortex-grit-separator"}
+{"id": "un112", "text": "在线 pH/ORP 分析仪 读数异常", "expect": "type:ph-orp-analyzer"}
+{"id": "un113", "text": "pH 传感器 校准失败", "expect": "type:ph-orp-analyzer"}
+{"id": "un114", "text": "ORP 探头 斜率过低", "expect": "type:ph-orp-analyzer"}
+{"id": "un115", "text": "在线 pH 电极 阻抗报警", "expect": "type:ph-orp-analyzer"}

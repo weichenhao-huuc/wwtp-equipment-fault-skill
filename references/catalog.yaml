@@ -1099,7 +1099,7 @@ categories:
             models: [AFD270-1, AFD270-2, AFD350-1, AFD350-2]
             status: active
             manual: ssi-afd
-            aliases: [SSI, SSI Aeration, SSI AFD, SSI-AFD, SSI 微孔曝气器, SSI 盘式微孔曝气器, SSI 曝气盘, AFD, AFD270, AFD350, AFD270-1, AFD270-2, AFD350-1, AFD350-2, ssi-afd]
+            aliases: [SSI Aeration, SSI AFD, SSI-AFD, SSI 微孔曝气器, SSI 盘式微孔曝气器, SSI 曝气盘, AFD, AFD270, AFD350, AFD270-1, AFD270-2, AFD350-1, AFD350-2, ssi-afd]
             note: "新设备类型首线。主源为 SSI Aeration 官网官方下载页（Disc or Plate Diffuser – General Guide）直链的原厂 12 页英文 O&M PDF（Contentstack CDN 托管，封面无印刷文档号/版本/发布日期，元数据 CreationDate=2021-06-11）；正文仅覆盖 AFD 盘式 AFD270-1、AFD270-2、AFD350-1、AFD350-2，不含 ECD/ECO/板式/管式/粗气泡等其他系列。第 7–8 页 Trouble Shooting 共 3 现象、9 原因，建 3 条条目/9 条原因：局部区域空气量过大 2（7-r1 曝气管路漏气、7-r2 膜片/护套破损或缺失）、曝气活性下降且鼓风机背压升高 3（7-r3 曝气器堵塞/结垢、7-r4 鼓风机排出风量减少、7-r5 空气总管/下降管节流或堵塞）、全池溶解氧剖面不理想 4（7-r6 系统负荷增加、7-r7 鼓风机排出风量减少、7-r8 系统内空气分配不均/不当、7-r9 系统漏气）；7-r4/r7 同句但分属不同现象与 Procedure，保留两条 cause_key。安装水平公差 ±3/8 英寸、表 1 风量（SCFM）、启动检漏淹没 1–2 英寸、进气过滤 99.5% 去除 2 μm 为手册原文；无电流/电压/振动/温度/漏气/背压/DO 剖面判定阈值，不推算。原候选川源 GSD 下载详情页仅返回列表、未取得 PDF，改选 SSI 官方直链并登记 official_pdf。任务 134 同品牌同型号公开案例 0 条；主审采纳 5 条跨品牌/跨结构低置信弱旁证（均为非型号级、不套数值）：寿光海峡 r2/r3、南阳 r5/r8、既有塘厦 r3；4 条原因有案例（7-r2/r3/r5/r8），5 条零案例（7-r1/r4/r6/r7/r9）。安全门含 CJJ 60 3.10.9/3.10.4/3.10.5，下池停气隔离/LOTO/有限空间/临水防坠为项目补充。"
             entries:
               - diffuser-ssi-afd-localized-air
@@ -2409,6 +2409,51 @@ categories:
               - dissolved-oxygen-analyzer-hach-ldo-temp-below-zero
               - dissolved-oxygen-analyzer-hach-ldo-temp-above-50
               - dissolved-oxygen-analyzer-hach-ldo-cap-code-fault
+
+      - id: ph-orp-analyzer
+        name: 在线 pH/ORP 分析仪（差分 pH/ORP 传感器）
+        status: active
+        aka: [在线 pH/ORP 分析仪, 在线 pH/ORP 仪, 在线 pH 分析仪, 在线 ORP 分析仪, 在线 pH 计, 在线 ORP 计, 在线 pH 传感器, 在线 ORP 传感器, 在线 pH 探头, 在线 ORP 探头, 在线 pH 电极, 在线 ORP 电极, pH ORP 分析仪, pH ORP 传感器, pH 传感器, ORP 传感器, pH 探头, ORP 探头, pH 电极, ORP 电极, 酸碱度分析仪, 氧化还原电位分析仪, 氧化还原分析仪, 差分 pH 传感器, 差分 ORP 传感器, pH ORP analyzer, pH sensor, ORP sensor, pH electrode, ORP electrode, ph-orp-analyzer]
+        typical_locations: [生化池, 缺氧区, 好氧区, 进水在线监测点, 出水在线监测点, 仪表间, 流通池, 调节池, 消毒池]
+        traits: [电化学玻璃 pH 电极或 ORP 电极, 差分测量与温度补偿, 可带盐桥/参比液, 经电缆连接 pH/ORP 模块或 sc digital gateway 再至控制器, 支持校准（Offset/Slope）与电极阻抗诊断]
+        excludes: [控制器/变送器主机, pH/ORP 模块, sc digital gateway, 便携式 pH/ORP 计, 实验室台式 pH/ORP 计, 余氯分析仪, 浊度分析仪, 电导率分析仪, COD/氨氮分析仪, 独立清洗系统, 采样系统, 安装附件/护套, 加药装置, 控制柜]
+        note: 当前只收 Hach pHD Analog Differential pH/ORP 传感器（DOC343.97.80076，04/2025 Edition 6）一条 active 系列；不含 pHD sc 数字差分（仅精简 Installation Manual，无故障表）、旧 GLI PD1P1/PD1P3 样册、E+H/YSI/WTW 等其他品牌/系列、便携式/实验室 pH 计、控制器/变送器主机、pH/ORP 模块、sc digital gateway、独立清洗/采样系统、余氯/浊度/电导率/COD/氨氮分析仪、加药装置、安装附件或控制柜。
+        lines:
+          - id: ph-orp-analyzer-hach-phd-analog
+            brand: Hach（哈希）
+            series: pHD Analog Differential pH/ORP 传感器（DOC343.97.80076，04/2025 Edition 6）
+            models: ["pHD Analog Differential pH Sensor", "pHD Analog Differential ORP Sensor"]
+            status: active
+            manual: ph-orp-analyzer-hach-phd-analog
+            aliases: [Hach, 哈希, Hach pHD, 哈希 pHD, Hach pHD Analog, 哈希 pHD Analog, pHD Analog, pHD 差分 pH 传感器, pHD 差分 ORP 传感器, pHD Analog Differential pH Sensor, pHD Analog Differential ORP Sensor, 哈希在线 pH 传感器, 哈希在线 ORP 传感器, 哈希 pH 传感器, 哈希 ORP 传感器, 哈希 pH ORP 传感器, Hach pHD Analog pH, Hach pHD Analog ORP, ph-orp-analyzer-hach-phd-analog]
+            note: >-
+              主审裁定：任务线索中的 Hach pHD sc 数字差分（DOC023.98.80683，04/2025 Edition 2）仅为精简 Installation Manual、无故障表，不作主源；改用同厂 pHD Analog Differential pH/ORP Sensors 官方 User Manual（DOC343.97.80076，官方文件名 DOC3439780076_6ed.pdf，04/2025 Edition 6，多语合订本 190 页，英文 PDF p1、p3–p25；official_pdf，cdn.hach.com 直链）作为唯一 active 主源，不拼接 pHD sc 或 WTW SensoLyt 700 IQ F（ba77084e01，01/2015，31 页，备选未采用）。只收 pHD Analog Differential pH/ORP 传感器本体及手册所列传感器电缆/连接器（Insertion、Convertible（含 LCP type）、Sanitary 等安装结构；具体订货号/结构按铭牌核对）；不并入 pHD sc 数字差分、旧 GLI pHD 样册（PD1P1/PD1P3、4.5 m 电缆、三电极结构）、其他品牌/系列、便携式/实验室 pH 计、控制器/变送器主机（SC200/SC1000/SC4500 等）、pH/ORP 模块（LXZ525.99.D0003）、sc digital gateway（6120500）、安装附件/护套、独立清洗/采样系统、余氯/浊度/电导率/COD/氨氮分析仪、加药装置或控制柜；模块/网关仅作接线与报警显示背景。6.5 Error list 表 5（19 行，r1–r19）与 6.6 Warning list 表 6（21 行，r1–r21）共 40 行全部入线，按同一现象合并 Error/Warning 两档、ORP 高低两表同文重复合并、6.6-r11 Temperature is out of range. 原表处置空白且与高/低温警告重叠不单列，最终 25 条条目 / 25 条原因：ph-high（6.5-r1/6.6-r1）、ph-low（6.5-r3/6.6-r3）、orp-high（6.5-r2/6.6-r2）、orp-low（6.5-r4/6.6-r4）、offset-high（6.5-r5/6.6-r5）、offset-low（6.5-r6/6.6-r6）、slope-high（6.5-r7/6.6-r7）、slope-low（6.5-r8/6.6-r8）、temp-high（6.5-r9/6.6-r9/6.6-r11）、temp-low（6.5-r10/6.6-r10/6.6-r11）、active-impedance-high（6.5-r12/6.6-r15）、active-impedance-low（6.5-r13/6.6-r16）、reference-impedance-high（6.5-r14/6.6-r17）、reference-impedance-low（6.5-r15/6.6-r18）、glass-impedance-low（6.5-r19）、buffer-difference-too-small（6.5-r16）、sensor-missing（6.5-r17）、temperature-sensor-missing（6.5-r18）、adc-failure（6.5-r11）、flash-failure（6.6-r14）、calibration-overdue（6.6-r12）、not-calibrated（6.6-r13）、replace-sensor（6.6-r19）、calibration-in-progress（6.6-r20）、temperature-not-calibrated（6.6-r21）。阈值仅本手册 pHD Analog 适用：pH 高 Error >14 / Warning >13，低 Error <0 / Warning <1；ORP 高 >2100 mV、低 <–2100 mV（Error/Warning 同文）；Offset 高 Error >9 pH 或 200 mV、Warning >8 pH 或 200 mV，Offset 低 Error <5 pH 或 –200 mV、Warning <6 pH 或 –200 mV；Slope 高 Error >62 pH/1.3 ORP、Warning >60 pH/1.3 ORP，Slope 低 Error <50 pH/0.7 ORP、Warning <54 pH/0.7 ORP；温度高 Error >130 °C / Warning >100 °C，低 Error <–10 °C / Warning <0 °C；工作/参比电极阻抗高 Error >900 MΩ / Warning >800 MΩ、低 Error <8 MΩ / Warning <15 MΩ；以上不写成行业通用值。边界裁定：阻抗（工作/参比/玻璃）仅 pH 传感器（手册 4.4/表 4 For pH sensors only），ORP 不套用；The difference between the buffers is too small! 仅 pH 2 点自动校准，ORP 仅 1 点手动校准；ADC failure、Flash failure 为模块/数字网关/控制器侧电子故障，仅做控制器断电重启/联系技术支持，不写成电极损坏；校准逾期/设备未校准/校准中/温度未校准/Replace a sensor/传感器与温度传感器缺失为状态或接线提醒，不写成电极硬件损坏。维护/诊断：清洗传感器 1 年或必要时、更换盐桥 1 年或必要时、校准按监管或经验；短期停用（>1 小时）保护帽装 pH 4 缓冲液或蒸馏水保持湿润、长期每 2–4 周重复；6.2 pH 检查黄-黑电阻 250–350 Ω at approximately 25 ºC、pH 7 红-绿直流 –50…+50 mV、pH 4/10 与 pH 7 差约 160 mV（<160 mV 联系技术支持）、6.3 ORP 200 mV 标准液读数 160–240 mV；默认 Last calibration 60 天 / Sensor days 365 天仅为菜单提醒，非强制寿命/校准周期；Resolution ±0.01 pH / ±0.5 mV 照原文参数，不改写为精度。表 6 Replace a sensor. 处置原文 (or Diagnostics/Test > Counter menu. 末括号未闭合，照录不改；手册未给 IP、独立精度、响应时间、电极保证寿命、各订货号与温度探头具体型号映射，不补造。案例：C 岗两轮多渠道检索同品牌同系列/型号四要素公开案例 0 篇，跨品牌同机理可挂弱旁证 0 篇，25 条条目/25 条原因全部零案例；C3 记录 9 类渠道及近失（Hach HC3800 sc 宣传案例、HORIBA 匿名纺织厂自清洁 pH 电极、仪器信息网 E+H CPS+CM442 24 点自动清洗改造论坛帖、Clarkston WA WWFR Influent pH sensor is malfunctioning 无细节、Chapleau ORP 预算、San Diego CTD pH 传感器更换等），均不硬挂。
+            entries:
+              - ph-orp-analyzer-hach-phd-analog-ph-high
+              - ph-orp-analyzer-hach-phd-analog-ph-low
+              - ph-orp-analyzer-hach-phd-analog-orp-high
+              - ph-orp-analyzer-hach-phd-analog-orp-low
+              - ph-orp-analyzer-hach-phd-analog-offset-high
+              - ph-orp-analyzer-hach-phd-analog-offset-low
+              - ph-orp-analyzer-hach-phd-analog-slope-high
+              - ph-orp-analyzer-hach-phd-analog-slope-low
+              - ph-orp-analyzer-hach-phd-analog-temp-high
+              - ph-orp-analyzer-hach-phd-analog-temp-low
+              - ph-orp-analyzer-hach-phd-analog-active-impedance-high
+              - ph-orp-analyzer-hach-phd-analog-active-impedance-low
+              - ph-orp-analyzer-hach-phd-analog-reference-impedance-high
+              - ph-orp-analyzer-hach-phd-analog-reference-impedance-low
+              - ph-orp-analyzer-hach-phd-analog-glass-impedance-low
+              - ph-orp-analyzer-hach-phd-analog-buffer-difference-too-small
+              - ph-orp-analyzer-hach-phd-analog-sensor-missing
+              - ph-orp-analyzer-hach-phd-analog-temperature-sensor-missing
+              - ph-orp-analyzer-hach-phd-analog-adc-failure
+              - ph-orp-analyzer-hach-phd-analog-flash-failure
+              - ph-orp-analyzer-hach-phd-analog-calibration-overdue
+              - ph-orp-analyzer-hach-phd-analog-not-calibrated
+              - ph-orp-analyzer-hach-phd-analog-replace-sensor
+              - ph-orp-analyzer-hach-phd-analog-calibration-in-progress
+              - ph-orp-analyzer-hach-phd-analog-temperature-not-calibrated
 
   - id: grit-removal
     name: 沉砂设备

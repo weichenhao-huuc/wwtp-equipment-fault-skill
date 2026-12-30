@@ -612,6 +612,20 @@ TYPE_CARDS["dissolved_oxygen_analyzer"] = {
 }
 
 
+TYPE_CARDS["ph_orp_analyzer"] = {
+    "name": "在线 pH/ORP 分析仪（差分 pH/ORP 传感器，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录控制器报警原文并分清 pH/ORP、Error/Warning：如 pH/ORP 过高或过低、Offset/Slope 过高或过低、温度过高/过低、ADC failure、Flash failure、校准逾期/未校准/进行中、温度未校准、Replace a sensor.、Sensor is missing.、Temperature sensor is missing!、阻抗过高/过低等；不把模块/数字网关/控制器侧电子故障或状态提醒写成电极损坏。",
+        "不拆传感器先查外部与接线：拍铭牌确认 pH/ORP 类型、品牌/系列/型号；查保护帽是否取下、传感器是否浸入过程/液位足够、电缆和连接器是否进水/松脱、传感器到 pH/ORP 模块或数字网关接线；核对缓冲液/标准液是否新鲜、同值或拿错，核对温度元件类型、校准历史、Last calibration/提醒设置与诊断/测试菜单读数。",
+        "安全条件下按随机手册维护：仅用允许的清洁方式，玻璃球泡/玻璃柄不得敲击或用硬物刮擦；盐桥/参比液按手册检查与更换；校准按手册用新鲜缓冲液/标准液；短期停用保护帽按手册保持湿润；不得自行拆解传感器或模块，仅用原厂认可备件。",
+        "边界与数值：阻抗诊断仅适用于手册明确支持的传感器（通常为 pH 传感器），ORP、玻璃阻抗、2 点自动校准缓冲液差值各有适用范围；校准提醒/运行天数默认值仅为菜单提醒，不是强制寿命。未知品牌/型号不输出 pH/ORP 阈值、温度限值、阻抗限值、缓冲液/标准液数值、维护/更换周期、扭矩或备件号，不跨品牌套用具体数值；基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号、pH 或 ORP 类型、电缆长度）、传感器/玻璃球泡或 ORP 玻璃柄、保护帽与盐桥/参比液、电缆与快速接头、pH/ORP 模块或数字网关接线、控制器报警页 Error/Warning list、诊断/测试菜单（阻抗、温度、校准历史、Sensor days/Cal Reminder）、缓冲液/标准液标签与安装位置/液位照片或视频；确认型号后按对应系列条目继续。",
+    "safety": "连接、断开传感器或接线前必须切断电源并确认安全，不得带电作业；危险场所先核对传感器/电缆认证及现场分区，未确认防爆等级不得拆装。拆卸传感器前必须按随机手册将工艺压力降至允许值以下；出现漏电、冒烟、焦糊、进水、异常声响或大量漏水立即停机断电并通知合格人员。接触污水、缓冲液、标准液或清洗化学品时按 SDS/PPE 防护，废液按法规处置；玻璃球泡/玻璃柄易碎，轻取轻放，不得敲击或直接触碰破损玻璃。未知型号不输出 pH/ORP 阈值、温度限值、阻抗限值、缓冲液数值、维护周期、扭矩或备件号，不套用其他品牌/型号数值；不得自行拆解传感器或模块，仅使用厂家认可备件。",
+}
+
+
 
 TYPE_CARDS["vortex_grit_separator"] = {
     "name": "旋流沉砂器（涡流沉砂器，未确认系列/型号）",
@@ -630,6 +644,8 @@ def classify_type(text: str):
     # ordered specific -> generic
     if any(k in text for k in ("旋流沉砂器", "旋流沉砂池", "涡流沉砂器", "涡流沉砂池", "旋流除砂器", "旋流沉砂机", "grit vortex", "Grit Vortex", "vortex grit separator", "Vortex Grit Separator", "vortex grit trap", "Vortex Grit Trap", "SPIROSEP", "SPIRAC", "vortex-grit-separator")):
         return "vortex_grit_separator"
+    if any(k in text for k in ("在线 pH/ORP", "在线pH/ORP", "在线 pH ORP", "在线pH ORP", "pH/ORP 分析仪", "pH/ORP分析仪", "pH/ORP 传感器", "pH/ORP传感器", "pH/ORP 电极", "pH/ORP电极", "pH/ORP analyzer", "pH ORP analyzer", "pH 分析仪", "pH分析仪", "PH 分析仪", "PH分析仪", "ORP 分析仪", "ORP分析仪", "在线 pH 传感器", "在线 pH传感器", "在线pH传感器", "在线 pH 探头", "在线 pH探头", "在线pH探头", "在线 pH 电极", "在线 pH电极", "在线pH电极", "在线 ORP 传感器", "在线 ORP传感器", "在线ORP传感器", "在线 ORP 探头", "在线 ORP探头", "在线ORP探头", "在线 ORP 电极", "在线 ORP电极", "在线ORP电极", "pH 传感器", "pH传感器", "pH 探头", "pH探头", "pH 电极", "pH电极", "PH 传感器", "PH传感器", "PH 电极", "PH电极", "ORP 传感器", "ORP传感器", "ORP 探头", "ORP探头", "ORP 电极", "ORP电极", "酸碱度分析仪", "氧化还原电位分析仪", "氧化还原分析仪", "差分 pH 传感器", "差分 pH传感器", "差分 ORP 传感器", "差分 ORP传感器", "pHD Analog", "pHD", "Memosens CPS71D", "Memosens CPS91D", "CPS71D", "CPS91D", "ph-orp-analyzer")):
+        return "ph_orp_analyzer"
     if any(k in text for k in ("在线溶解氧分析仪", "在线溶解氧仪", "在线溶解氧", "溶解氧分析仪", "溶解氧传感器", "溶解氧探头", "溶解氧仪", "荧光法溶解氧", "荧光法溶氧", "光学溶解氧", "LDO 溶解氧", "LDO溶解氧", "LDO 传感器", "LDO传感器", "LDO 探头", "LDO探头", "LDO sc", "Hach LDO", "哈希 LDO", "哈希溶解氧", "DO 探头", "DO探头", "DO 传感器", "DO传感器", "optical dissolved oxygen", "luminescent dissolved oxygen", "dissolved oxygen analyzer", "dissolved-oxygen-analyzer")):
         return "dissolved_oxygen_analyzer"
     if any(k in text for k in ("连续砂滤器", "连续砂滤池", "连续流砂过滤器", "连续上向流砂滤器", "连续上向流移动床", "连续反冲洗砂滤", "活性砂滤池", "活性砂滤器", "移动床砂滤器", "DynaSand", "DYNASAND", "dynasand", "DSF-50", "DSF50", "DSF-50 DBTF", "DSF-50FT2", "continuous sand filter", "continuous backwash sand filter")):

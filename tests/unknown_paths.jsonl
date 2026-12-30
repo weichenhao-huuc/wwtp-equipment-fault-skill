@@ -593,3 +593,22 @@
 {"id": "up582", "type": "vortex-grit-separator", "answers": ["wrong_direction", "wrong"], "expect_outcome": "o_wrong_direction", "expect_level": "confirmed"}
 {"id": "up583", "type": "vortex-grit-separator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up584", "type": "vortex-grit-separator", "answers": ["fails_start", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up585", "type": "ph-orp-analyzer", "answers": ["ph_high", "confirmed"], "expect_outcome": "o_ph_high", "expect_level": "confirmed"}
+{"id": "up586", "type": "ph-orp-analyzer", "answers": ["ph_low", "confirmed"], "expect_outcome": "o_ph_low", "expect_level": "confirmed"}
+{"id": "up587", "type": "ph-orp-analyzer", "answers": ["orp_high", "confirmed"], "expect_outcome": "o_orp_high", "expect_level": "confirmed"}
+{"id": "up588", "type": "ph-orp-analyzer", "answers": ["orp_low", "confirmed"], "expect_outcome": "o_orp_low", "expect_level": "confirmed"}
+{"id": "up589", "type": "ph-orp-analyzer", "answers": ["calibration", "offset"], "expect_outcome": "o_offset", "expect_level": "confirmed"}
+{"id": "up590", "type": "ph-orp-analyzer", "answers": ["calibration", "slope"], "expect_outcome": "o_slope", "expect_level": "confirmed"}
+{"id": "up591", "type": "ph-orp-analyzer", "answers": ["calibration", "buffer"], "expect_outcome": "o_buffer", "expect_level": "confirmed"}
+{"id": "up592", "type": "ph-orp-analyzer", "answers": ["temperature", "high"], "expect_outcome": "o_temp_high", "expect_level": "confirmed"}
+{"id": "up593", "type": "ph-orp-analyzer", "answers": ["temperature", "low"], "expect_outcome": "o_temp_low", "expect_level": "confirmed"}
+{"id": "up594", "type": "ph-orp-analyzer", "answers": ["missing", "temp_sensor"], "expect_outcome": "o_temp_sensor_missing", "expect_level": "confirmed"}
+{"id": "up595", "type": "ph-orp-analyzer", "answers": ["impedance", "high"], "expect_outcome": "o_impedance_high", "expect_level": "suspected"}
+{"id": "up596", "type": "ph-orp-analyzer", "answers": ["impedance", "low"], "expect_outcome": "o_impedance_low", "expect_level": "suspected"}
+{"id": "up597", "type": "ph-orp-analyzer", "answers": ["missing", "sensor"], "expect_outcome": "o_sensor_missing", "expect_level": "confirmed"}
+{"id": "up598", "type": "ph-orp-analyzer", "answers": ["electronics", "adc"], "expect_outcome": "o_electronics", "expect_level": "suspected"}
+{"id": "up599", "type": "ph-orp-analyzer", "answers": ["status", "calibrate"], "expect_outcome": "o_cal_required", "expect_level": "confirmed"}
+{"id": "up600", "type": "ph-orp-analyzer", "answers": ["status", "in_progress"], "expect_outcome": "o_cal_in_progress", "expect_level": "confirmed"}
+{"id": "up601", "type": "ph-orp-analyzer", "answers": ["status", "replace"], "expect_outcome": "o_replace", "expect_level": "confirmed"}
+{"id": "up602", "type": "ph-orp-analyzer", "answers": ["status", "temp_uncal"], "expect_outcome": "o_temp_uncal", "expect_level": "confirmed"}
+{"id": "up603", "type": "ph-orp-analyzer", "answers": ["quality"], "expect_outcome": "o_observe", "expect_level": "suspected"}

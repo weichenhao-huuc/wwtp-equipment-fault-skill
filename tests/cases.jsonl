@@ -1049,3 +1049,28 @@
 {"id": "c1042", "kind": "diagnose", "text": "旋流沉砂器桨叶卡阻/卡死", "expect": "vortex-grit-separator-spirac-spirosep-impellor-jamming"}
 {"id": "c1043", "kind": "diagnose", "text": "SPIRAC 旋流沉砂器 反转", "expect": "vortex-grit-separator-spirac-spirosep-runs-in-wrong-direction"}
 {"id": "c1044", "kind": "vague", "text": "旋流沉砂器 坏了", "expect": null, "note": "信息不足，应先追问具体现象与型号"}
+{"id": "c1045", "kind": "diagnose", "text": "Hach pHD Analog pH 测量值过高", "expect": "ph-orp-analyzer-hach-phd-analog-ph-high"}
+{"id": "c1046", "kind": "diagnose", "text": "Hach pHD pH 传感器报 pH value is too low!", "expect": "ph-orp-analyzer-hach-phd-analog-ph-low"}
+{"id": "c1047", "kind": "diagnose", "text": "Hach pHD ORP 传感器报 ORP value is too high!", "expect": "ph-orp-analyzer-hach-phd-analog-orp-high"}
+{"id": "c1048", "kind": "diagnose", "text": "Hach pHD ORP 传感器报 ORP value is too low!", "expect": "ph-orp-analyzer-hach-phd-analog-orp-low"}
+{"id": "c1049", "kind": "diagnose", "text": "Hach pHD pH 传感器 Offset value is too high.", "expect": "ph-orp-analyzer-hach-phd-analog-offset-high"}
+{"id": "c1050", "kind": "diagnose", "text": "Hach pHD pH 传感器 Offset value is too low.", "expect": "ph-orp-analyzer-hach-phd-analog-offset-low"}
+{"id": "c1051", "kind": "diagnose", "text": "Hach pHD ORP 传感器 Slope is too high.", "expect": "ph-orp-analyzer-hach-phd-analog-slope-high"}
+{"id": "c1052", "kind": "diagnose", "text": "Hach pHD pH 传感器 Slope is too low.", "expect": "ph-orp-analyzer-hach-phd-analog-slope-low"}
+{"id": "c1053", "kind": "diagnose", "text": "Hach pHD 传感器 Temperature is too high!", "expect": "ph-orp-analyzer-hach-phd-analog-temp-high"}
+{"id": "c1054", "kind": "diagnose", "text": "Hach pHD 传感器 Temperature is too low.", "expect": "ph-orp-analyzer-hach-phd-analog-temp-low"}
+{"id": "c1055", "kind": "diagnose", "text": "Hach pHD pH 传感器 Active electrode impedance is too high!", "expect": "ph-orp-analyzer-hach-phd-analog-active-impedance-high"}
+{"id": "c1056", "kind": "diagnose", "text": "Hach pHD pH 传感器 Active electrode impedance is too low!", "expect": "ph-orp-analyzer-hach-phd-analog-active-impedance-low"}
+{"id": "c1057", "kind": "diagnose", "text": "Hach pHD pH 传感器 Reference electrode impedance is too high!", "expect": "ph-orp-analyzer-hach-phd-analog-reference-impedance-high"}
+{"id": "c1058", "kind": "diagnose", "text": "Hach pHD pH 传感器 Reference electrode impedance is too low!", "expect": "ph-orp-analyzer-hach-phd-analog-reference-impedance-low"}
+{"id": "c1059", "kind": "diagnose", "text": "Hach pHD Analog 玻璃阻抗过低", "expect": "ph-orp-analyzer-hach-phd-analog-glass-impedance-low"}
+{"id": "c1060", "kind": "diagnose", "text": "Hach pHD pH 传感器 The difference between the buffers is too small!", "expect": "ph-orp-analyzer-hach-phd-analog-buffer-difference-too-small"}
+{"id": "c1061", "kind": "diagnose", "text": "Hach pHD Analog 传感器未连接", "expect": "ph-orp-analyzer-hach-phd-analog-sensor-missing"}
+{"id": "c1062", "kind": "diagnose", "text": "Hach pHD Analog 温度传感器缺失", "expect": "ph-orp-analyzer-hach-phd-analog-temperature-sensor-missing"}
+{"id": "c1063", "kind": "diagnose", "text": "Hach pHD 传感器 ADC failure", "expect": "ph-orp-analyzer-hach-phd-analog-adc-failure"}
+{"id": "c1064", "kind": "diagnose", "text": "Hach pHD 传感器 Flash failure", "expect": "ph-orp-analyzer-hach-phd-analog-flash-failure"}
+{"id": "c1065", "kind": "diagnose", "text": "Hach pHD 传感器 Calibration is overdue.", "expect": "ph-orp-analyzer-hach-phd-analog-calibration-overdue"}
+{"id": "c1066", "kind": "diagnose", "text": "Hach pHD 传感器 The device is not calibrated.", "expect": "ph-orp-analyzer-hach-phd-analog-not-calibrated"}
+{"id": "c1067", "kind": "diagnose", "text": "Hach pHD 传感器 Replace a sensor.", "expect": "ph-orp-analyzer-hach-phd-analog-replace-sensor"}
+{"id": "c1068", "kind": "diagnose", "text": "Hach pHD 传感器 Calibration is in progress…", "expect": "ph-orp-analyzer-hach-phd-analog-calibration-in-progress"}
+{"id": "c1069", "kind": "diagnose", "text": "Hach pHD 传感器 Temperature is not calibrated.", "expect": "ph-orp-analyzer-hach-phd-analog-temperature-not-calibrated"}
