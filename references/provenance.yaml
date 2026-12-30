@@ -665,6 +665,13 @@ manuals:
     note: >-
       ProMinent 官方公开中文完整操作说明书《Ozone Generation System OZONFILT OZMa — Operating Instructions》（部件号 983763，文档号 BA OF 003 03/21 ZH，版次 03/21，112 页，中文，prominent.de 直链；英文版 986323 BA OF 035 03/21 EN，116 页，仅版本对照）。只覆盖 OZONFILT OZMa 1-6 A/O 臭氧发生设备主机及出厂集成部分；p28 扩展附件（剩余臭氧吸除器、臭氧报警器、氧气报警器、混合装置、压缩机、氧气供给设备、反应容器）不计入主机范围，仅保留故障表单列的选装传感器/臭氧报警器条目。第 12 章故障表 p80–83 共 29 行/29 个 cause_key（12-r1–12-r29）逐行摘录；同故障编号 1/2/3/4/5/6,32/7 各两行分别保留；p83 的 12-r27–r29（33/34/35）共用合并原因/处置单元格；12-r18 原因原文“冷却水流量和最低值”照录；12-r22 补救末尾无句号照录。p7 识别码表 OZMa 2 O 写 150 g/h，p86 技术参数表写 158 g/h（英文版并存），两处照录不统一；针阀 (6)、角阀 (9)、压力调节器 (27) 编号与部件表不一致照录。
     excerpt_date: '2026-12-30'
+  continuous-sand-filter-parkson-dsf50:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://m.renrendoc.com/free-down/7021105005000125.pdf
+    note: 'PARKSON CORPORATION《安装、操作和维护手册——用于 MWH CHINA CONSTRUCTORS LTD 的 CSPC - 南海未净化水系统（中国上海）——(96) DSF-50 DBTF 模块 DYNASAND® 过滤器》，Parkson 项目号 150667，客户订单号 EXHIBIT A-PURCHASE AGREEMENT P.O. OFFS-002；保修页落款 4/06/02，PDF 74 页（封面/保修/前言/索引 + 安装说明 + 操作说明 + 维护 + 图纸），中文译本；人人文库公开全文 PDF 副本，源文件为第三方文库托管（third_party_copy），未找到 Parkson 官网可下载 PDF/英文原本，不标 official_pdf。封面 (96) DSF-50 DBTF 与操作说明扉页 (96) DSF-50FT2 DBTF 型号写法不一致、备件表 Pump, Airlift, 38 & 50, DBTF, CPVC 均照录。主源为项目 150667 专用手册（CSPC 南海未净化水系统，96 套模块），不得套到其他 Parkson 型号/项目或 Nordic Water/Sulzer DynaSand；第 7.0 节 7.1–7.6 分条故障排除抽取 20 条原因（6 条条目），7.1.5/7.2.7/7.3.3/7.3.4/7.5.1 非独立原因不建 key；项目专用数值 15410 gpm（96 套系统总设计流量、对应 26 ppm）、压头损失 6–36 英寸、单台空气 70–150 SCFH、启动 90、废料 7–14 gpm、调压 30 psi、回压 10–15 psi 或更低、砂面堰顶下 1.85 m、洗砂 6–12 h、气冲 15–30 min 均不通用化；无 PLC/传感器故障码、无轴承温度/振动阈值。'
+    excerpt_date: '2026-12-30'
+
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article
@@ -3544,4 +3551,22 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://www.szzls.com.cn/news_show.aspx?id=5533
     note: 苏州市自来水有限公司官网“供水动态/供水建设”2021-12-21《新思路巧解大难题》，用水企业官网公开报道，非期刊、非厂家 IOM；署名相城水厂专技组（未署个人作者）。对象为相城水厂臭氧发生器机柜水冷却板（品牌/型号未写）。跨品牌/无型号级低置信弱旁证，仅借“冷却水通道结垢/堵塞→冷却水流量低报警→清除堵塞恢复”的机理方向；与 OZMa 臭氧发生器冷却水路不完全同结构，不挂温度高/过温，不套白醋/三天两夜/2 万元，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  savalbeg-wtw-dynasand-airlift-pump-2018:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://dwqr.scot/media/sqcdjrmu/dwqr-incident-assessment-savalbeg-wtw-9742-october-2018.pdf
+    note: 'Drinking Water Quality Regulator for Scotland（DWQR）《Incident Summary: Savalbeg WTW — Aluminium failure — October 2018》，Event No. 9742，Event Category: Significant，PDF 2 页，Inspector Moira Malcolm；苏格兰政府监管机构公开事件调查摘要，含 Scottish Water 根因分析与 15 项整改要求，official_public。对象 Savalbeg WTW Dynasand Filter 1 & 2，报告未写制造厂/型号（欧洲 DynaSand 常见 Nordic Water/Sulzer，不能确认 Parkson），跨品牌/未具名系列低-中置信弱旁证。仅挂 continuous-sand-filter-parkson-dsf50-airlift-abnormal 的 7.3-r2：2018-09-24 差压报警，Dynasand 2 气举泵密封老化破损/连接裂开→更换，停产排废、清砂后水力恢复；铝沉积/滤料问题不挂 7.1/7.2，不套数值、不计型号级。'
+    excerpt_date: '2026-12-30'
+  northport-wwtp-continuous-sand-filter-airline-2023:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://villageofnorthport.net/wp-content/uploads/2023/10/NLTUA-Monthly-Operations-Report-September-2023.pdf
+    note: 'Mark Huggard（Jacobs）《NLTUA Operations Report – September 2023》，2023-10-18，PDF 5 页，Village of Northport 官网公开；official_public，非厂商宣传。对象 Northport WWTP（Michigan）polishing sand filters，报告未写品牌/型号，2026-05-20 村官网 Capacity Analysis Study §2.6 核对为 continuous backwash upflow sand filters；无品牌/无型号跨品牌弱旁证。仅挂 7.3-r2：2023-09-16 高废料室液位报警，根因气举供气管断裂→气源消失→砂床压实→水流短路→高废料室液位，气冲松砂并增设上游高液位浮球；不挂 7.3-r1/7.5-r1/7.6，不套数值、不计型号级。补充 https://villageofnorthport.net/wp-content/uploads/2026/08/NLTUA_Capacity-Analysis-Study_TM_2026-05-20.pdf'
+    excerpt_date: '2026-12-30'
+  leping-wwtp-continuous-sand-filter-airlift-blockage-2024:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2025/2025-4/2025-04-15/10872622.PDF
+    note: '江西洪城环境股份有限公司（600461，国有控股上市公司）《2024年度环境、社会和公司治理（ESG）报告》，2025-04-15 公开披露（新浪财经公开 PDF 镜像）；official_public 企业公开材料。对象江西乐平污水处理厂连续砂滤池，报告未写品牌/型号、无堵塞物分析，无品牌/无型号低置信弱旁证。仅挂 7.3-r3：提砂管易堵塞，设计专用传感器监测提砂+智能控制系统，异常实时报警和高效疏通；结果砂洗效率提高、滤料寿命延长、年减少滤料流失成本 4.3 万元、电耗降低 20%-30%；不挂 7.3-r2/r5、7.4-r1/r3、7.5-r1，不套数值、不计型号级。背景材料 CUWA 转江西水协 2023-05-11 通讯 https://www.cuwa.org.cn/category/zonghexinwen/13756.html（无具体厂/型号，不单独立案）。'
     excerpt_date: '2026-12-30'

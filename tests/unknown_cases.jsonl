@@ -79,3 +79,7 @@
 {"id": "un79", "text": "转鼓微滤机水位到了液位传感器但不启动，液位继电器红灯不亮", "expect": "type:microfilter"}
 {"id": "un80", "text": "Hydrotech HDF12 转鼓微滤机时间继电器到点后反洗一直不停", "expect": "type:microfilter"}
 {"id": "un81", "text": "鼓式微滤机滤布堵塞，反洗喷嘴不出水", "expect": "type:microfilter"}
+{"text": "连续砂滤器出水浑浊，滤液质量低", "expect": "type:continuous-sand-filter", "id": "un82"}
+{"text": "DynaSand 气举不泵砂，提砂管不出砂", "expect": "type:continuous-sand-filter", "id": "un83"}
+{"text": "Parkson DSF-50 压头损失高", "expect": "type:continuous-sand-filter", "id": "un84"}
+{"text": "活性砂滤池洗沙机堵塞不下砂", "expect": "type:continuous-sand-filter", "id": "un85"}

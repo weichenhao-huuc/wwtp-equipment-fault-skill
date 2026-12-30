@@ -1,0 +1,468 @@
+# 通用连续砂滤器/连续上向流移动床砂滤器未知型号排故树（不写品牌、型号、具体阈值；不引用型号级 cause_key）
+schema_version: 1
+id: continuous-sand-filter
+name: 连续砂滤器 / 连续上向流移动床砂滤器（未确认系列/型号）
+category: filtration-membrane
+catalog_status: active
+safety:
+  - 检查气举、洗沙机、空气控制面板、压头损失表或砂床前必须停机、停止进料、隔离气源/电源并验电挂牌上锁（LOTO），需要时泄压、排空；禁止运行中拆卸气举、空气软管、洗沙机或把手/工具伸入运动/落砂部件。
+  - 进入混凝土滤池、中心废料室或砂床区域按有限空间与防坠落规程执行；接触污水、污泥、砂尘时佩戴手套、护目镜/面罩、防尘口罩等防护。
+  - 空气控制面板/供气管带压，拆装前先隔离并泄压；禁止用高压空气对人吹扫或向运行中的气举插管；需要从砂床顶部气冲松动时按随机手册和现场作业许可执行。
+  - 出现电机严重故障、突然异常声响/振动、轴承温升过高、大量漏水或漏气、触电/冒烟时立即停机断电并撤人；电气检查由合格电工或受训人员按随机手册进行。
+  - 未知型号不输出设计流量、压头损失、空气流率/压力、废料流率、回压、砂面高度、洗砂时长、气冲时长、砂粒径、O 形圈/管件规格或电机参数，不套用其他品牌/型号/项目数值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最突出的现象是哪一类？
+    options:
+      low_quality:
+        text: 滤液质量低/出水浊度或出水 SS 高
+        next: q_quality_reject
+      high_headloss:
+        text: 压头损失读数高或不断增大
+        next: q_hl_gauge
+      airlift:
+        text: 气举工作不正常（不泵砂、泵砂少、气提异常）
+        next: q_air_supply
+      washer:
+        text: 洗沙机堵塞（气举顶部/喷溅外罩底部堆砂、洗沙机不下砂）
+        next: q_wash_top
+      flow_low:
+        text: 过滤器流量极大降低/几乎不出水
+        next: q_flow_cause
+      backpressure:
+        text: 空气控制面板回压高或不断增大
+        next: q_bp_high
+      other:
+        text: 其他现象（如滤料异常、管路/泵/加药问题、液位控制等）
+        result: o_other_symptom
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_quality_reject:
+    ask: 核对运行记录：废料（洗砂水）流率是否明显偏低、不足或几乎无废料流？
+    options:
+      low:
+        text: 是，废料流率偏低/不足或没有废料流
+        result: o_reject_low
+      ok:
+        text: 否，废料流率正常
+        next: q_quality_hl
+      unknown:
+        text: 不确定，未测废料流率
+        next: q_quality_hl
+  q_quality_hl:
+    ask: 查看压头损失表：通过砂床的压头损失是否过高（读数明显偏高/超过正常范围）？
+    options:
+      high:
+        text: 是，压头损失读数过高
+        result: o_headloss_high
+      normal:
+        text: 否，压头损失读数正常
+        next: q_quality_feed
+      unknown:
+        text: 不确定，未观察或无正常范围记录
+        next: q_quality_feed
+  q_quality_feed:
+    ask: 查看运行记录：进料流量或进水悬浮物（SS）是否超出设计范围？
+    options:
+      high:
+        text: 是，进料流量或进水 SS 超出设计范围
+        result: o_feed_out_of_range
+      normal:
+        text: 否，在设计范围内
+        next: q_quality_chem
+      unknown:
+        text: 不确定，没有记录
+        next: q_quality_chem
+  q_quality_chem:
+    ask: 若项目有化学预处理：pH、化学预处理和絮体形成是否异常（pH 不适、预处理不当或未见絮体）？
+    options:
+      bad:
+        text: 是，pH/化学预处理/絮体异常
+        result: o_chem_floc
+      ok:
+        text: 否，未投药或 pH/预处理/絮体均正常
+        result: o_quality_other
+      unknown:
+        text: 不确定，未检测或无加药记录
+        result: o_need_observation
+  q_hl_gauge:
+    ask: 检查压头损失表：读数是否因气泡或外部异物而错误偏高/跳动？
+    options:
+      'false':
+        text: 是，表管内有气泡/异物，读数失真
+        result: o_gauge_false
+      ok:
+        text: 否，表管/浮子正常，读数可信
+        next: q_hl_airlift
+      unknown:
+        text: 不确定，未检查表管/浮子
+        next: q_hl_airlift
+  q_hl_airlift:
+    ask: 观察气举顶部/喷溅外罩：气举是否正在输送沙子？
+    options:
+      abnormal:
+        text: 否，气举不输砂或仅偶尔/很少输砂
+        result: o_airlift_malfunction_hl
+      normal:
+        text: 是，气举连续正常输砂
+        next: q_hl_airrate
+      unknown:
+        text: 不确定，未观察或无法判断
+        next: q_hl_airrate
+  q_hl_airrate:
+    ask: 查看空气控制面板流量计/洗砂情况：空气流率或沙（空气）速率是否偏低（砂床清洗不足）？
+    options:
+      low:
+        text: 是，空气流率/沙速率偏低
+        result: o_low_air_rate
+      ok:
+        text: 否，空气流率/沙速率正常
+        next: q_hl_screen
+      unknown:
+        text: 不确定，无读数或不清楚设定
+        next: q_hl_screen
+  q_hl_screen:
+    ask: 若进料管垂直部分有筛网：停机检查筛网是否脏堵？
+    options:
+      clogged:
+        text: 是，筛网脏堵
+        result: o_inlet_screen
+      clean:
+        text: 否，无筛网或筛网清洁
+        next: q_hl_polymer
+      unknown:
+        text: 不确定，未检查
+        next: q_hl_polymer
+  q_hl_polymer:
+    ask: 是否投加聚合电解质（混凝/絮凝剂）且配量偏高？
+    options:
+      over:
+        text: 是，聚合电解质配量偏高
+        result: o_polymer_overdose
+      ok:
+        text: 否，未投加或配量较低
+        result: o_headloss_other
+      unknown:
+        text: 不确定，无加药/烧杯试验记录
+        result: o_need_observation
+  q_air_supply:
+    ask: 查看空气控制面板流量/回压与供气管：所需气流是否没有到达气举（流量为零/很低、供气压力不足、软管或接头漏气、气源未开）？
+    options:
+      no_air:
+        text: 是，气流未到气举或发现供气管/接头/泵体密封漏气
+        result: o_air_supply
+      air_ok:
+        text: 否，气流已到达气举且流量正常
+        next: q_air_overload
+      unknown:
+        text: 不确定，未看流量计/未查供气管
+        next: q_air_overload
+  q_air_overload:
+    ask: 近期是否严重超负荷或错误操作（超设计流量/高 SS、无进水仍泵砂、低流量运行等）使砂床被固体阻塞？
+    options:
+      'yes':
+        text: 是，存在过载或错误操作且砂床疑似被固体阻塞
+        result: o_bed_blocked_by_solids
+      'no':
+        text: 否，运行未过载且操作正常
+        next: q_air_fouled
+      unknown:
+        text: 不确定，无运行记录
+        next: q_air_fouled
+  q_air_fouled:
+    ask: 砂是否几乎完全无法到达气举底部，怀疑砂床本身被严重污染/板结？
+    options:
+      'yes':
+        text: 是，砂床大面积板结/严重污染
+        result: o_bed_fouled
+      'no':
+        text: 否，砂床整体未严重污染
+        next: q_air_foreign
+      unknown:
+        text: 不确定，未检查砂床
+        next: q_air_foreign
+  q_air_foreign:
+    ask: 近期是否有工具/异物掉入过滤器，或拆检发现气举底部被异物堵住？
+    options:
+      'yes':
+        text: 是，有异物掉入或气举底部发现异物
+        result: o_foreign_object
+      'no':
+        text: 否，无掉入异物且未发现底部异物
+        next: q_air_internal
+      unknown:
+        text: 不确定，无掉入记录且未拆检
+        next: q_air_internal
+  q_air_internal:
+    ask: 停机隔离后拆下气举检查：气举管/气室内部是否发现泥砂、垢物或其他阻塞？
+    options:
+      blocked:
+        text: 是，气举内部发现阻塞
+        result: o_airlift_blocked_internal
+      clean:
+        text: 否，气举内部未见阻塞
+        result: o_airlift_other
+      unknown:
+        text: 不确定，未拆检气举
+        result: o_need_observation
+  q_wash_top:
+    ask: 观察气举顶部/喷溅外罩底部：是否出现砂堆积、砂无法经洗沙机落下？
+    options:
+      'yes':
+        text: 是，气举顶部/喷溅罩底部堆砂，洗沙机不下砂
+        next: q_wash_waste
+      'no':
+        text: 否，未见洗沙机顶部积砂
+        result: o_washer_other
+      unknown:
+        text: 不确定，未观察喷溅罩/顶部
+        next: q_wash_waste
+  q_wash_waste:
+    ask: 停机后查看/触摸洗沙机顶部四周：是否发现塑料袋、纸等废物堵塞？
+    options:
+      'yes':
+        text: 是，发现塑料袋、纸等废物堵塞
+        result: o_waste_block
+      'no':
+        text: 否，未见废物堵塞
+        next: q_wash_parts
+      unknown:
+        text: 不确定，未查看/无法看清
+        next: q_wash_parts
+  q_wash_parts:
+    ask: 对照洗沙机装配图检查冲洗环与星形环：配件是否移位？
+    options:
+      'yes':
+        text: 是，冲洗环或星形环移位
+        result: o_parts_displaced
+      'no':
+        text: 否，位置正确
+        next: q_wash_height
+      unknown:
+        text: 不确定，没有装配图或未检查
+        next: q_wash_height
+  q_wash_height:
+    ask: 近期未装砂而砂床是否过高、已触及洗沙机底部？是否怀疑钙沉积或较高固体使砂床增大？
+    options:
+      'yes':
+        text: 是，砂床过高触及洗沙机底部或怀疑钙沉积/高固体
+        result: o_bed_high_calcium
+      'no':
+        text: 否，砂床高度正常
+        result: o_washer_other
+      unknown:
+        text: 不确定，无砂面高度记录
+        result: o_need_observation
+  q_flow_cause:
+    ask: 回顾运行：是否曾在未运行气举（未供气/水位开关关闭气举）时仍让进料通过，或严重超负荷运行？
+    options:
+      'yes':
+        text: 是，存在未开气举运行或严重过载
+        result: o_total_blockage
+      'no':
+        text: 否，气举一直运行且未严重过载
+        next: q_flow_block
+      unknown:
+        text: 不确定，无运行/气举记录
+        next: q_flow_block
+  q_flow_block:
+    ask: 现场是否过滤器流量极大降低/几乎不出水，且气举已无法清除堵塞（完全阻塞）？
+    options:
+      blocked:
+        text: 是，流量极大降低/完全阻塞且气举无法清除
+        result: o_total_blockage
+      not_blocked:
+        text: 否，流量仅是偏小/尚未完全阻塞
+        result: o_flow_other
+      unknown:
+        text: 不确定，不清楚是否完全阻塞
+        result: o_need_observation
+  q_bp_high:
+    ask: 查看空气控制面板回压表：回压是否高于正常范围并持续升高？
+    options:
+      high:
+        text: 是，回压高或不断升高
+        next: q_bp_screen
+      normal:
+        text: 否，回压正常
+        result: o_bp_other
+      unknown:
+        text: 不确定，未观察回压表
+        next: q_bp_screen
+  q_bp_screen:
+    ask: 按随机手册拆下气举并检查底部气室筛网：是否发现脏物/沉积物堵塞？
+    options:
+      clogged:
+        text: 是，气室筛网被脏物/沉积物堵塞
+        result: o_air_screen_clog
+      clean:
+        text: 否，气室筛网清洁
+        result: o_bp_other
+      unknown:
+        text: 不确定，未拆检气室筛网
+        result: o_need_observation
+outcomes:
+  o_reject_low:
+    level: confirmed
+    title: 已确认废料（洗砂水）流率不足
+    finding: 废料流率明显偏低、不足或几乎无废料流，砂不能充分冲洗，可解释滤液质量低。
+    action: 检查废料堰板/堰高与废料管是否堵塞，按随机手册提高废料流率试验数小时并观察滤液质量；具体堰高/流量按随机手册和本项目记录，不套其他项目数值。
+    needs: 废料堰板/堰上水深与流量记录、随机手册
+  o_headloss_high:
+    level: confirmed
+    title: 已确认压头损失过高
+    finding: 通过砂床的压头损失读数明显偏高/超过正常范围，滤液质量低可由压头损失过高引起。
+    action: 按随机手册压头损失/高差压章节排查进料流量/SS、气举输砂、空气流率、压头损失表假高、进料管筛网、聚合物投加等；不要仅凭压差高就换砂。
+    needs: 压头损失表读数/正常范围、空气流量/废料流量记录、随机手册
+  o_feed_out_of_range:
+    level: confirmed
+    title: 已确认进料流量或进水 SS 超出设计范围
+    finding: 运行记录显示进料流量和/或进水 SS 超出设计范围，可导致砂床负荷过高、滤液质量下降。
+    action: 将进料流量/SS 调整回设计范围，检查上游预处理/调节池与进水异常；设计值以本项目随机手册/铭牌为准，不套其他项目流量或 SS。
+    needs: 进料流量与进水 SS 记录、设计参数、随机手册
+  o_chem_floc:
+    level: confirmed
+    title: 已发现 pH/化学预处理/絮体形成异常
+    finding: 检测/观察发现 pH 不适、化学预处理不当或絮体形成差，可解释滤液质量低。
+    action: 按随机手册检测 pH 与化学预处理、检查絮体形成，用小试/烧杯试验调整投药与 pH；加药泵/独立加药装置问题另按对应类型检查，不盲目加大药量。
+    needs: pH/加药/烧杯试验记录、随机手册
+  o_quality_other:
+    level: teardown
+    title: 滤液质量低各常见原因未确认，待进一步检查
+    finding: 废料流率、压头损失、进料流量/SS、pH/预处理/絮体均未见明显异常，滤液质量低原因待查。
+    action: 复核新建/新砂洗砂是否充分（前期准备后可能需数小时恢复）、取样与仪表代表性、滤料状态及上游来水；联系厂家/授权服务，不盲目换砂或套用其他项目参数。
+    needs: 随机手册、运行日志（废料/压差/空气/SS/pH）、滤料与取样记录
+  o_gauge_false:
+    level: confirmed
+    title: 压头损失表读数假高（气泡或外部异物）
+    finding: 压头损失表管/浮子内有气泡或外部异物，读数失真，实际砂床压头损失不如读数高。
+    action: 按随机手册与仪表面板图纸清洗/排气/校验压头损失表，清除异物后复查读数稳定性；不要用假读数判定换砂。
+    needs: 压头损失表照片/视频、随机手册
+  o_airlift_malfunction_hl:
+    level: suspected
+    title: 气举未正常输砂，高差压可能由洗砂不足引起
+    finding: 气举不输砂或仅偶尔/很少输砂，砂床不能连续清洗，可能使压头损失升高、滤液质量下降。
+    action: 转“气举工作不正常”分支排查：先查供气是否到达气举/泄漏、内部阻塞、砂床板结与异物堵塞底部；不要仅凭高差压就加大进料或换砂。
+    needs: 气举顶部/喷溅罩观察记录、空气流量与供气压记录、随机手册
+  o_low_air_rate:
+    level: confirmed
+    title: 沙（空气）速率偏低/砂床清洗不足
+    finding: 空气控制面板流量计/设定偏低，气举虽输砂但砂床清洗不足，可解释压头损失高或滤液质量差。
+    action: 按随机手册调整沙（空气）速率并观察压头损失/输砂情况；具体上下限按随机手册与铭牌，不套用其他品牌/项目数值，调整时别超过导致飞砂的上限。
+    needs: 空气流量计读数/设定、压头损失趋势、随机手册
+  o_inlet_screen:
+    level: confirmed
+    title: 进料管垂直部分筛网脏堵
+    finding: 停机检查发现进料管垂直段筛网被杂物/污泥堵住，可增加压头损失。
+    action: 停机隔离泄压后按随机手册清洁筛网，检查上游格栅/预处理漏渣；禁止运行中敲击/拆卸带压管段。
+    needs: 筛网检查照片、随机手册
+  o_polymer_overdose:
+    level: confirmed
+    title: 聚合电解质（混凝/絮凝剂）投加过量
+    finding: 聚合电解质配量偏高，可增大压头损失甚至阻塞砂床。
+    action: 按随机手册确保聚合电解质配量尽可能低，检查化学预处理系统是否设计不当，用悬浮物分离/烧杯实验确定最低所需剂量后再调整；不要用其他项目 mg/L 数值。
+    needs: 加药记录/烧杯试验、随机手册
+  o_headloss_other:
+    level: teardown
+    title: 压头损失高各原因未确认，待进一步检查
+    finding: 仪表假高、进料超设计、气举输砂、空气流率、进料管筛网、聚合物过量均未见明显异常。
+    action: 保持气举连续运行，记录压头损失/空气/废料/水质趋势，联系厂家复核砂床与滤料；不要盲目换砂或套用其他项目压差范围。
+    needs: 随机手册、运行日志、滤料/砂面检查记录
+  o_air_supply:
+    level: confirmed
+    title: 所需气流未到达气举（供气不足/漏气或供气元件故障）
+    finding: 空气控制面板流量低/为零、供气压力不足、供气管/接头/泵体密封漏气或气源未开，气举无法正常提砂。
+    action: 按随机手册检查气流是否到达气举，必要时从气举顶部卸下空气软管区分气举本体与供气元件；停机隔离泄压后修复/更换漏气软管/接头/密封或供气元件，恢复通气观察输砂；不套用其他项目压力/流量数值。
+    needs: 空气流量计/回压/供气压力记录、漏气部位照片、随机手册
+  o_bed_blocked_by_solids:
+    level: confirmed
+    title: 过载或错误操作使砂床被固体阻塞
+    finding: 近期存在严重超负荷或错误操作，砂床被固体阻塞，气举不能正常输砂。
+    action: 在气举恢复正常前停止进料，纠正超负荷/错误操作；若停止进料后仍无改善，按随机手册用气流/喷管松动砂床并观察，禁止运行中插管或高压气体对人。
+    needs: 运行记录（流量/SS/气举状态）、随机手册
+  o_bed_fouled:
+    level: suspected
+    title: 砂床严重污染/板结，砂不能到达气举底部
+    finding: 砂床大面积板结或严重污染，砂无法移动到气举底部，气举提砂少或不提砂。
+    action: 按随机手册在停机隔离后评估并用气流松动砂床（从砂床顶部上下移动、覆盖上下部）；处理后滤液会很脏需按规定排放；若仍无法恢复联系厂家/授权服务。
+    needs: 砂床/砂面检查照片、随机手册
+  o_foreign_object:
+    level: confirmed
+    title: 异物落入过滤器并阻塞气举底部
+    finding: 有工具/异物掉入记录或拆检发现气举底部被异物堵住，导致气举不能泵砂。
+    action: 停止进料/气举并隔离，按随机手册评估用另一气举泵出全部砂子（较大操作）取出异物；按有限空间/吊装/电气安全规程执行，不强行捅击损坏气举。
+    needs: 异物照片/位置、随机手册
+  o_airlift_blocked_internal:
+    level: confirmed
+    title: 气举内部阻塞
+    finding: 停机隔离后拆下气举检查发现管/气室内部泥砂、垢物或其他阻塞，导致气举不泵砂或提砂少。
+    action: 按随机手册拆检/清理气举内部并更换损坏件，检查气室筛网/O 形环后复装；拆装前停止进料、隔离泄压并执行 LOTO，不套用其他项目配件规格。
+    needs: 拆检照片、随机手册、备件清单
+  o_airlift_other:
+    level: teardown
+    title: 气举不泵砂各原因未确认，待进一步检查
+    finding: 供气到达、无过载/砂床严重污染/异物/内部阻塞证据，气举仍不泵砂或提砂少。
+    action: 按随机手册检查空气面板调压器/电磁阀/水位开关动作、尝试手册规定的“冲击/气爆”或清通步骤，必要时联系厂家；禁止盲目拆气举或带电处理空气面板。
+    needs: 铭牌、空气面板与水位开关状态、随机手册
+  o_waste_block:
+    level: confirmed
+    title: 洗沙机被废物（塑料袋、纸等）堵塞
+    finding: 洗沙机顶部四周发现塑料袋、纸等废物堵塞，砂无法落下并在气举顶部堆积。
+    action: 停机并防止污水喷溅，按随机手册触摸洗沙机顶部四周找出阻塞物和积砂，用金属丝/水软管清除；未泵砂时让废水流动冲洗洗沙机、向洗沙机底部引入气流助排；疏通时洗沙机四周不得有砂。
+    needs: 堵塞物照片、随机手册
+  o_parts_displaced:
+    level: confirmed
+    title: 洗沙机配件（冲洗环/星形环）移位
+    finding: 对照装配图检查发现冲洗环或星形环移位，砂不能正常经洗沙机落下。
+    action: 按随机手册与洗沙机装配图复位/更换损坏配件；拆装前停止进料/停气举，按有限空间/防坠规程执行，不套用无图纸项目的尺寸。
+    needs: 洗沙机装配图/检查照片、随机手册
+  o_bed_high_calcium:
+    level: suspected
+    title: 砂床过高触及洗沙机底部（怀疑钙沉积或高固体）
+    finding: 近期未装砂而砂面过高、已触及洗沙机底部，或怀疑钙沉积/高固体使砂床增大。
+    action: 按随机手册核对砂面高度与装砂记录并检查处理钙沉积，评估高固体负荷；不要盲目放砂/加砂，具体砂面高度与除钙方法按随机手册，不套其他项目数值。
+    needs: 砂面高度/装砂记录、钙沉积检查照片、随机手册
+  o_washer_other:
+    level: teardown
+    title: 洗沙机堵塞各原因未确认，待进一步检查
+    finding: 未见顶部堆砂，或废物、配件移位、砂床过高/钙沉积均未确认。
+    action: 观察气举输砂/喷溅外罩与砂面高度，按随机手册检查洗沙机内部装配与冲洗环/星形环；不要盲目放砂或向洗沙机周围堆砂，联系厂家/授权服务。
+    needs: 喷溅罩/洗沙机照片、砂面测量记录、随机手册
+  o_total_blockage:
+    level: confirmed
+    title: 未开气举运行或严重过载致过滤器完全阻塞
+    finding: 存在未运行气举时进料或严重超负荷，过滤器流量极大降低/完全阻塞且气举无法清除。
+    action: 按随机手册在停机、停止进料、隔离后自制适用喷管从砂床顶部气冲松动（上下移动、覆盖上下部至规定时长），处理后滤液很脏需按规定排放；防高压气体/污水喷溅，按有限空间规程执行，不套用其他项目时长/管径。
+    needs: 运行记录、随机手册、现场作业许可
+  o_flow_other:
+    level: teardown
+    title: 流量降低但未达完全阻塞，先按高差压分支排查
+    finding: 流量仅偏小/尚未完全阻塞，不属于本树“完全阻塞且气举无法清除”的特殊封闭场景。
+    action: 先按“压头损失读数高或不断增大”分支查仪表、进料、气举输砂、空气流率、筛网、聚合物过量等；不要直接进行大气量气冲或排空砂床。
+    needs: 流量/压头损失记录、随机手册
+  o_air_screen_clog:
+    level: confirmed
+    title: 气举底部气室筛网被脏物/沉积物堵塞
+    finding: 空气控制面板回压高或不断升高，拆下气举检查发现底部气室筛网积泥/沉积物。
+    action: 按随机手册停机、停止进料、隔离泄压后拆下气举（气举拆卸/清洗气室筛网章节），清理筛网脏物/沉积物并检查 O 形环/密封后复装；若反复堵塞检查上游 SS/预处理与供气品质，不丢筛网运行。
+    needs: 回压读数、筛网堵塞照片、随机手册
+  o_bp_other:
+    level: teardown
+    title: 空气回压未见气室筛网堵塞或回压正常
+    finding: 回压正常，或回压高但气室筛网未发现脏物/沉积物堵塞。
+    action: 若回压仍高，按随机手册查气流是否到达气举、气管/回压表是否堵塞或弯折、调压器/电磁阀动作，联系厂家/授权服务；不要随意调高调压阀设定或带电拆空气面板。
+    needs: 回压表/空气面板状态、气管检查照片、随机手册
+  o_other_symptom:
+    level: teardown
+    title: 现象不在本通用树覆盖的六类砂滤/气举故障内
+    finding: 现场现象为滤料异常、外围泵/管路/加药/液位控制或其他问题，不属本树覆盖的滤液质量低/高差压/气举异常/洗沙机堵塞/流量极大降低/空气回压高六类。
+    action: 按随机手册相应章节检查，外围泵/加药/PLC 等问题转对应设备类型；未知型号不输出流量、压力、空气流率、砂面高度、砂粒径或配件规格等具体参数，联系厂家/授权服务。
+    needs: 铭牌、故障部位照片/视频、随机手册
+  o_need_observation:
+    level: teardown
+    title: 现场信息不足，先观察并补齐关键状态
+    finding: 目前说不清现象或未完成废料流率、压头损失、进料流量/SS、pH/絮体、空气流量、砂面/洗沙机、拆检等检查，无法收敛到具体方向。
+    action: 停机或保持安全运行状态，记录现象、废料堰/流量、压头损失、空气流量/回压、进料流量/SS、气举输砂、砂面与洗沙机状态；按随机手册补齐检查，未知型号不套用具体阈值、品牌或型号参数。
+    needs: 铭牌、随机手册、运行日志、仪表读数与故障部位照片/视频

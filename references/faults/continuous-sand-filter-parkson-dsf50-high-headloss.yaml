@@ -1,0 +1,170 @@
+id: continuous-sand-filter-parkson-dsf50-high-headloss
+equipment: 连续砂滤器 / 连续上向流移动床砂滤器（Parkson DynaSand DSF-50 DBTF 项目 150667，96 套）
+applies_to:
+  brand: Parkson Corporation（美国佛罗里达州 Fort Lauderdale；Parkson 产品代理 HASTIK-BAYMONT, INC.）
+  series: DynaSand® 顶部进料混凝土池连续上向流移动床砂滤器——CSPC 南海未净化水系统项目 150667（96 套 DSF-50 DBTF / DSF-50FT2 DBTF 模块；安装、操作和维护手册，中文译本，74 页）
+  models:
+  - DSF-50 DBTF（封面写法，项目 150667，96 套）
+  - DSF-50FT2 DBTF（操作说明扉页写法，与封面不一致照录；具体铭牌/合同为准）
+title: Parkson DynaSand DSF-50 连续砂滤器压头损失读数高或不断增大
+phenomenon:
+- 连续砂滤器压头损失高
+- 连续砂滤箱压头损失升高
+- 连续砂滤池水头损失大
+- DynaSand 压差高
+- DynaSand 压头损失不断增大
+- DSF-50 压差升高
+- 活性砂滤池阻力大
+triage:
+- id: q1
+  ask: 先看压头损失表：读数是否因气泡或外部物体而错误偏高/跳动（表管内有气泡、异物卡浮子等）？
+  why: 先排除仪表假读数（7.2.4），避免把仪表误差当砂床堵塞。
+  options:
+  - key: 'false'
+    text: 是，表中有气泡/异物，读数明显失真
+    conclude:
+    - c4
+  - key: ok
+    text: 否，表管/浮子正常，读数可信
+    then: q2
+  - key: unknown
+    text: 不确定，未检查表管/浮子
+    then: q2
+- id: q2
+  ask: 核对进料流量与进料悬浮固体量：是否超出设计范围？
+  why: 进料流量/SS 超出设计会导致压头损失高，对应 7.2.2。
+  options:
+  - key: 'yes'
+    text: 是，超出设计范围
+    conclude:
+    - c2
+  - key: 'no'
+    text: 否，进料流量与 SS 在设计范围内
+    then: q3
+  - key: unknown
+    text: 不确定，没有记录
+    then: q3
+- id: q3
+  ask: 观察气举顶部/喷溅外罩：气举是否正在输送沙子（有砂流出或手可感到砂）？
+  why: 气举不输砂或输砂少会使沙床变脏、压头损失升高，对应 7.2.5 并转 7.3。
+  options:
+  - key: abnormal
+    text: 否，气举不输砂或仅偶尔/很少输砂
+    conclude:
+    - c5
+  - key: normal
+    text: 是，气举连续正常输砂
+    then: q4
+  - key: unknown
+    text: 不确定，未观察或无法判断
+    then: q4
+- id: q4
+  ask: 查看空气控制面板流量计与洗砂情况：空气流率/沙（空气）速率是否偏低（砂床清洗不足）？
+  why: 沙（空气）速率偏低→洗砂不足→压头损失升高，对应 7.2.1。
+  options:
+  - key: low
+    text: 是，空气流率/沙速率偏低或小于运行经验值
+    conclude:
+    - c1
+  - key: ok
+    text: 否，空气流率/沙速率在正常范围
+    then: q5
+  - key: unknown
+    text: 不确定，无流量计读数或不清楚设定
+    then: q5
+- id: q5
+  ask: 若进料管垂直部分装有筛网：停机检查筛网是否堵塞？
+  why: 垂直进料管筛网堵塞会增加压头损失，对应 7.2.3。
+  options:
+  - key: clogged
+    text: 是，筛网脏堵
+    conclude:
+    - c3
+  - key: clean
+    text: 否，无筛网或筛网清洁
+    then: q6
+  - key: unknown
+    text: 不确定，未检查筛网
+    then: q6
+- id: q6
+  ask: 是否投加聚合电解质（混凝/絮凝剂）且配量偏高？
+  why: 聚合电解质过量会增大压头损失甚至阻塞沙床，对应 7.2.6。
+  options:
+  - key: over
+    text: 是，聚合电解质配量可能过高
+    conclude:
+    - c6
+  - key: ok
+    text: 否，未投加或配量处于低剂量
+    other: 手册 7.2 六条原因均未确认。暂停提高进料，保持气举连续运行；建议在确定原因前按 7.2.7 临时减小流速，记录压头损失/空气流率/废料流率/水质趋势，联系厂家复核沙床与滤料；不要盲目换砂或套用其他项目 6–36 英寸等范围。
+  - key: unknown
+    text: 不确定，无加药/烧杯试验记录
+    other: 尚未核实聚合电解质配量。按手册 7.2.6 用悬浮物分离/烧杯实验确定最低所需剂量，并检查化学预处理系统是否设计不当导致过量投加；未确认前不要盲目加药或快速改变流量。
+causes:
+- id: c1
+  cause: 沙（空气）速率偏低，沙床清洗不足
+  prior: high
+  confirm: 空气控制面板流量计读数偏低或调压/设定偏低，气举虽输砂但砂床清洗不足；提高空气流率后压头损失下降/稳定。
+  fix: 按 7.2.1 调整沙（空气）速率，以更高速度清洗沙床（见 5.0.1）；在项目 150667 运行下限 70 SCFH 与上限 150 SCFH 之间调整并观察压头损失，不能把该数值套到其他项目。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.2-r1（7.2.1）
+    quote: 调整沙（空气）速率，以更高的速率清洗沙床。请参阅第 5.0.1 节。
+- id: c2
+  cause: 进料流速或进料悬浮固体量超出设计范围
+  prior: high
+  confirm: 核对记录确认进料流速/进水 SS 超出设计范围（手册设计 15410 gpm、26 ppm 为 96 套项目条件），降低后压头损失改善。
+  fix: 检查进料流速与进料悬浮固体量是否在设计范围内（7.2.2）；调整进料/上游预处理使其回到设计范围，不套用其他项目设计值。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.2-r2（7.2.2）
+    quote: 检查进料流速与进料悬浮固体量是否在设计范围内。
+- id: c3
+  cause: 进料管垂直部分筛网堵塞
+  prior: medium
+  confirm: 停机检查（若配置）发现进料管垂直段筛网被杂物/污泥堵住；清理后压头损失下降。
+  fix: 停机、隔离并泄压后检查并清洁进料管垂直段筛网（7.2.3）；检查上游格栅/预处理是否漏渣，禁止运行中敲击/拆卸带压管段。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.2-r3（7.2.3）
+    quote: 如果进料管的垂直部分有筛网，请检查其是否清洁。
+- id: c4
+  cause: 压头损失表读数假高（气泡或外部物体）
+  prior: medium
+  confirm: 检查压头损失表管/浮子发现气泡或外部异物卡阻，实际砂床压头损失不如读数高；排气/清除异物后读数恢复稳定。
+  fix: 按 7.2.4 检查压头损失表是否因气泡或外部物体读数错误；按“仪表板/压头损失表”图纸清洗/排气并校验，不把仪表假高当成换砂依据。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.2-r4（7.2.4）
+    quote: 检查是否未因气泡或外部物体而造成压头损失表读数错误。
+- id: c5
+  cause: 气举未正常输送沙子
+  prior: high
+  confirm: 观察气举顶部无砂流出或手在喷溅外罩底部只感到水/气、少砂；气举输砂异常同时引起压头损失升高，转 7.3 进一步查。
+  fix: 检查气举是否正在输送沙子（见 5.0.1）；工作不正常转 7.3 排查：先查供气是否到达气举、内部是否堵塞、砂床是否板结/异物堵塞底部。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.2-r5（7.2.5）
+    quote: 检查气举是否正在输送沙子。请参阅第 5.0.1 节。如果工作不正常，请参阅第 7.3 节。
+- id: c6
+  cause: 聚合电解质（混凝/絮凝剂）投加过量
+  prior: high
+  confirm: 确认聚合电解质浓度/投加量偏高，压头损失随加药量上升；按 7.2.6 降至最低剂量后压头损失下降。
+  fix: 按 7.2.6 确保聚合电解质配量尽可能低；检查化学预处理系统是否设计不当导致过量投加，用悬浮物分离/烧杯实验确定最低所需剂量，再把投加量调回该剂量。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.2-r6（7.2.6）
+    quote: 聚合电解质过量会导致压头损失增大，甚至可阻塞沙床。应确保其配量尽可能低。通常，设计不佳的化学预处理系统会导致使用超过实际所需的化学制剂。请使用悬浮物分离实验确定最低所需剂量。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 运行中若出现电机严重故障、突然异常声响/振动、轴承温升过高或大量漏水，立即停机并切断进料/气源；检查气举、洗沙机、空气面板、压头损失表前必须停机、停止进水、隔离并泄压/排空，电气作业由合格电工执行；进入混凝土滤池、中心废料室或砂床按有限空间与防坠落规程执行，接触污水/污泥做好防护。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查气举供气管/接头/密封、空气控制面板过滤器与调压阀、洗沙机冲洗环/星形环、废料堰板、压头损失表/水位开关和外围泵阀，保持设备良好状态；不把 Parkson 项目 150667 的 15410 gpm、6–36 英寸、70–150 SCFH、7–14 gpm、30 psi、10–15 psi 等数值套到其他项目、品牌或型号。

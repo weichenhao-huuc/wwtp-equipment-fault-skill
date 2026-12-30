@@ -1,0 +1,174 @@
+id: continuous-sand-filter-parkson-dsf50-airlift-abnormal
+equipment: 连续砂滤器 / 连续上向流移动床砂滤器（Parkson DynaSand DSF-50 DBTF 项目 150667，96 套）
+applies_to:
+  brand: Parkson Corporation（美国佛罗里达州 Fort Lauderdale；Parkson 产品代理 HASTIK-BAYMONT, INC.）
+  series: DynaSand® 顶部进料混凝土池连续上向流移动床砂滤器——CSPC 南海未净化水系统项目 150667（96 套 DSF-50 DBTF / DSF-50FT2 DBTF 模块；安装、操作和维护手册，中文译本，74 页）
+  models:
+  - DSF-50 DBTF（封面写法，项目 150667，96 套）
+  - DSF-50FT2 DBTF（操作说明扉页写法，与封面不一致照录；具体铭牌/合同为准）
+title: Parkson DynaSand DSF-50 连续砂滤器气举工作不正常
+phenomenon:
+- 连续砂滤器气举不工作
+- 连续砂滤池提砂不正常
+- 连续砂滤器提砂管堵塞
+- 连续砂滤器不泵砂
+- DynaSand 气举不提升砂
+- DynaSand airlift 故障
+- DSF-50 气提异常
+- 活性砂滤池提砂少
+triage:
+- id: q1
+  ask: 查看空气控制面板流量计/回压及供气管路：所需气流是否没有到达气举（流量为零/很低、供气压力不足、软管或接头漏气、气源未开）？
+  why: 先确认气举供气是否到达与是否从顶部卸管区分气举本体/供气元件，对应 7.3.2。
+  options:
+  - key: no_air
+    text: 是，气流未到气举、流量很低或发现供气管/接头/泵体密封漏气
+    conclude:
+    - c2
+  - key: air_ok
+    text: 否，气流已到达气举且流量正常
+    then: q2
+  - key: unknown
+    text: 不确定，未看流量计/未查供气管
+    then: q2
+- id: q2
+  ask: 近期是否严重超负荷或错误操作（长时间超设计流量/高 SS、无进水仍泵砂、低流量运行等），使砂床被固体阻塞？
+  why: 手册 7.3.1 明确过载或错误操作导致沙床被固体阻塞，停止进料可避免恶化。
+  options:
+  - key: 'yes'
+    text: 是，存在过载或错误操作且砂床疑似被固体阻塞
+    conclude:
+    - c1
+  - key: 'no'
+    text: 否，运行未过载且操作正常
+    then: q3
+  - key: unknown
+    text: 不确定，无运行记录
+    then: q3
+- id: q3
+  ask: 砂是否几乎完全无法到达气举底部，怀疑砂床本身被严重污染/板结（而非局部小块）？
+  why: 对应 7.3.6：砂床严重污染无法移动到气举底部时转 7.5.2 气冲松砂。
+  options:
+  - key: 'yes'
+    text: 是，砂床大面积板结/严重污染，砂不能到达气举底部
+    conclude:
+    - c4
+  - key: 'no'
+    text: 否，砂床整体未严重污染
+    then: q4
+  - key: unknown
+    text: 不确定，未检查砂床
+    then: q4
+- id: q4
+  ask: 近期是否有工具/异物掉入过滤器，或拆检发现气举底部被异物堵住？
+  why: 对应 7.3.7：异物掉入阻塞气举底部，需用另一气举泵出全部砂子取出。
+  options:
+  - key: 'yes'
+    text: 是，有异物掉入或气举底部发现异物
+    conclude:
+    - c5
+  - key: 'no'
+    text: 否，无掉入异物且未发现底部异物
+    then: q5
+  - key: unknown
+    text: 不确定，无掉入记录且未拆检
+    then: q5
+- id: q5
+  ask: 停机隔离后拆下气举检查：气举管/气室内部是否发现泥砂、垢物或其他阻塞？
+  why: 对应 7.3.5：拆卸检查气举，检查内部是否阻塞。
+  options:
+  - key: blocked
+    text: 是，气举内部发现阻塞
+    conclude:
+    - c3
+  - key: clean
+    text: 否，气举内部未见阻塞
+    other: 手册 7.3 五条原因均未确认。按 7.3.3 可先尝试关气再突然全开的“冲击”操作（多次尝试）；必要时按 7.3.4 自制 CPVC 喷管清通气举底部，仍无效联系厂家/授权服务；禁止在带压/运行中拆卸气举或带电处理空气面板。
+  - key: unknown
+    text: 不确定，未拆检气举
+    other: 尚未确认气举内部是否阻塞。先按 7.3.2 从气举顶部卸下空气软管确认气源/气举本体，再决定是否按 9.0 拆检气举；没有随机手册与备件前不要盲目拆卸或改动气室筛网。
+causes:
+- id: c1
+  cause: 过载或错误操作使沙床被固体阻塞
+  prior: medium
+  confirm: 运行记录显示超负荷/错误操作（如进水 SS/流量长期超设计、无进水仍泵砂等），气举泵砂量少且砂床被固体堵塞；停止进料/降低负荷并恢复气举后输砂恢复。
+  fix: 按 7.3.1 在气举恢复正常前停止向过滤器进料，避免情况恶化；检查并纠正超负荷/错误操作，若停止进料数小时仍无改善按 7.5.2 用气流松动砂床；不得把本项与供气不足/内部阻塞混为一谈。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.3-r1（7.3.1）
+    quote: 发生这种情况的原因通常是因过载或错误操作而导致沙床被固体阻塞。在气举未恢复正常工作前，请停止向过滤器进料，以避免情况恶化。
+- id: c2
+  cause: 所需气流未到达气举（供气不足或气举/供气元件故障）
+  prior: high
+  confirm: 空气控制面板流量计显示气流低/为零或供气压力不足，供气管/接头漏气，或从气举顶部卸下空气软管后确认气举本体/供气元件漏气；修复后气举恢复泵砂。跨品牌弱旁证：英国 Savalbeg WTW Dynasand 2 发现气举泵密封老化破损、气举泵连接裂开并更换；美国 Northport WWTP 连续上向流砂滤器发现气举供气管断裂，气源消失→砂床压实→高废料室液位，气冲松砂恢复。两案均未写 Parkson/DSF-50，仅 7.3-r2 低-中置信弱旁证。
+  fix: 按 7.3.2 检查所需气流是否流至气举；若不能，从气举顶部卸下空气软管，确定问题在气举本身还是供气元件（并查 7.6 回压）；修复/更换漏气软管、接头、密封或供气元件，恢复供气后观察输砂。Savalbeg 报告更换老化密封及开裂连接；Northport 报告气冲打散压实砂床并增设上游高液位浮球；以上仅作弱旁证，不套数值、型号或配件规格。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.3-r2（7.3.2）
+    quote: 检查所需气流是否流至气举。如果不能，请从气举顶部卸下空气软管，以确定问题是出现在气举本身还是供气元件。请参阅第 7.6 节。
+  - type: case
+    case_id: savalbeg-wtw-dynasand-airlift-pump-2018
+    section: 原文摘录
+    quote: Water quality and hydraulic performance issues with Dynasand 2 continued on Saturday 29 September, and it was decided to run the plant to waste until improvements could be made, with tankering arrangements in place to support this. The Process Scientist checked the process chemistry and found this to be satisfactory, but a cracked connection in the Dynasand 2 airlift pump was discovered and replaced.
+    title: 'Incident Summary: Savalbeg WTW — Aluminium failure — October 2018'
+    author: 'Drinking Water Quality Regulator for Scotland（DWQR；Inspector: Moira Malcolm）'
+    year: 2018
+    venue: DWQR 官网公开事件调查摘要（Event No. 9742，PDF 2 页）
+    note: 跨品牌/未具名系列低-中置信弱旁证：报告只写 Dynasand Filter 2，未写 Parkson 或 DSF-50，欧洲 DynaSand 可能为 Nordic Water/Sulzer；仅支持气举泵密封老化破损/接头裂开→供气不足或气举故障方向（7.3-r2），不挂铝沉积/滤料/高差压其他原因，不套数值、不计型号级。
+  - type: case
+    case_id: northport-wwtp-continuous-sand-filter-airline-2023
+    section: 原文摘录
+    quote: The root cause of the problem was a broken air lift air supply line that eliminated the air source needed to lift the sand to the sand washer unit.
+    title: NLTUA Operations Report – September 2023
+    author: Mark Huggard, Jacobs（for Northport Leelanau Township Utilities Authority）
+    year: 2023
+    venue: Village of Northport 官网公开月度运行报告（2023-10-18，PDF 5 页）
+    note: 无品牌/无型号跨品牌低-中置信弱旁证：月报只写 polishing sand filters，2026 工程报告核对为 continuous backwash upflow sand filters；仅支持气举供气管断裂→气源消失→砂床压实/高废料室液位方向（7.3-r2），不挂 7.3-r1/7.5-r1/7.6，不套数值、不计型号级。
+- id: c3
+  cause: 气举内部阻塞
+  prior: medium
+  confirm: 停机隔离并拆卸气举后发现管/气室内部阻塞，清理/更换后气举恢复泵砂。跨品牌弱旁证：江西乐平污水处理厂连续砂滤池提砂管易堵塞，用专用传感器监测提砂+智能控制后减少堵塞频率并改善砂洗效率；该厂未写品牌/型号，仅 7.3-r3 低置信弱旁证。
+  fix: 按 7.3.5 拆卸检查气举（9.0），检查内部是否阻塞并清理/更换损坏件；拆装前停止进料、泄压并执行锁定挂牌；乐平案例的传感器/智能控制只是弱旁证，不能当作 Parkson 原厂要求或套用其成本/电耗数值。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.3-r3（7.3.5）
+    quote: 拆卸与检查气举。请参阅第 9 节。检查内部是否阻塞。
+  - type: case
+    case_id: leping-wwtp-continuous-sand-filter-airlift-blockage-2024
+    section: 原文摘录
+    quote: 2024 年，洪城环保针对连续砂滤池提砂管易堵塞问题，基于前期研发成果，在乐平污水处理厂开展迭代研究。团队设计专用传感器监测提砂，开发智能控制系统，实时监测调整连续砂滤运行情况，减少连续砂滤池堵塞频率，异常情况下实时报警及高效率的疏通堵塞。
+    title: 江西洪城环境股份有限公司 2024 年度环境、社会和公司治理(ESG)报告
+    author: 江西洪城环境股份有限公司（600461）
+    year: 2025
+    venue: 上交所披露 ESG 报告（2025-04-15，新浪财经公开 PDF 镜像）
+    note: 无品牌/无型号低置信弱旁证：报告只写乐平污水处理厂连续砂滤池提砂管易堵塞，未写品牌/型号与堵塞物分析；仅支持提砂管（气举管）内部阻塞→监测/报警/疏通方向（7.3-r3），不挂 7.3-r2/r5、7.4-r1/r3、7.5-r1，不套 4.3 万元/20%-30% 等数值、不计型号级。
+- id: c4
+  cause: 沙床被严重污染，砂无法移动到气举底部
+  prior: medium
+  confirm: 怀疑/检查发现砂床大面积严重污染或板结，砂不能移动到气举底部；按 7.5.2 气冲松动砂床后砂循环恢复。
+  fix: 按 7.3.6 转 7.5.2：若因未开气举运行或严重过载使砂床/过滤器完全堵塞且气举无法清除，用自制喷管从砂床顶部气冲松动 15–30 分钟（上下移动、覆盖上下部），处理后滤液会很脏，需按运行规程排放/观察；不得在运行中插管或高压气体伤人。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.3-r4（7.3.6）
+    quote: 如果怀疑沙床本身可能被严重污染而无法移动到气举底部，请按第 7.5.2 节中的步骤操作。
+- id: c5
+  cause: 异物落入过滤器并阻塞气举底部
+  prior: high
+  confirm: 有工具/滤料等异物掉入过滤器记录，或排查发现气举底部被异物堵住；用另一气举泵出全部砂子取出异物后恢复。
+  fix: 按 7.3.7 评估必要性后，用另一个气举从设备泵出全部砂子（9.4）取出异物；这是较大的操作，作业前停止进料/停气举、隔离、按有限空间/吊装/电气安全规程执行；不要用高压强行捅击损坏气举。
+  sources:
+  - type: manual
+    doc: continuous-sand-filter-parkson-dsf50
+    section: 7.3-r5（7.3.7）
+    quote: 如果反复使用上述方法后仍然无效，则有可能是物体落入过滤器并阻塞了气举底部。取出该物体的唯一方法就是使用另一个气举从该设备单元中泵出所有沙子（请参阅第 9.4 节）。这是一个较大的操作，因此，在进行前应确认是否有必要。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 运行中若出现电机严重故障、突然异常声响/振动、轴承温升过高或大量漏水，立即停机并切断进料/气源；检查气举、洗沙机、空气面板、压头损失表前必须停机、停止进水、隔离并泄压/排空，电气作业由合格电工执行；进入混凝土滤池、中心废料室或砂床按有限空间与防坠落规程执行，接触污水/污泥做好防护。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 定期检查气举供气管/接头/密封、空气控制面板过滤器与调压阀、洗沙机冲洗环/星形环、废料堰板、压头损失表/水位开关和外围泵阀，保持设备良好状态；不把 Parkson 项目 150667 的 15410 gpm、6–36 英寸、70–150 SCFH、7–14 gpm、30 psi、10–15 psi 等数值套到其他项目、品牌或型号。

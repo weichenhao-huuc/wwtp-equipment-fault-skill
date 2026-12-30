@@ -83,6 +83,7 @@ CARD_TO_TYPE = {
     "mbr_membrane": "mbr-membrane",
     "self_cleaning_filter": "self-cleaning-filter",
     "microfilter": "microfilter",
+    "continuous_sand_filter": "continuous-sand-filter",
     "bio_odor_control": "bio-odor-control",
     "sludge_scraper": "scraper",
     "sludge_suction": "suction-dredger",

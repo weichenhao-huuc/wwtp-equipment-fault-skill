@@ -1286,9 +1286,9 @@ categories:
 
   - id: filtration-membrane
     name: 过滤膜与深度处理设备
-    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器, 微滤机, 转鼓微滤机, 鼓式微滤机, 转鼓微滤, MBR膜组件, MBR膜架, MBR膜箱, 浸没式平板膜组件, 中空纤维膜组件]
-    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 进水前处理区, 循环冷却水/给水管道, 膜生物反应器(MBR)膜池]
-    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污，微滤机/转鼓微滤机为常压重力式转鼓+滤板/滤布+液位传感器触发旋转与外侧喷淋反洗，MBR膜组件/膜架为浸没在活性污泥液中的膜组件（平板膜或中空纤维膜）+产水集管/曝气擦洗，配抽吸泵/鼓风机/PLC等外围设备；不得把四类结构或故障混用]
+    aka: [纤维转盘滤池, 纤维转盘过滤器, 纤维滤池, 转盘滤池, 纤维转盘过滤装置, 深度处理过滤设备, 自清洗过滤器, 自动反冲洗过滤器, 自清洗滤水器, 微滤机, 转鼓微滤机, 鼓式微滤机, 转鼓微滤, MBR膜组件, MBR膜架, MBR膜箱, 浸没式平板膜组件, 中空纤维膜组件, 连续砂滤器, 连续砂滤池, 连续流砂过滤器, 活性砂滤池, 连续上向流砂滤器, DynaSand, DSF-50]
+    typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 进水前处理区, 循环冷却水/给水管道, 膜生物反应器(MBR)膜池, 连续砂滤池区]
+    traits: [过滤与深度处理设备，按子类区分：纤维转盘滤池为滤布转盘+反抽吸泵，自清洗过滤器为压力式筒体+粗/细滤网+压差触发自动清洗与排污，微滤机/转鼓微滤机为常压重力式转鼓+滤板/滤布+液位传感器触发旋转与外侧喷淋反洗，MBR膜组件/膜架为浸没在活性污泥液中的膜组件（平板膜或中空纤维膜）+产水集管/曝气擦洗，配抽吸泵/鼓风机/PLC等外围设备，连续砂滤器为常压混凝土池/钢制池体+上向流移动床砂滤+气提泵+洗沙机+废料堰（连续过滤同时洗砂，无固定滤床反冲洗周期），配进料/废料/滤液泵阀、空气控制面板及可选化学预处理；不得把五类结构或故障混用]
     types:
       - id: fiber-disc-filter
         name: 纤维转盘滤池（纤维转盘过滤装置/微滤布过滤机）
@@ -1444,6 +1444,45 @@ categories:
     typical_locations: [加药间, 调节池, 厌氧池, 缺氧池, 反应池]
     traits: [搅拌/混合作用, 有电机带动的叶轮或桨叶]
     types:
+      - id: continuous-sand-filter
+        name: 连续砂滤器（连续上向流移动床砂滤器/连续反冲洗砂滤池）
+        status: active
+        aka: [连续砂滤器, 连续砂滤池, 连续流砂过滤器, 连续上向流砂滤器, 连续反冲洗砂滤器, 活性砂滤器, 活性砂滤池, 移动床砂滤器, 连续砂滤, DynaSand, DYNASAND, DSF-50, DSF-50 DBTF, DSF-50FT2 DBTF, continuous sand filter, continuous backwash sand filter]
+        typical_locations: [二沉池后, 深度处理区, 滤池区, 中水/提标改造段, 给水/工业水预处理段, 连续砂滤池区]
+        traits:
+          - 常压混凝土池或钢制罐/池体，顶部进料→分配板→上向流砂床→顶部滤液堰；过滤与洗砂连续进行，不设常规固定滤床反洗周期
+          - 底部气举泵（压缩空气在底部喷射）把脏砂提升到顶部中心废料室，经洗沙机逆流清洗后回落砂床顶部；部分滤液向上穿过洗沙机，带泥经废料堰排出为废水
+          - 配空气控制面板（空气过滤器/水分离器、调压器、水位开关联锁电磁阀、旋转流量计、回压表、定时“气爆”电磁阀）、压头损失表、水位开关、废料堰板；可选项目配套进料/废料/滤液泵阀与化学预处理加药
+        excludes:
+          - 常规砂滤池/多介质过滤器/滤头滤板（固定滤床、周期反冲洗，不属本类型）
+          - BAF 曝气生物滤池（曝气生物反应/生物滤料，不属本类型）
+          - 纤维转盘滤池/纤维滤布滤盘（属 fiber-disc-filter）
+          - 微滤机/转鼓微滤机（属 microfilter）
+          - 自清洗过滤器（属 self-cleaning-filter，压力式筒体粗/细滤网+压差/水力扫描）
+          - MBR 膜组件/膜架、超滤/反渗透/NF 膜系统
+          - 气浮设备（DAF/隔油/涡凹/电絮凝等，属 flotation 大类）
+          - Parkson 其他 DynaSand 型号/项目、Nordic Water/Sulzer DynaSand、Paques Astrasand、USFilter Davco 或其他国产连续砂滤器
+          - 独立空压机/鼓风机、进料/废料/滤液泵、PLC 控制柜、独立加药装置（属各自类型，不并入本线）
+        note: 当前仅收录 Parkson Corporation DynaSand® DSF-50 DBTF / DSF-50FT2 DBTF（项目 150667，CSPC 南海未净化水系统，96 套）一条 active 系列（continuous-sand-filter-parkson-dsf50）；主源为项目 150667 安装、操作和维护手册中文译本（74 页，封面 (96) DSF-50 DBTF，操作说明扉页 (96) DSF-50FT2 DBTF，两写法不一致照录；人人文库第三方全文副本，third_party_copy）。只收该 96 套 DSF-50 DBTF/DSF-50FT2 DBTF 项目配置及手册列出的气举泵/洗沙机/废料堰/空气控制面板/压头损失表/水位开关等本机组成；不含 Parkson 其他 DynaSand 型号/项目、Nordic Water/Sulzer DynaSand、Paques Astrasand、USFilter Davco、常规砂滤池/多介质过滤器、BAF、纤维转盘滤池、微滤机、自清洗过滤器、MBR、超滤/RO、气浮、独立泵/空压机/PLC/加药装置。第 7.0 节故障排除 7.1–7.6 六类现象按编号抽取 20 条原因（7.1-r1–r4、7.2-r1–r6、7.3-r1–r5、7.4-r1–r3、7.5-r1、7.6-r1），建 6 条条目；7.1.5、7.2.7、7.3.3、7.3.4、7.5.1 为恢复等待/临时减流量/操作步骤/交叉引用，不建 cause_key。手册为项目专用：设计流量 15410 gpm 为 96 套系统总流量（对应入流 SS 26 ppm、压头损失 6–36 英寸），单台空气流率下限 70 SCFH、上限 150 SCFH、启动 90 SCFH、废料流率下限 7 gpm、启动 7–14 gpm、调压阀 30 psi、回压 10–15 psi 或更低、砂面堰顶边下方 1.85 m、新砂洗砂 6–12 h、气冲 15–30 min 均仅项目/手册条件，不套其他品牌/项目；无 PLC 故障码/传感器故障码/轴承温度振动阈值。C 区同品牌同系列公开四要素案例 0 条；3 篇跨品牌/无品牌弱旁证均只挂 7.3 气举相关：Savalbeg WTW（DWQR official_public，Dynasand 未写厂家/型号→7.3-r2，同时有铝沉积不挂其他）、Northport WWTP（Jacobs 月报 official_public，连续上向流砂滤无牌号→7.3-r2）、乐平污水处理厂（洪城环境 ESG official_public，连续砂滤池提砂管易堵、无牌号→7.3-r3）；其余 18 条原因零案例、5/6 条目整条零案例；不计型号级覆盖、不套数值。
+        lines:
+          - id: continuous-sand-filter-parkson-dsf50
+            brand: Parkson Corporation（美国佛罗里达州 Fort Lauderdale；Parkson 产品代理 HASTIK-BAYMONT, INC.）
+            series: DynaSand® 顶部进料混凝土池连续上向流移动床砂滤器——CSPC 南海未净化水系统项目 150667（96 套 DSF-50 DBTF / DSF-50FT2 DBTF 模块；安装、操作和维护手册，中文译本，74 页）
+            models:
+              - DSF-50 DBTF（封面写法，项目 150667，96 套）
+              - DSF-50FT2 DBTF（操作说明扉页写法，与封面不一致照录；具体铭牌/合同为准）
+            status: active
+            manual: continuous-sand-filter-parkson-dsf50
+            aliases: [Parkson, PARKSON, Parkson Corporation, DynaSand, DYNASAND, DynaSand 过滤器, DynaSand Filter, DynaSand DSF-50, DSF-50, DSF-50 DBTF, DSF-50FT2 DBTF, DSF50, 帕克森, 帕克森 DynaSand, 连续砂滤器, 连续砂滤池, 连续流砂过滤器, 活性砂滤池, 连续上向流砂滤器, continuous-sand-filter-parkson-dsf50]
+            note: >-
+              主源为 Parkson Corporation《安装、操作和维护手册——用于 MWH CHINA CONSTRUCTORS LTD 的 CSPC - 南海未净化水系统（中国上海）——(96) DSF-50 DBTF 模块 DYNASAND® 过滤器》，Parkson 项目号 150667，保修页落款 4/06/02，PDF 74 页（安装说明 + 操作说明 + 维护 + 图纸），中文译本；来源为人人文库公开全文 PDF 副本（third_party_copy，未找到 Parkson 原厂可下载 PDF/英文原本，不标 official_pdf）。主审按 third_party_copy 先例有条件接受为 active 主源，只收项目 150667 的 96 套 DSF-50 DBTF/DSF-50FT2 DBTF 模块（型号写法封面/扉页不一致照录，备件表 Pump, Airlift, 38 & 50, DBTF, CPVC），不并入其他 Parkson DynaSand 型号/项目、Nordic Water/Sulzer DynaSand、Paques Astrasand、USFilter Davco 或国产连续砂滤器；不并入常规砂滤池/多介质过滤器、BAF、纤维转盘滤池、微滤机、自清洗过滤器、MBR、超滤/RO、气浮；外围进料/废料/滤液泵、独立空压机/鼓风机、PLC、独立加药装置不立本线条目。7.0 故障排除 7.1–7.6 六类现象逐编号抽取 20 条可核对原因/检查项（7.1-r1–r4 滤液质量低、7.2-r1–r6 压头损失高/增大、7.3-r1–r5 气举工作不正常、7.4-r1–r3 洗沙机堵塞、7.5-r1 流量极大降低、7.6-r1 空气回压高/增大），7.1.5/7.2.7/7.3.3/7.3.4/7.5.1 非独立原因不建 key；6 条条目为 low-filtrate-quality / high-headloss / airlift-abnormal / sand-washer-clogged / flow-severely-reduced / high-air-backpressure。项目专用数值（15410 gpm 为 96 套系统总设计流量且对应 26 ppm、压头损失 6–36 英寸；单台空气流率 70–150 SCFH、启动 90、废料 7–14 gpm、调压 30 psi、回压 10–15 psi 或更低、砂面堰顶下 1.85 m、洗砂 6–12 h、气冲 15–30 min）均照录不通用化；无 PLC/传感器故障码、无轴承温度/振动阈值。C 区同品牌同型号 Parkson DSF-50 四要素案例 0 篇；采纳 3 篇跨品牌/无品牌低-中置信弱旁证、共 3 次引用：savalbeg-wtw-dynasand-airlift-pump-2018（DWQR official_public，Dynasand 2 气举泵密封老化破损/接头裂开换修→7.3-r2 低-中置信，未写厂家/型号，欧洲可能 Nordic Water，铝沉积不进手册原因）、northport-wwtp-continuous-sand-filter-airline-2023（Jacobs/NLTUA official_public 月报，连续上向流砂滤气举供气管断裂→砂床压实→高废料室液位、气冲恢复→7.3-r2 低-中置信，无品牌/型号）、leping-wwtp-continuous-sand-filter-airlift-blockage-2024（洪城环境 2024 ESG official_public，乐平厂连续砂滤池提砂管易堵、传感器+智能控制整改→7.3-r3 低置信，无品牌/型号、无堵塞物分析）；其余 18 条原因零案例、5/6 条目整条零案例，不硬挂，不计型号级覆盖、不套数值。厂商技术 FAQ（河南蔚蓝/绿丰/利菲尔特、docin 设计案例）、CUWA 江西水协 2023 通讯（无具体厂名/型号）、中节能国祯采购公告、book118 匿名某厂、维普西北匿名厂、江西日报弋阳厂海砂流失、Coeur d'Alene DSD2 中试（仅称机械故障无具体原因）、Northport 2020/2022 换砂（无对应手册原因）均仅 C3 边界/近失。
+            entries:
+              - continuous-sand-filter-parkson-dsf50-low-filtrate-quality
+              - continuous-sand-filter-parkson-dsf50-high-headloss
+              - continuous-sand-filter-parkson-dsf50-airlift-abnormal
+              - continuous-sand-filter-parkson-dsf50-sand-washer-clogged
+              - continuous-sand-filter-parkson-dsf50-flow-severely-reduced
+              - continuous-sand-filter-parkson-dsf50-high-air-backpressure
       - id: submersible-mixer
         name: 潜水搅拌器/推流器
         status: active

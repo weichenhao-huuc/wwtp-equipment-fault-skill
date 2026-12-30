@@ -472,3 +472,7 @@
 {"id": "i478", "text": "Hydrotech HDF12 转鼓微滤机水位到了不启动", "expect": "line:microfilter-hydrotech-hdf12"}
 {"id": "i479", "text": "微滤机液位传感器碰到水但滤机不转，液位继电器红灯不亮", "expect": "line:microfilter-hydrotech-hdf12"}
 {"id": "i480", "text": "HDF 16 鼓式微滤机时间继电器到点后反洗一直不停", "expect": "line:microfilter-hydrotech-hdf12"}
+{"text": "连续砂滤器出水浑浊，滤液质量低，废料流率不足", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i481"}
+{"text": "DynaSand 气举不泵砂，空气控制面板流量为零", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i482"}
+{"text": "Parkson DSF-50 压头损失读数高，气举输砂少", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i483"}
+{"text": "Parkson DynaSand 洗沙机堵塞，气举顶部堆砂不下砂", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i484"}

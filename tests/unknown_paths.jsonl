@@ -319,3 +319,30 @@
 {"id": "up319", "type": "microfilter", "answers": ["other"], "expect_outcome": "o_other_symptom", "expect_level": "teardown"}
 {"id": "up320", "type": "microfilter", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
 {"id": "up321", "type": "microfilter", "answers": ["not_start", "empty", "normal", "normal", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up322", "type": "continuous-sand-filter", "answers": ["low_quality", "low"], "expect_outcome": "o_reject_low", "expect_level": "confirmed"}
+{"id": "up323", "type": "continuous-sand-filter", "answers": ["low_quality", "ok", "high"], "expect_outcome": "o_headloss_high", "expect_level": "confirmed"}
+{"id": "up324", "type": "continuous-sand-filter", "answers": ["low_quality", "ok", "normal", "high"], "expect_outcome": "o_feed_out_of_range", "expect_level": "confirmed"}
+{"id": "up325", "type": "continuous-sand-filter", "answers": ["low_quality", "ok", "normal", "normal", "bad"], "expect_outcome": "o_chem_floc", "expect_level": "confirmed"}
+{"id": "up326", "type": "continuous-sand-filter", "answers": ["low_quality", "ok", "normal", "normal", "ok"], "expect_outcome": "o_quality_other", "expect_level": "teardown"}
+{"id": "up327", "type": "continuous-sand-filter", "answers": ["low_quality", "ok", "normal", "normal", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up328", "type": "continuous-sand-filter", "answers": ["high_headloss", "false"], "expect_outcome": "o_gauge_false", "expect_level": "confirmed"}
+{"id": "up329", "type": "continuous-sand-filter", "answers": ["high_headloss", "ok", "abnormal"], "expect_outcome": "o_airlift_malfunction_hl", "expect_level": "suspected"}
+{"id": "up330", "type": "continuous-sand-filter", "answers": ["high_headloss", "ok", "normal", "low"], "expect_outcome": "o_low_air_rate", "expect_level": "confirmed"}
+{"id": "up331", "type": "continuous-sand-filter", "answers": ["high_headloss", "ok", "normal", "ok", "clogged"], "expect_outcome": "o_inlet_screen", "expect_level": "confirmed"}
+{"id": "up332", "type": "continuous-sand-filter", "answers": ["high_headloss", "ok", "normal", "ok", "clean", "over"], "expect_outcome": "o_polymer_overdose", "expect_level": "confirmed"}
+{"id": "up333", "type": "continuous-sand-filter", "answers": ["high_headloss", "ok", "normal", "ok", "clean", "ok"], "expect_outcome": "o_headloss_other", "expect_level": "teardown"}
+{"id": "up334", "type": "continuous-sand-filter", "answers": ["airlift", "no_air"], "expect_outcome": "o_air_supply", "expect_level": "confirmed"}
+{"id": "up335", "type": "continuous-sand-filter", "answers": ["airlift", "air_ok", "yes"], "expect_outcome": "o_bed_blocked_by_solids", "expect_level": "confirmed"}
+{"id": "up336", "type": "continuous-sand-filter", "answers": ["airlift", "air_ok", "no", "yes"], "expect_outcome": "o_bed_fouled", "expect_level": "suspected"}
+{"id": "up337", "type": "continuous-sand-filter", "answers": ["airlift", "air_ok", "no", "no", "yes"], "expect_outcome": "o_foreign_object", "expect_level": "confirmed"}
+{"id": "up338", "type": "continuous-sand-filter", "answers": ["airlift", "air_ok", "no", "no", "no", "blocked"], "expect_outcome": "o_airlift_blocked_internal", "expect_level": "confirmed"}
+{"id": "up339", "type": "continuous-sand-filter", "answers": ["airlift", "air_ok", "no", "no", "no", "clean"], "expect_outcome": "o_airlift_other", "expect_level": "teardown"}
+{"id": "up340", "type": "continuous-sand-filter", "answers": ["washer", "yes", "yes"], "expect_outcome": "o_waste_block", "expect_level": "confirmed"}
+{"id": "up341", "type": "continuous-sand-filter", "answers": ["washer", "yes", "no", "yes"], "expect_outcome": "o_parts_displaced", "expect_level": "confirmed"}
+{"id": "up342", "type": "continuous-sand-filter", "answers": ["washer", "yes", "no", "no", "yes"], "expect_outcome": "o_bed_high_calcium", "expect_level": "suspected"}
+{"id": "up343", "type": "continuous-sand-filter", "answers": ["washer", "yes", "no", "no", "no"], "expect_outcome": "o_washer_other", "expect_level": "teardown"}
+{"id": "up344", "type": "continuous-sand-filter", "answers": ["flow_low", "yes"], "expect_outcome": "o_total_blockage", "expect_level": "confirmed"}
+{"id": "up345", "type": "continuous-sand-filter", "answers": ["flow_low", "no", "not_blocked"], "expect_outcome": "o_flow_other", "expect_level": "teardown"}
+{"id": "up346", "type": "continuous-sand-filter", "answers": ["backpressure", "high", "clogged"], "expect_outcome": "o_air_screen_clog", "expect_level": "confirmed"}
+{"id": "up347", "type": "continuous-sand-filter", "answers": ["backpressure", "high", "clean"], "expect_outcome": "o_bp_other", "expect_level": "teardown"}
+{"id": "up348", "type": "continuous-sand-filter", "answers": ["other"], "expect_outcome": "o_other_symptom", "expect_level": "teardown"}

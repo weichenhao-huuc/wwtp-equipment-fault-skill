@@ -975,3 +975,9 @@
 {"id": "c975", "kind": "diagnose", "text": "Toray TMR140 产水浊度升高，集水管泄漏", "expect": "mbr-membrane-toray-tmr140-high-permeate-solids"}
 {"id": "c976", "kind": "diagnose", "text": "Hydrotech HDF12 转鼓微滤机水位到液位传感器仍不启动，FILL/EMPTY 在 FILL 位，转 EMPTY 后启动", "expect": "microfilter-hydrotech-hdf12-not-start"}
 {"id": "c977", "kind": "diagnose", "text": "Hydrotech HDF12 时间继电器到点后滤机不停，传感器与槽体之间有生物附着，清除后正常停机", "expect": "microfilter-hydrotech-hdf12-not-stop"}
+{"kind": "diagnose", "text": "Parkson DSF-50 连续砂滤器滤液质量低，废料流率偏低，砂床压头损失高", "expect": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "id": "c978"}
+{"kind": "diagnose", "text": "Parkson DSF-50 连续砂滤器压头损失高", "expect": "continuous-sand-filter-parkson-dsf50-high-headloss", "id": "c979"}
+{"kind": "diagnose", "text": "DSF-50 气提异常", "expect": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "id": "c980"}
+{"kind": "diagnose", "text": "Parkson DynaSand 连续砂滤器洗沙机堵塞不下砂，顶部被塑料袋堵住", "expect": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "id": "c981"}
+{"kind": "diagnose", "text": "Parkson DSF-50 连续砂滤器流量极大降低，未运行气举时进料导致完全阻塞，气举无法清除", "expect": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "id": "c982"}
+{"kind": "diagnose", "text": "Parkson DSF-50 连续砂滤器空气回压高", "expect": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "id": "c983"}

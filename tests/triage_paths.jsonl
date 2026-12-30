@@ -3474,3 +3474,269 @@
 {"id": "t3474", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "turns_off", "q3": "normal", "q4": "normal"}, "expect": "other"}
 {"id": "t3475", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
 {"id": "t3476", "fault": "microfilter-hydrotech-hdf12-not-stop", "answers": {"q1": "clean", "q2": "turns_off", "q3": "green_off"}, "expect": "other"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "no_air"}, "expect": "conclude:c2", "id": "t3477"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "yes"}, "expect": "conclude:c1", "id": "t3478"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "yes"}, "expect": "conclude:c4", "id": "t3479"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c5", "id": "t3480"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3481"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3482"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3483"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3484"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3485"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "no", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3486"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c5", "id": "t3487"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3488"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3489"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3490"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3491"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3492"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3493"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "yes"}, "expect": "conclude:c4", "id": "t3494"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "yes"}, "expect": "conclude:c5", "id": "t3495"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3496"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3497"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3498"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3499"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3500"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "no", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3501"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c5", "id": "t3502"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3503"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3504"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3505"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3506"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3507"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "air_ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3508"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "yes"}, "expect": "conclude:c1", "id": "t3509"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "yes"}, "expect": "conclude:c4", "id": "t3510"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c5", "id": "t3511"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3512"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3513"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3514"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3515"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3516"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3517"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c5", "id": "t3518"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3519"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3520"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3521"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3522"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3523"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3524"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "yes"}, "expect": "conclude:c4", "id": "t3525"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "yes"}, "expect": "conclude:c5", "id": "t3526"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3527"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3528"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3529"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3530"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3531"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3532"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c5", "id": "t3533"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "no", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3534"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "no", "q5": "clean"}, "expect": "other", "id": "t3535"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "no", "q5": "unknown"}, "expect": "other", "id": "t3536"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "blocked"}, "expect": "conclude:c3", "id": "t3537"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean"}, "expect": "other", "id": "t3538"}
+{"fault": "continuous-sand-filter-parkson-dsf50-airlift-abnormal", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown"}, "expect": "other", "id": "t3539"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "yes"}, "expect": "conclude:c1", "id": "t3540"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "no", "q2": "blocked"}, "expect": "conclude:c1", "id": "t3541"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "no", "q2": "not_blocked"}, "expect": "other", "id": "t3542"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "no", "q2": "unknown"}, "expect": "other", "id": "t3543"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "unknown", "q2": "blocked"}, "expect": "conclude:c1", "id": "t3544"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "unknown", "q2": "not_blocked"}, "expect": "other", "id": "t3545"}
+{"fault": "continuous-sand-filter-parkson-dsf50-flow-severely-reduced", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other", "id": "t3546"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "high", "q2": "clogged"}, "expect": "conclude:c1", "id": "t3547"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "high", "q2": "clean"}, "expect": "other", "id": "t3548"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "high", "q2": "unknown"}, "expect": "other", "id": "t3549"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "normal"}, "expect": "other", "id": "t3550"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "unknown", "q2": "clogged"}, "expect": "conclude:c1", "id": "t3551"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "unknown", "q2": "clean"}, "expect": "other", "id": "t3552"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-air-backpressure", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other", "id": "t3553"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "false"}, "expect": "conclude:c4", "id": "t3554"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "yes"}, "expect": "conclude:c2", "id": "t3555"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "abnormal"}, "expect": "conclude:c5", "id": "t3556"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "low"}, "expect": "conclude:c1", "id": "t3557"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3558"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3559"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3560"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3561"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3562"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3563"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3564"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3565"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3566"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3567"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3568"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3569"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3570"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3571"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "low"}, "expect": "conclude:c1", "id": "t3572"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3573"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3574"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3575"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3576"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3577"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3578"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3579"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3580"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3581"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3582"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3583"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3584"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3585"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3586"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "abnormal"}, "expect": "conclude:c5", "id": "t3587"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "low"}, "expect": "conclude:c1", "id": "t3588"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3589"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3590"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3591"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3592"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3593"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3594"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3595"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3596"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3597"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3598"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3599"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3600"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3601"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3602"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "low"}, "expect": "conclude:c1", "id": "t3603"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3604"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3605"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3606"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3607"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3608"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3609"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3610"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3611"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3612"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3613"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3614"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3615"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3616"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "ok", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3617"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "yes"}, "expect": "conclude:c2", "id": "t3618"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "abnormal"}, "expect": "conclude:c5", "id": "t3619"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "low"}, "expect": "conclude:c1", "id": "t3620"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3621"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3622"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3623"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3624"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3625"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3626"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3627"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3628"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3629"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3630"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3631"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3632"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3633"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3634"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "low"}, "expect": "conclude:c1", "id": "t3635"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3636"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3637"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3638"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3639"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3640"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3641"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3642"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3643"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3644"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3645"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3646"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3647"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3648"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3649"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "abnormal"}, "expect": "conclude:c5", "id": "t3650"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "low"}, "expect": "conclude:c1", "id": "t3651"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3652"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3653"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3654"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3655"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3656"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3657"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3658"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3659"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3660"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3661"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3662"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3663"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3664"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3665"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "low"}, "expect": "conclude:c1", "id": "t3666"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3667"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3668"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3669"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3670"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3671"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3672"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3673"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clogged"}, "expect": "conclude:c3", "id": "t3674"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "over"}, "expect": "conclude:c6", "id": "t3675"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "ok"}, "expect": "other", "id": "t3676"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "clean", "q6": "unknown"}, "expect": "other", "id": "t3677"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "over"}, "expect": "conclude:c6", "id": "t3678"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "ok"}, "expect": "other", "id": "t3679"}
+{"fault": "continuous-sand-filter-parkson-dsf50-high-headloss", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown", "q5": "unknown", "q6": "unknown"}, "expect": "other", "id": "t3680"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "yes"}, "expect": "conclude:c3", "id": "t3681"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "low"}, "expect": "conclude:c1", "id": "t3682"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "high"}, "expect": "conclude:c2", "id": "t3683"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "normal", "q4": "bad"}, "expect": "conclude:c4", "id": "t3684"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "normal", "q4": "ok"}, "expect": "other", "id": "t3685"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "normal", "q4": "unknown"}, "expect": "other", "id": "t3686"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "unknown", "q4": "bad"}, "expect": "conclude:c4", "id": "t3687"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "unknown", "q4": "ok"}, "expect": "other", "id": "t3688"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "ok", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3689"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "high"}, "expect": "conclude:c2", "id": "t3690"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "normal", "q4": "bad"}, "expect": "conclude:c4", "id": "t3691"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "normal", "q4": "ok"}, "expect": "other", "id": "t3692"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "normal", "q4": "unknown"}, "expect": "other", "id": "t3693"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "unknown", "q4": "bad"}, "expect": "conclude:c4", "id": "t3694"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "unknown", "q4": "ok"}, "expect": "other", "id": "t3695"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "no", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3696"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "low"}, "expect": "conclude:c1", "id": "t3697"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "high"}, "expect": "conclude:c2", "id": "t3698"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "normal", "q4": "bad"}, "expect": "conclude:c4", "id": "t3699"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "normal", "q4": "ok"}, "expect": "other", "id": "t3700"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "normal", "q4": "unknown"}, "expect": "other", "id": "t3701"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "unknown", "q4": "bad"}, "expect": "conclude:c4", "id": "t3702"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "unknown", "q4": "ok"}, "expect": "other", "id": "t3703"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "ok", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3704"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "high"}, "expect": "conclude:c2", "id": "t3705"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "bad"}, "expect": "conclude:c4", "id": "t3706"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "ok"}, "expect": "other", "id": "t3707"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "normal", "q4": "unknown"}, "expect": "other", "id": "t3708"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "bad"}, "expect": "conclude:c4", "id": "t3709"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "ok"}, "expect": "other", "id": "t3710"}
+{"fault": "continuous-sand-filter-parkson-dsf50-low-filtrate-quality", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3711"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "yes"}, "expect": "conclude:c1", "id": "t3712"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "yes"}, "expect": "conclude:c2", "id": "t3713"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c3", "id": "t3714"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other", "id": "t3715"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "no", "q4": "unknown"}, "expect": "other", "id": "t3716"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c3", "id": "t3717"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "unknown", "q4": "no"}, "expect": "other", "id": "t3718"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "no", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3719"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "yes"}, "expect": "conclude:c2", "id": "t3720"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "no", "q4": "yes"}, "expect": "conclude:c3", "id": "t3721"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "no", "q4": "no"}, "expect": "other", "id": "t3722"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "no", "q4": "unknown"}, "expect": "other", "id": "t3723"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c3", "id": "t3724"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "unknown", "q4": "no"}, "expect": "other", "id": "t3725"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "yes", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3726"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "no"}, "expect": "other", "id": "t3727"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "yes"}, "expect": "conclude:c1", "id": "t3728"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "yes"}, "expect": "conclude:c2", "id": "t3729"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c3", "id": "t3730"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other", "id": "t3731"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "no", "q4": "unknown"}, "expect": "other", "id": "t3732"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c3", "id": "t3733"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "no"}, "expect": "other", "id": "t3734"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "no", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3735"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "yes"}, "expect": "conclude:c2", "id": "t3736"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "yes"}, "expect": "conclude:c3", "id": "t3737"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "no"}, "expect": "other", "id": "t3738"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "no", "q4": "unknown"}, "expect": "other", "id": "t3739"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "yes"}, "expect": "conclude:c3", "id": "t3740"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "no"}, "expect": "other", "id": "t3741"}
+{"fault": "continuous-sand-filter-parkson-dsf50-sand-washer-clogged", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other", "id": "t3742"}
