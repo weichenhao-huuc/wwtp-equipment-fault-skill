@@ -1,0 +1,241 @@
+schema_version: 1
+id: knife-gate-valve
+name: 刀闸阀（未确认系列/型号）
+category: valve-gate
+catalog_status: active
+safety:
+  - 刀闸阀可能装在带压管道上；检查或拆阀前必须隔离、泄压、排空，切断气/液/电源并防误动作（挂牌上锁），严禁带压拆阀体、法兰、密封或执行器。
+  - 介质可能是有毒有害、高温、腐蚀性或含固污水/污泥；作业按现场化学品/有限空间/防喷溅/临水防坠要求执行，残余沉积物可能有害。
+  - 电气检查、接线、限位/扭矩开关调整由合格电工按执行器供应商说明书进行；气动/液动执行器检修前必须泄压并断开气/液供应并确认储能已释放；自动阀运动部位必须有护罩/围栏，未加护罩不得投运。
+  - 未知型号只做通用初筛，不输出 DN/PN、材质、螺栓力矩、密封材质/规格、执行器压力/限位/扭矩整定值、泄漏率或动作次数阈值；确认品牌、系列、型号及铭牌参数后再按对应手册核查。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      leak:
+        text: 外漏或通孔内漏（阀体 chest/横向密封、两片阀体接合面、关闭后通孔漏）
+        next: q_leak_site
+      not_movable:
+        text: 阀门完全不动作/闸板无法移动（打不开也关不上、卡死）
+        next: q_move
+      stroke_stop:
+        text: 开关行程中止或停滞（动作中途停住、走走停停）
+        next: q_stroke
+      supply_loss:
+        text: 气动/液动供压管网失压或压力保持不住
+        next: q_supply
+      unclear:
+        text: 说不清具体现象
+        result: o_observe
+  q_leak_site:
+    ask: 主要泄漏部位在哪里？
+    options:
+      chest:
+        text: 阀体上部 chest/横向密封处
+        next: q_chest
+      halves:
+        text: 两片阀体接合面/阀体 halves 之间
+        next: q_halves
+      bore:
+        text: 关闭后通孔流道内漏（bore passage）
+        next: q_bore
+      unknown:
+        text: 不确定泄漏部位
+        result: o_observe
+  q_chest:
+    ask: 隔离泄压后检查阀体侧面横向密封填料及填料螺栓：是否仅填料未压紧/收缩，还是横向密封已损坏（需要清洁闸板、更换横向密封或闸板）？
+    options:
+      untight:
+        text: 填料未压紧/收缩，按说明补填料即可
+        result: o_chest_tight
+      damaged:
+        text: 横向密封已损坏，或补填料仍漏需更换
+        result: o_chest_damaged
+      unknown:
+        text: 不确定
+        result: o_field_check
+  q_halves:
+    ask: 隔离泄压后检查法兰螺栓安装状态及两片阀体接合面：是安装时螺栓/管线应力使阀体变形，还是两片阀体之间密封胶已损坏？
+    options:
+      distorted:
+        text: 安装时螺栓偏斜/未按说明拧紧或阀体受安装应力变形
+        result: o_mount_distortion
+      sealant:
+        text: 两片阀体之间密封胶损坏
+        result: o_sealant_damaged
+      unknown:
+        text: 不确定
+        result: o_field_check
+  q_bore:
+    ask: 隔离泄压后核对关闭行程/限位并检查内部：是闸板未完全关闭、颗粒卡在闸板与阀体内部之间、颗粒卡在阀杆螺母/连接叉与阀体 chest 之间，还是阀体密封损坏？
+    options:
+      not_closed:
+        text: 闸板未完全关闭（行程/限位未到或指示不对）
+        result: o_gate_not_closed
+      gate_particles:
+        text: 颗粒卡在闸板与阀体内部之间
+        result: o_gate_particles
+      stem_particles:
+        text: 颗粒卡在阀杆螺母/连接叉与阀体 chest 之间
+        result: o_stem_particles
+      body_seal:
+        text: 阀体密封损坏（需拆阀检查/更换）
+        result: o_body_seal
+      unknown:
+        text: 不确定
+        result: o_field_check
+  q_move:
+    ask: 隔离泄压后按执行器类型检查：是执行部件损坏/卡涩（手动阀杆/阀杆螺母，气动/液动供压/电磁阀/液压缸密封，电动电源/电机/限位开关/齿轮/阀杆/阀杆螺母），还是阀腔堵塞，或闸板表面污染？
+    options:
+      actuating:
+        text: 执行部件损坏或卡涩
+        result: o_actuating
+      clogged:
+        text: 阀腔/流道堵塞
+        result: o_clogged
+      contaminated:
+        text: 闸板表面污染/粘附物
+        result: o_contaminated
+      unknown:
+        text: 不确定
+        result: o_field_check
+  q_stroke:
+    ask: 隔离泄压后检查执行机构与阀门：是供压不足、电磁阀脏堵、活塞杆密封损坏，还是阀门堵塞？
+    options:
+      pressure:
+        text: 供气/供液压力不足
+        result: o_low_pressure
+      solenoid:
+        text: 电磁阀脏堵
+        result: o_solenoid
+      piston:
+        text: 活塞杆密封损坏
+        result: o_piston_seal
+      clogged:
+        text: 阀门堵塞
+        result: o_clogged
+      unknown:
+        text: 不确定
+        result: o_field_check
+  q_supply:
+    ask: 隔离泄压后检查控制管路及气缸：是控制管路接头损坏/泄漏，还是气缸密封（或活塞杆密封）损坏？
+    options:
+      pipe:
+        text: 控制管路接头损坏/松动/泄漏
+        result: o_control_pipe
+      cylinder:
+        text: 气缸密封或活塞杆密封损坏
+        result: o_cylinder_seals
+      unknown:
+        text: 不确定
+        result: o_field_check
+outcomes:
+  o_observe:
+    level: teardown
+    title: 现象描述不足，需补充现场观察
+    finding: 未说明是哪个部位泄漏、阀门是否动作、行程是否中止还是供压管网失压。
+    action: 先记录泄漏部位、执行器类型/阀位指示、动作现象和供气/供液压力，确认安全条件后再按对应分支检查。
+    needs: 现场照片、铭牌/执行器类型、泄漏部位和动作/压力记录。
+  o_chest_tight:
+    level: confirmed
+    title: 横向密封填料不紧/收缩
+    finding: 隔离泄压后检查发现阀体 chest 横向密封填料未压紧或收缩，按说明补填料后不再漏。
+    action: 按制造商说明对称拧紧侧面填料螺栓或补加填料粒并压紧，避免单边过量导致闸板偏压卡死；不得带压拆阀。
+    needs: 补填料记录和复查无泄漏确认。
+  o_chest_damaged:
+    level: confirmed
+    title: 横向密封损坏
+    finding: 清洁/拆检发现横向密封磨损、破损或撕裂，或补填料后仍漏。
+    action: 隔离泄压后按制造商说明更换横向密封，清洁闸板，必要时更换闸板；备件规格按铭牌与厂家资料确认。
+    needs: 密封/闸板照片、备件规格和更换后复查结果。
+  o_mount_distortion:
+    level: suspected
+    title: 安装时阀门变形
+    finding: 检查发现法兰螺栓偏斜/未按说明拧紧，或管线不对中/安装应力使阀体变形。
+    action: 隔离泄压后按制造商说明松开法兰螺栓并按对角均匀、规定力矩重新拧紧；不得用阀体强行校正管线不对中；重新紧固后仍漏需进一步检查两片阀体接合面。
+    needs: 螺栓紧固记录、管线对中检查和复查结果。
+  o_sealant_damaged:
+    level: confirmed
+    title: 两片阀体之间密封胶损坏
+    finding: 拆阀检查发现两片阀体之间密封胶老化、破损或缺失。
+    action: 隔离泄压并拆下阀门后按制造商说明更换密封胶；密封胶型号按厂家资料确认。
+    needs: 密封胶照片、更换记录和试压/复查结果。
+  o_gate_not_closed:
+    level: confirmed
+    title: 闸板未完全关闭
+    finding: 核对行程/限位/指示发现闸板未完全关闭，重复关开动作或复位限位后关闭恢复。
+    action: 按说明略微开启再重复关闭，清除卡住的颗粒；电动执行器按供应商建议检查/复位限位开关，手动阀按说明操作。
+    needs: 行程/限位检查记录和关闭后复查结果。
+  o_gate_particles:
+    level: confirmed
+    title: 颗粒卡在闸板与阀体内部之间
+    finding: 拆检发现颗粒/杂物卡在闸板与阀体内部之间。
+    action: 隔离泄压后按说明略微开启并重复关闭，清除卡住的颗粒；气动/液动按说明检查并必要时调整连接叉/行程。
+    needs: 卡物照片、清理记录和关闭复查结果。
+  o_stem_particles:
+    level: confirmed
+    title: 颗粒卡在阀杆螺母/连接叉与阀体 chest 之间
+    finding: 拆检发现颗粒/杂物卡在阀杆螺母或连接叉与阀体 chest 之间。
+    action: 隔离泄压后按说明略微开启并重复关闭，清除卡住的颗粒；气动/液动按说明检查并必要时调整连接叉/行程。
+    needs: 卡物照片、清理记录和动作复查结果。
+  o_body_seal:
+    level: confirmed
+    title: 阀体密封损坏
+    finding: 拆下阀门检查发现阀体密封损坏或磨损。
+    action: 按制造商说明拆阀更换密封；阀体密封通常需从管线拆下后由受训人员更换或返厂处理，严禁带压拆阀。
+    needs: 密封照片、备件规格和更换后试压/复查结果。
+  o_actuating:
+    level: suspected
+    title: 执行部件损坏/卡涩
+    finding: 按执行器类型检查发现执行部件损坏或卡涩（手动阀杆/阀杆螺母；气动/液动供压/电磁阀/液压缸密封；电动电源/电机/限位开关/齿轮/阀杆/阀杆螺母）。
+    action: 按制造商和执行器供应商说明清洁、润滑、调整或更换损坏部件；电动检查由合格电工断电挂牌进行，气动/液动先泄压断源。
+    needs: 执行器类型/铭牌、检查记录、备件规格和修复后动作确认。
+  o_clogged:
+    level: confirmed
+    title: 阀门堵塞
+    finding: 隔离泄压后拆阀检查发现阀腔/流道被杂物、沉积物堵塞。
+    action: 按说明拆下阀门清洁，必要时完全解体；清理时防止残余介质喷出，废液按现场规程处置。
+    needs: 堵塞照片、清理记录和动作复查结果。
+  o_contaminated:
+    level: confirmed
+    title: 闸板污染
+    finding: 隔离泄压后拆阀检查发现闸板表面被污染物/粘附物覆盖、结垢。
+    action: 按说明拆下阀门清洁，必要时完全解体；检查闸板是否损坏，按工况清洁并轻微润滑。
+    needs: 闸板照片、清理记录和动作复查结果。
+  o_low_pressure:
+    level: confirmed
+    title: 供气/供液压力不足
+    finding: 检查供压发现低于执行器要求/项目规定。
+    action: 检查供压源、过滤减压/管路，按制造商和项目允许范围调整供压；不得超过执行器/阀门允许压力，不得带压拆管。
+    needs: 供压记录、调整后压力和执行器动作确认。
+  o_solenoid:
+    level: confirmed
+    title: 电磁阀脏堵
+    finding: 隔离泄压后检查电磁阀发现脏堵/卡滞。
+    action: 断电泄压后按说明拆下清洗电磁阀，必要时加装适配过滤器；复装后确认动作正常。
+    needs: 电磁阀照片、清洗/过滤记录和动作复查。
+  o_piston_seal:
+    level: confirmed
+    title: 活塞杆密封损坏
+    finding: 隔离泄压并断开气/液供应后检查发现活塞杆密封损坏。
+    action: 按制造商/执行器供应商说明清洁并更换活塞杆密封、更换并润滑气缸密封；气缸泄漏时按供应商说明处理全部密封件。
+    needs: 密封照片、备件规格和更换后动作/泄漏复查。
+  o_control_pipe:
+    level: confirmed
+    title: 控制管路接头损坏
+    finding: 隔离泄压后检查发现控制管路接头损坏、松动或泄漏。
+    action: 断电/断气/断液泄压后按说明检查管路连接、紧固，必要时更换接头/管段；接头规格按项目资料确认。
+    needs: 接头照片、更换/紧固记录和供压复查。
+  o_cylinder_seals:
+    level: confirmed
+    title: 气缸密封损坏
+    finding: 隔离泄压并断开气/液供应后检查发现气缸密封或活塞杆密封损坏。
+    action: 按执行器供应商说明检查并更换气缸密封、润滑；同时检查活塞杆密封、清洁并润滑。
+    needs: 密封照片、备件规格和更换后供压/动作复查。
+  o_field_check:
+    level: teardown
+    title: 现场条件不足，需进一步检查
+    finding: 缺少安全观察、测量或拆检条件，无法确认泄漏部位、执行部件、阀门内部或密封状态。
+    action: 隔离、泄压、排空、切断气/液/电源并挂牌上锁后，由受训人员按制造商资料检查；电气/控制部分由合格电工或仪控人员处理，必要时联系厂家。
+    needs: 现场照片、铭牌/型号、泄漏或动作记录、检查结果和厂家支持记录。

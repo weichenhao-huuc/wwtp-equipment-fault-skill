@@ -1,0 +1,69 @@
+id: valve-knife-wey-mf-mg-mh-chest-leak
+equipment: WEY MF/MG/MH 刀闸阀
+applies_to:
+  brand: WEY（SISTAG）
+  series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+  models:
+  - "WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"
+title: WEY MF/MG/MH 刀闸阀闸板在阀体 chest 区域泄漏（横向密封不紧或损坏）
+phenomenon:
+- WEY MF/MG/MH 刀闸阀闸板在阀体 chest 区域泄漏
+- WEY 刀闸阀阀体 chest 横向密封处向外漏水/漏浆
+- WEY 刀闸阀横向密封处泄漏
+- WEY 刀闸阀闸板密封填料处漏
+- WEY MF 刀闸阀阀体上部 chest 漏
+- WEY 刀闸阀闸板根部横向密封渗漏
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并采取防误动作措施后，检查阀体侧面横向密封填料及 4 个填料螺栓：是否填料未压紧/收缩、螺栓松动（按说明对称拧紧 1–2 圈补填料后应不再漏）？
+  why: 对应 §6 6-r1“Transverse seal untight→按说明补填横向密封”；§5.3 说明长期储存或温度波动可能使横向密封填料收缩而渗漏。
+  options:
+  - key: "yes"
+    text: 是，横向密封填料未压紧或已收缩，补填料后不再漏
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，填料压紧未见异常或补填料后仍漏
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未检查
+    then: q2
+- id: q2
+  ask: 经清洁/拆检发现横向密封已损坏（磨损、破损、撕裂等），或补填后仍漏且需按说明更换横向密封；同时检查闸板是否需清洁或更换吗？
+  why: 对应 §6 6-r2“Transverse seal damaged→按说明更换横向密封、清洁闸板，必要时更换闸板”；更换前须确认闸板与密封状态。
+  options:
+  - key: "yes"
+    text: 是，横向密封已损坏（或补填无效需更换），需更换横向密封并视闸板状态清洁/更换
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，横向密封外观未见损坏且补填后不再漏
+    other: 手册 chest 区域泄漏条目 6-r1～6-r2 仅列“横向密封不紧（补填）”和“横向密封损坏（更换密封、清洁闸板，必要时更换闸板）”。若均已排除仍漏，请复核漏点是否确在阀体 chest/横向密封处（手册不覆盖法兰接头、阀体两片接合面、阀杆填料等条目），并联系 WEY/SISTAG 技术服务；严禁带压补填料或拆阀。
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断横向密封与闸板状态
+    other: 尚未确认横向密封损坏或闸板状态。请隔离、泄压、排空并挂牌上锁后由受训人员按说明检查，或联系 WEY/SISTAG 技术服务；严禁带压拆阀。
+causes:
+- id: c1
+  cause: 横向密封不紧（填料松动/收缩）
+  prior: high
+  confirm: 隔离泄压后检查发现横向密封填料未压紧或收缩，按说明对称拧紧 4 个填料螺栓/补填料后泄漏停止
+  fix: 按说明补填横向密封（Repacking of transverse seal according to instructions）；§5.3 先对称拧紧侧面 4 个填料螺栓 1–2 圈；仍漏则退出螺栓、加入填料粒并用工具压紧，直至不漏。避免单边或过于用力补填料导致闸板偏压阀体卡死；补填料时阀门最好不要处于全工作压力（不等于可带压拆阀）
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r1（§6 Trouble Shooting，p13，第1组第1行）
+    quote: Transverse seal untight
+- id: c2
+  cause: 横向密封损坏
+  prior: high
+  confirm: 清洁/拆检发现横向密封磨损、破损或撕裂；按说明更换横向密封并视需要清洁闸板/更换闸板后泄漏停止
+  fix: 按说明更换横向密封，清洁闸板，必要时更换闸板（Replacement of transverse seal according to instructions, cleaning of valve gate, if neccessary replacement of gate）；更换前隔离泄压并按 §7 末段防误动作；闸板与密封件规格按铭牌/项目资料及厂家备件确认
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r2（§6 Trouble Shooting，p13，第1组第2行）
+    quote: Transverse seal damaged
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 大量泄漏时立即停机并隔离泄压；补填料/更换横向密封前必须隔离、泄压、排空、切断气/液/电源并防误动作（LOTO）；严禁带压拆阀体、执行器或密封。§5.3 写“最好不在全工作压力下”补填料，不是带压作业许可；不得单边过量补填料导致闸板偏压卡死；作 head/end-of-line valve 时下游侧人员不可及，危险介质双横向密封泄漏口须接至受控排放。手册缺 LOTO 细化、有限空间、气体检测、临水防坠、残余介质洗消与防喷溅条款，按项目安全门补充。

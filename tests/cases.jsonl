@@ -889,3 +889,9 @@
 {"id": "c889", "kind": "diagnose", "text": "Cla-Val 581 止回阀猛烈关闭", "expect": "valve-claval-580-581-slam"}
 {"id": "c890", "kind": "diagnose", "text": "Cla-Val 581 止回阀打不开", "expect": "valve-claval-580-581-will-not-open"}
 {"id": "c891", "kind": "diagnose", "text": "Cla-Val 580 止回阀法兰漏水", "expect": "valve-claval-580-581-flange-leak"}
+{"id": "c892", "kind": "diagnose", "text": "WEY 刀闸阀横向密封处泄漏", "expect": "valve-knife-wey-mf-mg-mh-chest-leak"}
+{"id": "c893", "kind": "diagnose", "text": "WEY 刀闸阀关闭后通孔仍内漏", "expect": "valve-knife-wey-mf-mg-mh-bore-leak"}
+{"id": "c894", "kind": "diagnose", "text": "WEY 刀闸阀两片阀体之间泄漏", "expect": "valve-knife-wey-mf-mg-mh-body-halves-leak"}
+{"id": "c895", "kind": "diagnose", "text": "WEY 刀闸阀阀门不动作", "expect": "valve-knife-wey-mf-mg-mh-gate-not-movable"}
+{"id": "c896", "kind": "diagnose", "text": "WEY 刀闸阀开关行程中止或停滞", "expect": "valve-knife-wey-mf-mg-mh-stroke-stagnating"}
+{"id": "c897", "kind": "diagnose", "text": "WEY 刀闸阀供气/供液管网失压", "expect": "valve-knife-wey-mf-mg-mh-supply-pressure-loss"}

@@ -506,6 +506,12 @@ manuals:
     source_url: https://www.cla-val.com/wp-content/uploads/2020/06/580-Series-Install-Operation-and-Maintenance-Manual.pdf
     note: Cla-Val 官网 cla-val.com 直链原版英文 IOM《580 Series Silent Wafer Check Valve / 581 Series Silent Globe Check Valve — Instruction Manual》（封面 N-580_581_(R-02/2016)，第 9 页页脚 N-580_581_2019，PDF ModDate 2019-11-20，9 页，official_pdf）；第 9 页 Troubleshooting 为 3 列 6 类现象/11 条原因行，保留原文 quote 与项目译文；手册未给 PN/ANSI 压力等级、温度、阀体材质牌号、弹簧刚度/件号，未明示是否耐含固污水；Table A 列 Valve Size 3 in–42 in 配合法兰最大内径，不据此宣称两系列 3–42 in 全供货。
     excerpt_date: '2026-12-30'
+  valve-knife-wey-mf-mg-mh:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.weyvalve.com/downloads/products-knife-gate-valves/2_30_12_en.pdf
+    note: WEY 官网 weyvalve.com 直链原版英文 IOM《WEY KNIFE GATE VALVE MF/MG/MH — Instruction manual》（文档号 2.30.12，Version 2016.07，PDF 14 页，official_pdf；页脚 weyvalve.ch）；第 13 页 §6 Trouble Shooting 为 6 个现象组/17 条原因行（6-r1–6-r17），保留原文 quote 与项目译文；手册未给 DN/PN/温度/压力/材质矩阵，官网产品页概览仅作选型背景不入 quote；同厂 2021-12-23 通用版 Wey_Knife_Gate_Valve_en.pdf（Edition 1221-R2，17 页）另增 Loose bolts from transport or vibration during service 一条，不在本选定 MF/MG/MH 2016.07 手册与 17 条原因内。
+    excerpt_date: '2026-12-30'
   valve-hugong-hd741h:
     source_tier: official_web
     verified_at: '2026-12-29'
@@ -3341,3 +3347,9 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://esemag.com/stormwater/evaluating-two-years-of-operating-torontos-cherry-street-stormwater-treatment-facility/
     note: Environmental Science & Engineering Magazine（ESEMag）项目运行总结文章《Evaluating two years of operating Toronto’s Cherry Street Stormwater Treatment Facility》（Chelsey Yang、Benjamin Cooper、Bernardo Majano，R.V. Anderson Associates Limited，2026-12-23，文中注明刊于 2026 年 11–12 月印刷版）：加拿大多伦多 Cherry Street 雨水处理厂 SAT 时每台泵流量计显示水从重力格栅经停泵倒流，止回阀在长期停用期间污堵（fouled），清洗并限制无人自动运行后泵轮换测试确认止回阀 holding；原文未写止回阀品牌/型号/口径/结构，为雨水处理厂非污水厂，跨品牌、未知型号、未知结构、跨介质低置信弱旁证，仅挂 Cla-Val 580/581 的 troubleshooting-r3，只借“污堵→止回失效→清洗恢复”机理方向，不把 fouled 扩写成矿物质沉积或位于 plug 与 seat 之间，不套数值，不计型号级覆盖。
+  unknown-site-2130mm-knife-gate-body-distortion-2016:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://ascelibrary.org/doi/10.1061/9780784479957.100
+    note: Christopher Trautner、Rasko Ojdrovic《Forensic Analysis of a Large-Diameter Knife Gate Valve Performance》，ASCE Pipelines 2016（Out of Sight, Out of Mind, Not Out of Risk），Pages 1072–1082，2016-07-14 在线出版，DOI 10.1061/9780784479957.100；ASCE Library 摘要与 SGH 项目页摘要一致，正文关键段经公开检索片段核对（全文付费墙未下载完整 PDF）。对象为 2,130 mm（84 in）大口径刀闸阀，原文未写品牌/型号/水厂名称；对螺栓张力/垫片压缩载荷致阀体弯曲变形、整体密封环闭合做失效分析，处置为焊接短法兰短管延伸段（“cans”）并完成场外运行/泄漏试验与剩余阀门安装。跨品牌、未知型号、未知结构、未具名厂低置信弱旁证，仅挂 WEY MF/MG/MH 的 6-r7（安装时阀门变形），不挂 6-r8（非两片阀体间漏），不借整体式密封环、2,130 mm/84 in 等数值、焊 cans 修改处置或 O 形圈密封，不改变 6-r7 的复紧法兰螺栓处置，不计型号级覆盖。
+    excerpt_date: '2026-12-30'

@@ -1734,6 +1734,30 @@ categories:
               - valve-claval-580-581-slam
               - valve-claval-580-581-will-not-open
               - valve-claval-580-581-flange-leak
+      - id: knife-gate-valve
+        name: 刀闸阀（管道刀闸阀/薄型闸板刀闸阀）
+        status: active
+        aka: [刀闸阀, 刀型闸阀, 刀闸板阀, 薄型刀闸阀, 浆液刀闸阀, 管道刀闸阀, knife gate valve, Knife Gate Valve]
+        typical_locations: [出水管道, 污泥管道, 排泥管, 泵出口, 进泥管道, 料仓下料管]
+        traits: [薄闸板在阀体与横向密封/阀体密封之间上下移动, 可作对夹式或管线末端阀, 手动/气动/液动/电动执行器, 用于承压管道切断]
+        excludes: [楔式闸阀, 蝶阀, 止回阀, 渠道闸门/启闭机]
+        note: 当前只收 WEY（SISTAG）WEY KNIFE GATE VALVE MF / MG / MH（valve-knife-wey-mf-mg-mh）；不并入 gate-valve 的闸阀/蝶阀/止回阀、penstock 渠道闸门/启闭机及 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 等其他厂家刀闸阀或独立执行器，不套用。
+        lines:
+          - id: valve-knife-wey-mf-mg-mh
+            brand: WEY（SISTAG）
+            series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+            models: ["WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"]
+            status: active
+            manual: valve-knife-wey-mf-mg-mh
+            aliases: [WEY 刀闸阀, WEY MF 刀闸阀, WEY MG 刀闸阀, WEY MH 刀闸阀, WEY MF/MG/MH 刀闸阀, WEY KNIFE GATE VALVE, WEY Knife Gate Valve MF, WEY Knife Gate Valve MG, WEY Knife Gate Valve MH, SISTAG 刀闸阀, SISTAG knife gate valve, Wey 刀闸阀, Wey MF 刀闸阀, Wey MG 刀闸阀, Wey MH 刀闸阀, valve-knife-wey-mf-mg-mh]
+            note: "主审裁定：接受 A 岗选源 WEY 官网公开原版英文 PDF《WEY KNIFE GATE VALVE MF/MG/MH — Instruction manual》（文档号 2.30.12，Version 2016.07，PDF 14 页，official_pdf），按设备实际新建独立类型 knife-gate-valve（归 valve-gate），line id 采用 valve-knife-wey-mf-mg-mh；MF/MG/MH 三系列共用同一手册/同一故障表，不拆三条 series，不并入 gate-valve 五条线、penstock、WEY VM/VL/VS/FB/W/HSI/SG/DB/TI3 或 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 等其他厂家刀闸阀，亦不并入独立执行器/定位器。主审边界：手册未给 MF/MG/MH 的 DN/PN/温度/压力/材质矩阵，官网产品页概览仅作背景不入 quote，具体按铭牌/项目资料；§1.2 最大工作压力≤0.73×室温最大公称压力；§3.5 Table 1 法兰螺栓力矩是安装紧固力矩，不是操作/跳闸力矩；§4.4 气动最大罐压≤8 bar、ISO 8573-1 Class 4/5；§4.6 电动相序错误时限位/扭矩开关无效；§5.3 补填料“最好不在全工作压力下”不是带压作业许可；§6 无法兰接头泄漏/阀杆填料/独立阀难操作/独立执行器内部/噪声振动汽蚀水锤损伤条目，不补造；unknown-tree 已按手册新建，不将新版原因混入。第13页 §6 Trouble Shooting 6 个现象组/17 条原因行 6-r1–6-r17 建 6 条条目/17 条原因：chest-leak 2（6-r1 横向密封不紧、6-r2 横向密封损坏）、bore-leak 4（6-r3 闸板未完全关闭、6-r4 闸板与阀体内部间卡颗粒、6-r5 阀杆螺母/连接叉与阀体 chest 间卡颗粒、6-r6 阀体密封损坏）、body-halves-leak 2（6-r7 安装时阀门变形、6-r8 两片阀体间密封胶损坏）、gate-not-movable 3（6-r9 执行部件损坏、6-r10 阀门堵塞、6-r11 闸板污染）、stroke-stagnating 4（6-r12 供压不足、6-r13 电磁阀脏、6-r14 活塞杆密封损坏、6-r15 阀门堵塞）、supply-pressure-loss 2（6-r16 控制管路接头损坏、6-r17 气缸密封损坏）；6-r3–6-r5 保留共享按手动/气动液动/电动分列处置，6-r10 与 6-r15 同原因文字按原表分列，`clen`/`neccessary`/`resp.` 照录。版本差异：同厂 2021-12-23 通用版 Wey_Knife_Gate_Valve_en.pdf（Edition 1221-R2，17 页，未限定 MF/MG/MH）在 body halves 组新增 Loose bolts from transport or vibration during service → tighten body bolts (See Chapter 3.8)，VN/VS 2_30_14_en.pdf 无该新增条；本线按选定 MF/MG/MH 2016.07 不混入该新增原因/力矩值。案例：C 岗新增 1 篇跨品牌/未知型号/未具名厂低置信弱旁证 unknown-site-2130mm-knife-gate-body-distortion-2016（ASCE Pipelines 2016，2,130 mm 大口径刀闸阀安装螺栓张力/垫片压缩弯矩→阀体弯曲变形/密封环闭合，焊短管延伸段修改后试验成功），仅挂 6-r7 共 1 次引用，覆盖 1/17 原因、1/6 条目；不挂 6-r8（非两片阀体间漏），不借整体式密封环/84 in 数值/焊 cans 处置，不计型号级覆盖；其余 16 条原因零案例、5/6 条目整条零案例（chest-leak、bore-leak、gate-not-movable、stroke-stagnating、supply-pressure-loss）；同品牌同系列 WEY MF/MG/MH 四要素公开案例 0 篇。"
+            entries:
+              - valve-knife-wey-mf-mg-mh-chest-leak
+              - valve-knife-wey-mf-mg-mh-bore-leak
+              - valve-knife-wey-mf-mg-mh-body-halves-leak
+              - valve-knife-wey-mf-mg-mh-gate-not-movable
+              - valve-knife-wey-mf-mg-mh-stroke-stagnating
+              - valve-knife-wey-mf-mg-mh-supply-pressure-loss
       - id: penstock
         name: 闸门与启闭机
         status: active

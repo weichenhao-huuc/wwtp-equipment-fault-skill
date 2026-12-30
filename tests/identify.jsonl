@@ -438,3 +438,6 @@
 {"id": "i444", "text": "Cla-Val 580 静音止回阀关不上", "expect": "line:valve-claval-580-581"}
 {"id": "i445", "text": "Cla-Val 581 止回阀法兰漏水", "expect": "line:valve-claval-580-581"}
 {"id": "i446", "text": "Cla-Val 580/581 止回阀内漏", "expect": "line:valve-claval-580-581"}
+{"id": "i447", "text": "WEY MF 刀闸阀两片阀体之间漏水", "expect": "line:valve-knife-wey-mf-mg-mh"}
+{"id": "i448", "text": "WEY MG 刀闸阀通孔内漏", "expect": "line:valve-knife-wey-mf-mg-mh"}
+{"id": "i449", "text": "WEY MH 刀闸阀供气压力下降", "expect": "line:valve-knife-wey-mf-mg-mh"}

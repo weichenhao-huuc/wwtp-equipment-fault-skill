@@ -396,6 +396,7 @@ for _tid, _nm in {
 for _tid, _nm in {
     "valve_gate": "阀门（闸阀/蝶阀/止回阀，未确认系列/型号）",
     "valve_penstock": "闸门与启闭机（未确认系列/型号）",
+    "knife_gate": "刀闸阀（未确认系列/型号）",
 }.items():
     TYPE_CARDS[_tid] = dict(TYPE_CARDS["valve"])
     TYPE_CARDS[_tid]["name"] = _nm
@@ -470,6 +471,8 @@ def classify_type(text: str):
         return "conveyor_belt"
     if any(k in text for k in ("输送机",)):
         return "conveyor"
+    if any(k in text for k in ("刀闸阀", "刀型闸阀", "薄型刀闸阀", "浆液阀", "刀闸板阀")):
+        return "knife_gate"
     if any(k in text for k in ("闸门", "启闭机", "丝杆")):
         return "valve_penstock"
     if any(k in text for k in ("阀门", "闸阀", "蝶阀", "止回阀", "球阀", "手轮", "执行器")):

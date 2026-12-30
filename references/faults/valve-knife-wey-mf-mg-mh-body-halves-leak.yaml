@@ -1,0 +1,79 @@
+id: valve-knife-wey-mf-mg-mh-body-halves-leak
+equipment: WEY MF/MG/MH 刀闸阀
+applies_to:
+  brand: WEY（SISTAG）
+  series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+  models:
+  - "WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"
+title: WEY MF/MG/MH 刀闸阀两片阀体之间泄漏（安装变形或两片阀体间密封胶损坏）
+phenomenon:
+- WEY MF/MG/MH 刀闸阀两片阀体之间泄漏
+- WEY 刀闸阀两片阀体之间泄漏
+- WEY 刀闸阀两片阀体之间漏水
+- WEY 刀闸阀阀体两半接合面漏
+- WEY 刀闸阀阀体 halves 之间漏水/漏浆
+- WEY 刀闸阀阀体合缝处渗漏
+- WEY MF 刀闸阀阀体两片结合面漏
+- WEY 刀闸阀阀体接合面泄漏
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并采取防误动作措施后，检查法兰螺栓及安装状态：是否发现螺栓未按说明对角均匀拧紧/偏斜、管线不对中用阀体强行校正，或安装时阀门发生变形（按说明松开法兰螺栓重新拧紧后应恢复）？
+  why: 对应 §6 6-r7“Valve distorted during mounting→松开法兰螺栓并按说明重新拧紧”；§3.5 要求管线不对中不得用阀体强行校正、螺栓不得倾斜并应按 Table 1 力矩对角均匀拧紧。
+  options:
+  - key: "yes"
+    text: 是，安装时螺栓未按说明拧紧/偏斜或阀体受安装应力变形
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，法兰螺栓安装状态未见异常或重新按说明紧固后仍漏
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未检查法兰螺栓及安装状态
+    then: q2
+- id: q2
+  ask: 隔离、泄压并拆下阀门检查两片阀体之间的密封胶：是否发现密封胶损坏（老化、破损、缺失等）？
+  why: 对应 §6 6-r8“Sealant between body halves damaged→拆下阀门，按说明更换密封胶”。
+  options:
+  - key: "yes"
+    text: 是，两片阀体之间的密封胶损坏
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，密封胶外观未见损坏且重新紧固后不再漏
+    other: 手册两片阀体之间泄漏条目 6-r7～6-r8 仅列“安装时阀门变形（松开法兰螺栓按说明重新拧紧）”和“两片阀体之间密封胶损坏（拆下阀门按说明更换密封胶）”。若均已排除仍漏，请复核漏点是否确在两片阀体接合面（手册不覆盖法兰接头、横向密封或阀体密封损坏），并联系 WEY/SISTAG 技术服务；严禁带压紧固或拆阀。
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断密封胶状态
+    other: 尚未确认两片阀体之间密封胶状态。请隔离、泄压、排空并挂牌上锁后由受训人员按说明检查，或联系 WEY/SISTAG 技术服务；严禁带压拆阀。
+causes:
+- id: c1
+  cause: 安装时阀门变形
+  prior: high
+  confirm: 检查发现法兰螺栓未按说明对角均匀拧紧/偏斜、管线不对中用阀体强行校正或安装应力使阀体变形；按说明松开法兰螺栓重新拧紧后泄漏消失
+  fix: 松开法兰螺栓并按说明重新拧紧（Untighten flange bolts and re-tighten according to instructions）；按 §3.5 不得用阀体校正管线不对中、螺栓不得倾斜或顶到盲孔底，按 Table 1 力矩（M16 60、M20 120、M24 220、M27 320、M30 440、M33 600、M36 770 Nm）对角均匀拧紧，并检查法兰连接密封
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r7（§6 Trouble Shooting，p13，第3组第1行）
+    quote: Valve distorted during mounting
+  - type: case
+    case_id: unknown-site-2130mm-knife-gate-body-distortion-2016
+    title: Forensic Analysis of a Large-Diameter Knife Gate Valve Performance
+    author: Christopher Trautner、Rasko Ojdrovic
+    year: 2016
+    venue: "ASCE, Pipelines 2016: Out of Sight, Out of Mind, Not Out of Risk，Pages 1072–1082，2016-07-14，DOI 10.1061/9780784479957.100"
+    note: "跨品牌、未知型号、未知结构、未具名厂低置信弱旁证：ASCE Pipelines 2016 对 2,130 mm（84 in）大口径刀闸阀的失效分析指出，连接相邻管道的螺栓张力与垫片压缩载荷形成绕阀体圆周的弯矩，导致阀体弯曲变形、整体密封环显著闭合；处置为在阀体焊接短法兰短管延伸段（“cans”）把相邻管道连接移离密封环，修改后场外运行与泄漏试验成功。只旁证 6-r7“安装法兰螺栓张力/垫片压缩载荷→刀闸阀阀体弯曲变形→密封环配合改变”的机理方向；原文未写品牌/型号/厂名，现象为密封环间隙/开启公差问题而非两片阀体间漏，不借其整体式密封环结构、2,130 mm/84 in 等数值、焊接“cans”修改处置或 O 形圈密封，不挂 6-r8，不改变 6-r7 的复紧法兰螺栓处置，不适用于 WEY MF/MG/MH 型号级覆盖。"
+    quote: The reason for this deformation of the valve is the moment that is caused by the shear traction in the blind bolt holes and the compressive reaction from the gasket (Figure 7, right).
+- id: c2
+  cause: 两片阀体之间的密封胶损坏
+  prior: medium
+  confirm: 隔离泄压并拆下阀门检查发现两片阀体之间密封胶老化、破损或缺失；按说明更换密封胶后泄漏消失
+  fix: 拆下阀门，按说明更换密封胶（Remove valve and replace sealant according to instructions）；拆阀前隔离泄压并防误动作，密封胶型号/用量按厂家说明或项目资料确认，不套其他密封材料
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r8（§6 Trouble Shooting，p13，第3组第2行）
+    quote: Sealant between body halves damaged
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 大量泄漏时立即停机并隔离泄压；紧固法兰螺栓或拆阀更换密封胶前必须隔离、泄压、排空、切断气/液/电源并防误动作（LOTO），严禁带压紧固或拆阀。管线不对中不得用阀体强行校正，螺栓不得倾斜或顶到盲孔底；作 head/end-of-line valve 时下游侧人员不可及，危险介质泄漏口须接至受控排放。手册缺 LOTO 细化、有限空间、气体检测、临水防坠与残余介质洗消条款，按项目安全门补充。

@@ -51,6 +51,7 @@ EMERGENCY_SAFETY = [
 # 具体阀门型式关键词；只有泛称“阀门”时先提示细分，不硬判成闸阀/蝶阀
 VALVE_SPECIFIC_WORDS = (
     "闸阀", "蝶阀", "止回阀", "截止阀", "电动阀", "球阀",
+    "刀闸阀", "刀型闸阀", "浆液阀",
     "闸门", "启闭机", "闸板", "拍门",
 )
 # unknown_model.classify_type 的内部 key -> catalog 子类 id
@@ -87,6 +88,7 @@ CARD_TO_TYPE = {
     "conveyor_belt": "belt-conveyor",
     "valve_gate": "gate-valve",
     "valve_penstock": "penstock",
+    "knife_gate": "knife-gate-valve",
 }
 GENERIC_CHOICES = {
     "dewatering": ("污泥脱水设备（需要细分类型）", [
@@ -97,7 +99,7 @@ GENERIC_CHOICES = {
         ("screw-conveyor", "螺旋输送机"), ("belt-conveyor", "皮带输送机"),
     ]),
     "valve": ("阀门与闸门（需要细分类型）", [
-        ("gate-valve", "闸阀/蝶阀/止回阀"), ("penstock", "闸门与启闭机"),
+        ("gate-valve", "闸阀/蝶阀/止回阀"), ("knife-gate-valve", "刀闸阀"), ("penstock", "闸门与启闭机"),
     ]),
 }
 

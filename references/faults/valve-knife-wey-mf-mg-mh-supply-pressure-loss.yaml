@@ -1,0 +1,71 @@
+id: valve-knife-wey-mf-mg-mh-supply-pressure-loss
+equipment: WEY MF/MG/MH 刀闸阀
+applies_to:
+  brand: WEY（SISTAG）
+  series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+  models:
+  - "WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"
+title: WEY MF/MG/MH 刀闸阀供气/供液管网失压（控制管路接头损坏或气缸密封损坏）
+phenomenon:
+- WEY MF/MG/MH 刀闸阀供气/供液管网失压
+- WEY 刀闸阀供气/供液管网失压
+- WEY 刀闸阀供压管网失压
+- WEY 刀闸阀供压管网掉压
+- WEY 气动/液动刀闸阀供压压力下降
+- WEY 刀闸阀控制管路压力损失
+- WEY MF 刀闸阀 supply net 失压
+- WEY 刀闸阀执行机构供压保持不住
+triage:
+- id: q1
+  ask: 隔离、泄压并采取防误动作措施后，检查控制管路及接头：是否接头损坏、松动或泄漏（紧固/更换后供压恢复）？
+  why: 对应 §6 6-r16“Control pipe connection damaged→检查管路连接，紧固，必要时更换”。
+  options:
+  - key: "yes"
+    text: 是，控制管路连接头损坏/松动/泄漏
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，控制管路及接头未见损坏/泄漏
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未检查控制管路
+    then: q2
+- id: q2
+  ask: 隔离泄压并断开供气/供油后检查气缸及活塞杆密封：气缸密封或活塞杆密封是否损坏（更换/清洁并润滑后供压恢复）？
+  why: 对应 §6 6-r17“Cylinder seals damaged→检查更换气缸密封并润滑；检查活塞杆密封、清洁并润滑”。
+  options:
+  - key: "yes"
+    text: 是，气缸密封或活塞杆密封损坏
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，气缸及活塞杆密封未见损坏
+    other: 手册供压管网失压条目 6-r16～6-r17 仅列“控制管路接头损坏”和“气缸密封损坏”。若均已排除仍失压，请复核供压源、控制管路布局及执行器附件，并联系 WEY/SISTAG 技术服务；严禁带压查漏或拆管。
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断气缸/活塞杆密封状态
+    other: 尚未确认气缸密封或控制管路状态。请隔离、泄压、排空并挂牌上锁后由受训人员检查，或联系 WEY/SISTAG 技术服务；严禁带压拆管或拆执行器。
+causes:
+- id: c1
+  cause: 控制管路接头损坏
+  prior: high
+  confirm: 隔离泄压后检查发现控制管路接头损坏/松动/泄漏，紧固或更换后供压恢复
+  fix: 检查管路连接，紧固，必要时更换（Check pipe connections, tighten, replace if necessary）；拆接头前切断气/液供应并泄压，接头/管件规格按项目资料与执行器供应商说明确认
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r16（§6 Trouble Shooting，p13，第6组第1行）
+    quote: Control pipe connection damaged
+- id: c2
+  cause: 气缸密封损坏
+  prior: medium
+  confirm: 隔离泄压并断开供气/供油后检查发现气缸密封（及/或活塞杆密封）损坏，更换、清洁并润滑后供压恢复
+  fix: 检查并更换气缸密封，润滑；检查活塞杆密封，清洁并润滑（Check and replace cylinder seals, lubricate；Check piston rod seal, clean, lubricate）；按 §5.5 气缸任何泄漏需更换全部密封件，备件规格按执行器供应商说明书确认
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r17（§6 Trouble Shooting，p13，第6组第2行）
+    quote: Cylinder seals damaged
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 查漏、紧固或更换控制管路/气缸密封前必须隔离、泄压、排空、切断气/液/电源并防误动作（LOTO），严禁带压查漏、拆管或拆执行器；带压时原则上不得拆执行器（§7 末段）；气动最大罐压不得超过 8 bar，仅供干燥过滤空气（ISO 8573-1 Class 4/5）；液动管路投用前须彻底清洗；自动阀运动部位必须有护罩/围栏，未加护罩不得投运（§4.2）。手册缺 LOTO 细化、有限空间、气体检测、临水防坠与残余介质洗消条款，按项目安全门补充。

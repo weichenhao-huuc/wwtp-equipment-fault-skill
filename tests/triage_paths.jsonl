@@ -3198,3 +3198,32 @@
 {"id": "t3198", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
 {"id": "t3199", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
 {"id": "t3200", "fault": "valve-claval-580-581-flange-leak", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
+{"id": "t3201", "fault": "valve-knife-wey-mf-mg-mh-chest-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3202", "fault": "valve-knife-wey-mf-mg-mh-chest-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3203", "fault": "valve-knife-wey-mf-mg-mh-chest-leak", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3204", "fault": "valve-knife-wey-mf-mg-mh-chest-leak", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3205", "fault": "valve-knife-wey-mf-mg-mh-bore-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3206", "fault": "valve-knife-wey-mf-mg-mh-bore-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3207", "fault": "valve-knife-wey-mf-mg-mh-bore-leak", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3208", "fault": "valve-knife-wey-mf-mg-mh-bore-leak", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3209", "fault": "valve-knife-wey-mf-mg-mh-bore-leak", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3210", "fault": "valve-knife-wey-mf-mg-mh-bore-leak", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
+{"id": "t3211", "fault": "valve-knife-wey-mf-mg-mh-body-halves-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3212", "fault": "valve-knife-wey-mf-mg-mh-body-halves-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3213", "fault": "valve-knife-wey-mf-mg-mh-body-halves-leak", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3214", "fault": "valve-knife-wey-mf-mg-mh-body-halves-leak", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3215", "fault": "valve-knife-wey-mf-mg-mh-gate-not-movable", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3216", "fault": "valve-knife-wey-mf-mg-mh-gate-not-movable", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3217", "fault": "valve-knife-wey-mf-mg-mh-gate-not-movable", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3218", "fault": "valve-knife-wey-mf-mg-mh-gate-not-movable", "answers": {"q1": "no", "q2": "no", "q3": "no"}, "expect": "other"}
+{"id": "t3219", "fault": "valve-knife-wey-mf-mg-mh-gate-not-movable", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown"}, "expect": "other"}
+{"id": "t3220", "fault": "valve-knife-wey-mf-mg-mh-stroke-stagnating", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3221", "fault": "valve-knife-wey-mf-mg-mh-stroke-stagnating", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3222", "fault": "valve-knife-wey-mf-mg-mh-stroke-stagnating", "answers": {"q1": "no", "q2": "no", "q3": "yes"}, "expect": "conclude:c3"}
+{"id": "t3223", "fault": "valve-knife-wey-mf-mg-mh-stroke-stagnating", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c4"}
+{"id": "t3224", "fault": "valve-knife-wey-mf-mg-mh-stroke-stagnating", "answers": {"q1": "no", "q2": "no", "q3": "no", "q4": "no"}, "expect": "other"}
+{"id": "t3225", "fault": "valve-knife-wey-mf-mg-mh-stroke-stagnating", "answers": {"q1": "unknown", "q2": "unknown", "q3": "unknown", "q4": "unknown"}, "expect": "other"}
+{"id": "t3226", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3227", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3228", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3229", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}

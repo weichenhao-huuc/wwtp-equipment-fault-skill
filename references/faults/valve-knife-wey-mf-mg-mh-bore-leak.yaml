@@ -1,0 +1,117 @@
+id: valve-knife-wey-mf-mg-mh-bore-leak
+equipment: WEY MF/MG/MH 刀闸阀
+applies_to:
+  brand: WEY（SISTAG）
+  series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+  models:
+  - "WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"
+title: WEY MF/MG/MH 刀闸阀通孔流道泄漏（闸板未完全关闭、内部卡颗粒或阀体密封损坏）
+phenomenon:
+- WEY MF/MG/MH 刀闸阀通孔流道泄漏
+- WEY 刀闸阀关闭后通孔仍内漏
+- WEY 刀闸阀阀腔通孔漏水/漏泥
+- WEY 刀闸阀关到位后流道仍漏
+- WEY MF 刀闸阀 bore passage 泄漏
+- WEY 刀闸阀闸板关闭不严内漏
+triage:
+- id: q1
+  ask: 隔离、泄压、排空并采取防误动作措施后，核对阀门开关行程/限位/指示：闸板是否未完全关闭（行程或限位未到、指示不对，或重复关开动作后关闭恢复）？
+  why: 对应 §6 6-r3“Valve gate not completely closed→略微开启再重复关闭、清除卡住颗粒；电动执行器按供应商建议检查/可能重设开关”。
+  options:
+  - key: "yes"
+    text: 是，闸板未完全关闭或重复关开后恢复密封
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，闸板行程/限位显示已完全关闭
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未核对行程/限位
+    then: q2
+- id: q2
+  ask: 隔离泄压后检查闸板与阀体内部之间：是否卡有颗粒/杂物（重复稍开再关、清除卡住颗粒后恢复）？
+  why: 对应 §6 6-r4“Jammed particles between gate and body internals→略微开启重复关闭、清除卡住颗粒；气动/液动必要时重新调整连接叉或行程”。
+  options:
+  - key: "yes"
+    text: 是，闸板与阀体内部之间卡颗粒/杂物
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，闸板与阀体内部未见卡颗粒
+    then: q3
+  - key: "unknown"
+    text: 不确定，未检查或无法判断
+    then: q3
+- id: q3
+  ask: 检查阀杆螺母（或连接叉）与阀体 chest 之间：是否卡有颗粒/杂物？
+  why: 对应 §6 6-r5“Jammed particles between stem nut, resp. clevis and body chest→略微开启重复关闭、清除卡住颗粒；气动/液动必要时重新调整连接叉或行程”。
+  options:
+  - key: "yes"
+    text: 是，阀杆螺母/连接叉与阀体 chest 之间卡颗粒/杂物
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，该处未见卡颗粒
+    then: q4
+  - key: "unknown"
+    text: 不确定，未检查或无法判断
+    then: q4
+- id: q4
+  ask: 隔离、泄压并拆下阀门检查阀体密封：是否已损坏/磨损（需按说明更换密封）？
+  why: 对应 §6 6-r6“Body seal damaged→拆下阀门，按说明更换密封”；§5.4 说明若通孔 passage 泄漏多数为阀体密封损坏/磨损，且阀体密封只能在阀门从管线拆下后由培训人员更换或返厂。
+  options:
+  - key: "yes"
+    text: 是，阀体密封损坏或磨损
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，阀体密封未见损坏/磨损
+    other: 手册通孔流道泄漏条目 6-r3～6-r6 仅列“闸板未完全关闭、闸板与阀体内部之间卡颗粒、阀杆螺母/连接叉与阀体 chest 之间卡颗粒、阀体密封损坏”。若均已排除仍内漏，请复核关闭行程/限位、闸板与阀体内部清洁度及阀体密封状态，并联系 WEY/SISTAG 技术服务；严禁带压拆阀或强行关阀。
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断阀体密封状态
+    other: 尚未确认阀体密封状态。请隔离、泄压、排空并挂牌上锁后由受训人员检查，或联系 WEY/SISTAG 技术服务；严禁带压拆阀。
+causes:
+- id: c1
+  cause: 闸板未完全关闭
+  prior: high
+  confirm: 核对开关行程/限位/指示发现闸板未完全关闭，或稍开再重复关闭动作后内漏消失
+  fix: 略微开启阀门并重复关闭动作，清除卡住的颗粒（Open valve slightly and repeat closing action；Remove jammed particles）；若为电动执行器，按供应商建议检查并可能重新设定开关（Check, possibly reset switches (upon supplier’s recommendation)）；按 §4.6 核对相序、限位开关/扭矩开关设定，按供应商说明书调整
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r3（§6 Trouble Shooting，p13，第2组第1行）
+    quote: Valve gate not completely closed
+- id: c2
+  cause: 颗粒卡在闸板与阀体内部之间
+  prior: high
+  confirm: 隔离泄压后检查发现颗粒/杂物卡在闸板与阀体内部之间，稍开再关并清除卡住颗粒后内漏消失
+  fix: 略微开启阀门并重复关闭动作，清除卡住的颗粒（Open valve slightly and repeat closing action；Remove jammed particles）；气动/液动执行器必要时检查并重新调整连接叉或行程（Check, if necessary new setting of clevis, resp. stroke）；电动执行器按供应商建议检查/可能重设开关
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r4（§6 Trouble Shooting，p13，第2组第2行）
+    quote: Jammed particles between gate and body internals
+- id: c3
+  cause: 颗粒卡在阀杆螺母（或连接叉）与阀体 chest 之间
+  prior: high
+  confirm: 隔离泄压后检查发现颗粒/杂物卡在阀杆螺母/连接叉与阀体 chest 之间，清除后闸板能完全关闭且内漏消失
+  fix: 略微开启阀门并重复关闭动作，清除卡住的颗粒（Open valve slightly and repeat closing action；Remove jammed particles）；气动/液动执行器必要时检查并重新调整连接叉或行程（Check, if necessary new setting of clevis, resp. stroke）；电动执行器按供应商建议检查/可能重设开关
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r5（§6 Trouble Shooting，p13，第2组第3行）
+    quote: Jammed particles between stem nut, resp. clevis and body chest
+- id: c4
+  cause: 阀体密封损坏
+  prior: medium
+  confirm: 拆下阀门检查发现阀体密封损坏/磨损，按说明更换密封后内漏消失
+  fix: 拆下阀门，按说明更换密封（Remove valve, replace seals according to instruction）；§5.4 阀体密封只能在阀门从管线拆下后由培训人员按说明更换或返厂，现场不得带压或在线拆阀体密封
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r6（§6 Trouble Shooting，p13，第2组第4行）
+    quote: Body seal damaged
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 大量泄漏时立即停机并隔离泄压；检查/拆阀前必须隔离、泄压、排空、切断气/液/电源并防误动作（LOTO），严禁带压拆阀体、执行器或密封。电动执行器检查须由合格电工按供应商说明书断电挂牌；气动/液动须泄压并断开供气/供油；作 head/end-of-line valve 时下游侧人员不可及，危险介质泄漏口须接至受控排放。手册缺 LOTO 细化、有限空间、气体检测、临水防坠与残余介质洗消条款，按项目安全门补充。

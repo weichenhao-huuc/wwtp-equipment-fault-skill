@@ -180,3 +180,6 @@
 {"id": "up180", "type": "uv-disinfection", "answers": ["uv_low", "fouled"], "expect_outcome": "o_quartz_sensor_fouled", "expect_level": "confirmed"}
 {"id": "up181", "type": "uv-disinfection", "answers": ["temp", "reactor"], "expect_outcome": "o_reactor_overtemp", "expect_level": "confirmed"}
 {"id": "up182", "type": "uv-disinfection", "answers": ["offspec", "adjusting"], "expect_outcome": "o_uv_adjusting", "expect_level": "suspected"}
+{"id": "up183", "type": "knife-gate-valve", "answers": ["leak", "chest", "untight"], "expect_outcome": "o_chest_tight", "expect_level": "confirmed"}
+{"id": "up184", "type": "knife-gate-valve", "answers": ["not_movable", "actuating"], "expect_outcome": "o_actuating", "expect_level": "suspected"}
+{"id": "up185", "type": "knife-gate-valve", "answers": ["supply_loss", "pipe"], "expect_outcome": "o_control_pipe", "expect_level": "confirmed"}

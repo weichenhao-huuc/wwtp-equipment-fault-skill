@@ -49,3 +49,5 @@
 {"id": "un49", "text": "Spektron UV 消毒装置 UV 强度过低报警，石英套管结垢", "expect": "type:uv-disinfection"}
 {"id": "un50", "text": "紫外线消毒反应器灯管故障，控制柜 EVG 过温", "expect": "type:uv-disinfection"}
 {"id": "un51", "text": "UV 消毒设备流量计信号故障，4-20mA 越界", "expect": "type:uv-disinfection"}
+{"id": "un52", "text": "车间刀闸阀两片阀体接合面漏水", "expect": "type:knife-gate-valve"}
+{"id": "un53", "text": "气动刀闸阀开关行程中途停住", "expect": "type:knife-gate-valve"}

@@ -1,0 +1,95 @@
+id: valve-knife-wey-mf-mg-mh-gate-not-movable
+equipment: WEY MF/MG/MH 刀闸阀
+applies_to:
+  brand: WEY（SISTAG）
+  series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+  models:
+  - "WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"
+title: WEY MF/MG/MH 刀闸阀阀门不动作（执行部件损坏、阀门堵塞或闸板污染）
+phenomenon:
+- WEY MF/MG/MH 刀闸阀阀门不动作
+- WEY 刀闸阀阀门不动作
+- WEY 刀闸阀不动作
+- WEY 刀闸阀闸板无法移动
+- WEY 刀闸阀打不开也关不上
+- WEY 刀闸阀卡死不动
+- WEY MF 刀闸阀 gate 无法动作
+- WEY 刀闸阀执行后闸板不动
+triage:
+- id: q1
+  ask: 隔离、泄压并采取防误动作措施后，按执行器类型检查执行部件：手动阀杆/阀杆螺母是否卡涩或损坏；气动/液动供压、电磁阀通电/损坏、液压缸密封是否正常；电动电源、电机、限位开关、齿轮/阀杆/阀杆螺母是否损坏（清洁润滑或更换损坏件后应恢复）？
+  why: 对应 §6 6-r9“Actuating components damaged→按手动/气动液动/电动分列检查、清洁、润滑，必要时更换损坏部件”；手册未细列具体轴承/齿轮断裂，保持原笼统原因。
+  options:
+  - key: "yes"
+    text: 是，按执行器类型检查发现执行部件损坏/卡涩
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，执行部件检查未见异常
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未完成执行部件检查
+    then: q2
+- id: q2
+  ask: 隔离、泄压、排空后拆下阀门检查：阀门是否堵塞（阀腔/流道被杂物、沉积物堵住）？
+  why: 对应 §6 6-r10“Valve clogged→拆下阀门清洁，必要时完全解体”。
+  options:
+  - key: "yes"
+    text: 是，阀门堵塞
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，阀门未见堵塞
+    then: q3
+  - key: "unknown"
+    text: 不确定，未拆阀检查或无法判断
+    then: q3
+- id: q3
+  ask: 检查闸板表面：是否被污染物/粘附物覆盖、结垢或粘料导致闸板无法动作？
+  why: 对应 §6 6-r11“Valve gate contaminated→拆下阀门清洁，必要时完全解体”。
+  options:
+  - key: "yes"
+    text: 是，闸板表面污染/粘附物导致动作受阻
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，闸板表面未见污染/粘附
+    other: 手册阀门不动作条目 6-r9～6-r11 仅列“执行部件损坏、阀门堵塞、闸板污染”。若均已排除仍不动作，请复核执行器输出/供压/供电、限位开关/扭矩开关设定及闸板/阀杆状态，并联系 WEY/SISTAG 技术服务；电动执行器内部排故以执行器供应商说明书为准，严禁带压拆阀。
+  - key: "unknown"
+    text: 不确定，无法判断闸板是否污染
+    other: 尚未确认闸板污染或阀门堵塞状态。请隔离、泄压、排空并挂牌上锁后由受训人员检查，或联系 WEY/SISTAG 技术服务；严禁带压拆阀或强行操作。
+causes:
+- id: c1
+  cause: 执行部件损坏（按手动/气动/液动/电动分列检查）
+  prior: high
+  confirm: 按执行器类型检查发现执行部件损坏或卡涩，经清洁、润滑、调整或更换损坏部件后闸板动作恢复
+  fix: 按 §6 6-r9 分执行器处理——手动阀：检查、清洁阀杆或阀杆螺母，必要时更换并润滑；气动/液动：检查供压、电磁阀是否通电、电磁阀是否损坏、液压缸/密封是否损坏，清洁润滑并按供应商说明必要时更换损坏部件；电动：检查是否有电流、电机是否损坏、限位开关是否损坏或调整不当、齿轮/阀杆/阀杆螺母是否损坏，清洁润滑并按供应商说明必要时更换损坏部件（Electrically actuated valves 第1项电流存在检查原文为 Check if current exists）
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r9（§6 Trouble Shooting，p13，第4组第1行）
+    quote: Actuating components damaged
+- id: c2
+  cause: 阀门堵塞
+  prior: medium
+  confirm: 隔离泄压并拆下阀门检查发现阀腔/流道堵塞，清洁（必要时完全解体）后闸板动作恢复
+  fix: 拆下阀门，清洁，必要时完全解体（remove valve, clen, possibly disassemble completely；`clen` 为手册原文拼写，疑为 clean）
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r10（§6 Trouble Shooting，p13，第4组第2行）
+    quote: Valve clogged
+- id: c3
+  cause: 闸板污染
+  prior: medium
+  confirm: 隔离泄压并拆下阀门检查发现闸板表面污染物/粘附物，清洁（必要时完全解体）后闸板动作恢复
+  fix: 拆下阀门，清洁，必要时完全解体（remove valve, clen, possibly disassemble completely；`clen` 为手册原文拼写，疑为 clean）
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r11（§6 Trouble Shooting，p13，第4组第3行）
+    quote: Valve gate contaminated
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 拆阀或检查执行器前必须隔离、泄压、排空、切断气/液/电源并防误动作（LOTO），严禁带压拆执行器/阀体；带压时原则上不得拆执行器（§7 末段）。电动执行器断电挂牌并由合格电工按供应商说明书检查；气动执行器确认气缸/管路已泄压；液动执行器泄压并断开供油；自动阀运动部位必须有护罩/围栏，未加护罩不得投运（§4.2）。卡阻/堵塞时严禁强行操作，防止闸板或执行器损坏；手册缺 LOTO 细化、有限空间、气体检测、临水防坠与残余介质洗消条款，按项目安全门补充。

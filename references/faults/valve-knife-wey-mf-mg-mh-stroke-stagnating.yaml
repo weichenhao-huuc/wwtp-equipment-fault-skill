@@ -1,0 +1,119 @@
+id: valve-knife-wey-mf-mg-mh-stroke-stagnating
+equipment: WEY MF/MG/MH 刀闸阀
+applies_to:
+  brand: WEY（SISTAG）
+  series: WEY KNIFE GATE VALVE MF / MG / MH（2.30.12，Version 2016.07）
+  models:
+  - "WEY Knife Gate Valve MF / MG / MH 三系列共用 2.30.12 Version 2016.07 同一手册与同一故障表；具体型号、DN、PN、法兰钻孔、材质、介质温度、执行器配置按铭牌与项目资料；不并入 VM、VL、VS、FB、W、HSI、SG、DB、TI3 等其他系列，不并入 AVK 702/715、DeZURIK、Stafsjö、Orbinox、GEFA 或渠道闸门/启闭机"
+title: WEY MF/MG/MH 刀闸阀关/开行程中止或停滞（供压不足、电磁阀脏堵、活塞杆密封损坏或阀门堵塞）
+phenomenon:
+- WEY MF/MG/MH 刀闸阀关/开行程中止或停滞
+- WEY 刀闸阀开关行程中止或停滞
+- WEY 刀闸阀行程中止或停滞
+- WEY 刀闸阀开关中途停住
+- WEY 刀闸阀动作中途卡滞
+- WEY 刀闸阀行程走走停停
+- WEY MF 刀闸阀开关行程停滞
+- WEY 气动/液动刀闸阀行程中止
+triage:
+- id: q1
+  ask: 隔离、泄压并采取防误动作措施后，检查供气/供液压力：是否供压不足（低于项目要求/执行器需要，且未超允许上限）？
+  why: 对应 §6 6-r12“Insufficient supply pressure→检查供压，必要时提高供压”（气动/液动执行器）。
+  options:
+  - key: "yes"
+    text: 是，供气/供液压力不足
+    conclude:
+    - c1
+  - key: "no"
+    text: 否，供压正常或未见不足
+    then: q2
+  - key: "unknown"
+    text: 不确定，尚未检查供压
+    then: q2
+- id: q2
+  ask: 检查电磁阀：是否脏堵/卡滞（拆下清洗电磁阀，必要时加装过滤器后应恢复）？
+  why: 对应 §6 6-r13“Solenoid valve dirty→拆下清洗电磁阀，必要时加装过滤器”。
+  options:
+  - key: "yes"
+    text: 是，电磁阀脏堵/卡滞
+    conclude:
+    - c2
+  - key: "no"
+    text: 否，电磁阀未见脏堵
+    then: q3
+  - key: "unknown"
+    text: 不确定，未检查或无法判断电磁阀状态
+    then: q3
+- id: q3
+  ask: 隔离泄压并断开气/液供应后检查气缸/活塞杆密封：活塞杆密封是否损坏（需清洁并更换、润滑气缸密封）？
+  why: 对应 §6 6-r14“Piston rod seal damaged→拆下清洁活塞杆密封，更换并润滑气缸密封”。
+  options:
+  - key: "yes"
+    text: 是，活塞杆密封损坏
+    conclude:
+    - c3
+  - key: "no"
+    text: 否，活塞杆密封未见损坏
+    then: q4
+  - key: "unknown"
+    text: 不确定，未拆检或无法判断活塞杆密封状态
+    then: q4
+- id: q4
+  ask: 检查阀门是否堵塞（阀腔/流道被杂物、沉积物堵住，清洁并润滑后应恢复）？
+  why: 对应 §6 6-r15“Valve clogged→清洁阀门并润滑”；与 6-r10 同原因文字但分属不同现象组（阀门不动作/行程中止），按原表分别保留。
+  options:
+  - key: "yes"
+    text: 是，阀门堵塞
+    conclude:
+    - c4
+  - key: "no"
+    text: 否，阀门未见堵塞
+    other: 手册关/开行程中止或停滞条目 6-r12～6-r15 仅列“供压不足、电磁阀脏堵、活塞杆密封损坏、阀门堵塞”。若均已排除仍行程停滞，请复核气动/液动供压与附件、执行器输出及阀门内部状态，并联系 WEY/SISTAG 技术服务；严禁带压拆阀或超允许压力供压。
+  - key: "unknown"
+    text: 不确定，无法判断阀门是否堵塞
+    other: 尚未确认阀门堵塞或执行器附件状态。请隔离、泄压、排空并挂牌上锁后由受训人员检查，或联系 WEY/SISTAG 技术服务；严禁带压拆阀或超允许压力供压。
+causes:
+- id: c1
+  cause: 供气/供液压力不足
+  prior: high
+  confirm: 检查供压发现低于执行器要求/项目规定，调整至正常范围后行程恢复（不得超过允许上限）
+  fix: 检查供压，必要时提高供压（Check supply pressure, possibly increase supply pressure）；按 §4.4 气动最大罐压不得超过 8 bar（含故障状态），仅用符合 ISO 8573-1 Class 4/5 的干燥过滤空气；不得超项目文件/执行器允许压力，不得带压拆管
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r12（§6 Trouble Shooting，p13，第5组第1行）
+    quote: Insufficient supply pressure
+- id: c2
+  cause: 电磁阀脏堵
+  prior: medium
+  confirm: 隔离泄压后检查电磁阀发现脏堵/卡滞，拆下清洗（必要时加装过滤器）后行程恢复
+  fix: 拆下清洗电磁阀，必要时加装过滤器（Remove and clean solenoid valve, possibly install filter）；清洗前切断电源并隔离泄压，按供应商说明复装
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r13（§6 Trouble Shooting，p13，第5组第2行）
+    quote: Solenoid valve dirty
+- id: c3
+  cause: 活塞杆密封损坏
+  prior: medium
+  confirm: 隔离泄压并断开供气/供油后检查活塞杆密封/气缸密封发现损坏，清洁、更换并润滑后行程恢复
+  fix: 拆下并清洁活塞杆密封，更换并润滑气缸密封（Remove and clean piston rod seal, exchange and lubricate cylinder seals）；按 §5.5 带缓冲气缸的活塞杆密封自润滑，气缸任何泄漏需更换全部密封件；备件规格按执行器供应商说明书确认
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r14（§6 Trouble Shooting，p13，第5组第3行）
+    quote: Piston rod seal damaged
+- id: c4
+  cause: 阀门堵塞
+  prior: medium
+  confirm: 隔离泄压后检查发现阀腔/流道堵塞，按说明清洁阀门并润滑后行程恢复
+  fix: 清洁阀门并润滑（Clean valve and lubricate）；按 §5.5 闸板按工况清洁并轻微润滑；不得带压拆阀，清理时防止残余介质喷出
+  sources:
+  - type: manual
+    doc: valve-knife-wey-mf-mg-mh
+    section: 6-r15（§6 Trouble Shooting，p13，第5组第4行）
+    quote: Valve clogged
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 拆检电磁阀/气缸或清阀前必须隔离、泄压、排空、切断气/液/电源并防误动作（LOTO），严禁带压拆阀体或执行器；电动/气动执行器检修先断电断气并确认储能已释放；提高供压不得超气动最大罐压 8 bar、MAX 工作压力（≤0.73×室温最大公称压力）或项目文件限值；气动/液动不得瞬时关闭以免压力冲击；自动阀运动部位必须有护罩/围栏，未加护罩不得投运（§4.2）。手册缺 LOTO 细化、有限空间、气体检测、临水防坠与残余介质洗消条款，按项目安全门补充。
