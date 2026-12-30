@@ -605,6 +605,27 @@ categories:
               - pump-ksb-etanorm-seal-leak
               - pump-ksb-etanorm-vibration
               - pump-ksb-etanorm-pump-temp
+      - id: internal-recirculation-pump
+        name: 内回流泵/混合液回流泵
+        status: active
+        aka: [内回流泵, 混合液回流泵, 硝化液回流泵, 穿墙回流泵, 超低扬程回流泵, 螺旋桨式回流泵, PP回流泵]
+        typical_locations: [A/O 生化池, AAO 生化池, 缺氧池与好氧池之间, 污泥回流泵房, 二沉池回流泵房]
+        traits: [潜没在液下运行、电机与泵一体, 无外露联轴器, 超低扬程大流量、螺旋桨/轴流叶轮, 常见穿墙孔、导流筒或弯管排水连接、导杆安装]
+        excludes: [潜水排污泵（中高扬程、通道/切割叶轮，不是超低扬程螺旋桨）, 潜水搅拌器/推流器（只搅拌推流，无穿墙/导流筒排水连接）, 干式端吸离心泵, 轴流泵/混流泵（干式或不同结构）, 自吸泵]
+        note: 当前收录 1 个 active 系列：Xylem Flygt 4600（PP 4630/PP 4640 配置，line `flygt-4600`，主源为原厂俄文 IOM 882243_21.0，2020-04-28，64 页，第三方经销商托管）。本 line 只收 PP 泵配置，不收同手册的 SR 混合器，也不收 PP 4650/4660/4670/4680、潜污泵、搅拌器/推流器或干式轴流泵。第 7 章 7.2–7.4 共 3 个现象、12 条原因（7.2 不能启动 4 条、7.3 快速启停 1 条、7.4 启动但电机保护动作 7 条）；手册未给低流量/振动/泄漏故障表，不补造。尚未检索到同型号同系列 L2 公开故障案例，不以跨品牌/跨型号案例冒充型号级覆盖。
+        lines:
+          - id: flygt-4600
+            brand: Xylem Flygt（飞力）
+            series: 4600 系列（PP 4630/PP 4640）
+            models: ["Xylem Flygt PP 4630 / PP 4640（4600 系列超低扬程螺旋桨式内回流泵；手册 882243_21.0 覆盖 SR/PP 4630/4640，版本代码 310/390/412/492；本 line 只收 PP 泵配置 PP4630/PP4640，不收 SR 混合器、PP4650/4660/4670/4680；具体型号/版本/材质/电机/防爆/导流筒与穿墙连接按铭牌）"]
+            status: active
+            manual: flygt-4600
+            aliases: [Flygt PP4630, Flygt PP4640, Flygt 4630, Flygt 4640, Flygt 4600, 飞力 4600, 飞力 PP4630, 飞力 PP4640, Xylem 4600, PP4630, PP4640]
+            note: 主源为 Xylem/Flygt 原厂俄文 IOM《Flygt SR/PP 4630/4640》882243_21.0（2020-04-28，64 页，PDF 元数据 author FLYGT，subject Flygt SR/PP 4630/4640；第三方经销商 aquanvk.ru 托管原厂完整 PDF；references/manuals/flygt-4600.md）。本 line 只收 PP 4630/PP 4640 内回流泵配置，不收同一手册的 SR 混合器，不收 PP 4650/4660/4670/4680 或其他 Flygt 系列；不套用潜污泵、搅拌器/推流器、干式端吸泵或轴流泵。仅收手册第 7 章故障表：7.2 不能启动 4 行、7.3 快速启停 1 行、7.4 启动但电机保护动作 7 行，共 3 条条目 / 12 条原因；原文多处称机组为“перемешивающее устройство”（混合器/机组），射流环/混合器桨叶尺寸属 SR 配置限定，条目仅取电机、供电、控制回路、螺旋桨卡阻、轴承、介质密度相关通用行，现场检查按 PP 泵导杆/导流筒，不把射流环写成 PP 泵部件。安全门引 CJJ 60-2011 3.2.4/3.2.5；手册未给振动、轴承温度、绝缘或热保护数值阈值，不编造。暂无同型号 L2 公开案例。
+            entries:
+              - pump-flygt-4600-wont-start
+              - pump-flygt-4600-rapid-cycle
+              - pump-flygt-4600-motor-trip
 
   - id: screening
     name: 格栅/拦污设备

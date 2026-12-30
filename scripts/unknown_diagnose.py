@@ -60,6 +60,7 @@ CARD_TO_TYPE = {
     "pump_screw": "screw-pump",
     "pump_dosing": "dosing-pump",
     "pump_end_suction": "end-suction-pump",
+    "pump_internal_recirculation": "internal-recirculation-pump",
     "screen_bar": "bar-screen",
     "screen_drum": "drum-screen",
     "blower_roots": "roots-blower",

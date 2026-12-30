@@ -236,6 +236,12 @@ manuals:
     - https://hydrounit.ru/produkty/flygt-n-3400/
     - https://hydrounit.ru/wp-content/uploads/TS.N3001-2.pdf
     - https://www.xylem.com/en-vi/products--services/pumps-packaged-pump-systems/pumps/submersible-pumps/wastewater-pumps/n-technology-pumps/n-3400/
+  flygt-4600:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://www.aquanvk.ru/upload/iblock/b37/Rukovodstvo-po-ustanovke_-ekspluatatsii-i-tekhnicheskomu-obsluzhivaniyu-SR4630_SR4640_PP4630_PP4640.pdf
+    note: Xylem/Flygt 原厂俄文《Руководство по установке, эксплуатации и техобслуживанию》Flygt SR/PP 4630/4640，文档号 882243_21.0，ValidFrom 2020-04-28，64 页，PDF 元数据 author FLYGT、subject Flygt SR/PP 4630/4640；由俄罗斯经销商 aquanvk.ru 托管，不是 Xylem 官网直链，故记第三方副本。只收 PP 4630/PP 4640 内回流泵配置；同手册 SR 混合器不纳入。对照 4650/4660 IOM 882245_20.0（hydrounit.ru）仅核对，不拼版；老版英文 892344/08 仅见 ManualsLib 目录索引，不引用。本地副本：`C:\Users\31315\AppData\Local\Temp\flygt4600_task123\ru_4630_4640.pdf`。
+    excerpt_date: '2026-12-30'
   flygt-3531:
     source_tier: third_party_copy
     verified_at: '2026-12-29'

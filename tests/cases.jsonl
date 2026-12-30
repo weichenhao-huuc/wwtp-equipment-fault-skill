@@ -797,3 +797,6 @@
 {"id": "c797", "kind": "diagnose", "text": "KSB Etanorm 轴封泄漏量过大", "expect": "pump-ksb-etanorm-seal-leak"}
 {"id": "c798", "kind": "diagnose", "text": "KSB Etanorm 运行振动", "expect": "pump-ksb-etanorm-vibration"}
 {"id": "c799", "kind": "diagnose", "text": "KSB Etanorm 泵温升不可允许", "expect": "pump-ksb-etanorm-pump-temp"}
+{"id": "c800", "kind": "diagnose", "text": "Flygt 4600 不能启动", "expect": "pump-flygt-4600-wont-start"}
+{"id": "c801", "kind": "diagnose", "text": "Flygt 4600 频繁启停", "expect": "pump-flygt-4600-rapid-cycle"}
+{"id": "c802", "kind": "diagnose", "text": "Flygt 4600 启动后跳闸", "expect": "pump-flygt-4600-motor-trip"}
