@@ -1,0 +1,263 @@
+id: vertical-multistage-pump-grundfos-cr-motor-not-run
+equipment: 立式多级离心泵（GRUNDFOS CR、CRI、CRN 1s–255）
+applies_to:
+  brand: GRUNDFOS（格兰富）
+  series: CR、CRI、CRN 1s–255
+  models:
+  - CR、CRI、CRN 1s–255（裸轴或预装 0.37–200 kW、50/60 Hz IEC 电机；具体型号/配置按铭牌）
+title: GRUNDFOS CR/CRI/CRN 1s–255 电机启动后不运行（含电机保护断路器未跳闸但电机不运行）
+phenomenon:
+- 电机启动后不运行
+- 电机保护断路器未跳闸但电机不运行
+- 电机启动没反应
+- 接触器不吸合
+- GRUNDFOS CR 电机启动后不运行
+- CR/CRI/CRN 电机不转
+- 格兰富立式多级泵启动后电机不运行
+- 立式多级离心泵通电后不启动
+- 立式多级泵电机保护断路器没跳闸但电机不转
+triage:
+- id: q1
+  ask: 停机断电挂牌后由合格电工核对：主电源是否处于断开状态（断路器/隔离开关分闸、供电失电或接线断开）？
+  why: 手册第 35 页 10.1-r1（10.4-r1 同文重复）：电机启动后不运行／电机保护断路器未跳闸但电机不运行 — 电源断开。 / 连接电源。
+  options:
+  - key: a
+    text: 确认：主电源断开、失电或供电接线断开
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合（主电源已送电、接线未见断开）
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 由合格电工检查熔断器：是否确认「一个或多个保险丝熔断」？
+  why: 手册第 35 页 10.1-r2（10.4-r2 同文重复）：电机启动后不运行 — 一个或多个保险丝熔断。 / 更换保险丝。
+  options:
+  - key: a
+    text: 确认：一个或多个保险丝熔断
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合（熔断器导通正常）
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 检查电机保护断路器：是否已跳闸或曾跳闸未复位？
+  why: 手册第 35 页 10.1-r3：电机启动后不运行 — 电机保护断路器跳闸。 / 复位电机保护断路器。
+  options:
+  - key: a
+    text: 确认：电机保护断路器跳闸
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合（断路器未跳闸）
+    then: q4
+  - key: c
+    text: 看不出来/未检查
+    then: q4
+- id: q4
+  ask: 检查热保护：是否已跳闸或曾动作未复位？
+  why: 手册第 35 页 10.1-r4（10.4-r3 同文重复）：电机启动后不运行／断路器未跳闸但电机不运行 — 热保护跳闸。 / 重新合上热保护。
+  options:
+  - key: a
+    text: 确认：热保护跳闸
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合（热保护未动作）
+    then: q5
+  - key: c
+    text: 看不出来/未检查
+    then: q5
+- id: q5
+  ask: 由合格电工检查电机保护断路器主接点和线圈：是否确认「主接点接触不良或者线圈故障」？
+  why: 手册第 35 页 10.1-r5（10.4-r4 同文重复）：电机启动后不运行 — 电机保护断路器的主接点接触不良或者线圈故障。 / 更换触点或电磁线圈。
+  options:
+  - key: a
+    text: 确认：电机保护断路器主接点接触不良或线圈故障
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来/未检查
+    then: q6
+- id: q6
+  ask: 检查控制回路（控制电源、按钮、继电器、接线等）：是否确认「控制回路故障」？
+  why: 手册第 35 页 10.1-r6（10.4-r5 同文重复）：电机启动后不运行 — 控制回路故障。 / 修理控制回路。
+  options:
+  - key: a
+    text: 确认：控制回路故障
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来/未检查
+    then: q7
+- id: q7
+  ask: 由合格电工按随机电机资料检查电机：是否确认「电机故障」？
+  why: 手册第 35 页 10.1-r7：电机启动后不运行 — 电机故障。 / 更换电机。
+  options:
+  - key: a
+    text: 确认：电机故障
+    conclude:
+    - c7
+  - key: b
+    text: 未见/不符合（以上 10.1/10.4 所列原因均未对上）
+    other: 手册第 10 章 10.1 与 10.4 所列原因均未对上；请保持停机断电挂牌上锁，由合格电工复核主电源、熔断器、断路器、热保护、控制回路和电机，并核对随机电机说明书与铭牌；不要带电拆检或短接保护，手册未给电压/电流/绝缘/热保护整定值，不套用其他泵型参数。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册第 10 章 10.1 与 10.4 所列原因均未对上；请保持停机断电挂牌上锁，由合格电工复核主电源、熔断器、断路器、热保护、控制回路和电机，并核对随机电机说明书与铭牌；不要带电拆检或短接保护，手册未给电压/电流/绝缘/热保护整定值，不套用其他泵型参数。
+causes:
+- id: c1
+  cause: 电源断开（供电分闸、失电或接线断开）
+  prior: high
+  confirm: 停机断电挂牌后由合格电工核对主电源、断路器/隔离开关及供电接线是否断开或失电
+  fix: 按手册连接电源；查明断开或失电原因并由合格电工恢复供电后再试运行
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r1
+    quote: 电源断开。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r1
+    quote: 连接电源。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r1
+    quote: 电源断开。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r1
+    quote: 连接电源。
+- id: c2
+  cause: 一个或多个保险丝熔断
+  prior: high
+  confirm: 停机断电挂牌后由合格电工检查熔断器是否熔断
+  fix: 更换保险丝；查明熔断原因后恢复供电
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r2
+    quote: 一个或多个保险丝熔断。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r2
+    quote: 更换保险丝。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r2
+    quote: 一个或多个保险丝熔断。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r2
+    quote: 更换保险丝。
+- id: c3
+  cause: 电机保护断路器跳闸
+  prior: high
+  confirm: 检查电机保护断路器是否跳闸或曾跳闸未复位
+  fix: 复位电机保护断路器；先查明跳闸原因，不得反复强制复位
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r3
+    quote: 电机保护断路器跳闸。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r3
+    quote: 复位电机保护断路器。
+- id: c4
+  cause: 热保护跳闸
+  prior: high
+  confirm: 检查热保护是否跳闸或曾动作未复位
+  fix: 重新合上热保护；先查明动作原因，不得反复强制复位
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r4
+    quote: 热保护跳闸。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r4
+    quote: 重新合上热保护。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r3
+    quote: 热保护跳闸。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r3
+    quote: 重新合上热保护。
+- id: c5
+  cause: 电机保护断路器主接点接触不良或线圈故障
+  prior: medium
+  confirm: 停机断电挂牌后由合格电工检查电机保护断路器主接点接触情况与线圈状态
+  fix: 更换触点或电磁线圈
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r5
+    quote: 电机保护断路器的主接点接触不良或者线圈故障。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r5
+    quote: 更换触点或电磁线圈。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r4
+    quote: 电机保护断路器的主接点接触不良或者线圈故障。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r4
+    quote: 更换触点或电磁线圈。
+- id: c6
+  cause: 控制回路故障
+  prior: medium
+  confirm: 停机断电挂牌后由合格电工检查控制电源、按钮、继电器及控制回路接线
+  fix: 修理控制回路
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r6
+    quote: 控制回路故障。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r6
+    quote: 修理控制回路。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r5
+    quote: 控制回路故障。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.4-r5
+    quote: 修理控制回路。
+- id: c7
+  cause: 电机故障
+  prior: low
+  confirm: 由合格电工按随机电机资料检查电机（绕组、接线、轴承等）；确认前不要盲目更换电机
+  fix: 更换电机；拆装和电气检查由合格人员执行
+  sources:
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r7
+    quote: 电机故障。
+  - type: manual
+    doc: vertical-multistage-pump-grundfos-cr
+    section: 10.1-r7
+    quote: 更换电机。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 发现断轴、电机严重故障、突发异常声响或振动、轴承温升过高、仪表显示过低/过高或管道阀门大量漏水时立即停机。本手册第 10 章警告：对产品进行任何操作前必须先关闭电源并确保电源不会被意外接通；作业时确保产品处于稳定位置；接触毒性或腐蚀性液体时穿戴个人防护装备并收集安全处置泄漏液；高温或低温表面防误触。检查电源、熔断器、断路器或控制回路前必须停机断电挂牌上锁（LOTO），电气检查由合格电工执行，严禁带电拆线或短接保护；手册未给电压/电流/绝缘/热保护整定值，不套用其他泵型数值。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 多台泵由同一台变压器供电时，排故后应逐台间隔启动，避免同时启动造成电压/电流冲击。

@@ -485,3 +485,6 @@
 {"text": "单级双吸轴向剖分蜗壳泵振动大", "expect": "type:double-suction-pump", "id": "i491"}
 {"text": "水平中开双吸离心泵流量不足", "expect": "type:double-suction-pump", "id": "i492"}
 {"text": "KSB Omega 双吸泵电机过载", "expect": "line:ksb-omega", "id": "i493"}
+{"text": "格兰富 CR 45 立式多级离心泵电机启动后不运行，电源断开", "expect": "line:vertical-multistage-pump-grundfos-cr", "id": "i494"}
+{"text": "Grundfos CR 立式多级离心泵性能不恒定，流量波动", "expect": "line:vertical-multistage-pump-grundfos-cr", "id": "i495"}
+{"text": "立式多级离心泵轴封出现泄漏", "expect": "type:vertical-multistage-pump", "id": "i496"}

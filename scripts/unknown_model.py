@@ -109,6 +109,18 @@ TYPE_CARDS = {
         "media": "拍铭牌、控制面板报警、导杆/导流筒/穿墙孔、螺旋桨缠绕情况和接线盒照片；确认具体型号/配置后再查对应条目。",
         "safety": "停泵断电挂牌上锁，确认螺旋桨停稳；进入池内按有限空间规程；不得带电清障/盘车，不得反复强制复位电机保护。",
     },
+    "pump_vertical_multistage": {
+        "name": "立式多级离心泵（未确认系列/型号）",
+        "status": "active",
+        "checks": [
+            "先分清现象：电机启动后不运行/保护断路器未跳闸但电机不运行；保护断路器电源接通立即跳闸或偶尔跳闸；性能不恒定；泵运行但不出水；关机时反向运行；轴封泄漏；噪音。其他如轴承温度高、振动烈度超标、独立电机过载不在本七类故障内。",
+            "停机断电挂牌后由合格电工核对主电源、熔断器、保护断路器/热保护、控制回路与电机；泵不出水时核对转向（按电机风扇罩箭头）、底阀/止回阀和进水管泄漏/进气；关机反转要与启动旋向错误区分。",
+            "核对入口压力、吸入管路与最小流量条件；检查进水管/泵内堵塞和泵内积气；轴封泄漏先排除磨合期正常微渗再怀疑轴封损坏；噪音检查入口汽蚀、泵轴摩擦，并在配变频器运行时才核对变频器噪音项。",
+            "启动前必须先加注并排尽空气，严禁干转和出口阀关闭运行；未确认型号不输出电压/电流/绝缘、保护整定值、NPSH 数值、最小流量、轴承/轴封型号、扭矩、振动/噪声/温度阈值，不套用其他泵参数。",
+        ],
+        "media": "拍铭牌（品牌/系列/型号/功率/频率/序列号）、控制柜/保护断路器/接线、入口压力表与管路、泵头排气阀、轴封泄漏部位、电机风扇罩箭头与变频器配置照片或视频；确认具体型号后再查对应条目。",
+        "safety": "检查电机、接线、控制回路、泵头、轴封或管路前必须停机、切断电源、验电并挂牌上锁（LOTO），电气检查由合格电工执行；确认泵完全停稳并关闭进出口阀、泄压后再作业；启动前必须加注液体并排气，严禁干转和出口阀关闭运行；出现漏电、冒烟、焦糊、电机严重故障、异常声响/振动、轴承温升过高或大量漏水立即停机断电撤人；接触高温/低温表面、毒性或腐蚀性液体按现场规程佩戴防护；未知型号不输出具体阈值、部件型号或保护整定值。",
+    },
     "pump_end_suction": {
         "name": "干式安装端吸离心泵（未确认系列/型号）",
         "status": "active",
@@ -627,6 +639,8 @@ def classify_type(text: str):
         return "pump_internal_recirculation"
     if any(k in text for k in ("双吸中开离心泵", "双吸中开泵", "双吸泵", "双吸中开", "中开式双吸", "水平中开泵", "水平中开离心泵", "单级双吸", "单级双吸离心泵", "双吸离心泵", "卧式双吸", "卧式单级双吸", "轴向剖分蜗壳泵", "轴向剖分泵", "axially split volute casing pump", "axially split pump", "horizontal split case pump", "horizontal split casing pump", "double suction pump", "double-suction-pump", "double-entry pump", "KSB Omega", "KSB OMEGA", "KSB Omega V", "凯士比 Omega", "凯士比Omega", "Omega V 双吸", "OMEGA 双吸")):
         return "double_suction_pump"
+    if any(k in text for k in ("立式多级离心泵", "立式多级泵", "立式多级管道泵", "多级直列离心泵", "多级直列泵", "立式多级泵组", "Grundfos CR", "Grundfos CRI", "Grundfos CRN", "格兰富 CR", "格兰富CR", "格兰富立式多级", "CR/CRI/CRN", "CR 1s-255", "CRI 1s-255", "CRN 1s-255", "CR 1s–255", "CRI 1s–255", "CRN 1s–255", "vertical multistage")):
+        return "pump_vertical_multistage"
     if any(k in text for k in ("端吸离心泵", "端吸泵", "端吸", "卧式离心泵", "单级端吸", "干式离心泵", "清水离心泵", "反冲洗离心泵")):
         return "pump_end_suction"
     if any(k in text for k in ("拍门", "止回拍门", "拍门阀", "flap gate", "Flap gate", "Flap Gate")):

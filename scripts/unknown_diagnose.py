@@ -61,6 +61,7 @@ CARD_TO_TYPE = {
     "pump_screw": "screw-pump",
     "dosing_system_integrated": "integrated-dosing-system",
     "pump_dosing": "dosing-pump",
+    "pump_vertical_multistage": "vertical-multistage-pump",
     "pump_end_suction": "end-suction-pump",
     "pump_internal_recirculation": "internal-recirculation-pump",
     "pump_rotary_lobe": "rotary-lobe-pump",

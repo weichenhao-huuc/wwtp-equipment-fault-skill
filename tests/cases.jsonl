@@ -1000,3 +1000,10 @@
 {"kind": "diagnose", "text": "双吸中开离心泵轴封泄漏大，轴封磨损", "expect": "pump-ksb-omega-double-suction-shaft-seal-leak", "id": "c1000"}
 {"kind": "diagnose", "text": "双吸中开离心泵电机过载，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-motor-overload", "id": "c1001"}
 {"kind": "diagnose", "text": "双吸中开离心泵泵体泄漏，连接螺栓/密封元件（松动或失效）", "expect": "pump-ksb-omega-double-suction-pump-leakage", "id": "c1002"}
+{"kind": "diagnose", "text": "格兰富 CR 45 电机启动后不运行，电源断开", "expect": "vertical-multistage-pump-grundfos-cr-motor-not-run", "id": "c1003"}
+{"kind": "diagnose", "text": "格兰富 CR 45 电机保护断路器在电源接通时立即跳闸，保险丝熔断", "expect": "vertical-multistage-pump-grundfos-cr-breaker-trip", "id": "c1004"}
+{"kind": "diagnose", "text": "GRUNDFOS CR 立式多级泵水泵性能不恒定，泵入口压力过低", "expect": "vertical-multistage-pump-grundfos-cr-performance-unstable", "id": "c1005"}
+{"kind": "diagnose", "text": "格兰富 CR 泵运行但不出水，进水管或水泵被杂质堵塞", "expect": "vertical-multistage-pump-grundfos-cr-no-water", "id": "c1006"}
+{"kind": "diagnose", "text": "GRUNDFOS CR 泵在关机时反向运行，底阀或止回阀损坏", "expect": "vertical-multistage-pump-grundfos-cr-reverse-run", "id": "c1007"}
+{"kind": "diagnose", "text": "格兰富 CR 轴封出现泄漏，轴封损坏，更换轴封", "expect": "vertical-multistage-pump-grundfos-cr-seal-leak", "id": "c1008"}
+{"kind": "diagnose", "text": "Grundfos CR 噪音，变频器运行时会导致电机噪音增大", "expect": "vertical-multistage-pump-grundfos-cr-noise", "id": "c1009"}

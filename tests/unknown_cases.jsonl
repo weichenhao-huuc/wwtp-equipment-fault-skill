@@ -92,3 +92,6 @@
 {"text": "轴向剖分蜗壳泵轴封漏水", "expect": "type:double-suction-pump", "id": "un92"}
 {"text": "KSB Omega 双吸泵压力低", "expect": "type:double-suction-pump", "id": "un93"}
 {"text": "双吸泵轴承温度高，电机电流正常", "expect": "type:double-suction-pump", "id": "un94"}
+{"text": "立式多级离心泵电机启动后不运行，检查电源断开", "expect": "type:vertical-multistage-pump", "id": "un95"}
+{"text": "立式多级泵启动后保护断路器立即跳闸", "expect": "type:vertical-multistage-pump", "id": "un96"}
+{"text": "格兰富 CR 泵运行但不出水", "expect": "type:vertical-multistage-pump", "id": "un97"}
