@@ -1,0 +1,138 @@
+# 现象：HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅栅渣毯不成形/稀疏
+# 知识源：HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 第 6 章 Trouble shooting（references/manuals/huber-stepscreen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 HUBER（原 HYDROPRESS）Step Screen L SSL 600/SSL 1000 阶梯格栅；不覆盖 SSF/SSV、兰江回转式、转鼓、网板式或螺旋格栅
+id: screen-huber-stepscreen-sparse-mat
+equipment: 阶梯格栅
+applies_to:
+  brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+  series: Step Screen L（SSL 600/SSL 1000）
+  models:
+  - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+  - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+title: HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅栅渣毯不成形/稀疏
+phenomenon:
+- HUBER 阶梯格栅栅渣毯不成形
+- HUBER 阶梯格栅栅渣层薄
+- HUBER 阶梯格栅栅渣毯稀疏
+- HUBER 阶梯格栅过滤效果差
+- HUBER 阶梯格栅拦渣少
+- HUBER 阶梯格栅栅渣挂不住
+- HUBER 阶梯格栅分离效果差
+- HUBER Step Screen 栅渣毯不成形
+- Step Screen SSL 600 栅渣毯稀疏
+- Step Screen SSL 1000 栅渣毯稀疏
+- 阶梯格栅栅渣层不成形
+- Step Screen mat does not form
+triage:
+- id: q1
+  ask: 查看当前来水流量：是否明显大于平时、上游液位持续偏高（高流量工况）？
+  why: 6-r17 问流量是否高，并说明高流量下通常形不成栅渣毯，指向 2.7、4.9。
+  options:
+  - key: a
+    text: 是，当前高流量/水量明显大于平时
+    conclude:
+    - c3
+  - key: b
+    text: 否，流量正常
+    then: q2
+  - key: c
+    text: 不确定，没有流量读数
+    then: q2
+- id: q2
+  ask: 测量格栅前后水位差：是否超过 400 mm，或明显高于手册推荐 200–300 mm？
+  why: 6-r15 问格栅前后水位差是否过大，指向 2.7、4.9；手册要求推荐 200–300 mm、绝不超过 400 mm。
+  options:
+  - key: a
+    text: 是，水位差超过 400 mm 或明显过大
+    conclude:
+    - c1
+  - key: b
+    text: 否，水位差在 200–300 mm 附近且未超过 400 mm
+    then: q3
+  - key: c
+    text: 没有液位计或不会测量
+    then: q3
+- id: q3
+  ask: 查看控制柜启动记录或观察格栅动作：格栅是否启动过于频繁，栅渣毯尚未形成就被迫做提升动作？
+  why: 6-r16 问格栅是否过于频繁收到启动信号，指向 4.9、2.7；4.9 说明水位差过小会使启动信号过频、栅渣毯无法形成。
+  options:
+  - key: a
+    text: 是，启动信号过频/格栅频繁提升
+    conclude:
+    - c2
+  - key: b
+    text: 否，启动频率正常、能等待栅渣毯形成
+    then: q4
+  - key: c
+    text: 不确定/没有启动记录
+    then: q4
+- id: q4
+  ask: 停机断电挂牌后检查栅条/栅面：是否积聚栅渣沉积物、压实或粘附？
+  why: 6-r18 问栅条上是否积聚沉积物，指向 5.2.D。
+  options:
+  - key: a
+    text: 是，栅条/栅面有沉积物或压实栅渣
+    conclude:
+    - c4
+  - key: b
+    text: 否，栅面干净无沉积物
+    other: 第 6 章该现象列出的四类原因（水位差过大、启动过频、高流量、栅条沉积物）均已排除；联系厂家按 2.7/4.9 重新整定启动液位和运行工况。
+  - key: c
+    text: 看不清或无法确认
+    other: 按 5.2.D 停机断电挂牌后冲洗并检查栅面沉积物；联系厂家复核启动液位和工况。
+causes:
+- id: c1
+  cause: 格栅前后水位差过大（超过 400 mm 或明显高于推荐 200–300 mm），筛网两侧压差过高，栅渣难以在栅面形成稳定栅渣毯。
+  prior: high
+  confirm: 用液位计/标尺测量格栅前后（H1、H2）水位差，核对是否超过 400 mm 或明显高于 200–300 mm 推荐值。
+  fix: 按手册 2.7、4.9 调整启动液位和控制方式，使正常运行时水位差控制在 200–300 mm 且绝不超过 400 mm；稳定下游液位或改为液位差控制，检查下游是否壅水/堵塞。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r15 The mat screenings does not form/is sparse
+    quote: Is the difference in level across the SSL too large? See 2.7 and 4.9.
+  cause_key: 6-r15
+- id: c2
+  cause: 格栅收到启动信号过于频繁，栅渣毯尚未形成就被迫提升。
+  prior: medium
+  confirm: 查看控制柜启动记录或现场观察：高流量/水位差过小是否导致格栅频繁启动；核对启动液位设定是否过低。
+  fix: 按手册 4.9、2.7 提高/调整启动液位（在不超过水位差限值的前提下尽量利用有效栅面），减少启动频次，让栅渣毯有时间形成；必要时改为液位差控制。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r16 The mat screenings does not form/is sparse
+    quote: Does the SSL receive a start signal too often? See 4.9 and 2.7.
+  cause_key: 6-r16
+- id: c3
+  cause: 来水流量高；高流量下废水中栅渣比例降低且格栅更频繁启动，手册说明高流量下通常形不成栅渣毯。
+  prior: high
+  confirm: 核对上下游流量/液位记录，确认是否处于高流量工况；同时观察低流量时段栅渣毯是否恢复。
+  fix: 高流量期间栅渣毯变薄/不成形通常属正常工况；待流量回落后复查。若低流量时仍不成形，再按 2.7、4.9 检查水位差和启动液位。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r17 The mat screenings does not form/is sparse
+    quote: Is the flow high? When there are high supply flows a mat screenings is not normally formed. See 2.7 and 4.9.
+  cause_key: 6-r17
+- id: c4
+  cause: 栅条上积聚栅渣沉积物/压实，影响栅渣毯形成和分离效果。
+  prior: high
+  confirm: 停机断电挂牌后观察栅条/栅面是否有栅渣沉积、压实或粘附。
+  fix: 按手册 5.2.D 停在停放位并冲洗栅面沉积物，清理栅条和底部台阶，确认清洁后恢复运行。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r18 The mat screenings does not form/is sparse
+    quote: Have deposits accumulated on the bars? See 5.2.D.
+  cause_key: 6-r18
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 清理栅面/检查液位计或控制柜前必须断电挂牌并设监护人；下井按有限空间作业执行临时强制通风。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 栅渣毯异常伴随卡阻或设备异常时应停机检查，不得带病运行。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 发现卡阻、传动或限位开关异常时停机检修，不得强行开机。

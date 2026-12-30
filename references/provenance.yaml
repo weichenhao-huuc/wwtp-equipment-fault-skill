@@ -308,6 +308,14 @@ manuals:
     excerpt_date: '2026-12-25'
     extra_urls:
     - https://www.ksb.com/zh-cn/lc/%e4%ba%a7%e5%93%81/b%c3%a8ng/qi%c3%a1nshu%c7%90b%c3%a8ng/amarex-ns/A31A
+  huber-stepscreen:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://device.report/m/040db66fb5773c65ecd26b5aa20baaf0a7b8ccfa8e7bb1e84317de4318bc6f5c.pdf
+    note: 'Brisbane City Council / Brisbane Water《Nudgee Beach WWTP — Step Screen Operation & Maintenance Manual》（Q-Pulse Id TMS635，合同 BW.20064-01/02，Tema Engineers 供应，2002-12-18 Rev C，190 页）；第 118–163 页含 HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 全文（44 页）。第三方 PDF 镜像 device.report（manuals.plus 同文档页仅交叉核对），非 HUBER 官网直挂 PDF；HYDROPRESS 于 1998 年被 HUBER 收购，STEP SCREEN® SSL 为 HUBER Step Screen 前身/同系列，故记 third_party_copy。只收 SSL 600/SSL 1000 阶梯格栅，不覆盖 HUBER SSF/SSV，不外推到兰江回转式、转鼓、网板式或螺旋格栅。第 6 章 Trouble shooting 8 现象/20 条问句已逐页核对（PDF 第 156–157 页）。'
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://manuals.plus/m/040db66fb5773c65ecd26b5aa20baaf0a7b8ccfa8e7bb1e84317de4318bc6f5c
   lanjiang-rotary-screen:
     source_tier: official_web
     verified_at: '2026-12-29'

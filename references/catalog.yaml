@@ -672,7 +672,7 @@ categories:
         status: active
         aka: [格栅机, 回转格栅, 回转式格栅除污机, 回转式格栅清污机, 回转式清污机, 阶梯格栅, 链条格栅, 齿耙, 耙齿, 细格栅, 粗格栅, 机械格栅, 格栅清污机]
         typical_locations: [粗格栅渠, 细格栅渠, 进水渠]
-        traits: [有栅条和齿耙, 电机减速机带动链条/耙齿做回转或往复运动, 常报卡阻/过载跳停]
+        traits: [有栅条/阶梯栅片, 电机减速机带动链条/耙齿或连杆做回转/往复/提升运动, 常报卡阻/过载跳停]
         excludes: [转鼓格栅（圆筒形）]
         lines:
           - id: lanjiang-rotary-screen
@@ -687,6 +687,26 @@ categories:
               - screen-lanjiang-chain-deviation
               - screen-lanjiang-poor-discharge
               - screen-lanjiang-noise
+          - id: huber-stepscreen
+            brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+            series: Step Screen L（SSL 600/SSL 1000）
+            models:
+              - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+              - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+            status: active
+            manual: huber-stepscreen
+            aliases: [HUBER, HUBER Step Screen, Step Screen, Step Screen L, STEP SCREEN, HYDROPRESS, Hydropress, HYDROPRESS Wallander, SSL 600, SSL 1000, SSL 600×165×3, HUBER SSL 600, HUBER SSL 1000, HUBER Step Screen SSL 600, HUBER Step Screen SSL 1000, HYDROPRESS SSL 600, HYDROPRESS SSL 1000, Step Screen SSL 600, Step Screen SSL 1000, 胡贝尔阶梯格栅, 阶梯式格栅]
+            note: >-
+              主源为 Brisbane City Council/Brisbane Water《Nudgee Beach WWTP — Step Screen Operation & Maintenance Manual》（Q-Pulse Id TMS635，合同 BW.20064-01/02，Tema Engineers 供应，2002-12-18 Rev C，190 页 PDF；第 118–163 页含 HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 全文）；第三方 PDF 镜像 device.report/manuals.plus，provenance 记 third_party_copy，不是 HUBER 官网直挂 PDF。HYDROPRESS 于 1998 年被 HUBER 收购，STEP SCREEN® SSL 为 HUBER Step Screen 前身/同系列；只收 SSL 600/SSL 1000 阶梯格栅，不覆盖 HUBER StepScreen SSF/SSV，不并入南京兰江回转式、如克/WASTEX 转鼓、网板式细格栅、螺旋格栅或输送机。第 6 章 Trouble shooting 共 8 个现象、20 条问句/原因行，建 8 条条目/20 条原因；第 6 章逐行原文、支持章节 2.7/2.9/4.9/5.2.A/C/D/E/G 与安全边界已写入手册摘录。C 区同品牌同系列阶梯格栅公开四要素案例检索 0 篇、新增 0 篇、挂载 0 条，20 条原因全部零案例；不跨品牌/跨结构挂案例、不套数值。手册阈值：安装工作角 45°、水位差推荐 200–300 mm 且绝不超过 400 mm、停放位置偏差 3–5 mm 可接受、减速机连续/磨合期约 70°C 属正常；其余型号级数值不推算。
+            entries:
+              - screen-huber-stepscreen-will-not-start
+              - screen-huber-stepscreen-stops-running
+              - screen-huber-stepscreen-overload-trigger
+              - screen-huber-stepscreen-wrong-parked-position
+              - screen-huber-stepscreen-continuous-run
+              - screen-huber-stepscreen-poor-transport
+              - screen-huber-stepscreen-sparse-mat
+              - screen-huber-stepscreen-drive-noise-heat
       - id: drum-screen
         name: 转鼓格栅（转鼓式细格栅）
         status: active

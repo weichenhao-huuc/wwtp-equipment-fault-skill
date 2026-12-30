@@ -800,3 +800,11 @@
 {"id": "c800", "kind": "diagnose", "text": "Flygt 4600 不能启动", "expect": "pump-flygt-4600-wont-start"}
 {"id": "c801", "kind": "diagnose", "text": "Flygt 4600 频繁启停", "expect": "pump-flygt-4600-rapid-cycle"}
 {"id": "c802", "kind": "diagnose", "text": "Flygt 4600 启动后跳闸", "expect": "pump-flygt-4600-motor-trip"}
+{"id": "c803", "kind": "diagnose", "text": "HUBER Step Screen SSL 600 阶梯格栅无法启动", "expect": "screen-huber-stepscreen-will-not-start"}
+{"id": "c804", "kind": "diagnose", "text": "HUBER SSL 1000 阶梯格栅运行中停机", "expect": "screen-huber-stepscreen-stops-running"}
+{"id": "c805", "kind": "diagnose", "text": "HUBER Step Screen 阶梯格栅过载监视器动作", "expect": "screen-huber-stepscreen-overload-trigger"}
+{"id": "c806", "kind": "diagnose", "text": "HUBER 阶梯格栅停放位置不对、栅片不齐", "expect": "screen-huber-stepscreen-wrong-parked-position"}
+{"id": "c807", "kind": "diagnose", "text": "HUBER 阶梯格栅连续运行不停", "expect": "screen-huber-stepscreen-continuous-run"}
+{"id": "c808", "kind": "diagnose", "text": "HUBER 阶梯格栅栅渣提升差", "expect": "screen-huber-stepscreen-poor-transport"}
+{"id": "c809", "kind": "diagnose", "text": "HUBER 阶梯格栅栅渣毯不成形、稀疏", "expect": "screen-huber-stepscreen-sparse-mat"}
+{"id": "c810", "kind": "diagnose", "text": "HUBER 阶梯格栅减速机异响发热", "expect": "screen-huber-stepscreen-drive-noise-heat"}

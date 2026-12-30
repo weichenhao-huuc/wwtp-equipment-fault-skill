@@ -1,0 +1,63 @@
+# 现象：HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅停放位置不正确
+# 知识源：HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 第 6 章 Trouble shooting（references/manuals/huber-stepscreen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 HUBER（原 HYDROPRESS）Step Screen L SSL 600/SSL 1000 阶梯格栅；不覆盖 SSF/SSV、兰江回转式、转鼓、网板式或螺旋格栅
+id: screen-huber-stepscreen-wrong-parked-position
+equipment: 阶梯格栅
+applies_to:
+  brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+  series: Step Screen L（SSL 600/SSL 1000）
+  models:
+  - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+  - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+title: HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅停放位置不正确
+phenomenon:
+- HUBER 阶梯格栅停放位置不正确
+- HUBER 阶梯格栅停放位置不对
+- HUBER 阶梯格栅停不到位
+- HUBER 阶梯格栅停车位置偏移
+- HUBER 阶梯格栅栅片不齐
+- HUBER 阶梯格栅停后台阶不齐
+- HUBER Step Screen 停放位置不对
+- Step Screen SSL 600 停放位置偏移
+- Step Screen SSL 1000 停放位置偏差
+- 阶梯格栅停放位置不对
+- 阶梯格栅停歪了
+- Step Screen does not stop in correct parked position
+triage:
+- id: q1
+  ask: 让格栅走完一个工作循环停在停放位后断电挂牌，观察固定栅条与可动栅条是否形成“均匀台阶（even stair）”；偏差是否超过手册允许的 3–5 mm 或明显不齐？
+  why: 6-r9 指向停放位置传感器需调整，并指向 5.2.D；5.2.D 给出停放位置偏差 3–5 mm 可接受、停放位置触发器可微调。
+  options:
+  - key: a
+    text: 是，停放位置偏差超过 3–5 mm 或栅条明显不齐
+    conclude:
+    - c1
+  - key: b
+    text: 否，停放位置形成均匀台阶，偏差在 3–5 mm 以内
+    other: 停放位置在手册允许范围内；若仍有运行异常，按 5.2.D 检查栅条是否弯曲、提升运动是否充分或联系厂家。
+  - key: c
+    text: 看不清或不会测量全宽停放位置
+    other: 按 5.2.D 用直尺/样板检查整个栅面停放位置（允许偏差 3–5 mm）；超出时再调整停放位置传感器/触发器。
+causes:
+- id: c1
+  cause: 停放位置传感器未调准，或停放位置触发器/传感器未在正确位置发出停止信号。
+  prior: high
+  confirm: 让格栅完成一个工作循环后停稳，核对可动栅条与固定栅条是否平行齐平；检查停放位置传感器是否松动、偏移，停放位置触发器是否对准/变形。
+  fix: 断电挂牌后按手册 5.2.D 调整停放位置传感器/停放位置触发器（手册允许对触发器做少量校正），使格栅在“even stair”位置停下，偏差控制在 3–5 mm 内；不得用拉伸传动钢丝/拉杆来补偿。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r9 The SSL does not stop in the correct parked position
+    quote: The parked position sensor may need to be adjusted. See 5.2.D
+  cause_key: 6-r9
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 调整停放位置传感器/触发器前必须断电挂牌并设监护人；下井按有限空间作业执行临时强制通风。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 停放位置异常会影响栅渣输送和负载，应停机检查，不得带病连续运行。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 限位/位置开关失灵或传动异常时应停机检修，不得强行开机。

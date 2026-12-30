@@ -34,3 +34,5 @@
 {"id": "un34", "text": "VX136Q 旋转凸轮泵启动后马上停机，皮带有点松", "expect": "type:rotary-lobe-pump"}
 {"id": "un35", "text": "细格栅渠网板式细格栅电机正常运转但网板不转", "expect": "type:mesh-screen"}
 {"id": "un36", "text": "南京蓝赛内进流孔板式细格栅链条链板磨损", "expect": "type:mesh-screen"}
+{"id": "un37", "text": "进水渠里的阶梯式格栅除污机不启动，电机减速机带动的", "expect": "type:bar-screen"}
+{"id": "un38", "text": "阶梯格栅减速机发热，栅渣毯不成形", "expect": "type:bar-screen"}

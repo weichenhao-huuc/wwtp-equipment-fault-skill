@@ -386,3 +386,5 @@
 {"id": "i386", "text": "KSB Etanorm ETN 端吸离心泵 电机过载", "expect": "line:ksb-etanorm"}
 {"id": "i387", "text": "Flygt PP4630 内回流泵不能启动", "expect": "line:flygt-4600"}
 {"id": "i388", "text": "飞力 PP4640 混合液回流泵启动跳闸", "expect": "line:flygt-4600"}
+{"id": "i389", "text": "HUBER Step Screen SSL 600 阶梯格栅无法启动", "expect": "line:huber-stepscreen"}
+{"id": "i390", "text": "HYDROPRESS SSL 1000 阶梯式格栅停放位置不对", "expect": "line:huber-stepscreen"}

@@ -2945,3 +2945,44 @@
 {"id": "t2945", "fault": "pump-flygt-4600-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
 {"id": "t2946", "fault": "pump-flygt-4600-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
 {"id": "t2947", "fault": "pump-flygt-4600-wont-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2948", "fault": "screen-huber-stepscreen-will-not-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2949", "fault": "screen-huber-stepscreen-will-not-start", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2950", "fault": "screen-huber-stepscreen-will-not-start", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c4"}
+{"id": "t2951", "fault": "screen-huber-stepscreen-will-not-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t2952", "fault": "screen-huber-stepscreen-will-not-start", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2953", "fault": "screen-huber-stepscreen-will-not-start", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t2954", "fault": "screen-huber-stepscreen-will-not-start", "answers": {}, "expect": "need_answer"}
+{"id": "t2955", "fault": "screen-huber-stepscreen-stops-running", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2956", "fault": "screen-huber-stepscreen-stops-running", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2957", "fault": "screen-huber-stepscreen-stops-running", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2958", "fault": "screen-huber-stepscreen-stops-running", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t2959", "fault": "screen-huber-stepscreen-overload-trigger", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2960", "fault": "screen-huber-stepscreen-overload-trigger", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2961", "fault": "screen-huber-stepscreen-overload-trigger", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2962", "fault": "screen-huber-stepscreen-overload-trigger", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t2963", "fault": "screen-huber-stepscreen-wrong-parked-position", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2964", "fault": "screen-huber-stepscreen-wrong-parked-position", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t2965", "fault": "screen-huber-stepscreen-wrong-parked-position", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t2966", "fault": "screen-huber-stepscreen-continuous-run", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2967", "fault": "screen-huber-stepscreen-continuous-run", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2968", "fault": "screen-huber-stepscreen-continuous-run", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t2969", "fault": "screen-huber-stepscreen-continuous-run", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2970", "fault": "screen-huber-stepscreen-continuous-run", "answers": {"q1": "c", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2971", "fault": "screen-huber-stepscreen-continuous-run", "answers": {"q1": "b", "q2": "c", "q3": "c"}, "expect": "other"}
+{"id": "t2972", "fault": "screen-huber-stepscreen-poor-transport", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2973", "fault": "screen-huber-stepscreen-poor-transport", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t2974", "fault": "screen-huber-stepscreen-poor-transport", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t2975", "fault": "screen-huber-stepscreen-poor-transport", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t2976", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "a"}, "expect": "conclude:c3"}
+{"id": "t2977", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t2978", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t2979", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t2980", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t2981", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "c"}, "expect": "other"}
+{"id": "t2982", "fault": "screen-huber-stepscreen-sparse-mat", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t2983", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t2984", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "b", "q3": "a"}, "expect": "conclude:c2"}
+{"id": "t2985", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "a", "q2": "b"}, "expect": "other"}
+{"id": "t2986", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "b", "q3": "b"}, "expect": "other"}
+{"id": "t2987", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t2988", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "b", "q3": "c"}, "expect": "other"}

@@ -1,0 +1,136 @@
+# 现象：HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅无法启动
+# 知识源：HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 第 6 章 Trouble shooting（references/manuals/huber-stepscreen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 HUBER（原 HYDROPRESS）Step Screen L SSL 600/SSL 1000 阶梯格栅；不覆盖 SSF/SSV、兰江回转式、转鼓、网板式或螺旋格栅
+id: screen-huber-stepscreen-will-not-start
+equipment: 阶梯格栅
+applies_to:
+  brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+  series: Step Screen L（SSL 600/SSL 1000）
+  models:
+  - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+  - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+title: HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅无法启动
+phenomenon:
+- HUBER 阶梯格栅无法启动
+- HUBER 阶梯格栅不能启动
+- HUBER Step Screen 不启动
+- HUBER Step Screen 阶梯格栅无法启动
+- Step Screen SSL 600 不启动
+- Step Screen SSL 600 无法启动
+- Step Screen SSL 1000 不启动
+- Step Screen SSL 1000 无法启动
+- HUBER SSL 600 无法启动
+- HUBER SSL 1000 无法启动
+- 阶梯格栅启动不了
+- 阶梯格栅按启动没反应
+- 阶梯格栅开机不动
+- 阶梯格栅不能开机
+- 阶梯格栅无法启动
+- HUBER Step Screen will not start
+triage:
+- id: q1
+  ask: 由合格电工在控制柜测量并核对：主回路/控制回路供电电压是否与铭牌一致、电气安装和接线是否完整正确？
+  why: 6-r1 问供电电压是否正确，要求检查电气安装完整、接线正确。
+  options:
+  - key: a
+    text: 电压不对，或电气安装/接线不完整、有松动断线
+    conclude:
+    - c1
+  - key: b
+    text: 电压与电气安装/接线均正常
+    then: q2
+  - key: c
+    text: 不会测或看不清，暂时无法确认
+    other: 请合格电工按手册检查供电电压及电气安装；未确认前不得短接保护或强行送电。
+- id: q2
+  ask: 查看控制柜或过载监视器（过电流继电器）：过载监视器是否已动作/脱扣？
+  why: 6-r2 列过载监视器已触发，要求仔细查明动作原因。
+  options:
+  - key: a
+    text: 是，过载监视器已动作/脱扣
+    conclude:
+    - c2
+  - key: b
+    text: 否，过载监视器未动作
+    then: q3
+- id: q3
+  ask: 查看控制柜：电机保护（热保护/断路器）是否已动作或未复位？
+  why: 6-r4 列电机保护已触发，要求到控制柜检查。
+  options:
+  - key: a
+    text: 是，电机保护已动作或未复位
+    conclude:
+    - c4
+  - key: b
+    text: 否，电机保护未动作且在正常位置
+    then: q4
+- id: q4
+  ask: 查看过载监视器整定值和投运记录：是否按手册 4.9 完成投运基本设定（T1=0.5 s、Threshold 在动作点基础上上调 5% 等）？
+  why: 6-r3 问是否按 4.9 完成投运基本设定，并指向 2.8、2.9、5.2.G。
+  options:
+  - key: a
+    text: 未按 4.9 做基本设定，或整定值不在投运设定状态
+    conclude:
+    - c3
+  - key: b
+    text: 已按 4.9 完成基本设定，整定值有记录
+    other: 第 6 章该现象列出的四类原因（电压/电气安装、过载监视器动作、未按 4.9 设定、电机保护动作）均已排除；联系厂家或有资质服务商检查控制回路和电机，不得绕过保护强行启动。
+  - key: c
+    text: 没有投运记录，无法确认是否做过基本设定
+    other: 先按手册 4.9 复核并完成过载监视器基本设定；仍不能启动时联系厂家，不得短接过载或电机保护。
+causes:
+- id: c1
+  cause: 供电电压不正确，或电气安装未完成、接线不正确。
+  prior: high
+  confirm: 由合格电工测量主回路/控制回路电压并与铭牌核对；检查电气安装是否完整、接线是否正确、有无松动断线。
+  fix: 按铭牌和电气图纸恢复正确供电电压，补齐并改正电气安装/接线；由合格电工确认后再试启动。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r1 The SSL will not start
+    quote: Does the SSL have the correct voltage? Check that the electrical installation is complete and correctly executed.
+  cause_key: 6-r1
+- id: c2
+  cause: 过载监视器已动作/脱扣。
+  prior: high
+  confirm: 查看控制柜/端子箱内过载监视器（过流继电器）的报警/脱扣状态和指示灯；注意不得只看复位按钮。
+  fix: 仔细排查过载监视器动作原因（参见本 line 过载监视器动作条目和 2.9、5.2.G）；排查并消除卡阻/积砂/整定不当等原因后，按规程手动复位；不得短接过载监视器。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r2 The SSL will not start
+    quote: Has the overload monitor been triggered? Note. Investigate the cause of the triggered overload monitor carefully.
+  cause_key: 6-r2
+- id: c3
+  cause: 未按手册 4.9 完成投运基本设定（含过载监视器 Threshold/T1/T2 整定）。
+  prior: medium
+  confirm: 查看过载监视器整定值及投运记录：是否按 4.9 先触发再上调 5% 设定 Threshold、T1 是否为 0.5 s、是否在通水加载后重新整定。
+  fix: 按手册 4.9 和 5.2.G 重新完成投运基本设定；整定必须在正常工况/正常负载下进行，不得随意旁路过载监视器。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r3 The SSL will not start
+    quote: Was the basic setting done for putting into service in accordance with 4.9? See also 2.8, 2.9 and 5.2.G.
+  cause_key: 6-r3
+- id: c4
+  cause: 电机保护（热保护/断路器）已动作或未复位。
+  prior: high
+  confirm: 到控制柜检查电机保护热元件/断路器是否动作或未复位，并查看是否有过载、缺相、接线松动等伴随现象。
+  fix: 由合格电工查明电机保护动作原因并排除后，按规程复位；反复动作时检查电机及机械卡阻，不得短接或加大保护定值强行启动。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r4 The SSL will not start
+    quote: Has the motor protection been triggered? Check in the control panel.
+  cause_key: 6-r4
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 进入格栅渠/打开盖板检查前必须断电挂牌并设监护人；下井按有限空间作业执行临时强制通风。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 无法启动时先停机断电排查，不得反复强行送电试启动。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 发现卡阻、传动或限位开关异常时停机检修，不得强行开机。

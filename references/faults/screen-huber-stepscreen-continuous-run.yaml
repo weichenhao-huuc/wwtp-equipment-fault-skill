@@ -1,0 +1,111 @@
+# 现象：HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅连续运行不停
+# 知识源：HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 第 6 章 Trouble shooting（references/manuals/huber-stepscreen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 HUBER（原 HYDROPRESS）Step Screen L SSL 600/SSL 1000 阶梯格栅；不覆盖 SSF/SSV、兰江回转式、转鼓、网板式或螺旋格栅
+id: screen-huber-stepscreen-continuous-run
+equipment: 阶梯格栅
+applies_to:
+  brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+  series: Step Screen L（SSL 600/SSL 1000）
+  models:
+  - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+  - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+title: HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅连续运行不停
+phenomenon:
+- HUBER 阶梯格栅连续运行不停
+- HUBER 阶梯格栅一直运行
+- HUBER 阶梯格栅不停机
+- HUBER 阶梯格栅连续转不停
+- HUBER 阶梯格栅一直工作
+- HUBER Step Screen 连续运行
+- Step Screen SSL 600 不停机
+- Step Screen SSL 1000 不停机
+- 阶梯格栅空转不停
+- Step Screen works continuously
+triage:
+- id: q1
+  ask: 查看渠道流量/上下游液位：现在是否来水流量明显大、上游液位持续偏高（高流量工况）？
+  why: 6-r10 问是否高流量，并说明高流量下连续运行属正常。
+  options:
+  - key: a
+    text: 是，当前处于高流量/上游液位持续偏高
+    conclude:
+    - c1
+  - key: b
+    text: 否，当前流量和液位与平常相近
+    then: q2
+  - key: c
+    text: 不确定，现场没有流量/液位读数
+    then: q2
+- id: q2
+  ask: 停机断电挂牌后检查上游启动液位传感器（电极/探头）：传感器上是否挂满栅渣、纤维或污泥？
+  why: 6-r11 问启动液位传感器上是否积聚栅渣，处置为清理传感器并指向 5.2.A。
+  options:
+  - key: a
+    text: 是，启动液位传感器上积聚栅渣/纤维/污泥
+    conclude:
+    - c2
+  - key: b
+    text: 否，传感器干净、无挂渣
+    then: q3
+  - key: c
+    text: 看不到或无法确认传感器是否挂渣
+    then: q3
+- id: q3
+  ask: 观察格栅到停放位时是否停下，并检查停放位置传感器/触发器：传感器是否松动偏移、触发器是否不能给出停止脉冲？
+  why: 6-r12 问停放位置传感器是否收到停放位置触发器的停止脉冲，指向 5.2.D。
+  options:
+  - key: a
+    text: 是，到停放位仍不停，或停放位置传感器/触发器松动、偏移、无停止脉冲
+    conclude:
+    - c3
+  - key: b
+    text: 否，传感器/触发器位置正常且到停放位能停止
+    other: 第 6 章该现象列出的三类原因（高流量、启动液位传感器挂渣、停放位置无停止脉冲）均已排除；检查控制柜/控制回路并联系厂家，不得长期强行运行。
+  - key: c
+    text: 不会判断或看不清
+    other: 按手册 5.2.D 检查停放位置传感器/触发器及停止脉冲；无法确认时联系厂家。
+causes:
+- id: c1
+  cause: 高流量工况：来水流量大，格栅频繁收到启动信号而连续运行；手册说明高流量下连续运行属正常。
+  prior: high
+  confirm: 核对渠道流量/上下游液位记录，确认是否处于高流量或上游液位持续偏高工况。
+  fix: 高流量下连续运行属正常，待流量回落后观察是否恢复间歇运行；若流量正常仍连续运行，转查启动液位传感器和停放位置传感器。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r10 The SSL works continuously
+    quote: Is there a high flow? Continuous operation is normal with high flows.
+  cause_key: 6-r10
+- id: c2
+  cause: 启动液位传感器上积聚栅渣/纤维/污泥，持续发出启动信号。
+  prior: high
+  confirm: 停机断电挂牌后打开检查盖，查看上游启动液位传感器（电极/探头）是否挂满栅渣、纤维或污泥。
+  fix: 断电挂牌后按手册 5.2.A 清理启动液位传感器及附近栅渣，确认探头清洁、无缠绕物，恢复后观察是否按液位间歇启动。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r11 The SSL works continuously
+    quote: Have screenings accumulated on the start level sensor? Clean the sensor. See 5.2.A.
+  cause_key: 6-r11
+- id: c3
+  cause: 停放位置传感器未收到停放位置触发器的停止脉冲，或传感器/触发器松动偏移。
+  prior: medium
+  confirm: 观察格栅到停放位是否停下；断电挂牌后检查停放位置传感器固定是否松动/偏移，停放位置触发器是否对准、变形或不能触发停止脉冲。
+  fix: 按手册 5.2.D 调整/紧固停放位置传感器和停放位置触发器，确认到停放位能可靠发出停止脉冲；损坏的传感器/触发器更换后再试。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r12 The SSL works continuously
+    quote: Does the parked position sensor receive a stop impulse from the parked position trigger? See 5.2.D.
+  cause_key: 6-r12
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 清理液位传感器或检查停放位置传感器前必须断电挂牌并设监护人；下井按有限空间作业执行临时强制通风。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 流量正常却连续运行属异常，应停机检查传感器/控制回路，不得带病连续运行。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 限位/位置开关失灵或传动异常时应停机检修，不得强行开机。

@@ -1,0 +1,93 @@
+# 现象：HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅过载监视器动作
+# 知识源：HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 第 6 章 Trouble shooting（references/manuals/huber-stepscreen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 HUBER（原 HYDROPRESS）Step Screen L SSL 600/SSL 1000 阶梯格栅；不覆盖 SSF/SSV、兰江回转式、转鼓、网板式或螺旋格栅
+id: screen-huber-stepscreen-overload-trigger
+equipment: 阶梯格栅
+applies_to:
+  brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+  series: Step Screen L（SSL 600/SSL 1000）
+  models:
+  - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+  - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+title: HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅过载监视器动作
+phenomenon:
+- HUBER 阶梯格栅过载监视器动作
+- HUBER 阶梯格栅过载报警
+- HUBER 阶梯格栅过载跳停
+- HUBER 阶梯格栅电流高停机
+- HUBER Step Screen 过载监视器动作
+- HUBER Step Screen 阶梯格栅过载监视器动作
+- Step Screen SSL 600 过载
+- Step Screen SSL 600 过载监视器动作
+- Step Screen SSL 1000 过载
+- Step Screen SSL 1000 过载监视器动作
+- HUBER SSL 600 过载
+- HUBER SSL 1000 过载
+- 阶梯格栅过载保护动作
+- 阶梯格栅过流报警
+- 阶梯格栅卡停过载
+- 阶梯格栅过载监视器动作
+- Step Screen overload monitor triggers
+triage:
+- id: q1
+  ask: 查看过载监视器整定值和投运记录：是否按手册 4.9 做过投运基本设定（Threshold、T1/T2 在正常投运位置）？
+  why: 6-r7 问是否按 4.9 完成投运基本设定，并指向 2.8、2.9、5.2.G。
+  options:
+  - key: a
+    text: 未按 4.9 设定，或整定值明显不在投运设定状态
+    conclude:
+    - c1
+  - key: b
+    text: 已按 4.9 设定，有整定记录且整定值正常
+    then: q2
+  - key: c
+    text: 没有投运记录/不会核对整定值
+    other: 先按手册 4.9 和 5.2.G 复核过载监视器基本设定；不得为提高出力随意调高阈值或短接过载监视器，仍动作时联系厂家。
+- id: q2
+  ask: 停机、断电挂牌后观察渠道底部和栅条之间（必要时排水或清捞）：底部是否积砂，或有石块等杂物楔在栅条之间导致格栅卡停？
+  why: 6-r8 问格栅是否已卡停，要求检查渠道底部是否积砂、栅条之间是否楔入石块等，处置指向 5.2.C。
+  options:
+  - key: a
+    text: 是，底部积砂或栅条间楔入石块/杂物，格栅已卡停
+    conclude:
+    - c2
+  - key: b
+    text: 否，底部无明显积砂，栅条间未见楔入物，格栅未被卡住
+    other: 第 6 章该现象列出的两类原因（未按 4.9 基本设定、格栅被积砂或石块卡停）均已排除；不得旁路过载监视器，联系厂家检查电机、减速机和机械传动。
+  - key: c
+    text: 看不清或无法在不拆机情况下确认
+    other: 按手册 5.2.C 排空/清捞检查渠道底部和栅条间是否有积砂、石块；确认卡阻并清理前不得强行运行或旁路过载监视器。
+causes:
+- id: c1
+  cause: 未按手册 4.9 完成投运基本设定（过载监视器整定不当）。
+  prior: medium
+  confirm: 查看过载监视器 Threshold、T1/T2 设定和投运记录；是否在空载及通水加载后按 4.9 做过基本设定。
+  fix: 按手册 4.9 和 5.2.G 在正常工况/正常负载下重新整定过载监视器（先触发再上调 5%，T1=0.5 s 等）；不得旁路过载监视器。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r7 The overload monitor triggers
+    quote: Was the basic setting done for putting into service in accordance with 4.9? See also 2.8, 2.9 and 5.2.G.
+  cause_key: 6-r7
+- id: c2
+  cause: 格栅卡停：渠道底部积砂，或石块等杂物楔在栅条之间。
+  prior: high
+  confirm: 停机断电挂牌并设监护人，检查渠道底部（格栅前后）是否积砂；打开检查盖观察栅条之间是否楔入石块、硬物，格栅是否已停转/卡死。
+  fix: 按手册 5.2.C 排空渠道或清捞，清除渠道底部积砂和栅条间楔入物；格栅卡停时严禁强行运行，清理并手动确认自由转动后再按规程复位启动。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r8 The overload monitor triggers
+    quote: Has the SSL come to a standstill? Check to see whether sand has accumulated at the bottom of the channel. Check to see whether stones or similar have wedged between the bars. See 5.2.C.
+  cause_key: 6-r8
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 检查渠道底部和栅条必须断电挂牌并设监护人；下井按有限空间作业执行临时强制通风。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 过载监视器动作后立即停机，不得在未查明原因前反复复位启动。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 发现卡阻、传动或限位开关异常时停机检修，不得强行开机。

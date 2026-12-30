@@ -79,3 +79,17 @@
 {"id": "up79", "type": "cooling-tower", "answers": ["noise", "bearing"], "expect_outcome": "o_bearing", "expect_level": "suspected"}
 {"id": "up80", "type": "cooling-tower", "answers": ["cooling_low", "distribution"], "expect_outcome": "o_distribution", "expect_level": "confirmed"}
 {"id": "up81", "type": "cooling-tower", "answers": ["water_abnormal", "drift"], "expect_outcome": "o_drift", "expect_level": "confirmed"}
+{"id":"up82","type":"bar-screen","answers":["step","mat","dirty"],"expect_outcome":"o_step_bars_dirty","expect_level":"confirmed"}
+{"id":"up83","type":"bar-screen","answers":["step","mat","clean","fault"],"expect_outcome":"o_step_motion_fault","expect_level":"confirmed"}
+{"id":"up84","type":"bar-screen","answers":["step","mat","clean","normal","abnormal"],"expect_outcome":"o_step_process","expect_level":"suspected"}
+{"id":"up85","type":"bar-screen","answers":["step","mat","clean","normal","normal"],"expect_outcome":"o_step_teardown","expect_level":"teardown"}
+{"id":"up86","type":"bar-screen","answers":["step","mat","unknown","unknown"],"expect_outcome":"o_step_motion_teardown","expect_level":"teardown"}
+{"id":"up87","type":"bar-screen","answers":["step","mat","clean","normal","unknown"],"expect_outcome":"o_step_process_teardown","expect_level":"teardown"}
+{"id":"up88","type":"bar-screen","answers":["step","position","high_flow"],"expect_outcome":"o_step_high_flow","expect_level":"confirmed"}
+{"id":"up89","type":"bar-screen","answers":["step","position","sensor"],"expect_outcome":"o_step_control_sensor","expect_level":"confirmed"}
+{"id":"up90","type":"bar-screen","answers":["step","position","normal"],"expect_outcome":"o_step_control_teardown","expect_level":"teardown"}
+{"id":"up91","type":"bar-screen","answers":["step","position","unknown"],"expect_outcome":"o_step_control_teardown","expect_level":"teardown"}
+{"id":"up92","type":"bar-screen","answers":["step","drive","normal"],"expect_outcome":"o_step_drive_normal","expect_level":"confirmed"}
+{"id":"up93","type":"bar-screen","answers":["step","drive","fault"],"expect_outcome":"o_step_drive_fault","expect_level":"suspected"}
+{"id":"up94","type":"bar-screen","answers":["step","drive","unknown"],"expect_outcome":"o_step_drive_teardown","expect_level":"teardown"}
+{"id":"up95","type":"bar-screen","answers":["step","unclear"],"expect_outcome":"o_need_observation","expect_level":"teardown"}

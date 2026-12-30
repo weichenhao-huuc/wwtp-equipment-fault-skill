@@ -27,6 +27,9 @@ nodes:
       no_run:
         text: 电机不转、完全不动或没反应
         next: q_power
+      step:
+        text: 阶梯格栅：栅渣提升差/栅渣毯不成形、停放位置不对、连续运行不停或减速机异响发热
+        next: q_step_symptom
       unclear:
         text: 说不清具体现象
         result: o_need_observation
@@ -162,6 +165,84 @@ nodes:
       unknown:
         text: 无法盘车或看不到
         result: o_need_measure
+  q_step_symptom:
+    ask: 阶梯格栅最明显的是哪一类？
+    options:
+      mat:
+        text: 栅渣提升差、提升量小，或栅渣毯不成形/稀疏
+        next: q_step_bars
+      position:
+        text: 停放位置不对/栅片不齐，或格栅一直运行不停
+        next: q_step_control
+      drive:
+        text: 减速机声音异常或发热/烫
+        next: q_step_drive
+      unclear:
+        text: 说不清
+        result: o_need_observation
+  q_step_bars:
+    ask: 停机断电挂牌后检查阶梯栅片和栅面：有无栅条弯曲/断裂、栅渣沉积压实，或底部台阶卡砂？
+    options:
+      dirty:
+        text: 看到栅条弯曲/断裂、沉积压实或底部台阶卡砂
+        result: o_step_bars_dirty
+      clean:
+        text: 栅片完整、栅面干净、底部无明显卡砂
+        next: q_step_motion
+      unknown:
+        text: 看不清或不会判断
+        next: q_step_motion
+  q_step_motion:
+    ask: 让格栅连续运行，用参照物观察全栅面提升行程，并检查停放时可动/固定栅条是否形成均匀台阶；是否提升不足或停放明显不齐？
+    options:
+      fault:
+        text: 提升行程不足、局部不提，或停放位置明显不齐
+        result: o_step_motion_fault
+      normal:
+        text: 提升行程完整、停放形成均匀台阶
+        next: q_step_process
+      unknown:
+        text: 不会观察或看不清
+        result: o_step_motion_teardown
+  q_step_process:
+    ask: 核对流量、栅前栅后水位差和启动频率：是否高流量、水位差过大/过小，或格栅启动过于频繁？
+    options:
+      abnormal:
+        text: 高流量、水位差异常或启动过频可见
+        result: o_step_process
+      normal:
+        text: 流量、水位差和启动频率都在正常范围
+        result: o_step_teardown
+      unknown:
+        text: 没有流量/液位读数或不会判断
+        result: o_step_process_teardown
+  q_step_control:
+    ask: 先看流量是否高，再停机断电检查启动液位传感器是否挂渣、停放位置传感器/触发器是否松动或收不到停止脉冲？
+    options:
+      high_flow:
+        text: 当前高流量，流量回落后能停机
+        result: o_step_high_flow
+      sensor:
+        text: 启动液位传感器挂渣，或停放位置传感器/触发器松动、偏移、无停止脉冲
+        result: o_step_control_sensor
+      normal:
+        text: 流量正常，传感器和触发器外观/动作正常
+        result: o_step_control_teardown
+      unknown:
+        text: 看不清或不会判断
+        result: o_step_control_teardown
+  q_step_drive:
+    ask: 听减速机声音并测外壳温度：是否只在提升负载变化时有声音、温度仅为连续运行/磨合期温升且不过热？
+    options:
+      normal:
+        text: 仅提升负载变化噪声，温度不过热且无漏油/油液浑浊
+        result: o_step_drive_normal
+      fault:
+        text: 持续金属摩擦/撞击异响、明显超温、漏油或油液浑浊
+        result: o_step_drive_fault
+      unknown:
+        text: 说不清、不会测温或不敢靠近
+        result: o_step_drive_teardown
 outcomes:
   o_need_observation:
     level: teardown
@@ -265,3 +346,75 @@ outcomes:
     finding: 外部未发现明显杂物卡阻、链条跑偏或减速机异常。
     action: 检查链条/链轮磨损、耙齿刮擦、导轮轴承和机架振动。
     needs: 拆检与试运记录。
+  o_step_bars_dirty:
+    level: confirmed
+    title: 阶梯栅片/栅面沉积、弯曲或底部卡砂
+    finding: 停机断电后看到栅条弯曲/断裂、栅渣沉积压实，或底部台阶卡砂。
+    action: 清理栅面/底部台阶，按设备资料更换弯曲/断裂栅片；清理后手动确认活动栅片无卡阻。
+    needs: 清理/修复后点动确认提升和停放正常；具体栅片/连杆轴承检查按型号手册。
+  o_step_motion_fault:
+    level: confirmed
+    title: 阶梯格栅提升行程不足或停放位置不齐
+    finding: 连续运行时提升行程不完整/局部不提，或停放时可动与固定栅条不形成均匀台阶。
+    action: 停机断电挂牌后清理底部卡砂，检查栅片是否弯曲/断裂、连杆轴承是否磨损；由设备人员调整停放位置传感器/触发器，不得强行拉紧传动件补偿。
+    needs: 检查栅片、连杆轴承和传感器；具体调整值按型号手册。
+  o_step_process:
+    level: suspected
+    title: 高流量、水位差或启动频率异常影响栅渣毯形成
+    finding: 当前高流量，或栅前栅后水位差过大/过小，或格栅启动过于频繁。
+    action: 先在高流量回落后复查；持续异常时由设备人员按厂家要求整定启动液位/水位差，避免水位差过大或启动过频。
+    needs: 流量、上下游液位和启动记录；整定值按型号手册。
+  o_step_teardown:
+    level: teardown
+    title: 栅渣提升差/栅渣毯不成形原因未确认
+    finding: 栅片、栅面、提升行程、流量、水位差和启动频率外观/读数均未见明显异常。
+    action: 复查低流量工况、连杆/轴承磨损、栅片间隙和启动液位整定，联系厂家或服务商处理。
+    needs: 连续运行视频、水位差/启动记录和铭牌型号。
+  o_step_high_flow:
+    level: confirmed
+    title: 高流量下连续运行
+    finding: 当前处于高流量，高流量下阶梯格栅连续运行可能属正常；流量回落后恢复间歇运行。
+    action: 观察流量回落后的启停；若流量正常仍连续运行，转查启动液位传感器和停放位置传感器。
+    needs: 流量/液位记录与回落后的启停观察。
+  o_step_control_sensor:
+    level: confirmed
+    title: 液位传感器挂渣或停放位置传感器/触发无停止脉冲
+    finding: 启动液位传感器挂渣，或停放位置传感器/触发器松动、偏移、收不到停止脉冲。
+    action: 停机断电挂牌后清理启动液位传感器；调整/紧固停放位置传感器和触发器，损坏则更换。
+    needs: 清理/调整后观察能否按液位和停放位置正常启停。
+  o_step_control_teardown:
+    level: teardown
+    title: 连续运行/停放位置异常原因未确认
+    finding: 流量、液位传感器和停放位置传感器/触发器外观未见明显异常，但仍连续运行或停放不对。
+    action: 由合格电工检查控制柜、过载监视器和启停回路；设备人员复查传感器/触发器动作和过载保护整定。
+    needs: 控制回路检查记录、传感器动作记录和型号手册。
+  o_step_drive_normal:
+    level: confirmed
+    title: 减速机噪声/温升在正常范围
+    finding: 仅在提升负载变化时有声音，温度不过热且无漏油/油液浑浊，符合手册所述正常现象。
+    action: 保持巡检，定期检查油位/油质和泄漏；若出现持续异响或超温转拆检。
+    needs: 定期巡检记录；异常时测温和油液检查。
+  o_step_drive_fault:
+    level: suspected
+    title: 减速机/轴承异常或油液问题
+    finding: 持续金属摩擦/撞击异响、明显超温、漏油或油液浑浊。
+    action: 停机检查减速机油位/油质/泄漏和轴承、蜗轮蜗杆；油液进水浑浊应换油，必要时联系厂家。
+    needs: 油位/油质检查、测温记录和拆检结果。
+  o_step_drive_teardown:
+    level: teardown
+    title: 减速机异响/发热原因未确认
+    finding: 无法确认声音类型或减速机温度，缺少测温/听诊记录。
+    action: 用测温仪测减速机外壳温度，安全距离听诊轴承和齿轮，并检查油位/油质/泄漏。
+    needs: 测温记录、听诊结果和油液检查。
+  o_step_motion_teardown:
+    level: teardown
+    title: 提升行程/停放位置未确认，需现场观察
+    finding: 缺乏连续运行观察或不会判断提升行程、停放位置是否正常。
+    action: 让格栅连续运行，用参照物检查全栅面提升行程；停机后检查停放时固定/可动栅条是否形成均匀台阶，并检查底部台阶卡砂。
+    needs: 连续运行视频或现场检查记录、铭牌型号。
+  o_step_process_teardown:
+    level: teardown
+    title: 流量/水位差/启动频率未确认
+    finding: 没有流量、液位读数或启动记录，无法判断工况是否导致栅渣毯不成形。
+    action: 记录正常流量下栅前栅后水位差和启动频次，核对启动液位设定；持续异常时联系厂家。
+    needs: 流量、上下游液位和启停记录。

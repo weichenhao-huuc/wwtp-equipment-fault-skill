@@ -1,0 +1,101 @@
+# 现象：HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅减速机异响/发热
+# 知识源：HYDROPRESS Wallander & Co AB《Step Screen L SSL 600, SSL 1000 Installation, service and maintenance manual》971028 第 6 章 Trouble shooting（references/manuals/huber-stepscreen.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 HUBER（原 HYDROPRESS）Step Screen L SSL 600/SSL 1000 阶梯格栅；不覆盖 SSF/SSV、兰江回转式、转鼓、网板式或螺旋格栅
+id: screen-huber-stepscreen-drive-noise-heat
+equipment: 阶梯格栅
+applies_to:
+  brand: HUBER（原 HYDROPRESS Wallander & Co AB）
+  series: Step Screen L（SSL 600/SSL 1000）
+  models:
+  - SSL 600（屏梯长度 600 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm；如 Nudgee 项目 SSL 600×165×3）
+  - SSL 1000（屏梯长度 1000 mm；有效宽度 165–565 mm；栅隙 1/3/6 mm）
+title: HUBER Step Screen L（SSL 600/SSL 1000）阶梯格栅减速机异响/发热
+phenomenon:
+- HUBER 阶梯格栅减速机异响
+- HUBER 阶梯格栅减速机发热
+- HUBER 阶梯格栅减速机烫
+- HUBER 阶梯格栅驱动装置异响
+- HUBER 阶梯格栅驱动装置发热
+- HUBER 阶梯格栅蜗轮蜗杆异响
+- HUBER 阶梯格栅减速箱声音大
+- HUBER 阶梯格栅减速箱发热
+- HUBER Step Screen 减速机异响
+- Step Screen SSL 600 减速机发热
+- Step Screen SSL 1000 驱动装置异响
+- Step Screen gearbox noise
+triage:
+- id: q1
+  ask: 现场最主要的症状是哪一项？
+  why: 第 6 章同一现象下分两问：减速机异常声音、减速机发热，分别指向 5.2.E；先分症状再核对是否属正常范围。
+  options:
+  - key: a
+    text: 主要是减速机声音异常（声音大、异响）
+    then: q2
+  - key: b
+    text: 主要是减速机发热/温度高
+    then: q3
+  - key: c
+    text: 声音异常和发热同时存在
+    then: q2
+- id: q2
+  ask: 听减速机运行声音：是否只在提升动作负载变化时出现声音，运行平稳，没有持续金属摩擦、撞击或周期性异响？
+  why: 6-r19 说明正常运行时减速机会因提升负载变化发出声音，并指向 5.2.E 检查轴承/蜗轮蜗杆。
+  options:
+  - key: a
+    text: 是，仅提升负载变化时有声音，运行平稳无异响
+    conclude:
+    - c1
+  - key: b
+    text: 否，有持续金属摩擦、撞击或周期性异响
+    other: 手册 5.2.E 要求检查顶部/侧部轴承、主动轴轴承和蜗轮蜗杆，并检查油位、油质（是否浑浊进水）和泄漏；不要仅按正常噪声处理，必要时联系厂家。
+  - key: c
+    text: 说不清/现场嘈杂听不清
+    other: 按 5.2.E 在安全条件下听诊轴承和蜗轮蜗杆，检查油位、油质和泄漏；异常或不确定时联系厂家。
+- id: q3
+  ask: 用测温仪或安全方式感受减速机外壳温度：是否不超过 70°C，或仅是连续运行/磨合期的较高温升？
+  why: 6-r20 说明连续运行或磨合期出现较高温度属正常；5.2.E 给出连续运行/磨合期可到约 70°C，并指向检查油位/油质/泄漏。
+  options:
+  - key: a
+    text: 是，温度 ≤70°C，或处于连续运行/磨合期的较高温升
+    conclude:
+    - c2
+  - key: b
+    text: 否，温度明显超过 70°C，或伴有漏油、油液浑浊
+    other: 按 5.2.E 检查减速机油位、油质和泄漏；油液浑浊可能进水，应尽快换油；持续超温或漏油联系厂家，不得用浇水等方式强行降温后继续运行。
+  - key: c
+    text: 不会测/不敢靠近测温
+    other: 用测温仪测量减速机外壳温度；>70°C、漏油或油液浑浊时按 5.2.E 处理并联系厂家。
+causes:
+- id: c1
+  cause: 减速机正常运行噪声：提升动作负载变化引起的齿轮噪声；手册说明属正常现象。
+  prior: high
+  confirm: 在安全距离听减速机声音，确认是否只在提升动作负载变化时出现、运行平稳且无持续金属摩擦/撞击/周期性异响；同时检查油位/油质/泄漏。
+  fix: 手册说明正常运行时齿轮因负载变化发出声音属正常，无需拆修；若出现持续金属摩擦、撞击或周期性异响，按 5.2.E 检查轴承和蜗轮蜗杆、油位油质，联系厂家。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r19 Adverse sound or heat development from the drive unit (worm gear)
+    quote: Adverse sound from the gearbox? In normal operation there will be noise from the gearbox due to changes in the load during the lifting movement. See 5.2.E.
+  cause_key: 6-r19
+- id: c2
+  cause: 减速机正常运行温升：连续运行或磨合期出现较高温度（5.2.E 给出约 70°C），手册说明属正常。
+  prior: high
+  confirm: 用测温仪测减速机外壳温度，确认是否 ≤70°C 且仅发生在连续运行/磨合期；同时检查油位、油质（是否浑浊进水）和泄漏。
+  fix: 手册说明连续运行/磨合期较高温升（约 70°C）属正常，通常会随运行时间下降；若 >70°C、漏油或油液浑浊，按 5.2.E 检查油位/油质/泄漏，油液进水浑浊应尽快换油并联系厂家。
+  sources:
+  - type: manual
+    doc: huber-stepscreen
+    section: 6-r20 Adverse sound or heat development from the drive unit (worm gear)
+    quote: Is the, gearbox hot? It is quite normal for high temperatures to occur, particularly during continuous operation or during the running-in period. See 5.2.E.
+  cause_key: 6-r20
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 检查减速机、轴承或油位前必须断电挂牌并设监护人；下井按有限空间作业执行临时强制通风。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 出现持续金属摩擦/撞击异响或温度明显超过 70°C、漏油时应停机检查，不得带病运行。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 发现卡阻、传动或限位开关异常时停机检修，不得强行开机。
