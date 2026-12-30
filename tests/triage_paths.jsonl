@@ -3948,3 +3948,73 @@
 {"id": "t3948", "fault": "chlorinator-regal-metering-tube-icing-liquid", "answers": {"q1": "a"}, "expect": "conclude:c1"}
 {"id": "t3949", "fault": "chlorinator-regal-metering-tube-icing-liquid", "answers": {"q1": "b"}, "expect": "other"}
 {"id": "t3950", "fault": "chlorinator-regal-metering-tube-icing-liquid", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t3951", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c1"}
+{"id": "t3952", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c2"}
+{"id": "t3953", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c3"}
+{"id": "t3954", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c4"}
+{"id": "t3955", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "a"}, "expect": "conclude:c5"}
+{"id": "t3956", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c6"}
+{"id": "t3957", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c7"}
+{"id": "t3958", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t3959", "fault": "pump-graco-husky-1050-will-not-prime", "answers": {}, "expect": "need_answer"}
+{"id": "t3960", "fault": "pump-graco-husky-1050-stall-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3961", "fault": "pump-graco-husky-1050-stall-pressure", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3962", "fault": "pump-graco-husky-1050-stall-pressure", "answers": {}, "expect": "need_answer"}
+{"id": "t3963", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c1"}
+{"id": "t3964", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c2"}
+{"id": "t3965", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3"}
+{"id": "t3966", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4"}
+{"id": "t3967", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c5"}
+{"id": "t3968", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "a"}, "expect": "conclude:c6"}
+{"id": "t3969", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c7"}
+{"id": "t3970", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t3971", "fault": "pump-graco-husky-1050-will-not-cycle", "answers": {}, "expect": "need_answer"}
+{"id": "t3972", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3973", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c2"}
+{"id": "t3974", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c3"}
+{"id": "t3975", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c4"}
+{"id": "t3976", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c5"}
+{"id": "t3977", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c6"}
+{"id": "t3978", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c7"}
+{"id": "t3979", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c8"}
+{"id": "t3980", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c9"}
+{"id": "t3981", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other"}
+{"id": "t3982", "fault": "pump-graco-husky-1050-erratic-operation", "answers": {}, "expect": "need_answer"}
+{"id": "t3983", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3984", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c2"}
+{"id": "t3985", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t3986", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c4"}
+{"id": "t3987", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c5"}
+{"id": "t3988", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c6"}
+{"id": "t3989", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other"}
+{"id": "t3990", "fault": "pump-graco-husky-1050-air-bubbles", "answers": {}, "expect": "need_answer"}
+{"id": "t3991", "fault": "pump-graco-husky-1050-exhaust-fluid", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3992", "fault": "pump-graco-husky-1050-exhaust-fluid", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t3993", "fault": "pump-graco-husky-1050-exhaust-fluid", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t3994", "fault": "pump-graco-husky-1050-exhaust-fluid", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other"}
+{"id": "t3995", "fault": "pump-graco-husky-1050-exhaust-fluid", "answers": {}, "expect": "need_answer"}
+{"id": "t3996", "fault": "pump-graco-husky-1050-moisture-exhaust", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3997", "fault": "pump-graco-husky-1050-moisture-exhaust", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3998", "fault": "pump-graco-husky-1050-moisture-exhaust", "answers": {}, "expect": "need_answer"}
+{"id": "t3999", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c1"}
+{"id": "t4000", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c2"}
+{"id": "t4001", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c3"}
+{"id": "t4002", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c4"}
+{"id": "t4003", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c5"}
+{"id": "t4004", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c6"}
+{"id": "t4005", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other"}
+{"id": "t4006", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {}, "expect": "need_answer"}
+{"id": "t4007", "fault": "pump-graco-husky-1050-air-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4008", "fault": "pump-graco-husky-1050-air-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c2"}
+{"id": "t4009", "fault": "pump-graco-husky-1050-air-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t4010", "fault": "pump-graco-husky-1050-air-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c4"}
+{"id": "t4011", "fault": "pump-graco-husky-1050-air-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t4012", "fault": "pump-graco-husky-1050-air-leak", "answers": {}, "expect": "need_answer"}
+{"id": "t4013", "fault": "pump-graco-husky-1050-fluid-leak-joints", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4014", "fault": "pump-graco-husky-1050-fluid-leak-joints", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t4015", "fault": "pump-graco-husky-1050-fluid-leak-joints", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t4016", "fault": "pump-graco-husky-1050-fluid-leak-joints", "answers": {}, "expect": "need_answer"}
+{"id": "t4017", "fault": "pump-graco-husky-1050-fluid-leak-manifold", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4018", "fault": "pump-graco-husky-1050-fluid-leak-manifold", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t4019", "fault": "pump-graco-husky-1050-fluid-leak-manifold", "answers": {}, "expect": "need_answer"}
+{"id": "t4020", "fault": "pump-graco-husky-1050-excessive-stall-exhaust", "answers": {"q1": "a"}, "expect": "other"}

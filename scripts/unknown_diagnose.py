@@ -65,6 +65,7 @@ CARD_TO_TYPE = {
     "pump_end_suction": "end-suction-pump",
     "pump_internal_recirculation": "internal-recirculation-pump",
     "pump_rotary_lobe": "rotary-lobe-pump",
+    "pump_air_operated_diaphragm": "air-operated-diaphragm-pump",
     "screen_bar": "bar-screen",
     "screen_drum": "drum-screen",
     "screen_mesh": "mesh-screen",

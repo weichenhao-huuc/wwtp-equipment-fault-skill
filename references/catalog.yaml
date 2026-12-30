@@ -717,6 +717,36 @@ categories:
               - pump-vogelsang-vx136q-motor-hot
               - pump-vogelsang-vx136q-noise-vibration
 
+      - id: air-operated-diaphragm-pump
+        name: 气动隔膜泵（气动双隔膜泵）
+        status: active
+        aka: [气动隔膜泵, 气动双隔膜泵, 气动双膜泵, 双隔膜泵, AODD, AODD 泵, 气动隔膜泵组, air-operated diaphragm pump, air operated diaphragm pump, air operated double diaphragm pump, AODD pump, double diaphragm pump]
+        typical_locations: [水厂加药间, 污水厂加药间, 化学药剂投加区, 污泥泵房, 集水坑/临时排水]
+        traits: [压缩空气驱动、无电机, 模块化空气阀/先导阀交替换向, 两片隔膜与隔膜轴往复、止回球/阀座单向吸排, 有进气口、排气消声器和气源过滤调压器, 常见不灌泵、不循环、排气带液、外漏和气源问题]
+        excludes: [计量泵/隔膜计量泵（dosing-pump，含电动隔膜计量泵）, 螺杆泵, 凸轮转子泵, 潜污泵, 端吸/立式多级/双吸离心泵, 一体化加药装置, 干粉投加装置, 独立空压机/储气罐/干燥机/气源三联件, 独立控制柜或独立加药撬]
+        note: 当前收录 1 个 active 系列：Graco Husky 1050 1 英寸气动双隔膜泵（line `air-operated-diaphragm-pump-graco-husky-1050`，手册 `air-operated-diaphragm-pump-graco-husky-1050`，主源为同厂同系列两册官方英文 PDF：Operation 312877ZAG 与 Repair/Parts 313435ZAN，后者给出完整 Problem/Cause/Solution 故障表 11 个 Problem / 47 条 Cause 行，两册互相引用，按一套官方手册接受）。只收 1050A/1050C/1050F/1050H/1050P/1050S 及手册所列泵体组成（模块化空气阀/先导阀、隔膜、止回球/阀座、歧管/O 形圈、消声器等），不并入独立空压机/储气罐/干燥机/三联件、计量泵、加药装置或其他泵型。47 条原因按 11 个现场现象分别建 11 条条目 / 47 条原因；跨现象重复原因（隔膜破裂、隔膜轴螺栓/ O 形圈、空气阀垫片、远程先导压力等）在各现象条目内分别保留，不合并；TS-r15/r39/r40/r44 仅对远程气控型号（Remote/A01D 等）追问；TS-r8 仅 1 条原因，无其他分支走 other；TS-r47 处置保留“更换歧管并降速/改善进料”，不改写成只换 O 形圈；本表没有“泵运行但流量低/出口压力低”独立 Problem，未从其他品牌补条目；DataTrak/Pulse Count 专用诊断（手册 313840）不纳入；ATEX/温度等级仅按手册备注。C 区同品牌同系列公开四要素案例 0 篇，候选均记 C3 边界，不硬挂。
+        lines:
+          - id: air-operated-diaphragm-pump-graco-husky-1050
+            brand: Graco（固瑞克）
+            series: Husky 1050 1 英寸气动双隔膜泵
+            models: ["1050A（铝）", "1050C（导电聚丙烯）", "1050F（PVDF）", "1050H（哈氏合金）", "1050P（聚丙烯）", "1050S（不锈钢）"]
+            status: active
+            manual: air-operated-diaphragm-pump-graco-husky-1050
+            aliases: [Graco Husky 1050, Husky 1050, 固瑞克 Husky 1050, 固瑞克气动隔膜泵, Husky 1050 气动隔膜泵, Graco 1050, 1050A, 1050C, 1050F, 1050H, 1050P, 1050S, air-operated-diaphragm-pump-graco-husky-1050]
+            note: 主源为 Graco 官网公开英文成套手册：`312877ZAG`（Operation — Husky 1050 Air-Operated Diaphragm Pump，28 页，2022-03-17）与 `313435ZAN`（Repair/Parts，34 页，2021-12-07，P6–P7 Troubleshooting 原表 11 个 Problem / 47 条 Cause 行）；312877ZAG Related Manuals 明确引用 313435，同厂同系列互引，按一套官方手册接受。覆盖 1050A/1050C/1050F/1050H/1050P/1050S，具体配置按铭牌；不套用其他 Graco 系列或其他品牌。47 行按现象分别建 11 条条目 / 47 条原因，重复原因不跨条目合并；远程气控 4 行只在 Remote/A01D 等型号追问；TS-r8 仅 1 原因走 other；TS-r47 原 Solution 含 Replace manifold，不改写；故障表不含流量低/出口压力低独立 Problem，不补造；DataTrak/Pulse Count 313840 未纳入；安全门引 CJJ 60-2011 3.2.5 并保留手册压缩空气泄压、带压、隔膜破裂排气带液、接地、铝件禁氯化烃溶剂和 125 psi 上限等警示。C 区零同型号案例，跨品牌/无型号候选仅 C3 边界。
+            entries:
+              - pump-graco-husky-1050-will-not-prime
+              - pump-graco-husky-1050-stall-pressure
+              - pump-graco-husky-1050-will-not-cycle
+              - pump-graco-husky-1050-erratic-operation
+              - pump-graco-husky-1050-air-bubbles
+              - pump-graco-husky-1050-exhaust-fluid
+              - pump-graco-husky-1050-moisture-exhaust
+              - pump-graco-husky-1050-excessive-stall-exhaust
+              - pump-graco-husky-1050-air-leak
+              - pump-graco-husky-1050-fluid-leak-joints
+              - pump-graco-husky-1050-fluid-leak-manifold
+
   - id: screening
     name: 格栅/拦污设备
     aka: [格栅, 格栅机, 除污机, 拦污设备]

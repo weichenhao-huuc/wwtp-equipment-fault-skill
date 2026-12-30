@@ -1,0 +1,228 @@
+id: pump-graco-husky-1050-will-not-cycle
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵不循环或动一下即停（分配阀堵塞、空气阀/先导阀/垫片及止回球问题）
+phenomenon:
+- 气动隔膜泵不循环，动一下即停
+- 气动隔膜泵不动作
+- 气动泵不往复
+- 气动隔膜泵动一下停
+- Husky 1050 不循环
+- 固瑞克气动隔膜泵启动一下就停
+- 气动隔膜泵不启动
+- 气动隔膜泵没反应
+triage:
+- id: q1
+  ask: 检查系统出料分配阀：是否关闭或堵塞？
+  why: 手册 TS-r14（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：系统分配阀（dispensing valve）堵塞；泄压后清理分配阀
+  options:
+  - key: a
+    text: 确认：检查系统出料分配阀：是否关闭或堵塞
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 先核对铭牌是否为远程气控型号（Remote/A01D）：若是，远程气控管是否堵塞？
+  why: 手册 TS-r15（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：远程气控管堵塞（仅远程气控型号）；疏通远程气控管
+  options:
+  - key: a
+    text: 确认：先核对铭牌是否为远程气控型号（Remote/A01D）：若是，远程气控管是否堵塞
+    conclude:
+    - c7
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 停泵泄压并断开气源后拆检空气阀：阀芯是否卡滞或有污垢？
+  why: 手册 TS-r9（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：空气阀卡滞或脏污；拆洗空气阀（见第 9 页），使用过滤空气
+  options:
+  - key: a
+    text: 确认：停泵泄压并断开气源后拆检空气阀：阀芯是否卡滞或有污垢
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来/未检查
+    then: q4
+- id: q4
+  ask: 拆检先导阀：是否磨损、损坏或堵塞？
+  why: 手册 TS-r11（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：先导阀磨损、损坏或堵塞；更换先导阀（见维修页 13）
+  options:
+  - key: a
+    text: 确认：拆检先导阀：是否磨损、损坏或堵塞
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来/未检查
+    then: q5
+- id: q5
+  ask: 拆检空气阀垫片：是否损坏？
+  why: 手册 TS-r12（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：空气阀垫片损坏；更换空气阀垫片（见第 8 页）
+  options:
+  - key: a
+    text: 确认：拆检空气阀垫片：是否损坏
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来/未检查
+    then: q6
+- id: q6
+  ask: 核对曾超压后拆检：止回球是否被压入阀座？
+  why: 手册 TS-r13（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：超压导致止回球压入阀座；加装泄压套件（见附件页 29）；同时核对进气/出口压力并消除超压
+  options:
+  - key: a
+    text: 确认：核对曾超压后拆检：止回球是否被压入阀座
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来/未检查
+    then: q7
+- id: q7
+  ask: 停泵泄压后拆检止回球：是否严重磨损并卡在阀座/歧管内？
+  why: 手册 TS-r10（Graco Husky 1050 气动隔膜泵不循环或动一下即停）：止回球严重磨损并卡在阀座/歧管内；更换止回球和阀座（见维修页 12）
+  options:
+  - key: a
+    text: 确认：停泵泄压后拆检止回球：是否严重磨损并卡在阀座/歧管内
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    other: 手册 TS-r9–TS-r15 所列原因均未确认；请按手册核对系统分配阀、气源过滤、空气阀/先导阀/垫片、超压和止回球；远程气控型号另核对远程气控管；仍不动作时联系厂家，不自行补造原因；手册最大空气压力 125 psi (8.6
+      bar)。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 TS-r9–TS-r15 所列原因均未确认；请按手册核对系统分配阀、气源过滤、空气阀/先导阀/垫片、超压和止回球；远程气控型号另核对远程气控管；仍不动作时联系厂家，不自行补造原因；手册最大空气压力 125 psi (8.6
+      bar)。
+causes:
+- id: c1
+  cause: 空气阀卡滞或脏污
+  prior: high
+  confirm: 停泵泄压并断开气源后拆下空气阀：阀芯/滑阀是否卡滞或有污垢；同时检查气源是否未装过滤器
+  fix: 拆洗空气阀（见第 9 页），使用过滤空气
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r9
+    quote: Air valve is stuck or dirty.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r9
+    quote: Disassemble and clean air valve. See page 9. Use filtered air.
+- id: c2
+  cause: 止回球严重磨损并卡在阀座/歧管内
+  prior: medium
+  confirm: 停泵泄压后拆检止回球：是否严重磨损并卡在阀座/歧管内
+  fix: 更换止回球和阀座（见维修页 12）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r10
+    quote: Check valve ball severely worn and wedged in seat or manifold.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r10
+    quote: Replace ball and seat. See page 12.
+- id: c3
+  cause: 先导阀磨损、损坏或堵塞
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检先导阀：是否磨损、损坏或堵塞
+  fix: 更换先导阀（见维修页 13）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r11
+    quote: Pilot valve worn, damaged, or plugged.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r11
+    quote: Replace pilot valve. See page 13.
+- id: c4
+  cause: 空气阀垫片损坏
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检空气阀垫片：是否破损、压坏或缺件
+  fix: 更换空气阀垫片（见第 8 页）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r12
+    quote: Air valve gasket damaged.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r12
+    quote: Replace gasket. See page 8.
+- id: c5
+  cause: 超压导致止回球压入阀座
+  prior: low
+  confirm: 核对进气压力和出口是否曾超压（手册最大空气/流体压力 125 psi），停泵泄压后拆检止回球是否被压入阀座
+  fix: 加装泄压套件（见附件页 29）；同时核对进气/出口压力并消除超压
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r13
+    quote: Check valve ball is wedged into seat due to overpressurization.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r13
+    quote: Install pressure relief kit. See Acces- sories, page 29.
+- id: c6
+  cause: 系统分配阀（dispensing valve）堵塞
+  prior: high
+  confirm: 检查系统出料分配阀是否打开、堵塞（原表 dispensing valve 指系统分配阀，不是泵内空气阀）
+  fix: 泄压后清理分配阀
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r14
+    quote: Dispensing valve clogged.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r14
+    quote: Relieve pressure and clear valve.
+- id: c7
+  cause: 远程气控管堵塞（仅远程气控型号）
+  prior: low
+  confirm: 仅远程气控型号（配置空气阀/监控位 A01D 等 Remote）：检查先导管是否弯折、压扁或堵塞；非远程型号不适用
+  fix: 疏通远程气控管
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r15
+    quote: Air tubing is plugged (remote air control models).
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r15
+    quote: Clear tube.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

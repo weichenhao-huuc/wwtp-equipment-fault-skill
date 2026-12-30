@@ -98,3 +98,6 @@
 {"id": "un98", "text": "真空加氯机气体压力泄漏，瓶阀填料漏氯", "expect": "type:chlorinator"}
 {"id": "un99", "text": "REGAL 210 加氯机计量管结冰，液氯进入真空调节器", "expect": "type:chlorinator"}
 {"id": "un100", "text": "加氯机加不进氯，水射器无真空", "expect": "type:chlorinator"}
+{"id": "un101", "text": "气动隔膜泵不动作", "expect": "type:air-operated-diaphragm-pump"}
+{"id": "un102", "text": "Graco Husky 1050 不上水", "expect": "type:air-operated-diaphragm-pump"}
+{"id": "un103", "text": "固瑞克气动隔膜泵出料带气泡", "expect": "type:air-operated-diaphragm-pump"}

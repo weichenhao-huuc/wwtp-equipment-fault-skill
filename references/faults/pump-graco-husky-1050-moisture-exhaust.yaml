@@ -1,0 +1,55 @@
+id: pump-graco-husky-1050-moisture-exhaust
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵排气含水汽（进气湿度过高）
+phenomenon:
+- 气动隔膜泵排气口有水汽
+- 气动隔膜泵排气潮湿
+- Husky 1050 排气带水
+- 气动隔膜泵消声器冒水汽
+- 气动隔膜泵排气含水
+triage:
+- id: q1
+  ask: 检查气源：进气湿度过高或干燥器/过滤器失效、积水吗？
+  why: 手册 TS-r34（Graco Husky 1050 气动隔膜泵排气含水汽）：进气湿度高；使用更干燥的气源
+  options:
+  - key: a
+    text: 确认：检查气源：进气湿度过高或干燥器/过滤器失效、积水吗
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    other: 手册此现象仅列 TS-r34 一条原因（进气湿度过高）；若气源干燥器/过滤器正常仍排气潮湿，检查气源管路积水并联系厂家；不得把“排气含水汽”与“排气带被泵送液体（隔膜破裂）”混为一谈，后者走另一条目。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册此现象仅列 TS-r34 一条原因（进气湿度过高）；若气源干燥器/过滤器正常仍排气潮湿，检查气源管路积水并联系厂家；不得把“排气含水汽”与“排气带被泵送液体（隔膜破裂）”混为一谈，后者走另一条目。
+causes:
+- id: c1
+  cause: 进气湿度高
+  prior: high
+  confirm: 检查气源干燥器/过滤器：是否失效或积水，进气是否湿度过高
+  fix: 使用更干燥的气源
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r34
+    quote: High inlet air humidity.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r34
+    quote: Use drier air supply.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

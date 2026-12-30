@@ -1,0 +1,211 @@
+id: pump-graco-husky-1050-excessive-stall-exhaust
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵停转后排气过多（先排除换向停转少量正常排气；空气阀/先导阀/轴封轴承或远程气控问题）
+phenomenon:
+- 气动隔膜泵停转后持续大量排气
+- 气动隔膜泵停转后排气不停
+- 气动隔膜泵耗气量大
+- 气动泵停转后还在排气
+- Husky 1050 排气过多
+- 气动隔膜泵停泵后漏气声
+- 气动隔膜泵停转排气大
+triage:
+- id: q1
+  ask: 先观察停转时排气量：是否只是泵在换向过程中停转时排出少量空气？
+  why: 手册表脚注：A small amount of air will exhaust during stall if the pump is stopped while in the process of changing over.
+    This is normal. 先排除正常现象，再进入 TS-r35–TS-r40。
+  options:
+  - key: a
+    text: 只是换向过程中停转时少量排气（符合手册脚注正常现象）
+    other: 手册表脚注：泵在换向过程中停转时排出少量空气属正常；如需减少可按手册安装 Valve Upgrade Kit 24K224。若之后仍持续大量排气，请重新观察并按本条目排查。
+  - key: b
+    text: 停转后持续或大量排气（不是少量正常排气）
+    then: q2
+  - key: c
+    text: 无法判断/未观察
+    then: q2
+- id: q2
+  ask: 先核对铭牌是否为远程气控型号：若是，远程先导气压力是否高于主气压力？
+  why: 手册 TS-r40（Graco Husky 1050 气动隔膜泵停转后排气过多）：远程先导气压力高于泵主气压力（仅远程气控型号）；将远程先导气压力调至等于或低于主泵气压力
+  options:
+  - key: a
+    text: 确认：先核对铭牌是否为远程气控型号：若是，远程先导气压力是否高于主气压力
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 先核对铭牌是否为远程气控型号：若是，远程气控管是否损坏或松动？
+  why: 手册 TS-r39（Graco Husky 1050 气动隔膜泵停转后排气过多）：远程气控管损坏或接头松动（仅远程气控型号）；更换气控管或紧固接头
+  options:
+  - key: a
+    text: 确认：先核对铭牌是否为远程气控型号：若是，远程气控管是否损坏或松动
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来/未检查
+    then: q4
+- id: q4
+  ask: 拆检空气阀杯/板：是否磨损？
+  why: 手册 TS-r35（Graco Husky 1050 气动隔膜泵停转后排气过多）：空气阀杯或阀板磨损；更换空气阀杯和阀板（见第 9 页）
+  options:
+  - key: a
+    text: 确认：拆检空气阀杯/板：是否磨损
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来/未检查
+    then: q5
+- id: q5
+  ask: 拆检空气阀垫片：是否损坏？
+  why: 手册 TS-r36（Graco Husky 1050 气动隔膜泵停转后排气过多）：空气阀垫片损坏；更换空气阀垫片（见第 8 页）
+  options:
+  - key: a
+    text: 确认：拆检空气阀垫片：是否损坏
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来/未检查
+    then: q6
+- id: q6
+  ask: 拆检先导阀：是否损坏？
+  why: 手册 TS-r37（Graco Husky 1050 气动隔膜泵停转后排气过多）：先导阀损坏；更换先导阀（见维修页 13）
+  options:
+  - key: a
+    text: 确认：拆检先导阀：是否损坏
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来/未检查
+    then: q7
+- id: q7
+  ask: 拆检中心体：轴封或轴承是否磨损？
+  why: 手册 TS-r38（Graco Husky 1050 气动隔膜泵停转后排气过多）：轴封或轴承磨损（空气阀/中心体内部件）；更换轴封或轴承（见维修页 13）
+  options:
+  - key: a
+    text: 确认：拆检中心体：轴封或轴承是否磨损
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    other: 手册 TS-r35–TS-r40 所列原因均未确认；请先按表脚注确认是否只是换向过程中停转时排出少量空气（属正常），再检查空气阀杯/板、垫片、先导阀、轴封/轴承；远程气控型号核对远程气控管和先导压力；不得把少量正常排气当故障，也不得补造其他原因。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 TS-r35–TS-r40 所列原因均未确认；请先按表脚注确认是否只是换向过程中停转时排出少量空气（属正常），再检查空气阀杯/板、垫片、先导阀、轴封/轴承；远程气控型号核对远程气控管和先导压力；不得把少量正常排气当故障，也不得补造其他原因。
+causes:
+- id: c1
+  cause: 空气阀杯或阀板磨损
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检空气阀：杯/板是否磨损
+  fix: 更换空气阀杯和阀板（见第 9 页）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r35
+    quote: Worn air valve cup or plate.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r35
+    quote: Replace cup and plate. See page 9.
+- id: c2
+  cause: 空气阀垫片损坏
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检空气阀垫片：是否损坏
+  fix: 更换空气阀垫片（见第 8 页）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r36
+    quote: Damaged air valve gasket.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r36
+    quote: Replace gasket. See page 8.
+- id: c3
+  cause: 先导阀损坏
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检先导阀：是否损坏
+  fix: 更换先导阀（见维修页 13）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r37
+    quote: Damaged pilot valve.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r37
+    quote: Replace pilot valves. See page 13.
+- id: c4
+  cause: 轴封或轴承磨损（空气阀/中心体内部件）
+  prior: low
+  confirm: 停泵泄压并断开气源后拆检中心体：轴封或轴承是否磨损（原表列为停转排气过多原因，不当作外部轴承温度项）
+  fix: 更换轴封或轴承（见维修页 13）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r38
+    quote: Worn shaft seals or bearings.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r38
+    quote: Replace shaft seals or bearings. See page 13.
+- id: c5
+  cause: 远程气控管损坏或接头松动（仅远程气控型号）
+  prior: low
+  confirm: 仅远程气控型号（Remote/A01D 等）：检查先导管是否破损、折扁或接头松动；非远程型号不适用
+  fix: 更换气控管或紧固接头
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r39
+    quote: Air tubing is damaged or loose (remote air control models).
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r39
+    quote: Replace tubing or secure connection.
+- id: c6
+  cause: 远程先导气压力高于泵主气压力（仅远程气控型号）
+  prior: low
+  confirm: 仅远程气控型号：核对远程先导气压力是否高于主泵气压力；按手册将先导气压力调至等于或低于主气
+  fix: 将远程先导气压力调至等于或低于主泵气压力
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r40
+    quote: Remote air pressure is higher than pump air pressure (remote air control models).
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r40
+    quote: Regulate remote pilot air pressure to be equal to or less than main air.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

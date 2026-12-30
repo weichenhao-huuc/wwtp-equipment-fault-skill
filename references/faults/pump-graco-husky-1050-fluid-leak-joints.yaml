@@ -1,0 +1,83 @@
+id: pump-graco-husky-1050-fluid-leak-joints
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵接头处外部漏液（歧管/流体盖螺钉松动或歧管 O 形圈磨损）
+phenomenon:
+- 气动隔膜泵接头处漏液
+- 气动隔膜泵流体盖渗漏
+- 气动隔膜泵歧管接口漏料
+- Husky 1050 泵体接口漏液
+- 气动隔膜泵外壳接缝滴液
+triage:
+- id: q1
+  ask: 检查歧管和流体盖螺钉：是否松动？
+  why: 手册 TS-r45（Graco Husky 1050 气动隔膜泵接头处外部漏液）：歧管螺钉或流体盖螺钉松动；紧固歧管螺钉和流体盖螺钉（见维修页 16）
+  options:
+  - key: a
+    text: 确认：检查歧管和流体盖螺钉：是否松动
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 拆检歧管 O 形圈：是否磨损？
+  why: 手册 TS-r46（Graco Husky 1050 气动隔膜泵接头处外部漏液）：歧管 O 形圈磨损；更换歧管 O 形圈（见维修页 12）
+  options:
+  - key: a
+    text: 确认：拆检歧管 O 形圈：是否磨损
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    other: 手册 TS-r45–TS-r46 所列原因均未确认；请按手册停机泄压后检查歧管/流体盖螺钉紧固（见第 16 页）和歧管 O 形圈；若漏液点在歧管或流体盖本体而非接头，转查“歧管或流体盖漏液”条目；不自行补造原因。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 TS-r45–TS-r46 所列原因均未确认；请按手册停机泄压后检查歧管/流体盖螺钉紧固（见第 16 页）和歧管 O 形圈；若漏液点在歧管或流体盖本体而非接头，转查“歧管或流体盖漏液”条目；不自行补造原因。
+causes:
+- id: c1
+  cause: 歧管螺钉或流体盖螺钉松动
+  prior: high
+  confirm: 停机泄压后检查歧管螺钉和流体盖螺钉是否松动；按手册扭矩要求紧固
+  fix: 紧固歧管螺钉和流体盖螺钉（见维修页 16）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r45
+    quote: Loose manifold screws or fluid cover screws.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r45
+    quote: Tighten manifold screws or fluid cover screws. See page 16.
+- id: c2
+  cause: 歧管 O 形圈磨损
+  prior: medium
+  confirm: 停泵泄压后拆检歧管 O 形圈：是否磨损、压扁、老化或密封不良
+  fix: 更换歧管 O 形圈（见维修页 12）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r46
+    quote: Manifold o-rings worn out.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r46
+    quote: Replace o-rings. See page 12.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

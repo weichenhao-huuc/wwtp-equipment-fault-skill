@@ -1,0 +1,281 @@
+id: pump-graco-husky-1050-erratic-operation
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定（吸料堵塞、排气受阻、气源不稳、隔膜/空气阀/先导阀等问题）
+phenomenon:
+- 气动隔膜泵动作忽快忽慢
+- 气动隔膜泵运行不稳定
+- 气动泵抽送不均匀
+- Husky 1050 工作不正常
+- 气动隔膜泵频繁停顿
+- 气动隔膜泵输出不稳
+- 气动隔膜泵间歇出料
+triage:
+- id: q1
+  ask: 检查吸料管路：是否堵塞？
+  why: 手册 TS-r16（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：吸料管路堵塞；检查并清理吸料管路
+  options:
+  - key: a
+    text: 确认：检查吸料管路：是否堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 检查排气口和消声器：排气是否被节流或堵塞？
+  why: 手册 TS-r19（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：排气受阻；排除排气口/排气管堵塞或节流，保持排气畅通
+  options:
+  - key: a
+    text: 确认：检查排气口和消声器：排气是否被节流或堵塞
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 观察气源压力：供气是否忽高忽低或时断时续？
+  why: 手册 TS-r23（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：气源不稳定；检修气源，稳定供气
+  options:
+  - key: a
+    text: 确认：观察气源压力：供气是否忽高忽低或时断时续
+    conclude:
+    - c8
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来/未检查
+    then: q4
+- id: q4
+  ask: 检查消声器：是否结冰或排水很多？
+  why: 手册 TS-r24（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：排气消声器结冰；使用更干燥的气源，或换用低结冰消声器（Graco 件号 102656）
+  options:
+  - key: a
+    text: 确认：检查消声器：是否结冰或排水很多
+    conclude:
+    - c9
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来/未检查
+    then: q5
+- id: q5
+  ask: 停泵泄压后拆检隔膜：隔膜（及备用隔膜）是否破裂？
+  why: 手册 TS-r18（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：隔膜（及备用隔膜）破裂；更换隔膜及备用隔膜（见维修页 13）
+  options:
+  - key: a
+    text: 确认：停泵泄压后拆检隔膜：隔膜（及备用隔膜）是否破裂
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来/未检查
+    then: q6
+- id: q6
+  ask: 拆检止回球：是否发黏、卡滞或泄漏？
+  why: 手册 TS-r17（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：止回球发黏或泄漏；清理或更换止回球（见维修页 12）
+  options:
+  - key: a
+    text: 确认：拆检止回球：是否发黏、卡滞或泄漏
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q7
+  - key: c
+    text: 看不出来/未检查
+    then: q7
+- id: q7
+  ask: 拆检先导阀：是否损坏或磨损？
+  why: 手册 TS-r20（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：先导阀损坏或磨损；更换先导阀（见维修页 13）
+  options:
+  - key: a
+    text: 确认：拆检先导阀：是否损坏或磨损
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q8
+  - key: c
+    text: 看不出来/未检查
+    then: q8
+- id: q8
+  ask: 拆检空气阀：是否损坏？
+  why: 手册 TS-r21（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：空气阀损坏；更换空气阀（见第 8 页）
+  options:
+  - key: a
+    text: 确认：拆检空气阀：是否损坏
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q9
+  - key: c
+    text: 看不出来/未检查
+    then: q9
+- id: q9
+  ask: 拆检空气阀垫片：是否损坏？
+  why: 手册 TS-r22（Graco Husky 1050 气动隔膜泵运行忽快忽慢/出料不稳定）：空气阀垫片损坏；更换空气阀垫片（见第 8 页）
+  options:
+  - key: a
+    text: 确认：拆检空气阀垫片：是否损坏
+    conclude:
+    - c7
+  - key: b
+    text: 未见/不符合
+    other: 手册 TS-r16–TS-r24 所列原因均未确认；请按手册检查吸料管、排气口/消声器、气源压力、隔膜、止回球、先导阀、空气阀及垫片；若排气口在换向停转时仅少量排气属表脚注正常现象；仍未解决时联系厂家，不套用其他泵型原因。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 TS-r16–TS-r24 所列原因均未确认；请按手册检查吸料管、排气口/消声器、气源压力、隔膜、止回球、先导阀、空气阀及垫片；若排气口在换向停转时仅少量排气属表脚注正常现象；仍未解决时联系厂家，不套用其他泵型原因。
+causes:
+- id: c1
+  cause: 吸料管路堵塞
+  prior: high
+  confirm: 检查吸料管、吸入过滤器及入口是否堵塞
+  fix: 检查并清理吸料管路
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r16
+    quote: Clogged suction line.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r16
+    quote: Inspect; clear.
+- id: c2
+  cause: 止回球发黏或泄漏
+  prior: medium
+  confirm: 停泵泄压后拆检止回球：是否发黏、卡滞、有沉积物或关闭不严
+  fix: 清理或更换止回球（见维修页 12）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r17
+    quote: Sticky or leaking check valve balls.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r17
+    quote: Clean or replace. See page 12.
+- id: c3
+  cause: 隔膜（及备用隔膜）破裂
+  prior: medium
+  confirm: 停泵泄压后拆检隔膜和备用隔膜：是否破裂、穿孔或漏液
+  fix: 更换隔膜及备用隔膜（见维修页 13）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r18
+    quote: Diaphragm (and backup) ruptured.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r18
+    quote: Replace. See page 13.
+- id: c4
+  cause: 排气受阻
+  prior: high
+  confirm: 检查排气口、消声器和排气管：是否被堵塞、缩小或加装节流件（手册要求不得节流排气口）
+  fix: 排除排气口/排气管堵塞或节流，保持排气畅通
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r19
+    quote: Restricted exhaust.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r19
+    quote: Remove restriction.
+- id: c5
+  cause: 先导阀损坏或磨损
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检先导阀：是否损坏或磨损
+  fix: 更换先导阀（见维修页 13）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r20
+    quote: Pilot valves damaged or worn.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r20
+    quote: Replace pilot valves. See page 13.
+- id: c6
+  cause: 空气阀损坏
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检空气阀：阀体/阀件是否损坏
+  fix: 更换空气阀（见第 8 页）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r21
+    quote: Air valve damaged.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r21
+    quote: Replace air valve. See page 8.
+- id: c7
+  cause: 空气阀垫片损坏
+  prior: medium
+  confirm: 停泵泄压并断开气源后拆检空气阀垫片：是否损坏
+  fix: 更换空气阀垫片（见第 8 页）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r22
+    quote: Air valve gasket damaged.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r22
+    quote: Replace air valve gasket. See page 8.
+- id: c8
+  cause: 气源不稳定
+  prior: high
+  confirm: 观察进气压力表：供气压力是否忽高忽低、波动大或频繁断气；气源过滤器/调压器是否工作正常
+  fix: 检修气源，稳定供气
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r23
+    quote: Air supply erratic.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r23
+    quote: Repair air supply.
+- id: c9
+  cause: 排气消声器结冰
+  prior: medium
+  confirm: 检查消声器/排气口是否结冰或大量积水；核对气源干燥程度
+  fix: 使用更干燥的气源，或换用低结冰消声器（Graco 件号 102656）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r24
+    quote: Exhaust muffler icing.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r24
+    quote: Use drier air supply or use low ice muffler (Graco part 102656).
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

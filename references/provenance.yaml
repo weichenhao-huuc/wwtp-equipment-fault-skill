@@ -686,6 +686,15 @@ manuals:
     source_url: https://api.grundfos.com/literature/Grundfosliterature-6911154.pdf
     note: 'GRUNDFOS《CR, CRI, CRN 1s-255 — 50/60 Hz IEC — 安装和使用说明书》，官方中文完整安装和使用说明书，文档号 93462531 11.2025，ECM 1437252，56 页，PDF 日期 2026-12-30 摘录；格兰富官方文献 API 直链（api.grundfos.com，official_pdf），封面、页眉/页脚、封底均具名 GRUNDFOS / © 2025 Grundfos Holding A/S。第 2 章覆盖裸轴或预装 0.37–200 kW、50/60 Hz IEC 电机的 CR、CRI、CRN 1s–255；只收本手册覆盖系列，CRE 集成变频器、CRN MAGdrive、ATEX、卧式 H 版本仅作派生配置备注，不单独另立系列，具体以铭牌/订单核对。第 10 章 P35–P36 故障表 9 个标题 / 34 条印刷原因行（10.1–10.9，cause_key 10.1-r1–10.9-r3），原因/纠正方法为中文原文逐行摘录并经去空白子串核对。主审裁定：10.4 的 5 条与 10.1-r1/r2/r4/r5/r6 同文重复，并入 10.1 对应原因并在 c1/c2/c4/c5/c6 保留 10.4-rN 第二出处，不另建重复原因；10.2-r6 与 10.3-r1 同文合并为 1 条原因并保留两节出处；10.6-r3 与 10.7-r1“进水管存在泄漏”同文但分属“泵运行但不出水”“泵在关机时反向运行”两个现象，分别在 no-water c3 与 reverse-run c1 保留；10.9-r3“变频器运行时会导致电机噪音增大”仅在变频器运行时适用，写入条件；最终 7 条条目 / 28 条原因。第 10 章未单列轴承温度高、振动烈度超标、独立电机过载故障行，未从其他泵手册补入。关键安全/边界：8.1.1 水泵轴承和轴封无需维护（电机轴承按随机电机说明书）；7.1 CR/CRI/CRN 1s、1、3、5 内置旁通阀（其他规格无）；7.2 启动前必须加注、干转损坏轴承与轴封；7.3 按电机风扇罩箭头核对旋向；7.5 轴封磨合期可见微渗（通常连续可见泄漏率≤0.5 ml/h、磨合期最高0.8 ml/h）不直接判 10.8 损坏；7.6 严禁出口阀关闭时运行；6.3 CRN 95/125/155 特定规格必须软启动/变频；11.1.1 低于最小流量可能过热；11.1.4 NPSH 公式含0.5 m安全余量；11.1.6 最大启动次数按电机功率分档；压力/温度按铭牌与附录 A.3。C 岗两轮多渠道检索同品牌同系列/型号公开四要素案例 0 篇、可挂载跨品牌同机理弱旁证 0 篇，28 条原因全部零案例；张红春等《浅谈格兰富多级给水泵故障及处理方法》（《中国科技信息》2024年第10期，CR45-10 锅炉给水泵，缺实施后处置结果、第三方转载待核）、格兰富官方偃师二供泵房 CR 控制改造案例（无具体型号、单泵拆检与维修结果）、官方节能/替换案例、上海莱胤服务示例/通用文章、南非 Tygerberg/EZAKHENI 招标等仅记 C3 边界，不硬挂。'
 
+  air-operated-diaphragm-pump-graco-husky-1050:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.graco.com/content/dam/graco/tech_documents/manuals/312/312877/312877EN-ZAG.pdf
+    extra_urls:
+    - https://www.graco.com/content/dam/graco/tech_documents/manuals/313/313435/historic/313435EN-ZAN.pdf
+    note: 'Graco 官网公开同一系列两册官方英文 PDF（按一套官方手册接受）：① Operation — Husky 1050 Air-Operated Diaphragm Pump，文档号 312877ZAG，28 页，modDate 2022-03-17，source_url；② Repair/Parts — Husky 1050 Air-Operated Diaphragm Pump，文档号 313435ZAN，34 页，modDate 2021-12-07，extra_urls；312877ZAG 的 Related Manuals 明确指向 313435，同厂同系列互引。覆盖 1050A/1050C/1050F/1050H/1050P/1050S（铝/导电聚丙烯/PVDF/哈氏合金/聚丙烯/不锈钢）及手册所列泵体组成（模块化空气阀/先导阀、两片隔膜、止回球/阀座/歧管 O 形圈、消声器等），具体配置按铭牌核对；不并入独立空压机/储气罐/干燥机/三联件、计量泵、加药装置或其他泵型，不套用其他 Graco 系列或其他品牌。313435ZAN P6–P7 Troubleshooting 为完整 Problem/Cause/Solution 三列表：11 个 Problem / 47 条 Cause 行，逐行落到 11 条条目 / 47 条原因，原表含跨行断词 dam- aged、Acces- sories 照录；重复原因按 11 个现场现象分别保留、不跨条目合并；TS-r15/r39/r40/r44 仅对远程气控型号（Remote/A01D 等）追问；TS-r8 单原因走 other；TS-r47 原表 Solution 含 Replace manifold 不改写；本表无流量低/出口压力低独立 Problem，未补造；DataTrak/Pulse Count（313840）和 ATEX 专项不纳入。C 区同品牌同系列公开四要素维修案例 0 篇，候选 Wilden P200、ARO 66617B-244-C、无锡 MBR 匿名气动隔膜泵均只记 C3 边界不硬挂。'
+    excerpt_date: '2026-12-30'
+
   double-suction-pump-ksb-omega:
     source_tier: third_party_copy
     verified_at: '2026-12-30'

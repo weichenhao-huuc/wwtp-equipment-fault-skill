@@ -1,0 +1,56 @@
+id: pump-graco-husky-1050-fluid-leak-manifold
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵经歧管或流体盖外部漏液（泵速过高或进料不足，处置含更换歧管）
+phenomenon:
+- 气动隔膜泵歧管或流体盖漏液
+- 气动隔膜泵泵体大量漏液
+- Husky 1050 流体盖漏液
+- 气动隔膜泵歧管漏料
+- 气动隔膜泵泵体喷液
+triage:
+- id: q1
+  ask: 核对泵速和进料：是否泵速过高或进料不足？
+  why: 手册 TS-r47（Graco Husky 1050 气动隔膜泵经歧管或流体盖外部漏液）：泵速过高或进料不足（吸入侧供料不足）；更换歧管，并降低泵速或改善泵进料（原表 Solution 含 Replace manifold，不得改写为只换
+    O 形圈）
+  options:
+  - key: a
+    text: 确认：核对泵速和进料：是否泵速过高或进料不足
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    other: 手册此现象仅列 TS-r47 一条原因（泵速过高或进料不足）；若泵速和进料均正常而歧管/流体盖仍漏液，请停泵泄压并联系厂家；按原表 Solution 需更换歧管并降低泵速或改善进料，不得改写为只换 O 形圈。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册此现象仅列 TS-r47 一条原因（泵速过高或进料不足）；若泵速和进料均正常而歧管/流体盖仍漏液，请停泵泄压并联系厂家；按原表 Solution 需更换歧管并降低泵速或改善进料，不得改写为只换 O 形圈。
+causes:
+- id: c1
+  cause: 泵速过高或进料不足（吸入侧供料不足）
+  prior: high
+  confirm: 核对泵速和进料：是否泵速过高（手册最大 280 cpm、推荐连续 93–140 cpm）或进料不足/吸程过大；同时确认漏点为歧管或流体盖
+  fix: 更换歧管，并降低泵速或改善泵进料（原表 Solution 含 Replace manifold，不得改写为只换 O 形圈）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r47
+    quote: Excessive pump speed or inlet starvation.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r47
+    quote: Replace manifold and reduce pump speed or improve pump feed.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

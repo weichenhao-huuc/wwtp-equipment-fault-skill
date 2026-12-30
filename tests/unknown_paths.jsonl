@@ -536,3 +536,11 @@
 {"id": "up536", "type": "chlorinator", "answers": ["icing", "ice_seen"], "expect_outcome": "o_liquid_chlorine_icing", "expect_level": "confirmed"}
 {"id": "up537", "type": "chlorinator", "answers": ["icing", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up538", "type": "chlorinator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up539", "type": "air-operated-diaphragm-pump", "answers": ["no_cycle", "dispensing_valve"], "expect_outcome": "o_cycle_dispensing_valve", "expect_level": "confirmed"}
+{"id": "up540", "type": "air-operated-diaphragm-pump", "answers": ["no_prime", "clog"], "expect_outcome": "o_prime_clog", "expect_level": "confirmed"}
+{"id": "up541", "type": "air-operated-diaphragm-pump", "answers": ["bubbles", "diaphragm"], "expect_outcome": "o_bubbles_diaphragm", "expect_level": "teardown"}
+{"id": "up542", "type": "air-operated-diaphragm-pump", "answers": ["excessive_air", "normal"], "expect_outcome": "o_stall_normal", "expect_level": "confirmed"}
+{"id": "up543", "type": "air-operated-diaphragm-pump", "answers": ["excessive_air", "excessive", "remote_pressure"], "expect_outcome": "o_stall_remote_pressure", "expect_level": "confirmed"}
+{"id": "up544", "type": "air-operated-diaphragm-pump", "answers": ["fluid_leak", "manifold_cover"], "expect_outcome": "o_fluid_leak_manifold_cover", "expect_level": "suspected"}
+{"id": "up545", "type": "air-operated-diaphragm-pump", "answers": ["other"], "expect_outcome": "o_other", "expect_level": "suspected"}
+{"id": "up546", "type": "air-operated-diaphragm-pump", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

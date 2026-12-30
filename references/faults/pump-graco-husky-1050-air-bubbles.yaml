@@ -1,0 +1,197 @@
+id: pump-graco-husky-1050-air-bubbles
+equipment: 气动隔膜泵（Graco Husky 1050 气动双隔膜泵）
+applies_to:
+  brand: Graco（固瑞克）
+  series: Husky 1050 1 英寸气动双隔膜泵
+  models:
+  - 1050A（铝）
+  - 1050C（导电聚丙烯）
+  - 1050F（PVDF）
+  - 1050H（哈氏合金）
+  - 1050P（聚丙烯）
+  - 1050S（不锈钢）
+title: Graco Husky 1050 气动隔膜泵出料带气泡（吸料管松动、气蚀、歧管/O 形圈、隔膜或隔膜轴螺栓问题）
+phenomenon:
+- 气动隔膜泵出料带气泡
+- 气动隔膜泵出口带气泡
+- 气动隔膜泵料里有气
+- 气动隔膜泵吸进空气
+- Husky 1050 流体有气泡
+- 气动隔膜泵出料混空气
+- 气动隔膜泵打出来有气泡
+triage:
+- id: q1
+  ask: 检查吸料管：是否松动或漏气？
+  why: 手册 TS-r25（Graco Husky 1050 气动隔膜泵出料带气泡）：吸料管松动；紧固吸料管接头
+  options:
+  - key: a
+    text: 确认：检查吸料管：是否松动或漏气
+    conclude:
+    - c1
+  - key: b
+    text: 未见/不符合
+    then: q2
+  - key: c
+    text: 看不出来/未检查
+    then: q2
+- id: q2
+  ask: 核对泵速和吸程：是否泵速过高或吸程过大并出现气蚀？
+  why: 手册 TS-r29（Graco Husky 1050 气动隔膜泵出料带气泡）：泵气蚀；降低泵速或降低吸程
+  options:
+  - key: a
+    text: 确认：核对泵速和吸程：是否泵速过高或吸程过大并出现气蚀
+    conclude:
+    - c5
+  - key: b
+    text: 未见/不符合
+    then: q3
+  - key: c
+    text: 看不出来/未检查
+    then: q3
+- id: q3
+  ask: 检查歧管螺栓及阀座/O 形圈：是否有松动或损坏？
+  why: 手册 TS-r27（Graco Husky 1050 气动隔膜泵出料带气泡）：歧管松动、阀座或歧管 O 形圈损坏；紧固歧管螺栓，或更换阀座/歧管 O 形圈（见维修页 12）
+  options:
+  - key: a
+    text: 确认：检查歧管螺栓及阀座/O 形圈：是否有松动或损坏
+    conclude:
+    - c3
+  - key: b
+    text: 未见/不符合
+    then: q4
+  - key: c
+    text: 看不出来/未检查
+    then: q4
+- id: q4
+  ask: 停泵泄压后拆检隔膜：是否破裂？
+  why: 手册 TS-r26（Graco Husky 1050 气动隔膜泵出料带气泡）：隔膜（及备用隔膜）破裂；更换隔膜及备用隔膜（见维修页 13）
+  options:
+  - key: a
+    text: 确认：停泵泄压后拆检隔膜：是否破裂
+    conclude:
+    - c2
+  - key: b
+    text: 未见/不符合
+    then: q5
+  - key: c
+    text: 看不出来/未检查
+    then: q5
+- id: q5
+  ask: 拆检隔膜轴螺栓：是否松动？
+  why: 手册 TS-r30（Graco Husky 1050 气动隔膜泵出料带气泡）：隔膜轴螺栓松动；紧固隔膜轴螺栓
+  options:
+  - key: a
+    text: 确认：拆检隔膜轴螺栓：是否松动
+    conclude:
+    - c6
+  - key: b
+    text: 未见/不符合
+    then: q6
+  - key: c
+    text: 看不出来/未检查
+    then: q6
+- id: q6
+  ask: 拆检隔膜轴螺栓 O 形圈：是否损坏？
+  why: 手册 TS-r28（Graco Husky 1050 气动隔膜泵出料带气泡）：隔膜轴螺栓 O 形圈损坏；更换隔膜轴螺栓 O 形圈
+  options:
+  - key: a
+    text: 确认：拆检隔膜轴螺栓 O 形圈：是否损坏
+    conclude:
+    - c4
+  - key: b
+    text: 未见/不符合
+    other: 手册 TS-r25–TS-r30 所列原因均未确认；请按手册检查吸料管松动、气蚀、歧管/阀座/O 形圈、隔膜、隔膜轴螺栓及 O 形圈；若排气口/流体仍持续带气泡，停泵泄压后复查密封，不自行补造原因。
+  - key: c
+    text: 看不出来/未检查
+    other: 手册 TS-r25–TS-r30 所列原因均未确认；请按手册检查吸料管松动、气蚀、歧管/阀座/O 形圈、隔膜、隔膜轴螺栓及 O 形圈；若排气口/流体仍持续带气泡，停泵泄压后复查密封，不自行补造原因。
+causes:
+- id: c1
+  cause: 吸料管松动
+  prior: high
+  confirm: 检查吸料管及接头是否松动、漏气或在运行中抖动
+  fix: 紧固吸料管接头
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r25
+    quote: Suction line is loose.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r25
+    quote: Tighten.
+- id: c2
+  cause: 隔膜（及备用隔膜）破裂
+  prior: medium
+  confirm: 停泵泄压后拆检隔膜和备用隔膜：是否破裂、穿孔或漏液
+  fix: 更换隔膜及备用隔膜（见维修页 13）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r26
+    quote: Diaphragm (and backup) ruptured.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r26
+    quote: Replace. See page 13.
+- id: c3
+  cause: 歧管松动、阀座或歧管 O 形圈损坏
+  prior: high
+  confirm: 检查歧管螺栓是否松动；停泵泄压后拆检阀座和歧管 O 形圈是否损坏
+  fix: 紧固歧管螺栓，或更换阀座/歧管 O 形圈（见维修页 12）
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r27
+    quote: Loose manifolds, damaged seats or manifold o-rings.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r27
+    quote: Tighten manifold bolts or replace seats or o-rings. See page 12.
+- id: c4
+  cause: 隔膜轴螺栓 O 形圈损坏
+  prior: medium
+  confirm: 停泵泄压后拆检隔膜轴螺栓 O 形圈：是否损坏、压坏或缺件
+  fix: 更换隔膜轴螺栓 O 形圈
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r28
+    quote: Diaphragm shaft bolt o-ring dam- aged.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r28
+    quote: Replace o-ring.
+- id: c5
+  cause: 泵气蚀
+  prior: medium
+  confirm: 核对泵速和吸程：是否泵速过高或吸程过大，运行有气蚀声/流量不稳；手册最大吸程干态 16 ft (4.9 m)、湿态 29 ft (8.8 m)
+  fix: 降低泵速或降低吸程
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r29
+    quote: Pump cavitation.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r29
+    quote: Reduce pump speed or suction lift.
+- id: c6
+  cause: 隔膜轴螺栓松动
+  prior: medium
+  confirm: 停泵泄压后拆检隔膜轴螺栓：是否松动
+  fix: 紧固隔膜轴螺栓
+  sources:
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r30
+    quote: Loose diaphragm shaft bolt.
+  - type: manual
+    doc: air-operated-diaphragm-pump-graco-husky-1050
+    section: TS-r30
+    quote: Tighten.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表异常或管道阀门大量漏水时立即停机。本系列为气动双隔膜泵，无电机/轴承温度/填料压盖项；安全门按手册执行：停泵检查或维修前先关闭气源并按 Pressure Relief
+    Procedure 泄压（关气源、开分配阀、开排液阀接液）；滞留空气可致泵意外动作；隔膜破裂时泵送流体可能随排气排出，对有毒/腐蚀/灼热介质按手册穿戴防护并接引排气；按手册可靠接地（12 ga. 最小接地线、接地螺钉≤15 in-lb）、铝件禁用氯化烃溶剂、排气口不得节流；最大流体/空气压力
+    125 psi (8.6 bar)，不得超压。不套用其他泵型阈值。

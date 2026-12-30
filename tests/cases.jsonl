@@ -1014,3 +1014,15 @@
 {"id": "c1014", "kind": "diagnose", "text": "REGAL 220-1 加氯机真空泄漏，修后装配不当", "expect": "chlorinator-regal-vacuum-leaks"}
 {"id": "c1015", "kind": "diagnose", "text": "REGAL 250-1 加氯机每次启动加氯量不一致，重复性差", "expect": "chlorinator-regal-failure-repeat-feed-rate"}
 {"id": "c1016", "kind": "diagnose", "text": "REGAL 2101 加氯机计量管结冰，液氯进入真空调节器", "expect": "chlorinator-regal-metering-tube-icing-liquid"}
+{"id": "c1017", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵循环但不上水", "expect": "pump-graco-husky-1050-will-not-prime"}
+{"id": "c1018", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵停转时保不住压力", "expect": "pump-graco-husky-1050-stall-pressure"}
+{"id": "c1019", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵不循环，动一下即停", "expect": "pump-graco-husky-1050-will-not-cycle"}
+{"id": "c1020", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵动作忽快忽慢", "expect": "pump-graco-husky-1050-erratic-operation"}
+{"id": "c1021", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵出料带气泡", "expect": "pump-graco-husky-1050-air-bubbles"}
+{"id": "c1022", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵排气口带出液体", "expect": "pump-graco-husky-1050-exhaust-fluid"}
+{"id": "c1023", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵排气口有水汽", "expect": "pump-graco-husky-1050-moisture-exhaust"}
+{"id": "c1024", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵停转后持续大量排气", "expect": "pump-graco-husky-1050-excessive-stall-exhaust"}
+{"id": "c1025", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵泵体外部漏气", "expect": "pump-graco-husky-1050-air-leak"}
+{"id": "c1026", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵接头处漏液", "expect": "pump-graco-husky-1050-fluid-leak-joints"}
+{"id": "c1027", "kind": "diagnose", "text": "Graco Husky 1050 气动隔膜泵歧管或流体盖漏液", "expect": "pump-graco-husky-1050-fluid-leak-manifold"}
+{"id": "c1028", "kind": "vague", "text": "Graco Husky 1050 气动隔膜泵出口流量低", "expect": null, "note": "该手册未把流量低/出口压力低列为独立 Problem，不硬凑条目"}

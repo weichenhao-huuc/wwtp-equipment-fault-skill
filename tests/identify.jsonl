@@ -491,3 +491,6 @@
 {"id": "i497", "text": "REGAL 210 真空加氯机气体压力泄漏", "expect": "line:chlorinator-regal"}
 {"id": "i498", "text": "Chlorinators REGAL 250 加氯机计量管结冰", "expect": "line:chlorinator-regal"}
 {"id": "i499", "text": "真空加氯机加不进氯，水射器无真空", "expect": "type:chlorinator"}
+{"id": "i500", "text": "Graco Husky 1050 气动隔膜泵不上水", "expect": "line:air-operated-diaphragm-pump-graco-husky-1050"}
+{"id": "i501", "text": "固瑞克 Husky 1050 不循环", "expect": "line:air-operated-diaphragm-pump-graco-husky-1050"}
+{"id": "i502", "text": "气动隔膜泵不动作", "expect": "type:air-operated-diaphragm-pump"}
