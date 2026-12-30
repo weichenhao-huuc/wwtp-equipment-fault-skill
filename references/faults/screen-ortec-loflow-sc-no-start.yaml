@@ -1,0 +1,84 @@
+# 现象：OR-TEC LOFLO 螺旋格栅一体机无法启动且电机不工作
+# 知识源：OR-TEC, Inc.《Operation, Training and Maintenance Manual — OR-TEC LOFLO SCREW SCREEN》第 9 章 TROUBLESHOOTING（references/manuals/ortec-loflow-sc.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 OR-TEC LOFLO Screw Screen（手册项目 LOFLO2；官方产品资料称 OLS Lo-Flo；具体规格按铭牌/合同）；不覆盖其他品牌或转鼓格栅、回转/阶梯格栅、网板式细格栅、独立压榨机、螺旋输送机、叠螺脱水机
+id: screen-ortec-loflow-sc-no-start
+equipment: 螺旋格栅一体机
+applies_to:
+  brand: OR-TEC, Inc.
+  series: LOFLO Screw Screen（OLS Lo-Flo）
+  models:
+  - LOFLO Screw Screen（手册 PJT# CL16-004、LOFLO2；官方产品资料称 OLS Lo-Flo；过滤网、总长、出料高度、总宽按客户规格，具体型号/规格按铭牌与合同）
+title: OR-TEC LOFLO 螺旋格栅一体机无法启动且电机不工作
+phenomenon:
+- OR-TEC LOFLO 螺旋格栅无法启动
+- OR-TEC 螺旋格栅一体机不启动
+- 螺旋格栅一体机不启动
+- 螺旋格栅一体机无法启动
+- 螺旋格栅除污机不启动
+- 螺旋格栅机电机不工作
+- 螺旋格栅一体机电机不转
+- LOFLO Screw Screen 无法启动
+- OR-TEC 螺旋格栅电机不工作
+- 螺旋格栅一体机合闸没反应
+- 螺旋格栅一体机按下启动没反应
+- OR-TEC LOFLO screw screen won't start
+triage:
+- id: q1
+  ask: 先确认安全并看控制柜：主电源进线是否有电、主开关/急停/控制电源是否合上？（不要带电拆线；无电或不确定时由合格电工按断电挂牌/验电确认）
+  why: 9-r1 先问是否有电，是无电/未送电这一最直接、最低成本的排查项。
+  options:
+  - key: a
+    text: 进线无电、主开关未合或控制电源未接通（确认无电/未送电）
+    conclude:
+    - c1
+  - key: b
+    text: 进线有电、主开关已合、控制电源正常
+    then: q2
+  - key: c
+    text: 无法安全测量/不确定
+    other: 停机断电挂牌上锁，由合格电工验电并检查主电源、控制电源和急停回路；确认有电且急停未动作后再往下查，禁止带电拆线。
+- id: q2
+  ask: 停机断电挂牌上锁后，由合格电工按电气图核对电机接线：是否存在接线错误、端子松动或相序/回路接错？
+  why: 9-r2 为“电气接线错误”，排除无电后检查接线。
+  options:
+  - key: a
+    text: 发现接线错误/端子松动或与电气图不符
+    conclude:
+    - c2
+  - key: b
+    text: 接线正确、端子紧固，未见错误
+    other: 第 9 章该现象列出的 2 条原因（无电源、电气接线错误）均已排除；不得带电拆检，联系设备厂家或检查电机/控制回路。
+  - key: c
+    text: 无法检查/不确定
+    other: 由合格电工断电挂牌后按电气图复核接线并记录测量结果；未确认前不得送电试机。
+causes:
+- id: c1
+  cause: 无电源。
+  prior: high
+  confirm: 检查主电源进线、主开关、急停和控制电源；是否确实无电或未送电。
+  fix: 接通电源；由合格电工恢复供电并确认电压/相序符合电机铭牌后再试机，若无电原因不明先排查供电回路。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r1"
+    quote: There is no electric power.
+  cause_key: 9-r1
+- id: c2
+  cause: 电气接线错误。
+  prior: medium
+  confirm: 断电挂牌后按电气图检查电机和主回路接线、端子及相序；是否接线错误或端子松动。
+  fix: 纠正电气接线；由合格电工按电气图和电机铭牌恢复正确接线，确认紧固后再送电。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r2"
+    quote: Wrong electric connections.
+  cause_key: 9-r2
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 检查接线/电机前切断电源并设监护人；机器可能自动启动（手册 3.1/4.3），必须执行断电挂牌上锁。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 发现不启动/电机不工作先停机排查，不得反复合闸强启。

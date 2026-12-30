@@ -510,6 +510,15 @@ manuals:
     extra_urls:
     - http://lansaihb.com/product_view_95_153.html
     - https://m.hbzhan.com/st735890/product_26356803.html
+  ortec-loflow-sc:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://static1.squarespace.com/static/589b64809de4bb9f7e42158f/t/5954132ed2b857cd65a35441/1498682244341/SC-0200.pdf
+    note: OR-TEC, Inc.《Operation, Training and Maintenance Manual — OR-TEC LOFLO SCREW SCREEN》（SC-0200.pdf，26 页，PJT# CL16-004、LOFLO2、JOB #2546、DATE 08.2016，英文；正文页脚 Page x of 26）。原厂完整 O&M PDF，托管于 Squarespace 静态 CDN（static1.squarespace.com，域名非 or-tec.com），按 third_party_copy 登记；or-tec.com 产品页与 Or-Tec_Lo-Flo_Screen.pdf 产品样本仅核对产品称 OLS Lo-Flo，不当作手册或故障表。第 9 章 p23–24 共 6 个现象、16 条 Cause/Solutions 行（9-r1–9-r16）；PDF 文本层跨列错位，9-r7 句序受损、9-r8 原因/处置疑错配、9-r9 单独悬空，已在手册摘录、catalog note 与条目 note 标注；只收 OR-TEC LOFLO Screw Screen，不并入转鼓格栅、回转/阶梯格栅、网板式细格栅、独立压榨机、螺旋输送机、叠螺脱水机。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.or-tec.com/downloads/literature/Or-Tec_Lo-Flo_Screen.pdf
+    - https://or-tec.com
   wilo-rexa-mini3-s:
     source_tier: official_pdf
     verified_at: '2026-12-29'

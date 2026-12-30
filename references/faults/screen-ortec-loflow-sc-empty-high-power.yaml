@@ -1,0 +1,82 @@
+# 现象：OR-TEC LOFLO 螺旋格栅一体机空机运行时耗电高
+# 知识源：OR-TEC, Inc.《Operation, Training and Maintenance Manual — OR-TEC LOFLO SCREW SCREEN》第 9 章 TROUBLESHOOTING（references/manuals/ortec-loflow-sc.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 OR-TEC LOFLO Screw Screen（手册项目 LOFLO2；官方产品资料称 OLS Lo-Flo；具体规格按铭牌/合同）；不覆盖其他品牌或转鼓格栅、回转/阶梯格栅、网板式细格栅、独立压榨机、螺旋输送机、叠螺脱水机
+id: screen-ortec-loflow-sc-empty-high-power
+equipment: 螺旋格栅一体机
+applies_to:
+  brand: OR-TEC, Inc.
+  series: LOFLO Screw Screen（OLS Lo-Flo）
+  models:
+  - LOFLO Screw Screen（手册 PJT# CL16-004、LOFLO2；官方产品资料称 OLS Lo-Flo；过滤网、总长、出料高度、总宽按客户规格，具体型号/规格按铭牌与合同）
+title: OR-TEC LOFLO 螺旋格栅一体机空机运行时耗电高
+phenomenon:
+- OR-TEC LOFLO 螺旋格栅空机耗电高
+- 螺旋格栅一体机空机耗电高
+- 螺旋格栅一体机空载电流大
+- 螺旋格栅一体机空转功率高
+- 螺旋格栅除污机空机电流高
+- 螺旋格栅机空载耗电高
+- 螺旋格栅一体机没进料电流也高
+- LOFLO Screw Screen 空机高功率
+- OR-TEC 螺旋格栅空载电流高
+- OR-TEC LOFLO high electric power with machine empty
+triage:
+- id: q1
+  ask: 由合格电工用合格仪表测量进线电压和频率（若使用变频器，记录输出频率/输入设定），是否电压过低或频率过高？
+  why: 9-r4 为电压过低、频率过高，先查供电电压/频率。
+  options:
+  - key: a
+    text: 电压过低或频率过高（与正常供电/电机铭牌不符）
+    conclude:
+    - c1
+  - key: b
+    text: 电压和频率正常
+    then: q2
+  - key: c
+    text: 无法测量/不确定
+    other: 由合格电工测量并记录进线电压、频率及变频器输出频率；未确认前不得带电改接线或随意调高电压。
+- id: q2
+  ask: 核对电机铭牌与现场供电：电压、相数和相位/接线方式是否与电机铭牌一致？
+  why: 9-r9 要求电压与相数/相位须符合电机厂家铭牌；9-r4 排除后查铭牌匹配。
+  options:
+  - key: a
+    text: 现场电压/相数/相位与电机铭牌不一致，或接线方式不符
+    conclude:
+    - c2
+  - key: b
+    text: 电压、相数、相位/接线方式均与铭牌一致
+    other: 第 9 章该现象列出的 2 条原因（电压过低/频率过高、电压/相数/相位不符合铭牌）均已排除；联系设备厂家检查减速电机和机械阻力，不得自行改电压或短接保护。
+  - key: c
+    text: 无法核对/不确定
+    other: 由合格电工断电挂牌后核对电机铭牌、供电参数和接线方式并记录；未确认前不得送电试机。
+causes:
+- id: c1
+  cause: 电压过低、频率过高。
+  prior: high
+  confirm: 由合格电工测量进线电压/频率（有变频器时记录输出频率及设定），核对是否电压过低或频率过高；手册未给允许偏差值，不套用其他机型数值。
+  fix: 检查接线和频率（若使用变频器）；由合格电工排查供电电压/频率和变频器参数后恢复至电机铭牌要求。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r4"
+    quote: Very low voltage, very high frequency.
+  cause_key: 9-r4
+- id: c2
+  cause: 电压与相数/相位不符合电机厂家铭牌要求。
+  prior: medium
+  confirm: 断电挂牌后核对电机铭牌电压、相数、接线方式与现场供电及接线是否一致；手册未给具体允许偏差值。
+  fix: 按电机厂家铭牌核对并纠正供电电压、相数和接线方式；由合格电工确认后送电。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r9"
+    quote: Voltage and phases must be as per electric motor manufacturer label.
+  cause_key: 9-r9
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 检查电机接线/供电参数前必须切断电源、挂牌上锁并设监护人；电气测量由合格电工执行。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 空机耗电/电流异常立即停机排查，不得带病运行。

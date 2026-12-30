@@ -93,3 +93,8 @@
 {"id":"up93","type":"bar-screen","answers":["step","drive","fault"],"expect_outcome":"o_step_drive_fault","expect_level":"suspected"}
 {"id":"up94","type":"bar-screen","answers":["step","drive","unknown"],"expect_outcome":"o_step_drive_teardown","expect_level":"teardown"}
 {"id":"up95","type":"bar-screen","answers":["step","unclear"],"expect_outcome":"o_need_observation","expect_level":"teardown"}
+{"id": "up96", "type": "spiral-screen", "answers": ["no_start", "no_power"], "expect_outcome": "o_no_power", "expect_level": "confirmed"}
+{"id": "up97", "type": "spiral-screen", "answers": ["poor_removal", "brush_worn"], "expect_outcome": "o_brush_worn", "expect_level": "confirmed"}
+{"id": "up98", "type": "spiral-screen", "answers": ["poor_removal", "neither", "excess_solids"], "expect_outcome": "o_excess_solids", "expect_level": "suspected"}
+{"id": "up99", "type": "spiral-screen", "answers": ["rapid_stop", "blocked"], "expect_outcome": "o_screw_blocked", "expect_level": "confirmed"}
+{"id": "up100", "type": "spiral-screen", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}

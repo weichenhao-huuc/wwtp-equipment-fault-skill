@@ -808,3 +808,5 @@
 {"id": "c808", "kind": "diagnose", "text": "HUBER 阶梯格栅栅渣提升差", "expect": "screen-huber-stepscreen-poor-transport"}
 {"id": "c809", "kind": "diagnose", "text": "HUBER 阶梯格栅栅渣毯不成形、稀疏", "expect": "screen-huber-stepscreen-sparse-mat"}
 {"id": "c810", "kind": "diagnose", "text": "HUBER 阶梯格栅减速机异响发热", "expect": "screen-huber-stepscreen-drive-noise-heat"}
+{"id": "c811", "kind": "diagnose", "text": "OR-TEC LOFLO 螺旋格栅一体机合闸没反应，电机不工作", "expect": "screen-ortec-loflow-sc-no-start"}
+{"id": "c812", "kind": "diagnose", "text": "OR-TEC LOFLO 螺旋格栅除渣差，螺旋一直在转", "expect": "screen-ortec-loflow-sc-solids-not-removed"}

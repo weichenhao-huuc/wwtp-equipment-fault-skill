@@ -388,3 +388,5 @@
 {"id": "i388", "text": "飞力 PP4640 混合液回流泵启动跳闸", "expect": "line:flygt-4600"}
 {"id": "i389", "text": "HUBER Step Screen SSL 600 阶梯格栅无法启动", "expect": "line:huber-stepscreen"}
 {"id": "i390", "text": "HYDROPRESS SSL 1000 阶梯式格栅停放位置不对", "expect": "line:huber-stepscreen"}
+{"id": "i391", "text": "OR-TEC LOFLO 螺旋格栅一体机不启动", "expect": "line:ortec-loflow-sc"}
+{"id": "i392", "text": "螺旋格栅一体机空机振动", "expect": "line:ortec-loflow-sc"}

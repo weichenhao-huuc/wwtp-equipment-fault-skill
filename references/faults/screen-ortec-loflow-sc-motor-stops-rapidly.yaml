@@ -1,0 +1,93 @@
+# 现象：OR-TEC LOFLO 螺旋格栅一体机运行中电机很快停机
+# 知识源：OR-TEC, Inc.《Operation, Training and Maintenance Manual — OR-TEC LOFLO SCREW SCREEN》第 9 章 TROUBLESHOOTING（references/manuals/ortec-loflow-sc.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 OR-TEC LOFLO Screw Screen（手册项目 LOFLO2；官方产品资料称 OLS Lo-Flo；具体规格按铭牌/合同）；不覆盖其他品牌或转鼓格栅、回转/阶梯格栅、网板式细格栅、独立压榨机、螺旋输送机、叠螺脱水机
+id: screen-ortec-loflow-sc-motor-stops-rapidly
+equipment: 螺旋格栅一体机
+applies_to:
+  brand: OR-TEC, Inc.
+  series: LOFLO Screw Screen（OLS Lo-Flo）
+  models:
+  - LOFLO Screw Screen（手册 PJT# CL16-004、LOFLO2；官方产品资料称 OLS Lo-Flo；过滤网、总长、出料高度、总宽按客户规格，具体型号/规格按铭牌与合同）
+title: OR-TEC LOFLO 螺旋格栅一体机运行中电机很快停机
+phenomenon:
+- OR-TEC LOFLO 螺旋格栅电机很快停机
+- 螺旋格栅一体机电机很快停机
+- 螺旋格栅一体机运行后电机马上停
+- 螺旋格栅一体机启动后很快停机
+- 螺旋格栅除污机电机快速停机
+- 螺旋格栅机运行中电机跳停
+- 螺旋格栅一体机电机很快断电
+- LOFLO Screw Screen 电机快速停机
+- OR-TEC 螺旋格栅电机运行后立即停
+- OR-TEC LOFLO motor turns off rapidly
+triage:
+- id: q1
+  ask: 停机断电挂牌上锁后检查筛网筒/螺旋输送段：是否被栅渣、污泥或物料堵满（螺旋输送机堵塞）？
+  why: 9-r5 为过载——螺旋输送机堵塞，先检查堵塞这一机械卡阻源。
+  options:
+  - key: a
+    text: 筛网筒/螺旋输送段被栅渣或污泥堵满，螺旋被堵住
+    conclude:
+    - c1
+  - key: b
+    text: 未见栅渣/污泥堵满，螺旋输送段无明显堵塞
+    then: q2
+  - key: c
+    text: 无法检查/不确定
+    other: 断电挂牌后由设备人员打开检修口检查螺旋输送段是否堵塞；清理前不得反复复位试机，不得旁路过载/热保护。
+- id: q2
+  ask: 检查螺旋是否被木片、塑料袋等不可通过异物卡住（并确认卡住位置）？
+  why: 9-r6 为异物卡住螺旋；排除堵塞后检查异物。
+  options:
+  - key: a
+    text: 看到木片、塑料袋等异物卡在螺旋/筛网段
+    conclude:
+    - c2
+  - key: b
+    text: 未见异物卡住螺旋
+    other: 第 9 章该现象列出的 2 条原因（过载—螺旋输送机堵塞、异物卡住螺旋）均已排除；联系设备厂家/电工检查电机、减速机和保护回路，不得短接过载保护强启。
+  - key: c
+    text: 无法检查/不确定
+    other: 断电挂牌后由设备人员用手工具/照明检查螺旋段是否有异物；未排除前不得送电试机。
+causes:
+- id: c1
+  cause: 过载——螺旋输送机堵塞。
+  prior: high
+  confirm: 停机断电挂牌后检查筛网筒/螺旋输送段是否被栅渣或污泥堵满、螺旋是否受阻；检查运行电流/过载保护是否动作（手册未给电流阈值，不套数值）。
+  fix: 检查堵塞原因并清除堵塞后，重新启动螺旋；按手册第 5 章完成启动前检查，仍过载时联系厂家。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r5"
+    quote: Overload - screw conveyor blocked.
+  - type: case
+    case_id: jiujiang-longyuan-shaftless-screw-jam-2025
+    title: 龙源环保九江公司奋战清淤保掺烧
+    author: 李贝
+    year: 2025
+    venue: 龙源环保官网
+    note: 跨行业、跨品牌、同型（双向无轴螺旋输送机）低置信弱旁证：只旁证“黏稠物料在螺旋叶片/下料口挂壁堆积→螺旋输送段堵塞”，原文未写电机过载/跳闸/电流或过载保护动作，不证明 Overload，不套用 2 小时/每 2 小时清理/观察窗等数值或做法，不计型号级覆盖。
+    quote: 当黏稠的污泥经螺旋输送机多次搅拌输送时，极易在螺旋叶片和下料口形成“挂壁”堆积，短短两小时就可能造成彻底堵塞。
+  cause_key: 9-r5
+- id: c2
+  cause: 异物卡住螺旋。
+  prior: medium
+  confirm: 停机断电挂牌后检查螺旋/筛网段是否有木片、塑料袋等不可通过异物卡住；手册 4.4 明确这类杂物会干扰设备运行。
+  fix: 清除异物；必要时按手册反转螺旋方向（Remove the foreign object. Reverse screw rotation direction）；清理前必须断电挂牌上锁，严禁用手伸入筛网/螺旋/出料口。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r6"
+    quote: A foreign object is blocking the screw.
+  cause_key: 9-r6
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 清理堵塞或异物前必须切断电源、挂牌上锁并设监护人；严禁手、工具伸入筛网/螺旋/出料口。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 电机快速停机或过载保护动作后应立即停机检修，不得反复复位强启或旁路保护。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 卡住、缠绕杂物或传动异常时停机检修，不得强行开机。

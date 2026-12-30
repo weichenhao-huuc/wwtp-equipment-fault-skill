@@ -1,0 +1,196 @@
+# 现象：OR-TEC LOFLO 螺旋格栅一体机除渣差且螺旋连续运行
+# 知识源：OR-TEC, Inc.《Operation, Training and Maintenance Manual — OR-TEC LOFLO SCREW SCREEN》第 9 章 TROUBLESHOOTING（references/manuals/ortec-loflow-sc.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：只收 OR-TEC LOFLO Screw Screen（手册项目 LOFLO2；官方产品资料称 OLS Lo-Flo；具体规格按铭牌/合同）；不覆盖其他品牌或转鼓格栅、回转/阶梯格栅、网板式细格栅、独立压榨机、螺旋输送机、叠螺脱水机
+id: screen-ortec-loflow-sc-solids-not-removed
+equipment: 螺旋格栅一体机
+applies_to:
+  brand: OR-TEC, Inc.
+  series: LOFLO Screw Screen（OLS Lo-Flo）
+  models:
+  - LOFLO Screw Screen（手册 PJT# CL16-004、LOFLO2；官方产品资料称 OLS Lo-Flo；过滤网、总长、出料高度、总宽按客户规格，具体型号/规格按铭牌与合同）
+title: OR-TEC LOFLO 螺旋格栅一体机除渣差且螺旋连续运行
+phenomenon:
+- OR-TEC LOFLO 螺旋格栅除渣差
+- 螺旋格栅一体机除渣差
+- 螺旋格栅一体机固体没被去除
+- 螺旋格栅一体机螺旋一直转但不出渣
+- 螺旋格栅除污机除渣效果差
+- 螺旋格栅机栅渣去除不净
+- 螺旋格栅一体机螺旋连续运行但除渣不净
+- 螺旋格栅一体机筛网通过固体
+- LOFLO Screw Screen solids not removed
+- OR-TEC LOFLO 螺旋连续运行但固体未去除
+triage:
+- id: q1
+  ask: 停机断电挂牌上锁后检查清网刷子：刷子是否磨损、损坏或明显清孔效率不足？
+  why: 9-r11 为刷子磨损、效率不足，优先检查易损件刷子。
+  options:
+  - key: a
+    text: 刷子明显磨损/损坏，刷毛无法有效清孔
+    conclude:
+    - c1
+  - key: b
+    text: 刷子外观完整、未见明显磨损
+    then: q2
+  - key: c
+    text: 无法检查/不确定
+    other: 断电挂牌后按手册第 6 章检查刷子磨损和清孔情况；未确认前不得擅自改变运行时间或旁路控制。
+- id: q2
+  ask: 检查穿孔/楔形丝筛网筒：筛孔或缝隙是否被栅渣、污泥、油污明显堵塞？
+  why: 9-r12 为筛网堵塞，排除刷子后检查筛网。
+  options:
+  - key: a
+    text: 筛孔/筛缝明显被栅渣、污泥或油污堵塞
+    conclude:
+    - c2
+  - key: b
+    text: 筛网通畅，未见明显堵塞
+    then: q3
+  - key: c
+    text: 无法检查/不确定
+    other: 断电挂牌后检查筛孔/筛缝并清理堵塞物；清理前不得强行运行。
+- id: q3
+  ask: 核对进水固体负荷：进水栅渣/固体是否明显增多、超出原设计负荷，或进水固体浓度异常？
+  why: 9-r13 为固体废物过多，处置为检查厂进水端固体浓度；手册未给浓度阈值。
+  options:
+  - key: a
+    text: 进水栅渣/固体明显增多，固体浓度或负荷超出原设计/正常范围
+    conclude:
+    - c3
+  - key: b
+    text: 进水固体负荷正常，未见明显增多
+    then: q4
+  - key: c
+    text: 无法判断/不确定
+    other: 按厂内取样/化验核对进水固体浓度，并结合上游格栅和进水水量判断；不得主观调大运行时间代替排查。
+- id: q4
+  ask: 检查进水流量：是否明显高于设计流量/正常流量（流量过高）？
+  why: 9-r14 为流量过高，处置为降低流量。
+  options:
+  - key: a
+    text: 进水流量明显过高，超出设计/正常流量
+    conclude:
+    - c4
+  - key: b
+    text: 进水流量正常，未见明显升高
+    then: q5
+  - key: c
+    text: 无法判断/不确定
+    other: 核对进水流量计/运行记录并确认设计流量；手册未给处理量数值，不套用产品样本 185 gpm 等其他资料数值。
+- id: q5
+  ask: 查看格栅后水位及下游渠道/管道：格栅后水位是否明显偏高，或下游有堵塞？
+  why: 9-r15 为格栅后水位高，处置为查找下游堵塞；CJJ 60 3.1.12 提示格栅前后水位差宜小于 0.3 m。
+  options:
+  - key: a
+    text: 格栅后水位明显偏高，或下游渠道/管道堵塞
+    conclude:
+    - c5
+  - key: b
+    text: 格栅后水位正常，下游未见堵塞
+    then: q6
+  - key: c
+    text: 无法判断/不确定
+    other: 核对格栅前后水位和下游渠道/管道，停机排查下游堵塞；不得强制提高流量冲堵。
+- id: q6
+  ask: 核对过滤网规格：筛网尺寸/类型（穿孔或楔形丝、孔径/缝隙）是否适合当前废物，是否与客户规格/订货要求一致？
+  why: 9-r16 为过滤网尺寸/类型不适合处理该废物，必要时更换筛网；手册未给具体孔径数值。
+  options:
+  - key: a
+    text: 过滤网尺寸/类型不适合该废物，或与客户规格/订货要求不符
+    conclude:
+    - c6
+  - key: b
+    text: 过滤网尺寸/类型与客户规格一致且适合该废物
+    other: 第 9 章该现象列出的 6 条原因（刷子磨损、筛网堵塞、固体废物过多、流量过高、格栅后水位高、过滤网尺寸/类型不匹配）均已排除；联系设备厂家，不得自行改大筛孔或长期连续运行。
+  - key: c
+    text: 无法核对/不确定
+    other: 查随机文件/铭牌/订货规格核对筛网类型和孔径，并联系厂家确认是否适用；不得套用其他机型筛缝数值。
+causes:
+- id: c1
+  cause: 刷子磨损、效率不足/清孔效果差。
+  prior: high
+  confirm: 停机断电挂牌上锁后检查刷子是否磨损、掉毛、变形或与筛网接触不良；手册未给刷子磨损极限。
+  fix: 按手册 6.3 更换刷子（螺栓固定或焊接式按原结构更换）；只能使用原厂备件。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r11"
+    quote: Brushes are worn and are not efficient.
+  cause_key: 9-r11
+- id: c2
+  cause: 筛网堵塞。
+  prior: high
+  confirm: 停机断电挂牌上锁后检查穿孔/楔形丝筛网筒，筛孔或筛缝是否被栅渣、污泥、油污堵塞。
+  fix: 清理筛网（Clean screen）；清理后确认筛孔/筛缝通畅再启动。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r12"
+    quote: Screen clogged.
+  cause_key: 9-r12
+- id: c3
+  cause: 固体废物过多（进水固体浓度/固体负荷过高）。
+  prior: medium
+  confirm: 检查厂进水端固体浓度/栅渣量，是否明显增多或超出原设计负荷；手册未给固体浓度阈值。
+  fix: 检查厂进水端固体浓度（Check the Solids Conc. at the inlet of the plant）；按厂内工艺调整/上游拦截，不要自行改筛网孔径。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r13"
+    quote: Excessive solid waste
+  - type: case
+    case_id: northumbrian-seaham-drum-screen-overload-2019
+    title: Seaham STW - Inlet Works Upgrade
+    author: 未署名
+    year: 2019
+    venue: Water Projects Online
+    note: 跨品牌、跨结构（转鼓格栅→螺旋格栅一体机）低置信弱旁证：只旁证“进水固体负荷超出原设计能力→频繁堵塞/故障”，原文未写进水固体浓度实测值或 Excessive solid waste 判定值，不套用其人口/流量/费用数值，不计型号级覆盖。
+    quote: In recent years, improvements to storm screens within the sewer network had reduced pollution incidents upstream of the works but had increased the solids loading on the inlet screens and screening system to beyond their original design capacity, accelerating the wear rate and leading to frequent blockages and breakdowns.
+  cause_key: 9-r13
+- id: c4
+  cause: 流量过高。
+  prior: medium
+  confirm: 查看进水流量计/运行记录，流量是否明显高于设计流量/正常流量；手册未给处理量数值，不套用产品样本 185 gpm。
+  fix: 降低流量（Reduce the flow rate）；按厂内进水调度/上游调蓄降低流量后再观察除渣效果。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r14"
+    quote: Very high flow rate.
+  cause_key: 9-r14
+- id: c5
+  cause: 格栅后水位高（下游堵塞）。
+  prior: medium
+  confirm: 查看格栅前后水位和格栅后水位是否偏高于下游，检查下游渠道/管道是否堵塞；CJJ 60-2011 3.1.12 提示格栅前后水位差宜小于 0.3 m（仅在现场允许测量时参考）。
+  fix: 查找下游堵塞（Look for blockage down stream）并清除；确认下游通畅后再运行。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r15"
+    quote: High level after the screen. Look for blockage down stream
+  cause_key: 9-r15
+- id: c6
+  cause: 过滤网尺寸/类型不适合处理该废物。
+  prior: low
+  confirm: 核对筛网类型（穿孔或楔形丝）、孔径/缝隙与客户规格/订货要求是否一致，是否适合当前进水废物；手册未给具体孔径范围。
+  fix: 必要时更换筛网（Replace the screen if necessary）；按厂家/客户规格选择合适过滤网，不自行改孔。
+  sources:
+  - type: manual
+    doc: ortec-loflow-sc
+    section: "9-r16"
+    quote: Filtration mesh is not correct size and/or type for handling waste
+  cause_key: 9-r16
+safety:
+- clause: 3.1.9
+  quote: 检修格栅或人工清捞栅渣时，应切断电源，并在有效监护下进行；当需要下井作业时，除应符合本规程第 2.2.25 条的规定外，还应进行临时性强制性通风。
+  note: 检查刷子、筛网、螺旋和下游堵塞前必须切断电源、挂牌上锁并设监护人；机器可能自动启动。
+- clause: 3.1.5
+  quote: 格栅运行中应定时巡检，发现设备异常应立即停机检修。
+  note: 除渣差或水位异常时应停机检查，不得长期带病连续运行。
+- clause: 3.1.5-条文说明
+  quote: 格栅运行期间应定时巡检，及时清理格栅上卡住、缠绕的杂物和栅前的大块硬物、漂浮物，发生齿耙倾斜或不与栅筛啮合、钢丝绳错位、滑轮脱轨、链条等传动部位出故障或电气限位开关失灵等现象，应停机进行检修，不得强行开机。
+  note: 发现卡住、缠绕杂物时停机清理，不得强行开机。
+- clause: 3.1.12
+  quote: 污水通过格栅的前后水位差宜小于0.3m。
+  note: 格栅后水位高时结合前后水位差判断下游堵塞；0.3 m 为 CJJ 60 运行提示，不是 OR-TEC 手册阈值。

@@ -766,6 +766,29 @@ categories:
             entries:
               - screen-lansai-mesh-motor-runs-screen-stopped
               - screen-lansai-mesh-chain-plate-wear
+      - id: spiral-screen
+        name: 螺旋格栅一体机（螺旋格栅除污机/螺旋筛）
+        status: active
+        aka: [螺旋格栅一体机, 螺旋格栅, 螺旋格栅除污机, 螺旋格栅清污机, 螺旋格栅机, 螺旋筛, 螺旋格栅筛]
+        typical_locations: [细格栅渠, 污水厂进水渠, 提升泵站前池, 膜前端]
+        traits: [静态穿孔或楔形丝筛网筒, 内置轴式螺旋和刷式清网, 无中间轴承, 电机减速机驱动, 按时间/液位/压力或厂区控制器自动启动]
+        excludes: [转鼓格栅（圆筒形旋转滤网）, 回转式/阶梯式栅条格栅, 网板式细格栅, 独立栅渣螺旋压榨机, 螺旋输送机, 叠螺脱水机]
+        lines:
+          - id: ortec-loflow-sc
+            brand: OR-TEC, Inc.
+            series: LOFLO Screw Screen（OLS Lo-Flo）
+            models: ["LOFLO Screw Screen（手册 PJT# CL16-004、LOFLO2；官方产品资料称 OLS Lo-Flo；过滤网、总长、出料高度、总宽按客户规格，具体型号/规格按铭牌与合同）"]
+            status: active
+            manual: ortec-loflow-sc
+            aliases: [OR-TEC, Or-Tec, ORTEC, OR-TEC LOFLO, LOFLO, LOFLO Screw Screen, Lo-Flo Screen, OLS Lo-Flo, OR-TEC 螺旋格栅, OR-TEC 螺旋格栅一体机, LOFLO 螺旋格栅, 螺旋格栅一体机]
+            note: 主源为 OR-TEC, Inc.《Operation, Training and Maintenance Manual — OR-TEC LOFLO SCREW SCREEN》（PDF SC-0200.pdf，26 页，PJT# CL16-004、LOFLO2、JOB #2546、08.2016；Squarespace CDN 托管，按 third_party_copy 登记；官方产品资料称 OLS Lo-Flo，交叉识别）。第 9 章 p23–24 共 6 个现象、16 条 Cause/Solutions 行；PDF 文本层将左栏现象与右栏原因连续抽取、合并单元格对应关系未保留，本目录按原文顺序 9-r1–9-r16 编号并按原因语义分入 6 条条目（前五现象各 2 条、末现象 6 条）；9-r7 原文句序错位、9-r8 原因与处置疑错配、9-r9 单独悬空，均照录并在条目 note 标注，待人工按 PDF 版面复核；不并入回转/阶梯格栅、转鼓格栅、网板式细格栅、独立栅渣压榨机、螺旋输送机、叠螺脱水机。C 区同品牌同型号公开案例 0 篇，无新增案例；主审采纳 3 条既有跨品牌/跨结构弱旁证（jiujiang→9-r5 仅螺旋堵塞非电机过载、league-city→9-r8 仅减速箱损坏、northumbrian→9-r13 仅固体负荷超原设计），均为 L2 低置信弱旁证，不套数值、不计型号级覆盖；未采纳 yuanling（该案已挂 13 次超复用上限且为供水泵房水泵电机）；其余 13 条原因零案例。手册未给电流/电压允许偏差、振动/温度/绝缘阈值、筛缝/穿孔尺寸、处理量、额定电流，均不推算；产品样本 OLS Lo-Flo 185 gpm/2–6 mm 不当作本手册型号阈值。
+            entries:
+              - screen-ortec-loflow-sc-no-start
+              - screen-ortec-loflow-sc-empty-vibration
+              - screen-ortec-loflow-sc-empty-high-power
+              - screen-ortec-loflow-sc-operation-vibration
+              - screen-ortec-loflow-sc-motor-stops-rapidly
+              - screen-ortec-loflow-sc-solids-not-removed
 
   - id: blower-aeration
     name: 鼓风/曝气设备

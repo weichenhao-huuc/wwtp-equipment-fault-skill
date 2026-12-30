@@ -36,3 +36,5 @@
 {"id": "un36", "text": "南京蓝赛内进流孔板式细格栅链条链板磨损", "expect": "type:mesh-screen"}
 {"id": "un37", "text": "进水渠里的阶梯式格栅除污机不启动，电机减速机带动的", "expect": "type:bar-screen"}
 {"id": "un38", "text": "阶梯格栅减速机发热，栅渣毯不成形", "expect": "type:bar-screen"}
+{"id": "un39", "text": "OR-TEC LOFLO 螺旋格栅一体机空机振动", "expect": "type:spiral-screen"}
+{"id": "un40", "text": "螺旋格栅除污机不启动，电机不工作", "expect": "type:spiral-screen"}

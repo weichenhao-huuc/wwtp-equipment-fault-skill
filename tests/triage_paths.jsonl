@@ -2986,3 +2986,9 @@
 {"id": "t2986", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "b", "q3": "b"}, "expect": "other"}
 {"id": "t2987", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
 {"id": "t2988", "fault": "screen-huber-stepscreen-drive-noise-heat", "answers": {"q1": "b", "q3": "c"}, "expect": "other"}
+{"id": "t2989", "fault": "screen-ortec-loflow-sc-no-start", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2990", "fault": "screen-ortec-loflow-sc-empty-vibration", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2991", "fault": "screen-ortec-loflow-sc-empty-high-power", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2992", "fault": "screen-ortec-loflow-sc-operation-vibration", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c1"}
+{"id": "t2993", "fault": "screen-ortec-loflow-sc-motor-stops-rapidly", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t2994", "fault": "screen-ortec-loflow-sc-solids-not-removed", "answers": {"q1": "a"}, "expect": "conclude:c1"}
