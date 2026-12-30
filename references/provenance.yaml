@@ -3074,3 +3074,59 @@ cases:
     source_url: https://arlweb.msha.gov/FATALS/2004/FTL04C08.HTM
     note: 美国矿山安全与健康监察局（MSHA）官方死亡事故调查报告（Jim Walter Resources No.7 Mine，Fatality #8，2004-04-22）；跨行业、无型号低置信材料
     excerpt_date: '2026-12-29'
+  ls-ramsey-huanghua-port-bm4-gearbox-oil-seal-2019:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://www.ceic.com/gjnyjtww/chnxgdt/201902/1939e115dfea4e00a217abb203e04eb9.shtml
+    note: 国家能源集团官网黄骅港务新闻，作者刘鹏岩，2019-02-14；港口皮带机驱动减速机油封磨损老化导致漏油并更换油封。跨设备弱旁证，只挂 LS gearbox-leak c1；不套用油封型号或周期。
+    excerpt_date: '2026-12-30'
+  ls-ramsey-jidong-cement-mill-reducer-noise-2020:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://www.dyzv-bearing.com/knowledgeshow.php?titleid=3246&pid=&name=%E8%BD%B4%E6%89%BF%E7%9F%A5%E8%AF%86
+    note: 《中国水泥》2020年第3期90–92页，董保军（冀东水泥重庆合川有限责任公司）；大连冶金轴承网站 2022-03-14 转载全文；水泥磨 JS150-B 减速机噪声，齿轮啮合不良/偏载与高速轴轴承游隙过大；跨行业、非 LS 弱旁证，挂 gearbox-noise c1/c4。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://yalu-lib.ynu.edu.cn/article/detail.aspx?id=7101312447
+  ls-ramsey-wu-xinfu-bevel-gearbox-noise-2016:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: http://www.kstbj.com/news/knowledgePage/17013
+    note: 《水泥》2016年第8期第51页，吴新甫；肯斯特轴承网站 2024-01-17 转载全文；SJ公司 NSE1000 提升机 FLENDER B3HH14D-90 减速机噪声，二级轴圆锥滚子轴承磨损严重；跨行业、非 LS 弱旁证，挂 gearbox-noise c2。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - http://www.cement.org.cn/CN/volumn/volumn_1146.shtml
+  ls-ramsey-shijiazhuang-metro-shield-reducer-gear-2023:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: http://www.bxyjzc.com/knowledgeshow.php?titleid=343&pid=6&name=
+    note: 署名技术文章（王明亮等，河北冀科工程项目管理有限公司），来源中天重工，本溪冶金轴承网站 2023-06-20 转载；石家庄地铁1号线二期盾构螺旋机减速机异响、密封磨损/泥沙进入、齿轮损坏；跨行业盾构设备弱旁证，只挂 gearbox-noise c5。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://www.yw-brg.com/userzczsshow.php?titleid=343
+  ls-ramsey-huazhong-cement-bearing-seat-1993:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: http://www.shturl.cc/5384e7f1b672c096da697dc8c869b1070
+    note: shturl.cc 期刊摘要页（标题、作者刘纯友、单位湖南省华中特种水泥厂；刊名/年期未显示），东源机械 2012-03-29 与新乡耀源 2017-08-26 转载全文（隐去作者并改题）；螺旋输送机轴承座发热/加油难、粉尘侵入干扰润滑；跨行业、非 LS 弱旁证，挂 shaft-temp-high c1。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - http://www.dyssj.com/News/newshow156.html
+    - http://www.kndj.net/news/news-1.html
+  ls-ramsey-huludao-forestry-cement-gx-motor-overheat-1997:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: http://lib.cqvip.com/Qikan/Article/Detail?id=2737399
+    note: 《水泥》1997年第9期32页，詹学斌、孟祥金（辽宁省葫芦岛市林业水泥厂）；维普题录；中非贸易网 2025-08-18 转载全文（转载年份有误）；GX300 螺旋输送机电机过载过热烧毁，改成功率/传动；跨品牌 GX、非 LS 弱旁证，挂 motor-overheat c2。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - https://m.cn-africa.cn/tech_news/detail-478257.html
+  ls-ramsey-shandong-donghua-elevator-reducer-oiltemp-2021:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: http://m.qikan.cqvip.com/Article/ArticleDetail?id=7105555407
+    note: 《中国设备工程》2021年9月(上)第266–267页，娄岩文（山东东华水泥有限公司淄博万华分公司）；维普/期刊网摘要；提升机减速机夏季油温高，CKD320 不适配高温工况，换合成油后油温/轴承温度降约10℃；跨设备、非 LS 弱旁证，挂 gearbox-overheat c1。
+    excerpt_date: '2026-12-30'
+    extra_urls:
+    - http://www.shturl.cc/0efac22c5195877dd33b4dbd65c33087
+    - https://max.book118.com/html/2025/0326/8113071133007045.shtm

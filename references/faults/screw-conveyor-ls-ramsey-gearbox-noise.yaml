@@ -90,6 +90,14 @@ causes:
     doc: screw-conveyor-ls-ramsey
     section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第12行（5-r12）
     quote: 齿轮啮合不好
+  - type: case
+    case_id: "ls-ramsey-jidong-cement-mill-reducer-noise-2020"
+    title: "水泥磨减速机振动与噪音偏大的原因及处理措施"
+    author: "董保军"
+    year: 2020
+    venue: "《中国水泥》2020年第3期90–92页；DYZV 网站2022-03-14转载"
+    note: "跨行业弱旁证（水泥磨 JS150-B 减速机，非泰默 LS 螺旋输送机减速器）；原文长期振动、噪音大，检查确认齿轮副啮合接触不好、存在偏载，修齿并调整啮合后输入轴齿面啮合正常、无异常噪音；支持“齿轮啮合不好→减速器噪声”；同一案例另挂 c4 轴承间隙过大（原文称游隙超差）；不套 0.20 mm、1.2–2.5 mm/s 等数值，不计型号级覆盖。"
+    quote: "4）齿轮副啮合接触不好、存在偏载现象；"
 - id: c2
   cause: 轴承或齿轮过度磨损
   prior: high
@@ -100,6 +108,22 @@ causes:
     doc: screw-conveyor-ls-ramsey
     section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第13行（5-r13）
     quote: 轴承或齿轮过度磨损
+  - type: case
+    case_id: "ls-ramsey-wu-xinfu-bevel-gearbox-noise-2016"
+    title: "直交弧齿锥齿轮减速机修复的尝试"
+    author: "吴新甫"
+    year: 2016
+    venue: "《水泥》2016年第8期第51页；肯斯特轴承网站2024-01-17转载"
+    note: "跨行业弱旁证（SJ 公司生料工段 NSE1000 提升机 FLENDER 减速机，非泰默 LS；单位原文匿名为 SJ 公司）；原文带载运行出现节奏性低沉啸叫，拆检发现二级齿轴两圆锥滚子轴承滚子、滚道磨损严重并更换；支持“轴承过度磨损→减速器异常噪声”，不挂 c1/c4/c5，不套齿侧间隙、轴向窜动量、温度等数值，不计型号级覆盖。"
+    quote: "在拆卸减速机过程中，发现二级齿轴两圆锥滚子轴承的滚子、滚道磨损严重，是减速机产生故障的根本原因，更换二级齿轴两圆锥滚子。"
+  - type: case
+    case_id: "petrorabigh-cooling-tower-gearbox-2010"
+    title: "PetroRabigh Cooling Tower Gearboxes Failures Study & Reliability Upgrades"
+    author: "Abdulrahman AlKhowaiter"
+    year: 2010
+    venue: "CSD Saudi Aramco Report（pdfcoffee 转载）"
+    note: "复用既有跨品牌、跨型号弱旁证（沙特 PetroRabigh 冷却塔 Sumitomo SFC-070 齿轮箱，非泰默 LS）；原文因内部噪音、振动、小齿轮背隙过大拆下，拆检见小齿轮齿面磨损/损伤、接触斑点仅约 60% 并重新装配修整；只作“齿轮磨损/啮合接触不良→齿轮箱内部噪声”的机理旁证，不改既有案例文件与其他引用，不套 185 kW、60%/80%、EP-220、0.12 inch/s 等数值，不计型号级覆盖。"
+    quote: "On all units, the pinion gear teeth are worn out and damaged with only 60% maximum contact with mating spiral helical gear."
 - id: c3
   cause: 减速器内有金属等杂物
   prior: medium
@@ -120,6 +144,14 @@ causes:
     doc: screw-conveyor-ls-ramsey
     section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第15行（5-r15）
     quote: 轴承间隙过大
+  - type: case
+    case_id: "ls-ramsey-jidong-cement-mill-reducer-noise-2020"
+    title: "水泥磨减速机振动与噪音偏大的原因及处理措施"
+    author: "董保军"
+    year: 2020
+    venue: "《中国水泥》2020年第3期90–92页；DYZV 网站2022-03-14转载"
+    note: "跨行业弱旁证（水泥磨 JS150-B 减速机，非泰默 LS 螺旋输送机减速器）；原文拆检发现高速轴轴承游隙过大、超差 0.20 mm 并更换轴承；只支持“轴承间隙/游隙过大→减速器噪声”的机理，原文用词为游隙而非 LS 手册的轴向间隙，不把两者数值等同；同一案例另挂 c1 齿轮啮合不好；不套 0.20 mm、1.2–2.5 mm/s 等数值，不计型号级覆盖。"
+    quote: "5）高速轴轴承游隙过大、超差（0.20mm）。"
 - id: c5
   cause: 机件损坏
   prior: low
@@ -130,6 +162,14 @@ causes:
     doc: screw-conveyor-ls-ramsey
     section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第16行（5-r16）
     quote: 机件损坏
+  - type: case
+    case_id: "ls-ramsey-shijiazhuang-metro-shield-reducer-gear-2023"
+    title: "全断面砂层土压盾构螺旋输送机应急处理及改造分析"
+    author: "王明亮、郭建明、宋俊岭、刘强、梁肖然"
+    year: 2023
+    venue: "中天重工（署名技术文章）；本溪冶金轴承有限公司网站2023-06-20转载"
+    note: "跨行业弱旁证（石家庄地铁盾构中驱周边驱动轴式螺旋输送机减速机，非泰默 LS 地面螺旋输送机）；原文减速机内部异响、机体发热、运转不畅，拆检发现密封严重磨损、泥沙进入、齿轮损坏，清理后更换减速机备用齿轮；支持“减速机机件（齿轮）损坏→内部异响”，不把盾构唇形密封、EP2/HBW 油脂、注脂孔数量套到 LS，不套数值，不计型号级覆盖。"
+    quote: "打开螺旋输送机减速机齿轮油箱，发现密封已严重磨损，有泥沙流入减速机内部，造成减速机运转不畅，且减速机齿轮有损坏。"
 safety:
 - clause: 3.1.6
   quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。

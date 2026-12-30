@@ -78,6 +78,14 @@ causes:
     doc: screw-conveyor-ls-ramsey
     section: 五、螺旋输送机的故障预防及排除 / 2.故障及处理方法 第17行（5-r17）
     quote: 润滑油牌号不合格或润滑油不干净
+  - type: case
+    case_id: "ls-ramsey-shandong-donghua-elevator-reducer-oiltemp-2021"
+    title: "提升机减速机高温原因分析及整改措施研究"
+    author: "娄岩文"
+    year: 2021
+    venue: "《中国设备工程》2021年9月（上）第266–267页"
+    note: "跨行业、跨设备弱旁证（水泥粉磨站辊压机熟料提升机减速机，非泰默 LS 螺旋输送机减速器）；原文在用 CKD320 齿轮油不适配高温工况，夏季油温超 70℃、轴承温度超 80℃，换 BESLUX GEARSINT 320 合成油并改造润滑系统后轴承温度和油温普遍降低约 10℃；只支持“润滑油牌号不适配/油品老化→减速器油温高→按规定换油”的机理，原文同时含润滑系统改造，不能把降温全归因于换油；不套 160 kW、230 L、70/80℃、10℃ 等数值，不计型号级覆盖。"
+    quote: "CKD320齿轮油不适合该减速机润滑需求。"
 - id: c2
   cause: 润滑油过多
   prior: medium
