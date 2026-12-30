@@ -445,3 +445,20 @@
 - **C3 边界与近失候选**：Fairfield Quarry RSHQ 2018（给料槽过充满，未证明胶带过载）、Martin Witbank（客户匿名）、Pooley/NIBA 配重过重（匿名 plant+行业通讯）、IJRASET EP-UHR belt joint（无厂名）、Beltcon B18-05（陶瓷包胶缺片无具名单一事故）、B21-03（东非匿名水泥厂）、B8-02 runback（损坏驱动部件非附件/撒料）、首阳山发电（未定位机头滚筒）、Fenner Northern Star（未定位特定托辊）、Martin Brennand Cimentos（偏载非侧向给料）、Tata Steel Joda East（未归因侧向给料/单侧受拉）、ASGCO Southwest（匿名）等均不挂载。
 - **文件改动**：新增上述 10 篇 `references/cases/*.md`；修改 11 个 `references/faults/belt-conveyor-martin-*.yaml`；`references/provenance.yaml` 登记 10 条；同步 `references/catalog.yaml`（Martin note）、`CHANGELOG.md`、`docs/audits/cross-brand-audit.md`、`docs/STATUS.md`（按干净基线 `stats.py --write` 生成）、共享施工单 119 C 区/主审区。工作区另有未提交 Fudi 旧改动，不纳入本次提交。
 - **任务 119 单独增量与校验**：案例 394→404（已引用 338→348、未挂载 56），引用 1049→1062；有案例条目 359→362/511、原因 825→837/2121；零原因 1284、整条零案例 149；Martin 22/25 条条目、49/115 条原因有案例、75 次引用（去重 44 篇）、66 条零原因、3 条整条零案例（7 原因）。`validate.py` 511/511、`eval.py --series belt-conveyor-martin` 174/174、`stats.py --check`、`git diff --check` 通过；同品牌同型号 Martin 四要素公开案例 0 篇，均不套数值、不计型号级覆盖。
+
+---
+
+## 2026-12-30 任务 120 Xylem Flygt N3531 零案例回补
+
+- **范围**：`flygt-3531`（N3531 单型号，5 条条目 / 23 条原因）原 22 条零原因；只做 N3531，不并入 C3531 或其他 Flygt N 型号；不回改既有已覆盖的 `low-flow` c7；全部不套数值、不计型号级覆盖。
+- **C 岗结果**：新增 0 篇；提出 6 条复用既有案例的弱旁证建议（C2-01–C2-06），并记录 8 类渠道检索留痕与 C3 边界；16 条零原因维持零结果。
+- **主审裁决（采纳 5 条、退回 1 条）**：
+  - C2-01 `taishan-crf-pump-overload-2023` → `pump-flygt-3531-trip` c4/7.4：核电站 CRF 潜水泵 2CRF1270PO 两个月内多次启动十多分钟后跳闸、控制柜过载报警，额定 55A、实际 84A，直接支持“相电流数值过大→过载保护跳闸”；跨行业/跨品牌 B 级弱旁证，不借核电工况/数值/车削叶轮处置，不扩挂其他原因。
+  - C2-02 `huang-jie-2001` → `pump-flygt-3531-trip` c5/7.4：泰安市污水处理厂 Hidrostal H12K-MD1 离心螺旋式潜污泵运行一天即跳闸，实测绕组相间/对地绝缘均不达标；与 Flygt 3306/3312/3356 既有 trip c5 挂载口径一致，跨品牌 A 级弱旁证，不套绝缘数值或干燥工艺；挂后 5 处达 2–5 上限。
+  - C2-03 **退回 C3**：`taiyuan-fendong-check-valve-reverse-2025` 原文“逆止阀突发故障，并且伴有电机倒转”未写相序接错/接线反向，反转由止回阀故障伴生，与 low-flow c1“叶轮转向错误（调相对线）”机理不等同，不写入 YAML。
+  - C2-04 `flygt-3127-wenzhou-feiyun-pipe-repair` → `pump-flygt-3531-low-flow` c5/7.5：瑞安飞云 1 号污水泵站 3 台潜水泵出水管破损、污水输送和处理效率大幅下降，更换出水管后运行平稳；跨品牌 B 级部分满足，明确为管体破损换整管、非接头泄漏/堵漏，不套数值；挂后 4 处。
+  - C2-05 `jiuquhe-lift-pump-impeller-wear-2020` → `pump-flygt-3531-low-flow` c6/7.5：重庆九曲河污水处理厂提升泵（论文未写品牌/型号/泵型）叶轮口缘磨损、与密封环间隙变大，提升效率降低、振动增大、无法正常运行；耐磨钢圈修复恢复尺寸；跨品牌 B 级弱旁证，不套 0.25–1.10 mm/3–5 mm/2205 等参数；挂后 3 处。
+  - C2-06 `jiande-civil-defense-pump-discharge-pipe-fracture-2022` → `pump-flygt-3531-wont-stop` c1/7.2：建德市人防自建工程 1 号排水泵 24 小时运转、集水井水位几乎没有下降、出水管上部大量回流，排出管焊接部位断裂/接口破损，抢修 2 小时后恢复；跨行业/跨品牌 B 级弱旁证，只挂 c1、不与 low-flow c5 双挂，不套 2 小时/24 小时数值；挂后 2 处。
+- **仍零原因（17 条）**：`no-start` c1–c4（4）、`wont-stop` c2–c3（2）、`rapid-cycle` c1–c2（2）、`trip` c1/c2/c3/c6/c7（5）、`low-flow` c1/c2/c3/c4（4）；整条零案例 2 条（`no-start` 4、`rapid-cycle` 2）。`rexa-s03-xiajiagang-thermal-relay-2011`（9 处）、`tongliao-pump-station-2020`（8 处）、`yuanling-waterworks-phase-reversal-2023`（13 处）、`taiyuan-fendong-impeller-2026`（6 处）等因超 2–5 条上限不启用；`xian-ning-2020`（5 处）达上限不启用；`trip` c1 维持零。
+- **文件改动**：修改 `references/faults/pump-flygt-3531-trip.yaml`、`pump-flygt-3531-low-flow.yaml`、`pump-flygt-3531-wont-stop.yaml`（各追加 case source，共 5 次引用）；同步 `CHANGELOG.md`、`docs/audits/cross-brand-audit.md`、`docs/STATUS.md`（按干净基线 `stats.py --write` 生成）、共享施工单 120 主审区；无新增案例、无 provenance/catalog 改动。
+- **任务 120 单独增量与校验**：案例 406 篇不变（已引用 350、未挂载 56），引用 1074→1079（期刊/会议论文 +3、政府/水务/国企/协会官方材料 +1、行业媒体/门户/自媒体 +1）；有案例条目 362→364/511、原因 849→854/2121；零原因 1272→1267、整条零案例 149→147；Flygt 3531 6/23 条原因有案例、6 次引用（5 条跨品牌/跨行业弱旁证 + 既有 low-flow c7）、17 条零原因、2 条整条零案例；同型号 N3531 四要素公开案例 0 篇。`validate.py` 511/511、`eval.py --series flygt-3531` 169/169、全量 `eval.py` 4165/4165、`unknown_diagnose.py --check` 22/22、`unknown_diagnose.py --check-paths` 2291/2291（425 终点）、`stats.py --check`、`git diff --check` 通过。
