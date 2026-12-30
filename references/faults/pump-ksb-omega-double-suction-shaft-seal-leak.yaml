@@ -1,0 +1,198 @@
+# 现象：KSB Omega 双吸中开离心泵轴封泄漏过大
+# 知识源：KSB Omega / Omega V 英文安装/操作手册 Mat. No. 01059616（2016-06-20，94 页）第 8 章 Table 20（references/manuals/double-suction-pump-ksb-omega.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：Omega/Omega V，具体规格/材质/轴封/轴承/电机按铭牌；列 K 共 6 条原因，cause_key 8-rN 为 Table 20 并行号
+id: pump-ksb-omega-double-suction-shaft-seal-leak
+equipment: 干式安装双吸中开离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Omega / Omega V
+  models:
+  - KSB Omega / Omega V 单级双吸轴向剖分蜗壳泵（2016 版 IOM Mat. No. 01059616；排出口 DN80–350；Omega 卧式、Omega V 立式；具体规格、叶轮/壳体材质代码、轴封、轴承、润滑和电机按铭牌与订单）
+title: KSB Omega 双吸中开离心泵轴封泄漏过大
+phenomenon:
+- 双吸中开离心泵轴封泄漏大
+- 双吸泵轴封漏水
+- 中开泵机械密封泄漏
+- KSB Omega 轴封漏水量大
+- 双吸离心泵填料压盖泄漏过大
+triage:
+- id: q1
+  ask: 检查确认：检查轴封泄漏量、冲洗/隔离液压力和轴套表面磨损，确认轴封是否磨损。 如符合，判为“轴封磨损”
+  why: Table 20 列 K（轴封泄漏过大）/ 第 14 行（8-r14）勾选该列：轴封磨损。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 检查确认：检查填料压盖/密封压盖松紧、偏斜和填料材质/切制质量，确认是否紧固不当或填料不适用。 如符合，判为“填料压盖或密封压盖紧固不当；填料材质错误”
+  why: Table 20 列 K（轴封泄漏过大）/ 第 16 行（8-r16）勾选该列：填料压盖或密封压盖紧固不当；填料材质错误。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查确认：检查冷却液流量、压力和冷却腔进出口温差，必要时停机隔离后检查冷却腔是否脏堵。 如符合，判为“冷却液不足或冷却腔脏堵”
+  why: Table 20 列 K（轴封泄漏过大）/ 第 17 行（8-r17）勾选该列：冷却液不足或冷却腔脏堵。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 检查确认：检查叶轮附着杂物、结垢或局部磨损，必要时拆检并做跳动/动平衡检查。 如符合，判为“转子不平衡”
+  why: Table 20 列 K（轴封泄漏过大）/ 第 22 行（8-r22）勾选该列：转子不平衡。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 检查确认：检查轴承有无异响、发热、振动或拆检滚动体/滚道损伤。 如符合，判为“轴承损坏”
+  why: Table 20 列 K（轴封泄漏过大）/ 第 23 行（8-r23）勾选该列：轴承损坏。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 检查确认：停机断电后检查泵轴直线度/跳动，必要时拆检确认是否弯曲。 如符合，判为“泵轴不直/弯曲”
+  why: Table 20 列 K（轴封泄漏过大）/ 第 31 行（8-r31）勾选该列：泵轴不直/弯曲。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 KSB Omega Table 20 列 K（轴封泄漏过大）所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮、提高转速或改变管路口径。
+causes:
+- id: c1
+  cause: 轴封磨损。
+  prior: high
+  confirm: 检查轴封泄漏量、冲洗/隔离液压力和轴套表面磨损，确认轴封是否磨损。
+  fix: 检查冲洗液/隔离液压力；清理隔离液管线，必要时供给外部隔离液或提高隔离液压力；更换新轴封；更换磨损零件；更换轴保护轴套。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r14（列 K，PDF p71）
+    quote: Worn shaft seal
+  - type: case
+    case_id: meizhouxin-waterworks-ksb-omega-seal-modification-2022
+    section: 1.改造背景 / 3.2.1轴套加工 / 3.3机械密封的安装
+    quote: '1.1轴封漏水大，填料压盖调整困难；
+
+
+      1.2更换填料需要拆除泵盖，增加维修人工及维修强度；
+
+
+      1.3填料切制合适与否受人为因素影响太大，密封质量不易控制；
+
+
+      1.4不锈钢轴套磨损大，更换成本高。'
+    title: 某水厂取水泵的机械密封改造方案
+    author: 佚名（来源：网络）
+    year: '2022'
+    venue: 深圳市美轴鑫轴承科技有限公司网站·轴承知识（转载）
+    note: 同品牌同系列 KSB OMEGA，未写具体规格型号，匿名某水司、无署名转载；仅作系列级旁证，不套用文中数值。
+  cause_key: 8-r14
+- id: c2
+  cause: 填料压盖或密封压盖紧固不当；填料材质错误。
+  prior: high
+  confirm: 检查填料压盖/密封压盖松紧、偏斜和填料材质/切制质量，确认是否紧固不当或填料不适用。
+  fix: 调整；更换；纠正；更换填料；更换磨损零件。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r16（列 K，PDF p71）
+    quote: Gland follower or seal cover tightened incorrectly; wrong packing material.
+  - type: case
+    case_id: meizhouxin-waterworks-ksb-omega-seal-modification-2022
+    section: 1.改造背景
+    quote: '1.1轴封漏水大，填料压盖调整困难；
+
+
+      1.2更换填料需要拆除泵盖，增加维修人工及维修强度；
+
+
+      1.3填料切制合适与否受人为因素影响太大，密封质量不易控制；
+
+
+      1.4不锈钢轴套磨损大，更换成本高。'
+    title: 某水厂取水泵的机械密封改造方案
+    author: 佚名（来源：网络）
+    year: '2022'
+    venue: 深圳市美轴鑫轴承科技有限公司网站·轴承知识（转载）
+    note: 原文写填料压盖调整困难、填料切制质量受人为因素影响/密封质量难控制，未明说 wrong material；仅作同品牌系列级旁证，不挂 r17/r22/r23/r31。
+  cause_key: 8-r16
+- id: c3
+  cause: 冷却液不足或冷却腔脏堵。
+  prior: medium
+  confirm: 检查冷却液流量、压力和冷却腔进出口温差，必要时停机隔离后检查冷却腔是否脏堵。
+  fix: 检查冲洗液/隔离液压力；清理隔离液管线，必要时供给外部隔离液或提高隔离液压力；增加冷却液量；净化/清理冷却液。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r17（列 K，PDF p71）
+    quote: Lack of cooling liquid or dirty cooling chamber
+  cause_key: 8-r17
+- id: c4
+  cause: 转子不平衡。
+  prior: medium
+  confirm: 检查叶轮附着杂物、结垢或局部磨损，必要时拆检并做跳动/动平衡检查。
+  fix: 清理转子；检查径向跳动，必要时重新找正；重新平衡转子。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r22（列 K，PDF p72）
+    quote: Rotor out of balance
+  cause_key: 8-r22
+- id: c5
+  cause: 轴承损坏。
+  prior: medium
+  confirm: 检查轴承有无异响、发热、振动或拆检滚动体/滚道损伤。
+  fix: 更换损坏轴承。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r23（列 K，PDF p72）
+    quote: Defective bearing(s)
+  cause_key: 8-r23
+- id: c6
+  cause: 泵轴不直/弯曲。
+  prior: low
+  confirm: 停机断电后检查泵轴直线度/跳动，必要时拆检确认是否弯曲。
+  fix: 更换泵轴。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r31（列 K，PDF p72）
+    quote: Shaft is out of true.
+  cause_key: 8-r31
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

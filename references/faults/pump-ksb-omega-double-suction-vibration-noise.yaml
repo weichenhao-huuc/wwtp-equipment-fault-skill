@@ -1,0 +1,457 @@
+# 现象：KSB Omega 双吸中开离心泵振动和噪声大
+# 知识源：KSB Omega / Omega V 英文安装/操作手册 Mat. No. 01059616（2016-06-20，94 页）第 8 章 Table 20（references/manuals/double-suction-pump-ksb-omega.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：Omega/Omega V，具体规格/材质/轴封/轴承/电机按铭牌；列 H 共 19 条原因，cause_key 8-rN 为 Table 20 并行号
+id: pump-ksb-omega-double-suction-vibration-noise
+equipment: 干式安装双吸中开离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Omega / Omega V
+  models:
+  - KSB Omega / Omega V 单级双吸轴向剖分蜗壳泵（2016 版 IOM Mat. No. 01059616；排出口 DN80–350；Omega 卧式、Omega V 立式；具体规格、叶轮/壳体材质代码、轴封、轴承、润滑和电机按铭牌与订单）
+title: KSB Omega 双吸中开离心泵振动和噪声大
+phenomenon:
+- 双吸中开离心泵振动大
+- 双吸中开离心泵噪声大
+- 双吸泵有异响
+- 中开泵振动和噪声
+- KSB Omega 振动噪声异常
+triage:
+- id: q1
+  ask: 检查确认：核对实际流量、出口压力、电流与采购订单/性能曲线，计算运行工况点是否偏离设计点。 如符合，判为“预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）”
+  why: Table 20 列 H（振动和噪声大）/ 第 1 行（8-r1）勾选该列：预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 检查确认：核对进口压力/滤网压差并停机隔离后检查吸入管路、滤网和叶轮入口有无堵塞。 如符合，判为“吸入管路或叶轮堵塞”
+  why: Table 20 列 H（振动和噪声大）/ 第 3 行（8-r3）勾选该列：吸入管路或叶轮堵塞。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查确认：检查吸入管路走向和坡度、排气情况，确认是否有高点气囊或气袋。 如符合，判为“管路内形成气袋/气囊”
+  why: Table 20 列 H（振动和噪声大）/ 第 4 行（8-r4）勾选该列：管路内形成气袋/气囊。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 检查确认：测量实际液位、吸入几何高度和吸入/进口管路损失，核对运行液位与 NPSH 条件。 如符合，判为“吸入高度过高（有效 NPSH 不足）/液位过低”
+  why: Table 20 列 H（振动和噪声大）/ 第 5 行（8-r5）勾选该列：吸入高度过高（有效 NPSH 不足）/液位过低。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 检查确认：点动或核对相序/旋向标识，确认泵实际旋向是否与泵壳箭头一致。 如符合，判为“旋向错误”
+  why: Table 20 列 H（振动和噪声大）/ 第 7 行（8-r7）勾选该列：旋向错误。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 检查确认：测量电机转速并核对电源频率、皮带传动比（若适用）和铭牌/订单转速。 如符合，判为“转速过低”
+  why: Table 20 列 H（振动和噪声大）/ 第 8 行（8-r8）勾选该列：转速过低。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，未发现该情况
+    then: q7
+- id: q7
+  ask: 检查确认：测量实际转速并核对电源频率、传动比和订单转速，确认是否超速。 如符合，判为“转速过高”
+  why: Table 20 列 H（振动和噪声大）/ 第 12 行（8-r12）勾选该列：转速过高。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，未发现该情况
+    then: q8
+- id: q8
+  ask: 检查确认：检查吸入管路弯头、变径和进口流态，确认是否存在旋流、偏流或不规则来流。 如符合，判为“进入泵吸入口的来流条件不良”
+  why: Table 20 列 H（振动和噪声大）/ 第 15 行（8-r15）勾选该列：进入泵吸入口的来流条件不良。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，未发现该情况
+    then: q9
+- id: q9
+  ask: 检查确认：检查泵体/底座有无变形、管路连接是否强行对口、管线支架是否松动或发生共振。 如符合，判为“泵发生扭曲变形或管路传入共振/牵连振动”
+  why: Table 20 列 H（振动和噪声大）/ 第 18 行（8-r18）勾选该列：泵发生扭曲变形或管路传入共振/牵连振动。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，未发现该情况
+    then: q10
+- id: q10
+  ask: 检查确认：检查叶轮附着杂物、结垢或局部磨损，必要时拆检并做跳动/动平衡检查。 如符合，判为“转子不平衡”
+  why: Table 20 列 H（振动和噪声大）/ 第 22 行（8-r22）勾选该列：转子不平衡。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，未发现该情况
+    then: q11
+- id: q11
+  ask: 检查确认：检查轴承有无异响、发热、振动或拆检滚动体/滚道损伤。 如符合，判为“轴承损坏”
+  why: Table 20 列 H（振动和噪声大）/ 第 23 行（8-r23）勾选该列：轴承损坏。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，未发现该情况
+    then: q12
+- id: q12
+  ask: 检查确认：核对流量表、出口阀开度和系统需求，确认流量是否低于工况要求。 如符合，判为“流量过低”
+  why: Table 20 列 H（振动和噪声大）/ 第 24 行（8-r24）勾选该列：流量过低。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c12
+  - key: b
+    text: 否，未发现该情况
+    then: q13
+- id: q13
+  ask: 检查确认：检查吸入管路密封和介质含气情况，确认输送介质中空气/气体含量是否超标。 如符合，判为“输送介质中空气或气体含量超出允许值”
+  why: Table 20 列 H（振动和噪声大）/ 第 26 行（8-r26）勾选该列：输送介质中空气或气体含量超出允许值。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c13
+  - key: b
+    text: 否，未发现该情况
+    then: q14
+- id: q14
+  ask: 检查确认：检查吸入管路接口、法兰、焊缝和轴封附近有无漏气/吸气迹象。 如符合，判为“泵进口吸入空气”
+  why: Table 20 列 H（振动和噪声大）/ 第 27 行（8-r27）勾选该列：泵进口吸入空气。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c14
+  - key: b
+    text: 否，未发现该情况
+    then: q15
+- id: q15
+  ask: 检查确认：检查吸入压力、液位、吸入管路和运行工况，结合敲击/噼啪噪声判断是否汽蚀。 如符合，判为“汽蚀（敲击/噼啪噪声）”
+  why: Table 20 列 H（振动和噪声大）/ 第 28 行（8-r28）勾选该列：汽蚀（敲击/噼啪噪声）。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c15
+  - key: b
+    text: 否，未发现该情况
+    then: q16
+- id: q16
+  ask: 检查确认：检查基础、地脚螺栓、垫块/灌浆和减振支承有无松动、倾斜、开裂或刚性不足。 如符合，判为“基础刚性不足”
+  why: Table 20 列 H（振动和噪声大）/ 第 29 行（8-r29）勾选该列：基础刚性不足。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c16
+  - key: b
+    text: 否，未发现该情况
+    then: q17
+- id: q17
+  ask: 检查确认：核对并联运行泵台数、出口压力/流量分配和泵特性，确认是否超出允许并联工况。 如符合，判为“不允许的并联运行”
+  why: Table 20 列 H（振动和噪声大）/ 第 30 行（8-r30）勾选该列：不允许的并联运行。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c17
+  - key: b
+    text: 否，未发现该情况
+    then: q18
+- id: q18
+  ask: 检查确认：停机断电后检查泵轴直线度/跳动，必要时拆检确认是否弯曲。 如符合，判为“泵轴不直/弯曲”
+  why: Table 20 列 H（振动和噪声大）/ 第 31 行（8-r31）勾选该列：泵轴不直/弯曲。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c18
+  - key: b
+    text: 否，未发现该情况
+    then: q19
+- id: q19
+  ask: 检查确认：停机断电后检查叶轮与泵壳/口封环间隙和碰磨痕迹，确认是否发生摩擦。 如符合，判为“叶轮与泵壳零件碰磨”
+  why: Table 20 列 H（振动和噪声大）/ 第 32 行（8-r32）勾选该列：叶轮与泵壳零件碰磨。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c19
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 KSB Omega Table 20 列 H（振动和噪声大）所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮、提高转速或改变管路口径。
+causes:
+- id: c1
+  cause: 预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）。
+  prior: medium
+  confirm: 核对实际流量、出口压力、电流与采购订单/性能曲线，计算运行工况点是否偏离设计点。
+  fix: 重新调整至工况点；按订单/性能曲线核对实际流量 Q、扬程 H 与系统阻力。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r1（列 H，PDF p69）
+    quote: Operating point B does not match the Q and H performance data calculated in advance.
+  cause_key: 8-r1
+- id: c2
+  cause: 吸入管路或叶轮堵塞。
+  prior: high
+  confirm: 核对进口压力/滤网压差并停机隔离后检查吸入管路、滤网和叶轮入口有无堵塞。
+  fix: 清理叶轮；检查系统有无杂质；清除泵和/或管路内沉积物；检查已装滤网和吸入口。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r3（列 H，PDF p69）
+    quote: Supply line or impeller clogged
+  cause_key: 8-r3
+- id: c3
+  cause: 管路内形成气袋/气囊。
+  prior: medium
+  confirm: 检查吸入管路走向和坡度、排气情况，确认是否有高点气囊或气袋。
+  fix: 纠正吸入条件；改变管路布置消除气囊。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r4（列 H，PDF p69）
+    quote: Formation of air pockets in the piping
+  cause_key: 8-r4
+- id: c4
+  cause: 吸入高度过高（有效 NPSH 不足）/液位过低。
+  prior: high
+  confirm: 测量实际液位、吸入几何高度和吸入/进口管路损失，核对运行液位与 NPSH 条件。
+  fix: 检查运行方式；纠正吸入条件；提高吸入头；通过节流提高背压；降低泵安装高度；若管路损失过大，改造吸入/进口管路。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r5（列 H，PDF p69）
+    quote: Suction head too high (NPSH available too low) / water level too low
+  cause_key: 8-r5
+- id: c5
+  cause: 旋向错误。
+  prior: high
+  confirm: 点动或核对相序/旋向标识，确认泵实际旋向是否与泵壳箭头一致。
+  fix: 互换电源电缆三相中的两相；检查电气接线；检查叶轮位置，必要时纠正。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r7（列 H，PDF p70）
+    quote: Wrong direction of rotation
+  cause_key: 8-r7
+- id: c6
+  cause: 转速过低。
+  prior: high
+  confirm: 测量电机转速并核对电源频率、皮带传动比（若适用）和铭牌/订单转速。
+  fix: 提高转速；检查开关柜/电气控制；换装较大直径叶轮。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r8（列 H，PDF p70）
+    quote: Speed is too low.
+  cause_key: 8-r8
+- id: c7
+  cause: 转速过高。
+  prior: high
+  confirm: 测量实际转速并核对电源频率、传动比和订单转速，确认是否超速。
+  fix: 降低转速；若持续过载，在可能时减小叶轮直径。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r12（列 H，PDF p70）
+    quote: Speed is too high.
+  cause_key: 8-r12
+- id: c8
+  cause: 进入泵吸入口的来流条件不良。
+  prior: low
+  confirm: 检查吸入管路弯头、变径和进口流态，确认是否存在旋流、偏流或不规则来流。
+  fix: 改变管路布置；若管路损失过大，改造吸入/进口管路；检查管路走向是否造成旋流或不规则流动（如弯头下游）并视情纠正。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r15（列 H，PDF p71）
+    quote: Unfavourable flow to pump suction nozzle
+  cause_key: 8-r15
+- id: c9
+  cause: 泵发生扭曲变形或管路传入共振/牵连振动。
+  prior: medium
+  confirm: 检查泵体/底座有无变形、管路连接是否强行对口、管线支架是否松动或发生共振。
+  fix: 重新找正泵/驱动装置；检查管路连接并确保泵固定，必要时改善管路固定；使用防振材料固定管路。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r18（列 H，PDF p71）
+    quote: Pump is warped or sympathetic vibrations in the piping.
+  cause_key: 8-r18
+- id: c10
+  cause: 转子不平衡。
+  prior: medium
+  confirm: 检查叶轮附着杂物、结垢或局部磨损，必要时拆检并做跳动/动平衡检查。
+  fix: 清理转子；检查径向跳动，必要时重新找正；重新平衡转子。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r22（列 H，PDF p72）
+    quote: Rotor out of balance
+  cause_key: 8-r22
+- id: c11
+  cause: 轴承损坏。
+  prior: medium
+  confirm: 检查轴承有无异响、发热、振动或拆检滚动体/滚道损伤。
+  fix: 更换损坏轴承。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r23（列 H，PDF p72）
+    quote: Defective bearing(s)
+  cause_key: 8-r23
+- id: c12
+  cause: 流量过低。
+  prior: high
+  confirm: 核对流量表、出口阀开度和系统需求，确认流量是否低于工况要求。
+  fix: 重新调整至工况点；全开吸入/进口管路切断元件（阀门）；全开排出管路切断元件；重新计算或测量水力损失 HV。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r24（列 H，PDF p72）
+    quote: Flow rate is too low.
+  cause_key: 8-r24
+- id: c13
+  cause: 输送介质中空气或气体含量超出允许值。
+  prior: medium
+  confirm: 检查吸入管路密封和介质含气情况，确认输送介质中空气/气体含量是否超标。
+  fix: 排气；检查吸入管路是否泄漏，必要时密封。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r26（列 H，PDF p72）
+    quote: Impermissible air or gas content in fluid handled
+  cause_key: 8-r26
+- id: c14
+  cause: 泵进口吸入空气。
+  prior: medium
+  confirm: 检查吸入管路接口、法兰、焊缝和轴封附近有无漏气/吸气迹象。
+  fix: 纠正吸入条件；降低吸入管路进口流速；提高吸入头；检查吸入管路是否泄漏，必要时密封；更换损坏管段。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r27（列 H，PDF p72）
+    quote: Air intake at pump inlet
+  cause_key: 8-r27
+- id: c15
+  cause: 汽蚀（敲击/噼啪噪声）。
+  prior: medium
+  confirm: 检查吸入压力、液位、吸入管路和运行工况，结合敲击/噼啪噪声判断是否汽蚀。
+  fix: 纠正吸入条件；检查运行方式；提高吸入头；降低泵安装高度。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r28（列 H，PDF p72）
+    quote: Cavitation (rattling noise)
+  cause_key: 8-r28
+- id: c16
+  cause: 基础刚性不足。
+  prior: medium
+  confirm: 检查基础、地脚螺栓、垫块/灌浆和减振支承有无松动、倾斜、开裂或刚性不足。
+  fix: 检查基础及灌浆/固定；按手册或厂家安装要求调整、加固基础。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r29（列 H，PDF p72）
+    quote: Foundation not rigid enough
+  - type: case
+    case_id: chinaqking-ksb-omega-double-suction-vibration-foundation-2020
+    section: 2.水泵运行问题 / 3.原因分析 / 4.优化策略
+    quote: 其电机轴承端表面温度均在70℃以上，出现轴承异响和电机轴承端温度过高情况，水泵侧同样出现轴承异响或轴封渗水情况。另外检查发现大部分电机及水泵基座底部的减振器出现倾斜、基座出现偏移、联轴器不对中等诸多问题。
+    title: 某数据中心卧式单级双吸离心泵运行问题分析及优化策略探析
+    author: 覃基斌
+    year: '2020'
+    venue: 《基层建设》2020年第29期（中国期刊网转载页）
+    note: 同品牌同系列 KSB OMEGA，未写具体规格型号；仅作系列级旁证，不替代具体型号级验证，不套用文中振动/温度数值。
+  cause_key: 8-r29
+- id: c17
+  cause: 不允许的并联运行。
+  prior: low
+  confirm: 核对并联运行泵台数、出口压力/流量分配和泵特性，确认是否超出允许并联工况。
+  fix: 重新调整至工况点；按厂家要求调整泵特性曲线 H。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r30（列 H，PDF p72）
+    quote: Impermissible parallel operation
+  cause_key: 8-r30
+- id: c18
+  cause: 泵轴不直/弯曲。
+  prior: low
+  confirm: 停机断电后检查泵轴直线度/跳动，必要时拆检确认是否弯曲。
+  fix: 更换泵轴。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r31（列 H，PDF p72）
+    quote: Shaft is out of true.
+  cause_key: 8-r31
+- id: c19
+  cause: 叶轮与泵壳零件碰磨。
+  prior: medium
+  confirm: 停机断电后检查叶轮与泵壳/口封环间隙和碰磨痕迹，确认是否发生摩擦。
+  fix: 检查转子；检查叶轮位置；确认管路连接未向泵施加应力或应变。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r32（列 H，PDF p72）
+    quote: Impeller rubs against casing components.
+  cause_key: 8-r32
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

@@ -605,6 +605,37 @@ categories:
               - pump-ksb-etanorm-seal-leak
               - pump-ksb-etanorm-vibration
               - pump-ksb-etanorm-pump-temp
+      - id: double-suction-pump
+        name: 干式安装双吸中开离心泵
+        status: active
+        aka: [双吸中开离心泵, 双吸中开泵, 单级双吸离心泵, 双吸离心泵, 中开泵, 水平中开泵, 轴向剖分蜗壳泵, 轴向剖分泵]
+        typical_locations: [取水泵房, 送水泵房, 循环水泵房, 空调水系统, 工业水泵房, 泵房]
+        traits: [泵壳沿轴中心线水平中开、可掀盖检修, 叶轮为双吸径向叶轮、两侧进水, 电机与泵分体、地面安装、能看见联轴器和底座, 卧式两侧有轴承座/立式底部有介质润滑下轴承]
+        excludes: [端吸离心泵（悬臂泵壳、单吸轴向进口）, 立式多级泵, 自吸泵, 潜水泵, 轴流泵/混流泵, 螺杆泵/计量泵, 消防泵（专用消防认证机组）]
+        note: 当前收录 1 个 active 系列：KSB Omega / Omega V（line `ksb-omega`，2016-06-20 原厂英文 IOM Mat. No. 01059616，94 页，第三方经销商公开完整副本）。只收手册覆盖的 Omega 卧式与 Omega V 立式轴向剖分蜗壳泵，具体规格、叶轮/壳体材质代码、轴封、轴承、润滑和电机按铭牌；不含 KSB Etanorm、Amarex、Multitec、Movitec、Etaline 等其他系列，也不并入端吸泵、立式多级泵、自吸泵、潜污泵、轴流泵/混流泵或消防泵。第 8 章 Table 20（p69–72）为 13 现象列 A–M、32 条原因行，按现象拆为 13 条 entry，同一条原因跨多列时分别进入对应条目，cause_key 用 8-r1–8-r32；泵体温度 I、泵侧轴承 J、电机过载 L、轴封泄漏 K、泵体泄漏 M 严格分开。已有 2 篇同品牌同系列 KSB OMEGA 公开案例（均未写具体规格，系列级非型号级）：数据中心振动/轴承端温度高仅挂 H/J 的 8-r29，某水司取水泵填料密封改机械密封仅挂 K 的 8-r14/8-r16；其余跨品牌/无型号/采购备件公告列 C3 边界不挂载。安全门引 CJJ 60-2011 3.2.4/3.2.5/3.2.2；手册正文阈值只按 Omega 系列/规格范围记录，不套用到其他泵。
+        lines:
+          - id: ksb-omega
+            brand: KSB（凯士比）
+            series: Omega / Omega V
+            models: ["KSB Omega / Omega V 单级双吸轴向剖分蜗壳泵（2016 版 IOM Mat. No. 01059616；排出口 DN80–350；Omega 卧式、Omega V 立式；具体规格、叶轮/壳体材质代码、轴封、轴承、润滑和电机按铭牌与订单）"]
+            status: active
+            manual: double-suction-pump-ksb-omega
+            aliases: [KSB Omega, 凯士比 Omega, 凯士比Omega, KSB OMEGA, Omega V, KSB Omega V, 凯士比 Omega V, KSB双吸泵, 凯士比双吸泵, ksb-omega, double-suction-pump]
+            note: 主源为 KSB Aktiengesellschaft 原厂英文《Axially Split Volute Casing Pump Omega / Omega V — Installation/Operating Manual》（Mat. No. 01059616，Frankenthal 20.06.2016，94 页；http://goodluckmkt.com/pdf/industrial_pump/OMEGA/OMEGA_INSTALLATION_OPERATING_MANUAL.pdf，第三方经销商 Goodluck Marketing Pvt Ltd 托管原厂完整 PDF，references/manuals/double-suction-pump-ksb-omega.md）。只收 Table 20 覆盖的 Omega / Omega V；Table 20 在 PDF p69–72，13 现象列、32 条原因行，共建 13 条条目，原表 99 次原因×现象勾选全部入对应条目。手册正文阈值：轴承温度 >90 °C 禁止、轴承外圈传感器 85/90 °C、可选振动传感器 <200 kW 6.3/9.5 mm/s rms 与 >200 kW 7.6/11.9 mm/s rms、介质默认 0~+80 °C、联轴器对中 0.05 mm、填料泄漏 10~120 滴/min、滚动轴承 20,000 h/4 年大修，均为本手册条件，不套用至 Etanorm 或其他泵。案例：chinaqking-ksb-omega-double-suction-vibration-foundation-2020（同品牌同系列、无具体规格）仅挂 H/J 的 8-r29；meizhouxin-waterworks-ksb-omega-seal-modification-2022（同品牌同系列、无具体规格、匿名转载）仅挂 K 的 8-r14/8-r16；均不计具体型号级。安全门引 CJJ 60-2011 3.2.4/3.2.5/3.2.2。
+            entries:
+              - pump-ksb-omega-double-suction-low-discharge-pressure
+              - pump-ksb-omega-double-suction-excessive-discharge-pressure
+              - pump-ksb-omega-double-suction-excessive-flow-rate
+              - pump-ksb-omega-double-suction-insufficient-flow-rate
+              - pump-ksb-omega-double-suction-excessive-power-consumption
+              - pump-ksb-omega-double-suction-running-no-delivery
+              - pump-ksb-omega-double-suction-stops-during-operation
+              - pump-ksb-omega-double-suction-vibration-noise
+              - pump-ksb-omega-double-suction-pump-high-temperature
+              - pump-ksb-omega-double-suction-bearing-high-temperature
+              - pump-ksb-omega-double-suction-shaft-seal-leak
+              - pump-ksb-omega-double-suction-motor-overload
+              - pump-ksb-omega-double-suction-pump-leakage
       - id: internal-recirculation-pump
         name: 内回流泵/混合液回流泵
         status: active

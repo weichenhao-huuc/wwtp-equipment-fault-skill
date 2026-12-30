@@ -86,3 +86,9 @@
 {"text": "转鼓浓缩机转鼓不转，驱动链条断裂", "expect": "type:rotary-drum-thickener", "id": "un86"}
 {"text": "PARKSON RDT400 转鼓污泥浓缩机喷嘴堵了", "expect": "type:rotary-drum-thickener", "id": "un87"}
 {"text": "Hycor ThickTech 转鼓浓缩机运行时溢流", "expect": "type:rotary-drum-thickener", "id": "un88"}
+{"text": "双吸中开泵振动大", "expect": "type:double-suction-pump", "id": "un89"}
+{"text": "单级双吸离心泵轴承温度高", "expect": "type:double-suction-pump", "id": "un90"}
+{"text": "水平中开泵运行不出水", "expect": "type:double-suction-pump", "id": "un91"}
+{"text": "轴向剖分蜗壳泵轴封漏水", "expect": "type:double-suction-pump", "id": "un92"}
+{"text": "KSB Omega 双吸泵压力低", "expect": "type:double-suction-pump", "id": "un93"}
+{"text": "双吸泵轴承温度高，电机电流正常", "expect": "type:double-suction-pump", "id": "un94"}

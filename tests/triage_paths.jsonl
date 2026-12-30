@@ -3763,3 +3763,115 @@
 {"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3763"}
 {"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3764"}
 {"fault": "rotary-drum-thickener-parkson-rdt400-overflow", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other", "id": "t3765"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3766"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3767"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3768"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3769"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3770"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3771"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3772"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8", "id": "t3773"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9", "id": "t3774"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10", "id": "t3775"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11", "id": "t3776"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12", "id": "t3777"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13", "id": "t3778"}
+{"fault": "pump-ksb-omega-double-suction-low-discharge-pressure", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b"}, "expect": "other", "id": "t3779"}
+{"fault": "pump-ksb-omega-double-suction-excessive-discharge-pressure", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3780"}
+{"fault": "pump-ksb-omega-double-suction-excessive-discharge-pressure", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3781"}
+{"fault": "pump-ksb-omega-double-suction-excessive-discharge-pressure", "answers": {"q1": "b", "q2": "b"}, "expect": "other", "id": "t3782"}
+{"fault": "pump-ksb-omega-double-suction-excessive-flow-rate", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3783"}
+{"fault": "pump-ksb-omega-double-suction-excessive-flow-rate", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3784"}
+{"fault": "pump-ksb-omega-double-suction-excessive-flow-rate", "answers": {"q1": "b", "q2": "b"}, "expect": "other", "id": "t3785"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3786"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3787"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3788"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3789"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3790"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3791"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3792"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8", "id": "t3793"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9", "id": "t3794"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10", "id": "t3795"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11", "id": "t3796"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12", "id": "t3797"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13", "id": "t3798"}
+{"fault": "pump-ksb-omega-double-suction-insufficient-flow-rate", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b"}, "expect": "other", "id": "t3799"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3800"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3801"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3802"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3803"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3804"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3805"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3806"}
+{"fault": "pump-ksb-omega-double-suction-excessive-power-consumption", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other", "id": "t3807"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3808"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3809"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3810"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3811"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3812"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3813"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3814"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8", "id": "t3815"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9", "id": "t3816"}
+{"fault": "pump-ksb-omega-double-suction-running-no-delivery", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b"}, "expect": "other", "id": "t3817"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3818"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3819"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3820"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3821"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3822"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3823"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3824"}
+{"fault": "pump-ksb-omega-double-suction-stops-during-operation", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b"}, "expect": "other", "id": "t3825"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3826"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3827"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3828"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3829"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3830"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3831"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3832"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8", "id": "t3833"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "a"}, "expect": "conclude:c9", "id": "t3834"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "a"}, "expect": "conclude:c10", "id": "t3835"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "a"}, "expect": "conclude:c11", "id": "t3836"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "a"}, "expect": "conclude:c12", "id": "t3837"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "a"}, "expect": "conclude:c13", "id": "t3838"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "a"}, "expect": "conclude:c14", "id": "t3839"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "a"}, "expect": "conclude:c15", "id": "t3840"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "a"}, "expect": "conclude:c16", "id": "t3841"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "a"}, "expect": "conclude:c17", "id": "t3842"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "a"}, "expect": "conclude:c18", "id": "t3843"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "a"}, "expect": "conclude:c19", "id": "t3844"}
+{"fault": "pump-ksb-omega-double-suction-vibration-noise", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b", "q9": "b", "q10": "b", "q11": "b", "q12": "b", "q13": "b", "q14": "b", "q15": "b", "q16": "b", "q17": "b", "q18": "b", "q19": "b"}, "expect": "other", "id": "t3845"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3846"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3847"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3848"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3849"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3850"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3851"}
+{"fault": "pump-ksb-omega-double-suction-pump-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other", "id": "t3852"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3853"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3854"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3855"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3856"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3857"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3858"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "a"}, "expect": "conclude:c7", "id": "t3859"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "a"}, "expect": "conclude:c8", "id": "t3860"}
+{"fault": "pump-ksb-omega-double-suction-bearing-high-temperature", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b", "q7": "b", "q8": "b"}, "expect": "other", "id": "t3861"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3862"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3863"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3864"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3865"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3866"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3867"}
+{"fault": "pump-ksb-omega-double-suction-shaft-seal-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other", "id": "t3868"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3869"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2", "id": "t3870"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3871"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4", "id": "t3872"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5", "id": "t3873"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "a"}, "expect": "conclude:c6", "id": "t3874"}
+{"fault": "pump-ksb-omega-double-suction-motor-overload", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b", "q6": "b"}, "expect": "other", "id": "t3875"}
+{"fault": "pump-ksb-omega-double-suction-pump-leakage", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t3876"}
+{"fault": "pump-ksb-omega-double-suction-pump-leakage", "answers": {"q1": "b"}, "expect": "other", "id": "t3877"}

@@ -1,0 +1,316 @@
+# 现象：KSB Omega 双吸中开离心泵流量不足
+# 知识源：KSB Omega / Omega V 英文安装/操作手册 Mat. No. 01059616（2016-06-20，94 页）第 8 章 Table 20（references/manuals/double-suction-pump-ksb-omega.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：Omega/Omega V，具体规格/材质/轴封/轴承/电机按铭牌；列 D 共 13 条原因，cause_key 8-rN 为 Table 20 并行号
+id: pump-ksb-omega-double-suction-insufficient-flow-rate
+equipment: 干式安装双吸中开离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Omega / Omega V
+  models:
+  - KSB Omega / Omega V 单级双吸轴向剖分蜗壳泵（2016 版 IOM Mat. No. 01059616；排出口 DN80–350；Omega 卧式、Omega V 立式；具体规格、叶轮/壳体材质代码、轴封、轴承、润滑和电机按铭牌与订单）
+title: KSB Omega 双吸中开离心泵流量不足
+phenomenon:
+- 双吸中开离心泵流量不足
+- 双吸泵流量不足
+- 中开泵出水量小
+- KSB Omega 流量不足
+- 双吸离心泵抽水量低
+triage:
+- id: q1
+  ask: 检查确认：核对实际流量、出口压力、电流与采购订单/性能曲线，计算运行工况点是否偏离设计点。 如符合，判为“预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）”
+  why: Table 20 列 D（流量不足）/ 第 1 行（8-r1）勾选该列：预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 检查确认：核对进口压力/滤网压差并停机隔离后检查吸入管路、滤网和叶轮入口有无堵塞。 如符合，判为“吸入管路或叶轮堵塞”
+  why: Table 20 列 D（流量不足）/ 第 3 行（8-r3）勾选该列：吸入管路或叶轮堵塞。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查确认：测量实际液位、吸入几何高度和吸入/进口管路损失，核对运行液位与 NPSH 条件。 如符合，判为“吸入高度过高（有效 NPSH 不足）/液位过低”
+  why: Table 20 列 D（流量不足）/ 第 5 行（8-r5）勾选该列：吸入高度过高（有效 NPSH 不足）/液位过低。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 检查确认：检查轴封/隔离液系统压力与流量、轴封处有无吸入空气迹象，必要时停机隔离后拆检轴封和轴套。 如符合，判为“轴封处吸入空气”
+  why: Table 20 列 D（流量不足）/ 第 6 行（8-r6）勾选该列：轴封处吸入空气。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 检查确认：点动或核对相序/旋向标识，确认泵实际旋向是否与泵壳箭头一致。 如符合，判为“旋向错误”
+  why: Table 20 列 D（流量不足）/ 第 7 行（8-r7）勾选该列：旋向错误。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 检查确认：测量电机转速并核对电源频率、皮带传动比（若适用）和铭牌/订单转速。 如符合，判为“转速过低”
+  why: Table 20 列 D（流量不足）/ 第 8 行（8-r8）勾选该列：转速过低。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，未发现该情况
+    then: q7
+- id: q7
+  ask: 检查确认：对比历史扬程/流量趋势并停机隔离后拆检叶轮、口环、泵壳等过流件磨损和间隙。 如符合，判为“内部零件磨损”
+  why: Table 20 列 D（流量不足）/ 第 9 行（8-r9）勾选该列：内部零件磨损。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，未发现该情况
+    then: q8
+- id: q8
+  ask: 检查确认：检查吸入管路弯头、变径和进口流态，确认是否存在旋流、偏流或不规则来流。 如符合，判为“进入泵吸入口的来流条件不良”
+  why: Table 20 列 D（流量不足）/ 第 15 行（8-r15）勾选该列：进入泵吸入口的来流条件不良。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，未发现该情况
+    then: q9
+- id: q9
+  ask: 检查确认：由电工测量三相电压/电流、检查熔断器和接线，确认电机是否仅两相运行。 如符合，判为“电机仅两相运行（缺相）”
+  why: Table 20 列 D（流量不足）/ 第 21 行（8-r21）勾选该列：电机仅两相运行（缺相）。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c9
+  - key: b
+    text: 否，未发现该情况
+    then: q10
+- id: q10
+  ask: 检查确认：由电工检查星-三角启动柜、接触器、时间继电器和接线，确认电机是否停留在星形阶段。 如符合，判为“星-三角启动中电机停留在星形阶段”
+  why: Table 20 列 D（流量不足）/ 第 25 行（8-r25）勾选该列：星-三角启动中电机停留在星形阶段。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c10
+  - key: b
+    text: 否，未发现该情况
+    then: q11
+- id: q11
+  ask: 检查确认：检查吸入管路密封和介质含气情况，确认输送介质中空气/气体含量是否超标。 如符合，判为“输送介质中空气或气体含量超出允许值”
+  why: Table 20 列 D（流量不足）/ 第 26 行（8-r26）勾选该列：输送介质中空气或气体含量超出允许值。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c11
+  - key: b
+    text: 否，未发现该情况
+    then: q12
+- id: q12
+  ask: 检查确认：检查吸入管路接口、法兰、焊缝和轴封附近有无漏气/吸气迹象。 如符合，判为“泵进口吸入空气”
+  why: Table 20 列 D（流量不足）/ 第 27 行（8-r27）勾选该列：泵进口吸入空气。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c12
+  - key: b
+    text: 否，未发现该情况
+    then: q13
+- id: q13
+  ask: 检查确认：核对并联运行泵台数、出口压力/流量分配和泵特性，确认是否超出允许并联工况。 如符合，判为“不允许的并联运行”
+  why: Table 20 列 D（流量不足）/ 第 30 行（8-r30）勾选该列：不允许的并联运行。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c13
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 KSB Omega Table 20 列 D（流量不足）所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮、提高转速或改变管路口径。
+causes:
+- id: c1
+  cause: 预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）。
+  prior: medium
+  confirm: 核对实际流量、出口压力、电流与采购订单/性能曲线，计算运行工况点是否偏离设计点。
+  fix: 重新调整至工况点；按订单/性能曲线核对实际流量 Q、扬程 H 与系统阻力。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r1（列 D，PDF p69）
+    quote: Operating point B does not match the Q and H performance data calculated in advance.
+  cause_key: 8-r1
+- id: c2
+  cause: 吸入管路或叶轮堵塞。
+  prior: high
+  confirm: 核对进口压力/滤网压差并停机隔离后检查吸入管路、滤网和叶轮入口有无堵塞。
+  fix: 清理叶轮；检查系统有无杂质；清除泵和/或管路内沉积物；检查已装滤网和吸入口。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r3（列 D，PDF p69）
+    quote: Supply line or impeller clogged
+  cause_key: 8-r3
+- id: c3
+  cause: 吸入高度过高（有效 NPSH 不足）/液位过低。
+  prior: high
+  confirm: 测量实际液位、吸入几何高度和吸入/进口管路损失，核对运行液位与 NPSH 条件。
+  fix: 检查运行方式；纠正吸入条件；提高吸入头；通过节流提高背压；降低泵安装高度；若管路损失过大，改造吸入/进口管路。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r5（列 D，PDF p69）
+    quote: Suction head too high (NPSH available too low) / water level too low
+  cause_key: 8-r5
+- id: c4
+  cause: 轴封处吸入空气。
+  prior: medium
+  confirm: 检查轴封/隔离液系统压力与流量、轴封处有无吸入空气迹象，必要时停机隔离后拆检轴封和轴套。
+  fix: 清理隔离液管线，必要时供给外部隔离液或提高隔离液压力；检查供液系统；更换新轴封；更换轴保护轴套。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r6（列 D，PDF p70）
+    quote: Air intake at the shaft seal
+  cause_key: 8-r6
+- id: c5
+  cause: 旋向错误。
+  prior: high
+  confirm: 点动或核对相序/旋向标识，确认泵实际旋向是否与泵壳箭头一致。
+  fix: 互换电源电缆三相中的两相；检查电气接线；检查叶轮位置，必要时纠正。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r7（列 D，PDF p70）
+    quote: Wrong direction of rotation
+  cause_key: 8-r7
+- id: c6
+  cause: 转速过低。
+  prior: high
+  confirm: 测量电机转速并核对电源频率、皮带传动比（若适用）和铭牌/订单转速。
+  fix: 提高转速；检查开关柜/电气控制；换装较大直径叶轮。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r8（列 D，PDF p70）
+    quote: Speed is too low.
+  cause_key: 8-r8
+- id: c7
+  cause: 内部零件磨损。
+  prior: medium
+  confirm: 对比历史扬程/流量趋势并停机隔离后拆检叶轮、口环、泵壳等过流件磨损和间隙。
+  fix: 检查工况点/泵选型；通过节流提高背压；检查输送介质是否受化学品污染并检查含固量；更换磨损零件。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r9（列 D，PDF p70）
+    quote: Wear of internal components
+  cause_key: 8-r9
+- id: c8
+  cause: 进入泵吸入口的来流条件不良。
+  prior: low
+  confirm: 检查吸入管路弯头、变径和进口流态，确认是否存在旋流、偏流或不规则来流。
+  fix: 改变管路布置；若管路损失过大，改造吸入/进口管路；检查管路走向是否造成旋流或不规则流动（如弯头下游）并视情纠正。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r15（列 D，PDF p71）
+    quote: Unfavourable flow to pump suction nozzle
+  cause_key: 8-r15
+- id: c9
+  cause: 电机仅两相运行（缺相）。
+  prior: high
+  confirm: 由电工测量三相电压/电流、检查熔断器和接线，确认电机是否仅两相运行。
+  fix: 更换熔断的熔断器；检查电气接线；检查开关柜。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r21（列 D，PDF p72）
+    quote: Motor is running on 2 phases only.
+  cause_key: 8-r21
+- id: c10
+  cause: 星-三角启动中电机停留在星形阶段。
+  prior: medium
+  confirm: 由电工检查星-三角启动柜、接触器、时间继电器和接线，确认电机是否停留在星形阶段。
+  fix: 检查电气接线；检查开关柜，排除星-三角切换故障。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r25（列 D，PDF p72）
+    quote: In star-delta operation, motor stuck at star stage
+  cause_key: 8-r25
+- id: c11
+  cause: 输送介质中空气或气体含量超出允许值。
+  prior: medium
+  confirm: 检查吸入管路密封和介质含气情况，确认输送介质中空气/气体含量是否超标。
+  fix: 排气；检查吸入管路是否泄漏，必要时密封。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r26（列 D，PDF p72）
+    quote: Impermissible air or gas content in fluid handled
+  cause_key: 8-r26
+- id: c12
+  cause: 泵进口吸入空气。
+  prior: medium
+  confirm: 检查吸入管路接口、法兰、焊缝和轴封附近有无漏气/吸气迹象。
+  fix: 纠正吸入条件；降低吸入管路进口流速；提高吸入头；检查吸入管路是否泄漏，必要时密封；更换损坏管段。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r27（列 D，PDF p72）
+    quote: Air intake at pump inlet
+  cause_key: 8-r27
+- id: c13
+  cause: 不允许的并联运行。
+  prior: low
+  confirm: 核对并联运行泵台数、出口压力/流量分配和泵特性，确认是否超出允许并联工况。
+  fix: 重新调整至工况点；按厂家要求调整泵特性曲线 H。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r30（列 D，PDF p72）
+    quote: Impermissible parallel operation
+  cause_key: 8-r30
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。

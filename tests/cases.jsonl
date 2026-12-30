@@ -987,3 +987,16 @@
 {"kind": "diagnose", "text": "PARKSON RDT400 进转鼓筛筒布水不均，跌水分配头内有杂物", "expect": "rotary-drum-thickener-parkson-rdt400-uneven-influent", "id": "c987"}
 {"kind": "diagnose", "text": "RDT400 托轮不转，托轮轴承卡死，更换托轮", "expect": "rotary-drum-thickener-parkson-rdt400-trunnion-not-turn", "id": "c988"}
 {"kind": "diagnose", "text": "Hycor ThickTech 正常运行中溢流，聚合物投加过多，调整聚合物投加量", "expect": "rotary-drum-thickener-parkson-rdt400-overflow", "id": "c989"}
+{"kind": "diagnose", "text": "双吸中开离心泵出口压力低，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-low-discharge-pressure", "id": "c990"}
+{"kind": "diagnose", "text": "双吸中开离心泵出口压力过高，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-excessive-discharge-pressure", "id": "c991"}
+{"kind": "diagnose", "text": "双吸中开离心泵流量过大，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-excessive-flow-rate", "id": "c992"}
+{"kind": "diagnose", "text": "双吸中开离心泵流量不足，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-insufficient-flow-rate", "id": "c993"}
+{"kind": "diagnose", "text": "双吸中开离心泵功率消耗过大，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-excessive-power-consumption", "id": "c994"}
+{"kind": "diagnose", "text": "双吸中开离心泵运行不出水，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-running-no-delivery", "id": "c995"}
+{"kind": "diagnose", "text": "双吸中开离心泵运行中停机，吸入管路或叶轮堵塞", "expect": "pump-ksb-omega-double-suction-stops-during-operation", "id": "c996"}
+{"kind": "diagnose", "text": "双吸中开离心泵振动大，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-vibration-noise", "id": "c997"}
+{"kind": "diagnose", "text": "双吸中开离心泵泵体温度高，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-pump-high-temperature", "id": "c998"}
+{"kind": "diagnose", "text": "双吸中开离心泵轴承温度高，进入泵吸入口的来流条件不良", "expect": "pump-ksb-omega-double-suction-bearing-high-temperature", "id": "c999"}
+{"kind": "diagnose", "text": "双吸中开离心泵轴封泄漏大，轴封磨损", "expect": "pump-ksb-omega-double-suction-shaft-seal-leak", "id": "c1000"}
+{"kind": "diagnose", "text": "双吸中开离心泵电机过载，预先计算的 Q-H 性能数据与实际运行工况点 B 不匹配（实际运行偏离预定工况点）", "expect": "pump-ksb-omega-double-suction-motor-overload", "id": "c1001"}
+{"kind": "diagnose", "text": "双吸中开离心泵泵体泄漏，连接螺栓/密封元件（松动或失效）", "expect": "pump-ksb-omega-double-suction-pump-leakage", "id": "c1002"}

@@ -535,6 +535,20 @@ TYPE_CARDS["continuous_sand_filter"] = {
 }
 
 
+TYPE_CARDS["double_suction_pump"] = {
+    "name": "干式安装双吸中开离心泵（未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先分清现象与部位：先确认是排出压力低/流量不足/运行不出水、压力过高/流量过大、功耗大/电机过载、运行中停机、振动噪声、泵体温度高、轴承温度高、轴封泄漏还是泵体结合面泄漏；再分清异常发生在泵本体、泵侧轴承/轴承座、联轴器/基础，还是电机本体/供电——本类型只做双吸中开离心泵本体现场初筛，电机轴承/绕组及电气故障由电工/电机专业另行检查，不与泵侧轴承混判。",
+        "不拆机先查外部：泵和管路是否灌液排气、吸入液位和吸入管路/滤网有无堵塞或气囊、进口/出口阀位和压力表/流量计/电流表读数、泵转向、转速、出口背压和系统需求、基础/地脚螺栓/减振垫/联轴器对中有无松动偏移、轴承座温度和噪声振动部位。",
+        "停机断电隔离泄压后查机械与轴封：拆防护罩检查联轴器、盘车有无卡滞/碰磨，检查泵壳结合面/螺栓/密封垫有无渗漏；检查轴封（填料压盖松紧/偏斜/滴漏或机械密封泄漏）和轴套；需要时拆检叶轮、口环、轴承、转子平衡和泵轴直线度。无铭牌/手册不得输出电压电流、轴承温度/振动/泄漏量/转速/间隙等数值或型号级结论。",
+        "介质与工况核对：查询订单/性能曲线、介质密度/黏度/含气/含固量、液位、并联泵组合和出口阀开度，判断工况点偏离、吸入条件不足、汽蚀、过载或不允许并联。具体阈值按随机手册/铭牌，不套用其他品牌或系列数值。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/参数）、联轴器/底座/基础、轴承座和轴封、进出口压力表/流量计/电流表、控制柜/断路器、管路布置和现场视频；确认型号后按对应系列条目继续。",
+    "safety": "检修前停泵、断电、挂牌上锁、关进出口阀隔离并泄压；出现漏电、冒烟、焦糊、电机严重过热、断轴、突发异常声响/振动、轴承温升过高、仪表过低/过高或大量漏水立即停机；高温/腐蚀/带压介质按现场规程防护；不得在吸入口节流或关死出口长时间运行，不得无液干转，不得拆下联轴器试旋向。",
+}
+
+
 def classify_type(text: str):
     # ordered specific -> generic
     if any(k in text for k in ("连续砂滤器", "连续砂滤池", "连续流砂过滤器", "连续上向流砂滤器", "连续上向流移动床", "连续反冲洗砂滤", "活性砂滤池", "活性砂滤器", "移动床砂滤器", "DynaSand", "DYNASAND", "dynasand", "DSF-50", "DSF50", "DSF-50 DBTF", "DSF-50FT2", "continuous sand filter", "continuous backwash sand filter")):
@@ -611,6 +625,8 @@ def classify_type(text: str):
         return "pump_screw"
     if any(k in text for k in ("内回流泵", "内回流", "混合液回流", "硝化液回流", "穿墙回流泵", "超低扬程", "螺旋桨泵", "PP泵", "PP 泵", "Flygt 4600", "Flygt4600")):
         return "pump_internal_recirculation"
+    if any(k in text for k in ("双吸中开离心泵", "双吸中开泵", "双吸泵", "双吸中开", "中开式双吸", "水平中开泵", "水平中开离心泵", "单级双吸", "单级双吸离心泵", "双吸离心泵", "卧式双吸", "卧式单级双吸", "轴向剖分蜗壳泵", "轴向剖分泵", "axially split volute casing pump", "axially split pump", "horizontal split case pump", "horizontal split casing pump", "double suction pump", "double-suction-pump", "double-entry pump", "KSB Omega", "KSB OMEGA", "KSB Omega V", "凯士比 Omega", "凯士比Omega", "Omega V 双吸", "OMEGA 双吸")):
+        return "double_suction_pump"
     if any(k in text for k in ("端吸离心泵", "端吸泵", "端吸", "卧式离心泵", "单级端吸", "干式离心泵", "清水离心泵", "反冲洗离心泵")):
         return "pump_end_suction"
     if any(k in text for k in ("拍门", "止回拍门", "拍门阀", "flap gate", "Flap gate", "Flap Gate")):

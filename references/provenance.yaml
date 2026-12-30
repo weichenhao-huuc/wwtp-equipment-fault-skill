@@ -681,6 +681,13 @@ manuals:
     note: 'PARKSON CORPORATION《HYCOR THICKTECH UNIT MODEL RDT400 INSTALLATION, OPERATION AND MAINTENANCE MANUAL》，198 页英文（ManualsLib 标注 198 pages，封面/第 2 页 PARKSON CORPORATION，562 BUNKER COURT, VERNON HILLS, IL 60061-1831 U.S.A.，Date July 29, 2011、Revision 2，项目号 510325，项目 NEW WASTEWATER TREATMENT PLANT, CLINTON, IA，设备位号 29TS-RDT01 & 29TS-RDT02，序列号 51032502 & 51032503，2 台 MODEL RDT400）；ManualsLib 公开全文阅读页逐页可读（third_party_copy；Parkson 官网仅有 Hycor ThickTech 产品页/样本 PDF，无 RDT400 IOM 官网直链，不改标 official_pdf）。主审按 fiber-disc-filter-huadian / microfilter-hydrotech-hdf12 先例有条件接受为 active 主源。只覆盖本手册 2011-07-29 Rev 2 的 RDT400 项目配置，不扩展到其他 RDT 型号、2011-07-29 后设计变更的 RDT400、belt-filter、decanter、screw-press、plate-filter、microfilter、drum-screen、scraper 或独立加药装置。Section Seven：7.1 设备专用表（第 51–52 页，7 个 PROBLEM 标题 / 17 条原因，7.1-r1–7.1-r17）与 7.2 通用 MOTOR 表（第 53–56 页，11 组 / 42 条，7.2-r1–7.2-r42）分开；主审裁定 7.2 通用电机表不单独建条目、不作 B/C cause_key 挂载依据，7.1-r14 Slight non-contact with drum. / Acceptable occurrence. 为可接受边界不作故障原因，r9 NOZZLES OBSTRUCTED 与 r10 AFTER CLEANING NOZZLES STILL OBSTRUCTED 合并为 1 条“喷嘴堵塞”条目但两条原因不合并，最终 6 条条目 / 16 条原因（r1–r13、r15–r17）。第 21 页项目性能 400 GPM、进泥 0.5% TSS、1000 lbs/hr(dry wt.)、浓缩后最低 5% TSS、捕集率 95%、聚合物 9 lbs.、喷淋最低 19.0 GPM @ 100 PSIG、主驱动 3.0 HP @ 4.3 FLA、絮凝搅拌 0.5 HP @ 0.9 FLA、增压泵 5.0 HP @ 6.0 FLA（460 VAC/3 Ph/60 HZ）；第 36 页轮外径不得小于 7.50"（RDT200/300/400）、稳定轮衬套内径不得超过 0.56"；第 41 页链条最多拆 1 节后必须更换；第 30 页 The water spray system should always be ON when the rotary drum is running!；第 13 页自动启动危险/LOTO、第 33 页拉绳/面板急停均按原文。手册未给转鼓直径/转速/滤网孔径/轴承与减速机型号/PLC 报警代码/振动温度阈值，不推算、不套官网样本或其他型号参数。C 区两轮公开检索同品牌同型号 Parkson RDT400 四要素案例 0 篇、可挂载跨品牌同机理弱旁证 0 篇，16 条原因全部零案例；Guelph 2024 年报（转鼓裂纹/整机大修）、RVSA 2020 会议记录（转鼓/驱动更换）、Nelson WWTP 评估（Smith & Loveless EM 139SM1A 性能未达设计值）、中文匿名《污水处理维护保养手册》第 22 项等近失/匿名资料仅记 C3 边界，不硬挂。'
     excerpt_date: '2026-12-30'
 
+  double-suction-pump-ksb-omega:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: http://goodluckmkt.com/pdf/industrial_pump/OMEGA/OMEGA_INSTALLATION_OPERATING_MANUAL.pdf
+    note: 'KSB Aktiengesellschaft《Axially Split Volute Casing Pump Omega / Omega V — Horizontal Installation Type 3E, Vertical Installation Types DB, DK, DP, DJ — Installation/Operating Manual》，Mat. No. 01059616，Frankenthal 20.06.2016，PDF 94 页英文；封面/版权/目录/第8章 Table 20（PDF p69–72）逐页核对。第三方经销商 Goodluck Marketing Pvt Ltd 托管原厂完整 PDF，不是 KSB 官网直链，记 third_party_copy；未与 2023-04-25 106 页 dieselko.ir 副本拼版（本地 PDF 无效未采用）。本地副本：`C:\Users\31315\AppData\Local\Temp\task155\ksb_omega_goodluck.pdf`。'
+    excerpt_date: '2026-12-30'
+
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article
@@ -3578,4 +3585,20 @@ cases:
     verified_at: '2026-12-30'
     source_url: http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2025/2025-4/2025-04-15/10872622.PDF
     note: '江西洪城环境股份有限公司（600461，国有控股上市公司）《2024年度环境、社会和公司治理（ESG）报告》，2025-04-15 公开披露（新浪财经公开 PDF 镜像）；official_public 企业公开材料。对象江西乐平污水处理厂连续砂滤池，报告未写品牌/型号、无堵塞物分析，无品牌/无型号低置信弱旁证。仅挂 7.3-r3：提砂管易堵塞，设计专用传感器监测提砂+智能控制系统，异常实时报警和高效疏通；结果砂洗效率提高、滤料寿命延长、年减少滤料流失成本 4.3 万元、电耗降低 20%-30%；不挂 7.3-r2/r5、7.4-r1/r3、7.5-r1，不套数值、不计型号级。背景材料 CUWA 转江西水协 2023-05-11 通讯 https://www.cuwa.org.cn/category/zonghexinwen/13756.html（无具体厂/型号，不单独立案）。'
+    excerpt_date: '2026-12-30'
+
+  chinaqking-ksb-omega-double-suction-vibration-foundation-2020:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: http://www.chinaqking.com/yc/2021/2928184.html
+    note: '覃基斌（东莞深证通信息技术有限公司）《某数据中心卧式单级双吸离心泵运行问题分析及优化策略探析》，中国期刊网转载页标来源《基层建设》2020年第29期、发表时间2021-05-10、有摘要/正文/参考文献；未在原刊官网/知网二次核验原刊页与页码，按第三方转载页记 third_party_copy。对象某数据中心 20 台 KSB OMEGA 系列卧式单级双吸离心泵（未写具体规格型号），2015 运行一年后约10台振动6.5–11 mm/s、电机轴承端表面温度>70℃/轴承异响，水泵侧轴承异响或轴封渗水；弹簧减振器倾斜/基座偏移/联轴器不对中；改刚性型钢平台+M16膨胀螺栓、修复基础、重新对中、定期预防维护后振动平均0.35–0.78 mm/s、8h轴承表面温度平均55–60℃。同品牌同系列系列级、非型号级；仅挂 H 与 J 的 8-r29，不挂 8-r18/K 等；不套数值。'
+    excerpt_date: '2026-12-30'
+
+  meizhouxin-waterworks-ksb-omega-seal-modification-2022:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: http://mzhouxbearing.com/userzczsshow.php?titleid=3390
+    extra_urls:
+    - http://www.jiashunbearing.com/knowledgeshow.php?titleid=3390
+    note: '《某水厂取水泵的机械密封改造方案》，深圳市美轴鑫轴承科技有限公司网站轴承知识栏目2022-05-16转载，文末标“来源：网络”，无作者/期刊，第三方无署名转载，记 third_party_copy。对象某水司柳东、柳南、城中水厂2006年换装11台 KSB OMEGA 型单级双吸离心卧式清水泵（未写具体规格型号），全填料密封+外接清水冷却润滑；问题为轴封漏水大/填料压盖调整困难/填料切制质量难控制/不锈钢轴套磨损大，改博格曼BGM7机械密封并重加工304轴套/挡套、球墨铸铁压盖，约3个月高浊后无泄漏、无需调整、轴套无磨损等。同品牌同系列系列级、非型号级、匿名某水司；仅挂 K 的 8-r14 与 8-r16（8-r16仅以压盖调整/填料切制质量难控作旁证，不称原文明确写wrong material），不挂 r17/r22/r23/r31，不套0.2MPa/0.5%/1.8万元/5.14年等数值。'
     excerpt_date: '2026-12-30'

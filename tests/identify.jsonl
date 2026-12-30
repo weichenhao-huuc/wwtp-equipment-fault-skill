@@ -479,3 +479,9 @@
 {"text": "PARKSON RDT400 转鼓浓缩机转鼓不转", "expect": "line:rotary-drum-thickener-parkson-rdt400", "id": "i485"}
 {"text": "Hycor ThickTech 转鼓污泥浓缩机喷嘴堵塞", "expect": "line:rotary-drum-thickener-parkson-rdt400", "id": "i486"}
 {"text": "转鼓浓缩机托轮不转", "expect": "type:rotary-drum-thickener", "id": "i487"}
+{"text": "KSB Omega 双吸中开离心泵排出压力低", "expect": "line:ksb-omega", "id": "i488"}
+{"text": "KSB OMEGA 卧式双吸泵轴承温度高", "expect": "line:ksb-omega", "id": "i489"}
+{"text": "KSB Omega V 立式双吸泵轴封泄漏", "expect": "line:ksb-omega", "id": "i490"}
+{"text": "单级双吸轴向剖分蜗壳泵振动大", "expect": "type:double-suction-pump", "id": "i491"}
+{"text": "水平中开双吸离心泵流量不足", "expect": "type:double-suction-pump", "id": "i492"}
+{"text": "KSB Omega 双吸泵电机过载", "expect": "line:ksb-omega", "id": "i493"}

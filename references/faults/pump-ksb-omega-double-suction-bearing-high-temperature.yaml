@@ -1,0 +1,215 @@
+# 现象：KSB Omega 双吸中开离心泵轴承温度过高
+# 知识源：KSB Omega / Omega V 英文安装/操作手册 Mat. No. 01059616（2016-06-20，94 页）第 8 章 Table 20（references/manuals/double-suction-pump-ksb-omega.md）
+# 安全条款：CJJ 60-2011（references/standards/cjj60-excerpts.txt）
+# 覆盖边界：Omega/Omega V，具体规格/材质/轴封/轴承/电机按铭牌；列 J 共 8 条原因，cause_key 8-rN 为 Table 20 并行号
+id: pump-ksb-omega-double-suction-bearing-high-temperature
+equipment: 干式安装双吸中开离心泵
+applies_to:
+  brand: KSB（凯士比）
+  series: Omega / Omega V
+  models:
+  - KSB Omega / Omega V 单级双吸轴向剖分蜗壳泵（2016 版 IOM Mat. No. 01059616；排出口 DN80–350；Omega 卧式、Omega V 立式；具体规格、叶轮/壳体材质代码、轴封、轴承、润滑和电机按铭牌与订单）
+title: KSB Omega 双吸中开离心泵轴承温度过高
+phenomenon:
+- 双吸中开离心泵轴承温度高
+- 双吸泵轴承发热
+- 中开泵轴承温度过高
+- KSB Omega 轴承温升异常
+- 双吸离心泵轴承温度超过限值
+triage:
+- id: q1
+  ask: 检查确认：检查吸入管路弯头、变径和进口流态，确认是否存在旋流、偏流或不规则来流。 如符合，判为“进入泵吸入口的来流条件不良”
+  why: Table 20 列 J（轴承温度过高）/ 第 15 行（8-r15）勾选该列：进入泵吸入口的来流条件不良。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c1
+  - key: b
+    text: 否，未发现该情况
+    then: q2
+- id: q2
+  ask: 检查确认：检查泵体/底座有无变形、管路连接是否强行对口、管线支架是否松动或发生共振。 如符合，判为“泵发生扭曲变形或管路传入共振/牵连振动”
+  why: Table 20 列 J（轴承温度过高）/ 第 18 行（8-r18）勾选该列：泵发生扭曲变形或管路传入共振/牵连振动。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c2
+  - key: b
+    text: 否，未发现该情况
+    then: q3
+- id: q3
+  ask: 检查确认：核对工况点/选型并检查运行方式和吸入侧流态，判断轴向推力是否增大（结合拆检/振动趋势）。 如符合，判为“轴向推力增大”
+  why: Table 20 列 J（轴承温度过高）/ 第 19 行（8-r19）勾选该列：轴向推力增大。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c3
+  - key: b
+    text: 否，未发现该情况
+    then: q4
+- id: q4
+  ask: 检查确认：检查轴承润滑脂/油位、油质、润滑剂牌号及供油系统，确认润滑剂数量或牌号是否异常。 如符合，判为“润滑剂量不足或过多，或润滑剂不适用”
+  why: Table 20 列 J（轴承温度过高）/ 第 20 行（8-r20）勾选该列：润滑剂量不足或过多，或润滑剂不适用。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c4
+  - key: b
+    text: 否，未发现该情况
+    then: q5
+- id: q5
+  ask: 检查确认：检查叶轮附着杂物、结垢或局部磨损，必要时拆检并做跳动/动平衡检查。 如符合，判为“转子不平衡”
+  why: Table 20 列 J（轴承温度过高）/ 第 22 行（8-r22）勾选该列：转子不平衡。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c5
+  - key: b
+    text: 否，未发现该情况
+    then: q6
+- id: q6
+  ask: 检查确认：检查轴承有无异响、发热、振动或拆检滚动体/滚道损伤。 如符合，判为“轴承损坏”
+  why: Table 20 列 J（轴承温度过高）/ 第 23 行（8-r23）勾选该列：轴承损坏。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c6
+  - key: b
+    text: 否，未发现该情况
+    then: q7
+- id: q7
+  ask: 检查确认：检查基础、地脚螺栓、垫块/灌浆和减振支承有无松动、倾斜、开裂或刚性不足。 如符合，判为“基础刚性不足”
+  why: Table 20 列 J（轴承温度过高）/ 第 29 行（8-r29）勾选该列：基础刚性不足。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c7
+  - key: b
+    text: 否，未发现该情况
+    then: q8
+- id: q8
+  ask: 检查确认：停机断电后检查叶轮与泵壳/口封环间隙和碰磨痕迹，确认是否发生摩擦。 如符合，判为“叶轮与泵壳零件碰磨”
+  why: Table 20 列 J（轴承温度过高）/ 第 32 行（8-r32）勾选该列：叶轮与泵壳零件碰磨。
+  options:
+  - key: a
+    text: 是，符合该情况
+    conclude:
+    - c8
+  - key: b
+    text: 否，以上情况均未发现
+    other: 以上 KSB Omega Table 20 列 J（轴承温度过高）所列原因均已排查仍未发现，按手册第 8 章联系 KSB 服务人员并提供铭牌、运行数据和检查记录；不得擅自扩大叶轮、提高转速或改变管路口径。
+causes:
+- id: c1
+  cause: 进入泵吸入口的来流条件不良。
+  prior: low
+  confirm: 检查吸入管路弯头、变径和进口流态，确认是否存在旋流、偏流或不规则来流。
+  fix: 改变管路布置；若管路损失过大，改造吸入/进口管路；检查管路走向是否造成旋流或不规则流动（如弯头下游）并视情纠正。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r15（列 J，PDF p71）
+    quote: Unfavourable flow to pump suction nozzle
+  cause_key: 8-r15
+- id: c2
+  cause: 泵发生扭曲变形或管路传入共振/牵连振动。
+  prior: medium
+  confirm: 检查泵体/底座有无变形、管路连接是否强行对口、管线支架是否松动或发生共振。
+  fix: 重新找正泵/驱动装置；检查管路连接并确保泵固定，必要时改善管路固定；使用防振材料固定管路。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r18（列 J，PDF p71）
+    quote: Pump is warped or sympathetic vibrations in the piping.
+  cause_key: 8-r18
+- id: c3
+  cause: 轴向推力增大。
+  prior: medium
+  confirm: 核对工况点/选型并检查运行方式和吸入侧流态，判断轴向推力是否增大（结合拆检/振动趋势）。
+  fix: 检查工况点/泵选型；检查运行方式；检查吸入侧流动条件。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r19（列 J，PDF p71）
+    quote: Increased axial thrust
+  cause_key: 8-r19
+- id: c4
+  cause: 润滑剂量不足或过多，或润滑剂不适用。
+  prior: high
+  confirm: 检查轴承润滑脂/油位、油质、润滑剂牌号及供油系统，确认润滑剂数量或牌号是否异常。
+  fix: 清理轴承；补充、减少或更换润滑剂；检查油润滑系统；检查供油。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r20（列 J，PDF p71）
+    quote: Insufficient or excessive quantity of lubricant or unsuitable lubricant
+  cause_key: 8-r20
+- id: c5
+  cause: 转子不平衡。
+  prior: medium
+  confirm: 检查叶轮附着杂物、结垢或局部磨损，必要时拆检并做跳动/动平衡检查。
+  fix: 清理转子；检查径向跳动，必要时重新找正；重新平衡转子。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r22（列 J，PDF p72）
+    quote: Rotor out of balance
+  cause_key: 8-r22
+- id: c6
+  cause: 轴承损坏。
+  prior: medium
+  confirm: 检查轴承有无异响、发热、振动或拆检滚动体/滚道损伤。
+  fix: 更换损坏轴承。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r23（列 J，PDF p72）
+    quote: Defective bearing(s)
+  cause_key: 8-r23
+- id: c7
+  cause: 基础刚性不足。
+  prior: medium
+  confirm: 检查基础、地脚螺栓、垫块/灌浆和减振支承有无松动、倾斜、开裂或刚性不足。
+  fix: 检查基础及灌浆/固定；按手册或厂家安装要求调整、加固基础。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r29（列 J，PDF p72）
+    quote: Foundation not rigid enough
+  - type: case
+    case_id: chinaqking-ksb-omega-double-suction-vibration-foundation-2020
+    section: 2.水泵运行问题 / 3.原因分析 / 4.优化策略
+    quote: 其电机轴承端表面温度均在70℃以上，出现轴承异响和电机轴承端温度过高情况，水泵侧同样出现轴承异响或轴封渗水情况。另外检查发现大部分电机及水泵基座底部的减振器出现倾斜、基座出现偏移、联轴器不对中等诸多问题。
+    title: 某数据中心卧式单级双吸离心泵运行问题分析及优化策略探析
+    author: 覃基斌
+    year: '2020'
+    venue: 《基层建设》2020年第29期（中国期刊网转载页）
+    note: 同品牌同系列 KSB OMEGA，未写具体规格型号；仅作系列级旁证，不替代具体型号级验证，不套用文中振动/温度数值。
+  cause_key: 8-r29
+- id: c8
+  cause: 叶轮与泵壳零件碰磨。
+  prior: medium
+  confirm: 停机断电后检查叶轮与泵壳/口封环间隙和碰磨痕迹，确认是否发生摩擦。
+  fix: 检查转子；检查叶轮位置；确认管路连接未向泵施加应力或应变。
+  sources:
+  - type: manual
+    doc: double-suction-pump-ksb-omega
+    section: 8 Table 20-r32（列 J，PDF p72）
+    quote: Impeller rubs against casing components.
+  cause_key: 8-r32
+safety:
+- clause: 3.2.4
+  quote: 2 轴承温升不得超过环境温度35℃或设定的温度；3 应检查水泵填料压盖处是否发热，滴水是否正常，否则应及时更换填料；4 水泵机组不得有异常的噪声或振动。
+  note: 巡检中核对轴承温升、填料压盖发热/滴水和异常噪声振动；温升超限或异常振动不得继续运行。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道闸阀大量漏水时立即停机并隔离。
+- clause: 3.2.2
+  quote: 当多台水泵由同一台变压器供电时，不得同时启动，应逐台间隔启动。
+  note: 排故后多台泵恢复时逐台间隔启动，避免同时启动造成电压/电流冲击。
