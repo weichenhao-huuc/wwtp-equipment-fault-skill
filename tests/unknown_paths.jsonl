@@ -509,3 +509,30 @@
 {"id": "up509", "type": "vertical-multistage-pump", "answers": ["noise", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
 {"id": "up510", "type": "vertical-multistage-pump", "answers": ["other"], "expect_outcome": "o_other", "expect_level": "teardown"}
 {"id": "up511", "type": "vertical-multistage-pump", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up512", "type": "chlorinator", "answers": ["emergency"], "expect_outcome": "o_chlorine_emergency", "expect_level": "safety"}
+{"id": "up513", "type": "chlorinator", "answers": ["gas_leak", "valve_packing"], "expect_outcome": "o_valve_packing_leak", "expect_level": "suspected"}
+{"id": "up514", "type": "chlorinator", "answers": ["gas_leak", "lead_gasket"], "expect_outcome": "o_lead_gasket_leak", "expect_level": "confirmed"}
+{"id": "up515", "type": "chlorinator", "answers": ["gas_leak", "vent"], "expect_outcome": "o_inlet_valve_vent_leak", "expect_level": "confirmed"}
+{"id": "up516", "type": "chlorinator", "answers": ["gas_leak", "adapter"], "expect_outcome": "o_adapter_face_seal_leak", "expect_level": "confirmed"}
+{"id": "up517", "type": "chlorinator", "answers": ["gas_leak", "unclear"], "expect_outcome": "o_gas_leak_field_check", "expect_level": "suspected"}
+{"id": "up518", "type": "chlorinator", "answers": ["no_feed", "no_vacuum"], "expect_outcome": "o_no_vacuum", "expect_level": "confirmed"}
+{"id": "up519", "type": "chlorinator", "answers": ["no_feed", "low_water_pressure"], "expect_outcome": "o_low_ejector_water_pressure", "expect_level": "confirmed"}
+{"id": "up520", "type": "chlorinator", "answers": ["no_feed", "no_gas"], "expect_outcome": "o_no_gas_supply", "expect_level": "confirmed"}
+{"id": "up521", "type": "chlorinator", "answers": ["no_feed", "filter"], "expect_outcome": "o_inlet_filter_blocked", "expect_level": "confirmed"}
+{"id": "up522", "type": "chlorinator", "answers": ["no_feed", "poor_circulation"], "expect_outcome": "o_poor_air_circulation", "expect_level": "suspected"}
+{"id": "up523", "type": "chlorinator", "answers": ["no_feed", "unclear"], "expect_outcome": "o_feed_field_check", "expect_level": "suspected"}
+{"id": "up524", "type": "chlorinator", "answers": ["sticky", "deposits"], "expect_outcome": "o_meter_tube_deposits", "expect_level": "confirmed"}
+{"id": "up525", "type": "chlorinator", "answers": ["sticky", "moisture"], "expect_outcome": "o_moisture_sticky", "expect_level": "suspected"}
+{"id": "up526", "type": "chlorinator", "answers": ["sticky", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up527", "type": "chlorinator", "answers": ["flooding", "water_seen"], "expect_outcome": "o_flooding_check_valve", "expect_level": "confirmed"}
+{"id": "up528", "type": "chlorinator", "answers": ["flooding", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up529", "type": "chlorinator", "answers": ["vacuum", "after_service"], "expect_outcome": "o_vacuum_improper_assembly", "expect_level": "confirmed"}
+{"id": "up530", "type": "chlorinator", "answers": ["vacuum", "hold_test_fail"], "expect_outcome": "o_vacuum_leak_points", "expect_level": "confirmed"}
+{"id": "up531", "type": "chlorinator", "answers": ["vacuum", "leak_found"], "expect_outcome": "o_vacuum_leak_points", "expect_level": "confirmed"}
+{"id": "up532", "type": "chlorinator", "answers": ["vacuum", "unclear"], "expect_outcome": "o_vacuum_field_check", "expect_level": "suspected"}
+{"id": "up533", "type": "chlorinator", "answers": ["repeat", "dirty"], "expect_outcome": "o_dirty_meter_rate_valve", "expect_level": "confirmed"}
+{"id": "up534", "type": "chlorinator", "answers": ["repeat", "flooded"], "expect_outcome": "o_flooded_moisture_rate", "expect_level": "confirmed"}
+{"id": "up535", "type": "chlorinator", "answers": ["repeat", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up536", "type": "chlorinator", "answers": ["icing", "ice_seen"], "expect_outcome": "o_liquid_chlorine_icing", "expect_level": "confirmed"}
+{"id": "up537", "type": "chlorinator", "answers": ["icing", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up538", "type": "chlorinator", "answers": ["unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

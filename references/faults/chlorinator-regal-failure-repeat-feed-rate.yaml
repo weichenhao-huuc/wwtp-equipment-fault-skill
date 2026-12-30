@@ -1,0 +1,83 @@
+id: chlorinator-regal-failure-repeat-feed-rate
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机启动时无法复现设定加氯量（计量管/调节阀脏污或曾进水后残留水分）
+phenomenon:
+- 启动后加氯量不能重复设定值
+- 加氯量漂移
+- 每次启动加氯量不一致
+- 低容量系统加氯量不稳定
+- 调节阀脏污导致重复性差
+- 计量管脏污导致重复性差
+- REGAL 加氯机设定值不重复
+- 真空加氯机启动加氯量偏差
+- 真空加氯机投加量不稳定
+triage:
+- id: q1
+  ask: 启动时加氯量不能复现设定值，是否确认计量管或加氯量调节阀脏污（尤其 ≤10 PPD 小容量系统）？
+  why: 手册第 4.6.1 节（PDF p15，4.6-r1）：启动时，计量管或加氯量调节阀脏污的系统可能不能重复设定加氯量，尤其 10 PPD 或更小容量的系统；需按 5.8、5.9 或 5.10 节清洗调节阀和计量管，清洗频率取决于气体化学品质量。
+  options:
+  - key: a
+    text: 是——确认计量管或调节阀脏污，或小容量系统启动不能复现设定值
+    conclude:
+    - c1
+  - key: b
+    text: 否——计量管和调节阀清洁
+    then: q2
+  - key: c
+    text: 看不出来/未拆检/无法确认
+    then: q2
+- id: q2
+  ask: 是否确认系统曾发生水淹（4.4）且计量和调节阀区域仍残留水分？
+  why: 手册第 4.6.2 节（PDF p15，4.6-r2）：若系统组件曾被水淹且计量区、调节区仍有水分残留，也可能出现加氯量不能重复。
+  options:
+  - key: a
+    text: 是——确认系统曾进水/被淹，计量与调节区仍有水分残留
+    conclude:
+    - c2
+  - key: b
+    text: 否——以上 4.6.1–4.6.2 所列原因均未确认
+    other: 手册第 4.6 节列出的计量管/调节阀脏污和曾进水后水分残留均未确认。保持安全停机，按 4.5.2 真空保持试验检查真空泄漏（真空泄漏会导致空气进入、加氯量不稳），核对供气压力/瓶温、水射器真空和浮子动作；由受训人员按手册检查调节阀/计量管，禁止带压拆卸。
+  - key: c
+    text: 看不出来/未检查/无法确认
+    other: 未完成设定加氯量不重复的定位。保持安全停机，由受训人员佩戴防护并监护，先检查系统是否曾进水、按 4.5.2 检查真空泄漏，再按 5.8–5.10 节拆检/清洗调节阀与计量管；发现氯气泄漏立即撤离并按应急规程处置。
+causes:
+- id: c1
+  cause: 计量管或加氯量调节阀脏污（尤其 10 PPD 及以下小容量系统）
+  prior: high
+  confirm: 启动观察设定加氯量是否可重复；按手册拆检计量管与调节阀，查看是否有污物/沉积，核对化学品质量与清洗历史。
+  fix: 按手册第 5.8、5.9 或 5.10 节由受训人员清洗加氯量调节阀和计量管（按就地或远程计量面板配置选择对应章节）；清洗频率按气体化学品质量确定；复装后按启动程序复核设定加氯量重复性；不得带压拆检玻璃计量管。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.6 Failure to Repeat Set Feed Rate，4.6-r1（4.6.1，p15）
+    quote: "On start-up, a system with a dirty meter tube or rate adjustment valve may not repeat. This is particularly true of low capacity systems of 10 PPD or less."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.6 Failure to Repeat Set Feed Rate，4.6-r1（4.6.1，p15）
+    quote: "a. Cleaning the rate adjustment valve as outlined in Section 5.8, 5.9 or 5.10."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.6 Failure to Repeat Set Feed Rate，4.6-r1（4.6.1，p15）
+    quote: "b. Cleaning the metering tube as outlined in Section 5.8, 5.9 or 5.10."
+- id: c2
+  cause: 系统曾进水（flooded）且计量区、调节区残留水分
+  prior: medium
+  confirm: 核对系统是否曾发生回水/水淹（4.4），拆检计量管和调节阀区域是否有水珠、腐蚀或黏滞残留。
+  fix: 按 4.4.1 节先关闭相应瓶/容器/汇流排阀、关闭水射器供水及主管水压，拆检水射器止回阀并彻底除去系统水分；再按 5.8–5.10 节清洗/干燥计量管和调节阀，复装后按启动程序复核重复性；由受训人员操作。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.6 Failure to Repeat Set Feed Rate，4.6-r2（4.6.2，p15）
+    quote: "Failure to repeat may also occur if any of the system components have been flooded and moisture remains in the metering and rate adjustment area."
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册预防性维护计量管和调节阀，按化学品质量确定清洗频率；清洗/拆检由受训人员按 5.8–5.10 节进行。拆计量管前关闭瓶/容器/汇流排阀并抽空系统，确认无残氯，拆玻璃管时防破碎割伤；若曾进水按 4.4.1 先处理止回阀和所有水分。氯气有毒，检修须监护/通风/佩戴规定防护；未知型号不输出清洗周期、部件号或设定值允差。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用仅作“流量/仪表显示异常时立即停机检查”的安全门。加氯量不能重复时不得用敲击浮子、强开/强关调节阀或提高供气量的方式掩盖问题；先排除进水、脏污和真空泄漏，保持水质投加异常记录并通知运行负责人。

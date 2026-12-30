@@ -1,0 +1,155 @@
+id: chlorinator-regal-loss-of-gas-feed
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机无加氯量/加不进氯（无真空、水压不足、无气源、进口滤芯堵塞或氯瓶周围空气循环差）
+phenomenon:
+- 加氯机无加氯量
+- 加不进氯
+- 加氯量降到零
+- 计量球/浮子不抬起
+- 供给指示针凹入
+- 加氯机水射器无真空或真空不足
+- REGAL 加氯机不出气
+- 真空加氯机供气中断
+- 真空加氯机水射器抽力不足
+triage:
+- id: q1
+  ask: 关小/关闭氯气瓶阀前检查水射器：拆下水射器真空进口处气管，用手/finger 感受进口是否有明显吸力？若无吸力，是否确认水射器喷嘴堵塞？
+  why: 手册第 4.2.1 节（PDF p13，4.2-r1）：无真空可通过拆下水射器真空进口的气管并用手感受吸力来检查；正常真空有明显吸力，无真空时水射器喷嘴可能堵塞，参见 5.6 或 5.7。
+  options:
+  - key: a
+    text: 是——确认无真空，怀疑/确认水射器喷嘴堵塞
+    conclude:
+    - c1
+  - key: b
+    text: 否——水射器有明显吸力/真空
+    then: q2
+  - key: c
+    text: 看不出来/未测试/无法确认
+    then: q2
+- id: q2
+  ask: 是否确认水射器驱动水压力不足（供水压力/流量不足，不能使水射器产生足够真空）？
+  why: 手册第 4.2.2 节（PDF p13，4.2-r2）：水压不足使水射器无法工作，可按 4.2.1 同样方法检查；本条与供水压力/流量异常对应。
+  options:
+  - key: a
+    text: 是——确认水射器供水压力不足或供水流量不够
+    conclude:
+    - c2
+  - key: b
+    text: 否——水射器供水压力/流量正常
+    then: q3
+  - key: c
+    text: 看不出来/未检查/无法确认
+    then: q3
+- id: q3
+  ask: 是否确认无气源（计量球/浮子停在零以下不抬起，且真空调节器供给指示针凹入，或气瓶已空/瓶阀未开）？
+  why: 手册第 4.2.3 节（PDF p13，4.2-r3）：无气源时计量球/浮子不会指示高于零的加氯量，供给指示针位于真空调节器面以下。
+  options:
+  - key: a
+    text: 是——确认无气源/气瓶空或瓶阀未供应
+    conclude:
+    - c3
+  - key: b
+    text: 否——气源供应正常
+    then: q4
+  - key: c
+    text: 看不出来/未检查/无法确认
+    then: q4
+- id: q4
+  ask: 是否确认进口滤芯被氯瓶/容器带来的污物堵死（按手册拆检进口滤芯见堵塞）？
+  why: 手册第 4.2.4 节（PDF p13，4.2-r4）：来自氯瓶/容器的污物可完全堵塞高效多孔进口滤芯；滤芯可拆下检查清洗，参见 5.11。
+  options:
+  - key: a
+    text: 是——确认进口滤芯堵塞
+    conclude:
+    - c4
+  - key: b
+    text: 否——进口滤芯未见堵塞
+    then: q5
+  - key: c
+    text: 看不出来/未拆检/无法确认
+    then: q5
+- id: q5
+  ask: 是否确认氯瓶/容器周围空气循环差，导致瓶压偏低或瓶体结霜（例如靠墙/热源/通风不足）？
+  why: 手册第 4.2.5 节（PDF p13，4.2-r5）：氯瓶/容器周围空气循环差会使瓶压降低并可能出现结霜。
+  options:
+  - key: a
+    text: 是——确认氯瓶周围空气循环差/瓶压偏低或结霜
+    conclude:
+    - c5
+  - key: b
+    text: 否——以上 4.2.1–4.2.5 所列原因均未确认
+    other: 手册第 4.2 节列出的无真空/水射器喷嘴堵塞、水压不足、无气源、进口滤芯堵塞、氯瓶周围空气循环差均未确认。保持安全停机，核对瓶阀开度与瓶重/瓶压、水射器供水压力、进口滤芯和真空管路；不得旁通安全切断/止回部件或带压拆检；由受训人员按手册继续排查，必要时联系 REGAL 授权服务。
+  - key: c
+    text: 看不出来/未检查/无法确认
+    other: 未完成供气中断定位。保持安全停机，由受训人员佩戴规定防护并监护，按手册依次核对水射器进口吸力、供水压力/流量、气瓶供应、进口滤芯和氯瓶周围通风/结霜；禁止带压拆卸或敲击瓶阀，泄漏未排除前不得运行。
+causes:
+- id: c1
+  cause: 无真空——水射器喷嘴可能堵塞
+  prior: high
+  confirm: 拆下水射器真空进口的气管，用手感受进口是否有明显吸力；无吸力时按手册第 5.6/5.7 节检查水射器喷嘴是否堵塞。
+  fix: 按手册第 5.6 或 5.7 节由受训人员关闭水射器供水后拆检喷嘴，清除堵塞或更换损坏喷嘴；复装后确认水射器可产生足够真空，不输出其他型号的真空度阈值；检查供水压力、流量和水射器安装状态。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.2 Loss of Gas Feed，4.2-r1（4.2.1，p13）
+    quote: "4.2.1 No vacuum. This can readily be checked by removing the gas line at the ejector vacuum inlet and holding your finger or hand over the opening. Suitable vacuum will exert a strong pull. If there is no vacuum, the ejector nozzle may be plugged. Refer to Section 5.6 or 5.7."
+- id: c2
+  cause: 水射器驱动水压力/流量不足，不能产生足够真空
+  prior: high
+  confirm: 按 4.2.1 方法检查水射器进口吸力，并核对水射器供水压力/流量是否满足随机手册或水射器性能曲线要求；检查供水阀、过滤器、加压泵及管路。
+  fix: 恢复水射器供水压力和流量（检查/开启供水阀、清理供水过滤器、恢复加压泵运行、排除供水管堵塞/管径不足）；进水压力/流量恢复后复测水射器真空与加氯量；不套用 W&T 或其他品牌的 0.2/0.4 MPa、13 ℃ 等数值。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.2 Loss of Gas Feed，4.2-r2（4.2.2，p13）
+    quote: "4.2.2 Insufficient water pressure to operate the ejector. This can be readily checked as in 4.2.1 above."
+  - type: case
+    case_id: baoding-surface-waterworks-wt-ejector-icing-backflow-2004
+    title: "加氯系统防结冰防回水改造"
+    author: "孙学东"
+    year: 2004
+    venue: "2004 城市水业战略研讨与技术交流会（中国水网论文页，2004-03-01）"
+    note: "跨品牌（W&T 2″ 可调水射器，非 REGAL 210/220/250/2101）、无加氯机型号，低置信机理旁证：服务水压力偏低（前加氯水射器前约 0.3 MPa）与低温、内腔溅水、高真空共同导致水射器结冰和气氯通道堵塞，表现为少加氯或加不上氯；不挂 4.2-r1/4.7-r1，不套 450 kg/day、0.3/0.4/0.2/0.06 MPa、13 ℃ 等数值，不计型号级覆盖。 【审计边界：有条件套用】W&T 水射器→REGAL 水射器，C 级跨品牌；只借低供水压力→水射器工作异常→加氯不足的机理。"
+    quote: "2.水射器结冰是由于水射器在大加氯量情况下，出现内腔溅水，水和氯气融合后在较高真空情况下发生结冰。"
+- id: c3
+  cause: 无气源（气瓶空或瓶阀未供气）
+  prior: high
+  confirm: 查看计量球/浮子是否停在零以下不抬起、真空调节器供给指示针是否凹入，核对氯瓶/容器实际余量与瓶阀开度。
+  fix: 先确认瓶阀/汇流排阀状态，按现场规程切换至有气瓶组或更换满瓶；更换时按手册使用新铅垫、确认连接无泄漏并复验供气；不得把调节阀当作气源切断阀。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.2 Loss of Gas Feed，4.2-r3（4.2.3，p13）
+    quote: "4.2.3 No gas supply. This should be obvious. When the gas supply becomes empty, the metering ball or float will not indicate above zero gas feed rate, and the supply indicator pin will be below the vacuum regulator face."
+- id: c4
+  cause: 真空调节器进口滤芯被氯瓶/容器污物堵塞
+  prior: medium
+  confirm: 按手册第 5.11 节关闭气源、抽空系统后拆下进口滤芯检查是否被污物完全堵塞。
+  fix: 按手册第 5.11 节由受训人员关闭相应瓶/容器/汇流排阀并抽空系统后拆下进口滤芯检查、清洗或更换；复装后试漏并复核供气；禁止带压拆检。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.2 Loss of Gas Feed，4.2-r4（4.2.4，p13）
+    quote: "4.2.4 Plugged inlet filter. Dirt from the cylinder/container may completely plug the high efficiency, porous filter. The filter may be removed for inspection and cleaning. See Section 5.11, “Cleaning Safety Shut-Off Valve and Seat.”"
+- id: c5
+  cause: 氯瓶/容器周围空气循环差，瓶压偏低并可能结霜
+  prior: medium
+  confirm: 检查氯瓶/容器四周是否通风不良、靠近热源或被遮挡，观察瓶体是否结霜、瓶压是否偏低；结合环境温度和瓶重/瓶压记录判断。
+  fix: 改善氯瓶/容器周围通风与空气循环（移开遮挡、按现场规程通风/均温），避免局部过热或冰冻；瓶体结霜/瓶压异常时暂停使用并联系供应商/受训人员处置，不得用明火或敲击阀门加热。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.2 Loss of Gas Feed，4.2-r5（4.2.5，p13）
+    quote: "4.2.5 Poor air circulation around the cylinder/container resulting in low cylinder/container pressure and possible frost build-up."
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按 REGAL 手册每日查漏并定期检查真空调节器进口滤芯、水射器喷嘴/止回阀、供水管路和计量部件；维护/更换滤芯或喷嘴必须由熟悉该设备的受训人员执行。检查水射器前关闭相关瓶阀，拆喷嘴前关闭水射器供水并确认系统抽空；如果瓶阀无法转动，手册要求假定其开启并联系化学品供应商，禁止用大扳手敲击。氯气有毒，检漏/拆检时须监护并佩戴规定防护；未知型号不输出供水压力、真空度、滤芯规格或型号容量。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用仅作“仪表显示过低或过高、异常振动/声响或大量泄漏时立即停机”的安全门。加氯量骤降/为零时保持系统安全状态，先查供水压力、气源和吸力，禁止为维持投加而绕过安全切断阀或强开调节阀；发现氯气泄漏则按有毒气体应急规程撤离、报警和处置。

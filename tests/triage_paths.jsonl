@@ -3917,3 +3917,34 @@
 {"fault": "vertical-multistage-pump-grundfos-cr-noise", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3", "id": "t3917"}
 {"fault": "vertical-multistage-pump-grundfos-cr-noise", "answers": {"q1": "b", "q2": "b", "q3": "b"}, "expect": "other", "id": "t3918"}
 {"fault": "vertical-multistage-pump-grundfos-cr-noise", "answers": {"q1": "c", "q2": "c", "q3": "c"}, "expect": "other", "id": "t3919"}
+{"id": "t3920", "fault": "chlorinator-regal-gas-pressure-leak", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3921", "fault": "chlorinator-regal-gas-pressure-leak", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t3922", "fault": "chlorinator-regal-gas-pressure-leak", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t3923", "fault": "chlorinator-regal-gas-pressure-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t3924", "fault": "chlorinator-regal-gas-pressure-leak", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b"}, "expect": "other"}
+{"id": "t3925", "fault": "chlorinator-regal-gas-pressure-leak", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "c"}, "expect": "other"}
+{"id": "t3926", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3927", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t3928", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "b", "q2": "b", "q3": "a"}, "expect": "conclude:c3"}
+{"id": "t3929", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c4"}
+{"id": "t3930", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c5"}
+{"id": "t3931", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "b", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other"}
+{"id": "t3932", "fault": "chlorinator-regal-loss-of-gas-feed", "answers": {"q1": "c", "q2": "c", "q3": "c", "q4": "c", "q5": "c"}, "expect": "other"}
+{"id": "t3933", "fault": "chlorinator-regal-sticky-ball-meter-tube", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3934", "fault": "chlorinator-regal-sticky-ball-meter-tube", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t3935", "fault": "chlorinator-regal-sticky-ball-meter-tube", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t3936", "fault": "chlorinator-regal-sticky-ball-meter-tube", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t3937", "fault": "chlorinator-regal-water-in-system-flooding", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3938", "fault": "chlorinator-regal-water-in-system-flooding", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3939", "fault": "chlorinator-regal-water-in-system-flooding", "answers": {"q1": "c"}, "expect": "other"}
+{"id": "t3940", "fault": "chlorinator-regal-vacuum-leaks", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3941", "fault": "chlorinator-regal-vacuum-leaks", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t3942", "fault": "chlorinator-regal-vacuum-leaks", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t3943", "fault": "chlorinator-regal-vacuum-leaks", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t3944", "fault": "chlorinator-regal-failure-repeat-feed-rate", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3945", "fault": "chlorinator-regal-failure-repeat-feed-rate", "answers": {"q1": "b", "q2": "a"}, "expect": "conclude:c2"}
+{"id": "t3946", "fault": "chlorinator-regal-failure-repeat-feed-rate", "answers": {"q1": "b", "q2": "b"}, "expect": "other"}
+{"id": "t3947", "fault": "chlorinator-regal-failure-repeat-feed-rate", "answers": {"q1": "c", "q2": "c"}, "expect": "other"}
+{"id": "t3948", "fault": "chlorinator-regal-metering-tube-icing-liquid", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t3949", "fault": "chlorinator-regal-metering-tube-icing-liquid", "answers": {"q1": "b"}, "expect": "other"}
+{"id": "t3950", "fault": "chlorinator-regal-metering-tube-icing-liquid", "answers": {"q1": "c"}, "expect": "other"}

@@ -1,0 +1,83 @@
+id: chlorinator-regal-water-in-system-flooding
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机系统进/回水（计量管或其他组件见水，水射器止回阀失效）
+phenomenon:
+- 计量管内有水
+- 加氯机内部进水
+- 水射器回水
+- 加氯系统被水淹
+- 真空调节器进水
+- 停水射器后水倒灌
+- REGAL 加氯机 flooding
+- 真空加氯机内部有水珠
+- 加氯机管路回水
+triage:
+- id: q1
+  ask: 是否确认计量管或加氯机其他系统组件内见到水（水珠/水柱/内部进水），或在停水射器/停真空后发生回水？
+  why: 手册第 4.4.1 节（PDF p14，4.4-r1）：正常运行时真空使气体通过系统、水不能进入；停机失去真空时，水射器组件内止回阀阻止水倒灌。计量管或任何其他系统组件见水即表明止回阀失效。
+  options:
+  - key: a
+    text: 是——确认计量管或其他系统组件见水/回水，或停真空后倒灌
+    conclude:
+    - c1
+  - key: b
+    text: 否——未见水，也无回水史
+    other: 未见计量管或系统组件进水，不能按 flooding 处理；先按现场现象重新判断是供气不足（4.2）、黏球/水分（4.3）、真空泄漏（4.5）还是加氯量重复性问题（4.6）。若发现任何氯气泄漏或系统异常，立即关闭气源并按应急规程撤离。
+  - key: c
+    text: 看不出来/未检查/无法确认
+    other: 未能确认系统是否进水。保持安全停机，由受训人员在关闭瓶阀、切断水射器供水并泄压后检查计量管、真空调节器、真空管路和远程计量面板是否有水；发现水或腐蚀立即按 4.4.1 处理，禁止带压拆卸。
+causes:
+- id: c1
+  cause: 水射器止回阀失效，停真空或水射器压力水异常时流程水倒灌进入计量管/真空调节器及其他系统组件
+  prior: high
+  confirm: 检查计量管或其他系统组件是否见水；核对停机/失去真空时水射器止回阀是否失效（含密封面污物、弹簧/隔膜腐蚀老化或阀瓣卡阻）。
+  fix: 立即关闭真空调节器所连接的瓶/容器/汇流排阀；关闭水射器供水及主管水压，使水射器管路无压力；拆下真空管路/管道按手册 5.1–5.5 节清理并更换水射器止回阀；拆下真空调节器按 5.12 节彻底除去所有系统组件水分后再复装；如有远程计量面板，按 5.8–5.10 节拆下计量管清洗；复装后按启动程序试漏/试运行，由受训人员操作。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.4 Water in System Components — “FLOODING”，4.4-r1（4.4.1，p14）
+    quote: "When the system is shut down and vacuum is lost, water is prevented from backing up by the check valve in the ejector assembly."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.4 Water in System Components — “FLOODING”，4.4-r1（4.4.1，p14）
+    quote: "Any water observed in the metering tube or any other system component indicates a failure of the check valve."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.4 Water in System Components — “FLOODING”，4.4-r1（4.4.1，p14）
+    quote: "a. Close the cylinder/container/manifold valve the vacuum regulator is attached to."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.4 Water in System Components — “FLOODING”，4.4-r1（4.4.1，p14）
+    quote: "b. Shut off the water supply to the ejector and the water in the main, so there is no pressure in the ejector piping."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.4 Water in System Components — “FLOODING”，4.4-r1（4.4.1，p14）
+    quote: "d. Remove the vacuum regulator from the cylinder/container/manifold valve. Carefully follow instructions in Section 5.12 to be sure all moisture is removed from ALL system components prior to reassemble and start-up."
+  - type: case
+    case_id: baoding-surface-waterworks-wt-ejector-icing-backflow-2004
+    title: "加氯系统防结冰防回水改造"
+    author: "孙学东"
+    year: 2004
+    venue: "2004 城市水业战略研讨与技术交流会（中国水网论文页，2004-03-01）"
+    note: "跨品牌（W&T 2″ 水射器，非 REGAL 210/220/250/2101）、无加氯机型号，低置信机理旁证：服务水压力下降/断流时水射器止回弹簧和活塞 O 形圈腐蚀老化、止回不可靠，回水进入氯气管路/加氯机内部。仅挂 4.4-r1，不挂 4.2/4.3/4.7；不套 0.06 MPa、0.2 MPa、450 kg/day、13 ℃ 等数值，不计型号级覆盖。 【审计边界：有条件套用】W&T 水射器→REGAL，C 级跨品牌；只借‘止回失效+服务水压力下降→回水进加氯机’机理。"
+    quote: "当发生服务水压力降低（一般在低于0.2MPa）时或没有服务水供给时，水射器活塞动作不是很可靠，而且止回弹簧和活塞O型圈在水氯的联合作用下，极易发生氧化腐蚀、老化而失去密封作用。"
+  - type: case
+    case_id: shanghai-lingqiao-waterworks-capital-check-valve-corrosion-backflow-2001
+    title: "消除加氨管结垢的对策"
+    author: "戎尧国、邱霖"
+    year: 2001
+    venue: "《中国给水排水》2001年第6期（中国水网论文页）"
+    note: "跨品牌（CAPITAL 真空加氯/加氨系统，非 REGAL）、无加氯机型号，低置信机理旁证：水射器倒阀弹簧腐蚀/隔膜老化，服务水压力降或断流时流程水倒回真空调节器，并进一步腐蚀真空调节器内倒阀弹簧；仅挂 4.4-r1，不挂 4.3/4.5/4.7，不借加氨管结垢治理，不套 10 个月、6 组等数值，不计型号级覆盖。 【审计边界：有条件套用】CAPITAL 加氯/加氨共用系统→REGAL，C 级跨品牌；只借‘倒阀密封失效→流程水倒回真空侧’机理，原系统含氨，但倒回真空调节器/加氯机部分的腐蚀机理同样适用。"
+    quote: "如果倒回水通过该阀流入真空调节器与氯气或氨气混合，其腐蚀性很大，它也能使真空调节器内倒阀弹簧锈蚀，导致倒阀失去作用，使事故进一步扩大。"
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用仅作“大量漏水/仪表异常时立即停机”的安全门。确认系统进水后按手册先关闭真空调节器所连接的瓶/容器/汇流排阀，再关水射器及主管水压，确认水射器管路无压力后才可拆真空管路；重新连接或拆真空调节器时，手册要求先完全关闭所有瓶/容器/汇流排阀并抽空系统，即使流量为零仍可能有液氯，带压/带液拆卸会导致严重泄漏；遗留水分可能使气体遇水呈强腐蚀性并损坏调节器，必须彻底除水；由受训人员操作，注意氯气毒性与通风/监护，不套用其他品牌冲洗介质或干燥时间。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册预防性维护水射器止回阀/阀座密封、弹簧和 O 形圈，检查供水压力稳定性和止回阀动作；每次维护后按 4.5.2 真空保持试验复验，确认无泄漏、无水分残留；具体阀件型号/更换周期按随机手册与铭牌，不推算。

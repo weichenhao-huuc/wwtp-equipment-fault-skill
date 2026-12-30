@@ -1,0 +1,167 @@
+id: chlorinator-regal-gas-pressure-leak
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机气体压力侧泄漏（瓶阀填料、铅垫、进口安全切断阀处或适配器端面密封）
+phenomenon:
+- 加氯机气体压力侧泄漏
+- 氯瓶或汇流排阀杆/阀填料处漏氯
+- 氯瓶与真空调节器连接处铅垫漏氯
+- 真空调节器 vent 管出口持续冒气/冒泡
+- 真空调节器后体与轭架组件之间漏氯
+- 加氯间有氯味或漏氯报警
+- REGAL 加氯机气体压力泄漏
+- 真空加氯机氯瓶接口漏气
+- 真空加氯机 vent 排气
+triage:
+- id: q1
+  ask: 确认泄漏是否来自氯瓶/容器/汇流排阀填料或阀杆周围？仅由受训人员佩戴规定防护、在监护下按现场规程检查。
+  why: 手册第 4.1.1 节（PDF p13，4.1-r1）：瓶阀填料泄漏；常见于化学品供应商在每次灌装时维护的瓶阀，泄漏少见；若发生，适度拧紧填料螺母，不能消除则关阀并联系化学品供应商。若有氯气泄漏迹象/报警，先撤离并按应急规程处置，不得靠近查漏。
+  options:
+  - key: a
+    text: 是——确认瓶阀/容器阀填料或阀杆周围泄漏
+    conclude:
+    - c1
+  - key: b
+    text: 否——泄漏不在瓶阀填料/阀杆处
+    then: q2
+  - key: c
+    text: 看不出来/未靠近检查/无法确认
+    then: q2
+- id: q2
+  ask: 是否确认泄漏发生在氯瓶/容器/汇流排阀与真空调节器之间的铅垫密封处（或刚拆装过该连接）？
+  why: 手册第 4.1.2 节（PDF p13，4.1-r2）：铅垫密封泄漏可由重复使用铅垫、垫片表面脏污、连接欠紧/过紧、未装垫片或使用纤维垫片代替铅垫引起；必须每次使用新铅垫、清洁密封面并适度紧固。
+  options:
+  - key: a
+    text: 是——确认铅垫密封处泄漏，或该连接刚拆装且密封接触不良
+    conclude:
+    - c2
+  - key: b
+    text: 否——泄漏不在铅垫密封处
+    then: q3
+  - key: c
+    text: 看不出来/未检查/无法确认
+    then: q3
+- id: q3
+  ask: 是否确认气体从真空调节器安全切断进口阀的 vent 管排出（按手册将 vent 管末端浸水见连续气泡）？
+  why: 手册第 4.1.3 节（PDF p13，4.1-r3）：vent 排气表明进口阀阀塞/阀座泄漏，常见原因为阀座污物；S-404/S-406 O 形圈泄漏也可导致 vent 泄漏；手册给出关闭水射器供水、vent 管末端浸水看连续气泡的测试。
+  options:
+  - key: a
+    text: 是——确认 vent 管连续冒气/冒泡，进口安全切断阀处泄漏
+    conclude:
+    - c3
+  - key: b
+    text: 否——vent 管无连续气泡或非该处泄漏
+    then: q4
+  - key: c
+    text: 看不出来/未测试/无法确认
+    then: q4
+- id: q4
+  ask: 是否确认气体从真空调节器后体与轭架组件之间（适配器端面 S-404/O 形圈处）泄漏？
+  why: 手册第 4.1.4 节（PDF p13，4.1-r4）：后体与轭架之间漏气通常指向进口阀芯与进口适配器之间的 O 形圈密封；常见于拆装后进口阀芯紧固不当、O 形圈/密封面有污物，或 S-404/S-413 O 形圈泄漏。
+  options:
+  - key: a
+    text: 是——确认后体与轭架/适配器端面密封处泄漏
+    conclude:
+    - c4
+  - key: b
+    text: 否——以上 4.1.1–4.1.4 所列部位均未发现泄漏
+    other: 手册第 4.1 节列出的四类气体压力侧泄漏点（瓶阀填料、铅垫、进口安全切断阀/vent、适配器端面密封）均未确认。立即按现场应急规程关闭气源、撤离并通风，通知氯气供应商或 REGAL 授权服务；不得带压拆检或敲击阀门。泄漏未定位前禁止继续运行。
+  - key: c
+    text: 看不出来/未检查/无法确认
+    other: 未完成气体压力侧泄漏定位。立即按现场应急规程关闭气源、撤离并通风，由受训人员佩戴规定防护并监护，使用手册规定的氨水蒸气/专用检漏方法逐点定位（注意氯气毒性，不得单独或未防护进入）；泄漏未消除前禁止继续运行。
+causes:
+- id: c1
+  cause: 氯瓶/容器/汇流排阀填料泄漏
+  prior: low
+  confirm: 由受训人员佩戴规定防护并在监护下，用氨水蒸气等现场规程方法确认泄漏在瓶阀/容器阀填料或阀杆处；不得把调节阀当切断阀。
+  fix: 若确认该处泄漏，按手册仅适度拧紧填料螺母；若不能消除泄漏，关闭瓶/容器/汇流排阀并联系化学品供应商，不得敲击阀或强扭；若无法关闭或阀冻结，按手册假定阀开启并联系供应商。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r1（4.1.1，p13）
+    quote: "4.1.1 Cylinder/container/manifold valve packing."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r1（4.1.1，p13）
+    quote: "Should a leak develop, tighten the valve packing nut without exerting excessive force. If this does not eliminate the leak, close the valve and call the chemical supplier."
+- id: c2
+  cause: 氯瓶/容器/汇流排阀与真空调节器之间铅垫密封不良（重复使用、脏污、紧固不当、未装或误用非铅垫片）
+  prior: high
+  confirm: 检查新近拆装的瓶阀连接处铅垫是否按手册每次更换新铅垫、密封面是否清洁平整、轭架夹紧是否适度；用氨水蒸气或规程允许的方法确认该连接处漏气。
+  fix: 关闭瓶/容器/汇流排阀并按手册确认系统抽空后，使用全新铅垫，清洁并确认垫片及密封面干净平整，装复并适度紧固轭架夹紧件；不要过度拧紧，禁止重复使用铅垫或改用纤维等非铅垫片；泄漏未消除前不得运行。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r2（4.1.2，p13）
+    quote: "A leak at this point could be caused by reusing a lead gasket, by dirt on the gasket surfaces, under or over tight connections, or by installation without a gasket, or the use of a “fiber” type gasket instead of lead."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r2（4.1.2，p13）
+    quote: "ALWAYS USE A NEW LEAD GASKET. Make certain the gasket and gasket surfaces are clean and smooth. Tighten clamps, but not excessively."
+  - type: case
+    case_id: chongqing-jiangdong-waterworks-lead-gasket-chlorine-release-2022
+    title: "重庆江东水务有限公司“2022·6·9”氯气泄漏事故调查报告"
+    author: "重庆市北碚区人民政府（事故调查组）"
+    year: 2022
+    venue: "重庆市北碚区人民政府网站（2022-09-28）"
+    note: "跨品牌、无加氯机型号、政府事故调查报告，仅作低置信失效后果旁证：铅垫未与阀嘴/轭钳阀紧密接触→气密不良少量漏氯；不借事故应急处置步骤（尤其是主阀未关闭卸轭钳阀的错误做法），不套 1/3 ppm、8 kg 等数值，不计型号级覆盖。 【审计边界：有条件套用】液氯气瓶铅垫密封→REGAL 铅垫密封，C 级跨品牌；不借事故处置动作。"
+    quote: "一是液氯气瓶更换过程中，安装的铅垫（起密封作用）未与事故液氯气瓶的阀嘴和轭钳阀紧密接触，气密不良，导致少量氯气泄漏"
+- id: c3
+  cause: 安全切断进口阀阀塞/阀座处泄漏（通常为阀座污物），导致 vent 管排气；S-404/S-406 O 形圈泄漏也可致 vent 泄漏
+  prior: medium
+  confirm: 关闭水射器供水，将 vent 管末端浸入玻璃杯水中观察是否连续冒泡（连续气泡表明漏气）；按手册确认漏点在进口阀阀塞/阀座。
+  fix: 关闭瓶/容器/汇流排阀，打开水射器供水让真空调节器运行到计量球/浮子降至零（ZERO），再按手册第 5.11 节清理安全切断阀阀塞和阀座；若为 S-404/S-406 O 形圈泄漏，按手册检修更换；由受训人员操作，禁止带压拆卸。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r3（4.1.3，p13）
+    quote: "Gas leaking out of the vent is an indication of a leak at the inlet valve plug and seat. The usual cause is dirt on the valve seat."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r3（4.1.3，p13）
+    quote: "NOTE: A gas leak around the S-404 and S-406 o-rings could also result in a vent leak."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r3（4.1.3，p13）
+    quote: "b. Submerge the end of the vent tubing in a glass of water. Continuous bubbling is an indication of a gas leak."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r3（4.1.3，p13）
+    quote: "c. Before removing the unit from the cylinder/ container/manifold, close the cylinder/ container/manifold valve, turn on the water supply, and allow the vacuum regulator to operate until the metering ball or float drops to the bottom (ZERO)."
+- id: c4
+  cause: 真空调节器适配器端面密封 S-404泄漏（拆装后进口阀芯紧固不当、O 形圈/密封面污物，或 S-404/S-413 O 形圈泄漏）
+  prior: medium
+  confirm: 确认气体从真空调节器后体与轭架组件之间漏出，检查进口阀芯/胶囊是否拆装后紧固不当、O 形圈及密封面是否有污物/损伤，并按手册第 5.12 节拆检 O 形圈。
+  fix: 关闭所有瓶/容器/汇流排阀并抽空系统后，由受训人员按手册第 5.12 节拆检真空调节器，清洁 O 形圈和密封面、正确紧固进口阀芯，必要时更换 S-404/S-413 O 形圈并复装试漏；不得带压拆检。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r4（4.1.4，p13）
+    quote: "Gas leaking out between the back body and the yoke assembly usually indicates a leak at the o-ring seal between the inlet valve capsule and the inlet adapter."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r4（4.1.4，p13）
+    quote: "a. Improper tightening of the inlet valve capsule after disassembly."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r4（4.1.4，p13）
+    quote: "b. Dirt or impurities on the o-ring or sealing surfaces."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r4（4.1.4，p13）
+    quote: "c. A leak around the S-404 and S-413 o-rings could result in a gas leak between the yoke body bar and the back body."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.1 Gas Pressure Leak，4.1-r4（4.1.4，p13）
+    quote: "See Section 5.12."
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用该条仅作“仪表显示异常/大量泄漏时立即停机”的安全门。氯气有毒，发现氯味、刺激症状、漏氯报警或 vent 连续气泡时立即按现场应急规程停止进气、撤离人员至上风向、通风并设警戒；只有受训人员在监护下佩戴压力需求式正压空气呼吸器及规定防护方可处置。按手册：每日查漏，泄漏立即关闭气源并处理；作业前确认所有瓶/容器/汇流排阀完全关闭，先试开 1/4 圈再关确认未冻结（无法转动时假定为开并联系供应商）；不要用超过标准瓶阀扳手（约 8 英寸）的大扳手或敲击阀门；严禁重复使用铅垫片，只能用铅垫片；调节阀不是切断阀；即使流量为零仍可能有液氯，未完全关阀前绝不可拆下真空调节器；未知型号不输出型号级扳手扭矩、真空度或报警阈值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按 REGAL 手册每日查漏，按年度或按现场条件更频繁安排预防性维护（由熟悉该设备的受训人员/授权服务进行）；定期检查瓶阀连接铅垫、真空调节器、水射器、计量管/调节阀和真空管路；维护或更换密封件后按 4.5.2 真空保持试验复验；具体型号容量、部件号和维护周期以随机手册/铭牌为准，不套用其他品牌。

@@ -1,0 +1,87 @@
+id: chlorinator-regal-vacuum-leaks
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机真空泄漏（修后装配不当或计量管密封、调节阀 O 形圈、膜片密封面、真空管路/接头泄漏）
+phenomenon:
+- 加氯机真空泄漏
+- 关瓶阀后浮子不降零
+- 供给指示针复位
+- 修后真空保持不合格
+- 真空调节器进口到计量管段漏气
+- 浮子降零后关水射器指示针弹出
+- REGAL 加氯机真空试验失败
+- 真空加氯机负压管路漏气
+- 真空加氯机修后吸空气
+triage:
+- id: q1
+  ask: 系统是否刚拆装/维修过（部件装配不当是真空泄漏最常见原因）？
+  why: 手册第 4.5.3 节（PDF p14，4.5-r1）：真空泄漏最常见原因是系统部件在检修拆开后再装配不当；4.5.1 还指出新机出厂已做真空测试，运行中除非拆装或机械损伤一般不易出现泄漏。
+  options:
+  - key: a
+    text: 是——刚拆装/检修后出现真空泄漏或真空保持试验不合格
+    conclude:
+    - c1
+  - key: b
+    text: 否——不是修后出现，或需检查具体漏点
+    then: q2
+  - key: c
+    text: 看不出来/不确定是否拆修过
+    then: q2
+- id: q2
+  ask: 做 4.5.2 真空保持试验时，是否发现关瓶阀后浮子不降到底（或关水射器后供给指示针复位凸出），且按常见漏点检查发现计量管密封/调节阀 O 形圈/膜片密封面/真空管路或接头漏气？
+  why: 手册第 4.5.2 节（PDF p14）给出真空保持试验：在任意加氯量运行后关闭瓶阀，浮子应降至零；若不降到底表明系统某处真空泄漏，通常在真空调节器进口与计量管之间。浮子降零后关水射器，指示针应保持凹入 5–10 分钟；若复位凸出则系统有漏。手册 4.5.4 列出最常见漏点：计量管密封（O 形圈/垫片）、调节阀 O 形圈、主膜片密封面、真空连接/管路（1000/2000 PPD 的活接头 O 形圈）及少见漏点（本体连接通道 O 形圈、进口胶囊 O 形圈、膜片板 vent 密封、后体进口密封、膜片板密封）。
+  options:
+  - key: a
+    text: 是——确认真空保持试验指示泄漏，并发现上述常见漏点之一
+    conclude:
+    - c2
+  - key: b
+    text: 否——以上 4.5.3/4.5.4 所列原因均未确认
+    other: 手册第 4.5 节列出的装配不当和常见漏点均未确认。保持安全停机，重新按 4.5.2 做真空保持试验（先确认瓶阀能严密关闭，否则结果不可靠），逐段隔离真空管路/调节阀/计量管定位漏点；禁止带压/带氯拆检，必要时联系 REGAL 授权服务。
+  - key: c
+    text: 看不出来/未做试验/无法确认
+    other: 未完成真空泄漏确认。保持安全停机，按 4.5.2 在任意加氯量下运行后关闭瓶阀观察浮子是否降零；浮子降零后关闭水射器观察供给指示针是否保持凹入 5–10 分钟。试验前确认瓶阀能严密关闭；发现漏气时先关闭气源，由受训人员佩戴防护并监护，逐点检查。
+causes:
+- id: c1
+  cause: 检修/拆装后系统部件装配不当
+  prior: high
+  confirm: 回顾最近拆装部位（真空调节器、计量管、调节阀、真空管路接头），按 4.5.2 真空保持试验确认存在泄漏，并检查装配是否到位、O 形圈/垫片是否扭曲/漏装。
+  fix: 关闭所有瓶/容器/汇流排阀并抽空系统后，由受训人员按手册对应章节重新正确装配已拆部件、更换扭曲或损坏的 O 形圈/垫片；按 4.5.2 复做真空保持试验至合格；不得带压拆装。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.5 Vacuum Leaks，4.5-r1（4.5.3，p14）
+    quote: "The most common cause of vacuum leaks is improper assembly of the system components after they have been taken apart for servicing."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.5 Vacuum Leaks，4.5-r1（4.5.3，p14）
+    quote: "All units are vacuum tested at the factory prior to shipment, so a vacuum leak in a new unit is unlikely. Furthermore, it is very unusual for leaks to develop during operation unless the unit has been disassembled or physically damaged."
+- id: c2
+  cause: 常见密封/连接点真空泄漏（计量管密封、调节阀 O 形圈、主膜片密封面、真空管路/接头等）
+  prior: medium
+  confirm: 按 4.5.2 做真空保持试验，先确认关瓶阀后浮子是否降到底（不降表明漏点在真空调节器进口至计量管之间）；关水射器后观察供给指示针是否 5–10 分钟内保持凹入（复位凸出表明漏气）。逐段隔离真空管路、调节阀和计量管，检查 4.5.4 所列漏点。
+  fix: 关闭所有瓶/容器/汇流排阀并抽空系统，关闭水射器供水并泄压后，由受训人员按漏点对应章节检查/更换：计量管 O 形圈/垫片（垫片可翻面再用，密封不良则更换）、调节阀 O 形圈（磨损失效则更换）、主膜片密封面污物/缺陷（清洁或修复）、真空软管/管道裂纹及 1000/2000 PPD 活接头 O 形圈；其他少见漏点按 5.12 节拆检。修后按 4.5.2 复验。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.5 Vacuum Leaks，4.5-r2（4.5.4，p14）
+    quote: "The most common points of leakage are: a. Gas metering tube seals (o-rings or gaskets). Check to make sure the meter tube o-rings or gaskets are in good condition and properly installed. Metering tube gaskets can be reused, but they should be turned over. b. Rate valve o-rings. Rate valve o-rings may become worn. Fouling of the surfaces might cause abrasion of the o-ring surface. Check and replace as necessary. c. Sealing surface at main diaphragm. An imperfection or a speck of dirt on this surface during reassembly may cause a leak, but REGAL’s unique use of a compression sealing o-ring makes this unlikely. d. Vacuum connections. Check all vacuum tubing and piping for leaks and cracks. On 1000/2000 PPD systems, make sure all union o-rings are in place. e. Other possible, but less common points of leakage: 1. O-ring in connecting passage of bodies. 2. O-ring at inlet capsule. 3. Vent seal on diaphragm plate. 4. Back body inlet seal. 5. Diaphragm plate seal."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.5 Vacuum Leaks，4.5-r2（4.5.2，p14）
+    quote: "If the ball or float does not drop to the bottom, this indicates a vacuum leak at some point in the system, usually between the vacuum regulator inlet and the metering tube."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.5 Vacuum Leaks，4.5-r2（4.5.2，p14）
+    quote: "Usually a 5 to 10 minute check is all that is needed. If a leak exists in the system, the diaphragm assembly will move forward causing the indicator pin to reset with the tip protruding slightly."
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册定期做真空保持试验并维护密封/O 形圈；检修拆装由熟悉 REGAL 设备的受训人员/授权服务执行。拆检前先确认所有瓶/容器/汇流排阀完全关闭（必要时试开 1/4 圈再关确认未冻结；无法转动时假定为开并联系供应商），再抽空系统、关闭水射器供水并泄压；即使流量为零仍可能有液氯，未完全关阀不得拆真空调节器。严禁重复使用铅垫片，检漏时监护并佩戴规定防护；未知型号不输出密封件号/扭矩/真空度阈值。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用仅作“异常声响/振动或仪表异常时立即停机”的安全门。真空泄漏未被定位并消除前，应保持安全停机并防止空气/水汽继续进入系统；修复前不得用提高供气量或旁通密封的方式强行运行。

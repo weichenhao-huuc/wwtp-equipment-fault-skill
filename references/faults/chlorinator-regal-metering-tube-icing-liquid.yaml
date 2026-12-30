@@ -1,0 +1,75 @@
+id: chlorinator-regal-metering-tube-icing-liquid
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机计量管组件结冰（液氯从气源进入真空调节器）
+phenomenon:
+- 计量管组件结冰
+- 计量管表面结霜/结冰
+- 液氯进入真空调节器
+- 加氯机计量管冻堵
+- 真空调节器内出现液氯
+- 加氯机流量异常伴计量管结冰
+- REGAL 加氯机计量管结冰
+- 真空加氯机计量管结冰
+- 液氯侵入真空系统
+triage:
+- id: q1
+  ask: 是否观察到计量管组件表面/内部结冰（而不是单纯冷水汽或外部环境结露）？
+  why: 手册第 4.7.1 节（PDF p15，4.7-r1）：计量管组件上观察到结冰是液氯已从气源进入真空调节器的明确迹象；可能来自供应商过充氯瓶/容器、带真空调节器时氯瓶倾倒，或汇流排缺少合适液滴分离器（带正常工作的加热器）。
+  options:
+  - key: a
+    text: 是——确认计量管组件结冰，怀疑/确认液氯进入真空调节器
+    conclude:
+    - c1
+  - key: b
+    text: 否——未见计量管组件结冰
+    other: 未见计量管组件结冰，不能按液氯侵入处理；请按实际现象重新判断是供气不足（4.2）、黏球/水分（4.3）、flooding（4.4）、真空泄漏（4.5）或加氯量重复性差（4.6）。若发现氯气泄漏或异常，立即关闭气源并按应急规程撤离。
+  - key: c
+    text: 看不出来/未检查/无法确认
+    other: 未确认计量管是否结冰。保持安全停机，由受训人员佩戴规定防护并监护，在安全距离观察计量管组件是否结冰/结霜并核对氯瓶液位、汇流排液滴分离器和加热器状态；怀疑液氯进入时按 4.7.2 处置，禁止敲击或带压拆检。
+causes:
+- id: c1
+  cause: 液氯从氯瓶/容器进入真空调节器（供应商过充、带调节器时氯瓶倾倒，或汇流排液滴分离器/加热器缺失或失效）
+  prior: medium
+  confirm: 观察计量管组件结冰/结霜；核对氯瓶/容器是否过充、是否在真空调节器连接运行时倾倒过，检查汇流排是否装有合适的液滴分离器（drip leg）且加热器工作正常。计量管结冰是液氯进入真空调节器的明确迹象，但原因需逐项核实。
+  fix: 立即按手册 4.7.2：关闭氯瓶/容器/汇流排阀；保持水射器运行并在系统内建立真空；从瓶阀拆下真空调节器；迅速拆下真空调节器上的真空管，观察供给指示针是否高于表面（确认有液/气进入）；重新接真空管并将调节阀开到最大，让系统吸空气数分钟汽化残液；关闭水射器；在室外或通风良好房间按 5.12 节拆解真空调节器，用变性酒精清洗所有部件，更换受液氯侵蚀的零件；复装后按第 2 章启动程序运行。由受训人员操作，遵守手册个人防护和通风要求；排查过充/倾倒/液滴分离器及加热器问题，防止再次发生。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.7 Icing of the Metering Tube—Liquid，4.7-r1（4.7.1，p15）
+    quote: "If ice is observed forming on the metering tube assembly, it is a definite indication that LIQUID chemical has entered the vacuum regulator from the source of supply."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.7 Icing of the Metering Tube—Liquid，4.7-r1（4.7.1，p15）
+    quote: "While this is extremely rare, our experience has shown that suppliers have been known to overfill cylinders/containers from time to time. Also, if the cylinders are tipped over while the vacuum regulator is attached and operating, liquid could be drawn into the system."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.7 Icing of the Metering Tube—Liquid，4.7-r1（4.7.1，p15）
+    quote: "If manifold assemblies are being used, make sure the manifold contains a suitable liquid trap (drip leg) with an appropriate (WORKING) heater installed."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.7 Icing of the Metering Tube—Liquid，4.7-r2（4.7.2，p15）
+    quote: "a. Shut off the cylinder/container/manifold valves. b. Leave the ejector running and developing a vacuum in the system. c. Remove the vacuum regulator from the cylinder/container/manifold valve. d. Quickly remove the vacuum tubing from the vacuum regulator and observe that the supply indicator is above the surface."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.7 Icing of the Metering Tube—Liquid，4.7-r2（4.7.2，p15）
+    quote: "Either OUTDOORS OR IN A WELL VENTILATED ROOM, follow instructions in Section 5.12, titled “Disassembly of vacuum regulator body.” Clean all parts with denatured alcohol, and replace any parts that show signs of liquid chemical attack."
+  - type: case
+    case_id: guicheng-waterworks-liquid-chlorine-vacuum-line-icing-2008
+    title: "管道液氯探测在自来水厂中的应用"
+    author: "周柱荣、陈超明、潘立"
+    year: 2008
+    venue: "中国水网论文页（2008-01-01）"
+    note: "跨品牌、无加氯机型号（桂城水厂真空加氯机品牌未写），低置信机理旁证：氯瓶出气铜管根部断裂，液氯进入真空管段结冰，部分液氯可进入加氯机并造成部件超压/泄漏；通过真空管段测温提前报警，关闭故障瓶、用加氯机抽空管道液氯并切换备用瓶组。仅挂 4.7-r1，不挂 4.3/4.4/4.5/4.2；不套用 PT100 选型、0–5 ℃报警设定或 2 号瓶等现场参数，不计型号级覆盖。 【审计边界：有条件套用】桂城水厂氯瓶故障→液氯进真空管段，与 REGAL‘液氯进入真空调节器致计量管结冰’同属液氯侵入真空上游机理，但故障树起点不同、品牌型号未知，低置信旁证，不借检测仪表参数。"
+    quote: "这是由于液氯在高真空状态下，会急剧汽化同时吸收大量的热量，使得真空管段迅速结冰。"
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用仅作“仪表显示异常/异常声响或泄漏时立即停机”的安全门。计量管结冰提示液氯已进入真空调节器，可能迅速汽化超压并损坏部件/造成氯气泄漏；按手册 4.7.2 先关闭所有瓶/容器/汇流排阀，再保持水射器抽真空并按步骤拆下真空调节器，操作必须由受训人员佩戴压力需求式正压空气呼吸器及规定防护、在监护和通风下进行。严禁室内排放液氯/氯气，清洗/拆解按 5.12 在室外或通风良好处；即使流量为零仍可能有液氯，未完全关阀不得拆调节器；不得敲击结冰计量管或瓶阀，不输出加热/解冻温度或时间阈值。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册预防性维护真空调节器、水射器、计量管/调节阀和瓶阀连接；使用汇流排时检查液滴分离器和加热器是否合适且工作正常；换瓶前核对充装量/瓶况并防止带调节器倾倒氯瓶，防止液氯再次侵入；检修后按 4.5.2 真空保持试验和第 2 章启动程序复核。

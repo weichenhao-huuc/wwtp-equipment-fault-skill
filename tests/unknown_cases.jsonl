@@ -95,3 +95,6 @@
 {"text": "立式多级离心泵电机启动后不运行，检查电源断开", "expect": "type:vertical-multistage-pump", "id": "un95"}
 {"text": "立式多级泵启动后保护断路器立即跳闸", "expect": "type:vertical-multistage-pump", "id": "un96"}
 {"text": "格兰富 CR 泵运行但不出水", "expect": "type:vertical-multistage-pump", "id": "un97"}
+{"id": "un98", "text": "真空加氯机气体压力泄漏，瓶阀填料漏氯", "expect": "type:chlorinator"}
+{"id": "un99", "text": "REGAL 210 加氯机计量管结冰，液氯进入真空调节器", "expect": "type:chlorinator"}
+{"id": "un100", "text": "加氯机加不进氯，水射器无真空", "expect": "type:chlorinator"}

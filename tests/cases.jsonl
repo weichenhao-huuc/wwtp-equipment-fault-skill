@@ -1007,3 +1007,10 @@
 {"kind": "diagnose", "text": "GRUNDFOS CR 泵在关机时反向运行，底阀或止回阀损坏", "expect": "vertical-multistage-pump-grundfos-cr-reverse-run", "id": "c1007"}
 {"kind": "diagnose", "text": "格兰富 CR 轴封出现泄漏，轴封损坏，更换轴封", "expect": "vertical-multistage-pump-grundfos-cr-seal-leak", "id": "c1008"}
 {"kind": "diagnose", "text": "Grundfos CR 噪音，变频器运行时会导致电机噪音增大", "expect": "vertical-multistage-pump-grundfos-cr-noise", "id": "c1009"}
+{"id": "c1010", "kind": "diagnose", "text": "REGAL 210 加氯机气体压力侧泄漏，vent 管冒气", "expect": "chlorinator-regal-gas-pressure-leak"}
+{"id": "c1011", "kind": "diagnose", "text": "REGAL 250 加氯机无加氯量，水射器无真空，喷嘴堵塞", "expect": "chlorinator-regal-loss-of-gas-feed"}
+{"id": "c1012", "kind": "diagnose", "text": "REGAL 220 加氯机计量管球发黏 浮子跳动 加氯量指示不稳定", "expect": "chlorinator-regal-sticky-ball-meter-tube"}
+{"id": "c1013", "kind": "diagnose", "text": "REGAL 210 加氯机计量管内有水，水射器回水", "expect": "chlorinator-regal-water-in-system-flooding"}
+{"id": "c1014", "kind": "diagnose", "text": "REGAL 220-1 加氯机真空泄漏，修后装配不当", "expect": "chlorinator-regal-vacuum-leaks"}
+{"id": "c1015", "kind": "diagnose", "text": "REGAL 250-1 加氯机每次启动加氯量不一致，重复性差", "expect": "chlorinator-regal-failure-repeat-feed-rate"}
+{"id": "c1016", "kind": "diagnose", "text": "REGAL 2101 加氯机计量管结冰，液氯进入真空调节器", "expect": "chlorinator-regal-metering-tube-icing-liquid"}

@@ -1,0 +1,91 @@
+id: chlorinator-regal-sticky-ball-meter-tube
+equipment: 真空加氯机（REGAL 210/210-1/220/220-1/250/250-1/2101 气体加氯机）
+applies_to:
+  brand: Chlorinators Incorporated（REGAL）
+  series: REGAL 210、210-1、220、220-1、250、250-1、2101 气体加氯机
+  models:
+  - "REGAL Chlorinator Models 210、210-1、220、220-1、250、250-1、2101（具体供气量/配置按铭牌和随机手册；不含 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1 及其他品牌）"
+title: REGAL 气体加氯机计量管球/浮子发黏、跳动或运行不稳（有机物沉积或系统水分）
+phenomenon:
+- 计量管球/浮子发黏
+- 浮子跳动
+- 加氯量指示不稳定
+- 计量管浮子粘在管壁
+- 计量球在低端粘住
+- 加氯机流量波动
+- REGAL 加氯机计量管卡球
+- 真空加氯机转子流量计浮子发黏
+- 真空加氯机运行不稳定
+triage:
+- id: q1
+  ask: 拆检或观察计量管/浮子：球/浮子或玻璃管内壁是否有黏性沉积物（可能来自气体中有机化合物）？
+  why: 手册第 4.3.1 节（PDF p14，4.3-r1）：气体可能含微量有机化合物，沉积在球/浮子或玻璃管内壁形成黏性层，使球/浮子粘附于玻璃表面、运行不稳定；需拆下流量计管组件清洗（5.8/5.9/5.10），清洗频率取决于化学品质量和运行温度。
+  options:
+  - key: a
+    text: 是——确认球/浮子或计量管内壁有黏性沉积/粘附
+    conclude:
+    - c1
+  - key: b
+    text: 否——未见黏性沉积
+    then: q2
+  - key: c
+    text: 看不出来/未拆检/无法确认
+    then: q2
+- id: q2
+  ask: 是否确认系统内有水分（刚换瓶吸入潮湿空气、此前被水淹未除尽水分，或存在严重真空泄漏让湿空气进入）？
+  why: 手册第 4.3.2 节（PDF p14，4.3-r2）：正常运行不应有水分；换瓶时可能吸入很潮湿空气进入进口/真空调节器，使计量球/浮子在管底部发黏；若真空调节器此前被水淹（4.4）可能未除去全部水分；严重真空泄漏也可让湿空气进入。
+  options:
+  - key: a
+    text: 是——确认系统有水分/曾换瓶吸入潮湿空气/曾被水淹或严重真空泄漏
+    conclude:
+    - c2
+  - key: b
+    text: 否——以上 4.3.1–4.3.2 所列原因均未确认
+    other: 手册第 4.3 节列出的有机物沉积和系统水分均未确认。保持安全停机，按 4.5.2 真空保持试验检查真空泄漏，核对流量计管/浮子是否机械损伤或安装不正；由受训人员按手册第 5.8–5.10 节拆检计量管和调节阀，不得带压拆卸或旁通真空调节器。
+  - key: c
+    text: 看不出来/未检查/无法确认
+    other: 未完成计量管发黏定位。保持安全停机，由受训人员佩戴规定防护并监护，先按 4.5.2 检查真空泄漏，再按 5.8–5.10 节拆检计量管/浮子及调节阀，确认是否有黏性沉积或水分/锈蚀；禁止带压拆卸，发现氯气泄漏立即按应急规程撤离处置。
+causes:
+- id: c1
+  cause: 气体中有机化合物在计量球/浮子或玻璃管内壁形成黏性沉积
+  prior: medium
+  confirm: 拆检计量管组件观察球/浮子及玻璃管内壁是否有黏性沉积、球是否粘附管壁；结合氯气质量与运行温度判断。
+  fix: 按手册第 5.8、5.9 或 5.10 节拆下流量计管组件清洗（由受训人员按型号对应的远程/就地配置操作）；复装后复核浮子活动和加氯量，避免碰碎玻璃管；清洗频率按化学品质量与运行温度确定，不编造周期。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.3 Sticky Ball in Meter Tube，4.3-r1（4.3.1，p14）
+    quote: "The gas may contain traces of organic compounds which deposit on the ball or float or the inside of the glass tube. This deposit is often sticky, causing the ball or float to adhere to the surface of the glass, resulting in erratic operation."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.3 Sticky Ball in Meter Tube，4.3-r1（4.3.1，p14）
+    quote: "When this occurs, it is necessary to remove the flow meter tube assembly from the unit for cleaning."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.3 Sticky Ball in Meter Tube，4.3-r1（4.3.1，p14）
+    quote: "The cleaning procedure is outlined in Section 5.8, 5.9 or 5.10."
+- id: c2
+  cause: 系统内存在水分（换瓶吸入潮湿空气、此前水淹未除尽水分，或严重真空泄漏引入湿空气）
+  prior: medium
+  confirm: 检查是否刚换瓶、此前是否发生过水淹（4.4）、是否存在严重真空泄漏；拆检计量管看管底部/内壁是否有水汽、腐蚀或黏滞。
+  fix: 若为换瓶带入湿气，按 5.8–5.10 节清洗/干燥计量管并检查玻璃管和浮子；若此前被水淹，按 4.4.1 节先关闭瓶阀、关水射器供水、拆检止回阀并彻底除去系统所有部件水分；若存在严重真空泄漏，按 4.5 节查漏并消除后再运行；由受训人员操作。
+  sources:
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.3 Sticky Ball in Meter Tube，4.3-r2（4.3.2，p14）
+    quote: "In the normal course of operation, moisture should not be present. However, it is possible when changing cylinders or containers, that very moist air could be drawn into the inlet or the vacuum regulators."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.3 Sticky Ball in Meter Tube，4.3-r2（4.3.2，p14）
+    quote: "If the vacuum regulator has been previously “flooded” (See Section 4.4) it is possible that all moisture has not been removed from all gas passageways in the system."
+  - type: manual
+    doc: chlorinator-regal
+    section: 4.3 Sticky Ball in Meter Tube，4.3-r2（4.3.2，p14）
+    quote: "c. A severe vacuum leak can allow moist air to enter the system (See Section 4.4)."
+safety:
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按 REGAL 手册定期检查计量管/浮子和调节阀，清洗按 5.8–5.10 节由受训人员执行；拆计量管前关闭相应瓶/容器/汇流排阀并抽空系统，确认系统无残余氯气，拆玻璃管时防止破碎割伤。氯气有毒，检查和拆装须监护、通风并佩戴规定防护；发现泄漏立即停止并撤离；未知型号不输出清洗周期、计量管尺寸或部件号。
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本条为气体加氯机，不套水泵部件阈值；引用仅作“流量/仪表显示异常时立即停机检查”的安全门。浮子跳动/加氯量失稳时不得敲击或强扭调节阀，不得用调节阀当切断阀；先按 4.3 和 4.5 检查沉积、水分和真空泄漏，必要时切换备用系统并通知受训人员。

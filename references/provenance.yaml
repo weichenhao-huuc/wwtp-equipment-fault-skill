@@ -692,6 +692,14 @@ manuals:
     source_url: http://goodluckmkt.com/pdf/industrial_pump/OMEGA/OMEGA_INSTALLATION_OPERATING_MANUAL.pdf
     note: 'KSB Aktiengesellschaft《Axially Split Volute Casing Pump Omega / Omega V — Horizontal Installation Type 3E, Vertical Installation Types DB, DK, DP, DJ — Installation/Operating Manual》，Mat. No. 01059616，Frankenthal 20.06.2016，PDF 94 页英文；封面/版权/目录/第8章 Table 20（PDF p69–72）逐页核对。第三方经销商 Goodluck Marketing Pvt Ltd 托管原厂完整 PDF，不是 KSB 官网直链，记 third_party_copy；未与 2023-04-25 106 页 dieselko.ir 副本拼版（本地 PDF 无效未采用）。本地副本：`C:\Users\31315\AppData\Local\Temp\task155\ksb_omega_goodluck.pdf`。'
     excerpt_date: '2026-12-30'
+  chlorinator-regal:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://regalchlorinators.com/literature/25989528/?tmstv=1798578390
+    extra_urls:
+    - https://regalchlorinators.com/product-literature/
+    note: 'Chlorinators Incorporated（REGAL，1044 SE Dixie Cutoff Road, Stuart, Florida 34994 USA）《Instruction Bulletin 1211 - REGAL Gas Chlorinator, Sulphonator, and Ammoniator Systems》，封面文档号 Instruction Bulletin 1211，PDF 元数据标题 Bulletin 1211 rev 8/2003，英文 60 页，official_pdf（官网产品资料页公开下载，GET 200 application/pdf 1,868,387 B；本地副本 C:\Users\31315\AppData\Local\Temp\task157\regal1211_official.pdf）。封面 Chlorinator Models 210, 210-1, 220, 220-1, 250, 250-1 and 2101；同册另列 Sulphonator 710/710-1/720/720-1/750/750-1、Ammoniator 310/310-1，不并入本线。只收 REGAL 气体加氯机本体及手册所列整机组成（真空调节器、内置安全切断/vent、计量管/调节阀、选配远程计量面板、带止回阀的水射器/扩散器及接口；氯瓶/汇流排/外部水/投加管路不属于本线），不并入次氯酸钠发生器、二氧化氯、臭氧、UV、计量泵、一体化加药、干粉投加、成品次氯酸钠投加、氯瓶、蒸发器、中和塔、泄漏检测仪、余氯仪、独立控制柜或独立水射器管路。第 4 章 4.0 Troubleshooting Hints（PDF p13–15）为分条叙述式（非三列表格），4.1–4.7 共 7 故障现象，按每个编号 4.x.y 一条可逐条核对的原因/处置抽取 17 条原因：4.1-r1–r4、4.2-r1–r5、4.3-r1–r2、4.4-r1、4.5-r1–r2、4.6-r1–r2、4.7-r1（4.5.1 出厂真空测试、4.5.2 真空保持试验为确认方法/B 区依据，不单列为原因；4.5.3 修后装配不当、4.5.4 常见漏点建 c1/c2）；建 7 条条目/17 条原因。仅按手册原文记录 50°F minimum（p6 氯/氨瓶存放使用环境经验值，不当作加氯机本体允许温度）、10 PPD 及以下小容量清洗提示、1000/2000 PPD 活接头 O 形圈等，不给出 210/220/250/2101 型号与 PPD 容量映射，不编造压力/真空/温度/报警阈值或部件号。C 岗同品牌同系列 REGAL 公开四要素案例 0 篇；4 篇跨品牌/无型号低置信弱旁证均不套数值、不计型号级：guicheng→4.7-r1、baoding→4.2-r2/4.4-r1、shanghai→4.4-r1、chongqing→4.1-r2；其余 13 条原因零案例。'
+    excerpt_date: '2026-12-30'
 
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
@@ -3606,4 +3614,32 @@ cases:
     extra_urls:
     - http://www.jiashunbearing.com/knowledgeshow.php?titleid=3390
     note: '《某水厂取水泵的机械密封改造方案》，深圳市美轴鑫轴承科技有限公司网站轴承知识栏目2022-05-16转载，文末标“来源：网络”，无作者/期刊，第三方无署名转载，记 third_party_copy。对象某水司柳东、柳南、城中水厂2006年换装11台 KSB OMEGA 型单级双吸离心卧式清水泵（未写具体规格型号），全填料密封+外接清水冷却润滑；问题为轴封漏水大/填料压盖调整困难/填料切制质量难控制/不锈钢轴套磨损大，改博格曼BGM7机械密封并重加工304轴套/挡套、球墨铸铁压盖，约3个月高浊后无泄漏、无需调整、轴套无磨损等。同品牌同系列系列级、非型号级、匿名某水司；仅挂 K 的 8-r14 与 8-r16（8-r16仅以压盖调整/填料切制质量难控作旁证，不称原文明确写wrong material），不挂 r17/r22/r23/r31，不套0.2MPa/0.5%/1.8万元/5.14年等数值。'
+    excerpt_date: '2026-12-30'
+
+  guicheng-waterworks-liquid-chlorine-vacuum-line-icing-2008:
+    source_tier: industry_media
+    verified_at: '2026-12-30'
+    source_url: https://www.h2o-china.com/paper/9278.html
+    note: '周柱荣、陈超明、潘立（南海发展股份有限公司，广东南海 528200）《管道液氯探测在自来水厂中的应用》，中国水网论文页 2008-01-01，行业门户技术论文（industry_media，原刊未在页面标注，未二次核验；有作者/单位/摘要/正文）。对象南海发展股份有限公司桂城水厂第三期投氯系统（正文明确“我桂城水厂”），2002-12-22 一组 2 号氯瓶投用半小时后真空管段温度报警、瓶口/高压管段/C 点结霜，加氯机仍能投加；氯瓶返厂检出气铜管 A 管在接近出气阀弯管段弯折断裂，液氯在高真空下急剧汽化吸热致真空管段结冰，结满冰后部分液氯可进加氯机汽化超压撑爆部件；值班关闭故障瓶、用加氯机抽出管道液氯、切换备用瓶组，未发生泄氯。原文未写加氯机品牌/型号和氯瓶规格，跨品牌无型号低置信弱旁证，仅挂 chlorinator-regal-metering-tube-icing-liquid 4.7-r1（液氯侵入真空上游机理与关源抽空处置方向）；不挂 4.2/4.3/4.4/4.5；不套 PT100 选型、0–5 ℃报警设定、2 号瓶等参数，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+
+  baoding-surface-waterworks-wt-ejector-icing-backflow-2004:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://www.h2o-china.com/paper/5620.html
+    note: '孙学东《加氯系统防结冰防回水改造》，2004 城市水业战略研讨与技术交流会，中国水网论文页 2004-03-01（按 journal_article 登记为会议论文页，未核纸质论文集）。对象保定市地表水厂（2000-06 投产）加氯系统，预/前加氯用 W&T 2″ 可调喉管式水射器、后加氯用 W&T 1″ 固定水射器（加氯机本体品牌/型号未写，跨品牌 W&T，非 REGAL）。故障：夏初秋末前加氯量升至 450 kg/day 以上时 2″ 水射器内部结冰堵气氯通道，少加氯或加不上氯；服务水压力波动/下降/停泵时因投加点 0.06 MPa 背压发生回水，严重时加氯机内部管路进水。原因：服务水压力偏低（前加氯约 0.3 MPa）、低温 <13 ℃、内腔溅水、较高真空共同致结冰；止回复位弹簧刚度偏强、弹簧/活塞 O 形圈水氯腐蚀老化，服务水压力 <0.2 MPa 或断水时止回不可靠。处置：三台补水泵改为正常供水（两用一备，Q=24 m³/h、H=48 m 立式多级泵）、服务水与主管网间加低阻止回阀、远程监控/顺序启泵；试制新型水射器（氯气管居中、压力水环缝射流传热防冰、外置非金属止回），数月运行稳定。无加氯机型号低置信弱旁证，仅挂 loss-of-gas-feed 4.2-r2（低供水压力→水射器工作异常/加氯不足）与 water-in-system-flooding 4.4-r1（止回失效+服务水压力降→回水进加氯机）；不挂 4.2-r1/4.7-r1，不套 450 kg/day、0.3/0.4/0.2/0.06 MPa、13 ℃、Q/H 等数值，不计型号级覆盖。'
+    excerpt_date: '2026-12-30'
+
+  shanghai-lingqiao-waterworks-capital-check-valve-corrosion-backflow-2001:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://www.h2o-china.com/paper/3049.html
+    note: '戎尧国、邱霖（上海凌桥自来水股份有限公司，上海 200137）《消除加氨管结垢的对策》，《中国给水排水》2001 年第 6 期，中国水网论文页 2001-06-01（journal_article，有作者/单位/中图分类号/正文；未逐页核对原刊 PDF）。对象上海凌桥自来水厂真空加氯、加氨系统全部采用美国 CAPITAL 公司产品（含组合水射器 6 组；未写加氯机具体型号）。故障：运行 8 年，水射器内部倒阀弹簧腐蚀失去弹力或隔膜老化，倒阀无法严密关闭；水射器工作压力水压力降或断流时流程水倒回，经倒阀进入真空调节器与氯气/氨气混合，腐蚀性大并使真空调节器内倒阀弹簧锈蚀、事故扩大。处置：国产 ABS 重力球阀替代进口水射器上方倒阀+管路二次水力止回阀（4 组），ABS 止回阀+抗腐蚀稀有金属弹簧替代内倒阀/省去隔膜（2 组），运行 10 个月无倒回水、检查弹簧完好；另以氯/氨轮换解决加氨管结垢。跨品牌（CAPITAL，非 REGAL）、无加氯机型号低置信弱旁证，仅挂 water-in-system-flooding 4.4-r1（止回阀腐蚀/隔膜老化→流程水倒回真空侧）；不挂 4.3/4.5/4.7/4.2，不借加氨管结垢治理，不套 10 个月、6 组或材料规格，不计型号级覆盖；原系统加氯/加氨共用，只借倒回真空侧机理。'
+    excerpt_date: '2026-12-30'
+
+  chongqing-jiangdong-waterworks-lead-gasket-chlorine-release-2022:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://www.beibei.gov.cn/zwgk_239/fdzdgknr/yjgl/ydqkzz/202209/t20220928_11153983.html
+    note: '重庆市北碚区人民政府（事故调查组）《重庆江东水务有限公司“2022·6·9”氯气泄漏事故调查报告》，北碚区政府官网 2022-09-28 公开（official_public）。对象重庆江东水务有限公司加氯系统液氯气瓶连接（满瓶连接、轭钳阀与铅垫；未写加氯机品牌/型号）。2022-06-09 换瓶后氨水检查发现少量氯气泄漏、二次微开主阀后触发 1 ppm 漏氯报警及 3 ppm 回收装置；更换铅垫重新安装仍漏，检查主阀滑丝无法关闭，卸轭钳阀后未关主阀直接暴露、液氯大量喷出（约 8 kg），人员吸氯受伤。调查组直接原因：安装铅垫未与事故瓶阀嘴和轭钳阀紧密接触、气密不良少量泄漏；反复开关主阀至滑丝无法关闭后又在主阀未关闭状态卸轭钳阀致阀嘴暴露大量喷出；撤离后一人无法堵漏。间接原因含处置决策不当、应急技能不足/呼吸器佩戴不当。政府事故报告为跨品牌/无加氯机型号低置信失效后果旁证，仅挂 gas-pressure-leak 4.1-r2（铅垫密封接触不良→漏氯，对应 REGAL 每次用新铅垫、清洁密封面、适度紧固）；不挂 4.1-r1/r3/r4，不借错误应急处置动作（尤其主阀未关闭卸轭钳阀），不套 1/3 ppm、8 kg 数值，不计型号级覆盖。'
     excerpt_date: '2026-12-30'

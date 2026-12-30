@@ -488,3 +488,6 @@
 {"text": "格兰富 CR 45 立式多级离心泵电机启动后不运行，电源断开", "expect": "line:vertical-multistage-pump-grundfos-cr", "id": "i494"}
 {"text": "Grundfos CR 立式多级离心泵性能不恒定，流量波动", "expect": "line:vertical-multistage-pump-grundfos-cr", "id": "i495"}
 {"text": "立式多级离心泵轴封出现泄漏", "expect": "type:vertical-multistage-pump", "id": "i496"}
+{"id": "i497", "text": "REGAL 210 真空加氯机气体压力泄漏", "expect": "line:chlorinator-regal"}
+{"id": "i498", "text": "Chlorinators REGAL 250 加氯机计量管结冰", "expect": "line:chlorinator-regal"}
+{"id": "i499", "text": "真空加氯机加不进氯，水射器无真空", "expect": "type:chlorinator"}

@@ -1,0 +1,253 @@
+# 通用真空加氯机未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: chlorinator
+name: 加氯机（真空/氯气加氯机，未确认系列/型号）
+category: dosing-disinfection
+catalog_status: active
+safety:
+  - 氯气有毒且有强烈刺激性，高浓度可致命。发现氯味、刺激症状、漏氯报警、vent 管连续冒气/冒泡或可见氯气云/结霜时，立即按现场应急预案停止进气、撤离至上风向、报警并通风设警戒；未经防护和未经监护不得进入或单独检漏，只有受训人员佩戴压力需求式正压空气呼吸器及规定防护方可处置。
+  - 作业前必须完全关闭所有氯瓶/容器/汇流排阀；若疑似已关，先微开 1/4 圈再立即关闭，确认阀未冻结在开启位；无法转动时按手册假定阀为开启并联系化学品供应商。不得用超过标准瓶阀扳手的大扳手或敲击阀门。
+  - 即使计量球/浮子已降到零、供给指示针凹入或气瓶看似空了，系统内仍可能有液氯；未完全关闭所有瓶/容器/汇流排阀并抽空系统前，绝不可拆下真空调节器或任何气体管路。
+  - 加氯量调节阀不是气源切断阀；关气必须关闭瓶/容器/汇流排阀。只使用与设备匹配的铅垫片，严禁重复使用铅垫片或改用纤维等非铅垫片；每天查漏，发现泄漏立即关闭气源并处理。
+  - 拆检水射器、计量管、真空调节器和管路前先关闭气源、关闭水射器供水并泄压，确认系统抽空、无压力；玻璃计量管易碎，防止破损割伤。若系统曾进水，必须彻底除去所有部件水分并检修止回阀后再复装。
+  - 计量管结冰/结霜提示液氯可能已进入真空调节器，可能迅速汽化超压并损坏部件或造成氯气泄漏；立即关闭气源，由受训人员在监护和通风下按随机手册专项程序处置，禁止敲击结冰部位、禁止在密闭室内排放液氯/氯气。
+  - 出现强烈异常声响、振动、仪表异常或大量泄漏时立即停机并按应急规程处置；未知型号不输出品牌/型号、容量、压力、真空度、温度、报警限值、清洗周期、扭矩或备件号，具体按铭牌和随机手册核对。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最主要的故障现象或安全征象是哪一类？
+    options:
+      emergency:
+        text: 有氯味、刺激症状、漏氯报警、大量喷气或氯气云/人员不适
+        result: o_chlorine_emergency
+      gas_leak:
+        text: 气体压力侧泄漏：瓶阀填料、铅垫连接、vent 冒气或调节器本体/适配器漏气
+        next: q_gas_leak
+      no_feed:
+        text: 无加氯量/加不进氯、浮子不抬起、供给指示针凹入或水射器无真空/真空不足
+        next: q_no_feed
+      sticky:
+        text: 计量管球/浮子发黏、跳动或加氯量指示不稳定
+        next: q_sticky
+      flooding:
+        text: 计量管或系统组件内见到水、水射器回水或停机后倒灌
+        next: q_flooding
+      vacuum:
+        text: 真空保持试验失败、关瓶阀浮子不降零或关水射器供给指示针复位
+        next: q_vacuum
+      repeat:
+        text: 启动后无法复现设定加氯量或加氯量重复性差
+        next: q_repeat
+      icing:
+        text: 计量管组件结冰/结霜，怀疑液氯进入真空调节器
+        next: q_icing
+      unclear:
+        text: 说不清具体现象或无法分类
+        result: o_need_observation
+  q_gas_leak:
+    ask: 在安全位置观察/由受训人员查漏后，泄漏最接近哪一处？
+    options:
+      valve_packing:
+        text: 氯瓶/容器/汇流排阀的填料或阀杆周围泄漏
+        result: o_valve_packing_leak
+      lead_gasket:
+        text: 瓶/容器/汇流排阀与真空调节器之间的铅垫连接处泄漏，或刚刚拆装过该连接
+        result: o_lead_gasket_leak
+      vent:
+        text: 真空调节器 vent 管出口连续冒气，或 vent 管末端浸水连续冒泡
+        result: o_inlet_valve_vent_leak
+      adapter:
+        text: 真空调节器后体与轭架/适配器端面之间泄漏
+        result: o_adapter_face_seal_leak
+      unclear:
+        text: 无法确认具体漏点或尚未安全查漏
+        result: o_gas_leak_field_check
+  q_no_feed:
+    ask: 核对水射器进口吸力、供水压力、气瓶余量/瓶阀、进口滤芯和氯瓶周围通风：最符合哪一项？
+    options:
+      no_vacuum:
+        text: 拆开水射器真空进口气管后手感受不到明显吸力，疑似水射器喷嘴堵塞
+        result: o_no_vacuum
+      low_water_pressure:
+        text: 水射器供水压力不足、流量不够或供水泵/阀门异常
+        result: o_low_ejector_water_pressure
+      no_gas:
+        text: 计量球/浮子不抬起、供给指示针凹入，气瓶已空或瓶阀未供气
+        result: o_no_gas_supply
+      filter:
+        text: 关闭气源抽空后拆检发现进口滤芯被污物堵塞
+        result: o_inlet_filter_blocked
+      poor_circulation:
+        text: 氯瓶/容器周围通风差、瓶压偏低或瓶体结霜
+        result: o_poor_air_circulation
+      unclear:
+        text: 以上均不能确认或无法区分
+        result: o_feed_field_check
+  q_sticky:
+    ask: 观察/按手册拆检计量管和浮子：是否有黏性沉积或系统水分证据？
+    options:
+      deposits:
+        text: 球/浮子或玻璃管内壁有黏性沉积/粘附，流量指示不稳
+        result: o_meter_tube_deposits
+      moisture:
+        text: 刚换瓶吸入潮湿空气、系统曾进水未除尽，或存在严重真空泄漏引入湿空气
+        result: o_moisture_sticky
+      unclear:
+        text: 无法确认是否沉积或水分，或尚未拆检
+        result: o_need_observation
+  q_flooding:
+    ask: 计量管或其他系统组件是否已确认见到水/回水？
+    options:
+      water_seen:
+        text: 是——计量管或其他系统组件见水，或停真空/停水射器后发生倒灌
+        result: o_flooding_check_valve
+      unclear:
+        text: 否/看不出来/尚未安全检查
+        result: o_need_observation
+  q_vacuum:
+    ask: 真空保持试验（关瓶阀看浮子是否降零，关水射器看供给指示针是否保持凹入）及检修史：最符合哪一项？
+    options:
+      after_service:
+        text: 刚拆装/维修过加氯机，之后真空泄漏或试验不合格
+        result: o_vacuum_improper_assembly
+      hold_test_fail:
+        text: 试验显示泄漏（浮子不降零或指示针复位），但尚未定位漏点
+        result: o_vacuum_leak_points
+      leak_found:
+        text: 已在计量管密封、调节阀 O 形圈、主膜片密封面或真空管路/接头找到漏点
+        result: o_vacuum_leak_points
+      unclear:
+        text: 未做试验、瓶阀无法确认关闭或结果不明
+        result: o_vacuum_field_check
+  q_repeat:
+    ask: 排查计量管/调节阀脏污和既往进水史：最符合哪一项？
+    options:
+      dirty:
+        text: 计量管或加氯量调节阀脏污（小容量系统尤其容易发生）
+        result: o_dirty_meter_rate_valve
+      flooded:
+        text: 系统曾进水/被淹，计量和调节区仍有水分残留
+        result: o_flooded_moisture_rate
+      unclear:
+        text: 以上均不能确认或尚未拆检
+        result: o_need_observation
+  q_icing:
+    ask: 是否观察到计量管组件表面/内部结冰（提示液氯进入真空调节器）？
+    options:
+      ice_seen:
+        text: 是——计量管组件结冰/结霜
+        result: o_liquid_chlorine_icing
+      unclear:
+        text: 否/看不出来/尚未安全观察
+        result: o_need_observation
+outcomes:
+  o_chlorine_emergency:
+    level: safety
+    title: 疑似氯气泄漏/人员暴露——立即按应急规程处置
+    finding: 出现氯味、刺激症状、漏氯报警、大量喷气或人员不适，提示氯气泄漏或暴露，不能按普通故障继续运行。
+    action: 立即停止进气、疏散并撤离至上风向、报警、通风设警戒；禁止未防护人员进入，按现场应急预案由受训人员佩戴压力需求式正压空气呼吸器处置和救护；在泄漏消除且防护/监测合格前不得复机；原因另行按气体压力侧泄漏等分支查证。
+  o_valve_packing_leak:
+    level: suspected
+    title: 瓶/容器/汇流排阀填料或阀杆处泄漏
+    finding: 气体压力侧泄漏位于气瓶/容器/汇流排阀填料或阀杆周围。
+    action: 仅由受训人员在监护和防护下核实；若确认，按随机手册仅适度拧紧填料螺母，不能消除则关闭瓶/容器/汇流排阀并联系化学品供应商；不得敲击阀或用超大扳手强扭；无法关闭或阀冻结时按手册假定阀开启、撤离并联系供应商。
+  o_lead_gasket_leak:
+    level: confirmed
+    title: 瓶/容器/汇流排阀与真空调节器之间铅垫密封泄漏
+    finding: 连接处铅垫密封不良，可能因重复使用铅垫、垫片/密封面脏污、欠紧或过紧、未装垫片或使用非铅垫片。
+    action: 关闭瓶/容器/汇流排阀并确认系统抽空后，使用全新铅垫，清洁并确认垫片和密封面干净平整，装复并适度紧固轭架；严禁重复使用铅垫或改用非铅垫片，泄漏未消除不得运行；如无法安全关阀/拆装，先撤离并联系供应商或授权服务。
+  o_inlet_valve_vent_leak:
+    level: confirmed
+    title: 安全切断进口阀阀塞/阀座泄漏（vent 排气）
+    finding: vent 管连续冒气或末端浸水连续冒泡，提示进口阀阀塞/阀座泄漏（通常阀座污物），也可能是相关 O 形圈泄漏。
+    action: 关闭瓶/容器/汇流排阀，保持水射器抽空至浮子降零后按随机手册清理/检修安全切断阀及 O 形圈；由受训人员按专项检修程序执行；未消除前保持停机并通风，发现大量漏气按应急规程撤离。
+  o_adapter_face_seal_leak:
+    level: confirmed
+    title: 真空调节器后体与轭架/适配器端面密封泄漏
+    finding: 后体与轭架组件之间漏气，提示进口阀芯与适配器之间的 O 形圈密封泄漏，可能因拆装紧固不当或 O 形圈/密封面污物/损伤。
+    action: 关闭所有瓶/容器/汇流排阀并抽空系统后，由受训人员按随机手册拆检调节器，清洁 O 形圈/密封面、正确紧固进口阀芯，必要时更换 O 形圈并试漏；禁止带压拆检。
+  o_gas_leak_field_check:
+    level: suspected
+    title: 气体压力侧泄漏未定位——需在防护下逐点查漏
+    finding: 尚不能确认瓶阀填料、铅垫、vent 或适配器端面密封哪一处泄漏，或未安全查漏。
+    action: 立即关闭气源、撤离并通风，按应急规程处理；由受训人员佩戴规定防护并监护，按随机手册用允许的检漏方法逐点定位（瓶阀填料、铅垫连接、vent、后体/适配器端面）；禁止未防护靠近、带压拆检或敲击阀门，未定位/未消除不得复机。
+  o_no_vacuum:
+    level: confirmed
+    title: 水射器无真空/喷嘴可能堵塞
+    finding: 拆开水射器真空进口气管后无明显吸力，提示水射器无真空或喷嘴堵塞。
+    action: 按随机手册关闭水射器供水并泄压后，由受训人员拆检/清理或更换水射器喷嘴；同时核对供水压力、流量和管路；复装后确认水射器能建立正常真空，禁止不拆检直接旁通运行。
+  o_low_ejector_water_pressure:
+    level: confirmed
+    title: 水射器驱动水压力/流量不足
+    finding: 水射器供水压力不足或流量不够，不能产生足够真空，导致少加氯/加不进氯。
+    action: 检查并恢复供水压力/流量：核对供水阀开度、供水过滤器/管路堵塞、加压泵运行；修复后复测水射器吸力和加氯量；不套用其他品牌压力/温度数值，具体供水要求按随机手册/水射器曲线。
+  o_no_gas_supply:
+    level: confirmed
+    title: 无气源/气瓶空或瓶阀未供气
+    finding: 计量球/浮子不抬起、供给指示针凹入，结合瓶重/瓶压确认无气源或瓶阀未开启。
+    action: 核对瓶阀/汇流排阀状态并安全切换至有气瓶组；换瓶按手册使用全新铅垫、查漏并复验供气；不得把调节阀当切断阀，不得带压拆连接。
+  o_inlet_filter_blocked:
+    level: confirmed
+    title: 真空调节器进口滤芯堵塞
+    finding: 关闭气源并抽空后拆检进口滤芯，见来自氯瓶/容器的污物堵塞滤芯。
+    action: 按随机手册由受训人员关闭气源并抽空系统后拆下进口滤芯检查、清洗或更换；复装后查漏、复核供气；禁止带压拆检。
+  o_poor_air_circulation:
+    level: suspected
+    title: 氯瓶/容器周围空气循环差，瓶压偏低或结霜
+    finding: 氯瓶/容器周围通风/空气循环不足，瓶压偏低或瓶体结霜。
+    action: 改善周围通风与空气循环、移除遮挡；按现场规程均温，禁止明火或敲击阀门加热；瓶体结霜/瓶压异常时暂停使用并联系供应商/受训人员，排查是否过充或异常用气。
+  o_feed_field_check:
+    level: suspected
+    title: 供气中断原因未确认——分段检查真空、水压、气源、滤芯和通风
+    finding: 尚不能确认无真空、水压不足、无气源、进口滤芯堵塞或空气循环差中的哪一项。
+    action: 保持安全停机，由受训人员佩戴防护并监护，按顺序核对水射器进口吸力、水射器供水压力/流量、气瓶余量/瓶阀、进口滤芯和氯瓶周围通风/结霜；禁止带压拆检或旁通安全部件，未定位/未恢复前不得承诺正常投加。
+  o_meter_tube_deposits:
+    level: confirmed
+    title: 计量管/浮子有机物黏性沉积
+    finding: 球/浮子或玻璃管内壁有黏性沉积、球粘附管壁或流量指示不稳，可能来自气体中有机物。
+    action: 按随机手册由受训人员拆下计量管组件清洗并检查浮子/玻璃管；复装后核对浮子活动和加氯量；避免敲击或碰碎玻璃管，清洗频率按气体质量和运行温度确定，不套用其他型号周期。
+  o_moisture_sticky:
+    level: suspected
+    title: 系统内水分导致浮子发黏（换瓶湿气、既往水淹或真空泄漏）
+    finding: 系统存在水分证据：刚换瓶吸入潮湿空气、此前被水淹未除尽，或严重真空泄漏让湿空气进入。
+    action: 拆检/干燥计量管与浮子；若曾进水按“系统进水/止回阀失效”分支先关气源、关水射器供水并彻底除水；若存在严重真空泄漏先按真空泄漏分支查漏修复；由受训人员操作并复验。
+  o_flooding_check_valve:
+    level: confirmed
+    title: 系统进水——水射器止回阀失效
+    finding: 计量管或其他系统组件见水，或停真空/停水射器后倒灌，表明水射器止回阀失效。
+    action: 立即关闭真空调节器所连接的瓶/容器/汇流排阀；关闭水射器供水及主管水压，确认水射器管路无压力后拆真空管路，按随机手册清理/更换水射器止回阀；拆下真空调节器并彻底除去所有系统组件水分（有远程计量面板则同时清洗计量管）；复装后按启动/真空保持试验复验；禁止带压拆卸。
+  o_vacuum_improper_assembly:
+    level: confirmed
+    title: 检修/拆装后装配不当导致真空泄漏
+    finding: 最近拆装/维修后出现真空泄漏或真空保持试验不合格，提示部件装配不当或密封件扭曲/漏装。
+    action: 关闭所有瓶/容器/汇流排阀并抽空系统后，由受训人员按随机手册重新正确装配已拆部件、更换损坏或扭曲的 O 形圈/垫片；按真空保持试验复验至合格；禁止带压拆装。
+  o_vacuum_leak_points:
+    level: confirmed
+    title: 真空泄漏——检查常见密封/连接点
+    finding: 真空保持试验显示系统漏气（关瓶阀浮子不降零，或关水射器后供给指示针复位凸出），或已发现计量管密封、调节阀 O 形圈、主膜片密封面、真空管路/接头漏点。
+    action: 关闭所有瓶/容器/汇流排阀并抽空系统、关闭水射器供水并泄压后，由受训人员按随机手册逐段隔离检查并更换/清洁漏点：计量管 O 形圈/垫片、调节阀 O 形圈、主膜片密封面污物/缺陷、真空软管/管道裂纹及活接头 O 形圈；修后按真空保持试验复验；禁止带压拆检。
+  o_vacuum_field_check:
+    level: suspected
+    title: 真空泄漏未确认——先做真空保持试验
+    finding: 未做/无法完成真空保持试验，或瓶阀无法确认关闭、试验结果不明。
+    action: 先确认瓶阀能严密关闭；在任意加氯量运行后关瓶阀看浮子是否降零，浮子降零后关水射器看供给指示针是否保持凹入规定观察时间（按随机手册，不套具体分钟数）；确认有泄漏后按常见漏点分支检查，不能确认则联系授权服务。
+  o_dirty_meter_rate_valve:
+    level: confirmed
+    title: 计量管或加氯量调节阀脏污导致重复性差
+    finding: 启动时无法复现设定加氯量，拆检发现计量管或调节阀脏污（小容量系统尤易见）。
+    action: 按随机手册由受训人员拆洗加氯量调节阀和计量管（按就地/远程配置对应章节）；清洗频率按气体质量确定；复装后按启动程序复核设定重复性，不得带压拆检玻璃计量管。
+  o_flooded_moisture_rate:
+    level: confirmed
+    title: 曾进水后计量/调节区残留水分导致重复性差
+    finding: 系统曾发生回水/水淹，拆检仍见计量区、调节区水分或腐蚀残留，启动后加氯量不能重复。
+    action: 按进水/止回阀失效分支先关气源、关水射器供水、检修止回阀并彻底除去系统水分；再按随机手册清洗/干燥计量管和调节阀，复装后复核加氯量重复性；由受训人员操作。
+  o_liquid_chlorine_icing:
+    level: confirmed
+    title: 计量管结冰——液氯可能已进入真空调节器
+    finding: 计量管组件观察到结冰/结霜，提示液氯从气源进入真空调节器；可能来自气源过充、带调节器时氯瓶倾倒，或汇流排液滴分离器/加热器缺失或失效。
+    action: 立即按随机手册专项程序：关闭瓶/容器/汇流排阀；保持水射器运行建立真空；拆下真空调节器并快速拆真空管观察供给指示针确认；重新接真空管、全开调节阀让系统吸空气数分钟汽化残液；关水射器；在室外或通风良好处按手册拆解，用规定溶剂清洗并更换受液氯侵蚀零件；复装后按启动程序运行；全过程由受训人员佩戴正压空气呼吸器等规定防护，严禁室内排放或敲击结冰部位。
+  o_need_observation:
+    level: suspected
+    title: 现象/原因尚不明确——先安全停机并补充观察
+    finding: 现有信息不足以确认故障分支或原因，或尚未安全检查。
+    action: 保持安全停机，确认气源阀状态并防止泄漏；由受训人员佩戴规定防护并监护，按随机手册补充观察泄漏点、水射器吸力/供水压力、计量管沉积/水分、系统是否进水、真空保持试验、调节阀/计量管脏污或计量管结冰等证据；发现氯气泄漏立即撤离并按应急规程处置，未知型号不猜测、不输出具体阈值或备件号。
