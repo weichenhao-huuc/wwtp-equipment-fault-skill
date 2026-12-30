@@ -441,3 +441,6 @@
 {"id": "i447", "text": "WEY MF 刀闸阀两片阀体之间漏水", "expect": "line:valve-knife-wey-mf-mg-mh"}
 {"id": "i448", "text": "WEY MG 刀闸阀通孔内漏", "expect": "line:valve-knife-wey-mf-mg-mh"}
 {"id": "i449", "text": "WEY MH 刀闸阀供气压力下降", "expect": "line:valve-knife-wey-mf-mg-mh"}
+{"id": "i450", "text": "拍门漏水，出口倒灌", "expect": "type:flap-gate"}
+{"id": "i451", "text": "ORBINOX RR 拍门门框与混凝土墙漏水", "expect": "line:flap-gate-orbinox-rr-rc"}
+{"id": "i452", "text": "ORBINOX RC 拍门密封处渗漏", "expect": "line:flap-gate-orbinox-rr-rc"}

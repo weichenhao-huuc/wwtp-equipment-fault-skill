@@ -1,0 +1,121 @@
+id: flap-gate-orbinox-rr-rc-wall-leak
+equipment: ORBINOX RR/RC 拍门
+applies_to:
+  brand: ORBINOX
+  series: RR 与 RC 系列拍门
+  models: ["RR 圆形拍门", "RC 方形拍门"]
+title: 拍门门框与混凝土墙结合面渗漏
+phenomenon:
+  - 拍门关闭后，水从门框与混凝土墙之间的结合缝渗漏
+  - 壁挂式或墙洞式混凝土墙安装的拍门，门框周边或锚栓附近漏水
+triage:
+- id: q1
+  ask: 现场是否为壁挂式或墙洞式（门框贴合或嵌入混凝土墙）安装？若为标准法兰式（门框通过法兰与管道或墙体法兰连接），本条目墙体锚栓、建筑密封胶原因不适用。
+  why: 手册 5-r1–5-r4 针对门框与混凝土墙结合面；标准法兰式使用六角螺栓和法兰垫片，不能套用墙体锚栓或建筑密封胶原因。
+  options:
+  - key: wall
+    text: 是，壁挂式或墙洞式混凝土墙安装
+    then: q2
+  - key: flange
+    text: 标准法兰式（门框经法兰与管道或墙体法兰连接）
+    other: 本条目仅覆盖壁挂式/墙洞式门框与混凝土墙结合面渗漏；标准法兰式请检查法兰螺栓、垫片、法兰密封面及管道/支吊架对中，本手册未列标准法兰渗漏故障表，不套用墙体锚栓或建筑密封胶原因。
+  - key: unknown
+    text: 不确定或看不清安装形式
+    other: 先确认拍门安装形式（壁挂式、墙洞式或标准法兰式）并拍照；未确认结构前不套用混凝土墙锚栓或建筑密封胶原因。
+- id: q2
+  ask: 检查混凝土墙面是否平整、完好并符合图纸或厂家要求，是否存在明显蜂窝、起伏、破损或不平整？
+  why: 5-r1 的原文原因为混凝土墙未达到要求标准，处置为拆下拍门并修复墙体。
+  options:
+  - key: "yes"
+    text: 墙面明显不平整、破损或不符合图纸/厂家要求
+    conclude: [c1]
+  - key: "no"
+    text: 墙面平整完好，无明显缺陷
+    then: q3
+  - key: unknown
+    text: 看不清或未核对墙面验收标准
+    then: q3
+- id: q3
+  ask: 检查门框与墙面接缝的建筑密封胶，是否存在缺失、断缝、开裂、明显不足或基层未清洁就施工？
+  why: 5-r2 的原文原因为建筑密封胶不足，处置为拆下拍门、清洁墙体并重新涂一层建筑密封胶。
+  options:
+  - key: "yes"
+    text: 接缝建筑密封胶缺失、断缝、开裂或明显不足
+    conclude: [c2]
+  - key: "no"
+    text: 接缝建筑密封胶连续、饱满，无明显缺陷
+    then: q4
+  - key: unknown
+    text: 看不清或无法检查接缝
+    then: q4
+- id: q4
+  ask: 在确保隔离、泄压并确认安全的前提下，检查门框锚栓是否松动、锈蚀、螺母或垫片缺失，或锚固明显可晃动？
+  why: 5-r3 的原文原因为锚栓松动，处置为紧固锚栓；带压或未隔离时不得拧紧锚栓。
+  options:
+  - key: "yes"
+    text: 锚栓松动、锈蚀、螺母或垫片缺失，或锚固可晃动
+    conclude: [c3]
+  - key: "no"
+    text: 锚栓无明显松动或缺失
+    then: q5
+  - key: unknown
+    text: 看不清或未检查锚固
+    then: q5
+- id: q5
+  ask: 核对总布置图或安装图上的锚栓型式与规格，现场锚栓是否用错（长度、直径、材质或型式不符）？
+  why: 5-r4 的原文原因为锚栓用错，处置为核对总布置图并确认安装正确锚栓。
+  options:
+  - key: "yes"
+    text: 现场锚栓与图纸或安装要求的型式、规格不符
+    conclude: [c4]
+  - key: "no"
+    text: 锚栓与图纸一致或未发现锚栓用错
+    other: 未确认混凝土墙、建筑密封胶或锚栓的具体原因；复核安装形式、墙面验收记录、密封胶施工和锚栓规格，并联系厂家或按现场图纸进一步检查；不要带压拆卸或盲目拧紧锚栓。
+  - key: unknown
+    text: 没有图纸或无法核对锚栓规格
+    other: 缺少总布置图或安装图，无法核对锚栓型式与规格；先补齐图纸、拍铭牌与锚栓照片，再由设备或厂家人员确认，不凭外观猜锚栓是否用错。
+causes:
+- id: c1
+  cause: 混凝土墙未达到要求标准（Concrete wall does not meet the required std.）
+  prior: medium
+  confirm: 仅适用于壁挂式或墙洞式混凝土墙安装；检查门框贴合面所在墙体是否平整、完好并符合图纸或厂家要求，可见蜂窝、起伏、破损或明显不平整时支持本条。标准法兰式不适用本条。
+  fix: 按手册 5-r1 拆下拍门并修复墙体（Un-install the weir gate and fix the wall），墙体达到要求后再复装拍门并检查贴合与密封。
+  sources:
+  - type: manual
+    doc: flap-gate-orbinox-rr-rc
+    section: 5-r1（第 10 页 §5 TROUBLE SHOOTING，第 1 条原因行）
+    quote: Concrete wall does not meet the required std.
+- id: c2
+  cause: 建筑密封胶不足（Not enough construction sealant.）
+  prior: high
+  confirm: 仅适用于壁挂式或墙洞式混凝土墙安装；检查门框与墙体接缝的建筑密封胶是否缺失、断缝、开裂或明显不足。建筑密封胶是门框-墙体接缝材料，不是门板 EPDM 密封条。
+  fix: 按手册 5-r2 拆下拍门、清洁墙体并重新涂一层建筑密封胶（Un-install the weir gate, clean the wall and apply a new layer of construction sealant）；按手册安装要求不得让建筑密封胶粘到密封条或导向部位，并确保门框与墙面贴合后再按规程复装。
+  sources:
+  - type: manual
+    doc: flap-gate-orbinox-rr-rc
+    section: 5-r2（第 10 页 §5 TROUBLE SHOOTING，第 2 条原因行）
+    quote: Not enough construction sealant.
+- id: c3
+  cause: 锚栓松动（Loose anchor bolts）
+  prior: medium
+  confirm: 仅适用于壁挂式或墙洞式混凝土墙安装；在隔离、泄压并确认安全后检查门框锚栓是否松动、锈蚀、螺母或垫片缺失或锚固可晃动。不得在拍门带外水压力或未固定的状态下扳动锚栓。
+  fix: 按手册 5-r3 在隔离、泄压并确认安全后紧固锚栓（Tighten anchor bolts）；若拍门未完全贴合墙面，按手册安装警示不得过度拧紧锚栓以免门框变形，应先复核墙体与安装面。
+  sources:
+  - type: manual
+    doc: flap-gate-orbinox-rr-rc
+    section: 5-r3（第 10 页 §5 TROUBLE SHOOTING，第 3 条原因行）
+    quote: Loose anchor bolts
+- id: c4
+  cause: 锚栓用错（Incorrect anchor bolts）
+  prior: low
+  confirm: 仅适用于壁挂式或墙洞式混凝土墙安装；核对总布置图或安装图的锚栓型式与规格，现场长度、直径、材质或型式不符时支持本条。锚栓标准型不随货提供，具体规格与数量按总布置图确认。
+  fix: 按手册 5-r4 核对总布置图（GAD），确认并安装正确锚栓（Check the „General Arrangement Drawing‟ and make sure the right anchor bolts have been installed）；更换前先隔离、泄压并可靠固定拍门，按图纸与厂家要求施工。
+  sources:
+  - type: manual
+    doc: flap-gate-orbinox-rr-rc
+    section: 5-r4（第 10 页 §5 TROUBLE SHOOTING，第 4 条原因行）
+    quote: Check the „General Arrangement Drawing‟ and make sure the right anchor bolts have been installed
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 拍门大量漏水或倒灌威胁泵站、机房或下游设施时立即停机并上报。手册要求拍门可能承受外水压力，拆装/维护前必须停泵、隔离上下游并泄压；本设备无电气、液压或传感器，但带压或未固定时严禁拧松锚栓、拆门框或把手伸入门缝。手册要求由合格受训人员搬运/维护并佩戴手套、安全鞋等防护；拍门未完全贴合墙面时不得过度拧紧锚栓以免门框变形。LOTO、有限空间、临水防坠、吊装、水下作业和气体检测按项目安全门及现场规程补充；本手册未给锚栓规格、扭矩、墙体数值或密封胶固化时间，不推算。

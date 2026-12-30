@@ -51,3 +51,5 @@
 {"id": "un51", "text": "UV 消毒设备流量计信号故障，4-20mA 越界", "expect": "type:uv-disinfection"}
 {"id": "un52", "text": "车间刀闸阀两片阀体接合面漏水", "expect": "type:knife-gate-valve"}
 {"id": "un53", "text": "气动刀闸阀开关行程中途停住", "expect": "type:knife-gate-valve"}
+{"id": "un54", "text": "泵站拍门关闭不严，出口回水", "expect": "type:flap-gate"}
+{"id": "un55", "text": "圆形拍门门框和混凝土墙接缝渗水", "expect": "type:flap-gate"}

@@ -601,6 +601,13 @@ manuals:
     note: Xylem/WEDECO《Einbau- und Betriebsanleitung WEDECO UV-Anlagen Spektron-Baureihe — EcoTouch — Vario- und Wischeroption》（文件 Manual_Spektron Baureihe_ger_12.07.2019，版本 12.07.2019，日期 15.07.2019，德语，PDF 154 页，© Xylem Water Solutions Herford GmbH 2019）。实际可下载 URL 为第三方经销商 nanovita 托管副本，非 xylem.com 官方域名，provenance 保守登记 third_party_copy；主审按“Xylem/WEDECO 原厂完整 IOM 且含逐行报警表”接受为 uv-disinfection 首条 active 主源，只收 Spektron 闭式管道 UV 反应器，不覆盖 TAK/Duron/Aquada/LBX/Quadron/K143、TrojanUV、明渠 UV 或化学消毒设备；第 12.7 节 Warn- und Alarmmeldungen p94–111 共 24 条报警/警告行逐行摘录，第 154 页技术数据表在可抽取文本中为空/图片，型号级阈值不编造。
     excerpt_date: '2026-12-30'
 
+  flap-gate-orbinox-rr-rc:
+    source_tier: official_pdf
+    verified_at: '2026-12-30'
+    source_url: https://www.orbinox.cn/sites/default/files/descargas/man-rr-rc_en-06.2024.pdf
+    note: ORBINOX 官方中国站 orbinox.cn 直链英文原版《RR/RC FLAP GATES — Installation, Operation and Maintenance Manual》（文件名 man-rr-rc_en-06.2024.pdf，EDITION 06-2024，PDF 10 页，PDF 元数据 CreationDate 2024-07-01；正文无独立文档号）；只覆盖 RR 圆形/RC 方形拍门，壁挂/标准法兰/墙洞三种安装；第 10 页 §5 TROUBLE SHOOTING 为 2 类现象、6 条原因行完整三列表格。中国站 RC 产品页另链 man-rc_en_09.2020.pdf 旧版，本线采用 06-2024 官方直链新版、不拼版；p2/p4/p10 的 weir gate、p2 的 slide gates 措辞及 p6 Operation 开启水头方向与样本 p2 相反均按手册摘录保留疑点，不据此改称堰门/滑闸门或写开启条件。
+    excerpt_date: '2026-12-30'
+
 cases:
   allied-marley-27t-driveshaft-2018:
     source_tier: manufacturer_article
@@ -3352,4 +3359,22 @@ cases:
     verified_at: '2026-12-30'
     source_url: https://ascelibrary.org/doi/10.1061/9780784479957.100
     note: Christopher Trautner、Rasko Ojdrovic《Forensic Analysis of a Large-Diameter Knife Gate Valve Performance》，ASCE Pipelines 2016（Out of Sight, Out of Mind, Not Out of Risk），Pages 1072–1082，2016-07-14 在线出版，DOI 10.1061/9780784479957.100；ASCE Library 摘要与 SGH 项目页摘要一致，正文关键段经公开检索片段核对（全文付费墙未下载完整 PDF）。对象为 2,130 mm（84 in）大口径刀闸阀，原文未写品牌/型号/水厂名称；对螺栓张力/垫片压缩载荷致阀体弯曲变形、整体密封环闭合做失效分析，处置为焊接短法兰短管延伸段（“cans”）并完成场外运行/泄漏试验与剩余阀门安装。跨品牌、未知型号、未知结构、未具名厂低置信弱旁证，仅挂 WEY MF/MG/MH 的 6-r7（安装时阀门变形），不挂 6-r8（非两片阀体间漏），不借整体式密封环、2,130 mm/84 in 等数值、焊 cans 修改处置或 O 形圈密封，不改变 6-r7 的复紧法兰螺栓处置，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  aurora-sps-flap-gate-debris-2018:
+    source_tier: third_party_copy
+    verified_at: '2026-12-30'
+    source_url: https://algonquinadventures.com/AuroraNature/StreamsAndStormWater/YorkRegionInflowAndInfiltrationAndReductionStrategyAnnualReport2018.pdf
+    note: 加拿大安大略省约克区区域政府《Inflow and Infiltration Reduction Strategy Annual Report – March 31, 2018》（报告页脚署 Regional Municipality of York），第 4.6 节 Aurora Sewage Pumping Station Outfall Gate（pp. 28–31）与 Appendix B（pp. 53–61）；报告本身为地方政府官方年度报告，但本次可访问 URL 为第三方站点镜像 PDF、非约克区政府官网直链，故保守登记 third_party_copy。对象为 Aurora 污水泵站溢流排放口拍门，原文未写旧拍门品牌/型号/口径，仅写 existing steel backflow gate，改造后为 36” Series 35-1 Tideflex Duckbill Check Valve 加新混凝土端墙；植被/杂物积聚使拍门不能完全关闭，未写夹在门框与密封条之间，未诊断密封条损坏，处置不是清理异物/换密封条；跨品牌、未知型号、跨结构低置信弱旁证，仅挂 ORBINOX RR/RC 的 5-r5，不借 45 mm/2 mm 开口、3 m 水头、5.6 MLD 等数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  guangzhou-shahe-flap-valve-debris-2009:
+    source_tier: journal_article
+    verified_at: '2026-12-30'
+    source_url: https://m.doc88.com/p-0498010981351.html
+    note: 邱维、汪传新、阮小燕《广州市河涌截污存在的问题及对策》，《中国给水排水》2009 年第 25 卷第 2 期 pp. 10–12，文章编号 1000-4602(2009)02-0010-03；全文经道客巴巴预览核对，未取得期刊官方 PDF。对象为广州市沙河涌截污系统下游截污干管末端拍门（旱季漏水较大的拍门口 13 个），系统最终进入猎德污水处理厂；原文未写拍门品牌/型号/材质/安装形式。原文列泵站水位过高、管渠积淤、垃圾顶托、雨污混接、拍门被盗等多因素，并采取降水位、清疏、局部排水/拍门井改造等系统措施；未写垃圾夹在门框与密封条之间，未写密封条损坏，不能把结果全归因于清杂或单一密封原因；跨品牌、未知型号、系统级低置信弱旁证，仅挂 ORBINOX RR/RC 的 5-r5，不借 13 个/2～3 m/管径等数值，不计型号级覆盖。
+    excerpt_date: '2026-12-30'
+  suzhou-lousong-flap-gate-seal-2026:
+    source_tier: official_public
+    verified_at: '2026-12-30'
+    source_url: https://slj.ahsz.gov.cn/ztzl/yjgl/196469011.html
+    note: 崔思佳《消除泵站水下隐患 筑牢管理安全根基》，宿州市水利局官网“专题专栏 > 安全生产”工作报道，2026-07-28 08:38（市级政府水利主管部门官网，非期刊、非厂家 IOM）。对象为安徽省宿州市淮水北调管理中心娄宋站出水流道水下拍门；原文未写品牌/型号/材质/口径，该站为调水/水利泵站而非污水处理厂。原文写水下检查发现锈蚀、密封破损、转轴卡滞，更换老化破损止水橡胶密封件、校正变形门体转轴、除锈打磨并调试试运行后关闭严密、启闭顺滑、无回水渗漏；未写术前漏水率/渗漏量，同修锈蚀和转轴卡滞，不能把验收全归因于换密封件；虽清杂但未写夹在门框与密封条之间，故不挂 5-r5；跨品牌、未知型号、跨介质低置信弱旁证，仅挂 ORBINOX RR/RC 的 5-r6，不借除锈防腐/间隙调试/带负荷试运行工艺及数值，不计型号级覆盖。
     excerpt_date: '2026-12-30'

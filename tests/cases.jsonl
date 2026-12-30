@@ -895,3 +895,5 @@
 {"id": "c895", "kind": "diagnose", "text": "WEY 刀闸阀阀门不动作", "expect": "valve-knife-wey-mf-mg-mh-gate-not-movable"}
 {"id": "c896", "kind": "diagnose", "text": "WEY 刀闸阀开关行程中止或停滞", "expect": "valve-knife-wey-mf-mg-mh-stroke-stagnating"}
 {"id": "c897", "kind": "diagnose", "text": "WEY 刀闸阀供气/供液管网失压", "expect": "valve-knife-wey-mf-mg-mh-supply-pressure-loss"}
+{"id": "c898", "kind": "diagnose", "text": "ORBINOX RR 拍门关闭后，水从门框与混凝土墙之间的结合缝渗漏", "expect": "flap-gate-orbinox-rr-rc-wall-leak"}
+{"id": "c899", "kind": "diagnose", "text": "ORBINOX RC 拍门关闭后，水从门板与门框密封条接触处渗漏", "expect": "flap-gate-orbinox-rr-rc-seal-leak"}

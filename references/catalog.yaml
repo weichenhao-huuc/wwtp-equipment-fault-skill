@@ -1761,11 +1761,11 @@ categories:
       - id: penstock
         name: 闸门与启闭机
         status: active
-        aka: [闸门, 启闭机, 螺杆启闭机, 闸板, 拍门]
+        aka: [闸门, 启闭机, 螺杆启闭机, 闸板]
         typical_locations: [进水渠, 池壁, 检修井]
         traits: [方形或圆形闸板, 丝杆/卷扬启闭, 有启闭机平台]
         excludes: [管道阀门]
-        note: 当前只收江苏蔚联机械股份有限公司 QLD 型电动螺杆启闭机（penstock-weilian-qld），且只覆盖启闭机本体（电动装置、机座、丝杆、护罩、电气控制箱），不含闸门门体/门框/导轨/止水/楔块；其他厂家启闭机、同厂其他系列、卷扬式/液压式启闭机、拍门与闸门门体未收录，不套用。
+        note: 当前只收江苏蔚联机械股份有限公司 QLD 型电动螺杆启闭机（penstock-weilian-qld），且只覆盖启闭机本体（电动装置、机座、丝杆、护罩、电气控制箱），不含闸门门体/门框/导轨/止水/楔块；其他厂家启闭机、同厂其他系列、卷扬式/液压式启闭机、拍门（另归 flap-gate 类型）与闸门门体未收录，不套用。
         lines:
           - id: penstock-weilian-qld
             brand: 江苏蔚联（江苏蔚联机械股份有限公司）
@@ -1781,6 +1781,27 @@ categories:
               - penstock-weilian-qld-torque-control-failure
               - penstock-weilian-qld-motor-burnout
               - penstock-weilian-qld-position-indicator-failure
+      - id: flap-gate
+        name: 拍门（止回拍门）
+        status: active
+        aka: [拍门, 止回拍门, 拍门阀, 防倒流拍门, 圆形拍门, 方形拍门, flap gate, Flap Gate]
+        typical_locations: [排水口, 泵站出水口, 截流管末端, 池壁, 管道末端]
+        traits: [无源铰接门板, 靠外水压或自重关闭, 门框贴合混凝土墙或法兰连接, 无执行器/液压/传感器]
+        excludes: [管道止回阀, 渠道闸门与启闭机]
+        note: 当前只收 ORBINOX RR/RC 拍门（flap-gate-orbinox-rr-rc），主源为 ORBINOX 官方 06-2024 英文 IOM；覆盖 RR 圆形与 RC 方形拍门，门框-混凝土墙渗漏原因仅适用于壁挂/墙洞式安装，标准法兰式不套用墙体锚栓/建筑密封胶原因；不并入 gate-valve 管道止回阀、knife-gate-valve 刀闸阀、penstock 渠道闸门/启闭机、Hydro Gate、GA Industries Figure 200 管道内嵌橡胶拍门止回阀及其他厂家拍门，不套用。
+
+        lines:
+          - id: flap-gate-orbinox-rr-rc
+            brand: ORBINOX
+            series: RR 与 RC 系列拍门
+            models: ["RR 圆形拍门", "RC 方形拍门"]
+            status: active
+            manual: flap-gate-orbinox-rr-rc
+            aliases: [ORBINOX 拍门, ORBINOX RR 拍门, ORBINOX RC 拍门, ORBINOX RR/RC 拍门, ORBINOX Flap Gate, ORBINOX flap gate, 欧宾诺斯拍门, 圆形拍门 ORBINOX, 方形拍门 ORBINOX, flap-gate-orbinox-rr-rc]
+            note: "主审裁定：新建类型 flap-gate（归 valve-gate 大类），首条 active 系列 flap-gate-orbinox-rr-rc，只收 ORBINOX RR（圆形）/RC（方形）拍门，不并入 gate-valve 管道止回阀、knife-gate-valve 刀闸阀、penstock 渠道闸门/启闭机、Hydro Gate、GA Industries Figure 200 管道内嵌橡胶拍门止回阀及其他厂家拍门/独立执行器。主源为 ORBINOX 官方中国站 orbinox.cn 直链英文原版《RR/RC FLAP GATES — Installation, Operation and Maintenance Manual》（文件名 man-rr-rc_en-06.2024.pdf，EDITION 06-2024，PDF 10 页，official_pdf）；中国站 RC 产品页另链 09.2020 旧版，本线只用 06-2024 新版，不混版。覆盖 RR/RC 两系列，样本列 150×150–2000×2000 mm 标准范围、壁挂/标准法兰/墙洞三种安装、304/304L 或 316/316L 不锈钢门体与 EPDM 密封；具体尺寸、材质、安装形式与附件按铭牌/总布置图/订单，不推算 PN、温度、流速、螺栓扭矩、锚栓规格数量或密封条压缩量。第 10 页 §5 TROUBLE SHOOTING 为 SYMPTOM/CAUSE/SOLUTION 三列完整故障表，2 类现象、6 条原因行 5-r1–5-r6；建 2 条条目/6 条原因：`flap-gate-orbinox-rr-rc-wall-leak` 4（5-r1 混凝土墙不达标、5-r2 建筑密封胶不足、5-r3 锚栓松动、5-r4 锚栓用错，仅适用于壁挂/墙洞式门框-混凝土墙结合面）、`flap-gate-orbinox-rr-rc-seal-leak` 2（5-r5 门框与密封条之间夹异物、5-r6 密封条损坏）。手册 p2/p4/p10 多处把拍门写作 weir gate、p2 写 slide gates，p6 Operation 开启水头方向与样本 p2 相反（疑为手册笔误，B 不据此写开启条件），均照录并保留疑点；5-r1–r4 不套用于标准法兰式，5 m.w.c. 标准坐水水头与 50–300 mm 开启水头仅手册/样本参数，不作现场阈值。案例：C 岗新增 3 篇跨品牌/未知型号低置信弱旁证，5-r5 挂 aurora-sps-flap-gate-debris-2018（约克区报告第三方镜像 PDF；植被/杂物积聚使拍门不能完全关闭，未写夹在门框-密封条之间，处置为改鸭嘴止回阀）与 guangzhou-shahe-flap-valve-debris-2009（《中国给水排水》2009, 25(2):10–12；垃圾顶托拍门关闭不严，系统多因素，未写夹在门框-密封条之间），5-r6 挂 suzhou-lousong-flap-gate-seal-2026（宿州市水利局官网；止水橡胶密封件老化破损，更换后关闭严密、无回水渗漏，同修转轴/锈蚀）；均仅作机理旁证、不套数值、不计型号级覆盖；5-r1–5-r4 零案例，wall-leak 整条零案例，同品牌同系列 ORBINOX RR/RC 四要素公开案例 0 篇。"
+            entries:
+              - flap-gate-orbinox-rr-rc-wall-leak
+              - flap-gate-orbinox-rr-rc-seal-leak
 
   - id: heat-exchange
     name: 冷却与换热设备

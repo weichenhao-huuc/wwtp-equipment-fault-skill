@@ -89,6 +89,7 @@ CARD_TO_TYPE = {
     "valve_gate": "gate-valve",
     "valve_penstock": "penstock",
     "knife_gate": "knife-gate-valve",
+    "valve_flap": "flap-gate",
 }
 GENERIC_CHOICES = {
     "dewatering": ("污泥脱水设备（需要细分类型）", [
@@ -100,6 +101,7 @@ GENERIC_CHOICES = {
     ]),
     "valve": ("阀门与闸门（需要细分类型）", [
         ("gate-valve", "闸阀/蝶阀/止回阀"), ("knife-gate-valve", "刀闸阀"), ("penstock", "闸门与启闭机"),
+        ("flap-gate", "拍门（止回拍门）"),
     ]),
 }
 

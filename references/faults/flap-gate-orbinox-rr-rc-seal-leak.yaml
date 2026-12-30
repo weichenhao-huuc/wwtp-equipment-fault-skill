@@ -1,0 +1,86 @@
+id: flap-gate-orbinox-rr-rc-seal-leak
+equipment: ORBINOX RR/RC 拍门
+applies_to:
+  brand: ORBINOX
+  series: RR 与 RC 系列拍门
+  models: ["RR 圆形拍门", "RC 方形拍门"]
+title: 拍门密封处渗漏（门框与密封条之间）
+phenomenon:
+  - 拍门关闭后，水从门板与门框密封条接触处渗漏
+  - 拍门看似关闭，但出口仍有回水或倒灌，密封处夹有杂物或密封条损坏
+triage:
+- id: q1
+  ask: 在隔离、泄压并确认拍门已安全固定的前提下，检查门框与密封条接触区（不用拆卸密封条）：是否夹有泥沙、纤维、塑料、植被等异物？
+  why: 5-r5 的原文原因为异物夹在门框与密封条之间，处置为清除异物并检查密封条是否损坏。
+  options:
+  - key: "yes"
+    text: 密封处可见异物夹在门框与密封条之间
+    conclude: [c1]
+  - key: "no"
+    text: 密封处未见异物
+    then: q2
+  - key: unknown
+    text: 看不清或无法在安全条件下检查密封处
+    other: 先停泵、隔离上下游并泄压，可靠固定拍门后在安全条件下检查门框与密封条接触区；不得带电、带压或伸手入门缝检查，未确认前不判定为异物夹入或密封条损坏。
+- id: q2
+  ask: 检查密封条是否老化、撕裂、破损、缺口、脱位或压缩永久变形？手册维护要求每 6 个月清水清洁密封座与导向，检查密封条损坏则更换；长期干燥未使用时用清水润湿密封条。
+  why: 5-r6 的原文原因为密封条损坏，处置为更换密封条。
+  options:
+  - key: "yes"
+    text: 密封条老化、撕裂、破损、缺口、脱位或明显变形
+    conclude: [c2]
+  - key: "no"
+    text: 密封条外观完好、无明显损坏或脱位
+    other: 密封条外观未见明显损坏；本条目仅列异物夹在门框与密封条之间、密封条损坏两类原因。若仍渗漏，请另查门框与混凝土墙结合面、标准法兰连接、门板/门框变形等，不要强行归因于密封条损坏。
+  - key: unknown
+    text: 看不清或无法检查密封条
+    other: 无法确认密封条状态；先隔离、泄压并安全固定拍门，按维护要求清洁密封座与导向后复查，必要时由设备或厂家人员拆检，不能仅凭渗漏判断密封条损坏。
+causes:
+- id: c1
+  cause: 门框与密封条之间夹有异物（Foreign material trapped between frame and seal）
+  prior: high
+  confirm: 在隔离、泄压并可靠固定拍门后，观察门框与密封条接触区是否夹有泥沙、纤维、塑料、植被等异物；不得在带压或未固定状态下把手伸入门缝。案例原文仅支持杂物妨碍拍门关闭或密封面的机理，不确认异物一定位于门框与密封条之间。
+  fix: 按手册 5-r5 隔离、泄压并固定拍门后清除异物，并检查密封条是否损坏（Remove the foreign material. Check if there is any damage to the seal）；若密封条已损坏，按 5-r6 更换密封条，复装后确认关闭严密、无渗漏。
+  sources:
+  - type: manual
+    doc: flap-gate-orbinox-rr-rc
+    section: 5-r5（第 10 页 §5 TROUBLE SHOOTING，第 5 条原因行）
+    quote: Foreign material trapped between frame and seal
+  - type: case
+    case_id: aurora-sps-flap-gate-debris-2018
+    title: Inflow and Infiltration Reduction Strategy Annual Report – March 31, 2018
+    author: Regional Municipality of York（约克区，报告未署个人作者）
+    year: 2018
+    venue: 约克区区域政府年度报告第 4.6 节 pp. 28–31、Appendix B pp. 53–61（第三方站点镜像 PDF）
+    note: 跨品牌、未知型号、跨结构低置信弱旁证；只借“植被/杂物在拍门关闭路径积聚→拍门不能完全关闭→外水倒灌”的机理方向，仅作 5-r5“异物妨碍拍门闭合”同类机理的旁证。原文未写杂物夹在门框与密封条之间，未诊断密封条损坏；处置为整体改 Tideflex 鸭嘴式止回阀加新端墙，不是清理异物或更换密封条；不借 45 mm/2 mm 开口、3 m 水头、5.6 MLD 等数值，不计型号级覆盖。
+    quote: Further investigation revealed that the gate could not completely close due to accumulation of vegetation and debris.
+  - type: case
+    case_id: guangzhou-shahe-flap-valve-debris-2009
+    title: 广州市河涌截污存在的问题及对策
+    author: 邱维、汪传新、阮小燕
+    year: 2009
+    venue: 《中国给水排水》2009, 25(2):10–12（道客巴巴全文预览）
+    note: 跨品牌、未知型号、系统级多因素低置信弱旁证；只借“垃圾顶托拍门→关闭不严→污水溢流/漏水，清疏管渠和改造拍门井后基本解决”的机理与处置方向，仅作 5-r5“异物妨碍拍门闭合”的旁证。原文未写垃圾夹在门框与密封条之间，未写密封条损坏；原文同时列泵站水位过高、管渠淤积、雨污混接、拍门被盗等多因素，不能把结果全归因于清杂；不借 13 个拍门、2～3 m、管径等数值，不借任何品牌/型号/材质，不计型号级覆盖。
+    quote: 管渠积有大量垃圾、部分拍门受垃圾顶托而关闭不严；拍门被盗，未能及时更换。
+- id: c2
+  cause: 密封条损坏（Damaged seal）
+  prior: medium
+  confirm: 在隔离、泄压并可靠固定拍门后检查密封条是否老化、撕裂、破损、缺口、脱位或压缩永久变形；手册维护要求每 6 个月清水清洁密封座与导向并检查密封条，长期干燥未使用要用清水润湿密封条。案例原文只写止水橡胶密封件老化破损，未写具体牌号或破损尺寸。
+  fix: 按手册 5-r6 更换密封条（Replace seal）；更换前隔离、泄压并固定拍门，按手册维护要求清洁密封座与导向，复装后确认拍门关闭严密、启闭灵活且无渗漏。
+  sources:
+  - type: manual
+    doc: flap-gate-orbinox-rr-rc
+    section: 5-r6（第 10 页 §5 TROUBLE SHOOTING，第 6 条原因行）
+    quote: Damaged seal
+  - type: case
+    case_id: suzhou-lousong-flap-gate-seal-2026
+    title: 消除泵站水下隐患 筑牢管理安全根基
+    author: 崔思佳（宿州市水利局）
+    year: 2026
+    venue: 宿州市水利局官网，2026-07-28（市级政府水利主管部门工作报道）
+    note: 跨品牌、未知型号、跨介质（水利调水泵站，非污水厂）低置信弱旁证；只借“止水橡胶密封件老化破损→更换密封件（并校正转轴等）→拍门关闭严密、无回水渗漏”的机理与处置方向，仅作 5-r6“密封条损坏→更换密封条”的旁证。原文未写术前漏水率或渗漏量；同修锈蚀和转轴卡滞，不能把验收结果全归因于换密封件；原文虽清杂但未写杂物夹在门框与密封条之间，故不挂 5-r5；不借除锈防腐、间隙调试、机组带负荷试运行工艺及任何数值，不计型号级覆盖。
+    quote: 更换老化破损止水橡胶密封件，校正变形门体转轴，调试启闭灵活性等。
+safety:
+- clause: 3.2.5
+  quote: 6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 拍门大量漏水或倒灌威胁泵站、机房或下游设施时立即停机并上报。手册要求拍门可能承受外水压力，拆装/维护前必须停泵、隔离上下游并泄压；本设备无电气、液压或传感器，但带压或未固定时严禁把手伸入门缝、拆门框或拆卸密封条。手册要求由合格受训人员维护并佩戴手套、安全鞋等防护；清除异物、清洁密封座/导向和更换密封条均应在隔离、泄压、可靠固定后进行。LOTO、有限空间、临水防坠、吊装、水下作业和气体检测按项目安全门及现场规程补充；手册未给密封条材质牌号、压缩量、门板-门框间隙或渗漏量阈值，不推算。

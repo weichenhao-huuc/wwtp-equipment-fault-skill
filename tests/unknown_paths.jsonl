@@ -183,3 +183,8 @@
 {"id": "up183", "type": "knife-gate-valve", "answers": ["leak", "chest", "untight"], "expect_outcome": "o_chest_tight", "expect_level": "confirmed"}
 {"id": "up184", "type": "knife-gate-valve", "answers": ["not_movable", "actuating"], "expect_outcome": "o_actuating", "expect_level": "suspected"}
 {"id": "up185", "type": "knife-gate-valve", "answers": ["supply_loss", "pipe"], "expect_outcome": "o_control_pipe", "expect_level": "confirmed"}
+{"id": "up186", "type": "flap-gate", "answers": ["wall_leak", "wall", "wall_poor"], "expect_outcome": "o_wall_bad", "expect_level": "confirmed"}
+{"id": "up187", "type": "flap-gate", "answers": ["seal_leak", "debris"], "expect_outcome": "o_seal_debris", "expect_level": "confirmed"}
+{"id": "up188", "type": "flap-gate", "answers": ["seal_leak", "seal_damaged"], "expect_outcome": "o_seal_damaged", "expect_level": "confirmed"}
+{"id": "up189", "type": "flap-gate", "answers": ["stuck", "hinge_stuck"], "expect_outcome": "o_hinge_stuck", "expect_level": "confirmed"}
+{"id": "up190", "type": "flap-gate", "answers": ["wall_leak", "flange", "bolt_loose"], "expect_outcome": "o_flange_bolt_loose", "expect_level": "confirmed"}

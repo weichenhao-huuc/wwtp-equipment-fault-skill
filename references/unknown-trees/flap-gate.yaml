@@ -1,0 +1,216 @@
+schema_version: 1
+id: flap-gate
+name: 拍门（止回拍门）
+category: valve-gate
+catalog_status: active
+safety:
+  - 拍门可能承受外水倒灌压力，位于池边、井口、临水或水下环境；检查前先停泵、隔离上下游并泄压，严禁在拍门带压或未固定时拆卸门框、拧松锚栓或把手伸入门缝。
+  - 需要拆门、拆锚栓、下井或水下作业时，按有限空间、临水防坠、吊装和专项作业规程，由合格人员执行；作业时佩戴手套、安全鞋等防护，并设监护。
+  - 严禁在拍门未可靠固定或水流冲击状态下进入门板开启范围；清理杂物用工具，不得直接伸手；未知型号不输出锚栓规格、密封材料牌号、开启水头或间隙阈值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场最明显的现象是哪一类？
+    options:
+      wall_leak:
+        text: 门框与混凝土墙/墙体结合处渗漏
+        next: q_mount
+      seal_leak:
+        text: 门板与门框密封条接触处渗漏、关闭不严或出口回水倒灌
+        next: q_seal
+      stuck:
+        text: 门板卡住、关不上、打不开或铰链/转轴卡滞
+        next: q_stuck
+      unclear:
+        text: 说不清具体现象或看不清漏点
+        result: o_need_observation
+  q_mount:
+    ask: 先确认安装形式：门框是壁挂式或墙洞式贴合混凝土墙，还是标准法兰式与管道/墙体法兰连接？
+    options:
+      wall:
+        text: 壁挂式或墙洞式，门框贴合或嵌入混凝土墙
+        next: q_wall
+      flange:
+        text: 标准法兰式，门框经法兰与管道或墙体法兰连接
+        next: q_flange
+      unknown:
+        text: 不确定安装形式或看不清
+        result: o_mount_unknown
+  q_wall:
+    ask: 在隔离、泄压并确认安全后检查门框与混凝土墙接缝：墙面是否明显不平/破损，建筑密封胶是否缺失/断缝/开裂，锚栓是否松动/锈蚀/规格与图纸不符？
+    options:
+      wall_poor:
+        text: 混凝土墙面明显不平整、破损、蜂窝或不符合图纸要求
+        result: o_wall_bad
+      sealant:
+        text: 门框与墙体接缝建筑密封胶缺失、断缝、开裂或明显不足
+        result: o_sealant_lack
+      anchor_loose:
+        text: 门框锚栓松动、锈蚀、螺母/垫片缺失或锚固可晃动
+        result: o_anchor_loose
+      anchor_wrong:
+        text: 现场锚栓长度、直径、材质或型式与图纸/安装要求不符
+        result: o_anchor_wrong
+      normal:
+        text: 墙面、接缝密封胶和锚栓外观看着正常
+        result: o_wall_leak_teardown
+      unknown:
+        text: 看不清或无法检查锚栓
+        result: o_wall_leak_teardown
+  q_flange:
+    ask: 标准法兰连接处渗漏：检查法兰螺栓是否松动/缺失，垫片是否老化/挤出/吹脱，法兰面或管道是否变形、偏斜或不对中？
+    options:
+      bolt_loose:
+        text: 法兰螺栓松动、缺失或明显未紧固
+        result: o_flange_bolt_loose
+      gasket:
+        text: 法兰垫片老化、挤出、破损或吹脱
+        result: o_flange_gasket
+      flange_damage:
+        text: 法兰面损坏、管道偏斜或支吊架不对中
+        result: o_flange_damage
+      normal:
+        text: 法兰螺栓、垫片和法兰面看着正常
+        result: o_flange_leak_teardown
+      unknown:
+        text: 看不清或无法检查法兰
+        result: o_flange_leak_teardown
+  q_seal:
+    ask: 隔离、泄压并可靠固定拍门后检查密封处：门框与密封条接触区是否夹有泥沙、纤维、塑料、植被等异物？密封条是否老化、撕裂、破损、脱位？门板/门框是否变形？
+    options:
+      debris:
+        text: 门框与密封条接触区夹有泥沙、纤维、塑料、植被等异物
+        result: o_seal_debris
+      seal_damaged:
+        text: 密封条老化、撕裂、破损、缺口、脱位或明显压缩变形
+        result: o_seal_damaged
+      deformed:
+        text: 门板或门框明显变形、翘曲，导致密封面不能贴合
+        result: o_body_deformed
+      normal:
+        text: 无异物，密封条和门板/门框外观看着正常
+        result: o_seal_leak_teardown
+      unknown:
+        text: 看不清或无法在安全条件下检查密封处
+        result: o_seal_leak_teardown
+  q_stuck:
+    ask: 隔离、泄压并可靠固定拍门后检查：铰链/转轴是否锈蚀、卡滞或变形？门板/门框是否变形？密封条是否脱位卡住？关闭路径是否夹有杂物？
+    options:
+      debris:
+        text: 关闭路径或门框密封面夹有泥沙、纤维、植被等杂物
+        result: o_seal_debris
+      hinge_stuck:
+        text: 铰链/转轴锈蚀、卡滞、缺润滑或明显变形
+        result: o_hinge_stuck
+      deformed:
+        text: 门板或门框明显变形、翘曲，卡住或无法闭合
+        result: o_body_deformed
+      normal:
+        text: 铰链、门板和密封条外观看着正常
+        result: o_stuck_teardown
+      unknown:
+        text: 看不清或无法检查
+        result: o_stuck_teardown
+outcomes:
+  o_need_observation:
+    level: teardown
+    title: 现象或漏点未看清，需先隔离并复查
+    finding: 说不清是门框-墙体漏、密封处漏还是门板卡滞。
+    action: 停泵、隔离上下游并泄压，在安全位置观察漏点、门板关闭状态和出口水位，拍照记录后再判断。
+    needs: 漏点位置、门板/门框照片和关闭状态记录。
+  o_mount_unknown:
+    level: teardown
+    title: 安装形式未确认，需先核对结构
+    finding: 看不清拍门是壁挂/墙洞式混凝土墙安装还是标准法兰式。
+    action: 在安全位置查看门框与墙/法兰连接方式并拍铭牌和安装照片；确认结构后再按对应分支检查，不混用墙体锚栓/密封胶与法兰螺栓/垫片原因。
+    needs: 安装形式照片和铭牌信息。
+  o_wall_bad:
+    level: confirmed
+    title: 混凝土墙面不符合要求
+    finding: 门框贴合面所在混凝土墙可见不平整、蜂窝、破损或不符合图纸要求。
+    action: 隔离并泄压后按设备资料拆下拍门，修复墙体至要求，再复装拍门并检查贴合与密封。
+    needs: 墙体修复记录和复装后渗漏检查。
+  o_sealant_lack:
+    level: confirmed
+    title: 门框与墙体接缝建筑密封胶缺失或不足
+    finding: 门框与混凝土墙接缝的建筑密封胶可见缺失、断缝、开裂或明显不足。
+    action: 隔离并泄压后拆下拍门，清洁墙体并重新施作建筑密封胶，避免密封胶粘到密封条或导向，复装后检查渗漏。
+    needs: 密封胶施工记录和复装后渗漏检查。
+  o_anchor_loose:
+    level: confirmed
+    title: 门框锚栓松动
+    finding: 门框锚栓可见松动、锈蚀、螺母/垫片缺失或锚固可晃动。
+    action: 隔离、泄压并确认安全后紧固锚栓；若门框未贴合墙面，不得过度拧紧以免门框变形，先复核墙体与安装面。
+    needs: 锚栓紧固记录和复装后渗漏检查。
+  o_anchor_wrong:
+    level: confirmed
+    title: 门框锚栓型式或规格用错
+    finding: 现场锚栓长度、直径、材质或型式与总布置图/安装要求不符。
+    action: 隔离、泄压并可靠固定拍门后，按总布置图更换为正确锚栓，再复装检查。
+    needs: 总布置图、锚栓规格核对记录和复装后渗漏检查。
+  o_wall_leak_teardown:
+    level: teardown
+    title: 门框-墙体渗漏原因未确认，需复查墙面、密封胶与锚固
+    finding: 墙面、建筑密封胶和锚栓外观未见明显异常，但门框与混凝土墙之间仍渗漏。
+    action: 隔离并泄压后复核墙体验收记录、接缝清理与密封胶施工质量、锚栓规格与紧固状态，必要时拆下拍门检查贴合面。
+    needs: 安装图纸、墙面验收记录和拆检结果。
+  o_flange_bolt_loose:
+    level: confirmed
+    title: 标准法兰连接螺栓松动或缺失
+    finding: 法兰连接螺栓可见松动、缺失或明显未紧固。
+    action: 隔离、泄压并排空后由合格人员按设备资料紧固或补齐法兰螺栓，复装后检查渗漏。
+    needs: 法兰紧固记录和复装后渗漏检查。
+  o_flange_gasket:
+    level: confirmed
+    title: 标准法兰垫片老化、破损或吹脱
+    finding: 法兰连接处垫片可见老化、挤出、破损或吹脱。
+    action: 隔离、泄压并排空后更换法兰垫片，检查法兰面与螺栓状态，复装后检查渗漏。
+    needs: 垫片更换记录和复装后渗漏检查。
+  o_flange_damage:
+    level: confirmed
+    title: 法兰面损坏或管道/支吊架不对中
+    finding: 法兰面可见损坏，或管道偏斜、支吊架不对中导致法兰受力不均。
+    action: 隔离、泄压并排空后由设备/管道人员修复法兰面、校正管道和支吊架对中，再复装检查。
+    needs: 法兰面检查记录、管道对中记录和复装后渗漏检查。
+  o_flange_leak_teardown:
+    level: teardown
+    title: 标准法兰渗漏原因未确认，需复查法兰与管道
+    finding: 法兰螺栓、垫片和法兰面外观未见明显异常，但法兰连接仍渗漏。
+    action: 隔离、泄压并排空后复查垫片压缩、法兰面划伤/变形、管道应力与对中，必要时拆开法兰检查。
+    needs: 法兰拆检记录和复装后渗漏检查。
+  o_seal_debris:
+    level: confirmed
+    title: 密封处或关闭路径夹有杂物
+    finding: 门框与密封条接触区或关闭路径可见泥沙、纤维、塑料、植被等杂物。
+    action: 隔离、泄压并可靠固定拍门后用工具清除杂物，检查密封条是否损坏；损坏则更换，复装后确认关闭严密、无渗漏。
+    needs: 清理记录、密封条检查结果和关闭后渗漏检查。
+  o_seal_damaged:
+    level: confirmed
+    title: 密封条老化、撕裂、破损、脱位或明显变形
+    finding: 密封条可见老化、撕裂、破损、缺口、脱位或明显压缩变形。
+    action: 隔离、泄压并可靠固定拍门后更换密封条，清洁密封座与导向，复装后确认关闭严密、启闭灵活且无渗漏。
+    needs: 密封条更换记录和关闭后渗漏检查。
+  o_body_deformed:
+    level: confirmed
+    title: 门板或门框明显变形
+    finding: 门板或门框可见变形、翘曲，导致密封面不能贴合或门板卡住。
+    action: 隔离、泄压并可靠固定拍门后由设备/厂家人员评估校正或更换变形部件，复装后确认关闭严密、启闭灵活。
+    needs: 变形检查记录、修复/更换记录和复装后验收。
+  o_seal_leak_teardown:
+    level: teardown
+    title: 密封处渗漏原因未确认，需隔离后复查密封面
+    finding: 密封处未见明显杂物、密封条损坏或门板变形，但关闭后仍渗漏。
+    action: 隔离、泄压并可靠固定拍门后清洁门框密封面和密封条，检查贴合、导向、铰链位置及门框-墙体/法兰接口，必要时拆检。
+    needs: 密封面清洁记录和拆检结果。
+  o_hinge_stuck:
+    level: confirmed
+    title: 铰链或转轴锈蚀、卡滞或变形
+    finding: 铰链/转轴可见锈蚀、卡滞、缺润滑或明显变形，门板启闭不灵活。
+    action: 隔离、泄压并可靠固定拍门后清理锈蚀、校正或更换变形转轴，按设备资料润滑，复装后确认启闭灵活、关闭严密。
+    needs: 铰链/转轴修复记录和启闭灵活性检查。
+  o_stuck_teardown:
+    level: teardown
+    title: 拍门卡滞原因未确认，需隔离后复查铰链与门体
+    finding: 铰链、门板、密封条和关闭路径外观未见明显异常，但拍门仍卡滞。
+    action: 隔离、泄压并可靠固定拍门后检查铰链同心度、转轴变形、门板与门框间隙、导向和密封条位置，必要时拆检。
+    needs: 铰链/门体拆检记录和启闭试验结果。

@@ -3227,3 +3227,14 @@
 {"id": "t3227", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
 {"id": "t3228", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
 {"id": "t3229", "fault": "valve-knife-wey-mf-mg-mh-supply-pressure-loss", "answers": {"q1": "unknown", "q2": "unknown"}, "expect": "other"}
+{"id": "t3230", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "wall", "q2": "yes"}, "expect": "conclude:c1"}
+{"id": "t3231", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "wall", "q2": "no", "q3": "yes"}, "expect": "conclude:c2"}
+{"id": "t3232", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "wall", "q2": "no", "q3": "no", "q4": "yes"}, "expect": "conclude:c3"}
+{"id": "t3233", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "wall", "q2": "no", "q3": "no", "q4": "no", "q5": "yes"}, "expect": "conclude:c4"}
+{"id": "t3234", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "wall", "q2": "no", "q3": "no", "q4": "no", "q5": "no"}, "expect": "other"}
+{"id": "t3235", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "flange"}, "expect": "other"}
+{"id": "t3236", "fault": "flap-gate-orbinox-rr-rc-wall-leak", "answers": {"q1": "unknown"}, "expect": "other"}
+{"id": "t3237", "fault": "flap-gate-orbinox-rr-rc-seal-leak", "answers": {"q1": "yes"}, "expect": "conclude:c1"}
+{"id": "t3238", "fault": "flap-gate-orbinox-rr-rc-seal-leak", "answers": {"q1": "no", "q2": "yes"}, "expect": "conclude:c2"}
+{"id": "t3239", "fault": "flap-gate-orbinox-rr-rc-seal-leak", "answers": {"q1": "no", "q2": "no"}, "expect": "other"}
+{"id": "t3240", "fault": "flap-gate-orbinox-rr-rc-seal-leak", "answers": {"q1": "unknown"}, "expect": "other"}
