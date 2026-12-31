@@ -92,6 +92,7 @@ CARD_TO_TYPE = {
     "hardness_analyzer": "hardness-analyzer",
     "iron_analyzer": "iron-analyzer",
     "manganese_analyzer": "manganese-analyzer",
+    "sludge_blanket_analyzer": "sludge-blanket-analyzer",
     "suspended_solids_analyzer": "suspended-solids-analyzer",
     "total_nitrogen_analyzer": "total-nitrogen-analyzer",
     "alkalinity_analyzer": "alkalinity-analyzer",

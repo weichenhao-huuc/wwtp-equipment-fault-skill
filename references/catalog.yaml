@@ -3254,6 +3254,34 @@ categories:
               - hardness-analyzer-eh-ca80ha-unreasonable-measurement-value
               - hardness-analyzer-eh-ca80ha-wear-parts-life
 
+      - id: sludge-blanket-analyzer
+        name: 在线污泥界面仪/泥位计（超声波污泥界面/泥位在线监测）
+        status: active
+        aka: [在线污泥界面仪, 污泥界面仪, 在线泥位计, 泥位计, 污泥界面计, 污泥界面监测仪, 污泥界面传感器, 污泥界面探头, 超声波污泥界面仪, 超声波泥位计, 泥位仪, 污泥泥位计, 污泥层界面仪, 污泥层高度仪, 泥位传感器, 在线污泥界面监测仪, 污泥界面在线分析仪, sludge blanket analyzer, sludge blanket analyser, sludge blanket meter, sludge blanket level, sludge level meter, sludge level analyzer, sludge blanket sensor, blanket level sensor, sludge blanket level probe, SONATAX sc, Sonatax sc, HACH SONATAX sc, Hach SONATAX sc, 哈希 SONATAX sc, 哈希污泥界面仪, 污泥界面监测仪, sludge-blanket-analyzer]
+        typical_locations: [污水处理厂初沉池, 污水处理厂二沉池, 污泥浓缩池, 储泥池, 污泥处理段固液分离层, 自来水厂沉淀池, 净水/絮凝沉淀池, 工业废水沉淀池, 在线监测仪表间]
+        traits: [在线浸入式超声污泥界面传感器, 超声脉冲回波测污泥界面/污泥高度, 超声频率750–1250 kHz, 测量范围0.2–12 m, 分辨率0.03 m, 准确度0.1 m, 响应时间10–1800 s可调, 内置硅橡胶刮刷条/POM刮刷架/导向螺钉, 内置温度补偿/角度/湿度检测, 操作状态LED, 污泥界面/污泥高度单位m或ft, Modbus寄存器, 经sc控制器显示/报警/记录, 污泥高度=池深−污泥界面]
+        excludes: [在线悬浮物/污泥浓度/MLSS/TSS分析仪, 低量程在线浊度仪, 普通液位计/水位计, 泥位开关/浮球开关, 便携式/实验室/手持/台式/离线污泥界面仪, 控制器/变送器主机(sc100/sc200/sc1000/SC4500等), 外置采样/过滤/清洗/加药系统, 独立清洗/反冲洗/刮刷系统, PLC/控制柜, 刮泥机/吸泥机/污泥泵等排泥设备, pH/ORP/电导率/溶解氧/余氯/COD/氨氮/总磷/总氮/硝酸盐/亚硝酸盐/TOC/磷酸盐/碱度/硅酸盐/氟化物/硬度/钠/铁/锰/铝等其他参数分析仪, 便携式/实验室仪器, 试纸/试剂盒, SLUDGE DOCTOR诊断软件及接口电缆, 安装支架/池边安装套件/枢轴安装套件/导轨安装套件/刮泥机桥架安装套件/链式固定件/延长电缆等附件, 其他品牌/型号(如E+H Turbimax CUS71D、WTW、国产等)]
+        note: >-
+          当前只收 Hach SONATAX sc 在线污泥界面仪（超声波污泥界面/泥位传感器）一条 active 系列；不含 E+H Turbimax CUS71D、WTW、赛默飞、国产等其他品牌/型号，不含在线悬浮物/污泥浓度分析仪、低量程在线浊度仪、普通液位计/水位计、泥位开关/浮球开关、便携式/实验室/手持/台式污泥界面仪、控制器/变送器主机、外置采样/清洗/加药系统、独立清洗/反冲洗/刮刷系统、刮泥机/吸泥机/污泥泵等排泥设备。只收 SONATAX sc 探头本体及手册实际所列传感器侧组成：浸入式超声换能器/传感器头、内置刮刷（硅橡胶刮刷条/POM刮刷架/导向螺钉）、不锈钢探头本体、POM底板、NBR外壳密封、聚氨酯光导密封/聚碳酸酯光导、操作状态LED、内置温度传感器/温度补偿、角度/倾斜检测、湿度检测、信号处理与Modbus寄存器（污泥界面/污泥高度 m 或 ft、浸没深度、池深、阈值、因子、响应时间、频率、幅值诊断、湿度、温度、角度等）、固定连接电缆/M12快速连接插头；经 sc100/sc200/sc1000 控制器显示、报警、记录和输出。SLUDGE DOCTOR 诊断软件、安装支架/安装套件、链式固定件、延长电缆为附件/背景，控制器主机故障、继电器/模拟量/通信报警和设置不纳入本线。主源为 Hach 官方内容分发 CDN cdn.hach.com 公开的原厂完整英文用户手册 DOC026.53.00117（12/2022 Edition 4，PDF 38 页，689,226 B，SHA-256 1E8921046F5E5AF89599F628321D9CFE676381FB2CE1EB09ED76736B5F409339，official_pdf，https://cdn.hach.com/7FYZVWYB/at/q7jwsmhkpbtv93zrr6mxmj/DOC0265300117_4ed.pdf）；第三方中文副本（宜器服务网 yiqifuwu.com）仅对照，其增补行“阈值或空白的设置不合适”不写入主源。测量方法为超声测量（750–1250 kHz），测量范围 0.2 m–12 m（0.7–40 ft）污泥界面，分辨率 0.03 m（0.1 ft），准确度 0.1 m（0.33 ft），响应时间 10–1800 s 可调，校准为调试时一次；环境温度 >0–50 °C，温度补偿自动，流速最大 3 m/s，压力范围 ≤0.3 bar 或 ≤3 m；尺寸 130 mm×185 mm（H×Ø），重量约3.5 kg（不含支柱），维护需求通常 <1 小时/月，电缆长度10 m、使用延长电缆最大100 m，功耗12 V/2.4 W（200 mA，由sc控制器供电），防护IP68（≤1 bar），认证CE/TÜV GS/UL/CSA，质保2年。只写本手册数值，不套其他品牌/型号、泥位开关、普通液位计、悬浮物/污泥浓度分析仪或低量程浊度仪；污泥界面（距水面）与污泥高度（距池底，污泥高度=池深−污泥界面）单位仅 m 或 ft，不写 cm/mm/%，不把污泥界面仪当污泥浓度计。故障表：第 6.2 节表 5 共 6 个错误信息（SENSOR MEASURE、POS. UNKNOWN、AMPL DIAG、MOIST、SENSOR ANGLE、SYSTEM ERROR），因原因/处置单元格含并列原因拆为 11 条原因/处置行（6.2-r1a/b/c、6.2-r2a/b/c、6.2-r3、6.2-r4、6.2-r5a/b、6.2-r6）；第 6.3 节表 6 共 1 条警告（REPLACE PROFILE，6.3-r1）；合计 12 条原因全部入线，合并为 7 条 active 条目：sensor-measure-fault 3（r1a/b/c）、wiper-position-fault 3（r2a/b/c）、ampl-diag-fault 1（r3）、moisture-ingress-fault 1（r4）、sensor-angle-fault 2（r5a/b）、system-error-fault 1（r6）、replace-profile-warning 1（6.3-r1）。表 4 的 LED 状态只作背景（绿色无错误/警告、绿/红闪探头运行但位置明显偏离垂直且保留测量值、红色错误、LED灭无设备功能），LED灭/控制器无显示先查供电、控制器和电缆（控制器侧），不补造传感器侧维修步骤；SENSOR MEASURE 的“空气中测量无测量值并显示该错误不表示故障”按手册 p14 注记写明，仍保留原文原因与检查安装处置；REPLACE PROFILE 是警告不是红色错误，不写成停机级。案例：同品牌同型号 SONATAX sc 四要素公开现场故障案例 0 篇；可挂跨品牌同机理弱旁证 0 篇；7 条条目/12 条原因全部零案例。C3 近失只作边界：Hach 饮用水沉淀池 Sonatax 应用文（DOC0436130304，淀粉类絮凝剂可能扰动刮泥排泥，无具体厂/故障四要素）、Hach 德国 KL 污水厂 PAC 应用文（Sonatax 仅作泥位监测，无故障）、仪器信息网 SONATAX sc 常见问题帖/匿名论坛FAQ（厂商/论坛通用说明，无具体厂/故障结果）、煤炭科学研究总院 2024 煤泥水智能加药论文（SC100+SONATAX 用于煤泥浓缩机泥位监测，无故障四要素）、中国水协规程/标准（仅通用运维/泥位计配置，无故障案例）；均不硬挂、不套数值、不计型号级覆盖。
+        lines:
+          - id: sludge-blanket-analyzer-hach-sonatax-sc
+            brand: Hach（哈希）
+            series: SONATAX sc 在线污泥界面仪（DOC026.53.00117，12/2022 Edition 4）
+            models: ["SONATAX sc"]
+            status: active
+            manual: sludge-blanket-analyzer-hach-sonatax-sc
+            aliases: [Hach SONATAX sc, HACH SONATAX sc, Hach Sonatax sc, 哈希 SONATAX sc, SONATAX sc, Sonatax sc, 哈希污泥界面仪, 哈希污泥界面监测仪, SONATAX sc 污泥界面仪, SONATAX sc 污泥界面监测仪, sludge-blanket-analyzer-hach-sonatax-sc]
+            note: >-
+              当前只收 Hach SONATAX sc 在线污泥界面仪（超声波污泥界面/泥位传感器）一条 active 系列；不含 E+H Turbimax CUS71D、WTW、赛默飞、国产等其他品牌/型号。只收探头本体及手册实际所列传感器侧组成（浸入式超声换能器、内置硅橡胶刮刷条/POM刮刷架/导向螺钉、不锈钢探头本体、POM底板、NBR外壳密封、聚氨酯光导密封/聚碳酸酯光导、状态LED、内置温度传感器/温度补偿、角度/湿度检测、信号处理与Modbus寄存器、固定连接电缆/M12快速连接插头）；SLUDGE DOCTOR诊断软件/安装支架/安装套件/链式固定件/延长电缆为附件/背景；控制器主机（sc100/sc200/sc1000/SC4500等）只作报警显示/菜单/输出保持背景，其故障、继电器/模拟量/通信报警不纳入；不含外置采样/过滤/清洗/加药系统、独立清洗/反冲洗/刮刷系统、PLC/控制柜、刮泥机/吸泥机/污泥泵等排泥设备、便携式/实验室/手持/台式污泥界面仪、普通液位计/水位计、泥位开关/浮球开关、在线悬浮物/污泥浓度分析仪、低量程在线浊度仪及其他参数分析仪。主源 Hach 官方 CDN cdn.hach.com 原厂完整英文用户手册 DOC026.53.00117（12/2022 Edition 4，PDF 38 页，689,226 B，official_pdf，https://cdn.hach.com/7FYZVWYB/at/q7jwsmhkpbtv93zrr6mxmj/DOC0265300117_4ed.pdf）；测量范围 0.2–12 m 污泥界面，分辨率 0.03 m，准确度 0.1 m，响应 10–1800 s 可调，校准调试时一次，环境温度 >0–50 °C，流速最大 3 m/s，压力 ≤0.3 bar 或 ≤3 m，IP68（≤1 bar），12 V/2.4 W（200 mA）；污泥界面/高度单位仅 m 或 ft，不混写 cm/mm/%，不把污泥界面仪当污泥浓度计。第 6.2 节表 5 共 6 个错误信息拆为 11 条原因/处置行 + 第 6.3 节表 6 的 1 条警告，共 12 条原因全部入线，合并为 7 条 active 条目/12 条原因（sensor-measure-fault 3、wiper-position-fault 3、ampl-diag-fault 1、moisture-ingress-fault 1、sensor-angle-fault 2、system-error-fault 1、replace-profile-warning 1）；表 4 LED 状态只作背景，LED灭/控制器无显示先查供电/控制器/电缆（控制器侧），不补造传感器侧维修步骤；REPLACE PROFILE 是警告不是红色错误。同品牌同型号 SONATAX sc 四要素公开现场故障案例 0 篇、可挂跨品牌同机理弱旁证 0 篇；C3 近失只作边界，不硬挂、不套数值、不计型号级覆盖；7 条条目/12 条原因全部零案例。
+            entries:
+              - sludge-blanket-analyzer-hach-sonatax-sc-sensor-measure-fault
+              - sludge-blanket-analyzer-hach-sonatax-sc-wiper-position-fault
+              - sludge-blanket-analyzer-hach-sonatax-sc-ampl-diag-fault
+              - sludge-blanket-analyzer-hach-sonatax-sc-moisture-ingress-fault
+              - sludge-blanket-analyzer-hach-sonatax-sc-sensor-angle-fault
+              - sludge-blanket-analyzer-hach-sonatax-sc-system-error-fault
+              - sludge-blanket-analyzer-hach-sonatax-sc-replace-profile-warning
+
       - id: suspended-solids-analyzer
         name: 在线悬浮物/污泥浓度（TSS/MLSS）分析仪
         status: active

@@ -624,3 +624,9 @@
 {"id": "i625", "text": "铝分析仪 标定失败", "expect": "type:aluminum-analyzer"}
 {"id": "i626", "text": "aluminum analyzer", "expect": "type:aluminum-analyzer"}
 {"id": "i627", "text": "CA80AL 光度比色法铝离子分析仪 比色皿污染", "expect": "line:aluminum-analyzer-eh-ca80al"}
+{"id": "i628", "text": "在线污泥界面仪 故障", "expect": "type:sludge-blanket-analyzer"}
+{"id": "i629", "text": "泥位计 测不到泥位", "expect": "type:sludge-blanket-analyzer"}
+{"id": "i630", "text": "Hach SONATAX sc 传感器测量报警", "expect": "line:sludge-blanket-analyzer-hach-sonatax-sc"}
+{"id": "i631", "text": "SONATAX sc 报 SENSOR MEASURE", "expect": "line:sludge-blanket-analyzer-hach-sonatax-sc"}
+{"id": "i632", "text": "sludge blanket analyzer", "expect": "type:sludge-blanket-analyzer"}
+{"id": "i633", "text": "超声波污泥界面仪 角度报警", "expect": "type:sludge-blanket-analyzer"}

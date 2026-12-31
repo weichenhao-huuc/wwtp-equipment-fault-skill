@@ -1,0 +1,52 @@
+id: sludge-blanket-analyzer-hach-sonatax-sc-system-error-fault
+equipment: 在线污泥界面仪（Hach SONATAX sc 超声污泥界面传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: SONATAX sc 在线污泥界面仪（DOC026.53.00117，12/2022 Edition 4）
+  models:
+  - SONATAX sc
+title: SONATAX sc 报 SYSTEM ERROR——RAM 故障
+phenomenon:
+- SYSTEM ERROR
+- 系统错误
+- RAM 故障
+- 系统错误报警
+triage:
+- id: q1
+  ask: 核对控制器错误列表是否显示 SYSTEM ERROR，且手册表 5 原因列为 Faulty RAM：是否为本项？
+  why: 手册第 6.2 节表 5 对 SYSTEM ERROR 的原因列为 Faulty RAM，处置为 Call service；没有用户可执行维修步骤。
+  options:
+  - key: c1
+    text: 控制器错误列表显示 SYSTEM ERROR，原因列为 RAM 故障（Faulty RAM）
+    conclude:
+    - c1
+  - key: z
+    text: 未核对报警原文、说不清或不是上述情况
+    other: 当前不符合本条定义；先按控制器错误/警告列表核对报警原文（6.2/6.3 表 5/表 6）、LED 状态和现场检查，不套用本条原因。
+causes:
+- id: c1
+  cause: SYSTEM ERROR——RAM 故障（Faulty RAM）
+  prior: high
+  confirm: 核对控制器错误列表显示 SYSTEM ERROR，且表 5 原因列为 Faulty RAM；记录报警原件和现场状态。
+  fix: 联系服务（Call service）；不自行拆修探头或更换内部部件，交厂家/服务处理。
+  note: 6.2-r6（表 5 错误信息 SYSTEM ERROR，PDF p31/印刷 p29）；原因原文：Faulty RAM；处置原文：Call service；译：RAM 故障；联系服务。
+  sources:
+  - type: manual
+    doc: sludge-blanket-analyzer-hach-sonatax-sc
+    section: 6.2-r6（表 5，PDF p31）
+    quote: SYSTEM ERROR
+  - type: manual
+    doc: sludge-blanket-analyzer-hach-sonatax-sc
+    section: 6.2-r6（表 5，PDF p31）
+    quote: Faulty RAM
+  - type: manual
+    doc: sludge-blanket-analyzer-hach-sonatax-sc
+    section: 6.2-r6（表 5，PDF p31）
+    quote: Call service
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为 Hach SONATAX sc 在线污泥界面传感器（超声波浸入式探头），不套用泵的断轴/轴承项；手册要求：操作前阅读整本手册并遵守 DANGER/WARNING/CAUTION/Notice；不得以手册规定以外方式使用或安装；不要操作已损坏设备并标识损坏设备防止误调试；故障无法修复时停用设备并防止误调试；传感器不适用于危险区域（爆炸危险区）；安装只能由合格专业人员执行，维护只能由合格人员执行（DANGER Multiple hazards），遵守当地事故预防法规，更换刮刷橡胶时按需佩戴防护手套；浸入式探头含敏感超声换能器，不得受硬机械冲击，不得悬挂在电缆上安装，插入介质前检查系统功能和探头外部损伤；探头内部无用户可维护部件，不得打开；出现漏电/触电、冒烟、焦糊、进水或 MOIST 湿度报警、异常声响、机械冲击损坏、化学品泄漏等异常时立即按现场规程停机断电、撤离并通知合格人员；旋转刮泥机桥架上安装探头按手册要求在旋转方向后侧安装，进入池边/池内、起吊/下放探头、靠近旋转刮泥机等作业按现场有限空间、坠落防护、起吊和机械夹伤规程执行；手册未给数值不补造。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护日程定期检查/维护：每月目视检查探头和刮刷，必要时清洁；每年或最迟每 20,000 次擦拭周期更换刮刷橡胶，更换刮刷后按 4.5 TEST / MAINT 菜单重置计数器。重污染时用清水和合适刷子清洁探头/支柱；超声换能器用清水和无绒布小心清洁；刮刷间隔按手册推荐 15 分钟设置（维护段举例不宜超过 30 分钟，按手册原文并存），响应时间 10–1800 秒可调、读数波动大时建议 300 秒；具体周期、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 SONATAX sc 数值。

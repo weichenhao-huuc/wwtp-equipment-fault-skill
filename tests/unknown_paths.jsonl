@@ -1149,3 +1149,22 @@
 {"id": "up1137", "type": "aluminum-analyzer", "answers": ["output", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up1138", "type": "aluminum-analyzer", "answers": ["process"], "expect_outcome": "o_process", "expect_level": "confirmed"}
 {"id": "up1139", "type": "aluminum-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1140", "type": "sludge-blanket-analyzer", "answers": ["error", "no_read", "setting"], "expect_outcome": "o_no_read_setting", "expect_level": "confirmed"}
+{"id": "up1141", "type": "sludge-blanket-analyzer", "answers": ["error", "no_read", "contaminated"], "expect_outcome": "o_no_read_contam", "expect_level": "confirmed"}
+{"id": "up1142", "type": "sludge-blanket-analyzer", "answers": ["error", "no_read", "dry"], "expect_outcome": "o_no_read_dry", "expect_level": "confirmed"}
+{"id": "up1143", "type": "sludge-blanket-analyzer", "answers": ["error", "no_read", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1144", "type": "sludge-blanket-analyzer", "answers": ["error", "wiper_pos", "center"], "expect_outcome": "o_wiper_center", "expect_level": "confirmed"}
+{"id": "up1145", "type": "sludge-blanket-analyzer", "answers": ["error", "wiper_pos", "barrier"], "expect_outcome": "o_wiper_barrier", "expect_level": "confirmed"}
+{"id": "up1146", "type": "sludge-blanket-analyzer", "answers": ["error", "wiper_pos", "particles"], "expect_outcome": "o_wiper_jam", "expect_level": "confirmed"}
+{"id": "up1147", "type": "sludge-blanket-analyzer", "answers": ["error", "wiper_pos", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1148", "type": "sludge-blanket-analyzer", "answers": ["error", "ampl"], "expect_outcome": "o_ampl", "expect_level": "confirmed"}
+{"id": "up1149", "type": "sludge-blanket-analyzer", "answers": ["error", "moist"], "expect_outcome": "o_moist", "expect_level": "confirmed"}
+{"id": "up1150", "type": "sludge-blanket-analyzer", "answers": ["error", "angle", "tilt"], "expect_outcome": "o_angle_mount", "expect_level": "confirmed"}
+{"id": "up1151", "type": "sludge-blanket-analyzer", "answers": ["error", "angle", "calibration"], "expect_outcome": "o_angle_cal", "expect_level": "confirmed"}
+{"id": "up1152", "type": "sludge-blanket-analyzer", "answers": ["error", "angle", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1153", "type": "sludge-blanket-analyzer", "answers": ["error", "system"], "expect_outcome": "o_system", "expect_level": "confirmed"}
+{"id": "up1154", "type": "sludge-blanket-analyzer", "answers": ["error", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1155", "type": "sludge-blanket-analyzer", "answers": ["warning", "profile"], "expect_outcome": "o_replace_profile", "expect_level": "confirmed"}
+{"id": "up1156", "type": "sludge-blanket-analyzer", "answers": ["warning", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1157", "type": "sludge-blanket-analyzer", "answers": ["no_display"], "expect_outcome": "o_controller_boundary", "expect_level": "suspected"}
+{"id": "up1158", "type": "sludge-blanket-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
