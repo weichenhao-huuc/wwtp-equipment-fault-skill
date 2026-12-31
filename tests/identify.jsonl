@@ -526,3 +526,7 @@
 {"id": "i528", "text": "E+H CA80AM 氨氮分析仪 试剂耗尽", "expect": "line:ammonia-analyzer-eh-ca80am"}
 {"id": "i529", "text": "CA80AM 光度计失效 717", "expect": "line:ammonia-analyzer-eh-ca80am"}
 {"id": "i530", "text": "湿化学光度比色法氨氮分析仪 标定失败", "expect": "type:ammonia-analyzer"}
+{"id": "i531", "text": "在线总磷分析仪 故障", "expect": "type:total-phosphorus-analyzer"}
+{"id": "i532", "text": "E+H CA80TP 总磷分析仪 标定失败", "expect": "line:total-phosphorus-analyzer-eh-ca80tp"}
+{"id": "i533", "text": "CA80TP 光度计失效 717", "expect": "line:total-phosphorus-analyzer-eh-ca80tp"}
+{"id": "i534", "text": "湿化学光度比色法总磷分析仪 消解反应器温度过高", "expect": "type:total-phosphorus-analyzer"}

@@ -667,3 +667,16 @@
 {"id": "up656", "type": "ammonia-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up657", "type": "ammonia-analyzer", "answers": ["value", "process_range", "fault"], "expect_outcome": "o_process_out_of_spec_fault", "expect_level": "confirmed"}
 {"id": "up658", "type": "ammonia-analyzer", "answers": ["pump", "wear_warning"], "expect_outcome": "o_wear_warning", "expect_level": "confirmed"}
+{"id": "up659", "type": "total-phosphorus-analyzer", "answers": ["display", "power"], "expect_outcome": "o_display_power", "expect_level": "confirmed"}
+{"id": "up660", "type": "total-phosphorus-analyzer", "answers": ["display", "freeze"], "expect_outcome": "o_display_freeze", "expect_level": "confirmed"}
+{"id": "up661", "type": "total-phosphorus-analyzer", "answers": ["value", "unreasonable", "reagent"], "expect_outcome": "o_reagent_supply", "expect_level": "confirmed"}
+{"id": "up662", "type": "total-phosphorus-analyzer", "answers": ["value", "calibration", "failed"], "expect_outcome": "o_calibration_failed", "expect_level": "confirmed"}
+{"id": "up663", "type": "total-phosphorus-analyzer", "answers": ["value", "process_range", "fault"], "expect_outcome": "o_process_out_of_spec_fault", "expect_level": "confirmed"}
+{"id": "up664", "type": "total-phosphorus-analyzer", "answers": ["photometer", "dirty"], "expect_outcome": "o_cuvette_contamination", "expect_level": "confirmed"}
+{"id": "up665", "type": "total-phosphorus-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_leak", "expect_level": "safety"}
+{"id": "up666", "type": "total-phosphorus-analyzer", "answers": ["dosing", "metering_failure"], "expect_outcome": "o_metering_failure", "expect_level": "confirmed"}
+{"id": "up667", "type": "total-phosphorus-analyzer", "answers": ["thermal", "reactor_high"], "expect_outcome": "o_reactor_temp_high", "expect_level": "safety"}
+{"id": "up668", "type": "total-phosphorus-analyzer", "answers": ["thermal", "preheat_high"], "expect_outcome": "o_preheat_high", "expect_level": "safety"}
+{"id": "up669", "type": "total-phosphorus-analyzer", "answers": ["electrical", "output_hold"], "expect_outcome": "o_output_hold", "expect_level": "confirmed"}
+{"id": "up670", "type": "total-phosphorus-analyzer", "answers": ["safety", "cover_fault"], "expect_outcome": "o_cover_fault", "expect_level": "safety"}
+{"id": "up671", "type": "total-phosphorus-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

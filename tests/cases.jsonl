@@ -1170,3 +1170,31 @@
 {"id": "c1163", "kind": "out_of_scope", "text": "实验室氨氮分析仪 校准失败", "expect": null}
 {"id": "c1164", "kind": "out_of_scope", "text": "Hach Amtax sc 氨氮分析仪 试剂耗尽", "expect": null}
 {"id": "c1165", "kind": "out_of_scope", "text": "Hach Amtax sc 氨氮分析仪 校准曲线斜率异常", "expect": null}
+{"id": "c1166", "kind": "diagnose", "text": "CA80TP CA80TP 标定失效或失败——最近一次标定失效、稳定性标准不满足或标定不可靠 标定失败 标定不可靠 最近一次标定已失效 标定日期过久 手动干预自动标定 715", "expect": "total-phosphorus-analyzer-eh-ca80tp-calibration-fault"}
+{"id": "c1167", "kind": "diagnose", "text": "CA80TP CA80TP 未启动测量/标定——操作进行中、试样瓶、无水样、现场总线模式或柱塞泵次数超限 未启动测量 未启动标定 无法启动测量 不能启动标定 操作仍在进行中 未正确使用试样瓶", "expect": "total-phosphorus-analyzer-eh-ca80tp-cannot-start-measurement-calibration"}
+{"id": "c1168", "kind": "diagnose", "text": "CA80TP CA80TP 电流输出故障/无电流输出——调节错误、负载过大、回路分流/对地短路或基本模块故障 电流输出故障 故障电流值 无电流输出 无电流输出信号 负载过大 调节错误", "expect": "total-phosphorus-analyzer-eh-ca80tp-current-output-fault"}
+{"id": "c1169", "kind": "diagnose", "text": "CA80TP CA80TP 比色皿肮脏/覆盖——严重污染，需手动清洗并重新标定 比色皿肮脏 比色皿覆盖 比色皿脏污 718 严重污染 光度计检查", "expect": "total-phosphorus-analyzer-eh-ca80tp-cuvette-contamination"}
+{"id": "c1170", "kind": "diagnose", "text": "CA80TP 设备内部/软件故障 设备内部错误 内部固件错误 241 243 设备故障", "expect": "total-phosphorus-analyzer-eh-ca80tp-device-internal-fault"}
+{"id": "c1171", "kind": "diagnose", "text": "CA80TP CA80TP 消解反应器温度异常——反应器温度未达到目标值或过高（368/369） 反应器 T 低 反应器 T 高 消解反应器温度低 消解反应器温度高 消解温度异常 368", "expect": "total-phosphorus-analyzer-eh-ca80tp-digestion-reactor-temp-fault"}
+{"id": "c1172", "kind": "diagnose", "text": "CA80TP CA80TP 有数值显示但数值恒定不变或仪表不能工作——模块接线错误或操作系统禁用 显示数值恒定不变 仪表不能工作 不能操作 死机 模块接线错误 操作系统处于禁用状态", "expect": "total-phosphorus-analyzer-eh-ca80tp-display-frozen-unresponsive"}
+{"id": "c1173", "kind": "diagnose", "text": "CA80TP CA80TP 显示屏不亮——未接通电源或基本模块故障 显示屏不亮 屏幕不亮 黑屏 CA80TP 显示屏不亮 未接通电源 基本模块故障", "expect": "total-phosphorus-analyzer-eh-ca80tp-display-not-lit"}
+{"id": "c1174", "kind": "diagnose", "text": "CA80TP CA80TP 进样单元/定量失败——进样单元故障、软管接头或液位问题、柱塞泵故障（366/372） 计量单元故障 进样单元故障 定量失败 进样过程错误 柱塞泵故障 366", "expect": "total-phosphorus-analyzer-eh-ca80tp-dosing-unit-fault"}
+{"id": "c1175", "kind": "diagnose", "text": "CA80TP CA80TP 电子模块故障/模块连接/不兼容或模块数据错误——261/262/263/304 电子模块故障 模块连接 检测到不兼容 模块数据错误 电子模块不能正常通信 261", "expect": "total-phosphorus-analyzer-eh-ca80tp-electronic-module-fault"}
+{"id": "c1176", "kind": "diagnose", "text": "CA80TP CA80TP 冷却/加热或样品预热温度异常——外壳温度超范围、冷却/加热单元故障、样品预热温度低/高（360/361/385/386） 冷却/加热 冷却加热单元故障 超出外壳温度范围 未达到样品预热温度 样品预热温度过高 Heating temp. low", "expect": "total-phosphorus-analyzer-eh-ca80tp-heating-cooling-temperature-fault"}
+{"id": "c1177", "kind": "diagnose", "text": "CA80TP CA80TP 泄漏检测——检测到分析仪或样品预处理单元泄漏，检查软管、连接、电磁阀、泄漏传感器和排水口（731） 泄漏检测 检测到泄漏 分析仪泄漏 软管泄漏 排水口泄漏 731", "expect": "total-phosphorus-analyzer-eh-ca80tp-leak-detection"}
+{"id": "c1178", "kind": "diagnose", "text": "CA80TP CA80TP 液体即将耗尽——试剂/标液/清洗液液位低或质保期已过（726/727） 液体即将耗尽 液体不足 液位低 试剂不足 试剂用完 试剂过期", "expect": "total-phosphorus-analyzer-eh-ca80tp-liquid-supply-low"}
+{"id": "c1179", "kind": "diagnose", "text": "CA80TP CA80TP 无样品——抽吸过程进样中断，吸液管道堵塞/泄漏或无进样（930） 无样品 水样中断 进样中断 吸液管道堵塞 粗过滤堵塞 930", "expect": "total-phosphorus-analyzer-eh-ca80tp-no-sample"}
+{"id": "c1180", "kind": "diagnose", "text": "CA80TP CA80TP 输出/测量通道保持激活——功能检查状态，等待保持关闭（216/951-958） 保持激活 输出保持 测量通道保持 通道保持 输出值和测量通道状态保持不变 216", "expect": "total-phosphorus-analyzer-eh-ca80tp-output-hold"}
+{"id": "c1181", "kind": "diagnose", "text": "CA80TP CA80TP 光度计故障或无法通信——光度计连接错误、光源断电或未接通电源（365/717） 光度计故障 光度计失效 光度计无法通信 光度计连接错误 光源断电 365", "expect": "total-phosphorus-analyzer-eh-ca80tp-photometer-fault"}
+{"id": "c1182", "kind": "diagnose", "text": "CA80TP CA80TP 功率消耗/内部电压/电子模块温度/风扇异常——305/370/373/335 功率消耗 总功耗过高 内部电压 电子插件温度高 电子模块温度高 风扇故障", "expect": "total-phosphorus-analyzer-eh-ca80tp-power-fan-fault"}
+{"id": "c1183", "kind": "diagnose", "text": "CA80TP CA80TP 过程值超出规格范围——测量值不确定（S）或无效（F），需更改测量范围和/或标定系统（940/941） 过程值 测量值超出规格范围 测量值不确定 测量值无效 940 941", "expect": "total-phosphorus-analyzer-eh-ca80tp-process-value-out-of-spec"}
+{"id": "c1184", "kind": "diagnose", "text": "CA80TP CA80TP 安全盖板打开或故障——正确安装安全盖板（378/379） 安全盖板打开 安全盖板故障 防护罩打开 防护罩故障 打开防护罩 378", "expect": "total-phosphorus-analyzer-eh-ca80tp-safety-cover-fault"}
+{"id": "c1185", "kind": "diagnose", "text": "CA80TP CA80TP 温度传感器或电磁阀故障——反应器/比色皿/样品预热温度传感器或电磁阀故障（380/381） 温度传感器故障 反应器温度传感器 比色皿温度传感器 样品预热温度传感器 电磁阀故障 电磁阀有问题", "expect": "total-phosphorus-analyzer-eh-ca80tp-temperature-sensor-or-valve-fault"}
+{"id": "c1186", "kind": "diagnose", "text": "CA80TP CA80TP 测量值不合理——输入、标定/调节、试剂/试样、试剂错误、标液浓度、超过质保期或软管连接问题 不合理的测量值 测量值不合理 总磷读数异常 总磷测量不准 CA80TP 测量值异常 输入故障", "expect": "total-phosphorus-analyzer-eh-ca80tp-unreasonable-measurement-value"}
+{"id": "c1187", "kind": "diagnose", "text": "CA80TP CA80TP 泵管/过滤垫/磨损件寿命到期或接近到期——337/714/732/733 泵管 泵软管 过滤垫改变 更换滤网 磨损部件 损耗部件", "expect": "total-phosphorus-analyzer-eh-ca80tp-wear-parts-life"}
+{"id": "c1188", "kind": "out_of_scope", "text": "便携式总磷测定仪 校准失败", "expect": null}
+{"id": "c1189", "kind": "out_of_scope", "text": "实验室总磷光度计 校准失败", "expect": null}
+{"id": "c1190", "kind": "out_of_scope", "text": "正磷酸盐分析仪 无消解 故障", "expect": null}
+{"id": "c1191", "kind": "out_of_scope", "text": "Hach NPW-160 总磷总氮分析仪 试剂耗尽", "expect": null}
+{"id": "c1192", "kind": "out_of_scope", "text": "WTW TresCon P511 总磷分析仪 试剂耗尽", "expect": null}
+{"id": "c1193", "kind": "out_of_scope", "text": "Hach NPW-160 总磷总氮分析仪 消解异常", "expect": null}

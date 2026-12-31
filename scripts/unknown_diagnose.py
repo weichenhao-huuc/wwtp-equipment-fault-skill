@@ -85,6 +85,7 @@ CARD_TO_TYPE = {
     "turbidity_analyzer": "turbidity-analyzer",
     "conductivity_analyzer": "conductivity-analyzer",
     "ammonia_analyzer": "ammonia-analyzer",
+    "total_phosphorus_analyzer": "total-phosphorus-analyzer",
     "vortex_grit_separator": "vortex-grit-separator",
     "uv_disinfection": "uv-disinfection",
     "sodium_hypochlorite_generator": "sodium-hypochlorite-generator",

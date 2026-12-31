@@ -132,3 +132,7 @@
 {"id": "un129", "text": "CA80AM 标定失败", "expect": "type:ammonia-analyzer"}
 {"id": "un130", "text": "Liquiline System CA80AM 试剂耗尽", "expect": "type:ammonia-analyzer"}
 {"id": "un131", "text": "湿化学法氨氮分析仪 717 光度计失效", "expect": "type:ammonia-analyzer"}
+{"id": "un132", "text": "在线总磷分析仪 故障", "expect": "type:total-phosphorus-analyzer"}
+{"id": "un133", "text": "CA80TP 标定失败", "expect": "type:total-phosphorus-analyzer"}
+{"id": "un134", "text": "Liquiline System CA80TP 试剂耗尽", "expect": "type:total-phosphorus-analyzer"}
+{"id": "un135", "text": "湿化学法总磷分析仪 717 光度计失效", "expect": "type:total-phosphorus-analyzer"}
