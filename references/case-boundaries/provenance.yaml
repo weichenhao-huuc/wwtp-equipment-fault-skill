@@ -414,3 +414,15 @@ cases:
     source_url: https://lbnntv.com/pump-donation-revives-nama-khoi-municipality-water-infrastructure/
     note: 'LBNN 2025-01-14 报道，作者 Simon Osuji，《Pump Donation Revives Nama-Khoi Municipality Water Infrastructure》。南非 Nama-Khoi 市 Overberg 饮用水泵站发生泵故障后，KSB 捐赠一台 Etanorm 泵替换；原文未写故障泵品牌/系列/型号，Etanorm 不是故障对象；仅写泵站故障、剩余泵难以满负荷及多方协助修复/捐赠，无故障现象、检查原因、处置结果四要素。只作 C3 边界，不挂载、不计覆盖。'
     excerpt_date: '2026-12-31'
+  imd-grundfos-cr5-7-reverse-rotation-low-head-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-31'
+    source_url: https://industrialmonitordirect.com/zh-hans/blogs/knowledgebase/troubleshooting-grundfos-cr5-7-pump-low-shut-off-head
+    note: 'Industrial Monitor Direct 中文知识库（工业设备/配件销售商商业网站，未署名），2026-06-18。两台 Grundfos CR 5-7 立式多级泵，208 V 三相 60 Hz、2 HP 3450 RPM 电机全压启动；铭牌关断扬程 225.6 ft，排气及单泵运行后仅 172 ft（约 76%）；检查为初始接线相序错误导致反转，调换两相电源线后恢复 225.6 ft。同型号、同“转向错误→换相纠正”机理，但无具名厂/站、来源为商业知识库匿名场景，且症状为关断扬程偏低而非 no-water 条目的“不出水”，按规则只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  grundfos-kappa-corrpack-cr-replacement-2022:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.grundfos.com/ca/fr/about-us/cases/grundfos-cr-pumps-for-trouble-free-operation
+    note: 'Grundfos 官网客户案例（未署名），页面日期 2022-05-23。丹麦 Kappa CorrPack AS 纸板厂冷凝水回送泵，旧泵为他牌、外接冷却水保护轴封不足而反复故障/泄漏，换用带空冷轴封的 Grundfos CR Air-Cooled Top 新泵后运行一年无故障；CR 为替换新泵，不是故障对象，且属高温冷凝水工况，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
