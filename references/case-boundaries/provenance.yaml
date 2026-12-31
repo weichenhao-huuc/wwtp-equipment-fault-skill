@@ -450,3 +450,33 @@ cases:
     source_url: https://m.chinabidding.cn/cgxx/U-vzCfPVV.html
     note: '采购与招标网 2025-11-28《中部区域中心无极水务公司提标托管项目2026年集水池提升泵、含炭废水泵房提升泵、户村泵站提升泵，合计7台潜水电泵委外维修竞争性谈判公告（变更）》。含水泵型号 WQX-X-X（BP） 的中修项目清单（更换叶轮、SKF 机械密封、NTN 轴承、密封环、换油、绕组烘干、泵壳外防腐等），但品牌/完整型号/参数被平台打码，无法确认上海连成 WQX；且为采购公告，无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。'
     excerpt_date: '2026-12-31'
+  cuwa-wusu-waterworks-clo2-overhaul-2024:
+    source_tier: official_web
+    verified_at: '2026-12-31'
+    source_url: https://cuwa.org.cn/category/zonghexinwen/25973.html
+    note: '中国城镇供水排水协会官网 2024-04-08《乌苏市供排水有限责任公司 强化设备维修 保障供水安全》（新疆水协供稿）。乌苏市三水厂对二氧化氯发生器及动力水/进料/投加管路进行维修改造并解体更换内部配件，但未写品牌型号，不能确认 ProMinent Bello Zon CDLb；无具体故障现象、拆检原因和量化修后结果，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  prominent-bello-zon-cdlb-pig-farm-case-2019:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.prominent.com/referral/en/Case-Studies/BelloZon%C2%AE-CDLb-ensures-clean-drinking-water.html
+    note: 'ProMinent 官方案例《BelloZon® CDLb ensures clean drinking water》，比利时匿名养猪场 BelloZon CDLb 12 g/h 新建饮用水消毒项目（文中述 2019-04 安装启动）；无 CDLb 报警/故障/检查/维修，未说明外置 30 l 预储液模块，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  prominent-bello-zon-cdlb-system-hygiene-case:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.prominent.com/en/Practical-Examples/System-hygiene-play-it-safe-with-chlorine-dioxide.html
+    note: 'ProMinent 官网应用案例《System hygiene – play it safe with chlorine dioxide》，荷兰匿名即食沙拉/禽肉加工厂用 Bello Zon CDLb 处理清洗/工艺水解决 listeria 与交叉污染；问题为食品微生物污染而非 CDLb 设备故障，无报警/检查原因/维修结果，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  te-puke-wwtp-huber-step-screen-l-aged-retention-2015:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://www.westernbay.govt.nz/repository/libraries/id:25p4fe6mo17q9stw0v5w/hierarchy/council/projects/documents/2019%20Te%20Puke%20WWTP%20Consent%20Renewals%20-%20Process%20Performance%20Review%20Final.pdf
+    note: 'Western Bay of Plenty District Council 官网公开 AECOM《Process Performance Review Te Puke Wastewater Treatment Plant》（文件名标注 2019，现场检查 2015-06-30）。Te Puke WWTP 备用 Huber Step Screen L（尺寸/栅隙/具体型号不明），操作人员称因设备老化仅能截留 >6–10 mm 物质，不能作为 3 mm 运行格栅的可靠备用；无具体故障现象、拆检确诊原因和本机修复结果，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  renn-road-mud-huber-step-screen-rehab-2026:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://bli-tax.com/wp-content/uploads/2026/11/approved-minutes-10.02.26.pdf
+    note: '美国得克萨斯州 Renn Road Municipal Utility District 2026-10-02 董事会批准会议纪要，仅一句“Mr. Vogler updated the Board regarding the Huber Step Screen and Press rehabilitation project.”；无型号、故障现象、检查原因、施工范围及修复结果，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
