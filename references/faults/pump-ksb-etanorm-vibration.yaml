@@ -218,6 +218,14 @@ causes:
     doc: ksb-etanorm
     section: 8 Table 31-r27
     quote: Defective bearing(s)
+  - type: case
+    case_id: ksb-etanorm-kalle-albert-bearing-vibration-2019
+    title: Predictive maintenance at the Kalle-Albert Industrial Park
+    author: KSB（官方案例，未署名）
+    year: 2025
+    venue: KSB 官网 News on Applications（厂商官方客户案例，页面 2025-07-24，事件 2019-10）
+    note: 同品牌同系列（Etanorm 200-150-400，未写 ETN/ETNF 后缀）系列级旁证：KSB Guard 检测到异常偏高振动并提前识别即将发生的轴承损伤，ISW-Technik 在非关键时段于自有车间修复，避免突然系统故障和非计划停机；原文未给拆检结果、振动实测值或修后复测，不套数值、不计型号级覆盖。 【审计边界：有条件套用】同品牌同系列、非严格型号级；只支撑“异常振动→轴承损伤”的监测/原因链，不支撑拆检确认、磨损量或阈值。
+    quote: After KSB Guard had detected excessive vibrations and output a relevant warning, InfraServ Wiesbaden was informed automatically. Thanks to KSB Guard, ISW-Technik was able to detect impending bearing damage at an early stage – a normal sign of wear that makes bearing replacement necessary at varying intervals depending on the pump’s load.
   cause_key: 8-r27
 safety:
 - clause: 3.2.4
