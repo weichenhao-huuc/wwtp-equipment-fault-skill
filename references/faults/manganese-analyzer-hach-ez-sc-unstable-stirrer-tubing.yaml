@@ -1,0 +1,77 @@
+# 任务181 Hach EZ sc 锰分析仪：EZ sc 锰分析仪分析结果不稳定——搅拌器故障或测量池内管路位置不正确
+id: manganese-analyzer-hach-ez-sc-unstable-stirrer-tubing
+equipment: 在线锰分析仪（Hach EZ sc 系列 EZ1025sc / EZ2725sc 比色法在线锰分析仪）
+applies_to:
+  brand: Hach（哈希）
+  series: EZ sc 系列在线锰分析仪（EZ1025sc / EZ2725sc；EZ-series User Manual DOC0235290633_9ed + 型号数据表 DOC0535335366 + 方法/试剂表 DOC3135394563_2ed）
+  models:
+  - EZ1025sc（溶解锰，Manganese）
+  - EZ2725sc（总锰，Manganese, total）
+title: EZ sc 锰分析仪分析结果不稳定——搅拌器故障或测量池内管路位置不正确
+phenomenon:
+- 分析结果不稳定
+- 测量池搅拌异常
+- 测量池管路位置不对
+- EZ sc 结果波动
+triage:
+- id: q1
+  ask: 核对 EZ sc 分析仪显示/记录中的报警或错误消息原文及已完成的检查，最符合哪一项？
+  why: 按主源手册第 9 节逐行区分可能原因与纠正措施；不把平台其他型号（pH 电极/滴定）原因套到比色法锰分析仪。
+  options:
+  - key: a
+    text: Analysis results are unstable——搅拌器故障（Stirrer is defective）
+    conclude:
+    - c1
+  - key: b
+    text: Analysis results are unstable——反应测量池内管路位置不正确（The position of tubes in the analysis vessel is not correct）
+    conclude:
+    - c2
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按随机手册核对报警原文、诊断/状态画面与现场条件，不套用本条原因。
+causes:
+- id: c1
+  cause: Analysis results are unstable——搅拌器故障（Stirrer is defective）
+  prior: high
+  confirm: 核对主源手册第 9 节消息「Analysis results are unstable」及现场状态，按可能原因「Stirrer is defective」逐项检查；检查反应测量池内有无磁力搅拌子、分析过程中溶液是否被搅拌；清理卡阻或按手册处理搅拌器。
+  fix: 检查反应测量池内有无磁力搅拌子、分析过程中溶液是否被搅拌；清理卡阻或按手册处理搅拌器。
+  note: 主源手册 Section 9 Troubleshooting（印刷页 51，PDF p53）；错误/警告消息：Analysis results are unstable；可能原因：Stirrer is defective。quote 为英文原文，中文为项目译文/操作整理，原文见手册摘录第 4 节与第 2 节 A2 表。
+  sources:
+  - type: manual
+    doc: manganese-analyzer-hach-ez-sc
+    section: Section 9 Troubleshooting 消息（p51–52）
+    quote: Analysis results are unstable
+  - type: manual
+    doc: manganese-analyzer-hach-ez-sc
+    section: Section 9 Troubleshooting 可能原因（p51–52）
+    quote: Stirrer is defective
+  - type: manual
+    doc: manganese-analyzer-hach-ez-sc
+    section: Section 9 Troubleshooting 纠正措施（p51–52）
+    quote: Examine if there is a magnetic stirrer bar in the analysis vessel and if the solution is stirred during analysis.
+- id: c2
+  cause: Analysis results are unstable——反应测量池内管路位置不正确（The position of tubes in the analysis vessel is not correct）
+  prior: high
+  confirm: 核对主源手册第 9 节消息「Analysis results are unstable」及现场状态，按可能原因「The position of tubes in the analysis vessel is not correct」逐项检查；检查测量池内管路位置：排液管在测量池后侧并卡在环槽内，其他管位于液面以上；按手册复位管路。
+  fix: 检查测量池内管路位置：排液管在测量池后侧并卡在环槽内，其他管位于液面以上；按手册复位管路。
+  note: 主源手册 Section 9 Troubleshooting（印刷页 51，PDF p53）；错误/警告消息：Analysis results are unstable；可能原因：The position of tubes in the analysis vessel is not correct。quote 为英文原文，中文为项目译文/操作整理，原文见手册摘录第 4 节与第 2 节 A2 表。
+  sources:
+  - type: manual
+    doc: manganese-analyzer-hach-ez-sc
+    section: Section 9 Troubleshooting 消息（p51–52）
+    quote: Analysis results are unstable
+  - type: manual
+    doc: manganese-analyzer-hach-ez-sc
+    section: Section 9 Troubleshooting 可能原因（p51–52）
+    quote: The position of tubes in the analysis vessel is not correct
+  - type: manual
+    doc: manganese-analyzer-hach-ez-sc
+    section: Section 9 Troubleshooting 纠正措施（p51–52）
+    quote: Examine the position of the tubing in the analysis vessel. Make sure that the drain tubing is at the back side of the analysis vessel and in the ringlets. Other tubing should be above the liquid level.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线比色法锰分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂/清洗液大量泄漏或机柜异常时，立即停机断电并通知合格人员。手册安全门：仅允许合格人员执行安装、维护和故障排除；安装于室内、非危险、无腐蚀性流体、清洁干燥通风温控环境，不直射阳光/热源；进入分析仪前必须断电，维护前断电并防止运动部件夹手，化学品暴露风险须穿戴劳保、查阅 SDS/MSDS、化学品和废液按当地法规处置；可燃试剂时远离热源火花明火、禁止饮食吸烟、局部排风/防爆电器照明、防静电；不混合新旧试剂，使用认证公司试剂，旧试剂按法规处置；更换玻璃组件防割伤；更换保险丝前断电、同类型同电流规格、先查熔断原因；排液/溢流/排气管对大气开放、不得加背压和堵塞。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按主源手册 Section 8 维护（Table 10，印刷页 39–40）及型号方法表：1 天/7 天查看活动报警；7 天/30 天检查泄漏与故障；7 天/30 天准备并更换试剂；90 天清洁分析仪部件和排液管；365 天更换蠕动泵管；按需更换分配器注射器/阀/管路/光度计双蒸水校准/微型泵单向阀/保险丝（电极项属 EZ 平台 pH/滴定型号，不适用于 EZ1025sc/EZ2725sc 比色法锰分析仪）；EZ2725sc 方法表建议每 28 天更换试剂、储备液和标准液（除非另有说明），推荐清洗液为 0.5 M HCl（默认自动清洗未启用）；实际周期、试剂、清洗液和备件以随机手册、铭牌及现场规程为准，未知型号不套用 EZ1025sc/EZ2725sc 数值。

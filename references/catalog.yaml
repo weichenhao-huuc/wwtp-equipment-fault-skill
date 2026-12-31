@@ -3134,6 +3134,40 @@ categories:
               - iron-analyzer-eh-ca80fe-unreasonable-measurement-value
               - iron-analyzer-eh-ca80fe-wear-parts-life
 
+      - id: manganese-analyzer
+        name: 在线锰分析仪/在线总锰/溶解锰分析仪（湿化学比色法）
+        status: active
+        aka: [在线锰分析仪, 在线锰离子分析仪, 在线总锰分析仪, 总锰在线分析仪, 锰离子在线分析仪, 在线溶解锰分析仪, 在线锰监测仪, 水中锰在线分析仪, 在线锰含量分析仪, 在线水质锰分析仪, 锰在线分析仪, manganese analyzer, manganese analyser, online manganese analyzer, online manganese analyser, total manganese analyzer, total manganese analyser, dissolved manganese analyzer, manganese ion analyzer, manganese monitor, manganese-analyzer]
+        typical_locations: [饮用水, 自来水, 原水, 地表水, 地下水, 工艺用水, 循环冷却水, 锅炉补给水, 食品行业原水, 沉淀后水体, 过滤后水体, 工业水处理控制点, 仪表间]
+        traits: [湿化学比色法（EZ sc 平台；EZ2725sc 甲醛肟法 450 nm）, 分析面板与反应测量池, 光度计, 搅拌器, 微型泵/蠕动泵/阀/分配器（按配置）, 触摸屏数据面板, 试剂/标液/清洗液管路, 内置稀释单元（选配）, 标准溶液/试剂 APPC1025 系列]
+        excludes: [便携式/实验室/手持/台式锰分析仪, 锰试纸/试剂盒/比色管, 高锰酸盐指数 CODMn 在线分析仪, 实验室分光光度计/比色计/原子吸收/ICP/ICP-MS/离子色谱仪, pH/ORP/电导率/碱度/硅酸盐/氟化物/磷酸盐/氯化物/钠/铁/铝/铜/锌/镍/铬/铅/砷/汞/镉/硬度/溶解氧/氨氮/总磷/总氮/COD/TOC/硝酸盐/亚硝酸盐/余氯/浊度/悬浮物等其他参数分析仪, 多参数平台其他参数通道, 控制器/变送器主机/SC4500 外部主机/PLC/控制柜, 外置采样泵/管路/过滤/清洗/反冲洗/加药系统, 外部样品预处理或外置多流路阀组]
+        note: >-
+          当前只收 Hach EZ sc 系列在线锰分析仪 EZ1025sc（溶解锰）与 EZ2725sc（总锰）一条 active 线；以 Hach 官方《EZ-series User Manual》（DOC0235290633_9ed，02/2025 Edition 9，58 页，英文）为故障表主源，配合 Hach 官方 EZ sc 锰型号技术数据表（DOC0535335366，6 页）与 EZ2725sc 方法/试剂表（DOC3135394563_2ed，04/2026 Edition 3，8 页）确定型号、量程、试剂和维护；三条均为 cdn.hach.com 官方公开 PDF（official_pdf）。不拼其他品牌或其他参数分析仪，不并入便携式/实验室锰分析仪、试纸/试剂盒、高锰酸盐指数 CODMn 分析仪、实验室分光光度计/比色计、原子吸收/ICP/ICP-MS、离子色谱、其他参数分析仪、多参数平台其他参数通道、外部 SC4500 控制器/PLC/控制柜、外置采样/过滤/清洗/反冲洗/加药系统及外置多流路阀组。主源手册为 EZ 平台通用手册，第 9 节 Troubleshooting（印刷页 51–52，PDF p53–54）共 12 条错误/警告消息；只纳入适用于比色法锰分析仪的 10 条（9-r1 拆 7 个原因/措施 + r2/r5–r12 各 1，共 16 个 cause_key），合并为 12 条条目/16 条原因：unstable-fluidics 4（r1a/r1b/r1c/r1e）、unstable-stirrer-tubing 2（r1d/r1f）、unstable-reagents 1（r1g）、estop-dispenser 1（r2）、result-alarm 1（r5）、sample-alarm 1（r6）、dispenser-alarm 1（r7）、air-pressure-event 1（r8）、di-alarm 1（r9）、calculation-alarm 1（r10）、no-stream-selected 1（r11）、battery-discharged 1（r12）。r3 Sensor pH/mV error、r4 Titration error 及 Section 8 电极/滴定维护属 EZ 平台 pH/滴定型号，仅作边界不立条。型号参数（仅 EZ1025sc/EZ2725sc）：EZ1025sc 溶解锰，无稀释量程 0.002–0.1 / 0.005–0.25 / 0.005–0.5 / 0.01–1 mg/L Mn，内稀释 0.05–5 / 0.1–10 / 0.25–25 / 0.5–50 / 0.75–75 / 1–100 mg/L Mn；比色法；精度优于满量程 2%；无稀释默认/连续 10 min，内稀释默认 15 min/连续 13 min；100–240 VAC 50/60 Hz 最大 120 VA；样品温度 5–30 °C；模拟输出 0–20 或 4–20 mA 最大负载 500 Ω 标准 4 路可选 8 路；数字输出 Profibus DP 或 Modbus RTU；IP44；740×500×340 mm；最大 35 kg。EZ2725sc 总锰，无稀释量程 0.02–1 / 0.004–0.1 / 0.01–0.25 / 0.01–0.5 mg/L Mn(T)，内稀释 0.1–5 / 0.2–10 / 0.5–25 mg/L Mn(T)；甲醛肟比色法 450 nm；精度：0.004–0.1 mg/L 优于满量程 3%，其余优于 2%；无稀释默认 30 min/连续 27 min，内稀释默认/连续 30 min；230 VAC 50/60 Hz 最大 240 VA；样品温度 10–30 °C；数字输出无，可选 Modbus TCP/IP、RTU、Profinet、Profibus DP、EtherNet/IP；其余同表列。环境温度 10–30 °C ±4 °C、湿度 5–95% 非冷凝、试剂保存 10–30 °C、样品压力由外部溢流容器（对大气开放）、流量 100–300 mL/min、颗粒最大 100 µm 且 <0.1 g/L、浊度 <50 NTU、仪表空气无油干燥 0.2–0.5 bar、排液对大气通气最小 Ø32 mm、接地 <1 Ω 且 >2.5 mm²；自动清洗/两点校准（offset 或 slope）/验证频率 6h/12h/每日/每周可编程，建议更换试剂时校准。方法表（EZ2725sc）建议 28 天更换试剂、储备液和标准液，推荐清洗液 0.5 M HCl（默认自动清洗未启用），不混用新旧试剂；试剂/备件：1279142 锰标准液 1000 mg/L；APPC1025-01 缓冲液、APPC1025-02 显色液、APPC1025-03 还原剂、APPC1025-04 EDTA 溶液；EZ2725sc 另 APPC2003-05 总锰硝酸溶液。维护计划（Table 10）：1/7 天查看活动报警，7/30 天泄漏与故障检查、试剂准备与更换，90 天清洁分析仪部件与排液管，365 天更换蠕动泵管，按需更换分配器注射器/阀/管路、光度计双蒸水校准、微型泵单向阀、保险丝（F3 1A、F4 3.15/4 A、F5 500 mA）。安全：仅合格人员操作；维护/接线/换保险丝前断电，防夹手、防化学品暴露（SDS/MSDS、劳保、废液法规处置），可燃试剂防火防爆防静电，不混新旧试剂，玻璃组件防割伤，排液/溢流/排气管对大气开放不得背压，仅用同规格保险丝并先查熔断原因；固定引 CJJ 60-2011 3.2.5/3.1.6。案例：C 岗按任务单 8 类渠道检索同品牌同型号 EZ1025sc/EZ2725sc 四要素公开案例 0 篇、可挂跨品牌同机理弱旁证 0 篇；C3 记 Hach 官方 EZ2003 自来水原水/出厂水应用文章（仅运行正常、无故障四要素）、Hach 官方选型问答/样本（维护与选型宣传）、仪器信息网 EZ 系列铁/锰应用与总锰厂家比对文章（无具体机型故障检修四要素）、CUWA 标准/规程中铁锰异常需检测条文（无分析仪故障案例）、净水技术标准解读文章（无案例）、维普/知网高锰酸盐指数 COD_Mn 在线分析仪故障文章（参数不同，不是锰分析仪）、某电解锰行业在线监测系统应用 PDF（行业工艺废水监测，非 EZ 锰分析仪，品牌/机理不明且无具体厂/机四要素），均不硬挂、不套数值、不计型号级覆盖；12 条条目/16 条原因全部零案例。
+        lines:
+          - id: manganese-analyzer-hach-ez-sc
+            brand: Hach（哈希）
+            series: EZ sc 系列在线锰分析仪（EZ1025sc / EZ2725sc；EZ-series User Manual DOC0235290633_9ed + 型号数据表 DOC0535335366 + 方法/试剂表 DOC3135394563_2ed）
+            models: ["EZ1025sc（溶解锰，Manganese）", "EZ2725sc（总锰，Manganese, total）"]
+            status: active
+            manual: manganese-analyzer-hach-ez-sc
+            aliases: [Hach EZ1025sc, 哈希 EZ1025sc, EZ1025sc, Hach EZ2725sc, 哈希 EZ2725sc, EZ2725sc, Hach EZ sc 锰分析仪, 哈希 EZ sc 在线锰分析仪, 哈希在线锰分析仪, 哈希在线总锰分析仪, 哈希总锰在线分析仪, 哈希总锰分析仪, 哈希在线溶解锰分析仪, 哈希溶解锰分析仪, 哈希锰分析仪, Hach EZ sc manganese analyzer, EZ sc manganese analyzer, manganese-analyzer-hach-ez-sc]
+            note: >-
+              本线只覆盖 Hach 官方《EZ-series User Manual》（DOC0235290633_9ed，02/2025 Edition 9，英文 58 页）第 9 节 Troubleshooting 中适用于比色法锰分析仪的 10 条消息（r1 拆 7 个原因/措施 + r2/r5–r12，共 16 个 cause_key，合并为 12 条条目/16 条原因）；r3 Sensor pH/mV error、r4 Titration error 及 Section 8 电极/滴定维护属 EZ 平台 pH/滴定型号，仅作边界不立条。型号、量程、试剂、维护周期与环境条件仅取同属 Hach EZ sc 官方资料的《EZ sc Manganese Analyzers》数据表（DOC0535335366，6 页）与《EZ2725sc 方法/试剂表》（DOC3135394563_2ed，04/2026 Edition 3，8 页），分别仅适用于 EZ1025sc（溶解锰，0.002–0.1 / 0.005–0.25 / 0.005–0.5 / 0.01–1 mg/L Mn；内稀释至 1–100 mg/L Mn）与 EZ2725sc（总锰，0.02–1 / 0.004–0.1 / 0.01–0.25 / 0.01–0.5 mg/L Mn(T)；内稀释至 0.1–5 / 0.2–10 / 0.5–25 mg/L Mn(T)；甲醛肟法 450 nm），不跨品牌、不跨参数套用。主源手册未给光源寿命、泵管/单向阀/保险丝更换周期、Result alarm 报警上下限，不补造。案例零结果：C 岗按任务单 8 类渠道检索同品牌同型号 EZ1025sc/EZ2725sc 四要素公开案例 0 篇、可挂跨品牌同机理弱旁证 0 篇，全部只进 C3 边界，不挂 active cause、不套数值、不计型号级覆盖。
+            entries:
+              - manganese-analyzer-hach-ez-sc-air-pressure-event
+              - manganese-analyzer-hach-ez-sc-battery-discharged
+              - manganese-analyzer-hach-ez-sc-calculation-alarm
+              - manganese-analyzer-hach-ez-sc-di-alarm
+              - manganese-analyzer-hach-ez-sc-dispenser-alarm
+              - manganese-analyzer-hach-ez-sc-estop-dispenser
+              - manganese-analyzer-hach-ez-sc-no-stream-selected
+              - manganese-analyzer-hach-ez-sc-result-alarm
+              - manganese-analyzer-hach-ez-sc-sample-alarm
+              - manganese-analyzer-hach-ez-sc-unstable-fluidics
+              - manganese-analyzer-hach-ez-sc-unstable-reagents
+              - manganese-analyzer-hach-ez-sc-unstable-stirrer-tubing
+
+
       - id: hardness-analyzer
         name: 在线总硬度/水硬度分析仪（湿化学光度比色法）
         status: active

@@ -240,10 +240,26 @@
 {"id":"un237","text":"CA80FE 控制器主机 显示故障","expect":"unknown"}
 {"id":"un238","text":"沉淀后铁离子升高原因分析","expect":"unknown"}
 {"id":"un239","text":"过滤后铁离子超标 原因分析","expect":"unknown"}
-{"id":"un240","text":"在线锰分析仪 故障","expect":"unknown"}
-{"id": "un241", "text": "在线亚硝酸盐分析仪 读数不合理", "expect": "type:nitrite-analyzer"}
-{"id": "un242", "text": "CA80NO 比色皿污染", "expect": "type:nitrite-analyzer"}
-{"id": "un243", "text": "在线亚硝酸盐监测仪 标定失败", "expect": "type:nitrite-analyzer"}
-{"id": "un244", "text": "污水处理厂出水 在线亚硝酸盐分析仪 无样品", "expect": "type:nitrite-analyzer"}
-{"id": "un245", "text": "nitrite analyzer", "expect": "type:nitrite-analyzer"}
-{"id": "un246", "text": "在线NO2-N分析仪 泄漏", "expect": "type:nitrite-analyzer"}
+{"id":"un240","text":"在线锰分析仪 故障","expect":"type:manganese-analyzer"}
+{"id":"un241","text":"在线亚硝酸盐分析仪 读数不合理","expect":"type:nitrite-analyzer"}
+{"id":"un242","text":"CA80NO 比色皿污染","expect":"type:nitrite-analyzer"}
+{"id":"un243","text":"在线亚硝酸盐监测仪 标定失败","expect":"type:nitrite-analyzer"}
+{"id":"un244","text":"污水处理厂出水 在线亚硝酸盐分析仪 无样品","expect":"type:nitrite-analyzer"}
+{"id":"un245","text":"nitrite analyzer","expect":"type:nitrite-analyzer"}
+{"id":"un246","text":"在线NO2-N分析仪 泄漏","expect":"type:nitrite-analyzer"}
+{"id":"un247","text":"在线锰分析仪 读数异常","expect":"type:manganese-analyzer"}
+{"id":"un248","text":"在线总锰分析仪 故障","expect":"type:manganese-analyzer"}
+{"id":"un249","text":"在线溶解锰分析仪 结果不稳定","expect":"type:manganese-analyzer"}
+{"id":"un250","text":"锰离子在线分析仪 报警","expect":"type:manganese-analyzer"}
+{"id":"un251","text":"EZ1025sc 分析结果不稳定","expect":"type:manganese-analyzer"}
+{"id":"un252","text":"Hach EZ2725sc 样品报警","expect":"type:manganese-analyzer"}
+{"id":"un253","text":"EZ2303 总锰分析仪 故障","expect":"type:manganese-analyzer"}
+{"id":"un254","text":"便携式锰分析仪 故障","expect":"unknown"}
+{"id":"un255","text":"实验室总锰分析仪 故障","expect":"unknown"}
+{"id":"un256","text":"手持式锰离子分析仪 故障","expect":"unknown"}
+{"id":"un257","text":"台式锰分析仪 故障","expect":"unknown"}
+{"id":"un258","text":"锰试纸 显色异常","expect":"unknown"}
+{"id":"un259","text":"高锰酸盐指数在线分析仪 故障","expect":"unknown"}
+{"id":"un260","text":"EZ1025sc 控制器主机 显示故障","expect":"unknown"}
+{"id":"un261","text":"原水锰升高原因分析","expect":"unknown"}
+{"id":"un262","text":"过滤后锰超标 原因分析","expect":"unknown"}

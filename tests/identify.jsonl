@@ -603,9 +603,17 @@
 {"id":"i605","text":"E+H CA80FE 光度计故障","expect":"line:iron-analyzer-eh-ca80fe"}
 {"id":"i606","text":"恩德斯豪斯铁分析仪 无样品","expect":"line:iron-analyzer-eh-ca80fe"}
 {"id":"i607","text":"CA80FE 比色皿脏污","expect":"line:iron-analyzer-eh-ca80fe"}
-{"id": "i608", "text": "在线亚硝酸盐分析仪 CA80NO", "expect": "line:nitrite-analyzer-eh-ca80no"}
-{"id": "i609", "text": "E+H CA80NO 亚硝酸盐分析仪", "expect": "line:nitrite-analyzer-eh-ca80no"}
-{"id": "i610", "text": "在线亚硝酸盐分析仪 故障", "expect": "type:nitrite-analyzer"}
-{"id": "i611", "text": "亚硝酸盐在线监测仪 标定失败", "expect": "type:nitrite-analyzer"}
-{"id": "i612", "text": "nitrite analyzer", "expect": "type:nitrite-analyzer"}
-{"id": "i613", "text": "CA80NO 光度比色法亚硝酸盐分析仪 比色皿污染", "expect": "line:nitrite-analyzer-eh-ca80no"}
+{"id":"i608","text":"在线亚硝酸盐分析仪 CA80NO","expect":"line:nitrite-analyzer-eh-ca80no"}
+{"id":"i609","text":"E+H CA80NO 亚硝酸盐分析仪","expect":"line:nitrite-analyzer-eh-ca80no"}
+{"id":"i610","text":"在线亚硝酸盐分析仪 故障","expect":"type:nitrite-analyzer"}
+{"id":"i611","text":"亚硝酸盐在线监测仪 标定失败","expect":"type:nitrite-analyzer"}
+{"id":"i612","text":"nitrite analyzer","expect":"type:nitrite-analyzer"}
+{"id":"i613","text":"CA80NO 光度比色法亚硝酸盐分析仪 比色皿污染","expect":"line:nitrite-analyzer-eh-ca80no"}
+{"id":"i614","text":"在线锰分析仪 故障","expect":"type:manganese-analyzer"}
+{"id":"i615","text":"在线总锰分析仪 测量结果不稳定","expect":"type:manganese-analyzer"}
+{"id":"i616","text":"在线溶解锰分析仪 结果波动","expect":"type:manganese-analyzer"}
+{"id":"i617","text":"EZ1025sc 分析结果不稳定","expect":"line:manganese-analyzer-hach-ez-sc"}
+{"id":"i618","text":"Hach EZ2725sc 样品报警","expect":"line:manganese-analyzer-hach-ez-sc"}
+{"id":"i619","text":"哈希总锰在线分析仪 报警","expect":"line:manganese-analyzer-hach-ez-sc"}
+{"id":"i620","text":"EZ1025sc 在线溶解锰分析仪 故障","expect":"line:manganese-analyzer-hach-ez-sc"}
+{"id":"i621","text":"EZ2725sc 未选择样品流","expect":"line:manganese-analyzer-hach-ez-sc"}
