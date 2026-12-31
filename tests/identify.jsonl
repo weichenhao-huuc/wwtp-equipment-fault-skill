@@ -1,568 +1,576 @@
-{"id": "i01", "text": "Sulzer J7 启动就跳", "expect": "line:sulzer-j"}
-{"id": "i02", "text": "DESMI XP 的泵流量小", "expect": "line:desmi-xp"}
-{"id": "i03", "text": "连成 WQX 切割泵不出水", "expect": "line:liancheng-wqx"}
-{"id": "i04", "text": "池子里的泵不转了，有嗡嗡声", "expect": "category:pump"}
-{"id": "i05", "text": "泵坏了", "expect": "category:pump"}
-{"id": "i06", "text": "进水渠上的齿耙卡住了", "expect": "type:bar-screen"}
-{"id": "i07", "text": "格栅机齿耙卡住了", "expect": "type:bar-screen"}
-{"id": "i08", "text": "鼓风机房的罗茨风机出口压力不够", "expect": "type:roots-blower"}
-{"id": "i09", "text": "二沉池上的刮泥机不走了", "expect": "type:scraper"}
-{"id": "i10", "text": "污泥脱水机压不出泥", "expect": "category:dewatering"}
-{"id": "i11", "text": "阀门关不严", "expect": "type:gate-valve"}
-{"id": "i12", "text": "不知道是什么东西，就在池子边嗡嗡响", "expect": "unknown"}
-{"id": "i13", "text": "加药间的隔膜泵不打药", "expect": "type:dosing-pump"}
-{"id": "i14", "text": "Sulzer 和 DESMI 哪个好", "expect": "lines:desmi-xp,sulzer-j"}
-{"id": "i15", "text": "格栅机卡了，泵也不转了", "expect": "multi:category:pump,type:bar-screen"}
-{"id": "i16", "text": "南京兰江泵业回转式格栅清污机过载报警", "expect": "line:lanjiang-rotary-screen"}
-{"id": "i17", "text": "回转式格栅除污机链条跑偏", "expect": "line:lanjiang-rotary-screen"}
-{"id": "i18", "text": "切割潜污泵不转", "expect": "type:submersible-cutting-pump"}
-{"id": "i19", "text": "上海连成 WQX 不能起动", "expect": "line:liancheng-wqx"}
-{"id": "i20", "text": "格兰富 SL1 潜污泵电机不启动", "expect": "line:grundfos-sl"}
-{"id": "i21", "text": "格兰富 SLV 泵功耗大", "expect": "line:grundfos-sl"}
-{"id": "i22", "text": "KSB Amarex N 潜污泵不转", "expect": "line:ksb-amarex"}
-{"id": "i23", "text": "Xylem Flygt N 系列潜污泵", "expect": "line:flygt-n"}
-{"id": "i24", "text": "Flygt 3102 潜污泵不启动", "expect": "line:flygt-3102"}
-{"id": "i25", "text": "飞力 N 3153 潜污泵不出水", "expect": "line:flygt-3153"}
-{"id": "i26", "text": "Flygt 3127 潜污泵不启动", "expect": "line:flygt-3127"}
-{"id": "i27", "text": "飞力 3127 电机保护跳闸", "expect": "line:flygt-3127"}
-{"id": "i28", "text": "Flygt 3085 潜污泵不启动", "expect": "line:flygt-3085"}
-{"id": "i29", "text": "飞力 3085 电机保护跳闸", "expect": "line:flygt-3085"}
-{"id": "i30", "text": "华东风机 HDSR 罗茨鼓风机不转", "expect": "line:huadong-hdsr"}
-{"id": "i31", "text": "HDSR-125 罗茨风机风量不足", "expect": "line:huadong-hdsr"}
-{"id": "i32", "text": "罗茨鼓风机不转", "expect": "type:roots-blower"}
-{"id": "i33", "text": "Flygt 3153 不启动", "expect": "line:flygt-3153"}
-{"id": "i34", "text": "飞力 3153 电机保护跳闸", "expect": "line:flygt-3153"}
-{"id": "i35", "text": "3153 切割泵流量不足", "expect": "line:flygt-3153"}
-{"id": "i36", "text": "3153 泵不转", "expect": "line:flygt-3153"}
-{"id": "i37", "text": "百事德 BKW 罗茨鼓风机不转", "expect": "line:baishide-bkw"}
-{"id": "i38", "text": "BKW 型三叶罗茨风机风量不足", "expect": "line:baishide-bkw"}
-{"id": "i39", "text": "百事德 BKW 风机振动大", "expect": "line:baishide-bkw"}
-{"id": "i40", "text": "BKW 罗茨鼓风机漏油", "expect": "line:baishide-bkw"}
-{"id": "i41", "text": "百事德 BK 型罗茨风机", "expect": "line:baishide-bk"}
-{"id": "i42", "text": "锦工 JGR 三叶罗茨鼓风机", "expect": "line:jingong-jgr"}
-{"id": "i43", "text": "JGR 罗茨鼓风机不转", "expect": "line:jingong-jgr"}
-{"id": "i44", "text": "章丘锦工罗茨风机风量小", "expect": "line:jingong-jgr"}
-{"id": "i45", "text": "山东锦工 JGR 电机过热", "expect": "line:jingong-jgr"}
-{"id": "i46", "text": "锦工风机超压", "expect": "line:jingong-jgr"}
-{"id": "i47", "text": "章丘丰源罗茨鼓风机", "expect": "line:fengyuan-fsr"}
-{"id": "i48", "text": "丰源 FSR 罗茨风机", "expect": "line:fengyuan-fsr"}
-{"id": "i49", "text": "山东丰源罗茨风机", "expect": "line:fengyuan-fsr"}
-{"id": "i50", "text": "丰源罗茨鼓风机风量小", "expect": "line:fengyuan-fsr"}
-{"id": "i51", "text": "丰源 FSR 漏油", "expect": "line:fengyuan-fsr"}
-{"id": "i52", "text": "KSB Amarex N S 32-160 切割泵", "expect": "line:ksb-amarex-ns"}
-{"id": "i53", "text": "Amarex NS 切割潜污泵", "expect": "line:ksb-amarex-ns"}
-{"id": "i54", "text": "凯士比切割泵", "expect": "line:ksb-amarex-ns"}
-{"id": "i55", "text": "KSB 切割泵", "expect": "line:ksb-amarex-ns"}
-{"id": "i56", "text": "KSB Amarex N 潜污泵", "expect": "line:ksb-amarex"}
-{"id": "i57", "text": "Flygt 3069 潜污泵", "expect": "line:flygt-3069"}
-{"id": "i58", "text": "飞力 3069", "expect": "line:flygt-3069"}
-{"id": "i59", "text": "Xylem N 3069", "expect": "line:flygt-3069"}
-{"id": "i60", "text": "3069 潜污泵", "expect": "line:flygt-3069"}
-{"id": "i61", "text": "N 3069 系列潜污泵", "expect": "line:flygt-3069"}
-{"id": "i62", "text": "Flygt 3171 潜污泵", "expect": "line:flygt-3171"}
-{"id": "i63", "text": "飞力 N3171", "expect": "line:flygt-3171"}
-{"id": "i64", "text": "3171 泵跳闸", "expect": "line:flygt-3171"}
-{"id": "i65", "text": "N 3171 系列潜污泵", "expect": "line:flygt-3171"}
-{"id": "i66", "text": "3171.181 潜污泵", "expect": "line:flygt-3171"}
-{"id": "i67", "text": "Flygt N3306", "expect": "line:flygt-3306"}
-{"id": "i68", "text": "Flygt 3202 潜污泵", "expect": "line:flygt-3202"}
-{"id": "i69", "text": "飞力 N3202", "expect": "line:flygt-3202"}
-{"id": "i70", "text": "3202 泵跳闸", "expect": "line:flygt-3202"}
-{"id": "i71", "text": "N 3202 系列潜污泵", "expect": "line:flygt-3202"}
-{"id": "i72", "text": "3202.870 潜污泵", "expect": "line:flygt-3202"}
-{"id": "i73", "text": "Xylem 3202 潜污泵", "expect": "line:flygt-3202"}
-{"id": "i74", "text": "Flygt 3301 潜污泵", "expect": "line:flygt-3301"}
-{"id": "i75", "text": "飞力 N3301", "expect": "line:flygt-3301"}
-{"id": "i76", "text": "3301 泵跳闸", "expect": "line:flygt-3301"}
-{"id": "i77", "text": "N 3301 系列潜污泵", "expect": "line:flygt-3301"}
-{"id": "i78", "text": "3301 系列潜污泵", "expect": "line:flygt-3301"}
-{"id": "i79", "text": "Xylem 3301 潜污泵", "expect": "line:flygt-3301"}
-{"id": "i80", "text": "Flygt 3312 潜污泵", "expect": "line:flygt-3312"}
-{"id": "i81", "text": "飞力 N3312", "expect": "line:flygt-3312"}
-{"id": "i82", "text": "3312 泵跳闸", "expect": "line:flygt-3312"}
-{"id": "i83", "text": "N 3312 系列潜污泵", "expect": "line:flygt-3312"}
-{"id": "i84", "text": "3312 系列潜污泵", "expect": "line:flygt-3312"}
-{"id": "i85", "text": "Xylem 3312 潜污泵", "expect": "line:flygt-3312"}
-{"id": "i86", "text": "Flygt 3315 潜污泵", "expect": "line:flygt-3315"}
-{"id": "i87", "text": "飞力 N3315", "expect": "line:flygt-3315"}
-{"id": "i88", "text": "3315 泵跳闸", "expect": "line:flygt-3315"}
-{"id": "i89", "text": "N 3315 系列潜污泵", "expect": "line:flygt-3315"}
-{"id": "i90", "text": "3315 系列潜污泵", "expect": "line:flygt-3315"}
-{"id": "i91", "text": "Xylem 3315 潜污泵", "expect": "line:flygt-3315"}
-{"id": "i92", "text": "Flygt 3356 潜污泵", "expect": "line:flygt-3356"}
-{"id": "i93", "text": "飞力 N3356", "expect": "line:flygt-3356"}
-{"id": "i94", "text": "3356 泵跳闸", "expect": "line:flygt-3356"}
-{"id": "i95", "text": "N 3356 系列潜污泵", "expect": "line:flygt-3356"}
-{"id": "i96", "text": "3356 系列潜污泵", "expect": "line:flygt-3356"}
-{"id": "i97", "text": "Xylem 3356 潜污泵", "expect": "line:flygt-3356"}
-{"id": "i98", "text": "Flygt 3400 潜污泵", "expect": "line:flygt-3400"}
-{"id": "i99", "text": "飞力 N3400", "expect": "line:flygt-3400"}
-{"id": "i100", "text": "3400 泵跳闸", "expect": "line:flygt-3400"}
-{"id": "i101", "text": "N 3400 系列潜污泵", "expect": "line:flygt-3400"}
-{"id": "i102", "text": "3400 系列潜污泵", "expect": "line:flygt-3400"}
-{"id": "i103", "text": "Xylem 3400 潜污泵", "expect": "line:flygt-3400"}
-{"id": "i104", "text": "Flygt 3531 潜污泵", "expect": "line:flygt-3531"}
-{"id": "i105", "text": "飞力 N3531", "expect": "line:flygt-3531"}
-{"id": "i106", "text": "3531 泵跳闸", "expect": "line:flygt-3531"}
-{"id": "i107", "text": "N 3531 系列潜污泵", "expect": "line:flygt-3531"}
-{"id": "i108", "text": "3531 系列潜污泵", "expect": "line:flygt-3531"}
-{"id": "i109", "text": "Xylem NZ 3531 潜污泵", "expect": "line:flygt-3531"}
-{"id": "i110", "text": "Flygt 3231 潜污泵", "expect": "line:flygt-3231"}
-{"id": "i111", "text": "飞力 N3231", "expect": "line:flygt-3231"}
-{"id": "i112", "text": "3231 泵跳闸", "expect": "line:flygt-3231"}
-{"id": "i113", "text": "N 3231 系列潜污泵", "expect": "line:flygt-3231"}
-{"id": "i114", "text": "3231 系列潜污泵", "expect": "line:flygt-3231"}
-{"id": "i115", "text": "Xylem NP3231 潜污泵", "expect": "line:flygt-3231"}
-{"id": "i116", "text": "Flygt 3306 潜污泵", "expect": "line:flygt-3306"}
-{"id": "i117", "text": "飞力 N3306", "expect": "line:flygt-3306"}
-{"id": "i118", "text": "3306 泵跳闸", "expect": "line:flygt-3306"}
-{"id": "i119", "text": "N 3306 系列潜污泵", "expect": "line:flygt-3306"}
-{"id": "i120", "text": "3306 系列潜污泵", "expect": "line:flygt-3306"}
-{"id": "i121", "text": "Xylem NP3306 潜污泵", "expect": "line:flygt-3306"}
-{"id": "i122", "text": "ABS XFP 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i123", "text": "Sulzer ABS XFP 100E 不启动", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i124", "text": "XFP 100E-CB1", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i125", "text": "ABS XFP PE3 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i126", "text": "XFP 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i127", "text": "Sulzer ABS 潜污泵", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i128", "text": "ABS XFP 100G-CB1 频繁启停", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i129", "text": "苏尔寿 ABS XFP PE3", "expect": "line:abs-xfp-pe1-pe3"}
-{"id": "i130", "text": "EBARA DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i131", "text": "EBARA DKEXU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i132", "text": "DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i133", "text": "DKEXU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i134", "text": "荏原 DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i135", "text": "荏原 DKEXU 100DKEU", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i136", "text": "EBARA 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i137", "text": "50DKEU461.5", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i138", "text": "南方泵业 WQ 潜污泵", "expect": "line:cnp-wq"}
-{"id": "i139", "text": "南方泵业 潜污泵", "expect": "line:cnp-wq"}
-{"id": "i140", "text": "南泵 WQ", "expect": "line:cnp-wq"}
-{"id": "i141", "text": "CNP WQ 潜污泵", "expect": "line:cnp-wq"}
-{"id": "i142", "text": "WQF 潜污泵", "expect": "line:cnp-wq"}
-{"id": "i143", "text": "WQ-QG 潜污泵", "expect": "line:cnp-wq"}
-{"id": "i144", "text": "40WQ5-7-0.37", "expect": "line:cnp-wq"}
-{"id": "i145", "text": "WQ(JY) 搅匀型潜污泵", "expect": "line:cnp-wq"}
-{"id": "i146", "text": "上海连成 WQ(II) 潜污泵", "expect": "line:liancheng-wq2"}
-{"id": "i147", "text": "上海连成 小型潜污泵", "expect": "line:liancheng-wq2"}
-{"id": "i148", "text": "连成 WQ2", "expect": "line:liancheng-wq2"}
-{"id": "i149", "text": "WQ(II) 潜污泵", "expect": "line:liancheng-wq2"}
-{"id": "i150", "text": "50WQ(II)15-8-0.75", "expect": "line:liancheng-wq2"}
-{"id": "i151", "text": "150WQ(II)150-10-7.5", "expect": "line:liancheng-wq2"}
-{"id": "i152", "text": "上海连成 小型潜水排污泵", "expect": "line:liancheng-wq2"}
-{"id": "i153", "text": "上海连成 WQX 不出水", "expect": "line:liancheng-wqx"}
-{"id": "i154", "text": "Wilo-Rexa PRO-S04", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i155", "text": "威乐 Rexa PRO-S04 切割泵", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i156", "text": "威乐 Rexa PRO-S04 潜污泵", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i157", "text": "Rexa PRO-S04", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i158", "text": "Wilo Rexa PRO-S04 切碎泵", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i159", "text": "威乐 S04", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i160", "text": "Wilo-Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i161", "text": "Wilo-Rexa PRO-S04 切割型潜水排污泵", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i162", "text": "格兰富 SE/SL 9-30 kW 潜污泵", "expect": "line:grundfos-se-sl"}
-{"id": "i163", "text": "SE and SL 9-30 kW", "expect": "line:grundfos-se-sl"}
-{"id": "i164", "text": "格兰富 SE SL 9-30 kW", "expect": "line:grundfos-se-sl"}
-{"id": "i165", "text": "Grundfos SE/SL 9-30 kW", "expect": "line:grundfos-se-sl"}
-{"id": "i166", "text": "SE/SL 9-30 kW Generation A", "expect": "line:grundfos-se-sl"}
-{"id": "i167", "text": "SL1.110.200.220.4.52M.EX.51D 不出水", "expect": "line:grundfos-sl"}
-{"id": "i168", "text": "格兰富 SL1 不出水", "expect": "line:grundfos-sl"}
-{"id": "i169", "text": "SLV 振动大", "expect": "line:grundfos-sl"}
-{"id": "i170", "text": "SE/SL frame size 56", "expect": "unknown"}
-{"id": "i171", "text": "格兰富 SE and SL 9-30 kW 潜水排污泵", "expect": "line:grundfos-se-sl"}
-{"id": "i172", "text": "KSB Amarex KRT 潜污泵", "expect": "line:ksb-amarex-krt"}
-{"id": "i173", "text": "Amarex KRT", "expect": "line:ksb-amarex-krt"}
-{"id": "i174", "text": "KSB KRT 不出水", "expect": "line:ksb-amarex-krt"}
-{"id": "i175", "text": "KRT 潜污泵", "expect": "line:ksb-amarex-krt"}
-{"id": "i176", "text": "Amarex KRT K 200-400", "expect": "line:ksb-amarex-krt"}
-{"id": "i177", "text": "KSB Amarex N 不出水", "expect": "line:ksb-amarex"}
-{"id": "i178", "text": "Amarex N S 32-160 切割泵", "expect": "line:ksb-amarex-ns"}
-{"id": "i179", "text": "KSB KRTK", "expect": "line:ksb-amarex-krt"}
-{"id": "i180", "text": "Amarex KRT S 型切割叶轮", "expect": "line:ksb-amarex-krt"}
-{"id": "i181", "text": "凯士比 Amarex KRT 流量不足", "expect": "line:ksb-amarex-krt"}
-{"id": "i182", "text": "威乐 Rexa PRO-S03 潜水泵", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i183", "text": "Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i184", "text": "威乐 S03 切割泵", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i185", "text": "PRO-S03 潜污泵", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i186", "text": "Wilo S03 不出水", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i187", "text": "Wilo-Rexa PRO-S04 潜污泵", "expect": "line:wilo-rexa-pro-s04"}
-{"id": "i188", "text": "S03 切割泵", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i189", "text": "Rexa PRO S03", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i190", "text": "威乐 Rexa PRO-S03 密封室报警", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i191", "text": "Rexa PRO-S03 水泵不启动", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i192", "text": "EBARA DL W/C", "expect": "line:ebara-dlwc"}
-{"id": "i193", "text": "EBARA DLWC 切割泵", "expect": "line:ebara-dlwc"}
-{"id": "i194", "text": "65DLW/C", "expect": "line:ebara-dlwc"}
-{"id": "i195", "text": "100DLB W/C 切割泵", "expect": "line:ebara-dlwc"}
-{"id": "i196", "text": "荏原 DL W/C 潜污泵", "expect": "line:ebara-dlwc"}
-{"id": "i197", "text": "DL W/C 切割泵", "expect": "line:ebara-dlwc"}
-{"id": "i198", "text": "EBARA DL W/C 不启动", "expect": "line:ebara-dlwc"}
-{"id": "i199", "text": "EBARA DL W/C 过电流", "expect": "line:ebara-dlwc"}
-{"id": "i200", "text": "EBARA DKEU 潜污泵", "expect": "line:ebara-dkeu-dkexu"}
-{"id": "i201", "text": "80DLW/C", "expect": "line:ebara-dlwc"}
-{"id": "i202", "text": "EBARA DL W/C 流量不足", "expect": "line:ebara-dlwc"}
-{"id": "i203", "text": "EBARA DRS 40", "expect": "unknown"}
-{"id": "i204", "text": "Wilo-Rexa MINI3-S", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i205", "text": "威乐 Rexa MINI3-S 潜污泵", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i206", "text": "Rexa MINI3-S03/M008-523/P", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i207", "text": "MINI3-S 切割泵", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i208", "text": "Rexa MINI3-S", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i209", "text": "Wilo-Rexa MINI3-S 不启动", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i210", "text": "MINI3-S 流量不足", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i211", "text": "Wilo-Rexa MINI3-S 不出水", "expect": "line:wilo-rexa-mini3-s"}
-{"id": "i212", "text": "Rexa MINI3", "expect": "unknown"}
-{"id": "i213", "text": "Wilo-Rexa PRO-S03", "expect": "line:wilo-rexa-pro-s03"}
-{"id": "i214", "text": "ProMinent Sigma/2 Basic S2Ba 隔膜计量泵", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i215", "text": "普罗名特 Sigma/2 Basic S2Ba 加药泵", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i216", "text": "S2Ba 计量泵 不上量", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i217", "text": "Sigma/2 Basic S2Ba 电机过热", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i218", "text": "S2Ba 隔膜破裂传感器触发", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i219", "text": "S2Ba 背板漏液", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i220", "text": "ProMinent S2Ba 溢流阀漏液", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i221", "text": "Sigma 2 Basic S2Ba 压力不足", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i222", "text": "Sigma/2 Basic S2Ca", "expect": "unknown"}
-{"id": "i223", "text": "Sigma/2 Basic S2Cb", "expect": "unknown"}
-{"id": "i224", "text": "S2Ca 计量泵", "expect": "type:dosing-pump"}
-{"id": "i225", "text": "ProMinent alpha 计量泵", "expect": "type:dosing-pump"}
-{"id": "i226", "text": "DDA 计量泵", "expect": "line:dosing-pump-grundfos-dda"}
-{"id": "i227", "text": "计量泵", "expect": "type:dosing-pump"}
-{"id": "i228", "text": "S2Ba", "expect": "line:prominent-sigma2-s2ba"}
-{"id": "i229", "text": "立丰 MDS410 叠螺脱水机", "expect": "line:lifeng-mds410"}
-{"id": "i230", "text": "立丰叠螺机", "expect": "line:lifeng-mds410"}
-{"id": "i231", "text": "MDS-412 叠螺机", "expect": "line:lifeng-mds410"}
-{"id": "i232", "text": "MDS-413 叠螺脱水机", "expect": "line:lifeng-mds410"}
-{"id": "i233", "text": "MDS410 电机过热", "expect": "line:lifeng-mds410"}
-{"id": "i234", "text": "MDS-411 安全标签", "expect": "line:lifeng-mds410"}
-{"id": "i235", "text": "MDS410", "expect": "line:lifeng-mds410"}
-{"id": "i236", "text": "叠螺机", "expect": "type:screw-press"}
-{"id": "i237", "text": "叠螺脱水机", "expect": "type:screw-press"}
-{"id": "i238", "text": "MDS510 叠螺机", "expect": "type:screw-press"}
-{"id": "i239", "text": "MDS510", "expect": "unknown"}
-{"id": "i240", "text": "MDS200", "expect": "unknown"}
-{"id": "i241", "text": "ABS RW 400 潜水搅拌器", "expect": "line:abs-rw400-650-ng"}
-{"id": "i242", "text": "ABS RW 650 NG 潜水搅拌器", "expect": "line:abs-rw400-650-ng"}
-{"id": "i243", "text": "Sulzer ABS RW 650 搅拌器", "expect": "line:abs-rw400-650-ng"}
-{"id": "i244", "text": "RW 6533 潜水搅拌器", "expect": "line:abs-rw400-650-ng"}
-{"id": "i245", "text": "RW 4021", "expect": "line:abs-rw400-650-ng"}
-{"id": "i246", "text": "潜水搅拌器", "expect": "type:submersible-mixer"}
-{"id": "i247", "text": "潜水推流器", "expect": "type:submersible-mixer"}
-{"id": "i248", "text": "Flygt 潜水搅拌器", "expect": "type:submersible-mixer"}
-{"id": "i249", "text": "RW 400 LW 潜水搅拌器", "expect": "type:submersible-mixer"}
-{"id": "i250", "text": "NETZSCH NEMO NM BY 螺杆泵", "expect": "line:netzsch-nemo-nm-by"}
-{"id": "i251", "text": "NEMO NM BY", "expect": "line:netzsch-nemo-nm-by"}
-{"id": "i252", "text": "NM090BY", "expect": "line:netzsch-nemo-nm-by"}
-{"id": "i253", "text": "NM 038 BY 螺杆泵", "expect": "line:netzsch-nemo-nm-by"}
-{"id": "i254", "text": "耐驰 NM BY 螺杆泵", "expect": "line:netzsch-nemo-nm-by"}
-{"id": "i255", "text": "螺杆泵", "expect": "type:screw-pump"}
-{"id": "i256", "text": "单螺杆泵", "expect": "type:screw-pump"}
-{"id": "i257", "text": "NETZSCH NEMO NS 螺杆泵", "expect": "type:screw-pump"}
-{"id": "i258", "text": "NEMO NS", "expect": "unknown"}
-{"id": "i259", "text": "Mono 螺杆泵", "expect": "type:screw-pump"}
-{"id": "i260", "text": "百事德 BK 罗茨鼓风机", "expect": "line:baishide-bk"}
-{"id": "i261", "text": "BK 型三叶罗茨风机", "expect": "line:baishide-bk"}
-{"id": "i262", "text": "百事德 BK 罗茨风机不转", "expect": "line:baishide-bk"}
-{"id": "i263", "text": "BK 型罗茨鼓风机风量不足", "expect": "line:baishide-bk"}
-{"id": "i264", "text": "百事德 BK 风机振动大", "expect": "line:baishide-bk"}
-{"id": "i265", "text": "BK 型三叶罗茨鼓风机漏油", "expect": "line:baishide-bk"}
-{"id": "i266", "text": "龙粤带式压滤机", "expect": "line:longyue-belt-filter"}
-{"id": "i267", "text": "广州龙粤环保带式压滤机", "expect": "line:longyue-belt-filter"}
-{"id": "i268", "text": "龙粤 DYJ2000P1", "expect": "line:longyue-belt-filter"}
-{"id": "i269", "text": "龙粤带式脱水机", "expect": "line:longyue-belt-filter"}
-{"id": "i270", "text": "龙粤渣泥带式脱水机", "expect": "line:longyue-belt-filter"}
-{"id": "i271", "text": "龙粤辊式脱水机", "expect": "line:longyue-belt-filter"}
-{"id": "i272", "text": "龙粤环保带式压滤机", "expect": "line:longyue-belt-filter"}
-{"id": "i273", "text": "如克转鼓格栅", "expect": "line:ruke-drum-screen"}
-{"id": "i274", "text": "江苏如克环保 转鼓式格栅除污机", "expect": "line:ruke-drum-screen"}
-{"id": "i275", "text": "如克 RZGS 转鼓式格栅", "expect": "line:ruke-drum-screen"}
-{"id": "i276", "text": "RUKE 转鼓式螺旋格栅除污机", "expect": "line:ruke-drum-screen"}
-{"id": "i277", "text": "如克环保转鼓细格栅", "expect": "line:ruke-drum-screen"}
-{"id": "i278", "text": "转鼓式格栅除污机", "expect": "type:drum-screen"}
-{"id": "i279", "text": "转鼓格栅", "expect": "type:drum-screen"}
-{"id": "i280", "text": "如克转鼓格栅电机过载", "expect": "line:ruke-drum-screen"}
-{"id": "i281", "text": "金凯地压滤机", "expect": "line:plate-filter-jinkaidi"}
-{"id": "i282", "text": "佛山金凯地厢式压滤机", "expect": "line:plate-filter-jinkaidi"}
-{"id": "i283", "text": "金凯地环保工程板框压滤机", "expect": "line:plate-filter-jinkaidi"}
-{"id": "i284", "text": "金凯地隔膜压滤机", "expect": "line:plate-filter-jinkaidi"}
-{"id": "i285", "text": "板框压滤机", "expect": "type:plate-filter"}
-{"id": "i286", "text": "厢式压滤机", "expect": "type:plate-filter"}
-{"id": "i287", "text": "隔膜压滤机", "expect": "type:plate-filter"}
-{"id": "i288", "text": "金凯地高压压滤机", "expect": "line:plate-filter-jinkaidi"}
-{"id": "i289", "text": "离心脱水机", "expect": "type:decanter"}
-{"id": "i290", "text": "卧螺离心机", "expect": "type:decanter"}
-{"id": "i291", "text": "卧螺", "expect": "type:decanter"}
-{"id": "i292", "text": "智楷卧螺离心机", "expect": "line:decanter-zhikai"}
-{"id": "i293", "text": "智楷离心脱水机", "expect": "line:decanter-zhikai"}
-{"id": "i294", "text": "成都智楷离心机", "expect": "line:decanter-zhikai"}
-{"id": "i295", "text": "智楷分离卧螺沉降离心机", "expect": "line:decanter-zhikai"}
-{"id": "i296", "text": "唐山天兴CG7D-6000刮泥机", "expect": "line:tianxing-cg7d"}
-{"id": "i297", "text": "天兴刮泥机", "expect": "line:tianxing-cg7d"}
-{"id": "i298", "text": "中心传动刮泥机", "expect": "type:scraper"}
-{"id": "i299", "text": "上海沪工 HD741H 液动止回蝶阀", "expect": "line:valve-hugong-hd741h"}
-{"id": "i300", "text": "杜安环保 WLS300-N 无轴螺旋输送机", "expect": "line:screw-conveyor-duan-wls"}
-{"id": "i301", "text": "江苏蔚联 QLD-50 电动螺杆启闭机", "expect": "line:penstock-weilian-qld"}
-{"id": "i302", "text": "智拓博 B 系列气悬浮离心鼓风机", "expect": "line:centrifugal-blower-zturbo-b"}
-{"id": "i303", "text": "电动螺杆启闭机", "expect": "type:penstock"}
-{"id": "i304", "text": "离心鼓风机", "expect": "type:centrifugal-blower"}
-{"id": "i305", "text": "上海斯频德 CT-500 冷却塔", "expect": "line:cooling-tower-sprintf-ct"}
-{"id": "i306", "text": "冷却塔", "expect": "type:cooling-tower"}
-{"id": "i307", "text": "通用 ZCX 型中心传动单管吸泥机", "expect": "line:suction-dredger-zcx"}
-{"id": "i308", "text": "ZCX 单管吸泥机", "expect": "line:suction-dredger-zcx"}
-{"id": "i309", "text": "中心传动单管吸泥机", "expect": "type:suction-dredger"}
-{"id": "i310", "text": "川源表曝机", "expect": "line:surface-aerator-gsd"}
-{"id": "i311", "text": "GSD SAR 表面曝气机", "expect": "line:surface-aerator-gsd"}
-{"id": "i312", "text": "表面曝气机", "expect": "type:surface-aerator"}
-{"id": "i313", "text": "如克 PD-500 皮带输送机", "expect": "line:belt-conveyor-ruke"}
-{"id": "i314", "text": "如克 PD 型皮带输送机", "expect": "line:belt-conveyor-ruke"}
-{"id": "i315", "text": "皮带输送机", "expect": "type:belt-conveyor"}
-{"id": "i316", "text": "恒丰泰顶入式搅拌装置", "expect": "line:mixer-hengfengtai"}
-{"id": "i317", "text": "恒丰泰搅拌机", "expect": "line:mixer-hengfengtai"}
-{"id": "i318", "text": "立式搅拌机", "expect": "type:mixer"}
-{"id": "i319", "text": "格兰富DDA计量泵", "expect": "line:dosing-pump-grundfos-dda"}
-{"id": "i320", "text": "格兰富 SMART Digital DDA", "expect": "line:dosing-pump-grundfos-dda"}
-{"id": "i321", "text": "DDA加药泵", "expect": "line:dosing-pump-grundfos-dda"}
-{"id": "i322", "text": "Marley NC 冷却塔", "expect": "line:cooling-tower-marley-nc"}
-{"id": "i323", "text": "马利 NC 钢结构冷却塔", "expect": "line:cooling-tower-marley-nc"}
-{"id": "i324", "text": "SPX NC 冷却塔", "expect": "line:cooling-tower-marley-nc"}
-{"id": "i325", "text": "景津 KZG-U 压滤机", "expect": "line:plate-filter-jingjin-kzg"}
-{"id": "i326", "text": "景津压滤机", "expect": "line:plate-filter-jingjin-kzg"}
-{"id": "i327", "text": "景津高效快开压滤机", "expect": "line:plate-filter-jingjin-kzg"}
-{"id": "i328", "text": "SEEPEX BN 2-12S 单螺杆泵", "expect": "line:screw-pump-seepex-bn"}
-{"id": "i329", "text": "西派克 BN 5-12S 螺杆泵", "expect": "line:screw-pump-seepex-bn"}
-{"id": "i330", "text": "SEEPEX BN 17-12S 螺杆泵", "expect": "line:screw-pump-seepex-bn"}
-{"id": "i331", "text": "西派克 BN 单螺杆泵", "expect": "line:screw-pump-seepex-bn"}
-{"id": "i332", "text": "SEEPEX MD 0015-24 螺杆泵", "expect": "type:screw-pump"}
-{"id": "i333", "text": "KSB Amamix 潜水搅拌器", "expect": "line:mixer-ksb-amamix"}
-{"id": "i334", "text": "Amamix 300 潜水搅拌器", "expect": "line:mixer-ksb-amamix"}
-{"id": "i335", "text": "凯士比 Amamix", "expect": "line:mixer-ksb-amamix"}
-{"id": "i336", "text": "KSB Amamix 200", "expect": "line:mixer-ksb-amamix"}
-{"id": "i337", "text": "Amamix 600", "expect": "line:mixer-ksb-amamix"}
-{"id": "i338", "text": "Amamix direct 潜水搅拌器", "expect": "type:submersible-mixer"}
-{"id": "i339", "text": "Amaprop 推流器", "expect": "line:mixer-ksb-amaprop"}
-{"id": "i340", "text": "同臣 TECH 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
-{"id": "i341", "text": "上海同臣环保 TECHASE 叠螺机", "expect": "line:screw-press-techase-tech"}
-{"id": "i342", "text": "TECH-101 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
-{"id": "i343", "text": "TECH-202 叠螺机", "expect": "line:screw-press-techase-tech"}
-{"id": "i344", "text": "TECH-404 叠螺脱水机", "expect": "line:screw-press-techase-tech"}
-{"id": "i345", "text": "同臣 TECH 叠螺式污泥脱水机", "expect": "line:screw-press-techase-tech"}
-{"id": "i346", "text": "同臣 TECW 叠螺脱水机", "expect": "type:screw-press"}
-{"id": "i347", "text": "TECH-131 叠螺脱水机", "expect": "type:screw-press"}
-{"id": "i348", "text": "WASTEX RDS 转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
-{"id": "i349", "text": "GOT CORP RDS 外进流转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
-{"id": "i350", "text": "WASTEX 外进流转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
-{"id": "i351", "text": "WASTEX 转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
-{"id": "i352", "text": "RDS 外进流转鼓格栅", "expect": "line:drum-screen-wastex-rds"}
-{"id": "i353", "text": "WASTEX IRDS 内进流转鼓格栅", "expect": "type:drum-screen"}
-{"id": "i354", "text": "如克 RZGS 转鼓格栅", "expect": "line:ruke-drum-screen"}
-{"id": "i355", "text": "转鼓格栅处理量减少", "expect": "type:drum-screen"}
-{"id": "i356", "text": "TEIO ZDY 带式压滤机", "expect": "line:belt-filter-teio-zdy"}
-{"id": "i357", "text": "TEIO ZDY 型带式压滤机", "expect": "line:belt-filter-teio-zdy"}
-{"id": "i358", "text": "YIXING TEIO ZDY 压滤机", "expect": "line:belt-filter-teio-zdy"}
-{"id": "i359", "text": "帝王 ZDY 带式压滤机", "expect": "line:belt-filter-teio-zdy"}
-{"id": "i360", "text": "TEIO HTE3 带式浓缩脱水机", "expect": "type:belt-filter"}
-{"id": "i361", "text": "龙粤 DYJ2000P1 带式压滤机", "expect": "line:longyue-belt-filter"}
-{"id": "i362", "text": "TEIO ZDY 带式压滤机滤布跑偏", "expect": "line:belt-filter-teio-zdy"}
-{"id": "i363", "text": "带式浓缩脱水机滤布跑偏", "expect": "type:belt-filter"}
-{"id": "i364", "text": "TEIO HTE3 带式压滤机", "expect": "type:belt-filter"}
-{"id": "i365", "text": "带式压滤机滤布跑偏", "expect": "type:belt-filter"}
-{"id": "i366", "text": "龙粤带式压滤机", "expect": "line:longyue-belt-filter"}
-{"id": "i367", "text": "TEIO ZDY 带式压滤机", "expect": "line:belt-filter-teio-zdy"}
-{"id": "i368", "text": "Fudi 卧螺离心机无法启动", "expect": "line:decanter-fudi"}
-{"id": "i369", "text": "济南福的卧螺离心机振动大", "expect": "line:decanter-fudi"}
-{"id": "i370", "text": "泰默 LS 型螺旋输送机减速器漏油", "expect": "line:screw-conveyor-ls-ramsey"}
-{"id": "i371", "text": "拉姆齐 LS 有轴螺旋输送机电机发热", "expect": "line:screw-conveyor-ls-ramsey"}
-{"id": "i372", "text": "KSB Amaprop 潜水搅拌机不出流", "expect": "line:mixer-ksb-amaprop"}
-{"id": "i373", "text": "凯士比 Amaprop 潜水推流器电流过大", "expect": "line:mixer-ksb-amaprop"}
-{"id": "i374", "text": "Cincinnati Fan Arrangement 4D 离心鼓风机振动大", "expect": "line:centrifugal-blower-cincinnati-4d"}
-{"id": "i375", "text": "辛辛那提 4D 鼓风机风量不足", "expect": "line:centrifugal-blower-cincinnati-4d"}
-{"id": "i376", "text": "AVK S36 弹性座封楔式闸阀阀杆漏", "expect": "line:valve-avk-s36-s570"}
-{"id": "i377", "text": "AVK S570 闸阀操作困难", "expect": "line:valve-avk-s36-s570"}
-{"id": "i378", "text": "AVK 软密封闸阀法兰连接漏水", "expect": "line:valve-avk-s36-s570"}
-{"id": "i379", "text": "Martin 皮带输送机胶带打滑", "expect": "line:belt-conveyor-martin"}
-{"id": "i380", "text": "马丁皮带输送机改向滚筒积料", "expect": "line:belt-conveyor-martin"}
-{"id": "i381", "text": "Chemineer GTA 顶入式涡轮搅拌机噪音异常", "expect": "line:mixer-chemineer-gta-gtl-gtnt"}
-{"id": "i382", "text": "Chemineer GTNT 搅拌机泄漏", "expect": "line:mixer-chemineer-gta-gtl-gtnt"}
-{"id": "i383", "text": "Aqua-Jet 表面曝气机电机热保护跳闸", "expect": "line:surface-aerator-aqua-jet"}
-{"id": "i384", "text": "Aqua-Aerobic 表曝机喷雾减小", "expect": "line:surface-aerator-aqua-jet"}
-{"id": "i385", "text": "KSB Etanorm 端吸离心泵流量不足", "expect": "line:ksb-etanorm"}
-{"id": "i386", "text": "KSB Etanorm ETN 端吸离心泵 电机过载", "expect": "line:ksb-etanorm"}
-{"id": "i387", "text": "Flygt PP4630 内回流泵不能启动", "expect": "line:flygt-4600"}
-{"id": "i388", "text": "飞力 PP4640 混合液回流泵启动跳闸", "expect": "line:flygt-4600"}
-{"id": "i389", "text": "HUBER Step Screen SSL 600 阶梯格栅无法启动", "expect": "line:huber-stepscreen"}
-{"id": "i390", "text": "HYDROPRESS SSL 1000 阶梯式格栅停放位置不对", "expect": "line:huber-stepscreen"}
-{"id": "i391", "text": "OR-TEC LOFLO 螺旋格栅一体机不启动", "expect": "line:ortec-loflow-sc"}
-{"id": "i392", "text": "螺旋格栅一体机空机振动", "expect": "line:ortec-loflow-sc"}
-{"id": "i393", "text": "SSI AFD 盘式微孔曝气器局部区域气量过大", "expect": "line:ssi-afd"}
-{"id": "i394", "text": "SSI-AFD 盘式微孔曝气器曝气活性下降", "expect": "line:ssi-afd"}
-{"id": "i395", "text": "ProMinent Ultromat ULFa 干粉制备装置报警 Dry feeder is not calibrated", "expect": "line:powder-dosing-prominent-ulfa"}
-{"id": "i396", "text": "Ultromat ULFa 干粉投加制备装置润湿锥堵塞", "expect": "line:powder-dosing-prominent-ulfa"}
-{"id": "i403", "text": "ProMinent DSUa 加药撬吸气管有气泡", "expect": "line:dosing-system-prominent"}
-{"id": "i404", "text": "DULCODOS DSUa 计量泵不输送", "expect": "line:dosing-system-prominent"}
-{"id": "i405", "text": "DSUa 加药撬压力表读数偏离", "expect": "line:dosing-system-prominent"}
-{"id": "i406", "text": "DSUa 压力管强烈振动敲击", "expect": "line:dosing-system-prominent"}
-{"id": "i407", "text": "DSUa 吸入管强烈振动敲击", "expect": "line:dosing-system-prominent"}
-{"id": "i408", "text": "DSUa 计量泵顶部垫片漏液", "expect": "line:dosing-system-prominent"}
-{"id": "i409", "text": "宜兴华电 50000m³/d 纤维转盘过滤装置减速机不运转", "expect": "line:fiber-disc-filter-huadian"}
-{"id": "i410", "text": "纤维转盘滤池链条运转有异常声", "expect": "line:fiber-disc-filter-huadian"}
-{"id": "i411", "text": "纤维转盘滤池出水不清，滤盘破损", "expect": "line:fiber-disc-filter-huadian"}
-{"id": "i412", "text": "纤维转盘滤池反吸无负压", "expect": "line:fiber-disc-filter-huadian"}
-{"id": "i413", "text": "Spektron 空调装置警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i414", "text": "Spektron 控制柜过温报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i415", "text": "Spektron EVG 镇流器过温报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i416", "text": "Spektron 反应器过温报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i417", "text": "Spektron 温度信号故障警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i418", "text": "Spektron 功率信号故障警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i419", "text": "Spektron 流量过低报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i420", "text": "Spektron 超设计流量警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i421", "text": "Spektron 流量过高报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i422", "text": "Spektron UV 灯管故障报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i423", "text": "Spektron UV 强度过低报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i424", "text": "Spektron UV 强度过低警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i425", "text": "Spektron UVT 过低报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i426", "text": "Spektron UVT 过低警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i427", "text": "Spektron 消毒不达标警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i428", "text": "Spektron 灯管使用寿命到期警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i429", "text": "Spektron 擦拭环寿命到期警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i430", "text": "Spektron 擦拭系统故障警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i431", "text": "Spektron EA 板通信故障报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i432", "text": "Spektron 机架通信故障报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i433", "text": "Spektron EVG 通信故障报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i434", "text": "Spektron 流量信号故障报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i435", "text": "Spektron UVT 信号故障报警", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i436", "text": "Spektron UV 正在调整警告", "expect": "line:uv-disinfection-wedeco"}
-{"id": "i437", "text": "AVK Serie 756 双偏心蝶阀", "expect": "line:valve-avk-756"}
-{"id": "i438", "text": "AVK 756 蝶阀阀座漏水", "expect": "line:valve-avk-756"}
-{"id": "i439", "text": "AVK 756 阀门操作力矩大", "expect": "line:valve-avk-756"}
-{"id": "i440", "text": "VAG BETA 200 闸阀", "expect": "line:valve-vag-beta200"}
-{"id": "i441", "text": "VAG BETA 200 弹性座封楔式闸阀阀盖漏水", "expect": "line:valve-vag-beta200"}
-{"id": "i442", "text": "VAG BETA200 闸阀打不开", "expect": "line:valve-vag-beta200"}
-{"id": "i443", "text": "VAG 楔式闸阀关不上", "expect": "line:valve-vag-beta200"}
-{"id": "i444", "text": "Cla-Val 580 静音止回阀关不上", "expect": "line:valve-claval-580-581"}
-{"id": "i445", "text": "Cla-Val 581 止回阀法兰漏水", "expect": "line:valve-claval-580-581"}
-{"id": "i446", "text": "Cla-Val 580/581 止回阀内漏", "expect": "line:valve-claval-580-581"}
-{"id": "i447", "text": "WEY MF 刀闸阀两片阀体之间漏水", "expect": "line:valve-knife-wey-mf-mg-mh"}
-{"id": "i448", "text": "WEY MG 刀闸阀通孔内漏", "expect": "line:valve-knife-wey-mf-mg-mh"}
-{"id": "i449", "text": "WEY MH 刀闸阀供气压力下降", "expect": "line:valve-knife-wey-mf-mg-mh"}
-{"id": "i450", "text": "拍门漏水，出口倒灌", "expect": "type:flap-gate"}
-{"id": "i451", "text": "ORBINOX RR 拍门门框与混凝土墙漏水", "expect": "line:flap-gate-orbinox-rr-rc"}
-{"id": "i452", "text": "ORBINOX RC 拍门密封处渗漏", "expect": "line:flap-gate-orbinox-rr-rc"}
-{"id": "i453", "text": "生物除臭成套装置生物滤床压差高", "expect": "type:bio-odor-control"}
-{"id": "i454", "text": "CleanTeQ Caswell St 生物滤池压差低", "expect": "line:bio-odor-control-cleanteq-caswell"}
-{"id": "i455", "text": "生物除臭装置出口 H2S 高，气体分析仪读数高", "expect": "type:bio-odor-control"}
-{"id": "i456", "text": "EASYCHLORGEN 次氯酸钠发生器 高电压报警", "expect": "line:sodium-hypochlorite-generator-jesco-easychlorgen"}
-{"id": "i457", "text": "Lutz-Jesco EASYCHLORGEN 280 电解次氯酸钠装置", "expect": "line:sodium-hypochlorite-generator-jesco-easychlorgen"}
-{"id": "i458", "text": "电解次氯酸钠装置 控制柜面板温度报警", "expect": "line:sodium-hypochlorite-generator-jesco-easychlorgen"}
-{"id": "i459", "text": "ProMinent Bello Zon CDLb 二氧化氯发生器 水流量过高报警", "expect": "line:chlorine-dioxide-generator-prominent-cdlb"}
-{"id": "i460", "text": "Bello Zon CDLb 搅拌罐过满 液位开关故障", "expect": "line:chlorine-dioxide-generator-prominent-cdlb"}
-{"id": "i461", "text": "二氧化氯发生器 酸储罐空报警", "expect": "type:chlorine-dioxide-generator"}
-{"id": "i462", "text": "ClO2 发生器 水流量过低报警", "expect": "type:chlorine-dioxide-generator"}
-{"id": "i463", "text": "World Water Works RSP-6L 溶气气浮池出水带泥", "expect": "line:dissolved-air-flotation-worldwaterworks-rsp6l"}
-{"id": "i464", "text": "RSP-6L DAF 溶气泵低压报警", "expect": "line:dissolved-air-flotation-worldwaterworks-rsp6l"}
-{"id": "i465", "text": "溶气气浮装置刮渣机堵转", "expect": "type:dissolved-air-flotation"}
-{"id": "i466", "text": "自清洗过滤器不自动冲洗，压差到了也不动作", "expect": "type:self-cleaning-filter"}
-{"id": "i467", "text": "自清洗过滤器正常运行时压差超过 0.7 bar，怀疑粗滤网堵塞", "expect": "type:self-cleaning-filter"}
-{"id": "i468", "text": "Amiad Filtomat M104XLP 自清洗过滤器排污管不畅", "expect": "line:self-cleaning-filter-amiad-m100"}
-{"id": "i469", "text": "ProMinent OZONFILT OZMa 2O 臭氧发生器 气体流量过少", "expect": "line:ozone-generator-prominent-ozma"}
-{"id": "i470", "text": "OZMa 冷却水温度过高报警", "expect": "line:ozone-generator-prominent-ozma"}
-{"id": "i471", "text": "ProMinent OZMa 臭氧发生器 24 V 供电失灵", "expect": "line:ozone-generator-prominent-ozma"}
-{"id": "i472", "text": "臭氧发生器 气体流量过低", "expect": "type:ozone-generator"}
-{"id": "i473", "text": "臭氧消毒设备 冷却水流量过低", "expect": "type:ozone-generator"}
-{"id": "i474", "text": "臭氧发生系统 臭氧泄漏报警", "expect": "type:ozone-generator"}
-{"id": "i475", "text": "MBR膜组件 产水悬浮物升高", "expect": "type:mbr-membrane"}
-{"id": "i476", "text": "平板膜组件 曝气量低", "expect": "type:mbr-membrane"}
-{"id": "i477", "text": "TMR140-400DW MBR膜组件 产水浊度升高", "expect": "line:mbr-membrane-toray-tmr140"}
-{"id": "i478", "text": "Hydrotech HDF12 转鼓微滤机水位到了不启动", "expect": "line:microfilter-hydrotech-hdf12"}
-{"id": "i479", "text": "微滤机液位传感器碰到水但滤机不转，液位继电器红灯不亮", "expect": "line:microfilter-hydrotech-hdf12"}
-{"id": "i480", "text": "HDF 16 鼓式微滤机时间继电器到点后反洗一直不停", "expect": "line:microfilter-hydrotech-hdf12"}
-{"text": "连续砂滤器出水浑浊，滤液质量低，废料流率不足", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i481"}
-{"text": "DynaSand 气举不泵砂，空气控制面板流量为零", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i482"}
-{"text": "Parkson DSF-50 压头损失读数高，气举输砂少", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i483"}
-{"text": "Parkson DynaSand 洗沙机堵塞，气举顶部堆砂不下砂", "expect": "line:continuous-sand-filter-parkson-dsf50", "id": "i484"}
-{"text": "PARKSON RDT400 转鼓浓缩机转鼓不转", "expect": "line:rotary-drum-thickener-parkson-rdt400", "id": "i485"}
-{"text": "Hycor ThickTech 转鼓污泥浓缩机喷嘴堵塞", "expect": "line:rotary-drum-thickener-parkson-rdt400", "id": "i486"}
-{"text": "转鼓浓缩机托轮不转", "expect": "type:rotary-drum-thickener", "id": "i487"}
-{"text": "KSB Omega 双吸中开离心泵排出压力低", "expect": "line:ksb-omega", "id": "i488"}
-{"text": "KSB OMEGA 卧式双吸泵轴承温度高", "expect": "line:ksb-omega", "id": "i489"}
-{"text": "KSB Omega V 立式双吸泵轴封泄漏", "expect": "line:ksb-omega", "id": "i490"}
-{"text": "单级双吸轴向剖分蜗壳泵振动大", "expect": "type:double-suction-pump", "id": "i491"}
-{"text": "水平中开双吸离心泵流量不足", "expect": "type:double-suction-pump", "id": "i492"}
-{"text": "KSB Omega 双吸泵电机过载", "expect": "line:ksb-omega", "id": "i493"}
-{"text": "格兰富 CR 45 立式多级离心泵电机启动后不运行，电源断开", "expect": "line:vertical-multistage-pump-grundfos-cr", "id": "i494"}
-{"text": "Grundfos CR 立式多级离心泵性能不恒定，流量波动", "expect": "line:vertical-multistage-pump-grundfos-cr", "id": "i495"}
-{"text": "立式多级离心泵轴封出现泄漏", "expect": "type:vertical-multistage-pump", "id": "i496"}
-{"id": "i497", "text": "REGAL 210 真空加氯机气体压力泄漏", "expect": "line:chlorinator-regal"}
-{"id": "i498", "text": "Chlorinators REGAL 250 加氯机计量管结冰", "expect": "line:chlorinator-regal"}
-{"id": "i499", "text": "真空加氯机加不进氯，水射器无真空", "expect": "type:chlorinator"}
-{"id": "i500", "text": "Graco Husky 1050 气动隔膜泵不上水", "expect": "line:air-operated-diaphragm-pump-graco-husky-1050"}
-{"id": "i501", "text": "固瑞克 Husky 1050 不循环", "expect": "line:air-operated-diaphragm-pump-graco-husky-1050"}
-{"id": "i502", "text": "气动隔膜泵不动作", "expect": "type:air-operated-diaphragm-pump"}
-{"id": "i503", "text": "Hach LDO sc Model 2 溶解氧传感器 RED AMPL LOW 报警", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
-{"id": "i504", "text": "哈希 LDO sc 溶解氧探头 CAP CODE FAULT", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
-{"id": "i505", "text": "在线溶解氧分析仪读数不准", "expect": "type:dissolved-oxygen-analyzer"}
-{"id": "i506", "text": "LDO sc Model 2 报 TEMP > 50 C", "expect": "line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
-{"id": "i503", "text": "AAF SAAF PORTA-Scrubber 干式化学除臭装置", "expect": "line:dry-scrubber-aaf-porta"}
-{"id": "i504", "text": "SAAF PORTA-Scrubber PS-500 出口异味", "expect": "line:dry-scrubber-aaf-porta"}
-{"id": "i505", "text": "干式化学洗涤塔 风量低", "expect": "type:dry-scrubber"}
-{"id": "i506", "text": "干式除臭装置", "expect": "type:dry-scrubber"}
-{"id": "i507", "text": "生物除臭设备 出口臭气", "expect": "type:bio-odor-control"}
-{"text": "SPIRAC SPIROSEP 旋流沉砂器无法启动", "expect": "line:vortex-grit-separator-spirac-spirosep", "id": "i508"}
-{"text": "旋流沉砂器 电机过热", "expect": "type:vortex-grit-separator", "id": "i509"}
-{"text": "涡流沉砂器 异常振动", "expect": "type:vortex-grit-separator", "id": "i510"}
-{"id": "i511", "text": "Hach pHD Analog 差分 pH 传感器 读数过高", "expect": "line:ph-orp-analyzer-hach-phd-analog"}
-{"id": "i512", "text": "在线 pH/ORP 分析仪 校准失败", "expect": "type:ph-orp-analyzer"}
-{"id": "i513", "text": "在线 pH 传感器 温度报警", "expect": "type:ph-orp-analyzer"}
-{"id": "i514", "text": "ORP 探头 斜率过低", "expect": "type:ph-orp-analyzer"}
-{"id": "i515", "text": "在线浊度分析仪 故障", "expect": "type:turbidity-analyzer"}
-{"id": "i516", "text": "Hach TU5300 sc 激光浊度仪 污染警报", "expect": "line:turbidity-analyzer-hach-tu5x00"}
-{"id": "i517", "text": "TU5400 sc 在线浊度传感器 低流量", "expect": "line:turbidity-analyzer-hach-tu5x00"}
-{"id": "i518", "text": "在线激光浊度仪 读数偏高", "expect": "type:turbidity-analyzer"}
-{"id": "i519", "text": "Hach CL17 余氯分析仪 零点读数", "expect": "line:chlorine-analyzer-hach-cl17"}
-{"id": "i520", "text": "在线余氯分析仪 显示 LED Failure", "expect": "type:chlorine-analyzer"}
-{"id": "i521", "text": "游离氯传感器 校准 Marginal Gain", "expect": "type:chlorine-analyzer"}
-{"id": "i522", "text": "Hach CL17 余氯仪 比色池溢流", "expect": "line:chlorine-analyzer-hach-cl17"}
-{"id": "i523", "text": "在线电导率分析仪 故障", "expect": "type:conductivity-analyzer"}
-{"id": "i524", "text": "Hach 3400 电导率传感器 零点过高", "expect": "line:conductivity-analyzer-hach-3400"}
-{"id": "i525", "text": "3422 sc 接触式电导率传感器 温度过高", "expect": "line:conductivity-analyzer-hach-3400"}
-{"id": "i526", "text": "接触式电导率传感器 测量值超出范围", "expect": "type:conductivity-analyzer"}
-{"id": "i527", "text": "在线氨氮分析仪 故障", "expect": "type:ammonia-analyzer"}
-{"id": "i528", "text": "E+H CA80AM 氨氮分析仪 试剂耗尽", "expect": "line:ammonia-analyzer-eh-ca80am"}
-{"id": "i529", "text": "CA80AM 光度计失效 717", "expect": "line:ammonia-analyzer-eh-ca80am"}
-{"id": "i530", "text": "湿化学光度比色法氨氮分析仪 标定失败", "expect": "type:ammonia-analyzer"}
-{"id": "i531", "text": "在线总磷分析仪 故障", "expect": "type:total-phosphorus-analyzer"}
-{"id": "i532", "text": "E+H CA80TP 总磷分析仪 标定失败", "expect": "line:total-phosphorus-analyzer-eh-ca80tp"}
-{"id": "i533", "text": "CA80TP 光度计失效 717", "expect": "line:total-phosphorus-analyzer-eh-ca80tp"}
-{"id": "i534", "text": "湿化学光度比色法总磷分析仪 消解反应器温度过高", "expect": "type:total-phosphorus-analyzer"}
-{"id": "i535", "text": "在线COD分析仪 故障", "expect": "type:cod-analyzer"}
-{"id": "i536", "text": "E+H CA80COD 分析仪 定量失败", "expect": "line:cod-analyzer-eh-ca80cod"}
-{"id": "i537", "text": "CA80COD 安全盖板打开 378", "expect": "line:cod-analyzer-eh-ca80cod"}
-{"id": "i538", "text": "湿化学光度比色法化学需氧量分析仪 标定失败", "expect": "type:cod-analyzer"}
-{"id": "i539", "text": "在线硝酸盐氮分析仪 故障", "expect": "type:nitrate-analyzer"}
-{"id": "i540", "text": "Hach NITRATAX sc 闪光失败", "expect": "line:nitrate-analyzer-hach-nitratax-sc"}
-{"id": "i541", "text": "NITRATAX plus sc 湿度错误 MOIST", "expect": "line:nitrate-analyzer-hach-nitratax-sc"}
-{"id": "i542", "text": "硝酸盐氮分析仪 故障", "expect": "type:nitrate-analyzer"}
-{"id": "i543", "text": "在线总氮分析仪 故障", "expect": "type:total-nitrogen-analyzer"}
-{"id": "i544", "text": "E+H CA80TN 总氮分析仪 标定失败", "expect": "line:total-nitrogen-analyzer-eh-ca80tn"}
-{"id": "i545", "text": "CA80TN 光度计失效 717", "expect": "line:total-nitrogen-analyzer-eh-ca80tn"}
-{"id": "i546", "text": "湿化学法总氮分析仪 样品预热温度过高", "expect": "type:total-nitrogen-analyzer"}
+{"id":"i01","text":"Sulzer J7 启动就跳","expect":"line:sulzer-j"}
+{"id":"i02","text":"DESMI XP 的泵流量小","expect":"line:desmi-xp"}
+{"id":"i03","text":"连成 WQX 切割泵不出水","expect":"line:liancheng-wqx"}
+{"id":"i04","text":"池子里的泵不转了，有嗡嗡声","expect":"category:pump"}
+{"id":"i05","text":"泵坏了","expect":"category:pump"}
+{"id":"i06","text":"进水渠上的齿耙卡住了","expect":"type:bar-screen"}
+{"id":"i07","text":"格栅机齿耙卡住了","expect":"type:bar-screen"}
+{"id":"i08","text":"鼓风机房的罗茨风机出口压力不够","expect":"type:roots-blower"}
+{"id":"i09","text":"二沉池上的刮泥机不走了","expect":"type:scraper"}
+{"id":"i10","text":"污泥脱水机压不出泥","expect":"category:dewatering"}
+{"id":"i11","text":"阀门关不严","expect":"type:gate-valve"}
+{"id":"i12","text":"不知道是什么东西，就在池子边嗡嗡响","expect":"unknown"}
+{"id":"i13","text":"加药间的隔膜泵不打药","expect":"type:dosing-pump"}
+{"id":"i14","text":"Sulzer 和 DESMI 哪个好","expect":"lines:desmi-xp,sulzer-j"}
+{"id":"i15","text":"格栅机卡了，泵也不转了","expect":"multi:category:pump,type:bar-screen"}
+{"id":"i16","text":"南京兰江泵业回转式格栅清污机过载报警","expect":"line:lanjiang-rotary-screen"}
+{"id":"i17","text":"回转式格栅除污机链条跑偏","expect":"line:lanjiang-rotary-screen"}
+{"id":"i18","text":"切割潜污泵不转","expect":"type:submersible-cutting-pump"}
+{"id":"i19","text":"上海连成 WQX 不能起动","expect":"line:liancheng-wqx"}
+{"id":"i20","text":"格兰富 SL1 潜污泵电机不启动","expect":"line:grundfos-sl"}
+{"id":"i21","text":"格兰富 SLV 泵功耗大","expect":"line:grundfos-sl"}
+{"id":"i22","text":"KSB Amarex N 潜污泵不转","expect":"line:ksb-amarex"}
+{"id":"i23","text":"Xylem Flygt N 系列潜污泵","expect":"line:flygt-n"}
+{"id":"i24","text":"Flygt 3102 潜污泵不启动","expect":"line:flygt-3102"}
+{"id":"i25","text":"飞力 N 3153 潜污泵不出水","expect":"line:flygt-3153"}
+{"id":"i26","text":"Flygt 3127 潜污泵不启动","expect":"line:flygt-3127"}
+{"id":"i27","text":"飞力 3127 电机保护跳闸","expect":"line:flygt-3127"}
+{"id":"i28","text":"Flygt 3085 潜污泵不启动","expect":"line:flygt-3085"}
+{"id":"i29","text":"飞力 3085 电机保护跳闸","expect":"line:flygt-3085"}
+{"id":"i30","text":"华东风机 HDSR 罗茨鼓风机不转","expect":"line:huadong-hdsr"}
+{"id":"i31","text":"HDSR-125 罗茨风机风量不足","expect":"line:huadong-hdsr"}
+{"id":"i32","text":"罗茨鼓风机不转","expect":"type:roots-blower"}
+{"id":"i33","text":"Flygt 3153 不启动","expect":"line:flygt-3153"}
+{"id":"i34","text":"飞力 3153 电机保护跳闸","expect":"line:flygt-3153"}
+{"id":"i35","text":"3153 切割泵流量不足","expect":"line:flygt-3153"}
+{"id":"i36","text":"3153 泵不转","expect":"line:flygt-3153"}
+{"id":"i37","text":"百事德 BKW 罗茨鼓风机不转","expect":"line:baishide-bkw"}
+{"id":"i38","text":"BKW 型三叶罗茨风机风量不足","expect":"line:baishide-bkw"}
+{"id":"i39","text":"百事德 BKW 风机振动大","expect":"line:baishide-bkw"}
+{"id":"i40","text":"BKW 罗茨鼓风机漏油","expect":"line:baishide-bkw"}
+{"id":"i41","text":"百事德 BK 型罗茨风机","expect":"line:baishide-bk"}
+{"id":"i42","text":"锦工 JGR 三叶罗茨鼓风机","expect":"line:jingong-jgr"}
+{"id":"i43","text":"JGR 罗茨鼓风机不转","expect":"line:jingong-jgr"}
+{"id":"i44","text":"章丘锦工罗茨风机风量小","expect":"line:jingong-jgr"}
+{"id":"i45","text":"山东锦工 JGR 电机过热","expect":"line:jingong-jgr"}
+{"id":"i46","text":"锦工风机超压","expect":"line:jingong-jgr"}
+{"id":"i47","text":"章丘丰源罗茨鼓风机","expect":"line:fengyuan-fsr"}
+{"id":"i48","text":"丰源 FSR 罗茨风机","expect":"line:fengyuan-fsr"}
+{"id":"i49","text":"山东丰源罗茨风机","expect":"line:fengyuan-fsr"}
+{"id":"i50","text":"丰源罗茨鼓风机风量小","expect":"line:fengyuan-fsr"}
+{"id":"i51","text":"丰源 FSR 漏油","expect":"line:fengyuan-fsr"}
+{"id":"i52","text":"KSB Amarex N S 32-160 切割泵","expect":"line:ksb-amarex-ns"}
+{"id":"i53","text":"Amarex NS 切割潜污泵","expect":"line:ksb-amarex-ns"}
+{"id":"i54","text":"凯士比切割泵","expect":"line:ksb-amarex-ns"}
+{"id":"i55","text":"KSB 切割泵","expect":"line:ksb-amarex-ns"}
+{"id":"i56","text":"KSB Amarex N 潜污泵","expect":"line:ksb-amarex"}
+{"id":"i57","text":"Flygt 3069 潜污泵","expect":"line:flygt-3069"}
+{"id":"i58","text":"飞力 3069","expect":"line:flygt-3069"}
+{"id":"i59","text":"Xylem N 3069","expect":"line:flygt-3069"}
+{"id":"i60","text":"3069 潜污泵","expect":"line:flygt-3069"}
+{"id":"i61","text":"N 3069 系列潜污泵","expect":"line:flygt-3069"}
+{"id":"i62","text":"Flygt 3171 潜污泵","expect":"line:flygt-3171"}
+{"id":"i63","text":"飞力 N3171","expect":"line:flygt-3171"}
+{"id":"i64","text":"3171 泵跳闸","expect":"line:flygt-3171"}
+{"id":"i65","text":"N 3171 系列潜污泵","expect":"line:flygt-3171"}
+{"id":"i66","text":"3171.181 潜污泵","expect":"line:flygt-3171"}
+{"id":"i67","text":"Flygt N3306","expect":"line:flygt-3306"}
+{"id":"i68","text":"Flygt 3202 潜污泵","expect":"line:flygt-3202"}
+{"id":"i69","text":"飞力 N3202","expect":"line:flygt-3202"}
+{"id":"i70","text":"3202 泵跳闸","expect":"line:flygt-3202"}
+{"id":"i71","text":"N 3202 系列潜污泵","expect":"line:flygt-3202"}
+{"id":"i72","text":"3202.870 潜污泵","expect":"line:flygt-3202"}
+{"id":"i73","text":"Xylem 3202 潜污泵","expect":"line:flygt-3202"}
+{"id":"i74","text":"Flygt 3301 潜污泵","expect":"line:flygt-3301"}
+{"id":"i75","text":"飞力 N3301","expect":"line:flygt-3301"}
+{"id":"i76","text":"3301 泵跳闸","expect":"line:flygt-3301"}
+{"id":"i77","text":"N 3301 系列潜污泵","expect":"line:flygt-3301"}
+{"id":"i78","text":"3301 系列潜污泵","expect":"line:flygt-3301"}
+{"id":"i79","text":"Xylem 3301 潜污泵","expect":"line:flygt-3301"}
+{"id":"i80","text":"Flygt 3312 潜污泵","expect":"line:flygt-3312"}
+{"id":"i81","text":"飞力 N3312","expect":"line:flygt-3312"}
+{"id":"i82","text":"3312 泵跳闸","expect":"line:flygt-3312"}
+{"id":"i83","text":"N 3312 系列潜污泵","expect":"line:flygt-3312"}
+{"id":"i84","text":"3312 系列潜污泵","expect":"line:flygt-3312"}
+{"id":"i85","text":"Xylem 3312 潜污泵","expect":"line:flygt-3312"}
+{"id":"i86","text":"Flygt 3315 潜污泵","expect":"line:flygt-3315"}
+{"id":"i87","text":"飞力 N3315","expect":"line:flygt-3315"}
+{"id":"i88","text":"3315 泵跳闸","expect":"line:flygt-3315"}
+{"id":"i89","text":"N 3315 系列潜污泵","expect":"line:flygt-3315"}
+{"id":"i90","text":"3315 系列潜污泵","expect":"line:flygt-3315"}
+{"id":"i91","text":"Xylem 3315 潜污泵","expect":"line:flygt-3315"}
+{"id":"i92","text":"Flygt 3356 潜污泵","expect":"line:flygt-3356"}
+{"id":"i93","text":"飞力 N3356","expect":"line:flygt-3356"}
+{"id":"i94","text":"3356 泵跳闸","expect":"line:flygt-3356"}
+{"id":"i95","text":"N 3356 系列潜污泵","expect":"line:flygt-3356"}
+{"id":"i96","text":"3356 系列潜污泵","expect":"line:flygt-3356"}
+{"id":"i97","text":"Xylem 3356 潜污泵","expect":"line:flygt-3356"}
+{"id":"i98","text":"Flygt 3400 潜污泵","expect":"line:flygt-3400"}
+{"id":"i99","text":"飞力 N3400","expect":"line:flygt-3400"}
+{"id":"i100","text":"3400 泵跳闸","expect":"line:flygt-3400"}
+{"id":"i101","text":"N 3400 系列潜污泵","expect":"line:flygt-3400"}
+{"id":"i102","text":"3400 系列潜污泵","expect":"line:flygt-3400"}
+{"id":"i103","text":"Xylem 3400 潜污泵","expect":"line:flygt-3400"}
+{"id":"i104","text":"Flygt 3531 潜污泵","expect":"line:flygt-3531"}
+{"id":"i105","text":"飞力 N3531","expect":"line:flygt-3531"}
+{"id":"i106","text":"3531 泵跳闸","expect":"line:flygt-3531"}
+{"id":"i107","text":"N 3531 系列潜污泵","expect":"line:flygt-3531"}
+{"id":"i108","text":"3531 系列潜污泵","expect":"line:flygt-3531"}
+{"id":"i109","text":"Xylem NZ 3531 潜污泵","expect":"line:flygt-3531"}
+{"id":"i110","text":"Flygt 3231 潜污泵","expect":"line:flygt-3231"}
+{"id":"i111","text":"飞力 N3231","expect":"line:flygt-3231"}
+{"id":"i112","text":"3231 泵跳闸","expect":"line:flygt-3231"}
+{"id":"i113","text":"N 3231 系列潜污泵","expect":"line:flygt-3231"}
+{"id":"i114","text":"3231 系列潜污泵","expect":"line:flygt-3231"}
+{"id":"i115","text":"Xylem NP3231 潜污泵","expect":"line:flygt-3231"}
+{"id":"i116","text":"Flygt 3306 潜污泵","expect":"line:flygt-3306"}
+{"id":"i117","text":"飞力 N3306","expect":"line:flygt-3306"}
+{"id":"i118","text":"3306 泵跳闸","expect":"line:flygt-3306"}
+{"id":"i119","text":"N 3306 系列潜污泵","expect":"line:flygt-3306"}
+{"id":"i120","text":"3306 系列潜污泵","expect":"line:flygt-3306"}
+{"id":"i121","text":"Xylem NP3306 潜污泵","expect":"line:flygt-3306"}
+{"id":"i122","text":"ABS XFP 潜污泵","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i123","text":"Sulzer ABS XFP 100E 不启动","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i124","text":"XFP 100E-CB1","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i125","text":"ABS XFP PE3 潜污泵","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i126","text":"XFP 潜污泵","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i127","text":"Sulzer ABS 潜污泵","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i128","text":"ABS XFP 100G-CB1 频繁启停","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i129","text":"苏尔寿 ABS XFP PE3","expect":"line:abs-xfp-pe1-pe3"}
+{"id":"i130","text":"EBARA DKEU 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i131","text":"EBARA DKEXU 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i132","text":"DKEU 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i133","text":"DKEXU 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i134","text":"荏原 DKEU 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i135","text":"荏原 DKEXU 100DKEU","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i136","text":"EBARA 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i137","text":"50DKEU461.5","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i138","text":"南方泵业 WQ 潜污泵","expect":"line:cnp-wq"}
+{"id":"i139","text":"南方泵业 潜污泵","expect":"line:cnp-wq"}
+{"id":"i140","text":"南泵 WQ","expect":"line:cnp-wq"}
+{"id":"i141","text":"CNP WQ 潜污泵","expect":"line:cnp-wq"}
+{"id":"i142","text":"WQF 潜污泵","expect":"line:cnp-wq"}
+{"id":"i143","text":"WQ-QG 潜污泵","expect":"line:cnp-wq"}
+{"id":"i144","text":"40WQ5-7-0.37","expect":"line:cnp-wq"}
+{"id":"i145","text":"WQ(JY) 搅匀型潜污泵","expect":"line:cnp-wq"}
+{"id":"i146","text":"上海连成 WQ(II) 潜污泵","expect":"line:liancheng-wq2"}
+{"id":"i147","text":"上海连成 小型潜污泵","expect":"line:liancheng-wq2"}
+{"id":"i148","text":"连成 WQ2","expect":"line:liancheng-wq2"}
+{"id":"i149","text":"WQ(II) 潜污泵","expect":"line:liancheng-wq2"}
+{"id":"i150","text":"50WQ(II)15-8-0.75","expect":"line:liancheng-wq2"}
+{"id":"i151","text":"150WQ(II)150-10-7.5","expect":"line:liancheng-wq2"}
+{"id":"i152","text":"上海连成 小型潜水排污泵","expect":"line:liancheng-wq2"}
+{"id":"i153","text":"上海连成 WQX 不出水","expect":"line:liancheng-wqx"}
+{"id":"i154","text":"Wilo-Rexa PRO-S04","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i155","text":"威乐 Rexa PRO-S04 切割泵","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i156","text":"威乐 Rexa PRO-S04 潜污泵","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i157","text":"Rexa PRO-S04","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i158","text":"Wilo Rexa PRO-S04 切碎泵","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i159","text":"威乐 S04","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i160","text":"Wilo-Rexa PRO-S03","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i161","text":"Wilo-Rexa PRO-S04 切割型潜水排污泵","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i162","text":"格兰富 SE/SL 9-30 kW 潜污泵","expect":"line:grundfos-se-sl"}
+{"id":"i163","text":"SE and SL 9-30 kW","expect":"line:grundfos-se-sl"}
+{"id":"i164","text":"格兰富 SE SL 9-30 kW","expect":"line:grundfos-se-sl"}
+{"id":"i165","text":"Grundfos SE/SL 9-30 kW","expect":"line:grundfos-se-sl"}
+{"id":"i166","text":"SE/SL 9-30 kW Generation A","expect":"line:grundfos-se-sl"}
+{"id":"i167","text":"SL1.110.200.220.4.52M.EX.51D 不出水","expect":"line:grundfos-sl"}
+{"id":"i168","text":"格兰富 SL1 不出水","expect":"line:grundfos-sl"}
+{"id":"i169","text":"SLV 振动大","expect":"line:grundfos-sl"}
+{"id":"i170","text":"SE/SL frame size 56","expect":"unknown"}
+{"id":"i171","text":"格兰富 SE and SL 9-30 kW 潜水排污泵","expect":"line:grundfos-se-sl"}
+{"id":"i172","text":"KSB Amarex KRT 潜污泵","expect":"line:ksb-amarex-krt"}
+{"id":"i173","text":"Amarex KRT","expect":"line:ksb-amarex-krt"}
+{"id":"i174","text":"KSB KRT 不出水","expect":"line:ksb-amarex-krt"}
+{"id":"i175","text":"KRT 潜污泵","expect":"line:ksb-amarex-krt"}
+{"id":"i176","text":"Amarex KRT K 200-400","expect":"line:ksb-amarex-krt"}
+{"id":"i177","text":"KSB Amarex N 不出水","expect":"line:ksb-amarex"}
+{"id":"i178","text":"Amarex N S 32-160 切割泵","expect":"line:ksb-amarex-ns"}
+{"id":"i179","text":"KSB KRTK","expect":"line:ksb-amarex-krt"}
+{"id":"i180","text":"Amarex KRT S 型切割叶轮","expect":"line:ksb-amarex-krt"}
+{"id":"i181","text":"凯士比 Amarex KRT 流量不足","expect":"line:ksb-amarex-krt"}
+{"id":"i182","text":"威乐 Rexa PRO-S03 潜水泵","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i183","text":"Rexa PRO-S03","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i184","text":"威乐 S03 切割泵","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i185","text":"PRO-S03 潜污泵","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i186","text":"Wilo S03 不出水","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i187","text":"Wilo-Rexa PRO-S04 潜污泵","expect":"line:wilo-rexa-pro-s04"}
+{"id":"i188","text":"S03 切割泵","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i189","text":"Rexa PRO S03","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i190","text":"威乐 Rexa PRO-S03 密封室报警","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i191","text":"Rexa PRO-S03 水泵不启动","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i192","text":"EBARA DL W/C","expect":"line:ebara-dlwc"}
+{"id":"i193","text":"EBARA DLWC 切割泵","expect":"line:ebara-dlwc"}
+{"id":"i194","text":"65DLW/C","expect":"line:ebara-dlwc"}
+{"id":"i195","text":"100DLB W/C 切割泵","expect":"line:ebara-dlwc"}
+{"id":"i196","text":"荏原 DL W/C 潜污泵","expect":"line:ebara-dlwc"}
+{"id":"i197","text":"DL W/C 切割泵","expect":"line:ebara-dlwc"}
+{"id":"i198","text":"EBARA DL W/C 不启动","expect":"line:ebara-dlwc"}
+{"id":"i199","text":"EBARA DL W/C 过电流","expect":"line:ebara-dlwc"}
+{"id":"i200","text":"EBARA DKEU 潜污泵","expect":"line:ebara-dkeu-dkexu"}
+{"id":"i201","text":"80DLW/C","expect":"line:ebara-dlwc"}
+{"id":"i202","text":"EBARA DL W/C 流量不足","expect":"line:ebara-dlwc"}
+{"id":"i203","text":"EBARA DRS 40","expect":"unknown"}
+{"id":"i204","text":"Wilo-Rexa MINI3-S","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i205","text":"威乐 Rexa MINI3-S 潜污泵","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i206","text":"Rexa MINI3-S03/M008-523/P","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i207","text":"MINI3-S 切割泵","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i208","text":"Rexa MINI3-S","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i209","text":"Wilo-Rexa MINI3-S 不启动","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i210","text":"MINI3-S 流量不足","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i211","text":"Wilo-Rexa MINI3-S 不出水","expect":"line:wilo-rexa-mini3-s"}
+{"id":"i212","text":"Rexa MINI3","expect":"unknown"}
+{"id":"i213","text":"Wilo-Rexa PRO-S03","expect":"line:wilo-rexa-pro-s03"}
+{"id":"i214","text":"ProMinent Sigma/2 Basic S2Ba 隔膜计量泵","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i215","text":"普罗名特 Sigma/2 Basic S2Ba 加药泵","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i216","text":"S2Ba 计量泵 不上量","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i217","text":"Sigma/2 Basic S2Ba 电机过热","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i218","text":"S2Ba 隔膜破裂传感器触发","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i219","text":"S2Ba 背板漏液","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i220","text":"ProMinent S2Ba 溢流阀漏液","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i221","text":"Sigma 2 Basic S2Ba 压力不足","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i222","text":"Sigma/2 Basic S2Ca","expect":"unknown"}
+{"id":"i223","text":"Sigma/2 Basic S2Cb","expect":"unknown"}
+{"id":"i224","text":"S2Ca 计量泵","expect":"type:dosing-pump"}
+{"id":"i225","text":"ProMinent alpha 计量泵","expect":"type:dosing-pump"}
+{"id":"i226","text":"DDA 计量泵","expect":"line:dosing-pump-grundfos-dda"}
+{"id":"i227","text":"计量泵","expect":"type:dosing-pump"}
+{"id":"i228","text":"S2Ba","expect":"line:prominent-sigma2-s2ba"}
+{"id":"i229","text":"立丰 MDS410 叠螺脱水机","expect":"line:lifeng-mds410"}
+{"id":"i230","text":"立丰叠螺机","expect":"line:lifeng-mds410"}
+{"id":"i231","text":"MDS-412 叠螺机","expect":"line:lifeng-mds410"}
+{"id":"i232","text":"MDS-413 叠螺脱水机","expect":"line:lifeng-mds410"}
+{"id":"i233","text":"MDS410 电机过热","expect":"line:lifeng-mds410"}
+{"id":"i234","text":"MDS-411 安全标签","expect":"line:lifeng-mds410"}
+{"id":"i235","text":"MDS410","expect":"line:lifeng-mds410"}
+{"id":"i236","text":"叠螺机","expect":"type:screw-press"}
+{"id":"i237","text":"叠螺脱水机","expect":"type:screw-press"}
+{"id":"i238","text":"MDS510 叠螺机","expect":"type:screw-press"}
+{"id":"i239","text":"MDS510","expect":"unknown"}
+{"id":"i240","text":"MDS200","expect":"unknown"}
+{"id":"i241","text":"ABS RW 400 潜水搅拌器","expect":"line:abs-rw400-650-ng"}
+{"id":"i242","text":"ABS RW 650 NG 潜水搅拌器","expect":"line:abs-rw400-650-ng"}
+{"id":"i243","text":"Sulzer ABS RW 650 搅拌器","expect":"line:abs-rw400-650-ng"}
+{"id":"i244","text":"RW 6533 潜水搅拌器","expect":"line:abs-rw400-650-ng"}
+{"id":"i245","text":"RW 4021","expect":"line:abs-rw400-650-ng"}
+{"id":"i246","text":"潜水搅拌器","expect":"type:submersible-mixer"}
+{"id":"i247","text":"潜水推流器","expect":"type:submersible-mixer"}
+{"id":"i248","text":"Flygt 潜水搅拌器","expect":"type:submersible-mixer"}
+{"id":"i249","text":"RW 400 LW 潜水搅拌器","expect":"type:submersible-mixer"}
+{"id":"i250","text":"NETZSCH NEMO NM BY 螺杆泵","expect":"line:netzsch-nemo-nm-by"}
+{"id":"i251","text":"NEMO NM BY","expect":"line:netzsch-nemo-nm-by"}
+{"id":"i252","text":"NM090BY","expect":"line:netzsch-nemo-nm-by"}
+{"id":"i253","text":"NM 038 BY 螺杆泵","expect":"line:netzsch-nemo-nm-by"}
+{"id":"i254","text":"耐驰 NM BY 螺杆泵","expect":"line:netzsch-nemo-nm-by"}
+{"id":"i255","text":"螺杆泵","expect":"type:screw-pump"}
+{"id":"i256","text":"单螺杆泵","expect":"type:screw-pump"}
+{"id":"i257","text":"NETZSCH NEMO NS 螺杆泵","expect":"type:screw-pump"}
+{"id":"i258","text":"NEMO NS","expect":"unknown"}
+{"id":"i259","text":"Mono 螺杆泵","expect":"type:screw-pump"}
+{"id":"i260","text":"百事德 BK 罗茨鼓风机","expect":"line:baishide-bk"}
+{"id":"i261","text":"BK 型三叶罗茨风机","expect":"line:baishide-bk"}
+{"id":"i262","text":"百事德 BK 罗茨风机不转","expect":"line:baishide-bk"}
+{"id":"i263","text":"BK 型罗茨鼓风机风量不足","expect":"line:baishide-bk"}
+{"id":"i264","text":"百事德 BK 风机振动大","expect":"line:baishide-bk"}
+{"id":"i265","text":"BK 型三叶罗茨鼓风机漏油","expect":"line:baishide-bk"}
+{"id":"i266","text":"龙粤带式压滤机","expect":"line:longyue-belt-filter"}
+{"id":"i267","text":"广州龙粤环保带式压滤机","expect":"line:longyue-belt-filter"}
+{"id":"i268","text":"龙粤 DYJ2000P1","expect":"line:longyue-belt-filter"}
+{"id":"i269","text":"龙粤带式脱水机","expect":"line:longyue-belt-filter"}
+{"id":"i270","text":"龙粤渣泥带式脱水机","expect":"line:longyue-belt-filter"}
+{"id":"i271","text":"龙粤辊式脱水机","expect":"line:longyue-belt-filter"}
+{"id":"i272","text":"龙粤环保带式压滤机","expect":"line:longyue-belt-filter"}
+{"id":"i273","text":"如克转鼓格栅","expect":"line:ruke-drum-screen"}
+{"id":"i274","text":"江苏如克环保 转鼓式格栅除污机","expect":"line:ruke-drum-screen"}
+{"id":"i275","text":"如克 RZGS 转鼓式格栅","expect":"line:ruke-drum-screen"}
+{"id":"i276","text":"RUKE 转鼓式螺旋格栅除污机","expect":"line:ruke-drum-screen"}
+{"id":"i277","text":"如克环保转鼓细格栅","expect":"line:ruke-drum-screen"}
+{"id":"i278","text":"转鼓式格栅除污机","expect":"type:drum-screen"}
+{"id":"i279","text":"转鼓格栅","expect":"type:drum-screen"}
+{"id":"i280","text":"如克转鼓格栅电机过载","expect":"line:ruke-drum-screen"}
+{"id":"i281","text":"金凯地压滤机","expect":"line:plate-filter-jinkaidi"}
+{"id":"i282","text":"佛山金凯地厢式压滤机","expect":"line:plate-filter-jinkaidi"}
+{"id":"i283","text":"金凯地环保工程板框压滤机","expect":"line:plate-filter-jinkaidi"}
+{"id":"i284","text":"金凯地隔膜压滤机","expect":"line:plate-filter-jinkaidi"}
+{"id":"i285","text":"板框压滤机","expect":"type:plate-filter"}
+{"id":"i286","text":"厢式压滤机","expect":"type:plate-filter"}
+{"id":"i287","text":"隔膜压滤机","expect":"type:plate-filter"}
+{"id":"i288","text":"金凯地高压压滤机","expect":"line:plate-filter-jinkaidi"}
+{"id":"i289","text":"离心脱水机","expect":"type:decanter"}
+{"id":"i290","text":"卧螺离心机","expect":"type:decanter"}
+{"id":"i291","text":"卧螺","expect":"type:decanter"}
+{"id":"i292","text":"智楷卧螺离心机","expect":"line:decanter-zhikai"}
+{"id":"i293","text":"智楷离心脱水机","expect":"line:decanter-zhikai"}
+{"id":"i294","text":"成都智楷离心机","expect":"line:decanter-zhikai"}
+{"id":"i295","text":"智楷分离卧螺沉降离心机","expect":"line:decanter-zhikai"}
+{"id":"i296","text":"唐山天兴CG7D-6000刮泥机","expect":"line:tianxing-cg7d"}
+{"id":"i297","text":"天兴刮泥机","expect":"line:tianxing-cg7d"}
+{"id":"i298","text":"中心传动刮泥机","expect":"type:scraper"}
+{"id":"i299","text":"上海沪工 HD741H 液动止回蝶阀","expect":"line:valve-hugong-hd741h"}
+{"id":"i300","text":"杜安环保 WLS300-N 无轴螺旋输送机","expect":"line:screw-conveyor-duan-wls"}
+{"id":"i301","text":"江苏蔚联 QLD-50 电动螺杆启闭机","expect":"line:penstock-weilian-qld"}
+{"id":"i302","text":"智拓博 B 系列气悬浮离心鼓风机","expect":"line:centrifugal-blower-zturbo-b"}
+{"id":"i303","text":"电动螺杆启闭机","expect":"type:penstock"}
+{"id":"i304","text":"离心鼓风机","expect":"type:centrifugal-blower"}
+{"id":"i305","text":"上海斯频德 CT-500 冷却塔","expect":"line:cooling-tower-sprintf-ct"}
+{"id":"i306","text":"冷却塔","expect":"type:cooling-tower"}
+{"id":"i307","text":"通用 ZCX 型中心传动单管吸泥机","expect":"line:suction-dredger-zcx"}
+{"id":"i308","text":"ZCX 单管吸泥机","expect":"line:suction-dredger-zcx"}
+{"id":"i309","text":"中心传动单管吸泥机","expect":"type:suction-dredger"}
+{"id":"i310","text":"川源表曝机","expect":"line:surface-aerator-gsd"}
+{"id":"i311","text":"GSD SAR 表面曝气机","expect":"line:surface-aerator-gsd"}
+{"id":"i312","text":"表面曝气机","expect":"type:surface-aerator"}
+{"id":"i313","text":"如克 PD-500 皮带输送机","expect":"line:belt-conveyor-ruke"}
+{"id":"i314","text":"如克 PD 型皮带输送机","expect":"line:belt-conveyor-ruke"}
+{"id":"i315","text":"皮带输送机","expect":"type:belt-conveyor"}
+{"id":"i316","text":"恒丰泰顶入式搅拌装置","expect":"line:mixer-hengfengtai"}
+{"id":"i317","text":"恒丰泰搅拌机","expect":"line:mixer-hengfengtai"}
+{"id":"i318","text":"立式搅拌机","expect":"type:mixer"}
+{"id":"i319","text":"格兰富DDA计量泵","expect":"line:dosing-pump-grundfos-dda"}
+{"id":"i320","text":"格兰富 SMART Digital DDA","expect":"line:dosing-pump-grundfos-dda"}
+{"id":"i321","text":"DDA加药泵","expect":"line:dosing-pump-grundfos-dda"}
+{"id":"i322","text":"Marley NC 冷却塔","expect":"line:cooling-tower-marley-nc"}
+{"id":"i323","text":"马利 NC 钢结构冷却塔","expect":"line:cooling-tower-marley-nc"}
+{"id":"i324","text":"SPX NC 冷却塔","expect":"line:cooling-tower-marley-nc"}
+{"id":"i325","text":"景津 KZG-U 压滤机","expect":"line:plate-filter-jingjin-kzg"}
+{"id":"i326","text":"景津压滤机","expect":"line:plate-filter-jingjin-kzg"}
+{"id":"i327","text":"景津高效快开压滤机","expect":"line:plate-filter-jingjin-kzg"}
+{"id":"i328","text":"SEEPEX BN 2-12S 单螺杆泵","expect":"line:screw-pump-seepex-bn"}
+{"id":"i329","text":"西派克 BN 5-12S 螺杆泵","expect":"line:screw-pump-seepex-bn"}
+{"id":"i330","text":"SEEPEX BN 17-12S 螺杆泵","expect":"line:screw-pump-seepex-bn"}
+{"id":"i331","text":"西派克 BN 单螺杆泵","expect":"line:screw-pump-seepex-bn"}
+{"id":"i332","text":"SEEPEX MD 0015-24 螺杆泵","expect":"type:screw-pump"}
+{"id":"i333","text":"KSB Amamix 潜水搅拌器","expect":"line:mixer-ksb-amamix"}
+{"id":"i334","text":"Amamix 300 潜水搅拌器","expect":"line:mixer-ksb-amamix"}
+{"id":"i335","text":"凯士比 Amamix","expect":"line:mixer-ksb-amamix"}
+{"id":"i336","text":"KSB Amamix 200","expect":"line:mixer-ksb-amamix"}
+{"id":"i337","text":"Amamix 600","expect":"line:mixer-ksb-amamix"}
+{"id":"i338","text":"Amamix direct 潜水搅拌器","expect":"type:submersible-mixer"}
+{"id":"i339","text":"Amaprop 推流器","expect":"line:mixer-ksb-amaprop"}
+{"id":"i340","text":"同臣 TECH 叠螺脱水机","expect":"line:screw-press-techase-tech"}
+{"id":"i341","text":"上海同臣环保 TECHASE 叠螺机","expect":"line:screw-press-techase-tech"}
+{"id":"i342","text":"TECH-101 叠螺脱水机","expect":"line:screw-press-techase-tech"}
+{"id":"i343","text":"TECH-202 叠螺机","expect":"line:screw-press-techase-tech"}
+{"id":"i344","text":"TECH-404 叠螺脱水机","expect":"line:screw-press-techase-tech"}
+{"id":"i345","text":"同臣 TECH 叠螺式污泥脱水机","expect":"line:screw-press-techase-tech"}
+{"id":"i346","text":"同臣 TECW 叠螺脱水机","expect":"type:screw-press"}
+{"id":"i347","text":"TECH-131 叠螺脱水机","expect":"type:screw-press"}
+{"id":"i348","text":"WASTEX RDS 转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i349","text":"GOT CORP RDS 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i350","text":"WASTEX 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i351","text":"WASTEX 转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i352","text":"RDS 外进流转鼓格栅","expect":"line:drum-screen-wastex-rds"}
+{"id":"i353","text":"WASTEX IRDS 内进流转鼓格栅","expect":"type:drum-screen"}
+{"id":"i354","text":"如克 RZGS 转鼓格栅","expect":"line:ruke-drum-screen"}
+{"id":"i355","text":"转鼓格栅处理量减少","expect":"type:drum-screen"}
+{"id":"i356","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i357","text":"TEIO ZDY 型带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i358","text":"YIXING TEIO ZDY 压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i359","text":"帝王 ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i360","text":"TEIO HTE3 带式浓缩脱水机","expect":"type:belt-filter"}
+{"id":"i361","text":"龙粤 DYJ2000P1 带式压滤机","expect":"line:longyue-belt-filter"}
+{"id":"i362","text":"TEIO ZDY 带式压滤机滤布跑偏","expect":"line:belt-filter-teio-zdy"}
+{"id":"i363","text":"带式浓缩脱水机滤布跑偏","expect":"type:belt-filter"}
+{"id":"i364","text":"TEIO HTE3 带式压滤机","expect":"type:belt-filter"}
+{"id":"i365","text":"带式压滤机滤布跑偏","expect":"type:belt-filter"}
+{"id":"i366","text":"龙粤带式压滤机","expect":"line:longyue-belt-filter"}
+{"id":"i367","text":"TEIO ZDY 带式压滤机","expect":"line:belt-filter-teio-zdy"}
+{"id":"i368","text":"Fudi 卧螺离心机无法启动","expect":"line:decanter-fudi"}
+{"id":"i369","text":"济南福的卧螺离心机振动大","expect":"line:decanter-fudi"}
+{"id":"i370","text":"泰默 LS 型螺旋输送机减速器漏油","expect":"line:screw-conveyor-ls-ramsey"}
+{"id":"i371","text":"拉姆齐 LS 有轴螺旋输送机电机发热","expect":"line:screw-conveyor-ls-ramsey"}
+{"id":"i372","text":"KSB Amaprop 潜水搅拌机不出流","expect":"line:mixer-ksb-amaprop"}
+{"id":"i373","text":"凯士比 Amaprop 潜水推流器电流过大","expect":"line:mixer-ksb-amaprop"}
+{"id":"i374","text":"Cincinnati Fan Arrangement 4D 离心鼓风机振动大","expect":"line:centrifugal-blower-cincinnati-4d"}
+{"id":"i375","text":"辛辛那提 4D 鼓风机风量不足","expect":"line:centrifugal-blower-cincinnati-4d"}
+{"id":"i376","text":"AVK S36 弹性座封楔式闸阀阀杆漏","expect":"line:valve-avk-s36-s570"}
+{"id":"i377","text":"AVK S570 闸阀操作困难","expect":"line:valve-avk-s36-s570"}
+{"id":"i378","text":"AVK 软密封闸阀法兰连接漏水","expect":"line:valve-avk-s36-s570"}
+{"id":"i379","text":"Martin 皮带输送机胶带打滑","expect":"line:belt-conveyor-martin"}
+{"id":"i380","text":"马丁皮带输送机改向滚筒积料","expect":"line:belt-conveyor-martin"}
+{"id":"i381","text":"Chemineer GTA 顶入式涡轮搅拌机噪音异常","expect":"line:mixer-chemineer-gta-gtl-gtnt"}
+{"id":"i382","text":"Chemineer GTNT 搅拌机泄漏","expect":"line:mixer-chemineer-gta-gtl-gtnt"}
+{"id":"i383","text":"Aqua-Jet 表面曝气机电机热保护跳闸","expect":"line:surface-aerator-aqua-jet"}
+{"id":"i384","text":"Aqua-Aerobic 表曝机喷雾减小","expect":"line:surface-aerator-aqua-jet"}
+{"id":"i385","text":"KSB Etanorm 端吸离心泵流量不足","expect":"line:ksb-etanorm"}
+{"id":"i386","text":"KSB Etanorm ETN 端吸离心泵 电机过载","expect":"line:ksb-etanorm"}
+{"id":"i387","text":"Flygt PP4630 内回流泵不能启动","expect":"line:flygt-4600"}
+{"id":"i388","text":"飞力 PP4640 混合液回流泵启动跳闸","expect":"line:flygt-4600"}
+{"id":"i389","text":"HUBER Step Screen SSL 600 阶梯格栅无法启动","expect":"line:huber-stepscreen"}
+{"id":"i390","text":"HYDROPRESS SSL 1000 阶梯式格栅停放位置不对","expect":"line:huber-stepscreen"}
+{"id":"i391","text":"OR-TEC LOFLO 螺旋格栅一体机不启动","expect":"line:ortec-loflow-sc"}
+{"id":"i392","text":"螺旋格栅一体机空机振动","expect":"line:ortec-loflow-sc"}
+{"id":"i393","text":"SSI AFD 盘式微孔曝气器局部区域气量过大","expect":"line:ssi-afd"}
+{"id":"i394","text":"SSI-AFD 盘式微孔曝气器曝气活性下降","expect":"line:ssi-afd"}
+{"id":"i395","text":"ProMinent Ultromat ULFa 干粉制备装置报警 Dry feeder is not calibrated","expect":"line:powder-dosing-prominent-ulfa"}
+{"id":"i396","text":"Ultromat ULFa 干粉投加制备装置润湿锥堵塞","expect":"line:powder-dosing-prominent-ulfa"}
+{"id":"i403","text":"ProMinent DSUa 加药撬吸气管有气泡","expect":"line:dosing-system-prominent"}
+{"id":"i404","text":"DULCODOS DSUa 计量泵不输送","expect":"line:dosing-system-prominent"}
+{"id":"i405","text":"DSUa 加药撬压力表读数偏离","expect":"line:dosing-system-prominent"}
+{"id":"i406","text":"DSUa 压力管强烈振动敲击","expect":"line:dosing-system-prominent"}
+{"id":"i407","text":"DSUa 吸入管强烈振动敲击","expect":"line:dosing-system-prominent"}
+{"id":"i408","text":"DSUa 计量泵顶部垫片漏液","expect":"line:dosing-system-prominent"}
+{"id":"i409","text":"宜兴华电 50000m³/d 纤维转盘过滤装置减速机不运转","expect":"line:fiber-disc-filter-huadian"}
+{"id":"i410","text":"纤维转盘滤池链条运转有异常声","expect":"line:fiber-disc-filter-huadian"}
+{"id":"i411","text":"纤维转盘滤池出水不清，滤盘破损","expect":"line:fiber-disc-filter-huadian"}
+{"id":"i412","text":"纤维转盘滤池反吸无负压","expect":"line:fiber-disc-filter-huadian"}
+{"id":"i413","text":"Spektron 空调装置警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i414","text":"Spektron 控制柜过温报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i415","text":"Spektron EVG 镇流器过温报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i416","text":"Spektron 反应器过温报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i417","text":"Spektron 温度信号故障警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i418","text":"Spektron 功率信号故障警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i419","text":"Spektron 流量过低报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i420","text":"Spektron 超设计流量警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i421","text":"Spektron 流量过高报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i422","text":"Spektron UV 灯管故障报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i423","text":"Spektron UV 强度过低报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i424","text":"Spektron UV 强度过低警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i425","text":"Spektron UVT 过低报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i426","text":"Spektron UVT 过低警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i427","text":"Spektron 消毒不达标警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i428","text":"Spektron 灯管使用寿命到期警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i429","text":"Spektron 擦拭环寿命到期警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i430","text":"Spektron 擦拭系统故障警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i431","text":"Spektron EA 板通信故障报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i432","text":"Spektron 机架通信故障报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i433","text":"Spektron EVG 通信故障报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i434","text":"Spektron 流量信号故障报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i435","text":"Spektron UVT 信号故障报警","expect":"line:uv-disinfection-wedeco"}
+{"id":"i436","text":"Spektron UV 正在调整警告","expect":"line:uv-disinfection-wedeco"}
+{"id":"i437","text":"AVK Serie 756 双偏心蝶阀","expect":"line:valve-avk-756"}
+{"id":"i438","text":"AVK 756 蝶阀阀座漏水","expect":"line:valve-avk-756"}
+{"id":"i439","text":"AVK 756 阀门操作力矩大","expect":"line:valve-avk-756"}
+{"id":"i440","text":"VAG BETA 200 闸阀","expect":"line:valve-vag-beta200"}
+{"id":"i441","text":"VAG BETA 200 弹性座封楔式闸阀阀盖漏水","expect":"line:valve-vag-beta200"}
+{"id":"i442","text":"VAG BETA200 闸阀打不开","expect":"line:valve-vag-beta200"}
+{"id":"i443","text":"VAG 楔式闸阀关不上","expect":"line:valve-vag-beta200"}
+{"id":"i444","text":"Cla-Val 580 静音止回阀关不上","expect":"line:valve-claval-580-581"}
+{"id":"i445","text":"Cla-Val 581 止回阀法兰漏水","expect":"line:valve-claval-580-581"}
+{"id":"i446","text":"Cla-Val 580/581 止回阀内漏","expect":"line:valve-claval-580-581"}
+{"id":"i447","text":"WEY MF 刀闸阀两片阀体之间漏水","expect":"line:valve-knife-wey-mf-mg-mh"}
+{"id":"i448","text":"WEY MG 刀闸阀通孔内漏","expect":"line:valve-knife-wey-mf-mg-mh"}
+{"id":"i449","text":"WEY MH 刀闸阀供气压力下降","expect":"line:valve-knife-wey-mf-mg-mh"}
+{"id":"i450","text":"拍门漏水，出口倒灌","expect":"type:flap-gate"}
+{"id":"i451","text":"ORBINOX RR 拍门门框与混凝土墙漏水","expect":"line:flap-gate-orbinox-rr-rc"}
+{"id":"i452","text":"ORBINOX RC 拍门密封处渗漏","expect":"line:flap-gate-orbinox-rr-rc"}
+{"id":"i453","text":"生物除臭成套装置生物滤床压差高","expect":"type:bio-odor-control"}
+{"id":"i454","text":"CleanTeQ Caswell St 生物滤池压差低","expect":"line:bio-odor-control-cleanteq-caswell"}
+{"id":"i455","text":"生物除臭装置出口 H2S 高，气体分析仪读数高","expect":"type:bio-odor-control"}
+{"id":"i456","text":"EASYCHLORGEN 次氯酸钠发生器 高电压报警","expect":"line:sodium-hypochlorite-generator-jesco-easychlorgen"}
+{"id":"i457","text":"Lutz-Jesco EASYCHLORGEN 280 电解次氯酸钠装置","expect":"line:sodium-hypochlorite-generator-jesco-easychlorgen"}
+{"id":"i458","text":"电解次氯酸钠装置 控制柜面板温度报警","expect":"line:sodium-hypochlorite-generator-jesco-easychlorgen"}
+{"id":"i459","text":"ProMinent Bello Zon CDLb 二氧化氯发生器 水流量过高报警","expect":"line:chlorine-dioxide-generator-prominent-cdlb"}
+{"id":"i460","text":"Bello Zon CDLb 搅拌罐过满 液位开关故障","expect":"line:chlorine-dioxide-generator-prominent-cdlb"}
+{"id":"i461","text":"二氧化氯发生器 酸储罐空报警","expect":"type:chlorine-dioxide-generator"}
+{"id":"i462","text":"ClO2 发生器 水流量过低报警","expect":"type:chlorine-dioxide-generator"}
+{"id":"i463","text":"World Water Works RSP-6L 溶气气浮池出水带泥","expect":"line:dissolved-air-flotation-worldwaterworks-rsp6l"}
+{"id":"i464","text":"RSP-6L DAF 溶气泵低压报警","expect":"line:dissolved-air-flotation-worldwaterworks-rsp6l"}
+{"id":"i465","text":"溶气气浮装置刮渣机堵转","expect":"type:dissolved-air-flotation"}
+{"id":"i466","text":"自清洗过滤器不自动冲洗，压差到了也不动作","expect":"type:self-cleaning-filter"}
+{"id":"i467","text":"自清洗过滤器正常运行时压差超过 0.7 bar，怀疑粗滤网堵塞","expect":"type:self-cleaning-filter"}
+{"id":"i468","text":"Amiad Filtomat M104XLP 自清洗过滤器排污管不畅","expect":"line:self-cleaning-filter-amiad-m100"}
+{"id":"i469","text":"ProMinent OZONFILT OZMa 2O 臭氧发生器 气体流量过少","expect":"line:ozone-generator-prominent-ozma"}
+{"id":"i470","text":"OZMa 冷却水温度过高报警","expect":"line:ozone-generator-prominent-ozma"}
+{"id":"i471","text":"ProMinent OZMa 臭氧发生器 24 V 供电失灵","expect":"line:ozone-generator-prominent-ozma"}
+{"id":"i472","text":"臭氧发生器 气体流量过低","expect":"type:ozone-generator"}
+{"id":"i473","text":"臭氧消毒设备 冷却水流量过低","expect":"type:ozone-generator"}
+{"id":"i474","text":"臭氧发生系统 臭氧泄漏报警","expect":"type:ozone-generator"}
+{"id":"i475","text":"MBR膜组件 产水悬浮物升高","expect":"type:mbr-membrane"}
+{"id":"i476","text":"平板膜组件 曝气量低","expect":"type:mbr-membrane"}
+{"id":"i477","text":"TMR140-400DW MBR膜组件 产水浊度升高","expect":"line:mbr-membrane-toray-tmr140"}
+{"id":"i478","text":"Hydrotech HDF12 转鼓微滤机水位到了不启动","expect":"line:microfilter-hydrotech-hdf12"}
+{"id":"i479","text":"微滤机液位传感器碰到水但滤机不转，液位继电器红灯不亮","expect":"line:microfilter-hydrotech-hdf12"}
+{"id":"i480","text":"HDF 16 鼓式微滤机时间继电器到点后反洗一直不停","expect":"line:microfilter-hydrotech-hdf12"}
+{"text":"连续砂滤器出水浑浊，滤液质量低，废料流率不足","expect":"line:continuous-sand-filter-parkson-dsf50","id":"i481"}
+{"text":"DynaSand 气举不泵砂，空气控制面板流量为零","expect":"line:continuous-sand-filter-parkson-dsf50","id":"i482"}
+{"text":"Parkson DSF-50 压头损失读数高，气举输砂少","expect":"line:continuous-sand-filter-parkson-dsf50","id":"i483"}
+{"text":"Parkson DynaSand 洗沙机堵塞，气举顶部堆砂不下砂","expect":"line:continuous-sand-filter-parkson-dsf50","id":"i484"}
+{"text":"PARKSON RDT400 转鼓浓缩机转鼓不转","expect":"line:rotary-drum-thickener-parkson-rdt400","id":"i485"}
+{"text":"Hycor ThickTech 转鼓污泥浓缩机喷嘴堵塞","expect":"line:rotary-drum-thickener-parkson-rdt400","id":"i486"}
+{"text":"转鼓浓缩机托轮不转","expect":"type:rotary-drum-thickener","id":"i487"}
+{"text":"KSB Omega 双吸中开离心泵排出压力低","expect":"line:ksb-omega","id":"i488"}
+{"text":"KSB OMEGA 卧式双吸泵轴承温度高","expect":"line:ksb-omega","id":"i489"}
+{"text":"KSB Omega V 立式双吸泵轴封泄漏","expect":"line:ksb-omega","id":"i490"}
+{"text":"单级双吸轴向剖分蜗壳泵振动大","expect":"type:double-suction-pump","id":"i491"}
+{"text":"水平中开双吸离心泵流量不足","expect":"type:double-suction-pump","id":"i492"}
+{"text":"KSB Omega 双吸泵电机过载","expect":"line:ksb-omega","id":"i493"}
+{"text":"格兰富 CR 45 立式多级离心泵电机启动后不运行，电源断开","expect":"line:vertical-multistage-pump-grundfos-cr","id":"i494"}
+{"text":"Grundfos CR 立式多级离心泵性能不恒定，流量波动","expect":"line:vertical-multistage-pump-grundfos-cr","id":"i495"}
+{"text":"立式多级离心泵轴封出现泄漏","expect":"type:vertical-multistage-pump","id":"i496"}
+{"id":"i497","text":"REGAL 210 真空加氯机气体压力泄漏","expect":"line:chlorinator-regal"}
+{"id":"i498","text":"Chlorinators REGAL 250 加氯机计量管结冰","expect":"line:chlorinator-regal"}
+{"id":"i499","text":"真空加氯机加不进氯，水射器无真空","expect":"type:chlorinator"}
+{"id":"i500","text":"Graco Husky 1050 气动隔膜泵不上水","expect":"line:air-operated-diaphragm-pump-graco-husky-1050"}
+{"id":"i501","text":"固瑞克 Husky 1050 不循环","expect":"line:air-operated-diaphragm-pump-graco-husky-1050"}
+{"id":"i502","text":"气动隔膜泵不动作","expect":"type:air-operated-diaphragm-pump"}
+{"id":"i503","text":"Hach LDO sc Model 2 溶解氧传感器 RED AMPL LOW 报警","expect":"line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
+{"id":"i504","text":"哈希 LDO sc 溶解氧探头 CAP CODE FAULT","expect":"line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
+{"id":"i505","text":"在线溶解氧分析仪读数不准","expect":"type:dissolved-oxygen-analyzer"}
+{"id":"i506","text":"LDO sc Model 2 报 TEMP > 50 C","expect":"line:dissolved-oxygen-analyzer-hach-ldo-sc-model-2"}
+{"id":"i503","text":"AAF SAAF PORTA-Scrubber 干式化学除臭装置","expect":"line:dry-scrubber-aaf-porta"}
+{"id":"i504","text":"SAAF PORTA-Scrubber PS-500 出口异味","expect":"line:dry-scrubber-aaf-porta"}
+{"id":"i505","text":"干式化学洗涤塔 风量低","expect":"type:dry-scrubber"}
+{"id":"i506","text":"干式除臭装置","expect":"type:dry-scrubber"}
+{"id":"i507","text":"生物除臭设备 出口臭气","expect":"type:bio-odor-control"}
+{"text":"SPIRAC SPIROSEP 旋流沉砂器无法启动","expect":"line:vortex-grit-separator-spirac-spirosep","id":"i508"}
+{"text":"旋流沉砂器 电机过热","expect":"type:vortex-grit-separator","id":"i509"}
+{"text":"涡流沉砂器 异常振动","expect":"type:vortex-grit-separator","id":"i510"}
+{"id":"i511","text":"Hach pHD Analog 差分 pH 传感器 读数过高","expect":"line:ph-orp-analyzer-hach-phd-analog"}
+{"id":"i512","text":"在线 pH/ORP 分析仪 校准失败","expect":"type:ph-orp-analyzer"}
+{"id":"i513","text":"在线 pH 传感器 温度报警","expect":"type:ph-orp-analyzer"}
+{"id":"i514","text":"ORP 探头 斜率过低","expect":"type:ph-orp-analyzer"}
+{"id":"i515","text":"在线浊度分析仪 故障","expect":"type:turbidity-analyzer"}
+{"id":"i516","text":"Hach TU5300 sc 激光浊度仪 污染警报","expect":"line:turbidity-analyzer-hach-tu5x00"}
+{"id":"i517","text":"TU5400 sc 在线浊度传感器 低流量","expect":"line:turbidity-analyzer-hach-tu5x00"}
+{"id":"i518","text":"在线激光浊度仪 读数偏高","expect":"type:turbidity-analyzer"}
+{"id":"i519","text":"Hach CL17 余氯分析仪 零点读数","expect":"line:chlorine-analyzer-hach-cl17"}
+{"id":"i520","text":"在线余氯分析仪 显示 LED Failure","expect":"type:chlorine-analyzer"}
+{"id":"i521","text":"游离氯传感器 校准 Marginal Gain","expect":"type:chlorine-analyzer"}
+{"id":"i522","text":"Hach CL17 余氯仪 比色池溢流","expect":"line:chlorine-analyzer-hach-cl17"}
+{"id":"i523","text":"在线电导率分析仪 故障","expect":"type:conductivity-analyzer"}
+{"id":"i524","text":"Hach 3400 电导率传感器 零点过高","expect":"line:conductivity-analyzer-hach-3400"}
+{"id":"i525","text":"3422 sc 接触式电导率传感器 温度过高","expect":"line:conductivity-analyzer-hach-3400"}
+{"id":"i526","text":"接触式电导率传感器 测量值超出范围","expect":"type:conductivity-analyzer"}
+{"id":"i527","text":"在线氨氮分析仪 故障","expect":"type:ammonia-analyzer"}
+{"id":"i528","text":"E+H CA80AM 氨氮分析仪 试剂耗尽","expect":"line:ammonia-analyzer-eh-ca80am"}
+{"id":"i529","text":"CA80AM 光度计失效 717","expect":"line:ammonia-analyzer-eh-ca80am"}
+{"id":"i530","text":"湿化学光度比色法氨氮分析仪 标定失败","expect":"type:ammonia-analyzer"}
+{"id":"i531","text":"在线总磷分析仪 故障","expect":"type:total-phosphorus-analyzer"}
+{"id":"i532","text":"E+H CA80TP 总磷分析仪 标定失败","expect":"line:total-phosphorus-analyzer-eh-ca80tp"}
+{"id":"i533","text":"CA80TP 光度计失效 717","expect":"line:total-phosphorus-analyzer-eh-ca80tp"}
+{"id":"i534","text":"湿化学光度比色法总磷分析仪 消解反应器温度过高","expect":"type:total-phosphorus-analyzer"}
+{"id":"i535","text":"在线COD分析仪 故障","expect":"type:cod-analyzer"}
+{"id":"i536","text":"E+H CA80COD 分析仪 定量失败","expect":"line:cod-analyzer-eh-ca80cod"}
+{"id":"i537","text":"CA80COD 安全盖板打开 378","expect":"line:cod-analyzer-eh-ca80cod"}
+{"id":"i538","text":"湿化学光度比色法化学需氧量分析仪 标定失败","expect":"type:cod-analyzer"}
+{"id":"i539","text":"在线硝酸盐氮分析仪 故障","expect":"type:nitrate-analyzer"}
+{"id":"i540","text":"Hach NITRATAX sc 闪光失败","expect":"line:nitrate-analyzer-hach-nitratax-sc"}
+{"id":"i541","text":"NITRATAX plus sc 湿度错误 MOIST","expect":"line:nitrate-analyzer-hach-nitratax-sc"}
+{"id":"i542","text":"硝酸盐氮分析仪 故障","expect":"type:nitrate-analyzer"}
+{"id":"i543","text":"在线总氮分析仪 故障","expect":"type:total-nitrogen-analyzer"}
+{"id":"i544","text":"E+H CA80TN 总氮分析仪 标定失败","expect":"line:total-nitrogen-analyzer-eh-ca80tn"}
+{"id":"i545","text":"CA80TN 光度计失效 717","expect":"line:total-nitrogen-analyzer-eh-ca80tn"}
+{"id":"i546","text":"湿化学法总氮分析仪 样品预热温度过高","expect":"type:total-nitrogen-analyzer"}
 {"id":"i547","text":"在线正磷酸盐分析仪 故障","expect":"type:phosphate-analyzer"}
 {"id":"i548","text":"E+H CA80PH 正磷酸盐分析仪 标定失败","expect":"line:phosphate-analyzer-eh-ca80ph"}
 {"id":"i549","text":"CA80PH 光度计失效 717","expect":"line:phosphate-analyzer-eh-ca80ph"}
 {"id":"i550","text":"湿化学法钼蓝正磷酸盐分析仪 测量值异常","expect":"type:phosphate-analyzer"}
 {"id":"i551","text":"Liquiline System CA80PH 电磁阀故障","expect":"line:phosphate-analyzer-eh-ca80ph"}
 {"id":"i552","text":"在线磷酸盐分析仪 清洗失效","expect":"type:phosphate-analyzer"}
-{"id": "i553", "text": "在线总有机碳分析仪 故障", "expect": "type:toc-analyzer"}
-{"id": "i554", "text": "Hach BioTector B3500c 故障", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
-{"id": "i555", "text": "B3500s TOC 分析仪 O2 流量警告", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
-{"id": "i556", "text": "BioTector B3500c/B3500s 在线总有机碳分析仪 校准失败", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
-{"id": "i557", "text": "总有机碳在线监测仪 校准失败", "expect": "type:toc-analyzer"}
-{"id": "i558", "text": "online TOC analyzer BioTector B3500c fault", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
+{"id":"i553","text":"在线总有机碳分析仪 故障","expect":"type:toc-analyzer"}
+{"id":"i554","text":"Hach BioTector B3500c 故障","expect":"line:toc-analyzer-hach-biotector-b3500cs"}
+{"id":"i555","text":"B3500s TOC 分析仪 O2 流量警告","expect":"line:toc-analyzer-hach-biotector-b3500cs"}
+{"id":"i556","text":"BioTector B3500c/B3500s 在线总有机碳分析仪 校准失败","expect":"line:toc-analyzer-hach-biotector-b3500cs"}
+{"id":"i557","text":"总有机碳在线监测仪 校准失败","expect":"type:toc-analyzer"}
+{"id":"i558","text":"online TOC analyzer BioTector B3500c fault","expect":"line:toc-analyzer-hach-biotector-b3500cs"}
 {"id":"i559","text":"在线悬浮物分析仪 故障","expect":"type:suspended-solids-analyzer"}
 {"id":"i560","text":"Hach TSS sc 传感器 测量超出量程","expect":"line:suspended-solids-analyzer-hach-tss-sc"}
 {"id":"i561","text":"哈希 TSS sc 校准不足","expect":"line:suspended-solids-analyzer-hach-tss-sc"}
 {"id":"i562","text":"TSS W sc 更换擦拭器片报警","expect":"line:suspended-solids-analyzer-hach-tss-sc"}
 {"id":"i563","text":"在线污泥浓度计 MLSS 传感器 读数异常","expect":"type:suspended-solids-analyzer"}
 {"id":"i564","text":"Hach TSS TITANIUM7 sc 探头错误","expect":"line:suspended-solids-analyzer-hach-tss-sc"}
-{"id": "i565", "text": "在线碱度分析仪 故障", "expect": "type:alkalinity-analyzer"}
-{"id": "i566", "text": "Hach APA 6000 碱度分析仪 故障", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
-{"id": "i567", "text": "APA 6000 碱度分析仪 待机", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
-{"id": "i568", "text": "哈希 APA6000 样品无流量", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
-{"id": "i569", "text": "总碱度在线分析仪 报警", "expect": "type:alkalinity-analyzer"}
-{"id": "i570", "text": "alkalinity analyser APA 6000 LED OUTPUT LOW", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
+{"id":"i565","text":"在线碱度分析仪 故障","expect":"type:alkalinity-analyzer"}
+{"id":"i566","text":"Hach APA 6000 碱度分析仪 故障","expect":"line:alkalinity-analyzer-hach-apa-6000"}
+{"id":"i567","text":"APA 6000 碱度分析仪 待机","expect":"line:alkalinity-analyzer-hach-apa-6000"}
+{"id":"i568","text":"哈希 APA6000 样品无流量","expect":"line:alkalinity-analyzer-hach-apa-6000"}
+{"id":"i569","text":"总碱度在线分析仪 报警","expect":"type:alkalinity-analyzer"}
+{"id":"i570","text":"alkalinity analyser APA 6000 LED OUTPUT LOW","expect":"line:alkalinity-analyzer-hach-apa-6000"}
+{"id":"i571","text":"在线硅酸根分析仪 故障","expect":"type:silica-analyzer"}
+{"id":"i572","text":"在线硅酸盐分析仪 故障","expect":"type:silica-analyzer"}
+{"id":"i573","text":"在线硅酸根监测仪 读数异常","expect":"type:silica-analyzer"}
+{"id":"i574","text":"在线硅表 测量值不合理","expect":"type:silica-analyzer"}
+{"id":"i575","text":"CA80SI 标定失败","expect":"line:silica-analyzer-eh-ca80si"}
+{"id":"i576","text":"E+H CA80SI 光度计故障","expect":"line:silica-analyzer-eh-ca80si"}
+{"id":"i577","text":"恩德斯豪斯硅表 无样品","expect":"line:silica-analyzer-eh-ca80si"}
+{"id":"i578","text":"CA80SI-**AJ* 过程值超出规格范围","expect":"line:silica-analyzer-eh-ca80si"}

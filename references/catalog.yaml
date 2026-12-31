@@ -2918,7 +2918,7 @@ categories:
       - id: silica-analyzer
         name: 在线硅酸根/硅酸盐分析仪（湿化学光度比色法，硅钼蓝法）
         status: active
-        aka: [在线硅酸根分析仪, 在线硅酸盐分析仪, 在线硅酸根监测仪, 在线硅酸盐监测仪, 硅酸根分析仪, 硅酸盐分析仪, 在线硅表, 硅表, 二氧化硅在线分析仪, 二氧化硅分析仪, 在线二氧化硅分析仪, 硅酸根水质分析仪, 硅酸盐水质分析仪, 在线硅酸根在线监测仪, 在线硅酸盐连续分析仪, 硅酸根监测仪, 硅酸盐监测仪, SiO2 分析仪, SiO2分析仪, silica analyzer, silica analyser, silicate analyzer, silicate analyser, online silica analyzer, online silica analyser, silica monitor, online silica monitor, silica-analyzer]
+        aka: [在线硅酸根分析仪, 在线硅酸盐分析仪, 在线硅酸根监测仪, 在线硅酸盐监测仪, 在线硅表, 二氧化硅在线分析仪, 在线二氧化硅分析仪, 在线硅酸根在线监测仪, 在线硅酸盐连续分析仪, silica analyzer, silica analyser, silicate analyzer, silicate analyser, online silica analyzer, online silica analyser, silica monitor, online silica monitor, silica-analyzer]
         typical_locations: [电厂锅炉给水, 蒸汽, 凝结水, 补给水/除盐水, 反渗透, 离子交换器, 循环冷却水, 工业水处理控制点, 高纯水/超纯水, 仪表间]
         traits: [湿化学光度比色法（硅钼蓝法/杂多蓝法）, 光度计与反应/比色池, 磁力搅拌子, 柱塞泵/注射器与蠕动泵, 试剂/标液/清洗液瓶与软管, 阀组与进样/计量管路, 样品预热与机柜冷却/加热单元, 内置现场显示/控制器]
         excludes: [便携式/实验室/手持/台式硅酸根或硅酸盐分析仪, 硅酸根/二氧化硅试纸/试剂盒/比色管, 实验室分光光度计/离子计/离子色谱仪, 磷酸盐/碱度/硬度/总磷/总氮/氨氮/硝氮/亚硝酸盐/COD/TOC/pH/ORP/余氯/浊度/电导率等其他参数分析仪, 多参数平台其他参数通道, 控制器/变送器主机/外部控制器/PLC/控制柜, 外置采样泵/管路/过滤/清洗/反冲洗系统, 独立样品预处理单元（如 CAT8x0）及加药/投加系统, 锅炉/蒸汽/膜系统等工艺设备]
