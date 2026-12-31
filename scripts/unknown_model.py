@@ -670,6 +670,21 @@ TYPE_CARDS["conductivity_analyzer"] = {
 }
 
 
+TYPE_CARDS["ammonia_analyzer"] = {
+    "name": "在线氨氮分析仪（湿化学光度比色法，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录显示/诊断原文并分清状态信号 F/S/M/C：F 故障、S 超出规格、M 需要维护、C 功能检查；不要把 M/C 类提示写成停机级故障。CA80AM 相关条目覆盖显示不亮/冻结、测量值不合理、无法启动测量/标定、标定失败/失效、电流输出/无输出、输出保持、设备内部/电子模块/供电故障、风扇/冷却加热、光度计、比色皿污染、液体/样品/泄漏、泵管/磨损件/泵超时、电磁阀、样品预热温度与测量值超出规格。外置样品预处理单元、平台 IT/日志/SD/固件/语言/许可/Modbus/计算变量/可选传感器输入不按分析仪本体原因处理。",
+        "不拆机先查外部、显示与设置：拍铭牌确认品牌/系列/型号（CA80AM-**A1/S4、A2/S5、A3/S6、CA80AMAA-*）；核对电源、显示屏/报警原文、问题/诊断代码、状态信号、测量范围/单位、标定历史/提醒、试剂/标液/清洗液液位与有效期、标液浓度设定值、采样瓶/进样状态、软管连接、光度计/比色皿污染提示、温度/加热状态、输出保持/电流回路与供电接线。",
+        "停机断电并确认安全后按随机手册维护：检查试剂/标液/清洗液瓶与软管、液位、连接头、采样瓶和进样管路；按手册允许的方法手动清洗比色皿/分析仪并重新用零点标液标定；不得用浓酸浓碱、有机清洗液或高压蒸汽清洗；试剂/标液更换后按手册执行零点校正和标定；未在手册描述的维修仅由厂家/授权服务执行。",
+        "安全与边界：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；打开设备前断电并挂牌，端子接线前断电，服务/维护未完成前不得打开柜门；拆除软管前确保无运行或即将启动程序并切换手动模式；接触试剂/样品/清洗液按 SDS 和现场规程防护；出现泄漏、异常高温、冒烟、漏电等立即停机断电并通知合格人员；输出保持/测量异常期间改人工监测，不盲目自动控制。",
+        "未知品牌/型号不输出测量范围、准确度、检出限、标液/试剂浓度、标定/维护周期、泵管/磨损件寿命、温度/压力/流量限值、清洗剂浓度或备件号，不跨品牌套用具体数值；手册未给具体处置的代码不补造，基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号）、现场显示/诊断菜单报警页（问题/诊断代码/状态信号 S/D/F）、测量范围与标定设置、试剂/标液/清洗液瓶标签与液位、标液浓度设定、软管/连接头/采样瓶/进样管路、光度计与比色皿污染/清洗照片、冷却加热与温度显示、电流输出/保持/供电接线、维护与标定记录、过程氨氮趋势；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装软管/部件、接线或维护前必须确认系统无运行或即将启动程序，切换手动模式；打开设备前确保断电并挂牌，开关触点可能由单独回路供电，端子接线前必须断电。出现漏电、冒烟、焦糊、进水、异常声响、大量泄漏或样品预热温度持续上升时立即停机断电/切断电源并通知合格人员。安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务/维护未完成前不得打开柜门；未在手册描述的维修仅由厂家/授权服务执行，仅用原装备件，不得自行拆解或带电作业。接触污水、试剂、标液、清洗液或化学品按 SDS 和现场规程穿戴防护服/护目镜/防护手套，溢洒用一次性布擦拭并清水冲洗，废液按当地法规处置；禁止浓酸浓碱、有机清洗液和高压蒸汽清洗。输出保持/测量异常期间改人工监测，不盲目依赖信号自动控制；未知型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["vortex_grit_separator"] = {
     "name": "旋流沉砂器（涡流沉砂器，未确认系列/型号）",
     "status": "active",
@@ -687,6 +702,8 @@ def classify_type(text: str):
     # ordered specific -> generic
     if any(k in text for k in ("旋流沉砂器", "旋流沉砂池", "涡流沉砂器", "涡流沉砂池", "旋流除砂器", "旋流沉砂机", "grit vortex", "Grit Vortex", "vortex grit separator", "Vortex Grit Separator", "vortex grit trap", "Vortex Grit Trap", "SPIROSEP", "SPIRAC", "vortex-grit-separator")):
         return "vortex_grit_separator"
+    if any(k in text for k in ("在线氨氮分析仪", "氨氮在线分析仪", "氨氮在线监测仪", "在线氨氮监测仪", "氨氮分析仪", "氨氮水质分析仪", "CA80AM", "Liquiline System CA80", "E+H CA80AM", "Endress+Hauser CA80AM", "恩德斯豪斯 CA80AM", "Hach Amtax", "Amtax sc", "Amtax Compact", "WTW TresCon NH4", "TresCon NH4-N", "NH4-N analyzer", "ammonia analyzer", "ammonia analyser", "ammonia nitrogen analyzer", "ammonia-analyzer")):
+        return "ammonia_analyzer"
     if any(k in text for k in ("在线电导率分析仪", "在线电导率仪", "在线电导率计", "在线电导率传感器", "电导率传感器", "电导率探头", "电导率电极", "电导池", "接触式电导率", "感应式电导率", "电导率在线监测仪", "Hach 3400", "3400 Series sc", "3422 sc", "3433 sc", "3444 sc", "3455 sc", "Hach 3422", "Hach 3433", "Hach 3444", "Hach 3455", "conductivity analyzer", "conductivity sensor", "conductivity probe", "conductivity electrode", "contacting conductivity", "conductivity-analyzer")):
         return "conductivity_analyzer"
     if any(k in text for k in ("在线 pH/ORP", "在线pH/ORP", "在线 pH ORP", "在线pH ORP", "pH/ORP 分析仪", "pH/ORP分析仪", "pH/ORP 传感器", "pH/ORP传感器", "pH/ORP 电极", "pH/ORP电极", "pH/ORP analyzer", "pH ORP analyzer", "pH 分析仪", "pH分析仪", "PH 分析仪", "PH分析仪", "ORP 分析仪", "ORP分析仪", "在线 pH 传感器", "在线 pH传感器", "在线pH传感器", "在线 pH 探头", "在线 pH探头", "在线pH探头", "在线 pH 电极", "在线 pH电极", "在线pH电极", "在线 ORP 传感器", "在线 ORP传感器", "在线ORP传感器", "在线 ORP 探头", "在线 ORP探头", "在线ORP探头", "在线 ORP 电极", "在线 ORP电极", "在线ORP电极", "pH 传感器", "pH传感器", "pH 探头", "pH探头", "pH 电极", "pH电极", "PH 传感器", "PH传感器", "PH 电极", "PH电极", "ORP 传感器", "ORP传感器", "ORP 探头", "ORP探头", "ORP 电极", "ORP电极", "酸碱度分析仪", "氧化还原电位分析仪", "氧化还原分析仪", "差分 pH 传感器", "差分 pH传感器", "差分 ORP 传感器", "差分 ORP传感器", "pHD Analog", "pHD", "Memosens CPS71D", "Memosens CPS91D", "CPS71D", "CPS91D", "ph-orp-analyzer")):

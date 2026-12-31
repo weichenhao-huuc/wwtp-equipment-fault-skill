@@ -653,3 +653,17 @@
 {"id": "up642", "type": "conductivity-analyzer", "answers": ["output", "hold"], "expect_outcome": "o_outputs_on_hold", "expect_level": "confirmed"}
 {"id": "up643", "type": "conductivity-analyzer", "answers": ["output", "other"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
 {"id": "up644", "type": "conductivity-analyzer", "answers": ["output", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up645", "type": "ammonia-analyzer", "answers": ["display", "power"], "expect_outcome": "o_display_power", "expect_level": "confirmed"}
+{"id": "up646", "type": "ammonia-analyzer", "answers": ["value", "calibration", "failed"], "expect_outcome": "o_calibration_failed", "expect_level": "confirmed"}
+{"id": "up647", "type": "ammonia-analyzer", "answers": ["value", "unreasonable", "reagent"], "expect_outcome": "o_reagent_supply", "expect_level": "confirmed"}
+{"id": "up648", "type": "ammonia-analyzer", "answers": ["photometer", "temp_high"], "expect_outcome": "o_photo_temp_high", "expect_level": "confirmed"}
+{"id": "up649", "type": "ammonia-analyzer", "answers": ["photometer", "failure"], "expect_outcome": "o_photo_failure", "expect_level": "confirmed"}
+{"id": "up650", "type": "ammonia-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_leak", "expect_level": "safety"}
+{"id": "up651", "type": "ammonia-analyzer", "answers": ["pump", "timeout"], "expect_outcome": "o_pump_timeout", "expect_level": "confirmed"}
+{"id": "up652", "type": "ammonia-analyzer", "answers": ["thermal", "preheat_high"], "expect_outcome": "o_preheat_high", "expect_level": "safety"}
+{"id": "up653", "type": "ammonia-analyzer", "answers": ["thermal", "cabinet", "cooling_fault"], "expect_outcome": "o_cooling_fault", "expect_level": "confirmed"}
+{"id": "up654", "type": "ammonia-analyzer", "answers": ["electrical", "output", "hold"], "expect_outcome": "o_output_hold", "expect_level": "confirmed"}
+{"id": "up655", "type": "ammonia-analyzer", "answers": ["electrical", "power"], "expect_outcome": "o_power_fault", "expect_level": "confirmed"}
+{"id": "up656", "type": "ammonia-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up657", "type": "ammonia-analyzer", "answers": ["value", "process_range", "fault"], "expect_outcome": "o_process_out_of_spec_fault", "expect_level": "confirmed"}
+{"id": "up658", "type": "ammonia-analyzer", "answers": ["pump", "wear_warning"], "expect_outcome": "o_wear_warning", "expect_level": "confirmed"}

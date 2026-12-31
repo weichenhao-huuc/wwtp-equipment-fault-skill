@@ -522,3 +522,7 @@
 {"id": "i524", "text": "Hach 3400 电导率传感器 零点过高", "expect": "line:conductivity-analyzer-hach-3400"}
 {"id": "i525", "text": "3422 sc 接触式电导率传感器 温度过高", "expect": "line:conductivity-analyzer-hach-3400"}
 {"id": "i526", "text": "接触式电导率传感器 测量值超出范围", "expect": "type:conductivity-analyzer"}
+{"id": "i527", "text": "在线氨氮分析仪 故障", "expect": "type:ammonia-analyzer"}
+{"id": "i528", "text": "E+H CA80AM 氨氮分析仪 试剂耗尽", "expect": "line:ammonia-analyzer-eh-ca80am"}
+{"id": "i529", "text": "CA80AM 光度计失效 717", "expect": "line:ammonia-analyzer-eh-ca80am"}
+{"id": "i530", "text": "湿化学光度比色法氨氮分析仪 标定失败", "expect": "type:ammonia-analyzer"}

@@ -1144,3 +1144,29 @@
 {"id": "c1137", "kind": "out_of_scope", "text": "E+H Memosens CLS82D 电导率传感器 温度过高", "expect": null}
 {"id": "c1138", "kind": "out_of_scope", "text": "SC4500 控制器 输出继电器故障", "expect": null}
 {"id": "c1139", "kind": "out_of_scope", "text": "TDS 笔 读数不准", "expect": null}
+{"id": "c1140", "kind": "diagnose", "text": "CA80AM 风扇故障 冷却/加热单元故障 电子模块温度高 335 360 361 373", "expect": "ammonia-analyzer-eh-ca80am-cabinet-thermal-fault"}
+{"id": "c1141", "kind": "diagnose", "text": "CA80AM 715 最近一次标定已失效 标定日期过于久远 手动干预自动标定", "expect": "ammonia-analyzer-eh-ca80am-calibration-expired"}
+{"id": "c1142", "kind": "diagnose", "text": "CA80AM 标定失败 标定不可靠 不满足稳定性标准 716", "expect": "ammonia-analyzer-eh-ca80am-calibration-failed"}
+{"id": "c1143", "kind": "diagnose", "text": "CA80AM 无法启动测量 无法启动标定 采样瓶 柱塞泵使用次数超限", "expect": "ammonia-analyzer-eh-ca80am-cannot-start-measurement-calibration"}
+{"id": "c1144", "kind": "diagnose", "text": "CA80AM 电流输出故障 无电流输出 故障电流值 负载过大", "expect": "ammonia-analyzer-eh-ca80am-current-output-fault"}
+{"id": "c1145", "kind": "diagnose", "text": "CA80AM 比色皿脏污 比色皿覆盖 严重污染 718 719", "expect": "ammonia-analyzer-eh-ca80am-cuvette-contamination"}
+{"id": "c1146", "kind": "diagnose", "text": "CA80AM 设备故障 设备内部错误 软件错误 241 243", "expect": "ammonia-analyzer-eh-ca80am-device-internal-fault"}
+{"id": "c1147", "kind": "diagnose", "text": "CA80AM 显示数值恒定不变 无法操作仪表 模块接线错误 系统禁用", "expect": "ammonia-analyzer-eh-ca80am-display-frozen-unresponsive"}
+{"id": "c1148", "kind": "diagnose", "text": "CA80AM 显示屏不亮 屏幕不亮 黑屏 未接通电源 基本模块故障", "expect": "ammonia-analyzer-eh-ca80am-display-not-lit"}
+{"id": "c1149", "kind": "diagnose", "text": "CA80AM 电子模块故障 模块连接 模块数据 不兼容 261 262 263 304", "expect": "ammonia-analyzer-eh-ca80am-electronic-module-fault"}
+{"id": "c1150", "kind": "diagnose", "text": "CA80AM 泄漏检测 检测到泄漏 分析仪泄漏 731", "expect": "ammonia-analyzer-eh-ca80am-leak-detection"}
+{"id": "c1151", "kind": "diagnose", "text": "CA80AM 液体管理器超时 进样柱塞泵超时 光电隔栅故障 364", "expect": "ammonia-analyzer-eh-ca80am-liquid-manager-pump-timeout"}
+{"id": "c1152", "kind": "diagnose", "text": "CA80AM 液体即将耗尽 液位低 试剂质保期已过 726 727", "expect": "ammonia-analyzer-eh-ca80am-liquid-supply-fault"}
+{"id": "c1153", "kind": "diagnose", "text": "CA80AM 输出保持 保持激活 通道保持 216 951", "expect": "ammonia-analyzer-eh-ca80am-output-hold"}
+{"id": "c1154", "kind": "diagnose", "text": "CA80AM 光度计温度过高 光度计无法通信 光度计失效 362 363 365 717", "expect": "ammonia-analyzer-eh-ca80am-photometer-fault"}
+{"id": "c1155", "kind": "diagnose", "text": "CA80AM 功率消耗 内部电压 总功耗过高 305 370", "expect": "ammonia-analyzer-eh-ca80am-power-fault"}
+{"id": "c1156", "kind": "diagnose", "text": "CA80AM 测量值超出规格范围 测量值不确定 测量值无效 940 941", "expect": "ammonia-analyzer-eh-ca80am-process-value-out-of-spec"}
+{"id": "c1157", "kind": "diagnose", "text": "CA80AM 无样品 取样时间 进样中断 吸液管道堵塞 930 931", "expect": "ammonia-analyzer-eh-ca80am-sample-supply-fault"}
+{"id": "c1158", "kind": "diagnose", "text": "CA80AM 电磁阀故障 电磁阀有问题 381", "expect": "ammonia-analyzer-eh-ca80am-solenoid-valve-fault"}
+{"id": "c1159", "kind": "diagnose", "text": "CA80AM 温度传感器故障 样品预热温度 未达到样品预热温度 385 386 380", "expect": "ammonia-analyzer-eh-ca80am-temperature-control-fault"}
+{"id": "c1160", "kind": "diagnose", "text": "CA80AM 不合理的测量值 氨氮读数异常 无试剂/试样 标液浓度错误", "expect": "ammonia-analyzer-eh-ca80am-unreasonable-measurement-value"}
+{"id": "c1161", "kind": "diagnose", "text": "CA80AM 泵管 磨损部件 损耗部件 泵软管使用寿命 337 732 733", "expect": "ammonia-analyzer-eh-ca80am-wear-parts-life"}
+{"id": "c1162", "kind": "out_of_scope", "text": "便携式氨氮测定仪 校准失败", "expect": null}
+{"id": "c1163", "kind": "out_of_scope", "text": "实验室氨氮分析仪 校准失败", "expect": null}
+{"id": "c1164", "kind": "out_of_scope", "text": "Hach Amtax sc 氨氮分析仪 试剂耗尽", "expect": null}
+{"id": "c1165", "kind": "out_of_scope", "text": "Hach Amtax sc 氨氮分析仪 校准曲线斜率异常", "expect": null}

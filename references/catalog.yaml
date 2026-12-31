@@ -2578,6 +2578,48 @@ categories:
               - conductivity-analyzer-hach-3400-linear-temp-comp-out-of-range
               - conductivity-analyzer-hach-3400-temp-comp-table-out-of-range
 
+      - id: ammonia-analyzer
+        name: 在线氨氮分析仪（湿化学光度比色法）
+        status: active
+        aka: [在线氨氮分析仪, 氨氮在线分析仪, 氨氮在线监测仪, 氨氮分析仪, 氨氮监测仪, 氨氮在线监测设备, 在线氨氮监测仪, 氨氮水质分析仪, ammonia analyzer, ammonia nitrogen analyzer, ammonia analyser, NH4-N analyzer, ammonia-analyzer]
+        typical_locations: [曝气池, 生化池, 污水处理厂出水口, 工业废水处理控制点, 在线监测站房, 仪表间]
+        traits: [湿化学光度比色法, 进样柱塞泵与液体管理器, 光度计与反应比色系统, 试剂/标液/清洗液瓶与软管, 带冷却/加热单元或集液器按型号选配, 内置现场显示/控制器]
+        excludes: [便携式/实验室氨氮仪, 氨氮试纸/试剂盒, 分光光度计, 硝酸盐/亚硝酸盐/总氮/总磷/COD/pH/ORP/余氯/浊度/电导率等其他参数分析仪, 多参数平台的其他参数通道, 氨吹脱/加药/投加设备, 外部 PLC/控制柜/外部控制器主机, 外置采样泵/管路/过滤/清洗/反冲洗系统, 可选 Liquiline System CAT8x0 样品预处理单元, 试剂/标液/清洗液供应商耗材质量索赔]
+        note: 当前只收 Endress+Hauser Liquiline System CA80AM 光度比色法氨氮分析仪（BA01240C/28/ZH/10.26-00）一条 active 系列；不含 Hach Amtax sc/Amtax Compact II、E+H Liquiline System CA80AM 之外的其他 E+H 型号、WTW TresCon NH4-N、岛津 NHN-4200 等其他品牌/系列，不含便携式/实验室氨氮仪、试纸/试剂盒、分光光度计、硝酸盐/总氮/COD/pH/余氯/浊度/电导率等其他分析仪、氨吹脱或加药设备、外部控制器主机、PLC/控制柜、外置样品预处理单元 CAT8x0、采样/过滤/清洗/反冲洗系统。分析仪本体及手册所列分析仪侧组成（内置现场显示/控制器、液体管理器、光度计、进样柱塞泵、反应/比色系统、试剂/标液/清洗液瓶及软管、温控/冷却加热单元、选配集液器、模拟量/继电器/通信接口按手册所列）为本体。
+        lines:
+          - id: ammonia-analyzer-eh-ca80am
+            brand: Endress+Hauser（E+H，恩德斯豪斯）
+            series: Liquiline System CA80AM 光度比色法氨氮分析仪（BA01240C/28/ZH/10.26-00）
+            models: ["CA80AM-**A1/S4（0...20 mg/l NH4-N）", "CA80AM-**A2/S5（0...50 mg/l NH4-N）", "CA80AM-**A3/S6（0...100 mg/l NH4-N）", "CA80AMAA-*（带稀释单元，仅 A2/S5 可选）"]
+            status: active
+            manual: ammonia-analyzer-eh-ca80am
+            aliases: [Endress+Hauser CA80AM, E+H CA80AM, 恩德斯豪斯 CA80AM, Liquiline System CA80AM, Liquiline CA80AM, CA80AM, CA80AMAA, E+H 氨氮分析仪, 恩德斯豪斯氨氮分析仪, 恩德斯豪斯在线氨氮分析仪, ammonia-analyzer-eh-ca80am]
+            note: >-
+              主审裁定：以 Endress+Hauser 官方下载域名 bdih-download.endress.com 公开的完整中文《操作手册 Liquiline System CA80AM 光度比色法氨氮分析仪》（BA01240C/28/ZH/10.26-00，物料号 71787462，2026-07-31，自版本 01.12.00 起生效，中文 176 页；official_pdf）作为唯一 active 主源，不拼版 Hach Amtax sc/Amtax Compact II、WTW TresCon NH4-N、岛津 NHN-4200 或其他手册。只收 CA80AM 分析仪本体及手册所列分析仪侧组成（内置现场显示/控制器、液体管理器、光度计、进样柱塞泵、反应/比色系统、试剂/标液/清洗液瓶及软管、温控/冷却加热单元、选配集液器、模拟量/继电器/通信接口）；不并入外置样品预处理单元 Liquiline System CAT8x0（CAT810/CAT820/CAT860）及其滤芯/清洗液/反冲洗系统、外部采样泵/管路、PLC/控制柜、加药/投加系统、便携式/实验室氨氮仪、试纸/试剂盒、分光光度计、硝酸盐/亚硝酸盐/总氮/总磷/COD/pH/ORP/余氯/浊度/电导率等其他参数分析仪；多参数平台的其他参数通道不并入。测量原理按手册原文只写“湿化学法/光度比色法”，手册正文未写“靛蓝法/ISO 7150-1/DIN 38406-5/GB 7481-87”，不得把产品样本 TI01111C 的表述当作操作手册原文。范围与结构按手册：测量范围 CA80AM-**A1/S4 为 0...20 mg/l NH4-N、A2/S5 为 0...50 mg/l NH4-N、A3/S6 为 0...100 mg/l NH4-N；带稀释单元 CA80AMAA-*（仅 A2/S5 可选，稀释系数 1/2/4/10/20，设置量程 0...50 mg/l 对应有效量程 0...500/1000 mg/l 按手册 p160）；LOD 0.045 mg/l；测量间隔连续约 9 分钟或可调不超过 10 分钟；样品消耗无稀释 16 ml/测量；试剂每种约 70 μl/测量；标定间隔 1 小时到 90 天；维护间隔每 3...6 个月；非户外型只能室内安装，环境 +5...+40 °C，样品 4...40 °C、浊度 <50 FNU、常压，防护 IP55/TYPE 3R；以上仅为 CA80AM 手册数值，不外推到其他品牌/型号。主源第 11 章共 115 个 cause_key：11.1.3 设备错误 22 行全部入线（11.1.3-r1–r22）；11.6.1 常见设备诊断信息 93 行按“分析仪本体测量/校准/流体/光度/温控/内置接口”边界筛选，纳入 38 行，合计 60 个 cause_key、合并为 22 条条目 / 60 条原因（display-not-lit 2、display-frozen-unresponsive 2、unreasonable-measurement-value 7、cannot-start-measurement-calibration 5、calibration-failed 2、calibration-expired 1、current-output-fault 4、output-hold 2、device-internal-fault 3、electronic-module-fault 4、power-fault 2、cabinet-thermal-fault 4、photometer-fault 4、cuvette-contamination 3、liquid-supply-fault 2、sample-supply-fault 2、leak-detection 1、wear-parts-life 3、liquid-manager-pump-timeout 1、solenoid-valve-fault 1、temperature-control-fault 3、process-value-out-of-spec 2）。裁定不纳入 active 条目的 55 行只作边界/平台功能，不硬编成 CA80AM 氨氮测量故障：外置 CAT8x0 样品预处理联动 367/565/714/729/730/936；平台 IT/日志/SD/备份/固件/语言/许可/Modbus/服务 IP/参数上传/复位/电池/重启/确认/限位/诊断模块等（202/284/285/302/401/405/412/413/436/437/438/502/503/529/530/531/532/540/541/542/543/544/545/583/910/961..968/969/974/975）；平台通用电流/PFM/ChemoClean/冗余/计算变量（460/461/976/977/978/990/991/992/993/994）；可选 Memosens 传感器输入（374）与可选电流输入 970/971/972/973。重复关系裁定：r18（设备错误“标定失败—不满足稳定性标准”）与 716（标定失败/不可靠—不满足稳定性标准）合入 calibration-failed 但保留两条 cause_key；r6（标定/调节失败）保留为 unreasonable-measurement-value 的原因；r7（无试剂/试样）保留为 unreasonable-measurement-value 的原因，726/727 另立 liquid-supply-fault、930 另立 sample-supply-fault，不重复；r8（比色皿脏污）与 718/719 合入 cuvette-contamination 但保留三条 cause_key，717（光度计失效—光源断电/未接通电源）单列 photometer-fault，不把清洗比色皿写成 717 处置；r15（无水样—液位检测，仅带集液器型号）保留在 cannot-start-measurement-calibration，930/931 另立 sample-supply-fault；r17（柱塞泵使用次数超限）保留在 cannot-start-measurement-calibration，337/732/733 合入 wear-parts-life，364 单列 liquid-manager-pump-timeout，分属次数/磨损件/超时，不合并不互套。空补救单元格 11.1.3 的 r11/r13/r16/r17/r20/r21 与 11.6.1 的 243 照原文不补造，条目只写“手册原文补救措施单元格为空，按 11.1.1 通用流程记录并联系 E+H 服务中心”。状态信号按原文照录：F 故障、S 超出规格、M 需要维护、C 功能检查，不把 M/C 写成停机级故障；关闭诊断信息只隐藏显示，不代表故障消失。385 Heating temp. low、386 Heating temp. high 原英文信息栏照录，991 等平台行不纳入。手册未给反应器/比色皿/消解池清洗周期、光源寿命、各备件号、冷却/加热单元具体温度限值、泵管默认寿命或各型号与温控单元映射，不补造；不得从其他手册补入 CA80AM 无来源的“光源漂移/信号检测器故障”等 cause。案例：同品牌同型号 CA80AM 公开四要素现场案例 0 篇；新增 2 条无品牌/无型号跨品牌同机理弱旁证（临夏广河县城区污水处理厂 36 次自动校准失败—管路细小易堵致标液/试剂不足→增加维护包更换频次；乐清蒲岐地表水站氨氮自动校准失败—蠕动泵管堵塞致试剂无法进入→更换泵管并校准）仅挂 11.1.3-r7，明确跨场景/跨泵结构、不套数值、不计型号级覆盖；马鞍山向山渗滤液站情况说明（0-8/0-80 标液与量程不匹配）因 shturl.cc 短链托管来源层级低，主审降级为 C3 近失、不挂 r10（case 文件保留为未挂载边界记录，provenance third_party_copy）；《净水技术》2025 运维综述、期刊网 CA80AM 泛化文、KWZK 技术文、仪器信息网匿名帖及执法公示中无 CA80AM 型号/原因闭环的东乡县、三甲集等均只记 C3，不硬挂；22 条条目/60 条原因中仅 unreasonable-measurement-value 的 c3（11.1.3-r7）挂 2 条弱旁证，其余零案例。
+            entries:
+              - ammonia-analyzer-eh-ca80am-display-not-lit
+              - ammonia-analyzer-eh-ca80am-display-frozen-unresponsive
+              - ammonia-analyzer-eh-ca80am-unreasonable-measurement-value
+              - ammonia-analyzer-eh-ca80am-cannot-start-measurement-calibration
+              - ammonia-analyzer-eh-ca80am-calibration-failed
+              - ammonia-analyzer-eh-ca80am-calibration-expired
+              - ammonia-analyzer-eh-ca80am-current-output-fault
+              - ammonia-analyzer-eh-ca80am-output-hold
+              - ammonia-analyzer-eh-ca80am-device-internal-fault
+              - ammonia-analyzer-eh-ca80am-electronic-module-fault
+              - ammonia-analyzer-eh-ca80am-power-fault
+              - ammonia-analyzer-eh-ca80am-cabinet-thermal-fault
+              - ammonia-analyzer-eh-ca80am-photometer-fault
+              - ammonia-analyzer-eh-ca80am-cuvette-contamination
+              - ammonia-analyzer-eh-ca80am-liquid-supply-fault
+              - ammonia-analyzer-eh-ca80am-sample-supply-fault
+              - ammonia-analyzer-eh-ca80am-leak-detection
+              - ammonia-analyzer-eh-ca80am-wear-parts-life
+              - ammonia-analyzer-eh-ca80am-liquid-manager-pump-timeout
+              - ammonia-analyzer-eh-ca80am-solenoid-valve-fault
+              - ammonia-analyzer-eh-ca80am-temperature-control-fault
+              - ammonia-analyzer-eh-ca80am-process-value-out-of-spec
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]

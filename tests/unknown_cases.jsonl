@@ -128,3 +128,7 @@
 {"id": "un125", "text": "接触式电导率传感器 零点过高", "expect": "type:conductivity-analyzer"}
 {"id": "un126", "text": "Hach 3400 电导率传感器 温度过高", "expect": "type:conductivity-analyzer"}
 {"id": "un127", "text": "电导池 测量值超出范围", "expect": "type:conductivity-analyzer"}
+{"id": "un128", "text": "在线氨氮分析仪 故障", "expect": "type:ammonia-analyzer"}
+{"id": "un129", "text": "CA80AM 标定失败", "expect": "type:ammonia-analyzer"}
+{"id": "un130", "text": "Liquiline System CA80AM 试剂耗尽", "expect": "type:ammonia-analyzer"}
+{"id": "un131", "text": "湿化学法氨氮分析仪 717 光度计失效", "expect": "type:ammonia-analyzer"}
