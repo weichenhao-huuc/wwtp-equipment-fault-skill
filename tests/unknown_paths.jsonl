@@ -872,3 +872,29 @@
 {"id":"up861","type":"suspended-solids-analyzer","answers":["warning","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
 {"id":"up862","type":"suspended-solids-analyzer","answers":["reading"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
 {"id":"up863","type":"suspended-solids-analyzer","answers":["other"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id": "up864", "type": "alkalinity-analyzer", "answers": ["warning", "power_failure"], "expect_outcome": "o_power_failure", "expect_level": "confirmed"}
+{"id": "up865", "type": "alkalinity-analyzer", "answers": ["warning", "calibration", "repeatability"], "expect_outcome": "o_cal_repeatability", "expect_level": "confirmed"}
+{"id": "up866", "type": "alkalinity-analyzer", "answers": ["warning", "calibration", "accuracy"], "expect_outcome": "o_std_accuracy", "expect_level": "confirmed"}
+{"id": "up867", "type": "alkalinity-analyzer", "answers": ["warning", "calibration", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up868", "type": "alkalinity-analyzer", "answers": ["warning", "reagent_low"], "expect_outcome": "o_reagent_low", "expect_level": "confirmed"}
+{"id": "up869", "type": "alkalinity-analyzer", "answers": ["warning", "detector_warning", "light_leak"], "expect_outcome": "o_light_leak", "expect_level": "confirmed"}
+{"id": "up870", "type": "alkalinity-analyzer", "answers": ["warning", "detector_warning", "led_low"], "expect_outcome": "o_led_low", "expect_level": "confirmed"}
+{"id": "up871", "type": "alkalinity-analyzer", "answers": ["warning", "detector_warning", "led_high"], "expect_outcome": "o_led_high", "expect_level": "confirmed"}
+{"id": "up872", "type": "alkalinity-analyzer", "answers": ["warning", "detector_warning", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up873", "type": "alkalinity-analyzer", "answers": ["warning", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up874", "type": "alkalinity-analyzer", "answers": ["alarm", "compute", "adc"], "expect_outcome": "o_adc_failure", "expect_level": "confirmed"}
+{"id": "up875", "type": "alkalinity-analyzer", "answers": ["alarm", "compute", "ram"], "expect_outcome": "o_ram_failure", "expect_level": "confirmed"}
+{"id": "up876", "type": "alkalinity-analyzer", "answers": ["alarm", "compute", "dip"], "expect_outcome": "o_invalid_dip_switch", "expect_level": "confirmed"}
+{"id": "up877", "type": "alkalinity-analyzer", "answers": ["alarm", "compute", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up878", "type": "alkalinity-analyzer", "answers": ["alarm", "communication", "valve"], "expect_outcome": "o_valve_comm", "expect_level": "confirmed"}
+{"id": "up879", "type": "alkalinity-analyzer", "answers": ["alarm", "communication", "burette"], "expect_outcome": "o_burette_comm", "expect_level": "confirmed"}
+{"id": "up880", "type": "alkalinity-analyzer", "answers": ["alarm", "communication", "mixer"], "expect_outcome": "o_mixer_comm", "expect_level": "confirmed"}
+{"id": "up881", "type": "alkalinity-analyzer", "answers": ["alarm", "communication", "detector"], "expect_outcome": "o_detector_comm", "expect_level": "confirmed"}
+{"id": "up882", "type": "alkalinity-analyzer", "answers": ["alarm", "communication", "internal"], "expect_outcome": "o_internal_comm", "expect_level": "confirmed"}
+{"id": "up883", "type": "alkalinity-analyzer", "answers": ["alarm", "communication", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up884", "type": "alkalinity-analyzer", "answers": ["alarm", "motion", "valve_position"], "expect_outcome": "o_valve_position", "expect_level": "confirmed"}
+{"id": "up885", "type": "alkalinity-analyzer", "answers": ["alarm", "motion", "burette_home"], "expect_outcome": "o_burette_home", "expect_level": "confirmed"}
+{"id": "up886", "type": "alkalinity-analyzer", "answers": ["alarm", "motion", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up887", "type": "alkalinity-analyzer", "answers": ["alarm", "sample_out"], "expect_outcome": "o_sample_flow_out", "expect_level": "confirmed"}
+{"id": "up888", "type": "alkalinity-analyzer", "answers": ["alarm", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up889", "type": "alkalinity-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

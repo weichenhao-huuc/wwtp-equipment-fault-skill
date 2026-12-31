@@ -560,3 +560,9 @@
 {"id":"i562","text":"TSS W sc 更换擦拭器片报警","expect":"line:suspended-solids-analyzer-hach-tss-sc"}
 {"id":"i563","text":"在线污泥浓度计 MLSS 传感器 读数异常","expect":"type:suspended-solids-analyzer"}
 {"id":"i564","text":"Hach TSS TITANIUM7 sc 探头错误","expect":"line:suspended-solids-analyzer-hach-tss-sc"}
+{"id": "i565", "text": "在线碱度分析仪 故障", "expect": "type:alkalinity-analyzer"}
+{"id": "i566", "text": "Hach APA 6000 碱度分析仪 故障", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
+{"id": "i567", "text": "APA 6000 碱度分析仪 待机", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
+{"id": "i568", "text": "哈希 APA6000 样品无流量", "expect": "line:alkalinity-analyzer-hach-apa-6000"}
+{"id": "i569", "text": "总碱度在线分析仪 报警", "expect": "type:alkalinity-analyzer"}
+{"id": "i570", "text": "alkalinity analyser APA 6000 LED OUTPUT LOW", "expect": "line:alkalinity-analyzer-hach-apa-6000"}

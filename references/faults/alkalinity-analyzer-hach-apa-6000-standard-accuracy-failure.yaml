@@ -1,0 +1,54 @@
+id: alkalinity-analyzer-hach-apa-6000-standard-accuracy-failure
+equipment: 在线碱度分析仪（Hach APA 6000）
+applies_to:
+  brand: Hach（哈希）
+  series: APA 6000 在线碱度分析仪（安装 DOC023.97.80365、操作 DOC023.53.80366、维护和故障排除 DOC023.97.80367，均 05/2013 Edition 1）
+  models:
+  - APA 6000 碱度分析仪（Alkalinity analyzer，订货号/配置按铭牌）
+title: 标准液准确度警告——标准液读数超出可接受范围
+phenomenon:
+- 碱度分析仪 标准液准确度警告
+- APA 6000 STD1 FAIL ACCURACY
+- 碱度分析仪 标准液读数超差
+triage:
+- id: q1
+  ask: 核对《维护和故障排除手册》报警/警告日志原文与消息代码，最符合哪一项？
+  why: 按维护卷表2传感器警告（8行）与表3传感器报警（16行）逐行区分报警原文和原表“Description/Solution”；警告不阻止分析仪继续测量，报警会使分析仪进入待机，不能混写。
+  options:
+  - key: a
+    text: STD1 (or 2) FAIL ACCURACY（标准液（1或2）准确度失败）
+    conclude:
+    - c1
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对报警/警告日志原文、表格编号和已做检查，不套用本条原因或数值。
+causes:
+- id: c1
+  cause: STD1 (or 2) FAIL ACCURACY（标准液（1或2）准确度失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表2 STD1 (or 2) FAIL ACCURACY（标准液（1或2）准确度失败，PDF p18）：The reading of the standard is not within acceptable
+    limits.。按原表 Solution 处置：Replace the reagents and/or standard solutions.
+  fix: 更换试剂和/或标准溶液；按手册重新校准并核对标准液读数。
+  note: 维护和故障排除 表2，STD1 (or 2) FAIL ACCURACY（标准液（1或2）准确度失败），PDF p18。
+  sources:
+  - type: manual
+    doc: alkalinity-analyzer-hach-apa-6000
+    section: 表2（PDF p18） Message
+    quote: STD1 (or 2) FAIL ACCURACY
+  - type: manual
+    doc: alkalinity-analyzer-hach-apa-6000
+    section: 表2（PDF p18） Description
+    quote: The reading of the standard is not within acceptable limits.
+  - type: manual
+    doc: alkalinity-analyzer-hach-apa-6000
+    section: 表2（PDF p18） Solution
+    quote: Replace the reagents and/or standard solutions.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线碱度分析仪（Hach APA 6000），不套用泵类的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、化学品/样品大量泄漏、异常声响或分析仪异常时，按规程立即停机断电并通知合格人员。维护和故障排除手册要求仅合格人员执行维护；维护/更换模块前须停机断电，更换保险丝前必须切断仪器电源并仅用同类型同额定电流保险丝（手册备件号
+    5208300）；接触试剂、标准液、清洗液和样品时按 SDS 与手册佩戴防护用品，废液按当地法规处置；仅用原厂认可备件。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按维护和故障排除手册维护计划：每 1 个月更换试剂和标准液；每 3 个月检查泵/阀/混合模块、检查样品预处理块过滤器和排放背压、更换泵活塞密封、润滑泵模块、更换阀转子、检查管路和接头、清洁混合室、更换样品预处理块过滤器等（以手册表1实际周期为准）；按需更换保险丝/模块等。具体周期、试剂/标准液液位设置、备件号和操作限值以随机手册、铭牌和现场规程为准，未知型号不套用
+    APA 6000 数值。

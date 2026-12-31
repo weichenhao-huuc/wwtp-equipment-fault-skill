@@ -2746,6 +2746,43 @@ categories:
               - toc-analyzer-hach-biotector-b3500cs-modbus-warning
               - toc-analyzer-hach-biotector-b3500cs-power-up-notice
 
+      - id: alkalinity-analyzer
+        name: 在线碱度分析仪（在线总碱度/碳酸盐/酚酞碱度）
+        status: active
+        aka: [在线碱度分析仪, 在线总碱度分析仪, 总碱度在线分析仪, 碱度在线分析仪, 碱度在线监测仪, 在线碱度监测仪, 在线碱度计, 总碱度分析仪, 碳酸盐碱度分析仪, 酚酞碱度分析仪, 酸容量在线分析仪, 碱度分析仪, alkalinity analyzer, alkalinity analyser, online alkalinity analyzer, total alkalinity analyzer, carbonate alkalinity analyzer, Hach APA 6000, APA 6000, APA6000, alkalinity-analyzer]
+        typical_locations: [污水处理厂硝化反硝化池, 厌氧消化系统, 化学除磷/中和控制点, 生化系统碱度投加控制点, 再生水厂, 饮用水厂, 工业废水处理控制点, 在线监测站房, 仪表间]
+        traits: [在线碱度分析仪, 化学比色滴定法, 600 nm LED 比色计, 自动滴定管/泵模块, 混合模块, 阀模块, 样品预处理块 0.5 µm 过滤器, 总碱度 T alkalinity, 酚酞碱度 P alkalinity, 碳酸盐/氢氧化物/碳酸氢盐碱度, 1–1000 mg/L as CaCO3（T 碱度）, 5–1000 mg/L as CaCO3（P 碱度）, 4–20 mA/继电器输出]
+        excludes: [便携式/实验室/手持/台式碱度计, 自动滴定仪, pH 计/酸度计, 碱度试纸/试剂盒/比色管, 实验室分光光度计, 离子色谱仪, pH/ORP 分析仪, 硬度分析仪, 电导率分析仪, 氨氮/总磷/总氮/COD/硝酸盐/亚硝酸盐/TOC/磷酸盐/余氯/溶解氧/浊度/悬浮物等其他分析仪, 控制器/变送器主机, 外置采样泵/采样系统, 独立过滤/预处理/清洗/反冲洗/稀释/加药系统, PLC/控制柜, 加药/投加设备, 调节阀, 其他品牌/型号]
+        note: 当前只收 Hach APA 6000 在线碱度分析仪（Alkalinity analyzer）一条 active 系列；不含 E+H CA80AL（官方中文 BA01585CZH_0624-00 实为光度比色法铝离子分析仪，不是碱度分析仪）、Hach EZ5001、WTW、岛津或国产等其他品牌/系列，不含便携式/实验室/手持/台式碱度计/自动滴定仪、pH 计/酸度计、碱度试纸/试剂盒/比色管、实验室分光光度计/离子色谱仪、pH/ORP/硬度/电导率/氨氮/总磷/总氮/COD/硝酸盐/亚硝酸盐/TOC/磷酸盐/余氯/溶解氧/浊度/悬浮物等其他分析仪、控制器/变送器主机（AquaTrend/SC1000 等）、外置采样泵/采样系统、独立过滤/预处理/清洗/反冲洗/稀释/加药系统、PLC/控制柜、加药/投加设备或调节阀。分析仪本体及手册所列分析仪侧组成（门、试剂瓶外壳、标液/清洗液瓶外壳、键盘与显示屏、排水块及压力表、电源开关、样品预处理块 0.5 µm 过滤器、混合模块、阀模块、比色计模块 Colorimeter、自动滴定管/泵模块 Pump/autoburette、内部试剂/标样/清洗液瓶与管路、分析仪侧继电器/4–20 mA 输出及诊断菜单背景）为本体。测量原理与范围按安装手册 Table 2（PDF p4）和操作手册附录：化学比色滴定法，样品与联合 pH 指示剂混合后以酸液形成 pH 梯度并在 600 nm 测量吸光度；测量参数 Total (T) alkalinity、Phenolphthalein (P) alkalinity、Hydroxide alkalinity、Carbonate alkalinity、Bicarbonate alkalinity；范围 T alkalinity 1–1000 mg/L as CaCO3、P alkalinity 5–1000 mg/L as CaCO3；准确度 ±5% 或 ±1.0 mg/L（取较大值），重复性 ±3% 或 ±0.6 mg/L（取较大值），响应时间 <10 分钟，平均周期 8 分钟，最低检出限 ≤0.10 mg/L，光源 Class 1M LED 峰值 600 nm；以上仅为 APA 6000 碱度分析仪手册数值，不外推其他品牌/型号，不把 °dH/mmol/L 等未在手册出现的单位混写。主源为 Hach 官方 cdn.hach.com 公开的三卷完整英文 PDF：安装 DOC023.97.80365（05/2013 Edition 1，PDF 62 页，2,342,908 B）+ 操作 DOC023.53.80366（05/2013 Edition 1，PDF 40 页，1,037,214 B）+ 维护和故障排除 DOC023.97.80367（05/2013 Edition 1，PDF 80 页，1,944,325 B），同一厂家同一系列同一版次文档组；不拼 E+H/Hach EZ5001/WTW/岛津/国产手册。维护和故障排除卷英文部分 p17–p21 Troubleshooting and diagnostics 含表2 Sensor warnings 8 行（T2-r1–T2-r8）+ 表3 Sensor alarms 16 行（T3-r1–T3-r16）全部入线，共 24 行 / 24 个代码，合并为 17 条条目 / 24 条原因（calibration-repeatability 2、led-output 2、valve-position 3、burette-home 4，其余 13 条各 1）；表4 Set point alarms（LOW/HIGH/RATE）为用户设定点过程报警，不是设备故障，不建 active 条目。表3 的 BURETTE1 HOME ERR/HOME DRIFT/BURETTE1 NO HOME/BURETTE1 HOME ON 四行在原文共用右侧合并 Solution 单元格（PDF p19），照原表对四行沿用同一处置，不补造。报警语义按原文：Sensor warnings 需用户注意但不阻止分析仪准确测量和显示；Sensor alarms 使分析仪进入待机（无法准确测量和显示），不把警告写成停机级。案例后续检索：同品牌同型号 APA 6000 四要素公开现场故障案例 0 篇；C3 近失只作边界、不硬挂、不套数值、不计型号级覆盖；17 条条目/24 条原因全部零案例。
+        lines:
+          - id: alkalinity-analyzer-hach-apa-6000
+            brand: Hach（哈希）
+            series: APA 6000 在线碱度分析仪（安装 DOC023.97.80365、操作 DOC023.53.80366、维护和故障排除 DOC023.97.80367，均 05/2013 Edition 1）
+            models: ["APA 6000 碱度分析仪（Alkalinity analyzer，订货号/配置按铭牌）"]
+            status: active
+            manual: alkalinity-analyzer-hach-apa-6000
+            aliases: [Hach APA 6000, APA 6000, APA6000, 哈希 APA 6000, 哈希 APA6000, Hach APA 6000 碱度分析仪, 哈希碱度分析仪, 哈希在线碱度分析仪, APA 6000 Alkalinity Analyzer, alkalinity analyzer, alkalinity-analyzer-hach-apa-6000]
+            note: >-
+              当前只收 Hach APA 6000 在线碱度分析仪（Alkalinity analyzer）一条 active 系列；不含 E+H CA80AL（官方中文 BA01585CZH_0624-00 实为光度比色法铝离子分析仪，不是碱度分析仪）、Hach EZ5001、WTW、岛津或国产等其他品牌/系列，不含便携式/实验室/手持/台式碱度计/自动滴定仪、pH 计/酸度计、碱度试纸/试剂盒/比色管、实验室分光光度计/离子色谱仪、pH/ORP/硬度/电导率/氨氮/总磷/总氮/COD/硝酸盐/亚硝酸盐/TOC/磷酸盐/余氯/溶解氧/浊度/悬浮物等其他分析仪、控制器/变送器主机（AquaTrend/SC1000 等）、外置采样泵/采样系统、独立过滤/预处理/清洗/反冲洗/稀释/加药系统、PLC/控制柜、加药/投加设备或调节阀。分析仪本体及手册所列分析仪侧组成（门、试剂瓶外壳、标液/清洗液瓶外壳、键盘与显示屏、排水块及压力表、电源开关、样品预处理块 0.5 µm 过滤器、混合模块、阀模块、比色计模块 Colorimeter、自动滴定管/泵模块 Pump/autoburette、内部试剂/标样/清洗液瓶与管路、分析仪侧继电器/4–20 mA 输出及诊断菜单背景）为本体。测量原理与范围按安装手册 Table 2（PDF p4）和操作手册附录：化学比色滴定法，样品与联合 pH 指示剂混合后以酸液形成 pH 梯度并在 600 nm 测量吸光度；测量参数 Total (T) alkalinity、Phenolphthalein (P) alkalinity、Hydroxide alkalinity、Carbonate alkalinity、Bicarbonate alkalinity；范围 T alkalinity 1–1000 mg/L as CaCO3、P alkalinity 5–1000 mg/L as CaCO3；准确度 ±5% 或 ±1.0 mg/L（取较大值），重复性 ±3% 或 ±0.6 mg/L（取较大值），响应时间 <10 分钟，平均周期 8 分钟，最低检出限 ≤0.10 mg/L，光源 Class 1M LED 峰值 600 nm；以上仅为 APA 6000 碱度分析仪手册数值，不外推其他品牌/型号，不把 °dH/mmol/L 等未在手册出现的单位混写。主源为 Hach 官方 cdn.hach.com 公开的三卷完整英文 PDF：安装 DOC023.97.80365（05/2013 Edition 1，PDF 62 页，2,342,908 B）+ 操作 DOC023.53.80366（05/2013 Edition 1，PDF 40 页，1,037,214 B）+ 维护和故障排除 DOC023.97.80367（05/2013 Edition 1，PDF 80 页，1,944,325 B），同一厂家同一系列同一版次文档组；不拼 E+H/Hach EZ5001/WTW/岛津/国产手册。维护和故障排除卷英文部分 p17–p21 Troubleshooting and diagnostics 含表2 Sensor warnings 8 行（T2-r1–T2-r8）+ 表3 Sensor alarms 16 行（T3-r1–T3-r16）全部入线，共 24 行 / 24 个代码，合并为 17 条条目 / 24 条原因（calibration-repeatability 2、led-output 2、valve-position 3、burette-home 4，其余 13 条各 1）；表4 Set point alarms（LOW/HIGH/RATE）为用户设定点过程报警，不是设备故障，不建 active 条目。表3 的 BURETTE1 HOME ERR/HOME DRIFT/BURETTE1 NO HOME/BURETTE1 HOME ON 四行在原文共用右侧合并 Solution 单元格（PDF p19），照原表对四行沿用同一处置，不补造。报警语义按原文：Sensor warnings 需用户注意但不阻止分析仪准确测量和显示；Sensor alarms 使分析仪进入待机（无法准确测量和显示），不把警告写成停机级。案例后续检索：同品牌同型号 APA 6000 四要素公开现场故障案例 0 篇；C3 近失只作边界、不硬挂、不套数值、不计型号级覆盖；17 条条目/24 条原因全部零案例。
+            entries:
+              - alkalinity-analyzer-hach-apa-6000-power-failure
+              - alkalinity-analyzer-hach-apa-6000-calibration-repeatability-fault
+              - alkalinity-analyzer-hach-apa-6000-reagent-low
+              - alkalinity-analyzer-hach-apa-6000-standard-accuracy-failure
+              - alkalinity-analyzer-hach-apa-6000-detector-light-leakage
+              - alkalinity-analyzer-hach-apa-6000-led-output-fault
+              - alkalinity-analyzer-hach-apa-6000-adc-failure
+              - alkalinity-analyzer-hach-apa-6000-ram-test-failed
+              - alkalinity-analyzer-hach-apa-6000-invalid-dip-switch
+              - alkalinity-analyzer-hach-apa-6000-valve-communication-fault
+              - alkalinity-analyzer-hach-apa-6000-burette-communication-fault
+              - alkalinity-analyzer-hach-apa-6000-mixer-communication-fault
+              - alkalinity-analyzer-hach-apa-6000-detector-communication-fault
+              - alkalinity-analyzer-hach-apa-6000-internal-communication-fault
+              - alkalinity-analyzer-hach-apa-6000-valve-position-fault
+              - alkalinity-analyzer-hach-apa-6000-burette-home-fault
+              - alkalinity-analyzer-hach-apa-6000-sample-flow-out
+
       - id: cod-analyzer
         name: 在线COD分析仪（湿化学光度比色法）
         status: active

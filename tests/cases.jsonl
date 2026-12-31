@@ -1348,3 +1348,27 @@
 {"id":"c1341","kind":"out_of_scope","text":"在线污泥界面仪 泥位检测异常","expect":null}
 {"id":"c1342","kind":"out_of_scope","text":"TSS sc 传感器配套 SC 控制器 显示屏故障","expect":null}
 {"id":"c1343","kind":"out_of_scope","text":"污泥浓度计配套自动清洗系统 清洗泵故障","expect":null}
+{"id": "c1344", "kind": "diagnose", "text": "APA 6000 A/D FAILURE", "expect": "alkalinity-analyzer-hach-apa-6000-adc-failure"}
+{"id": "c1345", "kind": "diagnose", "text": "APA 6000 BURETTE1 COMM FAIL", "expect": "alkalinity-analyzer-hach-apa-6000-burette-communication-fault"}
+{"id": "c1346", "kind": "diagnose", "text": "APA 6000 BURETTE1 HOME ERR", "expect": "alkalinity-analyzer-hach-apa-6000-burette-home-fault"}
+{"id": "c1347", "kind": "diagnose", "text": "APA 6000 CAL STD1 REPEATABILITY", "expect": "alkalinity-analyzer-hach-apa-6000-calibration-repeatability-fault"}
+{"id": "c1348", "kind": "diagnose", "text": "APA 6000 DETECTOR COMM FAIL", "expect": "alkalinity-analyzer-hach-apa-6000-detector-communication-fault"}
+{"id": "c1349", "kind": "diagnose", "text": "APA 6000 DETECTOR LIGHT LEAKAGE", "expect": "alkalinity-analyzer-hach-apa-6000-detector-light-leakage"}
+{"id": "c1350", "kind": "diagnose", "text": "APA 6000 INTERNAL COMM FAIL", "expect": "alkalinity-analyzer-hach-apa-6000-internal-communication-fault"}
+{"id": "c1351", "kind": "diagnose", "text": "APA 6000 INVALID DIP SWITCH", "expect": "alkalinity-analyzer-hach-apa-6000-invalid-dip-switch"}
+{"id": "c1352", "kind": "diagnose", "text": "APA 6000 LED OUTPUT LOW", "expect": "alkalinity-analyzer-hach-apa-6000-led-output-fault"}
+{"id": "c1353", "kind": "diagnose", "text": "APA 6000 MIXER COMM FAIL", "expect": "alkalinity-analyzer-hach-apa-6000-mixer-communication-fault"}
+{"id": "c1354", "kind": "diagnose", "text": "APA 6000 POWER FAILURE", "expect": "alkalinity-analyzer-hach-apa-6000-power-failure"}
+{"id": "c1355", "kind": "diagnose", "text": "APA 6000 RAM TEST FAILED", "expect": "alkalinity-analyzer-hach-apa-6000-ram-test-failed"}
+{"id": "c1356", "kind": "diagnose", "text": "APA 6000 CLEANER LOW 清洗液液位低", "expect": "alkalinity-analyzer-hach-apa-6000-reagent-low"}
+{"id": "c1357", "kind": "diagnose", "text": "APA 6000 SAMPLE1 OUT", "expect": "alkalinity-analyzer-hach-apa-6000-sample-flow-out"}
+{"id": "c1358", "kind": "diagnose", "text": "APA 6000 STD1 FAIL ACCURACY", "expect": "alkalinity-analyzer-hach-apa-6000-standard-accuracy-failure"}
+{"id": "c1359", "kind": "diagnose", "text": "APA 6000 VALVE COMM FAIL", "expect": "alkalinity-analyzer-hach-apa-6000-valve-communication-fault"}
+{"id": "c1360", "kind": "diagnose", "text": "APA 6000 VALVE NO HOME", "expect": "alkalinity-analyzer-hach-apa-6000-valve-position-fault"}
+{"id": "c1361", "kind": "out_of_scope", "text": "便携式碱度计 读数漂移", "expect": null}
+{"id": "c1362", "kind": "out_of_scope", "text": "实验室自动滴定仪 滴定异常", "expect": null}
+{"id": "c1363", "kind": "out_of_scope", "text": "pH 计 玻璃电极故障", "expect": null}
+{"id": "c1364", "kind": "out_of_scope", "text": "在线碱度分析仪 Alpha 9500 故障", "expect": null}
+{"id": "c1365", "kind": "out_of_scope", "text": "碱度分析仪 外置采样泵故障", "expect": null}
+{"id": "c1366", "kind": "out_of_scope", "text": "APA 6000 碱度分析仪 控制器主机 通信故障", "expect": null}
+{"id": "c1367", "kind": "out_of_scope", "text": "碱度分析仪 控制柜 电源故障", "expect": null}

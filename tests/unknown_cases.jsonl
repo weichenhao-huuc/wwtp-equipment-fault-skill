@@ -176,3 +176,9 @@
 {"id":"un173","text":"便携式污泥浓度计 故障","expect":"unknown"}
 {"id":"un174","text":"实验室悬浮物分析仪 故障","expect":"unknown"}
 {"id":"un175","text":"在线污泥界面仪 泥位检测异常","expect":"unknown"}
+{"id": "un176", "text": "在线碱度分析仪 报警", "expect": "type:alkalinity-analyzer"}
+{"id": "un177", "text": "在线总碱度分析仪 故障 待机", "expect": "type:alkalinity-analyzer"}
+{"id": "un178", "text": "Hach APA 6000 碱度分析仪 待机", "expect": "type:alkalinity-analyzer"}
+{"id": "un179", "text": "总碱度在线监测仪 校准失败", "expect": "type:alkalinity-analyzer"}
+{"id": "un180", "text": "碳酸盐碱度分析仪 LED 输出低", "expect": "type:alkalinity-analyzer"}
+{"id": "un181", "text": "alkalinity analyzer fault APA 6000", "expect": "type:alkalinity-analyzer"}

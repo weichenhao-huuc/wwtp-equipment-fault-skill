@@ -759,6 +759,21 @@ TYPE_CARDS["toc_analyzer"] = {
 }
 
 
+TYPE_CARDS["alkalinity_analyzer"] = {
+    "name": "在线碱度分析仪（在线总碱度/碳酸盐/酚酞碱度，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录报警/警告日志原文与消息代码并分清级别：传感器警告（Sensor warnings，需用户注意但不阻止分析仪准确测量和显示，如电源失败、校准标准液重复性/准确度警告、标准液/试剂/清洗液液位低、检测器漏光、LED 输出低/高）；传感器报警（Sensor alarms，使分析仪进入待机、无法准确测量和显示，如 A/D FAILURE、RAM TEST FAILED、INVALID DIP SWITCH、VALVE/BURETTE1/MIXER/DETECTOR/INTERNAL COMM FAIL、VALVE NO HOME/VLV HOME SIG ON/VLV MOVE ERR、BURETTE1 HOME ERR/DRIFT/NO HOME/HOME ON、SAMPLE1(or 2) OUT）。不同品牌/型号的报警文字、阈值和处置以随机手册为准，不把警告写成停机级故障。",
+        "不拆机先查外部、显示与设置：拍铭牌确认品牌/系列/型号和配置；核对供电/电源开关、显示屏与报警日志原文/代码、分析仪是否待机、测量范围/单位、标准液/试剂/清洗液瓶液位与效期、吸管长度/软管有无压扁/堵塞/气泡/泄漏、旋转阀与阀转子、泵/自动滴定管、样品预处理块过滤器、排放背压、比色计/检测器遮光与门密封、4–20 mA/继电器输出与接线。",
+        "停机断电并确认安全后按随机手册维护：进行维护、更换模块或更换保险丝前必须切断仪器电源；更换保险丝仅用同类型同额定电流保险丝，仅用原厂认可备件；按手册检查/更换试剂与标准液、泵活塞密封、过滤块、阀转子、管路与接头；不得自行带电拆装比色计、自动滴定管/泵、阀模块、混合模块、电源或电路板；未在手册描述的维修由厂家/授权服务执行。",
+        "安全与边界：维护和故障排除仅允许合格人员；出现漏电、冒烟、焦糊、进水、化学品/样品大量泄漏、异常声响或分析仪异常时立即停机断电并通知合格人员；接触试剂、标准液、清洗液、样品和废液按 SDS 与现场规程佩戴防护，废液按当地法规处置；样品管路可能带压/带腐蚀性，拆装前停止样品流并隔离泄压。",
+        "只收在线碱度分析仪本体及手册所列分析仪侧组成；不含便携式/实验室/手持/台式碱度计或自动滴定仪、pH 计/酸度计、碱度试纸/试剂盒/比色管、实验室分光光度计/离子色谱仪、pH/ORP/硬度/电导率/氨氮/总磷/总氮/COD/硝酸盐/亚硝酸盐/TOC/磷酸盐/余氯/溶解氧/浊度/悬浮物等其他分析仪、控制器/变送器主机、外置采样泵/采样系统、独立过滤/预处理/清洗/反冲洗/稀释/加药系统、PLC/控制柜、加药/投加设备或调节阀。未知品牌/型号不输出测量范围、准确度、重复性、检出限、试剂/标液浓度、校准/维护周期、泵管/过滤块/保险丝寿命、样品流量/温度/压力限值或备件号，不跨品牌套数值；手册未给具体处置的代码不补造，基础检查无法定位或报警持续/分析仪待机无法恢复时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/配置）、现场显示与报警/警告日志原文/代码页、分析仪是否待机、测量范围与单位、标准液/试剂/清洗液瓶标签与液位、吸管/软管/旋转阀/泵与自动滴定管、样品预处理块过滤器与样品管路、比色计/检测器/门密封、排排放背压表、4–20 mA/继电器与供电接线、校准/维护/换试剂记录；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装部件、更换保险丝或接线前必须停机并切断仪器电源；更换保险丝仅用同类型同额定电流保险丝。出现漏电、冒烟、焦糊、进水、化学品/样品大量泄漏、异常声响或分析仪异常时立即停机断电并通知合格人员。维护和故障排除仅允许合格人员；接触试剂、标准液、清洗液、样品和废液按 SDS 与现场规程佩戴防护服/护目镜/防护手套，废液按当地法规处置；样品管路可能带压或带腐蚀性液体，拆装前停止样品流并隔离泄压；注意泵、阀和自动滴定管的运动/夹伤风险。不得自行带电拆装比色计、自动滴定管/泵、阀模块、混合模块、电源或电路板，未在手册描述的维修由厂家/授权服务执行，仅用原厂认可备件。报警或输出异常期间不得盲目依赖测量值/继电器做自动加药或过程控制，按现场规程改人工监测并通知运行人员；未知型号不输出阈值、周期、试剂浓度、样品流量或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["cod_analyzer"] = {
     "name": "在线 COD 分析仪（湿化学光度比色法，未确认系列/型号）",
     "status": "active",
@@ -809,6 +824,8 @@ def classify_type(text: str):
         return "nitrate_analyzer"
     if any(k in text for k in ("在线总氮分析仪", "总氮在线分析仪", "总氮在线分析仪", "总氮在线监测仪", "在线总氮监测仪", "总氮在线监测设备", "总氮分析仪", "总氮水质分析仪", "总氮自动分析仪", "总氮水质在线分析仪", "湿化学法总氮分析仪", "CA80TN", "Liquiline System CA80TN", "E+H CA80TN", "Endress+Hauser CA80TN", "恩德斯豪斯 CA80TN", "CA80TN-HR", "total nitrogen analyzer", "total nitrogen analyser", "TN analyzer", "TN analyser", "total-nitrogen-analyzer")) and not any(b in text for b in ("便携", "实验室", "消解器", "试纸", "试剂盒")):
         return "total_nitrogen_analyzer"
+    if any(k in text for k in ("在线碱度分析仪", "在线总碱度分析仪", "总碱度在线分析仪", "碱度在线分析仪", "碱度在线监测仪", "在线碱度监测仪", "在线碱度计", "总碱度分析仪", "碳酸盐碱度分析仪", "酚酞碱度分析仪", "酸容量在线分析仪", "碱度分析仪", "Hach APA 6000", "APA 6000", "APA6000", "Alkalinity Analyzer", "alkalinity analyzer", "alkalinity analyser", "online alkalinity analyzer", "total alkalinity analyzer", "carbonate alkalinity analyzer", "alkalinity-analyzer")) and not any(b in text for b in ("便携", "实验室", "手持", "台式", "离线", "试纸", "试剂盒", "比色管", "自动滴定仪", "滴定仪", "pH", "pH计", "酸度计", "ORP", "硬度", "电导率", "氨氮", "总磷", "总氮", "COD", "TOC", "磷酸盐", "硝酸盐", "亚硝酸盐", "余氯", "溶解氧", "浊度", "悬浮物", "污泥浓度")):
+        return "alkalinity_analyzer"
     if any(k in text for k in ("在线总有机碳分析仪", "总有机碳在线分析仪", "在线总有机碳", "总有机碳分析仪", "在线 TOC 分析仪", "在线TOC分析仪", "TOC 在线分析仪", "TOC在线分析仪", "TOC 分析仪", "TOC分析仪", "总有机碳水质分析仪", "总有机碳在线监测仪", "TOC 在线监测仪", "TOC在线监测仪", "Hach BioTector", "BioTector", "B3500c", "B3500s", "B3500c/B3500s", "B3500e", "B3500ul", "B7000", "CA79TOC", "Liquiline System CA79TOC", "岛津 TOC-4200", "TOC-4200", "TOC analyzer", "TOC analyser", "total organic carbon analyzer", "total organic carbon analyser", "online TOC analyzer", "online TOC analyser", "toc-analyzer")) and not any(b in text for b in ("便携", "实验室", "手持", "台式", "离线", "总氮", "总磷", "氨氮", "硝氮", "硝酸盐", "亚硝酸盐", "COD", "UV254", "浊度", "溶解氧", "余氯", "电导率", "pH", "ORP")):
         return "toc_analyzer"
     if "总氮" not in text and any(k in text for k in ("在线总磷分析仪", "总磷在线分析仪", "总磷在线监测仪", "总磷在线监测设备", "在线总磷监测仪", "总磷分析仪", "总磷水质分析仪", "总磷自动分析仪", "CA80TP", "Liquiline System CA80TP", "E+H CA80TP", "Endress+Hauser CA80TP", "恩德斯豪斯 CA80TP", "CA80TP-HR", "total phosphorus analyzer", "total phosphorus analyser", "TP analyzer", "TP analyser", "total-phosphorus-analyzer")):

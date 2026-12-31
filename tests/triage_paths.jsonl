@@ -4942,3 +4942,44 @@
 {"id":"t4929","fault":"suspended-solids-analyzer-hach-tss-sc-replace-wiper-blade","answers":{"q1":"z"},"expect":"other"}
 {"id":"t4930","fault":"suspended-solids-analyzer-hach-tss-sc-test-maintenance-counter","answers":{"q1":"a"},"expect":"conclude:c1"}
 {"id":"t4931","fault":"suspended-solids-analyzer-hach-tss-sc-test-maintenance-counter","answers":{"q1":"z"},"expect":"other"}
+{"id": "t4932", "fault": "alkalinity-analyzer-hach-apa-6000-adc-failure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4933", "fault": "alkalinity-analyzer-hach-apa-6000-adc-failure", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4934", "fault": "alkalinity-analyzer-hach-apa-6000-burette-communication-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4935", "fault": "alkalinity-analyzer-hach-apa-6000-burette-communication-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4936", "fault": "alkalinity-analyzer-hach-apa-6000-burette-home-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4937", "fault": "alkalinity-analyzer-hach-apa-6000-burette-home-fault", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4938", "fault": "alkalinity-analyzer-hach-apa-6000-burette-home-fault", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4939", "fault": "alkalinity-analyzer-hach-apa-6000-burette-home-fault", "answers": {"q1": "d"}, "expect": "conclude:c4"}
+{"id": "t4940", "fault": "alkalinity-analyzer-hach-apa-6000-burette-home-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4941", "fault": "alkalinity-analyzer-hach-apa-6000-calibration-repeatability-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4942", "fault": "alkalinity-analyzer-hach-apa-6000-calibration-repeatability-fault", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4943", "fault": "alkalinity-analyzer-hach-apa-6000-calibration-repeatability-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4944", "fault": "alkalinity-analyzer-hach-apa-6000-detector-communication-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4945", "fault": "alkalinity-analyzer-hach-apa-6000-detector-communication-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4946", "fault": "alkalinity-analyzer-hach-apa-6000-detector-light-leakage", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4947", "fault": "alkalinity-analyzer-hach-apa-6000-detector-light-leakage", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4948", "fault": "alkalinity-analyzer-hach-apa-6000-internal-communication-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4949", "fault": "alkalinity-analyzer-hach-apa-6000-internal-communication-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4950", "fault": "alkalinity-analyzer-hach-apa-6000-invalid-dip-switch", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4951", "fault": "alkalinity-analyzer-hach-apa-6000-invalid-dip-switch", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4952", "fault": "alkalinity-analyzer-hach-apa-6000-led-output-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4953", "fault": "alkalinity-analyzer-hach-apa-6000-led-output-fault", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4954", "fault": "alkalinity-analyzer-hach-apa-6000-led-output-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4955", "fault": "alkalinity-analyzer-hach-apa-6000-mixer-communication-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4956", "fault": "alkalinity-analyzer-hach-apa-6000-mixer-communication-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4957", "fault": "alkalinity-analyzer-hach-apa-6000-power-failure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4958", "fault": "alkalinity-analyzer-hach-apa-6000-power-failure", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4959", "fault": "alkalinity-analyzer-hach-apa-6000-ram-test-failed", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4960", "fault": "alkalinity-analyzer-hach-apa-6000-ram-test-failed", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4961", "fault": "alkalinity-analyzer-hach-apa-6000-reagent-low", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4962", "fault": "alkalinity-analyzer-hach-apa-6000-reagent-low", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4963", "fault": "alkalinity-analyzer-hach-apa-6000-sample-flow-out", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4964", "fault": "alkalinity-analyzer-hach-apa-6000-sample-flow-out", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4965", "fault": "alkalinity-analyzer-hach-apa-6000-standard-accuracy-failure", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4966", "fault": "alkalinity-analyzer-hach-apa-6000-standard-accuracy-failure", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4967", "fault": "alkalinity-analyzer-hach-apa-6000-valve-communication-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4968", "fault": "alkalinity-analyzer-hach-apa-6000-valve-communication-fault", "answers": {"q1": "z"}, "expect": "other"}
+{"id": "t4969", "fault": "alkalinity-analyzer-hach-apa-6000-valve-position-fault", "answers": {"q1": "a"}, "expect": "conclude:c1"}
+{"id": "t4970", "fault": "alkalinity-analyzer-hach-apa-6000-valve-position-fault", "answers": {"q1": "b"}, "expect": "conclude:c2"}
+{"id": "t4971", "fault": "alkalinity-analyzer-hach-apa-6000-valve-position-fault", "answers": {"q1": "c"}, "expect": "conclude:c3"}
+{"id": "t4972", "fault": "alkalinity-analyzer-hach-apa-6000-valve-position-fault", "answers": {"q1": "z"}, "expect": "other"}
