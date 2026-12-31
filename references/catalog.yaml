@@ -3047,6 +3047,51 @@ categories:
               - silica-analyzer-eh-ca80si-unreasonable-measurement-value
               - silica-analyzer-eh-ca80si-wear-parts-life
 
+      - id: iron-analyzer
+        name: 在线铁离子分析仪/在线铁分析仪（湿化学光度比色法）
+        status: active
+        aka: [在线铁分析仪, 在线铁离子分析仪, 在线总铁分析仪, 总铁在线分析仪, 铁离子在线分析仪, 在线铁监测仪, 在线溶解铁分析仪, 水中铁在线分析仪, 在线铁含量分析仪, 在线水质铁分析仪, iron analyzer, iron analyser, online iron analyzer, online iron analyser, total iron analyzer, total iron analyser, dissolved iron analyzer, iron ion analyzer, iron monitor, iron-analyzer]
+        typical_locations: [饮用水, 自来水, 工艺用水, 过程水, 循环冷却水, 锅炉补给水, 食品行业原水, 沉淀后水体, 絮凝后水体, 过滤后水体, 工业水处理控制点, 仪表间]
+        traits: [湿化学光度比色法（Ferrozine 法，吸收波长 568 nm）, 光度计与反应/比色部件, 定量柱塞泵, 液体管理器, 试剂 CY80FE/标液 CY80FE 与软管, 维护套件 CAV800, 集液器（选配）, 冷却单元/试剂保温箱（选配）, 内置稀释单元（选配）, 内置现场显示/控制器]
+        excludes: [便携式/实验室/手持/台式铁分析仪, 铁试纸/试剂盒/比色管, 实验室分光光度计/比色计/原子吸收/ICP/离子色谱仪, pH/ORP/电导率/碱度/硅酸盐/氟化物/磷酸盐/氯化物/钠/锰/铝/铜/锌/镍/铬/硬度/溶解氧/氨氮/总磷/总氮/COD/硝酸盐/亚硝酸盐/TOC/余氯/浊度/悬浮物等其他参数分析仪, 多参数平台其他参数通道, 控制器/变送器主机/外部控制器/PLC/控制柜, 外置采样泵/管路/过滤/清洗/反冲洗系统, 独立样品预处理单元（如 CAT8x0）, 加药/投加系统]
+        note: 当前只收 Endress+Hauser Liquiline System CA80FE 光度比色法铁离子分析仪（BA01586C/28/ZH/06.24-00）一条 active 系列；不含 Hach EZ-series Iron、WTW TresCon 铁/金属模块、国产等其他品牌/系列，不含同系列其他参数分析仪、旧版或其他语言手册，不含便携式/实验室铁分析仪、试纸/试剂盒、实验室分光光度计/比色计、原子吸收/ICP、离子色谱、其他参数分析仪、多参数平台其他参数通道、外部控制器主机、PLC/控制柜、外置样品预处理单元 CAT8x0、采样/过滤/清洗/反冲洗/加药系统。
+        lines:
+          - id: iron-analyzer-eh-ca80fe
+            brand: Endress+Hauser（E+H，恩德斯豪斯）
+            series: Liquiline System CA80FE 光度比色法铁离子分析仪（BA01586C/28/ZH/06.24-00）
+            models: ["CA80FE-**M2（0.05...2.5 mg/l（ppm）Fe）", "CA80FE-**M3（0.1...5 mg/l（ppm）Fe）", "CA80FE（带稀释单元选配，设置量程 0.1…5.0 mg/l（ppm）Fe，稀释系数 5/10/20，有效量程 0.5…25 / 1…50 / 2…100 mg/l（ppm）Fe）"]
+            status: active
+            manual: iron-analyzer-eh-ca80fe
+            aliases: [Endress+Hauser CA80FE, E+H CA80FE, 恩德斯豪斯 CA80FE, Liquiline System CA80FE, Liquiline CA80FE, CA80FE, CA80FE-**M2, CA80FE-**M3, E+H 铁分析仪, E+H 铁离子分析仪, E+H 在线铁分析仪, E+H 总铁分析仪, 恩德斯豪斯铁分析仪, 恩德斯豪斯铁离子分析仪, 恩德斯豪斯在线铁分析仪, 恩德斯豪斯在线铁离子分析仪, 恩德斯豪斯总铁分析仪, iron-analyzer-eh-ca80fe]
+            note: >-
+              主审裁定：以 Endress+Hauser 官方下载域名 bdih-download.endress.com 公开的完整中文《操作手册 Liquiline System CA80FE 光度比色法铁离子分析仪》（BA01586C/28/ZH/06.24-00，物料号 71660244，日期 2024-04-30，自版本 01.12.00 起生效，中文 172 页；official_pdf，https://bdih-download.endress.com/files/DLA/005056A500261EEF8BC1137B22208403/BA01586CZH_0624-00.pdf）作为唯一 active 主源，不拼 Hach EZ-series Iron、WTW TresCon 铁/金属模块、国产等其他手册，也不拼同系列其他参数手册、旧版或其他语言版本。只收 CA80FE 铁离子分析仪本体及手册所列分析仪侧组成（内置现场显示/控制器、窗口/机柜、光度计、反应/比色部件、定量柱塞泵、液体管理器、试剂瓶/标液瓶 CY80FE 与托盘、模拟量/继电器/通信接口、冷却单元/试剂保温箱（选配）、集液器（选配）、内置稀释单元（选配）、过滤单元/减压阀、维护套件 CAV800 等）；不并入选配 CAT8x0 外置样品预处理单元、外部控制器/PLC/控制柜、外置采样/过滤/清洗/反冲洗/加药系统、便携式/实验室铁分析仪、试纸/试剂盒、实验室分光光度计/比色计、原子吸收/ICP、离子色谱、其他参数分析仪。测量原理按手册为光度比色法（湿化学，Ferrozine 法，pH 3.5 缓冲液，吸收波长 568 nm），测量变量 Fe（μg/l、mg/l、ppb、ppm）。范围按手册：CA80FE-**M2 0.05...2.5 mg/l（ppm）Fe；CA80FE-**M3 0.1...5 mg/l（ppm）Fe；带稀释单元（选配）设置量程 0.1…5.0 mg/l（ppm）Fe，稀释系数 1/5/10/20 对应有效量程 0.1…5.0 / 0.5…25 / 1…50 / 2…100 mg/l（ppm）Fe；最大测量误差 CA80FE-AAM2（0.05...2.5 mg/l）0.04 mg/l Fe、CA80FE-AAM3（0.1...5 mg/l）0.1 mg/l Fe，使用稀释单元（稀释系数 5）再增加最大量程的 2.0%；重复性 <0.25 mg/l 为 ±0.02 mg/l Fe、0.25...0.50 为 ±0.03 mg/l Fe、>0.50 为 ±0.06 mg/l Fe，使用稀释单元（稀释系数 5）再增加最大量程的 1.0%；测量间隔连续测量约 5 分钟，可在 10 分钟至 24 小时之间设置；样品消耗无稀释 22 ml/测量，有稀释样品 11…15 ml + 稀释水 17…21 ml/测量；试剂消耗约 65 μl/测量，10 分钟间隔约 280 ml/月、一套试剂约 3.5 个月；标液消耗 48 小时间隔每月约 310 ml；标定间隔 1 小时到 90 天；维护间隔每 3...6 个月（每周外观检查、每季度约 1 小时）；样品温度 4…40 °C、非户外环境温度 +5...+40 °C、户外环境温度 -20...+40 °C、储存 –20…60 °C、湿度 10…95% 无冷凝、防护 IP55/TYPE 3R、样品均匀性低含固量（浊度小于 50 FNU）、样品供给常压；供电 100...120 V AC/200..240 V AC 或 24 V DC（不可用于户外安装型）、50/60 Hz；非户外功率消耗 130 VA + 660 VA/伴热软管、最大 1450 VA，24 V 型最大 105 W；户外各软管加热器 680 VA + 660 VA、最大 2000 VA（带冷却系统版本）；输出 2/4/6 路 0/4...20 mA、PROFIBUS DP/RS485、Modbus RS485、Modbus TCP、网页服务器、EtherNet/IP、PROFINET，NAMUR NE43 错误电流 0...20 mA 为 0...23 mA、4...20 mA 为 2.4...23 mA，工厂设定 21.5 mA，负载最大 500 Ω；1 个报警继电器 + 2/4 个可选扩展继电器；机柜型 39.5 kg、开放式 31.5 kg、立柜型 72.5 kg。维护计划（p139–140）：每次更换试剂后、调试/维护和修理过程中执行零点校正；3 个月（取决于应用；按需）清洗选配集液器；3.2 个月更换标液 CY80FE（典型值；标定间隔 48 小时）；3.5 个月更换试剂 CY80FE（典型值；测量间隔 10 分钟，取决于温度和测量范围）；6 个月清洗滤网、更换柱塞泵；12 个月按需要更换 Norprene 黑色软管、C-Flex 白色软管（内径 1.6 mm）、滤网、集液器盖板 O 型圈；2 至 3 年按需要更换 C-Flex 白色软管（内径 3.2 mm、6.4 mm）；2 或 4 年更换液体管理器（测量间隔 <1 小时每 2 年，≥1 小时每 4 年）；按需清洁外壳、检查冷却单元风扇并吸尘清洁、CAT8x0 自动清洗、冲洗系统；维护套件 CAV800。外壳前部允许短时间酒精、最高 2% HCl、最高 3% NaOH、家用肥皂清洗剂；禁浓酸浓碱、有机清洗液和高压蒸汽。故障表：第 11 章 11.1.3 设备类故障 22 行全部入线（11.1.3-r1–r22）；11.6.1 常规设备诊断信息 93 行中纳入 36 行（241/261/262/263/304/305/335/337/360/361/362/363/364/365/370/373/380/381/385/386/714/715/716/717/718/719/726/727/731/732/733/930/940/941/951..958，其中 951..958 按 1 行 8 个代码计），合计 58 个 cause_key，合并为 25 条条目/58 条原因：display-not-lit 2、display-frozen-unresponsive 2、unreasonable-measurement-value 7、cuvette-contamination 3（11.1.3-r8“比色皿脏污”与 718/719“比色皿覆盖”合并）、cannot-start-measurement-calibration 5、calibration-fault 3、current-output-fault 4、device-internal-fault 1、output-hold 2、electronic-module-fault 4、power-supply-fault 2、cooling-fan-fault 1、wear-parts-life 4、heating-cooling-fault 2、photometer-temperature-fault 2、metering-unit-fault 1、photometer-fault 2、electronic-module-overtemp 1、temperature-sensor-fault 1、solenoid-valve-fault 1、sample-preheat-temp-fault 2、liquid-supply-low 2、leak-detection 1、no-sample 1、process-value-out-of-spec 2。其余 57 行诊断仅作边界（CAT8x0 外置样品预处理联动 565/729/730/931/936、通信 367；平台 IT/日志/SD/备份/固件/语言/许可/Modbus/服务 IP/复位/电池/重启/确认/限位/诊断模块/自检、平台通用电流/PFM/ChemoClean/冗余/计算变量/CO2/pH/rH/电导率 961..994、可选传感器/电流输入 374/460/461/969..975、控制器/控制变量 937..939 等）；CA80HA/CA80SI/CA80PH 等其他系列手册独有代码、试剂牌号 CY800/CY80HA 和内容不借入、不虚构。重复关系：r18+715+716→calibration-fault；r19–r22→current-output-fault；216+951..958→output-hold；337+714+732+733→wear-parts-life；726+727→liquid-supply-low；940+941→process-value-out-of-spec；r8+718+719→cuvette-contamination。空补救单元格照原文不补造；状态信号按原文照录（F 故障、S 超出规格参数、M 需要维护、C 功能检查），不把 M/C 写成停机级故障。手册未给光源寿命、各备件号、冷却/加热具体温度限值、泵管默认寿命或各型号与温控单元映射，不补造。案例：C 岗按任务单选 8 类渠道检索同品牌同型号 CA80FE 四要素公开案例 0 篇、可挂跨品牌同机理弱旁证 0 篇；C3 仅记 E+H 官方产品/技术资料/简明指南/安装说明（无现场故障四要素）、Manualzz/ManualsLib 手册副本、Ainstru 产品页/诊断代码镜像、Hach EZ1000/EZ2000 系列铁/锰应用宣传（异品牌、无故障四要素）、JENSPRIMA PACON 3400 产品样本（异品牌）、仪器信息网铁含量分析仪宣传/FAQ/培训资料（非在线铁分析仪或实验室设备）、核电站蒸汽发生器维护方案文档（仅提在线铁离子分析仪监测参数，无故障检修四要素）、中科商务网雷达液位计代理页（仅提及代理 E+H 铁离子分析仪，无关故障）及 CUWA 标准/规程中关于铁、锰异常需检测的条文（无分析仪故障案例），均不挂任何 active cause；25 条条目/58 条原因全部零案例，不套数值、不计型号级覆盖。安全门固定引 CJJ 60-2011 3.2.5/3.1.6 原文；手册安全说明（人员资质、断电、防 ESD、仅原装备件、柜门开度、拆除软管前手动模式、禁止浓酸浓碱/有机清洗液/高压蒸汽、泄漏/高温处置）按手册照录并仅本手册适用。
+            entries:
+              - iron-analyzer-eh-ca80fe-calibration-fault
+              - iron-analyzer-eh-ca80fe-cannot-start-measurement-calibration
+              - iron-analyzer-eh-ca80fe-cooling-fan-fault
+              - iron-analyzer-eh-ca80fe-current-output-fault
+              - iron-analyzer-eh-ca80fe-cuvette-contamination
+              - iron-analyzer-eh-ca80fe-device-internal-fault
+              - iron-analyzer-eh-ca80fe-display-frozen-unresponsive
+              - iron-analyzer-eh-ca80fe-display-not-lit
+              - iron-analyzer-eh-ca80fe-electronic-module-fault
+              - iron-analyzer-eh-ca80fe-electronic-module-overtemp
+              - iron-analyzer-eh-ca80fe-heating-cooling-fault
+              - iron-analyzer-eh-ca80fe-leak-detection
+              - iron-analyzer-eh-ca80fe-liquid-supply-low
+              - iron-analyzer-eh-ca80fe-metering-unit-fault
+              - iron-analyzer-eh-ca80fe-no-sample
+              - iron-analyzer-eh-ca80fe-output-hold
+              - iron-analyzer-eh-ca80fe-photometer-fault
+              - iron-analyzer-eh-ca80fe-photometer-temperature-fault
+              - iron-analyzer-eh-ca80fe-power-supply-fault
+              - iron-analyzer-eh-ca80fe-process-value-out-of-spec
+              - iron-analyzer-eh-ca80fe-sample-preheat-temp-fault
+              - iron-analyzer-eh-ca80fe-solenoid-valve-fault
+              - iron-analyzer-eh-ca80fe-temperature-sensor-fault
+              - iron-analyzer-eh-ca80fe-unreasonable-measurement-value
+              - iron-analyzer-eh-ca80fe-wear-parts-life
+
       - id: hardness-analyzer
         name: 在线总硬度/水硬度分析仪（湿化学光度比色法）
         status: active

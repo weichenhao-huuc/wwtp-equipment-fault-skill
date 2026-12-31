@@ -1504,3 +1504,38 @@
 {"id":"c1497","kind":"out_of_scope","text":"软化水硬度超标 原因分析","expect":null}
 {"id":"c1498","kind":"out_of_scope","text":"反渗透产水硬度升高原因分析","expect":null}
 {"id":"c1499","kind":"out_of_scope","text":"在线磷酸盐分析仪 故障","expect":null}
+{"id":"c1500","kind":"diagnose","text":"CA80FE 标定失效","expect":"iron-analyzer-eh-ca80fe-calibration-fault"}
+{"id":"c1501","kind":"diagnose","text":"CA80FE 无法启动测量","expect":"iron-analyzer-eh-ca80fe-cannot-start-measurement-calibration"}
+{"id":"c1502","kind":"diagnose","text":"CA80FE 风扇故障","expect":"iron-analyzer-eh-ca80fe-cooling-fan-fault"}
+{"id":"c1503","kind":"diagnose","text":"CA80FE 电流输出故障","expect":"iron-analyzer-eh-ca80fe-current-output-fault"}
+{"id":"c1504","kind":"diagnose","text":"CA80FE 比色皿脏污","expect":"iron-analyzer-eh-ca80fe-cuvette-contamination"}
+{"id":"c1505","kind":"diagnose","text":"CA80FE 设备故障 241","expect":"iron-analyzer-eh-ca80fe-device-internal-fault"}
+{"id":"c1506","kind":"diagnose","text":"CA80FE 显示数值恒定不变","expect":"iron-analyzer-eh-ca80fe-display-frozen-unresponsive"}
+{"id":"c1507","kind":"diagnose","text":"CA80FE 显示屏不亮","expect":"iron-analyzer-eh-ca80fe-display-not-lit"}
+{"id":"c1508","kind":"diagnose","text":"CA80FE 电子模块故障","expect":"iron-analyzer-eh-ca80fe-electronic-module-fault"}
+{"id":"c1509","kind":"diagnose","text":"CA80FE 电子插件温度高","expect":"iron-analyzer-eh-ca80fe-electronic-module-overtemp"}
+{"id":"c1510","kind":"diagnose","text":"CA80FE 冷却加热故障","expect":"iron-analyzer-eh-ca80fe-heating-cooling-fault"}
+{"id":"c1511","kind":"diagnose","text":"CA80FE 泄漏检测","expect":"iron-analyzer-eh-ca80fe-leak-detection"}
+{"id":"c1512","kind":"diagnose","text":"CA80FE 液体警告","expect":"iron-analyzer-eh-ca80fe-liquid-supply-low"}
+{"id":"c1513","kind":"diagnose","text":"CA80FE 液体管理器超时","expect":"iron-analyzer-eh-ca80fe-metering-unit-fault"}
+{"id":"c1514","kind":"diagnose","text":"CA80FE 无样品","expect":"iron-analyzer-eh-ca80fe-no-sample"}
+{"id":"c1515","kind":"diagnose","text":"CA80FE 保持激活","expect":"iron-analyzer-eh-ca80fe-output-hold"}
+{"id":"c1516","kind":"diagnose","text":"CA80FE 光度计故障","expect":"iron-analyzer-eh-ca80fe-photometer-fault"}
+{"id":"c1517","kind":"diagnose","text":"CA80FE 光度计温度高","expect":"iron-analyzer-eh-ca80fe-photometer-temperature-fault"}
+{"id":"c1518","kind":"diagnose","text":"CA80FE 功率消耗故障","expect":"iron-analyzer-eh-ca80fe-power-supply-fault"}
+{"id":"c1519","kind":"diagnose","text":"CA80FE 过程值超范围","expect":"iron-analyzer-eh-ca80fe-process-value-out-of-spec"}
+{"id":"c1520","kind":"diagnose","text":"CA80FE 样品预热温度低","expect":"iron-analyzer-eh-ca80fe-sample-preheat-temp-fault"}
+{"id":"c1521","kind":"diagnose","text":"CA80FE 电磁阀故障","expect":"iron-analyzer-eh-ca80fe-solenoid-valve-fault"}
+{"id":"c1522","kind":"diagnose","text":"CA80FE 温度传感器故障","expect":"iron-analyzer-eh-ca80fe-temperature-sensor-fault"}
+{"id":"c1523","kind":"diagnose","text":"CA80FE 不合理的测量值","expect":"iron-analyzer-eh-ca80fe-unreasonable-measurement-value"}
+{"id":"c1524","kind":"diagnose","text":"CA80FE 泵管寿命到期","expect":"iron-analyzer-eh-ca80fe-wear-parts-life"}
+{"id":"c1525","kind":"out_of_scope","text":"便携式铁分析仪 故障","expect":null}
+{"id":"c1526","kind":"out_of_scope","text":"实验室铁离子分析仪 测值不准","expect":null}
+{"id":"c1527","kind":"out_of_scope","text":"手持式铁含量测定仪 读数异常","expect":null}
+{"id":"c1528","kind":"out_of_scope","text":"铁离子试纸 显色异常","expect":null}
+{"id":"c1529","kind":"out_of_scope","text":"原子吸收分光光度计 铁 测定异常","expect":null}
+{"id":"c1530","kind":"out_of_scope","text":"CA80FE 配套 CAT820 样品预处理单元 故障","expect":null}
+{"id":"c1531","kind":"out_of_scope","text":"CA80FE 控制器主机 显示屏故障","expect":null}
+{"id":"c1532","kind":"out_of_scope","text":"沉淀后铁离子升高原因分析","expect":null}
+{"id":"c1533","kind":"out_of_scope","text":"过滤后铁离子超标 原因分析","expect":null}
+{"id":"c1534","kind":"out_of_scope","text":"在线锰分析仪 故障","expect":null}

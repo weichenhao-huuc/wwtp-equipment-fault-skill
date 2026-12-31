@@ -595,3 +595,11 @@
 {"id":"i597","text":"E+H CA80HA 光度计故障","expect":"line:hardness-analyzer-eh-ca80ha"}
 {"id":"i598","text":"恩德斯豪斯硬度分析仪 无样品","expect":"line:hardness-analyzer-eh-ca80ha"}
 {"id":"i599","text":"CA80HA 过程值超出规格范围","expect":"line:hardness-analyzer-eh-ca80ha"}
+{"id":"i600","text":"在线铁分析仪 故障","expect":"type:iron-analyzer"}
+{"id":"i601","text":"在线铁离子分析仪 读数异常","expect":"type:iron-analyzer"}
+{"id":"i602","text":"在线总铁分析仪 测量值不合理","expect":"type:iron-analyzer"}
+{"id":"i603","text":"铁离子在线分析仪 标定失败","expect":"type:iron-analyzer"}
+{"id":"i604","text":"CA80FE 标定失败","expect":"line:iron-analyzer-eh-ca80fe"}
+{"id":"i605","text":"E+H CA80FE 光度计故障","expect":"line:iron-analyzer-eh-ca80fe"}
+{"id":"i606","text":"恩德斯豪斯铁分析仪 无样品","expect":"line:iron-analyzer-eh-ca80fe"}
+{"id":"i607","text":"CA80FE 比色皿脏污","expect":"line:iron-analyzer-eh-ca80fe"}

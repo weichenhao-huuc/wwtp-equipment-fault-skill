@@ -225,3 +225,19 @@
 {"id":"un222","text":"软化水硬度超标 原因分析","expect":"unknown"}
 {"id":"un223","text":"锅炉水硬度超标原因分析","expect":"unknown"}
 {"id":"un224","text":"在线磷酸盐分析仪 故障","expect":"type:phosphate-analyzer"}
+{"id":"un225","text":"在线铁分析仪 读数异常","expect":"type:iron-analyzer"}
+{"id":"un226","text":"在线铁离子分析仪 故障","expect":"type:iron-analyzer"}
+{"id":"un227","text":"在线总铁分析仪 测量值不合理","expect":"type:iron-analyzer"}
+{"id":"un228","text":"铁离子在线分析仪 标定失败","expect":"type:iron-analyzer"}
+{"id":"un229","text":"CA80FE 标定失败","expect":"type:iron-analyzer"}
+{"id":"un230","text":"Hach EZ1000 在线铁分析仪 故障","expect":"type:iron-analyzer"}
+{"id":"un231","text":"E+H CA80FE 比色皿脏污","expect":"type:iron-analyzer"}
+{"id":"un232","text":"便携式铁分析仪 故障","expect":"unknown"}
+{"id":"un233","text":"实验室铁离子分析仪 故障","expect":"unknown"}
+{"id":"un234","text":"手持式铁含量测定仪 故障","expect":"unknown"}
+{"id":"un235","text":"台式铁分析仪 故障","expect":"unknown"}
+{"id":"un236","text":"铁离子试纸 显色异常","expect":"unknown"}
+{"id":"un237","text":"CA80FE 控制器主机 显示故障","expect":"unknown"}
+{"id":"un238","text":"沉淀后铁离子升高原因分析","expect":"unknown"}
+{"id":"un239","text":"过滤后铁离子超标 原因分析","expect":"unknown"}
+{"id":"un240","text":"在线锰分析仪 故障","expect":"unknown"}

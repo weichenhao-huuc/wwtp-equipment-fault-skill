@@ -90,6 +90,7 @@ CARD_TO_TYPE = {
     "phosphate_analyzer": "phosphate-analyzer",
     "silica_analyzer": "silica-analyzer",
     "hardness_analyzer": "hardness-analyzer",
+    "iron_analyzer": "iron-analyzer",
     "suspended_solids_analyzer": "suspended-solids-analyzer",
     "total_nitrogen_analyzer": "total-nitrogen-analyzer",
     "alkalinity_analyzer": "alkalinity-analyzer",
