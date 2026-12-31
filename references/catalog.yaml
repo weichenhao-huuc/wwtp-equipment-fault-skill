@@ -2542,6 +2542,42 @@ categories:
               - chlorine-analyzer-hach-cl17-marginal-zero
               - chlorine-analyzer-hach-cl17-marginal-offset
 
+      - id: conductivity-analyzer
+        name: 在线电导率分析仪（接触式电导率传感器）
+        status: active
+        aka: [在线电导率分析仪, 在线电导率仪, 在线电导率计, 在线电导率传感器, 电导率传感器, 电导率探头, 电导率电极, 电导池, 接触式电导率传感器, 接触式电导率仪, 电导率在线监测仪, conductivity analyzer, conductivity sensor, conductivity probe, conductivity electrode, contacting conductivity sensor, conductivity-analyzer]
+        typical_locations: [进水在线监测点, 生化池, 出水在线监测点, 再生水, 除盐/软化, 循环水, 仪表间, 流通池]
+        traits: [接触式电极, 电导池与池常数 K, Pt1000 RTD 温度元件与温度补偿, 测量电导率/TDS/盐度/电阻率, 传感器模块或 sc digital gateway 转 Modbus, 控制器显示与报警]
+        excludes: [控制器/变送器主机, 电导率模块, sc digital gateway, 便携式/实验室/手持电导率仪, TDS 笔, 盐度计, 电阻率仪/台式电导率仪, pH/ORP/余氯/浊度/溶解氧/COD/氨氮等其他分析仪, 采样泵/采样系统, 独立过滤/清洗/恒温/冷却/脱气/流通池系统, PLC/控制柜, 加药装置, 调节阀]
+        note: 当前只收 Hach 接触式电导率传感器 3422/3433/3444/3455 系列（Hach 3400 系列，DOC023.98.80078，02/2023 Edition 2）一条 active 系列；不含 Hach 3700 感应式电导率传感器、E+H Memosens CLS82D/CLS15D/CLS21D、Xylem/YSI、WTW、ABB、Mettler Toledo 等其他品牌/系列，便携式/实验室/手持电导率仪、TDS 笔、盐度计、电阻率仪/台式电导率仪、控制器/变送器主机（SC200/SC1000/SC4500）、电导率模块、sc digital gateway、独立采样/过滤/清洗/恒温/冷却/脱气/流通池系统、PLC/控制柜、加药装置或其他分析仪。传感器本体及手册所列传感器侧组成（钛/石墨/316 不锈钢电极、绝缘与 O 形圈、Pt 1000 RTD 温度元件、传感器电缆、Modbus 接口、安装硬件按手册所列）为本体；同一硬件支持 Conductivity/TDS/Salinity/Resistivity 四种测量模式，不拆成多条系列；控制器只作显示/诊断菜单/输出保持背景。
+        lines:
+          - id: conductivity-analyzer-hach-3400
+            brand: Hach（哈希）
+            series: Contacting Conductivity Sensors 3422/3433/3444/3455 系列（DOC023.98.80078，02/2023 Edition 2）
+            models: ["3422 series", "3433 series", "3444 series", "3455 series"]
+            status: active
+            manual: conductivity-analyzer-hach-3400
+            aliases: [Hach, 哈希, Hach 3400, Hach 3400 Series, 3400 Series sc, Hach 3422, Hach 3433, Hach 3444, Hach 3455, 3422 sc, 3433 sc, 3444 sc, 3455 sc, 3422 series, 3433 series, 3444 series, 3455 series, Hach Contacting Conductivity, 哈希电导率传感器, 哈希在线电导率仪, 哈希接触式电导率传感器, conductivity-analyzer-hach-3400]
+            note: >-
+              主审裁定：以 Hach 官方 cdn.hach.com 公开 PDF《Contacting Conductivity Sensors》（DOC023.98.80078，02/2023 Edition 2，446 页多语合订本，英文 PDF p3–p19；official_pdf）作为唯一 active 主源。任务线索首选的 Hach 3700 Series sc 本轮核查到的官方公开资料为 Basic User Manual（DOC023.97.80079，07/2018 Edition 3）或旧版/样册，只有基础排查、无逐行错误/警告表，不满足门槛，故按候选顺序改用 3400 系列接触式电导率传感器完整 User Manual，不拼版 3700、E+H、YSI、WTW、ABB 或 Mettler Toledo。只收 3422/3433/3444/3455 系列接触式电导率传感器本体及手册所列传感器侧组成（钛/石墨/316 不锈钢电极、PTFE/PEEK 绝缘、FKM/FPM 或全氟弹性体 O 形圈、Ryton 本体、Pt 1000 RTD 温度元件、传感器电缆、Modbus 接口/传感器模块或 sc digital gateway 接线、安装接口/流通池/浸没或卫生型安装硬件按手册所列）；不并入 SC4500/SC 系列控制器主机、电导率模块 LXZ525.99.D0004、sc digital gateway 6120700、PLC/控制柜、采样/过滤/清洗/恒温/冷却/脱气系统、加药装置、便携式/实验室/手持电导率仪、TDS 笔、盐度计、电阻率仪/台式电导率仪、pH/ORP/余氯/浊度/溶解氧/COD/氨氮等其他分析仪；控制器仅作报警显示/诊断菜单/输出保持背景。手册支持 Conductivity（默认）、TDS、Salinity、Resistivity 四种测量模式（同一硬件按 Settings > Measurement type 切换，切换后其他配置复位默认），不拆成多条系列。Table 5 Error list 9 行（6.4-r1–r9）与 Table 6 Warning list 11 行（6.5-r1–r11）共 20 个 cause_key 全部入线；同一现象的零点和温度错误/警告各合并为一条条目但保留两档阈值，最终 16 条条目 / 20 条原因：conductivity-too-high（6.4-r1）、conductivity-too-low（6.4-r2）、zero-too-high（6.4-r3 错误 >500,000 counts + 6.5-r1 警告 >300,000 counts）、zero-too-low（6.4-r4 错误 <–500,000 counts + 6.5-r2 警告 <–300,000 counts）、temperature-too-high（6.4-r5 错误 >130 °C + 6.5-r3 警告 >100 °C）、temperature-too-low（6.4-r6 错误 <–10 °C + 6.5-r4 警告 <0 °C）、adc-failure（6.4-r7）、sensor-missing（6.4-r8）、measurement-out-of-range（6.4-r9）、calibration-overdue（6.5-r5）、not-calibrated（6.5-r6）、replace-sensor（6.5-r7）、calibration-in-progress（6.5-r8）、outputs-on-hold（6.5-r9）、linear-temp-comp-out-of-range（6.5-r10）、temp-comp-table-out-of-range（6.5-r11）。阈值仅本手册 3400 系列适用：量程按池常数 0.05→0–100 µS/cm、0.5→0–1000 µS/cm、1→0–2000 µS/cm、5→0–10,000 µS/cm、10→0–200,000 µS/cm；电导率过高 >2,000,000 µS/cm、1,000,000 ppm 或 20,000 ppt；测量值范围超限 0.01/0.05→100 µS/cm、0.5→1000 µS/cm、1→2000 µS/cm、5→10,000 µS/cm、10→200,000 µS/cm；响应 90% within 30 s；重复性 0–20 µS/cm 为 ±0.1 µS/cm、20–200,000 µS/cm 为 ±0.5% of reading；最大流速 0–3 m/s；温度测量范围 –10 to 135 °C；传感器电缆 4-conductor（plus 2 shields）6 m（20 ft）额定 150 °C；传输距离 100 m 或加接线盒 1000 m；线性温度补偿允许 0–4%/°C、0–200 °C（默认 2.0%/°C、25 °C）；不写成行业通用值。6.1 间歇数据为校准期间不向数据记录发送数据所致；6.2 测试电阻表（蓝-白 1089–1106 Ω at 23–27 °C；红-壳 <5 Ω；黑-内电极 <5 Ω；其余各组合开路无限大）用于校准失败时排查，属检测步骤不单立原因；6.3 诊断菜单、6.6 Event list（校准 ready/OK/high/failed、K out of range、reading unstable、配置变更、上电、ADC failure、Flash erase、Temperature 等事件记录）不单独作为故障条目。处置原文“Reset the Sensor days counter on the Diagnostics/Test > Reset menu (or Diagnostics/Test > Counter menu.”末括号未闭合，照录不改；手册未给传感器寿命年限、各 3422/3433/3444/3455 子型号与温度元件具体映射、补偿表点数限制，不补造。案例：C 岗多渠道检索同品牌同系列/型号四要素公开案例 0 篇，跨品牌同机理可挂弱旁证 0 篇；C3 记录 8 类渠道与近失（中国水协/净水技术/水务官网、仪器仪表行业协会、厂商匿名循环水/污水站案例、英文/德法西语公开报告/议会材料、MDPI低成本电导率/水位研究、伊拉克审计报告等），均不硬挂；16 条条目/20 条原因全部零案例，不套他牌数值、不计型号级覆盖。
+            entries:
+              - conductivity-analyzer-hach-3400-conductivity-too-high
+              - conductivity-analyzer-hach-3400-conductivity-too-low
+              - conductivity-analyzer-hach-3400-zero-too-high
+              - conductivity-analyzer-hach-3400-zero-too-low
+              - conductivity-analyzer-hach-3400-temperature-too-high
+              - conductivity-analyzer-hach-3400-temperature-too-low
+              - conductivity-analyzer-hach-3400-adc-failure
+              - conductivity-analyzer-hach-3400-sensor-missing
+              - conductivity-analyzer-hach-3400-measurement-out-of-range
+              - conductivity-analyzer-hach-3400-calibration-overdue
+              - conductivity-analyzer-hach-3400-not-calibrated
+              - conductivity-analyzer-hach-3400-replace-sensor
+              - conductivity-analyzer-hach-3400-calibration-in-progress
+              - conductivity-analyzer-hach-3400-outputs-on-hold
+              - conductivity-analyzer-hach-3400-linear-temp-comp-out-of-range
+              - conductivity-analyzer-hach-3400-temp-comp-table-out-of-range
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]

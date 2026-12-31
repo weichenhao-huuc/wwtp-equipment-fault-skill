@@ -83,6 +83,7 @@ CARD_TO_TYPE = {
     "chlorine_analyzer": "chlorine-analyzer",
     "ph_orp_analyzer": "ph-orp-analyzer",
     "turbidity_analyzer": "turbidity-analyzer",
+    "conductivity_analyzer": "conductivity-analyzer",
     "vortex_grit_separator": "vortex-grit-separator",
     "uv_disinfection": "uv-disinfection",
     "sodium_hypochlorite_generator": "sodium-hypochlorite-generator",

@@ -1,0 +1,80 @@
+id: conductivity-analyzer-hach-3400-temperature-too-high
+equipment: 在线电导率分析仪（Hach 3400 系列接触式电导率传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: Contacting Conductivity Sensors 3422/3433/3444/3455 系列（DOC023.98.80078，02/2023 Edition 2）
+  models:
+  - 3422 series
+  - 3433 series
+  - 3444 series
+  - 3455 series
+title: Hach 3400 系列 温度过高错误/警告——测量温度超过上限或温度元件选错
+phenomenon:
+- 温度过高
+- 温度太高
+- 测温水温高
+- Temperature is too high
+- 温度超上限
+- 温度元件选错
+triage:
+- id: q1
+  ask: 控制器是否显示“Temperature is too high.”（温度过高）？请按级别选择：错误级测量温度 > 130 °C，或警告级 > 100 °C。
+  why: 同一现象分错误/警告两档（Table 5 6.4-r5 >130 °C；Table 6 6.5-r3 >100 °C），处置均为核对温度元件选择/设置；分档保留阈值。
+  options:
+  - key: a
+    text: 错误级：测量温度 > 130 °C
+    conclude:
+    - c1
+  - key: b
+    text: 警告级：测量温度 > 100 °C
+    conclude:
+    - c2
+  - key: c
+    text: 未核对/说不清或不是该报警
+    other: 当前不符合本条定义；请先核对报警级别与原文，再按对应条目处理，不套用本条原因。
+causes:
+- id: c1
+  cause: 测量温度 > 130 °C（错误级）——温度元件选择/配置不正确或现场过程温度确实超过该档
+  prior: high
+  confirm: 核对错误“Temperature is too high.”；在 Settings > Temperature element（或 Temperature sensor）核对所选元件为 PT1000（默认）/PT100/Manual 且与传感器实际元件一致；用独立温度计核对样水温度，检查电缆长度/T-factor 设置。
+  fix: Make sure that the correct temperature element is selected. Refer to Configure the sensor on page 8.（按手册：确保选择了正确的温度元件，参见第 8 页 Configure the sensor。）
+  note: 6.4-r5 错误级；错误时读数闪烁，输出按控制器设置保持。手册未给“过程超温”处置，只要求核对温度元件；不得把错误级直接判成传感器烧坏。
+  sources:
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.4-r5（Table 5 Error list 第5行；PDF p16）
+    quote: Temperature is too high.
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.4-r5（说明；PDF p16）
+    quote: The measured temperature is > 130 °C.
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.4-r5（处置；PDF p16）
+    quote: Make sure that the correct temperature element is selected. Refer to Configure the sensor on page 8.
+- id: c2
+  cause: 测量温度 > 100 °C（警告级）——温度元件配置不正确或过程温度偏高
+  prior: medium
+  confirm: 核对警告“Temperature is too high.”；核对控制器温度元件设置是否与实际传感器一致，并用独立温度计复核过程温度。
+  fix: Make sure that the sensor is configured for the correct temperature element.（按手册：确保传感器配置了正确的温度元件。）
+  note: 6.5-r3 警告级；错误级阈值为 > 130 °C（6.4-r5），警告不影响菜单、继电器和输出，保留两档阈值。
+  sources:
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.5-r3（Table 6 Warning list 第3行；PDF p16）
+    quote: Temperature is too high.
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.5-r3（说明；PDF p16）
+    quote: The measured temperature is > 100 °C.
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.5-r3（处置；PDF p16）
+    quote: Make sure that the sensor is configured for the correct temperature element.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线接触式电导率传感器，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：安装、接线、维护仅由合格人员执行；危险场所（Class 1, Division 2）须按控制器防爆文件和现场分区施工，环境确认非危险前不得连接或断开仪表；本产品不适用于易燃液体（防火）；从带压容器拆传感器前须将过程压力降至 7.25 psi（50 kPa）以下，否则应格外谨慎并按安装硬件文件操作；接触样水、参比液、清洗液时按 MSDS/SDS 和现场规程佩戴防护，化学品和废液按当地法规处置；清洁仅按手册用软布、软毛刷、温和肥皂水（2–3 分钟）和必要时 < 5% HCl 最多 5 分钟，维护后必须重新校准；更换件仅用原厂认可备件；不得自行拆解传感器或带电作业；控制器仅作报警显示、诊断菜单、输出保持和数据记录的人机界面，控制器主机、模块、继电器、通信/供电故障不按传感器本体原因处理；读数用于工艺/加药控制且异常时按现场规程改人工监测并通知运行人员；未知型号不输出阈值、周期或备件号。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：观察传感器表面有无沉积物或结垢并按 5.1 清洁（软布去松散杂物、温水冲洗、温和肥皂水浸泡 2–3 分钟、软毛刷清洁整个测量端、必要时 < 5% HCl 最多 5 分钟再肥皂水/清水冲洗），维护后按手册重新校准；按手册和现场规程核对电缆/接头、温度元件设置、池常数与校准记录；具体周期、阈值、清洗剂浓度和备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

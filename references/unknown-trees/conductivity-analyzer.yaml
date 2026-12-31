@@ -1,0 +1,257 @@
+# 通用在线电导率分析仪（接触式电导率传感器，未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: conductivity-analyzer
+name: 在线电导率分析仪（接触式电导率传感器，未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+- 检查、拆装传感器、接线或维护前必须切断电源、隔离工艺流体并确认安全；出现漏电、冒烟、焦糊、进水、异常声响或大量泄漏时立即停机断电并通知合格人员处理。
+- 危险场所按现场分区和控制器防爆文件施工，环境确认非危险前不得连接或断开仪表；本类型接触式电导率传感器通常不用于易燃液体，防火要求按随机手册执行。
+- 从带压容器或管路拆传感器前必须按随机手册要求泄压并采取防护，未泄压不得拆卸；接触污水、参比液、清洗液或化学品时按 SDS 和现场规程佩戴防护，化学品与废液按当地法规处置。
+- 清洁只按随机手册允许的方法和清洗剂进行，不得用硬物刮擦电极或擅自使用强酸强碱；维护或清洁后必须按手册重新校准。
+- 控制器只作为报警显示、诊断菜单、输出保持和数据记录的人机界面；控制器主机、电导率模块、数字网关、继电器、通信或供电故障不按传感器本体原因处理。输出保持或读数异常期间不得盲目依赖该信号做自动加药/控制，按现场规程改为人工监测并通知运行人员。
+- 未知品牌/型号不输出量程、池常数、温度补偿系数、温度/压力/流量限值、校准或更换周期、清洗剂浓度、备件号；具体按铭牌和随机手册核对，不套用其他品牌/型号数值；不得自行拆解传感器或带电作业。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 控制器报警或现场现象最接近哪一类？
+    options:
+      reading_range:
+        text: 电导率读数过高/过低、超出量程，或提示测量值超出范围
+        next: q_reading
+      zero:
+        text: 零点校准值过高或过低（零点校准报警）
+        next: q_zero
+      temp:
+        text: 温度过高/过低，或线性温度补偿/温度补偿表超出范围
+        next: q_temp
+      connection:
+        text: 提示传感器缺失/断开，或模数转换失败
+        next: q_connection
+      calibration:
+        text: 校准逾期、尚未校准、校准进行中，或提示更换传感器
+        next: q_calibration
+      output:
+        text: 输出保持提示，或其他现象/说不清
+        next: q_output
+  q_reading:
+    ask: 在安全条件下核对控制器报警原文、测量类型/单位量程，以及传感器电缆标签上的池常数与控制器设置：最符合哪一项？
+    options:
+      high:
+        text: 提示电导率过高/高于量程，或读数明显超过该型号手册规定上限
+        result: o_reading_high
+      low:
+        text: 提示电导率过低/低于下限或出现负值
+        result: o_reading_low
+      out_of_range:
+        text: 提示测量值超出范围/传感器信号超出所用池常数允许限值
+        result: o_measurement_out_of_range
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_zero:
+    ask: 核对零点校准报警原文与诊断值：零点校准值偏高还是偏低？
+    options:
+      high:
+        text: 提示零点过高（零点校准值为正偏大）
+        result: o_zero_high
+      low:
+        text: 提示零点过低（零点校准值为负偏大）
+        result: o_zero_low
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_temp:
+    ask: 核对控制器温度类提示原文和温度元件/温度补偿设置：最符合哪一项？
+    options:
+      high:
+        text: 提示温度过高
+        next: q_temp_high
+      low:
+        text: 提示温度过低
+        next: q_temp_low
+      comp:
+        text: 提示线性温度补偿或温度补偿表超出范围
+        next: q_comp
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_temp_high:
+    ask: 按控制器提示区分错误级还是警告级（错误级通常影响测量输出保持，警告级不影响菜单/继电器/输出）？
+    options:
+      error:
+        text: 错误级：温度过高，读数闪烁/红色诊断条
+        result: o_temp_high_error
+      warning:
+        text: 警告级：温度过高，琥珀色诊断条
+        result: o_temp_high_warning
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_temp_low:
+    ask: 按控制器提示区分错误级还是警告级（错误级通常影响测量输出保持，警告级不影响菜单/继电器/输出）？
+    options:
+      error:
+        text: 错误级：温度过低，读数闪烁/红色诊断条
+        result: o_temp_low_error
+      warning:
+        text: 警告级：温度过低，琥珀色诊断条
+        result: o_temp_low_warning
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_comp:
+    ask: 核对控制器温度补偿提示原文：是自定义线性补偿超范围，还是用户补偿表超范围？
+    options:
+      linear:
+        text: 提示线性温度补偿超出范围
+        result: o_linear_comp
+      table:
+        text: 提示温度补偿表超出范围
+        result: o_comp_table
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_connection:
+    ask: 核对控制器报警原文并检查传感器与模块/数字网关接线：最符合哪一项？
+    options:
+      missing:
+        text: 提示传感器缺失或断开，接线、接头或端子块可能未接好
+        result: o_sensor_missing
+      adc:
+        text: 提示模数转换失败（电子/控制器或模块侧故障，重启后仍复发）
+        result: o_adc_failure
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_calibration:
+    ask: 核对控制器校准类提示原文与校准/维护记录：最符合哪一项？
+    options:
+      overdue:
+        text: 提示校准到期/校准提醒时间已过
+        result: o_calibration_overdue
+      not_calibrated:
+        text: 提示设备尚未校准
+        result: o_not_calibrated
+      in_progress:
+        text: 提示校准正在进行/已开始但未完成
+        result: o_calibration_in_progress
+      replace:
+        text: 提示更换传感器（运行天数计数器超过设定更换间隔）
+        result: o_replace_sensor
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_output:
+    ask: 核对控制器输出状态与校准流程：最符合哪一项？
+    options:
+      hold:
+        text: 提示输出保持（校准期间输出被设为保持一段时间）
+        result: o_outputs_on_hold
+      other:
+        text: 读数漂移/不准、校准失败、其他现象或基础检查发现异常
+        result: o_field_check
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+outcomes:
+  o_reading_high:
+    level: confirmed
+    title: 电导率读数过高或超出量程/单位范围
+    finding: 控制器提示电导率过高，可能为测量值超出所选电导率单位量程或传感器量程上限，或电导池常数配置与实际传感器不符；也可能是工艺样品电导率确实升高。
+    action: 先核对测量类型/单位量程、池常数档位与认证 K 值是否与传感器电缆标签一致，并用独立校准过的电导率仪或合格参比液比对水样；配置错误按随机手册更正，工艺高电导通知运行人员；具体量程以该型号铭牌/手册为准，未知型号不套用数值。
+  o_reading_low:
+    level: confirmed
+    title: 电导率读数过低或出现负值
+    finding: 控制器提示电导率过低，可能为测量值低于下限或电导池常数配置不正确；传感器干放、未浸入或接线异常也可能造成异常低读数。
+    action: 核对测量类型/单位和池常数设置是否与传感器电缆标签认证 K 值一致；确认传感器已正确浸入/安装在流通池内且接线完好；用合格参比液或独立仪表复核，配置正确仍报错时联系厂家/技术支持，不自行拆解传感器。
+  o_measurement_out_of_range:
+    level: confirmed
+    title: 测量值超出范围——传感器信号超出所用池常数允许限值
+    finding: 控制器提示测量值超出范围，提示传感器信号超出当前所用池常数允许的限值，常见于池常数档位/认证 K 值配置错误或单位量程不匹配。
+    action: 核对控制器池常数档位和认证 K 值是否与传感器电缆标签一致，确认测量类型/单位与样品范围匹配；按随机手册更正配置后复核，具体限值以该型号手册为准，未知型号不套用数值。
+  o_zero_high:
+    level: confirmed
+    title: 零点过高（零点校准值偏正）
+    finding: 控制器提示零点过高，可能为错误级或警告级；提示零点校准时传感器未保持清洁干燥并置于空气中，或靠近射频/电磁干扰、电缆未按手册用金属导管屏蔽。
+    action: 按随机手册用干净软布擦干传感器并保持置空气中执行零点校准，远离射频/电磁干扰源，确认传感器电缆按手册屏蔽；若仍在错误级或整改后仍报警，联系厂家/技术支持；未知型号不套用 counts 阈值。
+  o_zero_low:
+    level: confirmed
+    title: 零点过低（零点校准值偏负）
+    finding: 控制器提示零点过低，可能为错误级或警告级；提示零点校准未在空气中执行、受射频/电磁干扰或电缆屏蔽不良。
+    action: 按随机手册擦干传感器并保持置空气中重新执行零点校准，远离射频/电磁干扰源并确认电缆屏蔽；若仍报警或处于错误级，联系厂家/技术支持；未知型号不套用 counts 阈值。
+  o_temp_high_error:
+    level: confirmed
+    title: 温度过高错误级——核对温度元件选择/配置
+    finding: 控制器错误级提示温度过高，读数闪烁且输出按控制器设置保持；手册处置为核对温度元件选择/配置，现场过程温度或元件类型不匹配都可能相关。
+    action: 在控制器设置中核对温度元件类型是否与传感器实际元件一致，核对电缆长度/T-factor 设置，并用独立温度计复核过程温度；按随机手册处理，不自行拆解传感器，未知型号不套用温度阈值。
+  o_temp_high_warning:
+    level: confirmed
+    title: 温度过高警告级——核对温度元件配置
+    finding: 控制器警告级提示温度过高，不影响菜单、继电器和输出；手册处置为核对传感器温度元件配置。
+    action: 核对控制器温度元件设置是否与传感器实际元件一致，用独立温度计复核过程温度；按随机手册更正设置，若过程温度确高按现场工艺规程处理；未知型号不套用温度阈值。
+  o_temp_low_error:
+    level: confirmed
+    title: 温度过低错误级——核对温度元件选择/配置
+    finding: 控制器错误级提示温度过低，读数闪烁且输出按控制器设置保持；手册处置为核对温度元件选择/配置。
+    action: 核对控制器温度元件类型、电缆长度/T-factor 设置是否与传感器实际一致，并用独立温度计复核过程温度；按随机手册处理，未知型号不套用温度阈值。
+  o_temp_low_warning:
+    level: confirmed
+    title: 温度过低警告级——核对温度元件配置
+    finding: 控制器警告级提示温度过低，不影响菜单、继电器和输出；手册处置为核对传感器温度元件配置。
+    action: 核对控制器温度元件设置是否与传感器实际一致，用独立温度计复核过程温度；按随机手册处理，未知型号不套用温度阈值。
+  o_linear_comp:
+    level: confirmed
+    title: 线性温度补偿超出范围
+    finding: 控制器提示用户自定义线性温度补偿超出允许范围（温度系数或参考/温度范围设置不当）。
+    action: 进入温度补偿设置核对线性补偿斜率、参考温度和温度范围，按随机手册允许范围修正为与工艺/仪表口径一致；具体允许范围以该型号手册为准，未知型号不套用 0–4%/°C 等数值。
+  o_comp_table:
+    level: confirmed
+    title: 用户温度补偿表超出范围
+    finding: 控制器提示用户自定义温度补偿表超出定义范围，当前过程温度高于或低于补偿表定义的温度区间。
+    action: 核对温度补偿表的 x,y 点是否按温度升序并覆盖实际过程温度，确认实际样温是否超出表定义范围；按随机手册和工艺条件重设补偿表，不确定时联系厂家/技术支持，未知型号不套用点数或温度限值。
+  o_sensor_missing:
+    level: confirmed
+    title: 传感器缺失或断开——检查接线与端子块
+    finding: 控制器提示传感器缺失或断开，可能为传感器电缆、接头或至模块/数字网关的接线松脱、端子块未完全插入或电缆破损。
+    action: 由合格人员断电确认安全后检查传感器电缆、接头及至模块/数字网关的接线，确保端子块完全插入模块（如适用），检查电缆有无破损/进水；仅做手册列出的接线检查，不自行拆解传感器。
+  o_adc_failure:
+    level: suspected
+    title: 模数转换失败（ADC failure）——电子/控制器或模块侧故障
+    finding: 控制器提示模数转换失败，属于电子/控制器或模块侧诊断；手册未判定为传感器电极损坏。
+    action: 确认供电稳定后对控制器断电再上电，观察报警是否消除并记录诊断信息；若仍复发联系厂家/技术支持，不自行拆解传感器或模块，不写成电极污染。
+  o_calibration_overdue:
+    level: confirmed
+    title: 校准到期/校准提醒时间已过
+    finding: 控制器提示校准逾期，校准提醒时间已到期；属于维护提醒状态，不直接判为传感器硬件损坏。
+    action: 按随机手册用新鲜参比液或经二级验证仪表确认的过程样品执行校准（首次或更换传感器先做零点校准），确认校准成功并核对提醒/历史设置；未知型号不套用校准周期。
+  o_not_calibrated:
+    level: confirmed
+    title: 传感器尚未校准
+    finding: 控制器提示设备尚未校准，常见于新装、校准重置或校准尚未完成。
+    action: 按随机手册先完成空气零点校准，再用参比液或经二级验证仪表确认的过程样品完成至少 1 点电导率校准；确认控制器显示校准成功，未知型号不套用校准液数值。
+  o_calibration_in_progress:
+    level: confirmed
+    title: 校准进行中/已开始但未完成
+    finding: 控制器提示校准进行中，校准流程已开始但未完成，可能为操作中途退出/暂停。
+    action: 按随机手册返回校准流程继续完成至显示成功；若确实要放弃，按手册明确终止校准并从头重新执行，不把临时退出当成已完成；未知型号不套用步骤参数。
+  o_replace_sensor:
+    level: confirmed
+    title: 提示更换传感器——运行天数计数器超过设定间隔
+    finding: 控制器提示更换传感器，提示运行天数计数器超过所选更换间隔；属于维护提醒，不等于传感器当前已失效。
+    action: 核对运行天数与更换间隔设置，结合校准结果、测量准确度和传感器外观/污染情况判断是否确需更换；更换后按随机手册在诊断/测试菜单复位运行天数计数器；未知型号不套用寿命年限。
+  o_outputs_on_hold:
+    level: confirmed
+    title: 输出保持——校准期间控制器输出被设为保持
+    finding: 控制器提示输出保持，校准期间输出被设为保持一段时间；属于控制器输出配置/校准流程状态，不是传感器本体故障。
+    action: 确认当前是否处于校准流程及输出保持时间设置，等待所选时间到期自动恢复或按随机手册对控制器断电重启；保持期间按现场规程改人工监测，不得盲目依赖该信号做自动加药/控制。
+  o_field_check:
+    level: suspected
+    title: 读数漂移/不准、校准失败或其他现象——先做现场基础核对
+    finding: 未归入上述明确报警，或基础检查发现传感器污染/结垢、接线松动、校准液/参比液异常、温度补偿设置不当、样品工况变化等异常。
+    action: 记录报警原文、诊断菜单读数、校准和维护记录；停机断电确认安全后按随机手册检查传感器表面污染/结垢、安装位置与浸没深度、电缆/接头、池常数与温度补偿设置，只做手册允许的外部清洁和校准；校准失败可先按手册完成维护并按手册测试电阻，仍异常联系厂家/技术支持。未知型号不套用阈值或备件号。
+  o_need_observation:
+    level: suspected
+    title: 现象或原因尚不明确——先安全核对报警与基础信息
+    finding: 现有信息不足以确认报警类型、读数方向、温度/零点/补偿状态、接线或校准历史。
+    action: 保持安全运行或在输出保持期间改为人工监测，先记录控制器报警原文与级别、测量类型/单位、池常数设置、温度元件/补偿设置、诊断菜单读数、校准与维护记录；不得猜测原因、拆解传感器或输出未知型号的具体阈值/备件号。

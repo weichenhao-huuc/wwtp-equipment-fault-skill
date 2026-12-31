@@ -640,3 +640,16 @@
 {"id": "up629", "type": "chlorine-analyzer", "answers": ["calibration_warning", "marginal_zero"], "expect_outcome": "o_marginal_zero", "expect_level": "confirmed"}
 {"id": "up630", "type": "chlorine-analyzer", "answers": ["calibration_warning", "marginal_offset"], "expect_outcome": "o_marginal_offset", "expect_level": "confirmed"}
 {"id": "up631", "type": "chlorine-analyzer", "answers": ["other"], "expect_outcome": "o_observe", "expect_level": "suspected"}
+{"id": "up632", "type": "conductivity-analyzer", "answers": ["reading_range", "high"], "expect_outcome": "o_reading_high", "expect_level": "confirmed"}
+{"id": "up633", "type": "conductivity-analyzer", "answers": ["reading_range", "low"], "expect_outcome": "o_reading_low", "expect_level": "confirmed"}
+{"id": "up634", "type": "conductivity-analyzer", "answers": ["reading_range", "out_of_range"], "expect_outcome": "o_measurement_out_of_range", "expect_level": "confirmed"}
+{"id": "up635", "type": "conductivity-analyzer", "answers": ["zero", "high"], "expect_outcome": "o_zero_high", "expect_level": "confirmed"}
+{"id": "up636", "type": "conductivity-analyzer", "answers": ["temp", "high", "error"], "expect_outcome": "o_temp_high_error", "expect_level": "confirmed"}
+{"id": "up637", "type": "conductivity-analyzer", "answers": ["temp", "low", "warning"], "expect_outcome": "o_temp_low_warning", "expect_level": "confirmed"}
+{"id": "up638", "type": "conductivity-analyzer", "answers": ["temp", "comp", "linear"], "expect_outcome": "o_linear_comp", "expect_level": "confirmed"}
+{"id": "up639", "type": "conductivity-analyzer", "answers": ["temp", "comp", "table"], "expect_outcome": "o_comp_table", "expect_level": "confirmed"}
+{"id": "up640", "type": "conductivity-analyzer", "answers": ["connection", "adc"], "expect_outcome": "o_adc_failure", "expect_level": "suspected"}
+{"id": "up641", "type": "conductivity-analyzer", "answers": ["calibration", "replace"], "expect_outcome": "o_replace_sensor", "expect_level": "confirmed"}
+{"id": "up642", "type": "conductivity-analyzer", "answers": ["output", "hold"], "expect_outcome": "o_outputs_on_hold", "expect_level": "confirmed"}
+{"id": "up643", "type": "conductivity-analyzer", "answers": ["output", "other"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
+{"id": "up644", "type": "conductivity-analyzer", "answers": ["output", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

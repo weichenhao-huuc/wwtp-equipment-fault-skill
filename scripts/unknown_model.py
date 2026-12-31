@@ -655,6 +655,21 @@ TYPE_CARDS["chlorine_analyzer"] = {
 }
 
 
+TYPE_CARDS["conductivity_analyzer"] = {
+    "name": "在线电导率分析仪（接触式电导率传感器，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录控制器报警原文并分清错误/警告/事件：电导率过高/过低、测量值超出范围、零点过高/过低、温度过高/过低、ADC failure、Sensor is missing、校准逾期/未校准/进行中、Replace a sensor.、Outputs on hold、线性温度补偿或温度补偿表超出范围等；Table 7 事件列表只是事件记录，不单独当故障原因；控制器主机、电导率模块、数字网关、继电器、通信/供电故障不按传感器本体原因处理。",
+        "不拆传感器先查外部与设置：拍铭牌确认品牌/系列/型号（3422/3433/3444/3455 等）、电极类型与电缆标签上的认证池常数 K；核对控制器测量类型（Conductivity/TDS/Salinity/Resistivity）、单位量程、池常数档位/认证 K 值、温度元件（PT1000/PT100/Manual）、T-factor、温度补偿类型与补偿表、诊断/测试菜单读数、校准历史与提醒、电缆/接头及模块或数字网关接线、端子块是否插到位。",
+        "停机断电隔离泄压后按随机手册维护：检查传感器测量端有无污染/结垢并仅用软布、温水、温和肥皂水、软毛刷及手册允许的稀酸（如有）清洁；维护后必须重新校准；校准失败先按手册做维护，再按手册测传感器导线电阻（蓝-白、红-壳、黑-内电极及其余开路组合），测量异常联系厂家/技术支持。",
+        "安全与边界：安装、接线、维护仅由合格人员执行；危险场所按控制器防爆文件和现场分区施工，环境确认非危险前不得连接/断开仪表；本产品不用于易燃液体（防火）；从带压容器拆传感器前按手册泄压；接触样水/参比液/清洗液按 SDS 和现场规程防护，废液按法规处置；更换件仅用原厂认可备件，不得自行拆解传感器或带电作业；用于工艺/加药控制异常时按现场规程改人工监测。",
+        "未知品牌/型号不输出量程、池常数、温度补偿系数、温度/压力/流量限值、校准/更换周期、清洗剂浓度、电阻判据或备件号，不跨品牌套用具体数值；手册未给传感器寿命年限、补偿表点数限制或子型号与温度元件映射，不补造；基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号）、传感器电缆标签（认证池常数 K/T-factor）、控制器报警页与诊断/测试菜单（传感器信号、Module/Sensor information、Last calibration、Sensor days）、设置菜单（测量类型/单位量程/池常数/温度元件/T-compensation）、传感器与模块或数字网关接线/端子块、传感器测量端污染结垢及安装/流通池照片、校准记录与参比液标签、过程温度/电导率趋势；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装传感器、接线或维护前必须切断电源、隔离工艺流体并确认安全；出现漏电、冒烟、焦糊、进水、异常声响或大量泄漏立即停机断电并通知合格人员。危险场所按现场分区和控制器防爆文件施工，环境确认非危险前不得连接或断开仪表；本类型传感器通常不用于易燃液体，防火要求按随机手册执行。从带压容器或管路拆传感器前必须按随机手册要求泄压，未泄压不得拆卸；接触污水、参比液、清洗液或化学品按 SDS 和现场规程佩戴防护，化学品与废液按当地法规处置。清洁只按手册允许方法和清洗剂进行，不得用硬物刮擦电极或擅自使用强酸强碱，维护后必须重新校准；仅用原厂认可备件，不得自行拆解传感器或带电作业。控制器/模块/数字网关/继电器/通信/供电故障不按传感器本体原因处理；输出保持或读数异常期间不得盲目依赖该信号做自动加药/控制，应按现场规程改人工监测并通知运行人员；未知型号不输出阈值、周期、池常数或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["vortex_grit_separator"] = {
     "name": "旋流沉砂器（涡流沉砂器，未确认系列/型号）",
     "status": "active",
@@ -672,6 +687,8 @@ def classify_type(text: str):
     # ordered specific -> generic
     if any(k in text for k in ("旋流沉砂器", "旋流沉砂池", "涡流沉砂器", "涡流沉砂池", "旋流除砂器", "旋流沉砂机", "grit vortex", "Grit Vortex", "vortex grit separator", "Vortex Grit Separator", "vortex grit trap", "Vortex Grit Trap", "SPIROSEP", "SPIRAC", "vortex-grit-separator")):
         return "vortex_grit_separator"
+    if any(k in text for k in ("在线电导率分析仪", "在线电导率仪", "在线电导率计", "在线电导率传感器", "电导率传感器", "电导率探头", "电导率电极", "电导池", "接触式电导率", "感应式电导率", "电导率在线监测仪", "Hach 3400", "3400 Series sc", "3422 sc", "3433 sc", "3444 sc", "3455 sc", "Hach 3422", "Hach 3433", "Hach 3444", "Hach 3455", "conductivity analyzer", "conductivity sensor", "conductivity probe", "conductivity electrode", "contacting conductivity", "conductivity-analyzer")):
+        return "conductivity_analyzer"
     if any(k in text for k in ("在线 pH/ORP", "在线pH/ORP", "在线 pH ORP", "在线pH ORP", "pH/ORP 分析仪", "pH/ORP分析仪", "pH/ORP 传感器", "pH/ORP传感器", "pH/ORP 电极", "pH/ORP电极", "pH/ORP analyzer", "pH ORP analyzer", "pH 分析仪", "pH分析仪", "PH 分析仪", "PH分析仪", "ORP 分析仪", "ORP分析仪", "在线 pH 传感器", "在线 pH传感器", "在线pH传感器", "在线 pH 探头", "在线 pH探头", "在线pH探头", "在线 pH 电极", "在线 pH电极", "在线pH电极", "在线 ORP 传感器", "在线 ORP传感器", "在线ORP传感器", "在线 ORP 探头", "在线 ORP探头", "在线ORP探头", "在线 ORP 电极", "在线 ORP电极", "在线ORP电极", "pH 传感器", "pH传感器", "pH 探头", "pH探头", "pH 电极", "pH电极", "PH 传感器", "PH传感器", "PH 电极", "PH电极", "ORP 传感器", "ORP传感器", "ORP 探头", "ORP探头", "ORP 电极", "ORP电极", "酸碱度分析仪", "氧化还原电位分析仪", "氧化还原分析仪", "差分 pH 传感器", "差分 pH传感器", "差分 ORP 传感器", "差分 ORP传感器", "pHD Analog", "pHD", "Memosens CPS71D", "Memosens CPS91D", "CPS71D", "CPS91D", "ph-orp-analyzer")):
         return "ph_orp_analyzer"
     if any(k in text for k in ("在线浊度分析仪", "在线浊度仪", "在线浊度计", "在线浊度传感器", "浊度传感器", "浊度探头", "在线激光浊度仪", "激光浊度仪", "散射光浊度仪", "低量程在线浊度仪", "在线浊度监测仪", "TU5300 sc", "TU5400 sc", "TU5300", "TU5400", "TU5x00", "turbidity analyzer", "online turbidity meter", "turbidity sensor", "turbidimeter", "turbidity-analyzer")):

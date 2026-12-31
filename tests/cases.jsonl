@@ -1124,3 +1124,23 @@
 {"id": "c1117", "kind": "diagnose", "text": "Hach CL17 Marginal Gain", "expect": "chlorine-analyzer-hach-cl17-marginal-gain"}
 {"id": "c1118", "kind": "diagnose", "text": "Hach CL17 Marginal Zero", "expect": "chlorine-analyzer-hach-cl17-marginal-zero"}
 {"id": "c1119", "kind": "diagnose", "text": "Hach CL17 Marginal Offset", "expect": "chlorine-analyzer-hach-cl17-marginal-offset"}
+{"id": "c1120", "kind": "diagnose", "text": "Hach 3400 电导率传感器 ADC failure 模数转换失败", "expect": "conductivity-analyzer-hach-3400-adc-failure"}
+{"id": "c1121", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Calibration is in progress 校准进行中 校准未完成", "expect": "conductivity-analyzer-hach-3400-calibration-in-progress"}
+{"id": "c1122", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Calibration is overdue 校准到期 校准逾期", "expect": "conductivity-analyzer-hach-3400-calibration-overdue"}
+{"id": "c1123", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Conductivity is too high 电导率过高 超出量程", "expect": "conductivity-analyzer-hach-3400-conductivity-too-high"}
+{"id": "c1124", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Conductivity is too low 电导率过低 负值", "expect": "conductivity-analyzer-hach-3400-conductivity-too-low"}
+{"id": "c1125", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Linear temperature compensation is out of range 线性温度补偿超范围", "expect": "conductivity-analyzer-hach-3400-linear-temp-comp-out-of-range"}
+{"id": "c1126", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Measurement value is out of range 测量值超出范围 池常数", "expect": "conductivity-analyzer-hach-3400-measurement-out-of-range"}
+{"id": "c1127", "kind": "diagnose", "text": "Hach 3400 电导率传感器 The device is not calibrated 设备未校准", "expect": "conductivity-analyzer-hach-3400-not-calibrated"}
+{"id": "c1128", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Outputs on hold 输出保持 输出冻结", "expect": "conductivity-analyzer-hach-3400-outputs-on-hold"}
+{"id": "c1129", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Replace a sensor 更换传感器 Sensor days", "expect": "conductivity-analyzer-hach-3400-replace-sensor"}
+{"id": "c1130", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Sensor is missing 传感器缺失 断开", "expect": "conductivity-analyzer-hach-3400-sensor-missing"}
+{"id": "c1131", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Temperature compensation table is out of range 温度补偿表超范围", "expect": "conductivity-analyzer-hach-3400-temp-comp-table-out-of-range"}
+{"id": "c1132", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Temperature is too high 温度过高 温度元件选错", "expect": "conductivity-analyzer-hach-3400-temperature-too-high"}
+{"id": "c1133", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Temperature is too low 温度过低 温度元件选错", "expect": "conductivity-analyzer-hach-3400-temperature-too-low"}
+{"id": "c1134", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Zero is too high 零点过高 零点校准值", "expect": "conductivity-analyzer-hach-3400-zero-too-high"}
+{"id": "c1135", "kind": "diagnose", "text": "Hach 3400 电导率传感器 Zero is too low 零点过低 零点校准值", "expect": "conductivity-analyzer-hach-3400-zero-too-low"}
+{"id": "c1136", "kind": "out_of_scope", "text": "雷磁便携式电导率仪 校准失败", "expect": null}
+{"id": "c1137", "kind": "out_of_scope", "text": "E+H Memosens CLS82D 电导率传感器 温度过高", "expect": null}
+{"id": "c1138", "kind": "out_of_scope", "text": "SC4500 控制器 输出继电器故障", "expect": null}
+{"id": "c1139", "kind": "out_of_scope", "text": "TDS 笔 读数不准", "expect": null}

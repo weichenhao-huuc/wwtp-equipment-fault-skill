@@ -755,6 +755,11 @@ manuals:
     source_url: https://cdn.hach.com/7FYZVWYB/at/qxk4cr7cbwh9ssbqptqqg9rb/5440018_CL17_Chlorine_Analyzer_User_Manual.pdf
     note: 'Hach 官方 cdn.hach.com 公开 PDF《CL17 Chlorine Analyzer USER MANUAL》（Catalog Number 5440018，10/2019 Edition 14，英文，56 页，完整 User Manual，第 7 章 Table 9/10/11 共 23 条原因/处置行）；2026-12-31 下载核对 GET 200 application/pdf。同厂 CL17sc 04/2026 10ed 文件仅 Installation Manual，未作主源；本摘录只收 legacy CL17（Cat. No. 5440018），不并入 CL17sc 或控制器主机。'
     excerpt_date: '2026-12-31'
+  conductivity-analyzer-hach-3400:
+    source_tier: official_pdf
+    verified_at: '2026-12-31'
+    source_url: https://cdn.hach.com/7FYZVWYB/at/b4tfjqnx8qx6fx4rgvmgsc/DOC0239880078_2ed.pdf
+    note: 'Hach（哈希）《Contacting Conductivity Sensors》用户手册，文档号 DOC023.98.80078（官方文件名 DOC0239880078_2ed.pdf），02/2023 Edition 2，多语合订本 PDF 446 页，英文部分 PDF p3–p19（印刷页 3–19），其余为多语种对照；official_pdf，cdn.hach.com 官方直链，2026-12-31 本机下载核对（2,874,867 B，446 页；本地副本 C:\Users\31315\AppData\Local\Temp\task165\DOC0239880078_2ed.pdf）。覆盖 Hach 接触式电导率传感器 3422/3433/3444/3455 系列（Hach 3400 系列）本体及手册所列传感器侧组成，支持 Conductivity/TDS/Salinity/Resistivity 四种测量模式（同一硬件切换）；不并入 SC4500/SC 控制器主机、电导率模块、sc digital gateway、PLC/控制柜、采样/清洗/恒温/流通/加药系统、便携式/实验室电导率仪、TDS 笔、盐度计、电阻率仪或其他分析仪。第 6 章 Table 5 Error list 9 行（6.4-r1–r9）、Table 6 Warning list 11 行（6.5-r1–r11）共 20 个 cause_key；Table 7 Event list 仅事件记录不单立原因。任务首选 Hach 3700 Series sc 官方公开资料仅 Basic User Manual/旧版样册、无逐行错误/警告表，未作主源、未拼版。案例同品牌同型号四要素公开案例 0 篇、跨品牌同机理弱旁证 0 篇。'
 
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:

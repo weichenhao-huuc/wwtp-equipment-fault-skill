@@ -1,0 +1,60 @@
+id: conductivity-analyzer-hach-3400-sensor-missing
+equipment: 在线电导率分析仪（Hach 3400 系列接触式电导率传感器）
+applies_to:
+  brand: Hach（哈希）
+  series: Contacting Conductivity Sensors 3422/3433/3444/3455 系列（DOC023.98.80078，02/2023 Edition 2）
+  models:
+  - 3422 series
+  - 3433 series
+  - 3444 series
+  - 3455 series
+title: Hach 3400 系列 Sensor is missing 错误——传感器缺失或断开
+phenomenon:
+- Sensor is missing
+- 传感器缺失
+- 传感器未连接
+- 传感器断开
+- 探头未接
+- 传感器丢失
+triage:
+- id: q1
+  ask: 控制器是否显示错误“Sensor is missing.”（传感器缺失或断开）？
+  why: Table 5 Error list 第 8 行仅列 1 条原因（传感器缺失或断开），处置为检查传感器与模块/数字网关接线及端子块是否插到位。
+  options:
+  - key: a
+    text: 确认出现该报警/现象（与手册原文一致）
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是该报警/现象
+    other: 当前不符合本条定义；请按实际报警原文与手册逐项核对，不套用本条原因。
+  - key: c
+    text: 未查看/说不清
+    other: 尚未核对报警原文与现场状态；先记录控制器提示、诊断菜单读数和传感器/接线状态后再处理。
+causes:
+- id: c1
+  cause: 传感器缺失或断开（传感器与模块/数字网关之间接线、接头或端子块未正确连接）
+  prior: high
+  confirm: 核对错误“Sensor is missing.”；断电确认安全后检查传感器电缆、接头及至电导率模块或 sc digital gateway 的接线，确认端子块完全插入模块（如适用），检查电缆有无破损/进水。
+  fix: Examine the wiring and connections for the sensor and for the module (or digital gateway). Make sure that the terminal block is fully inserted into the module, if applicable.（按手册：检查传感器及模块/数字网关的接线与连接；如适用，确保端子块完全插入模块。）
+  note: 6.4-r8；错误时读数闪烁，输出按控制器设置保持。仅做手册列出的接线/接头/端子块检查，不自行拆解传感器；接线作业由合格人员断电后执行。
+  sources:
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.4-r8（Table 5 Error list 第8行；PDF p16）
+    quote: Sensor is missing.
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.4-r8（说明；PDF p16）
+    quote: The sensor is missing or disconnected.
+  - type: manual
+    doc: conductivity-analyzer-hach-3400
+    section: 6.4-r8（处置；PDF p16）
+    quote: Examine the wiring and connections for the sensor and for the module (or digital gateway). Make sure that the terminal block is fully inserted into the module, if applicable.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线接触式电导率传感器，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：安装、接线、维护仅由合格人员执行；危险场所（Class 1, Division 2）须按控制器防爆文件和现场分区施工，环境确认非危险前不得连接或断开仪表；本产品不适用于易燃液体（防火）；从带压容器拆传感器前须将过程压力降至 7.25 psi（50 kPa）以下，否则应格外谨慎并按安装硬件文件操作；接触样水、参比液、清洗液时按 MSDS/SDS 和现场规程佩戴防护，化学品和废液按当地法规处置；清洁仅按手册用软布、软毛刷、温和肥皂水（2–3 分钟）和必要时 < 5% HCl 最多 5 分钟，维护后必须重新校准；更换件仅用原厂认可备件；不得自行拆解传感器或带电作业；控制器仅作报警显示、诊断菜单、输出保持和数据记录的人机界面，控制器主机、模块、继电器、通信/供电故障不按传感器本体原因处理；读数用于工艺/加药控制且异常时按现场规程改人工监测并通知运行人员；未知型号不输出阈值、周期或备件号。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：观察传感器表面有无沉积物或结垢并按 5.1 清洁（软布去松散杂物、温水冲洗、温和肥皂水浸泡 2–3 分钟、软毛刷清洁整个测量端、必要时 < 5% HCl 最多 5 分钟再肥皂水/清水冲洗），维护后按手册重新校准；按手册和现场规程核对电缆/接头、温度元件设置、池常数与校准记录；具体周期、阈值、清洗剂浓度和备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

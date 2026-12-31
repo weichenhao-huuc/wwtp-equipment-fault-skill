@@ -124,3 +124,7 @@
 {"text": "游离氯传感器 LED Failure", "expect": "type:chlorine-analyzer", "id": "un121"}
 {"text": "Hach CL17 余氯仪 校准 Marginal Gain", "expect": "type:chlorine-analyzer", "id": "un122"}
 {"text": "余氯传感器 读数偏低", "expect": "type:chlorine-analyzer", "id": "un123"}
+{"id": "un124", "text": "在线电导率仪 故障", "expect": "type:conductivity-analyzer"}
+{"id": "un125", "text": "接触式电导率传感器 零点过高", "expect": "type:conductivity-analyzer"}
+{"id": "un126", "text": "Hach 3400 电导率传感器 温度过高", "expect": "type:conductivity-analyzer"}
+{"id": "un127", "text": "电导池 测量值超出范围", "expect": "type:conductivity-analyzer"}
