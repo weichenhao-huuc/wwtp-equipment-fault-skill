@@ -1,0 +1,60 @@
+# nitrate-analyzer-hach-nitratax-sc-replace-profile
+id: nitrate-analyzer-hach-nitratax-sc-replace-profile
+equipment: 在线硝酸盐氮（硝氮）传感器（Hach NITRATAX sc）
+applies_to:
+  brand: Hach（哈希）
+  series: NITRATAX sc 在线硝酸盐氮传感器（NITRATAX plus sc / eco sc / clear sc / sc tank sensor，DOC023.52.03211，12/2022 Edition 7）
+  models:
+  - NITRATAX plus sc（1 mm / 2 mm / 5 mm 光程）
+  - NITRATAX eco sc（1 mm 光程）
+  - NITRATAX clear sc（5 mm 光程）
+  - NITRATAX sc tank sensor
+title: NITRATAX sc 擦拭器轮廓更换提醒（REPLACE PROFILE）
+phenomenon:
+- 硝氮传感器更换擦拭器
+- NITRATAX REPLACE PROFILE
+- 硝氮探头刮刷到期
+- 擦拭器轮廓计数器到期
+- 更换 wiper profile
+triage:
+- id: q1
+  ask: 核对 NITRATAX sc 控制器 SENSOR STATUS > WARNING LIST 的报警原文，最符合哪一项？
+  why: 手册表 1/表 2 中该报警仅有 1 条原文原因/处置；先核对报警原文，避免把其他错误信息、警告或不同型号的处置混用。
+  options:
+  - key: a
+    text: WARNING LIST 显示「REPLACE PROFILE」
+    conclude:
+    - c1
+  - key: b
+    text: WARNING LIST 显示的是其他错误信息或警告
+    other: 当前报警不是本条信息；请按实际显示的 ERROR LIST/WARNING LIST 原文对照第 7 章表 1/表 2 另行排查，不套用本条原因。
+  - key: c
+    text: 未查看或说不清
+    other: 尚未核对控制器 WARNING LIST 的报警原文；请先记录报警原文、诊断菜单 SIGNALS 读数与校准/维护记录后再处理。
+causes:
+- id: c1
+  cause: 擦拭器轮廓计数器已到（Counter elapsed）
+  prior: high
+  confirm: 在 SENSOR STATUS > WARNING LIST 核对 REPLACE PROFILE；在 CALIBRATE > COUNTERS 查看 PROFILE 计数器（p20 说明负数产生 warning）并检查擦拭轮廓磨损/损坏。
+  fix: 按手册更换擦拭器轮廓（Change wiper profile）：SENSOR SETUP > TEST/MAINT > MAINT. PROC. > REPLACE PROFILE，按 6.3 步骤更换，完成后检查擦拭器动作；具体备件号按随机手册。
+  note: 7.2 表 2 第 5 行；p25 维护表写 wiper profile change 为 Annually（正常工况/出厂设置），不写成所有现场强制周期。
+  sources:
+  - type: manual
+    doc: nitrate-analyzer-hach-nitratax-sc
+    section: 7.2-r5（Table 2 Warnings；PDF p31） 警告显示
+    quote: REPLACE PROFILE
+  - type: manual
+    doc: nitrate-analyzer-hach-nitratax-sc
+    section: 7.2-r5（Table 2 Warnings；PDF p31） 原因
+    quote: Counter elapsed
+  - type: manual
+    doc: nitrate-analyzer-hach-nitratax-sc
+    section: 7.2-r5（Table 2 Warnings；PDF p31） 处置
+    quote: Change wiper profile
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线硝氮传感器，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：只有合格人员按当地安全规程安装；电气连接前必须断开仪器电源；拆卸传感器/维护前按手册和安全规程执行；接触污水、标准液、清洗液或化学品按原容器说明和 SDS 佩戴 PPE，废液按当地法规处置；使用 5% 盐酸清洁时按化学品安全要求操作；p26 明确化学品/生物样品危险；p27 更换擦拭橡胶按当地事故预防规定并戴防护手套；不自行拆解传感器或带电作业，仅用原厂认可备件。未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册维护：每周目视检查；每 6 个月按环境条件检查校准；按计数器检查/更换密封；擦拭器轮廓更换 Annually；p25 磨损件平均寿命表（wiper sets 1 year、wiper motor 5 years、seal set 1 year、light bulb 10 years、measuring window 5 years、filter set 5 years、O-ring flow unit 1 year）仅正常工况/出厂设置；p26 清洁测量路径可用 window cleaner、grease remover 或 5% 盐酸浸泡 5–10 分钟后蒸馏水轻洗；具体周期、标准液、清洗剂与备件以随机手册和铭牌为准，未知型号不套用 Hach NITRATAX 数值。

@@ -2710,6 +2710,43 @@ categories:
               - cod-analyzer-eh-ca80cod-wear-parts-life
 
 
+      - id: nitrate-analyzer
+        name: 在线硝酸盐氮（硝氮）分析仪（紫外吸收法／无试剂在线传感器）
+        status: active
+        aka: [在线硝酸盐氮分析仪, 在线硝酸盐氮在线分析仪, 硝酸盐氮分析仪, 硝酸盐氮在线分析仪, 硝酸盐氮传感器, 在线硝氮分析仪, 硝氮在线分析仪, 硝氮在线监测仪, 在线硝氮监测仪, 硝氮分析仪, 硝氮监测仪, 硝氮水质分析仪, 硝氮传感器, 硝氮探头, 硝酸盐传感器, 硝酸盐在线分析仪, 紫外吸收法硝氮分析仪, UV 硝氮传感器, nitrate analyzer, nitrate analyser, nitrate sensor, nitrate nitrogen analyzer, online nitrate monitor, UV nitrate analyzer, nitrate-analyzer]
+        typical_locations: [污水处理厂进水口, 缺氧池/缺氧区, 好氧池/好氧区, 生化池, 污水处理厂出水口, 再生水, 地表水, 饮用水源, 工业废水处理控制点, 在线监测站房]
+        traits: [紫外吸收法（无试剂）, 双光束/参比通道光学测量, 光学测量窗, 紫外光源/闪光测量, 内置擦拭器/刮刷与驱动电机, 湿度/温度检测, 内置参比/校准, 浸没式传感器本体或流通池安装按型号]
+        excludes: [便携式/实验室/手持硝氮仪, 硝酸盐离子计, 硝酸盐试纸/试剂盒/预制试剂管, 实验室分光光度计/流动注射仪/离子色谱仪, 总氮分析仪, 氨氮/亚硝酸盐/总磷/COD/TOC/DOC/UV254/TSS/浊度/pH/ORP/余氯/溶解氧/电导率/氟化物/硅表/二氧化氯/臭氧分析仪, 多参数平台的其他参数通道, 控制器/变送器主机（SC200/SC1000/SC4500、Liquiline 等）, 外置采样泵/管路/过滤/预处理/清洗/反冲洗系统, 独立流通池/安装支架/延长电缆/标液等附件, 加药/碳源投加设备, 外部 PLC/控制柜, 调节阀]
+        note: 当前只收 Hach NITRATAX sc 在线硝酸盐氮传感器（DOC023.52.03211，12/2022 Edition 7）一条 active 系列；不含 Hach NT3100sc、E+H Viomax/ISEmax、YSI NitraLyt/VARiON、WTW NitraVis/TresCon、Shimadzu 及国产其他在线硝氮分析仪等其他品牌/系列，不含便携式/实验室/手持硝氮仪、试纸/试剂盒、分光光度计、总氮/氨氮/亚硝酸盐/总磷/COD/TOC/DOC/UV254/TSS/浊度/pH/ORP/余氯/溶解氧/电导率等其他分析仪、多参数平台其他参数通道、控制器/变送器主机、PLC/控制柜、外置采样/过滤/清洗/反冲洗/加药系统。传感器本体及手册所列传感器侧组成（光学测量窗、紫外光源/闪光测量部件、检测器、内置擦拭器/刮刷及电机、湿度/温度检测、内置参比/校准、传感器电缆/连接器）为本体。同一手册覆盖 NITRATAX plus sc / eco sc / clear sc / sc tank sensor，共用同一故障/警告表，不拆成多条系列。
+        lines:
+          - id: nitrate-analyzer-hach-nitratax-sc
+            brand: Hach（哈希）
+            series: NITRATAX sc 在线硝酸盐氮传感器（NITRATAX plus sc / eco sc / clear sc / sc tank sensor，DOC023.52.03211，12/2022 Edition 7）
+            models: ["NITRATAX plus sc（1 mm / 2 mm / 5 mm 光程）", "NITRATAX eco sc（1 mm 光程）", "NITRATAX clear sc（5 mm 光程）", "NITRATAX sc tank sensor"]
+            status: active
+            manual: nitrate-analyzer-hach-nitratax-sc
+            aliases: [Hach NITRATAX, Hach NITRATAX sc, 哈希 NITRATAX, 哈希 NITRATAX sc, 哈希硝氮分析仪, 哈希在线硝氮分析仪, NITRATAX sc, NITRATAX plus sc, NITRATAX eco sc, NITRATAX clear sc, NITRATAX sc tank sensor, NITRATAX plus, NITRATAX eco, NITRATAX clear, 在线硝酸盐氮传感器, 在线硝氮传感器, 硝氮传感器, nitrate-analyzer-hach-nitratax-sc]
+            note: >-
+              主审裁定：以 Hach 官方 cdn.hach.com 公开的英文原版《NITRATAX sc USER MANUAL》（DOC023.52.03211，官方文件名 DOC0235203211_ed7.pdf，12/2022 Edition 7，英文 41 页；official_pdf）作为唯一 active 主源，不拼版 Hach NT3100sc（官方链接当前返回 Edition 6 Installation Manual、294 页且无故障表；第三方 Edition 5 User Manual 556 页为第三方副本，不采用）、E+H Viomax CAS51D/ISEmax CAS40D、YSI NitraLyt/VARiON、WTW NitraVis/TresCon、岛津或国产等其他手册；无官方中文版，摘录用英文原文加项目译文。只收 NITRATAX sc 传感器本体及手册所列传感器侧组成（光学测量窗、紫外光源/闪光测量部件、检测器、内置擦拭器/刮刷及驱动电机、湿度/温度检测、内置参比/校准、传感器电缆/连接器）；不并入 SC200/SC1000/SC4500 控制器主机、流通池/安装支架/延长电缆/标液等附件、PLC/控制柜、外置采样/过滤/清洗/反冲洗/加药系统、便携式/实验室硝氮仪、试纸/试剂盒、分光光度计、总氮/氨氮/亚硝酸盐/总磷/COD/TOC/DOC/UV254/TSS/浊度/pH/ORP/余氯/溶解氧/电导率等其他分析仪；控制器仅作报警显示/诊断菜单/输出保持背景。NITRATAX plus sc（1/2/5 mm 光程）与 eco sc（1 mm）、clear sc（5 mm）、sc tank sensor 共用本手册故障/警告表，不拆四条系列；plus sc 量程 1 mm 0.1–100.0 mg/L NO2+3–N、2 mm 0.1–50.0、5 mm 0.1–25.0、eco sc 1.0–20.0 mg/L（1 mm）、clear sc 0.5–20.0 mg/L（5 mm）；分辨率 plus 0.1、eco 0.5、clear 0.1；测量间隔 plus 最小 1 min、eco/clear 最小 5 min；T100 plus 1 min、eco/clear 15 min；FACTOR 0.80–1.20、OFFSET ±250 mE；压力最大 0.5 bar、环境 2–40 °C；PROFILE 计数器 50000、SERVICE 180 days 推荐、SEALS 365 days、SHAFTSEAL 500000；p25 磨损件平均寿命（wiper sets 1 yr、wiper motor 5 yr、seal set 1 yr、light bulb 10 yr、measuring window 5 yr、filter set 5 yr、O-ring flow unit 1 yr）仅正常工况/出厂设置；以上仅为该手册数值，不外推其他品牌/型号或离子选择性电极法/湿化学法总氮。第 7 章 Table 1 Error messages 9 行（不含 NONE：MOIST、R < M、DEXT < 0.0、W. POS. UNKNOWN、W. BLOCKED、FLASH FAILURE、R TOO HIGH、Wiper sealing、Sensor is missing）与 Table 2 Warnings 8 行（不含 NONE：EM TOO HIGH、CONC. TOO HIGH、CHECK CALIBR.、REPLACE PROFILE、SERVICE REQUIRED、REPLACE SEALS、SHAFTSEALS REPL.、Inspection necessary）共 17 个 cause_key 全部入线，合并为 17 条条目/17 条原因（每条 1 原因、1 个 q1 二选/三选核对报警原文）。Table 2 的 SERVICE REQUIRED/REPLACE SEALS/SHAFTSEALS REPL./Inspection necessary 四行原文原因均为 Counter elapsed、处置均为 Call service，按原文各自保留一行，不合并、不把计数器到期写成传感器损坏；p19 ERROR LIST 写 REPLACE SHAFT SEAL、SENSOR MISSING，而 Table 1 写 Wiper sealing、Sensor is missing；p19 WARNING LIST 未列 Inspection necessary，Table 2 列有；均照录并在条目 note 说明。手册没有轴承温度/振动烈度等独立故障行，不借其他手册补入。案例：C 岗多渠道检索同品牌同系列/型号 NITRATAX sc 四要素公开案例 0 篇；同品牌 Nitratax 探头佛罗里达市政污水厂 2021 案例（aeration effluent NOx probe malfunctioned，readings 10–12 mg N/L，probe replaced）虽同品牌同产品线，但未给具体型号/故障代码/根因，只记 C3 近失不硬挂；《净水技术》2025 电极法硝氮仪维护案例为跨原理/跨品牌，只记 C3 边界不挂；17 条条目/17 条原因全部零案例，不套数值、不计型号级覆盖。
+            entries:
+              - nitrate-analyzer-hach-nitratax-sc-moist
+              - nitrate-analyzer-hach-nitratax-sc-reference-below-measured
+              - nitrate-analyzer-hach-nitratax-sc-dext-negative
+              - nitrate-analyzer-hach-nitratax-sc-wiper-position-unknown
+              - nitrate-analyzer-hach-nitratax-sc-wiper-blocked
+              - nitrate-analyzer-hach-nitratax-sc-flash-failure
+              - nitrate-analyzer-hach-nitratax-sc-reference-too-high
+              - nitrate-analyzer-hach-nitratax-sc-wiper-sealing
+              - nitrate-analyzer-hach-nitratax-sc-sensor-missing
+              - nitrate-analyzer-hach-nitratax-sc-em-too-high
+              - nitrate-analyzer-hach-nitratax-sc-concentration-too-high
+              - nitrate-analyzer-hach-nitratax-sc-check-calibration
+              - nitrate-analyzer-hach-nitratax-sc-replace-profile
+              - nitrate-analyzer-hach-nitratax-sc-service-required
+              - nitrate-analyzer-hach-nitratax-sc-replace-seals
+              - nitrate-analyzer-hach-nitratax-sc-shaft-seals-replace
+              - nitrate-analyzer-hach-nitratax-sc-inspection-necessary
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]

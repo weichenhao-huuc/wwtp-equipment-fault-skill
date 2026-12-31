@@ -715,6 +715,20 @@ TYPE_CARDS["cod_analyzer"] = {
 }
 
 
+TYPE_CARDS["nitrate_analyzer"] = {
+    "name": "在线硝酸盐氮（硝氮）分析仪（紫外吸收法在线传感器，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录控制器 ERROR LIST/WARNING LIST 或诊断菜单的报警原文并分清错误/警告：错误如 MOIST、R < M、DEXT < 0.0、W. POS. UNKNOWN、W. BLOCKED、FLASH FAILURE、R TOO HIGH、Wiper sealing、Sensor is missing；警告如 EM TOO HIGH、CONC. TOO HIGH、CHECK CALIBR.、REPLACE PROFILE、SERVICE REQUIRED、REPLACE SEALS、SHAFTSEALS REPL.、Inspection necessary。不同品牌/型号的报警文字、阈值和处置以随机手册为准；控制器主机、供电、继电器、通信报警不按传感器本体原因处理。",
+        "不拆传感器先查外部与连接：拍铭牌确认品牌/系列/型号与光程；核对传感器是否浸入/安装在测量路径、电缆/连接器是否插到位/进水/破损、控制器是否识别传感器；检查光学测量窗与内置擦拭器/刮刷有无污泥、杂物、结垢或机械卡阻，记录诊断菜单的湿度、参比/测量信号、消光差、擦拭器状态和校准/维护计数器。",
+        "安全条件下按随机手册维护：拆装或清洁传感器前断电、隔离工艺并确认安全；仅用随机手册允许的清洁剂/无尘布或软刷清洁测量窗，禁止硬物刮擦；稀盐酸等清洗液按 SDS/PPE 操作并彻底冲洗；不得自行拆解传感器本体、紫外光源、检测器、擦拭器电机或密封件，仅用厂家认可备件。",
+        "边界与数值：只查在线紫外吸收法硝氮传感器本体及内置测量窗/光源/检测器/擦拭器/湿度温度检测/内置校准部件；不并入控制器/变送器主机、便携式/实验室/手持硝氮仪、试纸/试剂盒、分光光度计、总氮/氨氮/亚硝酸盐/COD/TOC/浊度/pH/ORP/余氯/电导率等其他分析仪、外置采样/过滤/清洗/反冲洗/加药系统。未知品牌/型号不输出测量范围、准确度、检出限、响应时间、压力/温度/流量限值、清洗剂浓度、校准/维护/更换周期、计数器阈值或备件号，不跨品牌套用具体数值；读数异常/输出保持期间按现场规程改人工监测并通知运行人员，基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/光程）、传感器与光学测量窗、内置擦拭器/刮刷及驱动部位、传感器电缆/连接器与控制器/接线模块、控制器 ERROR LIST/WARNING LIST 报警页、诊断菜单（湿度、参比/测量信号、消光差、擦拭器测试/状态、校准与维护计数器）、安装位置与测量路径污染/结垢/卡阻照片或视频、校准/维护记录；确认型号后按对应系列条目继续。",
+    "safety": "检查、清洁、拆装传感器或接线前必须切断电源、隔离工艺流体并确认安全，不得带电作业；出现漏电、冒烟、焦糊、进水、异常声响或大量漏水立即停机断电并通知合格人员。从池体或带压管路拆传感器前按随机手册/安全规程隔离泄压；进入池体/有限空间按有限空间规程作业；接触污水、标准液、清洗液或化学品按 SDS 和现场规程佩戴防护，使用稀盐酸等按化学品安全要求操作，废液按当地法规处置；擦拭器/刮刷可能夹伤，维护前确认设备停止运行。仅按随机手册允许方法清洁光学测量窗和擦拭器，禁止硬物刮擦；不得自行拆解传感器本体、紫外光源、检测器、擦拭器电机或密封件，仅用厂家认可备件。输出保持或测量异常期间不得盲目依赖信号做碳源投加/曝气等自动控制；未知型号不输出阈值、周期、清洗剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["vortex_grit_separator"] = {
     "name": "旋流沉砂器（涡流沉砂器，未确认系列/型号）",
     "status": "active",
@@ -732,6 +746,8 @@ def classify_type(text: str):
     # ordered specific -> generic
     if any(k in text for k in ("旋流沉砂器", "旋流沉砂池", "涡流沉砂器", "涡流沉砂池", "旋流除砂器", "旋流沉砂机", "grit vortex", "Grit Vortex", "vortex grit separator", "Vortex Grit Separator", "vortex grit trap", "Vortex Grit Trap", "SPIROSEP", "SPIRAC", "vortex-grit-separator")):
         return "vortex_grit_separator"
+    if "总氮" not in text and any(k in text for k in ("在线硝酸盐氮分析仪", "在线硝酸盐氮", "硝酸盐氮分析仪", "硝酸盐氮在线分析仪", "硝酸盐氮传感器", "在线硝氮分析仪", "硝氮在线分析仪", "硝氮在线监测仪", "在线硝氮监测仪", "硝氮分析仪", "硝氮监测仪", "硝氮水质分析仪", "硝氮仪", "硝氮传感器", "硝氮探头", "硝酸盐传感器", "硝酸盐在线分析仪", "硝酸盐分析仪", "紫外吸收法硝氮", "UV 硝氮传感器", "UV nitrate sensor", "NITRATAX", "Nitratax", "nitratax", "NITRATAX sc", "NITRATAX plus sc", "NITRATAX eco sc", "NITRATAX clear sc", "NITRATAX sc tank sensor", "Hach NT3100sc", "NT3100sc", "NT3 系列", "NitraVis", "NitraVis 70x IQ NO3", "NitraLyt", "VARiON", "ISEmax CAS40D", "Viomax CAS51D", "nitrate analyzer", "nitrate analyser", "nitrate sensor", "nitrate nitrogen analyzer", "online nitrate monitor", "nitrate-analyzer")):
+        return "nitrate_analyzer"
     if "总氮" not in text and any(k in text for k in ("在线总磷分析仪", "总磷在线分析仪", "总磷在线监测仪", "总磷在线监测设备", "在线总磷监测仪", "总磷分析仪", "总磷水质分析仪", "总磷自动分析仪", "CA80TP", "Liquiline System CA80TP", "E+H CA80TP", "Endress+Hauser CA80TP", "恩德斯豪斯 CA80TP", "CA80TP-HR", "total phosphorus analyzer", "total phosphorus analyser", "TP analyzer", "TP analyser", "total-phosphorus-analyzer")):
         return "total_phosphorus_analyzer"
     if any(k in text for k in ("在线COD分析仪", "在线 COD 分析仪", "COD在线分析仪", "COD 在线分析仪", "COD在线监测仪", "COD 在线监测仪", "在线COD监测仪", "在线 COD监测仪", "COD分析仪", "COD 分析仪", "化学需氧量分析仪", "化学需氧量在线分析仪", "在线化学需氧量分析仪", "CA80COD", "Liquiline System CA80COD", "E+H CA80COD", "Endress+Hauser CA80COD", "恩德斯豪斯 CA80COD", "Hach CODmax", "CODmax", "CODmax II", "CODmax III", "哈希 CODmax", "WTW CarboVis", "CarboVis", "Orion 8006cX", "COD analyzer", "COD analyser", "chemical oxygen demand analyzer", "cod-analyzer")):

@@ -707,3 +707,22 @@
 {"id":"up696","type":"cod-analyzer","answers":["electrical","output","hold"],"expect_outcome":"o_output_hold","expect_level":"confirmed"}
 {"id":"up697","type":"cod-analyzer","answers":["electrical","internal","device"],"expect_outcome":"o_device_fault","expect_level":"confirmed"}
 {"id":"up698","type":"cod-analyzer","answers":["valve"],"expect_outcome":"o_valve_fault","expect_level":"confirmed"}
+{"id": "up699", "type": "nitrate-analyzer", "answers": ["error", "moist"], "expect_outcome": "o_moist", "expect_level": "suspected"}
+{"id": "up700", "type": "nitrate-analyzer", "answers": ["error", "r_below_m"], "expect_outcome": "o_r_below_m", "expect_level": "suspected"}
+{"id": "up701", "type": "nitrate-analyzer", "answers": ["error", "dext_negative"], "expect_outcome": "o_dext_negative", "expect_level": "confirmed"}
+{"id": "up702", "type": "nitrate-analyzer", "answers": ["error", "wiper", "position_unknown"], "expect_outcome": "o_wiper_position_unknown", "expect_level": "suspected"}
+{"id": "up703", "type": "nitrate-analyzer", "answers": ["error", "wiper", "blocked"], "expect_outcome": "o_wiper_blocked", "expect_level": "suspected"}
+{"id": "up704", "type": "nitrate-analyzer", "answers": ["error", "flash"], "expect_outcome": "o_flash_failure", "expect_level": "suspected"}
+{"id": "up705", "type": "nitrate-analyzer", "answers": ["error", "r_too_high"], "expect_outcome": "o_r_too_high", "expect_level": "suspected"}
+{"id": "up706", "type": "nitrate-analyzer", "answers": ["error", "wiper_sealing"], "expect_outcome": "o_wiper_sealing", "expect_level": "safety"}
+{"id": "up707", "type": "nitrate-analyzer", "answers": ["error", "sensor_missing"], "expect_outcome": "o_sensor_missing", "expect_level": "suspected"}
+{"id": "up708", "type": "nitrate-analyzer", "answers": ["warning", "em_high"], "expect_outcome": "o_em_too_high", "expect_level": "confirmed"}
+{"id": "up709", "type": "nitrate-analyzer", "answers": ["warning", "conc_high"], "expect_outcome": "o_conc_too_high", "expect_level": "confirmed"}
+{"id": "up710", "type": "nitrate-analyzer", "answers": ["warning", "calibration"], "expect_outcome": "o_check_calibration", "expect_level": "confirmed"}
+{"id": "up711", "type": "nitrate-analyzer", "answers": ["warning", "profile"], "expect_outcome": "o_replace_profile", "expect_level": "confirmed"}
+{"id": "up712", "type": "nitrate-analyzer", "answers": ["warning", "service", "service_required"], "expect_outcome": "o_service_required", "expect_level": "confirmed"}
+{"id": "up713", "type": "nitrate-analyzer", "answers": ["warning", "service", "replace_seals"], "expect_outcome": "o_replace_seals", "expect_level": "confirmed"}
+{"id": "up714", "type": "nitrate-analyzer", "answers": ["warning", "service", "shaft_seals"], "expect_outcome": "o_shaft_seals", "expect_level": "confirmed"}
+{"id": "up715", "type": "nitrate-analyzer", "answers": ["warning", "service", "inspection"], "expect_outcome": "o_inspection_necessary", "expect_level": "confirmed"}
+{"id": "up716", "type": "nitrate-analyzer", "answers": ["observation"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up717", "type": "nitrate-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

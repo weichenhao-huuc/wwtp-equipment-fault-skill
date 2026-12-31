@@ -781,6 +781,13 @@ manuals:
     note: 'Endress+Hauser《操作手册 Liquiline System CA80COD 光度比色法化学需氧量分析仪（COD）》中文原版，文档号 BA01354C/28/ZH/08.24-00，物料号 71660201，日期 2024-04-30，自版本 01.12.00 起生效，PDF 164 页，约 7.4 MB；official_pdf，E+H 官方下载域名 bdih-download.endress.com 直链，2026-12-31 下载核对。覆盖 Liquiline System CA80COD（CA80COD-**C4 0...500 mg/l O2 自动量程、**C5 0...5000 mg/l、**C6 0...5000 mg/l 带 1:4 稀释单元；另区分 CA80COD-AA/CA/GR 与 CA80COD-HR 型号族）分析仪本体及手册所列分析仪侧组成（内置现场显示/控制器、加压反应器和光度计、安全盖板、进样单元、样品蠕动泵、柱塞泵、阀组、试剂/标液瓶及软管、选配稀释水蠕动泵与稀释单元、模拟量/继电器/通信接口）；不并入外置样品预处理单元（367/565/714）、外部采样/过滤/清洗/反冲洗系统、外部控制器主机、PLC/控制柜、加药/投加系统、便携式/实验室 COD 仪、COD 消解器、试纸/试剂盒、分光光度计、TOC/DOC/UV254/TSS/总氮/总磷/氨氮/pH/ORP/余氯/浊度/电导率等其他分析仪。第 11 章 11.1.3 设备类故障 22 行全部入线（11.1.3-r1–r22）；11.6.1 常规设备诊断信息 93 行按分析仪本体边界纳入 41 行（覆盖 48 个诊断代码，951..958 按 1 行 8 个代码计），合计 63 个 cause_key 全部入线，合并为 27 条条目/63 条原因。52 行不纳入 active：外置样品预处理联动 367/565/714；平台 IT/日志/固件/SD/备份/语言/许可/Modbus/服务/复位/电池/重启/限位/诊断模块等 202/242/284/285/302/401/405/412/413/436/437/438/502/503/529/530/531/532/540/541/542/543/544/545/583/910/961..968/969/974/975；平台通用电流/PFM/ChemoClean/冗余/计算变量 455/460/461/937/938/939/976/977/978/990/991/992/993/994；可选 Memosens 输入 374 与可选电流输入 970/971/972/973。空补救单元格 11.1.3 r11/r13/r16/r17/r20/r21 与 11.6.1 的 243 等照原文不补造。测量原理按手册只写湿化学/光度比色法，不把产品样本的重铬酸钾法/HJ/GB 表述当作操作手册原文。同品牌同型号 CA80COD 公开四要素案例 0 篇；4 条无品牌/无型号弱旁证（黄石青山湖、十堰双星东风、芜湖铭源、张掖南华）仅作跨品牌机理旁证，不计型号级覆盖。'
     excerpt_date: '2026-12-31'
 
+  nitrate-analyzer-hach-nitratax-sc:
+    source_tier: official_pdf
+    verified_at: '2026-12-31'
+    source_url: https://cdn.hach.com/7FYZVWYB/at/qnpc95ck6gscx9vrmhs4jxkm/DOC0235203211_ed7.pdf
+    note: 'Hach（哈希）《NITRATAX sc USER MANUAL》，文档号 DOC023.52.03211（官方文件名 DOC0235203211_ed7.pdf），12/2022 Edition 7，英文 41 页；official_pdf，cdn.hach.com 官方直链，2026-12-31 本机下载核对（本地副本 C:\Users\31315\Doubao\chats\2026-12-24\new-chat-3\Temp\no3_170\nitratax_sc_en.pdf）。覆盖 NITRATAX plus sc（1/2/5 mm 光程）、eco sc（1 mm）、clear sc（5 mm）、sc tank sensor 传感器本体及手册所列传感器侧组成（光学测量窗、紫外光源/闪光测量部件、检测器、内置擦拭器/刮刷及驱动电机、湿度/温度检测、内置参比/校准、传感器电缆/连接器）；不并入 SC 控制器主机、流通池/安装支架/延长电缆/标液等附件、PLC/控制柜、外置采样/过滤/清洗/反冲洗/加药系统、便携式/实验室硝氮仪、试纸/试剂盒、分光光度计、其他参数分析仪。第 7 章 Table 1 Error messages 9 行（不含 NONE）+ Table 2 Warnings 8 行（不含 NONE）共 17 个 cause_key 全部入线，17 条条目/17 条原因。Hach NT3100sc 官方链接当前返回 Edition 6 Installation Manual（294 页，无故障表），第三方 Edition 5 User Manual（556 页）不采用；不拼 E+H/YSI/WTW/岛津/国产手册。p19 菜单别名与 Table 1/2 差异照录；p25 磨损件寿命与计数器数值仅本手册适用；无轴承温度/振动烈度独立故障行。同品牌同系列/型号四要素案例 0 篇，同品牌 Nitratax 佛罗里达污水厂 2021 探头更换案例缺具体型号/故障代码/根因只记 C3 近失，跨原理《净水技术》2025 只记 C3 边界，不硬挂、不套数值。'
+    excerpt_date: '2026-12-31'
+
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article

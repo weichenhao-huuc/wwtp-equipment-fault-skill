@@ -1198,34 +1198,51 @@
 {"id": "c1191", "kind": "out_of_scope", "text": "Hach NPW-160 总磷总氮分析仪 试剂耗尽", "expect": null}
 {"id": "c1192", "kind": "out_of_scope", "text": "WTW TresCon P511 总磷分析仪 试剂耗尽", "expect": null}
 {"id": "c1193", "kind": "out_of_scope", "text": "Hach NPW-160 总磷总氮分析仪 消解异常", "expect": null}
-{"id":"c1194","kind":"diagnose","text":"CA80COD 显示屏不亮 未接通电源 基本模块故障","expect":"cod-analyzer-eh-ca80cod-display-not-lit"}
-{"id":"c1195","kind":"diagnose","text":"CA80COD 显示数值恒定不变 无法操作 模块接线错误 操作系统禁用","expect":"cod-analyzer-eh-ca80cod-display-frozen-unresponsive"}
-{"id":"c1196","kind":"diagnose","text":"CA80COD 测量值不合理 无试剂 试样 试剂错误 标液浓度错误 试剂过期 软管连接错误 输入故障","expect":"cod-analyzer-eh-ca80cod-unreasonable-measurement-value"}
-{"id":"c1197","kind":"diagnose","text":"CA80COD 无法启动测量 无法启动标定 操作仍在进行中 采样瓶 无水样 现场总线模式 柱塞泵使用次数超限","expect":"cod-analyzer-eh-ca80cod-cannot-start-measurement-calibration"}
-{"id":"c1198","kind":"diagnose","text":"CA80COD 标定失败 标定不可靠 不满足稳定性标准 716","expect":"cod-analyzer-eh-ca80cod-calibration-failed"}
-{"id":"c1199","kind":"diagnose","text":"CA80COD 最近一次标定失效 标定日期过久 715","expect":"cod-analyzer-eh-ca80cod-calibration-expired"}
-{"id":"c1200","kind":"diagnose","text":"CA80COD 电流输出故障 无电流输出 调节错误 负载过大 回路泄漏 对地短路 基本模块故障","expect":"cod-analyzer-eh-ca80cod-current-output-fault"}
-{"id":"c1201","kind":"diagnose","text":"CA80COD 输出保持 保持激活 测量通道保持 951","expect":"cod-analyzer-eh-ca80cod-output-hold"}
-{"id":"c1202","kind":"diagnose","text":"CA80COD 设备内部故障 设备内部错误 内部固件错误 软件错误 241 设备故障 243 设备故障 306 软件错误","expect":"cod-analyzer-eh-ca80cod-device-internal-fault"}
-{"id":"c1203","kind":"diagnose","text":"CA80COD 电子模块故障 模块不能通信 模块类型不兼容 模块参数设置错误 显示单元故障 261 262 263 304","expect":"cod-analyzer-eh-ca80cod-electronic-module-fault"}
-{"id":"c1204","kind":"diagnose","text":"CA80COD 功率消耗过高 总功率过高 内部电压异常 370 内部电压 305 功率消耗 电源故障","expect":"cod-analyzer-eh-ca80cod-power-fault"}
-{"id":"c1205","kind":"diagnose","text":"CA80COD 风扇故障 冷却加热单元故障 电子模块温度高 超出外壳温度范围 335 360 361 373","expect":"cod-analyzer-eh-ca80cod-cabinet-thermal-fault"}
-{"id":"c1206","kind":"diagnose","text":"CA80COD 光度计失效 光度计故障 光源断电 未接通电源 365 717","expect":"cod-analyzer-eh-ca80cod-photometer-fault"}
-{"id":"c1207","kind":"diagnose","text":"CA80COD 比色皿脏污 比色皿覆盖 严重污染 718","expect":"cod-analyzer-eh-ca80cod-cuvette-contamination"}
-{"id":"c1208","kind":"diagnose","text":"CA80COD 试剂不足 标液不足 清洗液液位低 试剂过期 726 727","expect":"cod-analyzer-eh-ca80cod-liquid-supply-fault"}
-{"id":"c1209","kind":"diagnose","text":"CA80COD 无样品 进样中断 水样供给不足 930","expect":"cod-analyzer-eh-ca80cod-sample-supply-fault"}
-{"id":"c1210","kind":"diagnose","text":"CA80COD 泄漏检测 检测到泄漏 分析仪泄漏 731","expect":"cod-analyzer-eh-ca80cod-leak-detection"}
-{"id":"c1211","kind":"diagnose","text":"CA80COD 磨损件寿命 泵管寿命 泵管到期 磨损件到期 磨损部件 损耗部件 732 磨损 733 损耗 耗材寿命","expect":"cod-analyzer-eh-ca80cod-wear-parts-life"}
-{"id":"c1212","kind":"diagnose","text":"CA80COD 计量单元故障 定量单元故障 366","expect":"cod-analyzer-eh-ca80cod-metering-unit-fault"}
-{"id":"c1213","kind":"diagnose","text":"CA80COD 定量失败 进样过程错误 372","expect":"cod-analyzer-eh-ca80cod-metering-failure"}
-{"id":"c1214","kind":"diagnose","text":"CA80COD 反应器温度过低 反应器温度过高 368 369","expect":"cod-analyzer-eh-ca80cod-reactor-temperature-fault"}
-{"id":"c1215","kind":"diagnose","text":"CA80COD 温度传感器故障 反应器 比色皿 样品预热 380","expect":"cod-analyzer-eh-ca80cod-temperature-sensor-fault"}
-{"id":"c1216","kind":"diagnose","text":"CA80COD 样品预热温度低 样品预热温度高 样品加热异常 385 预热 386 预热","expect":"cod-analyzer-eh-ca80cod-sample-preheat-fault"}
-{"id":"c1217","kind":"diagnose","text":"CA80COD 废液桶满 废液桶未放置 废液桶未正确放置 376 377","expect":"cod-analyzer-eh-ca80cod-waste-container-full"}
-{"id":"c1218","kind":"diagnose","text":"CA80COD 安全盖板打开 安全盖板故障 378 379","expect":"cod-analyzer-eh-ca80cod-safety-cover-fault"}
-{"id":"c1219","kind":"diagnose","text":"CA80COD 电磁阀故障 381","expect":"cod-analyzer-eh-ca80cod-solenoid-valve-fault"}
-{"id":"c1220","kind":"diagnose","text":"CA80COD 测量值超出规格范围 超出规格 940 941","expect":"cod-analyzer-eh-ca80cod-process-value-out-of-spec"}
-{"id":"c1221","kind":"out_of_scope","text":"便携式 COD 分析仪 测量值偏高","expect":null}
-{"id":"c1222","kind":"out_of_scope","text":"实验室 COD 消解器 加热故障","expect":null}
-{"id":"c1223","kind":"out_of_scope","text":"TOC 分析仪 测量值异常","expect":null}
-{"id":"c1224","kind":"diagnose","text":"总磷在线分析仪 试剂耗尽","expect":"total-phosphorus-analyzer-eh-ca80tp-liquid-supply-low"}
+{"id": "c1194", "kind": "diagnose", "text": "CA80COD 显示屏不亮 未接通电源 基本模块故障", "expect": "cod-analyzer-eh-ca80cod-display-not-lit"}
+{"id": "c1195", "kind": "diagnose", "text": "CA80COD 显示数值恒定不变 无法操作 模块接线错误 操作系统禁用", "expect": "cod-analyzer-eh-ca80cod-display-frozen-unresponsive"}
+{"id": "c1196", "kind": "diagnose", "text": "CA80COD 测量值不合理 无试剂 试样 试剂错误 标液浓度错误 试剂过期 软管连接错误 输入故障", "expect": "cod-analyzer-eh-ca80cod-unreasonable-measurement-value"}
+{"id": "c1197", "kind": "diagnose", "text": "CA80COD 无法启动测量 无法启动标定 操作仍在进行中 采样瓶 无水样 现场总线模式 柱塞泵使用次数超限", "expect": "cod-analyzer-eh-ca80cod-cannot-start-measurement-calibration"}
+{"id": "c1198", "kind": "diagnose", "text": "CA80COD 标定失败 标定不可靠 不满足稳定性标准 716", "expect": "cod-analyzer-eh-ca80cod-calibration-failed"}
+{"id": "c1199", "kind": "diagnose", "text": "CA80COD 最近一次标定失效 标定日期过久 715", "expect": "cod-analyzer-eh-ca80cod-calibration-expired"}
+{"id": "c1200", "kind": "diagnose", "text": "CA80COD 电流输出故障 无电流输出 调节错误 负载过大 回路泄漏 对地短路 基本模块故障", "expect": "cod-analyzer-eh-ca80cod-current-output-fault"}
+{"id": "c1201", "kind": "diagnose", "text": "CA80COD 输出保持 保持激活 测量通道保持 951", "expect": "cod-analyzer-eh-ca80cod-output-hold"}
+{"id": "c1202", "kind": "diagnose", "text": "CA80COD 设备内部故障 设备内部错误 内部固件错误 软件错误 241 设备故障 243 设备故障 306 软件错误", "expect": "cod-analyzer-eh-ca80cod-device-internal-fault"}
+{"id": "c1203", "kind": "diagnose", "text": "CA80COD 电子模块故障 模块不能通信 模块类型不兼容 模块参数设置错误 显示单元故障 261 262 263 304", "expect": "cod-analyzer-eh-ca80cod-electronic-module-fault"}
+{"id": "c1204", "kind": "diagnose", "text": "CA80COD 功率消耗过高 总功率过高 内部电压异常 370 内部电压 305 功率消耗 电源故障", "expect": "cod-analyzer-eh-ca80cod-power-fault"}
+{"id": "c1205", "kind": "diagnose", "text": "CA80COD 风扇故障 冷却加热单元故障 电子模块温度高 超出外壳温度范围 335 360 361 373", "expect": "cod-analyzer-eh-ca80cod-cabinet-thermal-fault"}
+{"id": "c1206", "kind": "diagnose", "text": "CA80COD 光度计失效 光度计故障 光源断电 未接通电源 365 717", "expect": "cod-analyzer-eh-ca80cod-photometer-fault"}
+{"id": "c1207", "kind": "diagnose", "text": "CA80COD 比色皿脏污 比色皿覆盖 严重污染 718", "expect": "cod-analyzer-eh-ca80cod-cuvette-contamination"}
+{"id": "c1208", "kind": "diagnose", "text": "CA80COD 试剂不足 标液不足 清洗液液位低 试剂过期 726 727", "expect": "cod-analyzer-eh-ca80cod-liquid-supply-fault"}
+{"id": "c1209", "kind": "diagnose", "text": "CA80COD 无样品 进样中断 水样供给不足 930", "expect": "cod-analyzer-eh-ca80cod-sample-supply-fault"}
+{"id": "c1210", "kind": "diagnose", "text": "CA80COD 泄漏检测 检测到泄漏 分析仪泄漏 731", "expect": "cod-analyzer-eh-ca80cod-leak-detection"}
+{"id": "c1211", "kind": "diagnose", "text": "CA80COD 磨损件寿命 泵管寿命 泵管到期 磨损件到期 磨损部件 损耗部件 732 磨损 733 损耗 耗材寿命", "expect": "cod-analyzer-eh-ca80cod-wear-parts-life"}
+{"id": "c1212", "kind": "diagnose", "text": "CA80COD 计量单元故障 定量单元故障 366", "expect": "cod-analyzer-eh-ca80cod-metering-unit-fault"}
+{"id": "c1213", "kind": "diagnose", "text": "CA80COD 定量失败 进样过程错误 372", "expect": "cod-analyzer-eh-ca80cod-metering-failure"}
+{"id": "c1214", "kind": "diagnose", "text": "CA80COD 反应器温度过低 反应器温度过高 368 369", "expect": "cod-analyzer-eh-ca80cod-reactor-temperature-fault"}
+{"id": "c1215", "kind": "diagnose", "text": "CA80COD 温度传感器故障 反应器 比色皿 样品预热 380", "expect": "cod-analyzer-eh-ca80cod-temperature-sensor-fault"}
+{"id": "c1216", "kind": "diagnose", "text": "CA80COD 样品预热温度低 样品预热温度高 样品加热异常 385 预热 386 预热", "expect": "cod-analyzer-eh-ca80cod-sample-preheat-fault"}
+{"id": "c1217", "kind": "diagnose", "text": "CA80COD 废液桶满 废液桶未放置 废液桶未正确放置 376 377", "expect": "cod-analyzer-eh-ca80cod-waste-container-full"}
+{"id": "c1218", "kind": "diagnose", "text": "CA80COD 安全盖板打开 安全盖板故障 378 379", "expect": "cod-analyzer-eh-ca80cod-safety-cover-fault"}
+{"id": "c1219", "kind": "diagnose", "text": "CA80COD 电磁阀故障 381", "expect": "cod-analyzer-eh-ca80cod-solenoid-valve-fault"}
+{"id": "c1220", "kind": "diagnose", "text": "CA80COD 测量值超出规格范围 超出规格 940 941", "expect": "cod-analyzer-eh-ca80cod-process-value-out-of-spec"}
+{"id": "c1221", "kind": "out_of_scope", "text": "便携式 COD 分析仪 测量值偏高", "expect": null}
+{"id": "c1222", "kind": "out_of_scope", "text": "实验室 COD 消解器 加热故障", "expect": null}
+{"id": "c1223", "kind": "out_of_scope", "text": "TOC 分析仪 测量值异常", "expect": null}
+{"id": "c1224", "kind": "diagnose", "text": "总磷在线分析仪 试剂耗尽", "expect": "total-phosphorus-analyzer-eh-ca80tp-liquid-supply-low"}
+{"id": "c1225", "kind": "diagnose", "text": "NITRATAX sc 湿度错误（MOIST）——传感器湿度信号异常/受潮 硝氮传感器湿度报警", "expect": "nitrate-analyzer-hach-nitratax-sc-moist"}
+{"id": "c1226", "kind": "diagnose", "text": "NITRATAX sc 参比信号 R 小于测量信号 M（R < M） 硝氮传感器 R < M", "expect": "nitrate-analyzer-hach-nitratax-sc-reference-below-measured"}
+{"id": "c1227", "kind": "diagnose", "text": "NITRATAX sc 消光差 DEXT 小于 0.0——需完成零点校准 硝氮传感器 DEXT 负值", "expect": "nitrate-analyzer-hach-nitratax-sc-dext-negative"}
+{"id": "c1228", "kind": "diagnose", "text": "NITRATAX sc 擦拭器位置未知（W. POS. UNKNOWN） 硝氮传感器擦拭器位置未知", "expect": "nitrate-analyzer-hach-nitratax-sc-wiper-position-unknown"}
+{"id": "c1229", "kind": "diagnose", "text": "NITRATAX sc 擦拭器堵塞/受阻（W. BLOCKED） 硝氮传感器擦拭器堵塞", "expect": "nitrate-analyzer-hach-nitratax-sc-wiper-blocked"}
+{"id": "c1230", "kind": "diagnose", "text": "NITRATAX sc 闪光失败（FLASH FAILURE） 硝氮传感器 FLASH FAILURE", "expect": "nitrate-analyzer-hach-nitratax-sc-flash-failure"}
+{"id": "c1231", "kind": "diagnose", "text": "NITRATAX sc 参比信号 R 过高（R TOO HIGH） 硝氮传感器 R TOO HIGH", "expect": "nitrate-analyzer-hach-nitratax-sc-reference-too-high"}
+{"id": "c1232", "kind": "diagnose", "text": "NITRATAX sc 擦拭器密封故障（Wiper sealing），擦拭器已停用 硝氮传感器擦拭器密封故障", "expect": "nitrate-analyzer-hach-nitratax-sc-wiper-sealing"}
+{"id": "c1233", "kind": "diagnose", "text": "NITRATAX sc 传感器缺失/连接未确认（Sensor is missing） 硝氮传感器未连接", "expect": "nitrate-analyzer-hach-nitratax-sc-sensor-missing"}
+{"id": "c1234", "kind": "diagnose", "text": "NITRATAX sc 测量信号 EM 过高——浊度、有机物或硝酸盐浓度过高导致超量程 硝氮传感器 EM TOO HIGH", "expect": "nitrate-analyzer-hach-nitratax-sc-em-too-high"}
+{"id": "c1235", "kind": "diagnose", "text": "NITRATAX sc 硝酸盐浓度过高（CONC. TOO HIGH）——超出测量范围 硝氮浓度过高报警", "expect": "nitrate-analyzer-hach-nitratax-sc-concentration-too-high"}
+{"id": "c1236", "kind": "diagnose", "text": "NITRATAX sc 校准检查到期（CHECK CALIBR.） 硝氮传感器校准到期", "expect": "nitrate-analyzer-hach-nitratax-sc-check-calibration"}
+{"id": "c1237", "kind": "diagnose", "text": "NITRATAX sc 擦拭器轮廓更换提醒（REPLACE PROFILE） 硝氮传感器更换擦拭器", "expect": "nitrate-analyzer-hach-nitratax-sc-replace-profile"}
+{"id": "c1238", "kind": "diagnose", "text": "NITRATAX sc 服务到期提醒（SERVICE REQUIRED） 硝氮传感器服务到期", "expect": "nitrate-analyzer-hach-nitratax-sc-service-required"}
+{"id": "c1239", "kind": "diagnose", "text": "NITRATAX sc 密封件更换提醒（REPLACE SEALS） 硝氮传感器密封件到期", "expect": "nitrate-analyzer-hach-nitratax-sc-replace-seals"}
+{"id": "c1240", "kind": "diagnose", "text": "NITRATAX sc 轴封更换提醒（SHAFTSEALS REPL.） 硝氮传感器轴封到期", "expect": "nitrate-analyzer-hach-nitratax-sc-shaft-seals-replace"}
+{"id": "c1241", "kind": "diagnose", "text": "NITRATAX sc 检查到期提醒 硝氮传感器检查到期", "expect": "nitrate-analyzer-hach-nitratax-sc-inspection-necessary"}

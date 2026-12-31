@@ -142,3 +142,9 @@
 {"id":"un139","text":"湿化学法化学需氧量分析仪 安全盖板故障","expect":"type:cod-analyzer"}
 {"id":"un140","text":"CODmax II 试剂耗尽","expect":"type:cod-analyzer"}
 {"id":"un141","text":"Hach CODmax 标定失败","expect":"type:cod-analyzer"}
+{"id": "un142", "text": "在线硝酸盐氮分析仪 故障", "expect": "type:nitrate-analyzer"}
+{"id": "un143", "text": "NITRATAX sc 闪光失败", "expect": "type:nitrate-analyzer"}
+{"id": "un144", "text": "Hach NITRATAX plus sc 湿度错误", "expect": "type:nitrate-analyzer"}
+{"id": "un145", "text": "在线硝氮传感器 擦拭器堵塞", "expect": "type:nitrate-analyzer"}
+{"id": "un146", "text": "硝氮探头 校准检查到期", "expect": "type:nitrate-analyzer"}
+{"id": "un147", "text": "紫外吸收法硝酸盐传感器 读数漂移", "expect": "type:nitrate-analyzer"}
