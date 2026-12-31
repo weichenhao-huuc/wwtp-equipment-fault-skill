@@ -480,3 +480,45 @@ cases:
     source_url: https://bli-tax.com/wp-content/uploads/2026/11/approved-minutes-10.02.26.pdf
     note: '美国得克萨斯州 Renn Road Municipal Utility District 2026-10-02 董事会批准会议纪要，仅一句“Mr. Vogler updated the Board regarding the Huber Step Screen and Press rehabilitation project.”；无型号、故障现象、检查原因、施工范围及修复结果，只作 C3 边界，不挂载、不计覆盖。'
     excerpt_date: '2026-12-31'
+  cuwa-chuxiong-3rd-wwtp-coarse-screen-2023:
+    source_tier: official_web
+    verified_at: '2026-12-31'
+    source_url: https://cuwa.org.cn/category/zonghexinwen/16506.html
+    note: '中国城镇供水排水协会官网 2023-01-06《楚雄市第三污水处理厂开展进水提升泵、粗格栅抢修工作》（云南水协供稿）。对象为粗格栅机及进水提升泵，非南京蓝赛网板式细格栅；粗格栅仅述不运行、人工清理堵塞垃圾，无安全销截断或链板磨损证据，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  cuwa-zhengzhou-xinqu-wwtp-mesh-screen-design-2021:
+    source_tier: official_web
+    verified_at: '2026-12-31'
+    source_url: https://www.cuwa.org.cn/category/hangyeredian/6416.html
+    note: '中国城镇供水排水协会官网 2021-11-26 转载《给水排水｜九合一，大型污水厂集约化设计案例》。郑州新区污水处理厂二期内进流孔板式细格栅设计参数，无品牌型号、无实际故障或维修记录，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  lansai-zhongwei-wwtp-screen-retrofit-project:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.njlansai.com/image_view_13897.html
+    note: '南京蓝赛官网项目页《宁夏中卫第一污水处理厂内进流格栅提标改造项目》，旧回转细格栅拦截效果差、拆除后更换内进流网板式细格栅；属无新设备故障的厂商项目宣传，型号未写，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  scottish-water-longman-wwps-fine-screen-2025:
+    source_tier: official_web
+    verified_at: '2026-12-31'
+    source_url: https://waterprojectsonline.com/case-studies/longman-wwps-2025/
+    note: 'Water Projects Ltd 2025-06-04 Longman WwPS 案例研究。苏格兰 Longman 泵站暴雨细格栅因机械部件磨损/腐蚀导致电机过热、控制跳闸，拆下翻新更换损坏部件；品牌/结构未写，非安全销截断或链板磨损机理，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  guelph-wwtp-rdt-drum-crack-2024:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://guelph.ca/wp-content/uploads/2024-Wastewater-Services-Annual-Report.pdf
+    note: '加拿大 Guelph 市《Wastewater Services 2024 Annual Performance Report》。转鼓浓缩机 2024 年 6–11 月停运维修以修复转鼓裂纹；无品牌型号、无开裂原因/检查过程/修复细节，且“转鼓开裂”不对应 PARKSON RDT400 现有 6 条故障，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  guelph-wwtp-rdt-panel-failure-2025:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://guelph.ca/wp-content/uploads/2025-Annual-Performance-Report.pdf
+    note: '加拿大 Guelph 市《Guelph 2025 Annual Performance Report – Wastewater Services》。转鼓浓缩机 2025 年 3 月至 7 月中旬因就地控制柜故障（failure of the local panel control）停运；无品牌型号、无具体故障点/检查原因/修复结果，不在 PARKSON RDT400 现有 16 条原因内，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  rahway-valley-sa-rdt-control-issues-2020:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://www.rahwayvalleysa.com/pdfs/minutes/2020/082020_Regular_Meeting.pdf
+    note: '美国 Rahway Valley Sewerage Authority 2020-08-20 例会纪要，仅提及 UV 与转鼓浓缩机存在多为控制类的问题并耗费时间精力资金修复；无品牌型号、无具体故障现象/检查原因/维修范围与结果，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
