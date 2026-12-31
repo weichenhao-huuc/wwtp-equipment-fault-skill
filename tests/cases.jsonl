@@ -1246,3 +1246,29 @@
 {"id": "c1239", "kind": "diagnose", "text": "NITRATAX sc 密封件更换提醒（REPLACE SEALS） 硝氮传感器密封件到期", "expect": "nitrate-analyzer-hach-nitratax-sc-replace-seals"}
 {"id": "c1240", "kind": "diagnose", "text": "NITRATAX sc 轴封更换提醒（SHAFTSEALS REPL.） 硝氮传感器轴封到期", "expect": "nitrate-analyzer-hach-nitratax-sc-shaft-seals-replace"}
 {"id": "c1241", "kind": "diagnose", "text": "NITRATAX sc 检查到期提醒 硝氮传感器检查到期", "expect": "nitrate-analyzer-hach-nitratax-sc-inspection-necessary"}
+{"id": "c1242", "kind": "diagnose", "text": "CA80TN 标定失败", "expect": "total-nitrogen-analyzer-eh-ca80tn-calibration-fault"}
+{"id": "c1243", "kind": "diagnose", "text": "CA80TN 无法启动测量 柱塞泵使用次数超限", "expect": "total-nitrogen-analyzer-eh-ca80tn-cannot-start-measurement-calibration"}
+{"id": "c1244", "kind": "diagnose", "text": "CA80TN 电流输出故障 负载过大", "expect": "total-nitrogen-analyzer-eh-ca80tn-current-output-fault"}
+{"id": "c1245", "kind": "diagnose", "text": "CA80TN 比色皿脏污", "expect": "total-nitrogen-analyzer-eh-ca80tn-cuvette-contamination"}
+{"id": "c1246", "kind": "diagnose", "text": "CA80TN 设备故障 固件不兼容", "expect": "total-nitrogen-analyzer-eh-ca80tn-device-internal-fault"}
+{"id": "c1247", "kind": "diagnose", "text": "CA80TN 显示数值恒定不变 无法操作仪表", "expect": "total-nitrogen-analyzer-eh-ca80tn-display-frozen-unresponsive"}
+{"id": "c1248", "kind": "diagnose", "text": "CA80TN 显示屏不亮 未接通电源", "expect": "total-nitrogen-analyzer-eh-ca80tn-display-not-lit"}
+{"id": "c1249", "kind": "diagnose", "text": "CA80TN 定量失败", "expect": "total-nitrogen-analyzer-eh-ca80tn-dosing-unit-fault"}
+{"id": "c1250", "kind": "diagnose", "text": "CA80TN 电子模块故障", "expect": "total-nitrogen-analyzer-eh-ca80tn-electronic-module-fault"}
+{"id": "c1251", "kind": "diagnose", "text": "CA80TN 样品预热温度过高", "expect": "total-nitrogen-analyzer-eh-ca80tn-heating-cooling-temperature-fault"}
+{"id": "c1252", "kind": "diagnose", "text": "CA80TN 泄漏检测", "expect": "total-nitrogen-analyzer-eh-ca80tn-leak-detection"}
+{"id": "c1253", "kind": "diagnose", "text": "CA80TN 液体即将耗尽", "expect": "total-nitrogen-analyzer-eh-ca80tn-liquid-supply-low"}
+{"id": "c1254", "kind": "diagnose", "text": "CA80TN 无样品 吸液管道堵塞", "expect": "total-nitrogen-analyzer-eh-ca80tn-no-sample"}
+{"id": "c1255", "kind": "diagnose", "text": "CA80TN 保持激活", "expect": "total-nitrogen-analyzer-eh-ca80tn-output-hold"}
+{"id": "c1256", "kind": "diagnose", "text": "CA80TN 光度计故障", "expect": "total-nitrogen-analyzer-eh-ca80tn-photometer-fault"}
+{"id": "c1257", "kind": "diagnose", "text": "CA80TN 风扇故障", "expect": "total-nitrogen-analyzer-eh-ca80tn-power-fan-fault"}
+{"id": "c1258", "kind": "diagnose", "text": "CA80TN 测量值无效 过程值", "expect": "total-nitrogen-analyzer-eh-ca80tn-process-value-out-of-spec"}
+{"id": "c1259", "kind": "diagnose", "text": "CA80TN 温度传感器故障", "expect": "total-nitrogen-analyzer-eh-ca80tn-temperature-sensor-or-valve-fault"}
+{"id": "c1260", "kind": "diagnose", "text": "CA80TN 测量值不合理 试剂错误", "expect": "total-nitrogen-analyzer-eh-ca80tn-unreasonable-measurement-value"}
+{"id": "c1261", "kind": "diagnose", "text": "CA80TN 泵管寿命", "expect": "total-nitrogen-analyzer-eh-ca80tn-wear-parts-life"}
+{"id": "c1262", "kind": "out_of_scope", "text": "便携式总氮测定仪 故障", "expect": null}
+{"id": "c1263", "kind": "out_of_scope", "text": "实验室总氮分析仪 消解器超温", "expect": null}
+{"id": "c1264", "kind": "out_of_scope", "text": "Hach NPW-160 总氮总磷分析仪 消解异常", "expect": null}
+{"id": "c1265", "kind": "out_of_scope", "text": "WTW TresCon 总氮分析仪 消解模块故障", "expect": null}
+{"id": "c1266", "kind": "out_of_scope", "text": "TOC分析仪 燃烧管故障", "expect": null}
+{"id": "c1267", "kind": "out_of_scope", "text": "总氮消解器 加热异常", "expect": null}

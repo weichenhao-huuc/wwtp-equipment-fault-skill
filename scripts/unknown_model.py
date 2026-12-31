@@ -700,6 +700,21 @@ TYPE_CARDS["total_phosphorus_analyzer"] = {
 }
 
 
+TYPE_CARDS["total_nitrogen_analyzer"] = {
+    "name": "在线总氮分析仪（湿化学光度比色法，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录显示/诊断原文并分清状态信号 F/S/M/C：F 故障、S 超出规格、M 需要维护、C 功能检查；不要把 M/C 类提示写成停机级故障。在线总氮（湿化学/光度比色）相关条目覆盖显示不亮/冻结、测量值不合理、无法启动测量/标定、标定失效/失败、电流输出/无输出、输出保持、设备内部/电子模块/功耗/风扇、光度计、比色皿脏污、液体低/无样品/泄漏、定量失败、冷却加热/样品预热温度、温度传感器/电磁阀、泵管/过滤垫/磨损件、过程值超出规格。",
+        "不拆机先查外部、显示与设置：拍铭牌确认品牌/系列/型号及测量范围；核对电源、现场显示/报警原文、问题/诊断代码、状态信号、测量范围/单位、标定历史/提醒、试剂/标液/清洗液液位与效期、标液浓度设定值、样品/水样供给、软管/连接头、进样柱塞泵、光度计/比色皿脏污提示、冷却/加热与样品预热温度、输出保持/电流回路与供电接线。",
+        "停机断电并确认安全后按随机手册维护：检查试剂/标液/清洗液瓶与软管、液位、连接头、样品/水样管路、进样柱塞泵；按手册允许的方法手动清洗比色皿/分析仪并重新用标液标定；不得用浓酸浓碱、有机清洗液或高压蒸汽清洗；试剂/标液更换后按手册执行标定；未在手册描述的维修仅由厂家/授权服务执行。",
+        "安全与边界：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；打开设备前断电并挂牌，端子接线前断电，服务/维护未完成前不得打开柜门；拆除软管前确保无运行或即将启动程序并切换手动模式；接触试剂/样品/清洗液按 SDS 和现场规程防护；出现泄漏、异常高温、冒烟、漏电等立即停机断电并通知合格人员；输出保持/测量异常期间改人工监测，不盲目自动控制。",
+        "只收在线总氮湿化学/光度比色分析仪本体及手册所列分析仪侧组成；不含便携式/实验室总氮仪、总氮消解器、试纸/试剂盒/比色管、实验室分光光度计/流动注射仪、氨氮/硝氮/亚硝酸盐/总磷/COD/TOC/pH/ORP/余氯/浊度/电导率等其他分析仪、外置 PLC/控制柜/控制器主机、外置采样/过滤/清洗/加药系统及可选样品预处理单元。未知品牌/型号不输出测量范围、准确度、检出限、标液/试剂浓度、标定/维护周期、泵管/磨损件寿命、样品预热温度/时间、温度/压力/流量限值、清洗剂浓度或备件号，不跨品牌套数值；手册未给具体处置的代码不补造，基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/测量范围）、现场显示/诊断菜单报警页（问题/诊断代码/状态信号 S/D/F）、测量范围与标定设置、试剂/标液/清洗液瓶标签与液位、标液浓度设定、软管/连接头/样品供给管路、进样柱塞泵、光度计与比色皿脏污/清洗照片、冷却/加热与样品预热温度显示、电流输出/保持/供电接线、维护与标定记录、过程总氮趋势；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装软管/部件、接线或维护前必须确认系统无运行或即将启动程序，切换手动模式；打开设备前确保断电并挂牌，开关触点可能由单独回路供电，端子接线前必须断电。出现漏电、冒烟、焦糊、进水、异常声响、大量泄漏或样品预热温度持续上升时立即停机断电/切断电源并通知合格人员。安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务/维护未完成前不得打开柜门，未在手册描述的维修仅由厂家/授权服务执行，仅用原装备件，不得自行拆解或带电作业。接触污水、试剂、标液、清洗液或化学品按 SDS 和现场规程穿戴防护服/护目镜/防护手套，溢洒用一次性布擦拭并清水冲洗，废液按当地法规处置；禁止浓酸浓碱、有机清洗液和高压蒸汽清洗。输出保持/测量异常期间改人工监测，不盲目依赖信号自动控制；未知型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["cod_analyzer"] = {
     "name": "在线 COD 分析仪（湿化学光度比色法，未确认系列/型号）",
     "status": "active",
@@ -748,6 +763,8 @@ def classify_type(text: str):
         return "vortex_grit_separator"
     if "总氮" not in text and any(k in text for k in ("在线硝酸盐氮分析仪", "在线硝酸盐氮", "硝酸盐氮分析仪", "硝酸盐氮在线分析仪", "硝酸盐氮传感器", "在线硝氮分析仪", "硝氮在线分析仪", "硝氮在线监测仪", "在线硝氮监测仪", "硝氮分析仪", "硝氮监测仪", "硝氮水质分析仪", "硝氮仪", "硝氮传感器", "硝氮探头", "硝酸盐传感器", "硝酸盐在线分析仪", "硝酸盐分析仪", "紫外吸收法硝氮", "UV 硝氮传感器", "UV nitrate sensor", "NITRATAX", "Nitratax", "nitratax", "NITRATAX sc", "NITRATAX plus sc", "NITRATAX eco sc", "NITRATAX clear sc", "NITRATAX sc tank sensor", "Hach NT3100sc", "NT3100sc", "NT3 系列", "NitraVis", "NitraVis 70x IQ NO3", "NitraLyt", "VARiON", "ISEmax CAS40D", "Viomax CAS51D", "nitrate analyzer", "nitrate analyser", "nitrate sensor", "nitrate nitrogen analyzer", "online nitrate monitor", "nitrate-analyzer")):
         return "nitrate_analyzer"
+    if any(k in text for k in ("在线总氮分析仪", "总氮在线分析仪", "总氮在线分析仪", "总氮在线监测仪", "在线总氮监测仪", "总氮在线监测设备", "总氮分析仪", "总氮水质分析仪", "总氮自动分析仪", "总氮水质在线分析仪", "湿化学法总氮分析仪", "CA80TN", "Liquiline System CA80TN", "E+H CA80TN", "Endress+Hauser CA80TN", "恩德斯豪斯 CA80TN", "CA80TN-HR", "total nitrogen analyzer", "total nitrogen analyser", "TN analyzer", "TN analyser", "total-nitrogen-analyzer")) and not any(b in text for b in ("便携", "实验室", "消解器", "试纸", "试剂盒")):
+        return "total_nitrogen_analyzer"
     if "总氮" not in text and any(k in text for k in ("在线总磷分析仪", "总磷在线分析仪", "总磷在线监测仪", "总磷在线监测设备", "在线总磷监测仪", "总磷分析仪", "总磷水质分析仪", "总磷自动分析仪", "CA80TP", "Liquiline System CA80TP", "E+H CA80TP", "Endress+Hauser CA80TP", "恩德斯豪斯 CA80TP", "CA80TP-HR", "total phosphorus analyzer", "total phosphorus analyser", "TP analyzer", "TP analyser", "total-phosphorus-analyzer")):
         return "total_phosphorus_analyzer"
     if any(k in text for k in ("在线COD分析仪", "在线 COD 分析仪", "COD在线分析仪", "COD 在线分析仪", "COD在线监测仪", "COD 在线监测仪", "在线COD监测仪", "在线 COD监测仪", "COD分析仪", "COD 分析仪", "化学需氧量分析仪", "化学需氧量在线分析仪", "在线化学需氧量分析仪", "CA80COD", "Liquiline System CA80COD", "E+H CA80COD", "Endress+Hauser CA80COD", "恩德斯豪斯 CA80COD", "Hach CODmax", "CODmax", "CODmax II", "CODmax III", "哈希 CODmax", "WTW CarboVis", "CarboVis", "Orion 8006cX", "COD analyzer", "COD analyser", "chemical oxygen demand analyzer", "cod-analyzer")):

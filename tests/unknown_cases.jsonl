@@ -148,3 +148,7 @@
 {"id": "un145", "text": "在线硝氮传感器 擦拭器堵塞", "expect": "type:nitrate-analyzer"}
 {"id": "un146", "text": "硝氮探头 校准检查到期", "expect": "type:nitrate-analyzer"}
 {"id": "un147", "text": "紫外吸收法硝酸盐传感器 读数漂移", "expect": "type:nitrate-analyzer"}
+{"id": "un148", "text": "在线总氮分析仪 故障", "expect": "type:total-nitrogen-analyzer"}
+{"id": "un149", "text": "CA80TN 标定失败", "expect": "type:total-nitrogen-analyzer"}
+{"id": "un150", "text": "Liquiline System CA80TN 试剂耗尽", "expect": "type:total-nitrogen-analyzer"}
+{"id": "un151", "text": "湿化学法总氮分析仪 941 过程值", "expect": "type:total-nitrogen-analyzer"}

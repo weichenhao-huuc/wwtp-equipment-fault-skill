@@ -538,3 +538,7 @@
 {"id": "i540", "text": "Hach NITRATAX sc 闪光失败", "expect": "line:nitrate-analyzer-hach-nitratax-sc"}
 {"id": "i541", "text": "NITRATAX plus sc 湿度错误 MOIST", "expect": "line:nitrate-analyzer-hach-nitratax-sc"}
 {"id": "i542", "text": "硝酸盐氮分析仪 故障", "expect": "type:nitrate-analyzer"}
+{"id": "i543", "text": "在线总氮分析仪 故障", "expect": "type:total-nitrogen-analyzer"}
+{"id": "i544", "text": "E+H CA80TN 总氮分析仪 标定失败", "expect": "line:total-nitrogen-analyzer-eh-ca80tn"}
+{"id": "i545", "text": "CA80TN 光度计失效 717", "expect": "line:total-nitrogen-analyzer-eh-ca80tn"}
+{"id": "i546", "text": "湿化学法总氮分析仪 样品预热温度过高", "expect": "type:total-nitrogen-analyzer"}

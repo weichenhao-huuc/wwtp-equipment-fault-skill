@@ -726,3 +726,16 @@
 {"id": "up715", "type": "nitrate-analyzer", "answers": ["warning", "service", "inspection"], "expect_outcome": "o_inspection_necessary", "expect_level": "confirmed"}
 {"id": "up716", "type": "nitrate-analyzer", "answers": ["observation"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up717", "type": "nitrate-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up718", "type": "total-nitrogen-analyzer", "answers": ["display", "power"], "expect_outcome": "o_display_power", "expect_level": "confirmed"}
+{"id": "up719", "type": "total-nitrogen-analyzer", "answers": ["display", "freeze"], "expect_outcome": "o_display_freeze", "expect_level": "confirmed"}
+{"id": "up720", "type": "total-nitrogen-analyzer", "answers": ["value", "unreasonable", "reagent"], "expect_outcome": "o_reagent_supply", "expect_level": "confirmed"}
+{"id": "up721", "type": "total-nitrogen-analyzer", "answers": ["value", "calibration", "failed"], "expect_outcome": "o_calibration_failed", "expect_level": "confirmed"}
+{"id": "up722", "type": "total-nitrogen-analyzer", "answers": ["value", "cannot_start", "no_sample"], "expect_outcome": "o_no_sample", "expect_level": "confirmed"}
+{"id": "up723", "type": "total-nitrogen-analyzer", "answers": ["photometer", "failure"], "expect_outcome": "o_photo_failure", "expect_level": "confirmed"}
+{"id": "up724", "type": "total-nitrogen-analyzer", "answers": ["liquid", "liquid_low"], "expect_outcome": "o_liquid_low", "expect_level": "confirmed"}
+{"id": "up725", "type": "total-nitrogen-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_leak", "expect_level": "safety"}
+{"id": "up726", "type": "total-nitrogen-analyzer", "answers": ["dosing", "metering_failure"], "expect_outcome": "o_metering_failure", "expect_level": "confirmed"}
+{"id": "up727", "type": "total-nitrogen-analyzer", "answers": ["thermal", "preheat_high"], "expect_outcome": "o_preheat_high", "expect_level": "safety"}
+{"id": "up728", "type": "total-nitrogen-analyzer", "answers": ["thermal", "temp_sensor"], "expect_outcome": "o_temp_sensor", "expect_level": "confirmed"}
+{"id": "up729", "type": "total-nitrogen-analyzer", "answers": ["electrical", "output_hold"], "expect_outcome": "o_output_hold", "expect_level": "confirmed"}
+{"id": "up730", "type": "total-nitrogen-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
