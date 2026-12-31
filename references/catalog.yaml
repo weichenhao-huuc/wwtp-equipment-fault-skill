@@ -2746,6 +2746,58 @@ categories:
               - toc-analyzer-hach-biotector-b3500cs-modbus-warning
               - toc-analyzer-hach-biotector-b3500cs-power-up-notice
 
+      - id: fluoride-analyzer
+        name: 在线氟化物分析仪（在线氟离子/氟化物 ISE）
+        status: active
+        aka: [在线氟化物分析仪, 在线氟离子分析仪, 氟化物在线分析仪, 氟离子在线分析仪, 氟化物在线监测仪, 氟离子在线监测仪, 在线氟化物监测仪, 在线氟离子监测仪, 氟化物分析仪, 氟离子分析仪, 氟化物监测仪, 氟离子监测仪, 在线氟表, 氟表, 氟离子选择性电极法在线分析仪, 氟离子选择电极法在线氟化物分析仪, 饮用水氟化物在线分析仪,  fluoride analyzer, online fluoride analyzer, fluoride ion analyzer, fluoride ISE analyzer, online fluoride monitor, Thermo Orion 2109XP, Orion 2109XP, 2109XP, fluoride-analyzer]
+        typical_locations: [饮用水厂加氟/清水池, 市政饮用水管网监测点, 瓶装水/饮料用水线, 工业用水氟化物控制点, 污水厂出水氟化物监测, 含氟工业废水处理站, 在线监测站房, 仪表间]
+        traits: [在线氟化物分析仪, 氟离子选择性电极法 ISE, 氟敏感电极 100029, 参比电极 100056, ATC 温度探头 2100TP, 流通池及 60 µm 入口过滤器, 甲酸试剂扩散管, 空气泵气泡搅拌, 双已知加入法 DKA 3 点校准, 离线单点校准, 流通池 95 mL, 测量范围 10 ppb–200 ppm, 4–20 mA 与 3 路继电器]
+        excludes: [便携式/实验室/手持/台式氟离子计, 氟化物测定仪, 单电极/单支氟电极/探头产品页, 氟化物试纸/试剂盒/比色管, 实验室分光光度计/比色计/离子色谱仪, pH/ORP 分析仪, 电导率分析仪, 氯化物/氯/钠分析仪, 氨氮/硝酸盐/亚硝酸盐/总氮/总磷/磷酸盐/碱度/硬度/硅酸盐/硅酸根/COD/TOC/UV254/余氯/溶解氧/浊度/悬浮物等其他分析仪, 控制器/变送器主机, 外置采样泵/采样系统, 独立过滤/预处理/消解/清洗/恒温/冷却/脱气/流通池系统, PLC/控制柜, 饮用水加氟/除氟加药系统, 加药泵/投加装置, 可选第二通道 pH/ORP/电导率模块, 其他品牌/型号]
+        note: 当前只收 Thermo Scientific Orion 2109XP 在线氟化物分析仪（Fluoride Analyzer）一条 active 系列；不含 Hach、E+H、WTW、YSI、Rosemount/Emerson 或国产等其他品牌/型号，不含便携式/实验室/手持/台式氟离子计、氟化物测定仪、单电极/单支氟电极/探头产品页、氟化物试纸/试剂盒/比色管、实验室分光光度计/比色计/离子色谱仪。只收 CH1 氟化物/氟离子测量通道及分析仪通用系统错误/事件；可选第二通道 2100PH2 pH/ORP 模块、2100CD2 电导率模块及其 CH2 代码（E102、E104、E110、E112、E113 CH2 重复行、E122、E126、E131–E134）不并入；纯系统状态码 A711–A714、A721–A723、A811–A814、A821–A823、C500、R400、S600（继电器/气泵状态或模式切换）不入 active 条目；不并入 pH/ORP、电导率、氯化物/氯/钠、氨氮/硝酸盐/亚硝酸盐/总氮/总磷/磷酸盐/碱度/硬度/硅酸盐/硅酸根/COD/TOC/UV254/余氯/溶解氧/浊度/悬浮物等其他参数分析仪、控制器/变送器主机、外置采样泵/采样系统、独立过滤/预处理/消解/清洗/恒温/冷却/脱气/流通池系统、PLC/控制柜、饮用水加氟/除氟加药系统、加药泵/投加装置。分析仪本体及手册所列分析仪侧组成：电子模块/面板（LCD、滚动 marquee、键盘、状态 LED）、氟敏感电极 100029、参比电极 100056 及参比填充液、ATC 温度探头 2100TP、流通池/盖/校准口/分流阀、试剂瓶与适配器、甲酸试剂及扩散管组件、空气泵/空气过滤器、入口阀、旁通/针阀、60 µm 不锈钢入口过滤器、压力调节器、流量计、限流管、管路、电源/保险丝、模拟量/继电器输出、诊断菜单。手册 263639-002 Rev. A 09-09（PDF 125 页，2,030,157 B，官方 URL https://assets.thermofisher.cn/TFS-Assets/LSG/manuals/D17155~.pdf）：测量范围 10 ppb–200 ppm（PDF p114 规格表；PDF p6 正文写 10 ppb–100 ppm，照录差异）；准确度 ±10% 或 10 ppb（取较大值，DKA 校准）；响应时间 2 分钟内达终值 50%；斜率默认 -59.15 mV/decade、范围 -66.0 至 -48.0 mV/decade；E0 默认 0.0 mV、限值 -60/+60 mV；样品温度 5–35 °C（规格表 p115；样品要求 p17 写 5–40 °C）；总碱度 <200 ppm CaCO3；入口压力 8–100 psig（p17；p12 术语表另写 14–100 psig）；流量 40 mL/min 标称（周维护 35–45 mL/min）；甲酸试剂；供电 85–132 VAC 200 mA 或 170–264 VAC 100 mA，50–60 Hz；以上仅 2109XP 手册数值，不外推其他品牌/型号。故障表：Troubleshooting Matrix（PDF p97–p99，VI-11 至 VI-13）9 类故障 41 条原因全部入线；Error/Event Codes（PDF p100–p102，VI-14 至 VI-16）纳入与 CH1 氟化物及整机系统相关的 E 错误/事件码（E028、E033–E037、E040–E042、E107、E004、E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038、E101、E111、E127–E130、E103、E109、E113 CH1、E121、E125），E107 仅见校准错误表 p75；排除纯状态码 A*/C500/R400/S600 与 CH2 pH/ORP/电导率通道码。共 32 条条目 / 75 条原因（矩阵 9 条 41 原因 + 错误/事件码 23 条 34 原因）。案例：同品牌同型号 Orion 2109XP 氟化物分析仪四要素公开现场故障案例 0 篇；C3 近失只作边界，不硬挂、不套数值、不计型号级覆盖；32 条条目/75 条原因全部零案例。
+        lines:
+          - id: fluoride-analyzer-thermo-orion-2109xp
+            brand: Thermo Scientific（赛默飞）
+            series: Orion 2109XP 在线氟化物分析仪（用户手册 263639-002 Rev. A 09-09）
+            models: ["2109XP 氟化物分析仪（2109XP / 2109XPEN 保护罩型；订货配置按铭牌）"]
+            status: active
+            manual: fluoride-analyzer-thermo-orion-2109xp
+            aliases: [Thermo Orion 2109XP, Orion 2109XP, 2109XP, 2109XPEN, 2109XP 氟化物分析仪, 2109XP 氟离子分析仪, 2109XP 氟表, Thermo Scientific Orion 2109XP Fluoride Analyzer, Orion 2109XP Fluoride Analyzer, fluoride-analyzer-thermo-orion-2109xp]
+            note: >-
+              当前只收 Thermo Scientific Orion 2109XP 在线氟化物分析仪（Fluoride Analyzer）一条 active 系列；不含 Hach、E+H、WTW、YSI、Rosemount/Emerson 或国产等其他品牌/型号，不含便携式/实验室/手持/台式氟离子计、氟化物测定仪、单电极/单支氟电极/探头产品页、氟化物试纸/试剂盒/比色管、实验室分光光度计/比色计/离子色谱仪。只收 CH1 氟化物/氟离子测量通道及分析仪通用系统错误/事件；可选第二通道 2100PH2 pH/ORP 模块、2100CD2 电导率模块及其 CH2 代码（E102、E104、E110、E112、E113 CH2 重复行、E122、E126、E131–E134）不并入；纯系统状态码 A711–A714、A721–A723、A811–A814、A821–A823、C500、R400、S600（继电器/气泵状态或模式切换）不入 active 条目；不并入 pH/ORP、电导率、氯化物/氯/钠、氨氮/硝酸盐/亚硝酸盐/总氮/总磷/磷酸盐/碱度/硬度/硅酸盐/硅酸根/COD/TOC/UV254/余氯/溶解氧/浊度/悬浮物等其他参数分析仪、控制器/变送器主机、外置采样泵/采样系统、独立过滤/预处理/消解/清洗/恒温/冷却/脱气/流通池系统、PLC/控制柜、饮用水加氟/除氟加药系统、加药泵/投加装置。分析仪本体及手册所列分析仪侧组成：电子模块/面板（LCD、滚动 marquee、键盘、状态 LED）、氟敏感电极 100029、参比电极 100056 及参比填充液、ATC 温度探头 2100TP、流通池/盖/校准口/分流阀、试剂瓶与适配器、甲酸试剂及扩散管组件、空气泵/空气过滤器、入口阀、旁通/针阀、60 µm 不锈钢入口过滤器、压力调节器、流量计、限流管、管路、电源/保险丝、模拟量/继电器输出、诊断菜单。手册 263639-002 Rev. A 09-09（PDF 125 页，2,030,157 B，官方 URL https://assets.thermofisher.cn/TFS-Assets/LSG/manuals/D17155~.pdf）：测量范围 10 ppb–200 ppm（PDF p114 规格表；PDF p6 正文写 10 ppb–100 ppm，照录差异）；准确度 ±10% 或 10 ppb（取较大值，DKA 校准）；响应时间 2 分钟内达终值 50%；斜率默认 -59.15 mV/decade、范围 -66.0 至 -48.0 mV/decade；E0 默认 0.0 mV、限值 -60/+60 mV；样品温度 5–35 °C（规格表 p115；样品要求 p17 写 5–40 °C）；总碱度 <200 ppm CaCO3；入口压力 8–100 psig（p17；p12 术语表另写 14–100 psig）；流量 40 mL/min 标称（周维护 35–45 mL/min）；甲酸试剂；供电 85–132 VAC 200 mA 或 170–264 VAC 100 mA，50–60 Hz；以上仅 2109XP 手册数值，不外推其他品牌/型号。故障表：Troubleshooting Matrix（PDF p97–p99，VI-11 至 VI-13）9 类故障 41 条原因全部入线；Error/Event Codes（PDF p100–p102，VI-14 至 VI-16）纳入与 CH1 氟化物及整机系统相关的 E 错误/事件码（E028、E033–E037、E040–E042、E107、E004、E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038、E101、E111、E127–E130、E103、E109、E113 CH1、E121、E125），E107 仅见校准错误表 p75；排除纯状态码 A*/C500/R400/S600 与 CH2 pH/ORP/电导率通道码。共 32 条条目 / 75 条原因（矩阵 9 条 41 原因 + 错误/事件码 23 条 34 原因）。案例：同品牌同型号 Orion 2109XP 氟化物分析仪四要素公开现场故障案例 0 篇；C3 近失只作边界，不硬挂、不套数值、不计型号级覆盖；32 条条目/75 条原因全部零案例。
+            entries:
+              - fluoride-analyzer-thermo-orion-2109xp-bad-offset
+              - fluoride-analyzer-thermo-orion-2109xp-bad-slope
+              - fluoride-analyzer-thermo-orion-2109xp-blank-incorrect
+              - fluoride-analyzer-thermo-orion-2109xp-cal-due
+              - fluoride-analyzer-thermo-orion-2109xp-cal-overdue
+              - fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect
+              - fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close
+              - fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper
+              - fluoride-analyzer-thermo-orion-2109xp-calibration-timeout
+              - fluoride-analyzer-thermo-orion-2109xp-default-values
+              - fluoride-analyzer-thermo-orion-2109xp-display-default
+              - fluoride-analyzer-thermo-orion-2109xp-excessive-drift
+              - fluoride-analyzer-thermo-orion-2109xp-hardware-fault
+              - fluoride-analyzer-thermo-orion-2109xp-high-readings
+              - fluoride-analyzer-thermo-orion-2109xp-invalid-slope
+              - fluoride-analyzer-thermo-orion-2109xp-keypad-failure
+              - fluoride-analyzer-thermo-orion-2109xp-low-flow-rate
+              - fluoride-analyzer-thermo-orion-2109xp-low-readings
+              - fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error
+              - fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles
+              - fluoride-analyzer-thermo-orion-2109xp-noisy-reading
+              - fluoride-analyzer-thermo-orion-2109xp-over-range-readings
+              - fluoride-analyzer-thermo-orion-2109xp-power-fail
+              - fluoride-analyzer-thermo-orion-2109xp-power-return
+              - fluoride-analyzer-thermo-orion-2109xp-sout-overrange
+              - fluoride-analyzer-thermo-orion-2109xp-sout-underrange
+              - fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect
+              - fluoride-analyzer-thermo-orion-2109xp-temp-broken
+              - fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range
+              - fluoride-analyzer-thermo-orion-2109xp-tout-overrange
+              - fluoride-analyzer-thermo-orion-2109xp-tout-underrange
+              - fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect
+
       - id: alkalinity-analyzer
         name: 在线碱度分析仪（在线总碱度/碳酸盐/酚酞碱度）
         status: active

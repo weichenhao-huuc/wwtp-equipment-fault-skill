@@ -1,0 +1,234 @@
+id: fluoride-analyzer-thermo-orion-2109xp-hardware-fault
+equipment: 在线氟化物分析仪
+applies_to:
+  brand: Thermo Scientific（赛默飞）
+  series: Orion 2109XP 在线氟化物分析仪（用户手册 263639-002 Rev. A 09-09）
+  models:
+  - 2109XP 氟化物分析仪（2109XP / 2109XPEN 保护罩型；订货配置按铭牌）
+title: 硬件故障（E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038 HARDWARE FAULT）
+phenomenon:
+- Orion 2109XP E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038
+- 2109XP 氟化物分析仪 E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038
+- 2109XP E021
+- Orion 2109XP E021 HARDWARE FAULT
+- 2109XP E001
+- Orion 2109XP E001 HARDWARE FAULT
+- 2109XP E002
+- Orion 2109XP E002 HARDWARE FAULT
+- 2109XP E018
+- Orion 2109XP E018 HARDWARE FAULT
+- 2109XP E019
+- Orion 2109XP E019 HARDWARE FAULT
+- 2109XP E020
+- Orion 2109XP E020 HARDWARE FAULT
+- 2109XP E024
+- Orion 2109XP E024 HARDWARE FAULT
+- 2109XP E026
+- Orion 2109XP E026 HARDWARE FAULT
+- 2109XP E027
+- Orion 2109XP E027 HARDWARE FAULT
+- 2109XP E029
+- Orion 2109XP E029 HARDWARE FAULT
+- 2109XP E030
+- Orion 2109XP E030 HARDWARE FAULT
+- 2109XP E038
+- Orion 2109XP E038 HARDWARE FAULT
+- 2109XP HARDWARE FAULT
+- 2109XP 硬件故障 HARDWARE FAULT
+- Orion 2109XP 系统错误 HARDWARE FAULT
+triage:
+- id: q1
+  ask: E038  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  why: 先定位到手册原文的原因分支，再按对应处置核对；不确认的情况不硬套原因。
+  options:
+  - key: c1
+    text: E021 HARDWARE FAULT：System error
+    conclude:
+    - c1
+  - key: c2
+    text: E001 HARDWARE FAULT：System error
+    conclude:
+    - c2
+  - key: c3
+    text: E002 HARDWARE FAULT：System error
+    conclude:
+    - c3
+  - key: c4
+    text: E018 HARDWARE FAULT：System error
+    conclude:
+    - c4
+  - key: c5
+    text: E019 HARDWARE FAULT：System error
+    conclude:
+    - c5
+  - key: c6
+    text: E020 HARDWARE FAULT：System error
+    conclude:
+    - c6
+  - key: c7
+    text: E024 HARDWARE FAULT：System error
+    conclude:
+    - c7
+  - key: c8
+    text: E026 HARDWARE FAULT：System error
+    conclude:
+    - c8
+  - key: c9
+    text: E027 HARDWARE FAULT：System error
+    conclude:
+    - c9
+  - key: c10
+    text: E029 HARDWARE FAULT：System error
+    conclude:
+    - c10
+  - key: c11
+    text: E030 HARDWARE FAULT：System error
+    conclude:
+    - c11
+  - key: c12
+    text: E038 HARDWARE FAULT：System error
+    conclude:
+    - c12
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: E021 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E021（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p101 VI-15 Error/Event Codes — E021 HARDWARE FAULT
+    quote: E021  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 黄 LED 系统事件/错误码。
+- id: c2
+  cause: E001 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E001（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E001 HARDWARE FAULT
+    quote: E001  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c3
+  cause: E002 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E002（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E002 HARDWARE FAULT
+    quote: E002  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c4
+  cause: E018 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E018（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E018 HARDWARE FAULT
+    quote: E018  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c5
+  cause: E019 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E019（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E019 HARDWARE FAULT
+    quote: E019  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c6
+  cause: E020 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E020（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E020 HARDWARE FAULT
+    quote: E020  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c7
+  cause: E024 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E024（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E024 HARDWARE FAULT
+    quote: E024  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c8
+  cause: E026 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E026（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E026 HARDWARE FAULT
+    quote: E026  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c9
+  cause: E027 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E027（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E027 HARDWARE FAULT
+    quote: E027  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c10
+  cause: E029 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E029（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E029 HARDWARE FAULT
+    quote: E029  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c11
+  cause: E030 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E030（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E030 HARDWARE FAULT
+    quote: E030  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+- id: c12
+  cause: E038 HARDWARE FAULT：System error
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E038（HARDWARE FAULT），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Contact Technical Support 1-800-225-1480
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p102 VI-16 Error/Event Codes — E038 HARDWARE FAULT
+    quote: E038  HARDWARE FAULT  System error  Contact Technical Support 1-800-225-1480
+  note: 红 LED 系统错误码。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 2109XP 本体故障处置按分析仪手册：检查、维护、更换电极/流通池/空气泵/试剂扩散管/保险丝或接线前必须停机并切断电源；出现漏电、冒烟、焦糊、进水、试剂或样品大量泄漏、异常声响时立即停机断电并通知合格人员；不得在泵/空气泵运行或样品带压时拆装流路。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 2109XP 应按手册周期检查样品流量、参比填充液、试剂液位与扩散管、入口过滤器、限流管、电极与空气泵；甲酸试剂有腐蚀/刺激性，按手册戴防护眼镜和手套、在通风处/通风橱操作，并在换试剂前关闭空气泵；维护和故障排除仅允许合格人员，仅用原厂认可备件，未知型号不输出阈值/周期/备件号，不跨品牌套数值。

@@ -574,3 +574,10 @@
 {"id":"i576","text":"E+H CA80SI 光度计故障","expect":"line:silica-analyzer-eh-ca80si"}
 {"id":"i577","text":"恩德斯豪斯硅表 无样品","expect":"line:silica-analyzer-eh-ca80si"}
 {"id":"i578","text":"CA80SI-**AJ* 过程值超出规格范围","expect":"line:silica-analyzer-eh-ca80si"}
+{"id": "i579", "text": "在线氟化物分析仪 故障", "expect": "type:fluoride-analyzer"}
+{"id": "i580", "text": "Thermo Orion 2109XP 氟化物分析仪 读数异常", "expect": "line:fluoride-analyzer-thermo-orion-2109xp"}
+{"id": "i581", "text": "2109XP 氟表 校准失败", "expect": "line:fluoride-analyzer-thermo-orion-2109xp"}
+{"id": "i582", "text": "Orion 2109XP 氟离子分析仪 错误 E042", "expect": "line:fluoride-analyzer-thermo-orion-2109xp"}
+{"id": "i583", "text": "在线氟表 读数漂移", "expect": "type:fluoride-analyzer"}
+{"id": "i584", "text": "饮用水氟化物在线分析仪 报警", "expect": "type:fluoride-analyzer"}
+{"id": "i585", "text": "fluoride analyzer Orion 2109XP noisy", "expect": "line:fluoride-analyzer-thermo-orion-2109xp"}

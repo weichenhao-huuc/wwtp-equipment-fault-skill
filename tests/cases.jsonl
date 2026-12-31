@@ -1405,3 +1405,43 @@
 {"id":"c1398","kind":"out_of_scope","text":"CA80SI 外置自动清洗系统 清洗泵故障","expect":null}
 {"id":"c1399","kind":"out_of_scope","text":"锅炉给水硅酸根超标 原因分析","expect":null}
 {"id":"c1400","kind":"out_of_scope","text":"在线磷酸盐分析仪 故障","expect":null}
+{"id": "c1401", "kind": "diagnose", "text": "Orion 2109XP Noisy", "expect": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading"}
+{"id": "c1402", "kind": "diagnose", "text": "Orion 2109XP Excessive Drift", "expect": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift"}
+{"id": "c1403", "kind": "diagnose", "text": "Orion 2109XP Low Flow Rate", "expect": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate"}
+{"id": "c1404", "kind": "diagnose", "text": "Orion 2109XP No Air Bubbles", "expect": "fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles"}
+{"id": "c1405", "kind": "diagnose", "text": "Orion 2109XP Does Not Calibrate Properly", "expect": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper"}
+{"id": "c1406", "kind": "diagnose", "text": "Orion 2109XP High Readings", "expect": "fluoride-analyzer-thermo-orion-2109xp-high-readings"}
+{"id": "c1407", "kind": "diagnose", "text": "Orion 2109XP Over-Range Readings", "expect": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings"}
+{"id": "c1408", "kind": "diagnose", "text": "Orion 2109XP Low Readings", "expect": "fluoride-analyzer-thermo-orion-2109xp-low-readings"}
+{"id": "c1409", "kind": "diagnose", "text": "Orion 2109XP Default", "expect": "fluoride-analyzer-thermo-orion-2109xp-display-default"}
+{"id": "c1410", "kind": "diagnose", "text": "Orion 2109XP E028 POWER FAIL", "expect": "fluoride-analyzer-thermo-orion-2109xp-power-fail"}
+{"id": "c1411", "kind": "diagnose", "text": "Orion 2109XP E033 KEYPAD FAILURE", "expect": "fluoride-analyzer-thermo-orion-2109xp-keypad-failure"}
+{"id": "c1412", "kind": "diagnose", "text": "Orion 2109XP E034 CAL PASS INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect"}
+{"id": "c1413", "kind": "diagnose", "text": "Orion 2109XP E035 SYSTEM PASS INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect"}
+{"id": "c1414", "kind": "diagnose", "text": "Orion 2109XP E036 USER VALUE INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect"}
+{"id": "c1415", "kind": "diagnose", "text": "Orion 2109XP E037 POWER RETURN", "expect": "fluoride-analyzer-thermo-orion-2109xp-power-return"}
+{"id": "c1416", "kind": "diagnose", "text": "Orion 2109XP E040 BLANK INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-blank-incorrect"}
+{"id": "c1417", "kind": "diagnose", "text": "Orion 2109XP E041 CALIBRATION TIMEOUT", "expect": "fluoride-analyzer-thermo-orion-2109xp-calibration-timeout"}
+{"id": "c1418", "kind": "diagnose", "text": "Orion 2109XP E042 INVALID SLOPE", "expect": "fluoride-analyzer-thermo-orion-2109xp-invalid-slope"}
+{"id": "c1419", "kind": "diagnose", "text": "Orion 2109XP E107 CALIBRATION DATA TOO CLOSE TOGETHER", "expect": "fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close"}
+{"id": "c1420", "kind": "diagnose", "text": "Orion 2109XP E004 DEFAULT VALUES", "expect": "fluoride-analyzer-thermo-orion-2109xp-default-values"}
+{"id": "c1421", "kind": "diagnose", "text": "Orion 2109XP E001 HARDWARE FAULT", "expect": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault"}
+{"id": "c1422", "kind": "diagnose", "text": "Orion 2109XP E101 CH1 TEMP OUT OF RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range"}
+{"id": "c1423", "kind": "diagnose", "text": "Orion 2109XP E111 CH1 CAL DUE", "expect": "fluoride-analyzer-thermo-orion-2109xp-cal-due"}
+{"id": "c1424", "kind": "diagnose", "text": "Orion 2109XP E127 CH1 SOUT mA OVER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-sout-overrange"}
+{"id": "c1425", "kind": "diagnose", "text": "Orion 2109XP E128 CH1 SOUT mA UNDER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-sout-underrange"}
+{"id": "c1426", "kind": "diagnose", "text": "Orion 2109XP E129 CH1 TOUT mA OVER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-tout-overrange"}
+{"id": "c1427", "kind": "diagnose", "text": "Orion 2109XP E130 CH1 TOUT mA UNDER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-tout-underrange"}
+{"id": "c1428", "kind": "diagnose", "text": "Orion 2109XP E103 CH1 MEAS OVER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error"}
+{"id": "c1429", "kind": "diagnose", "text": "Orion 2109XP E109 CH1 BAD SLOPE", "expect": "fluoride-analyzer-thermo-orion-2109xp-bad-slope"}
+{"id": "c1430", "kind": "diagnose", "text": "Orion 2109XP E113 CH1 CAL OVERDUE", "expect": "fluoride-analyzer-thermo-orion-2109xp-cal-overdue"}
+{"id": "c1431", "kind": "diagnose", "text": "Orion 2109XP E121 CH1 TEMP BROKEN", "expect": "fluoride-analyzer-thermo-orion-2109xp-temp-broken"}
+{"id": "c1432", "kind": "diagnose", "text": "Orion 2109XP E125 CH1 BAD OFFSET", "expect": "fluoride-analyzer-thermo-orion-2109xp-bad-offset"}
+{"id": "c1433", "kind": "out_of_scope", "text": "便携式氟离子计 读数漂移", "expect": null}
+{"id": "c1434", "kind": "out_of_scope", "text": "实验室氟离子计 校准失败", "expect": null}
+{"id": "c1435", "kind": "out_of_scope", "text": "氟离子选择性电极 单电极故障", "expect": null}
+{"id": "c1436", "kind": "out_of_scope", "text": "氟化物试纸 读数异常", "expect": null}
+{"id": "c1437", "kind": "out_of_scope", "text": "pH 计 玻璃电极故障", "expect": null}
+{"id": "c1438", "kind": "out_of_scope", "text": "在线氟化物分析仪 控制器主机 通信故障", "expect": null}
+{"id": "c1439", "kind": "out_of_scope", "text": "氟化物分析仪 外置采样泵故障", "expect": null}
+{"id": "c1440", "kind": "out_of_scope", "text": "加氟加药装置 计量泵故障", "expect": null}

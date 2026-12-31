@@ -1,0 +1,139 @@
+id: fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper
+equipment: 在线氟化物分析仪
+applies_to:
+  brand: Thermo Scientific（赛默飞）
+  series: Orion 2109XP 在线氟化物分析仪（用户手册 263639-002 Rev. A 09-09）
+  models:
+  - 2109XP 氟化物分析仪（2109XP / 2109XPEN 保护罩型；订货配置按铭牌）
+title: 校准不成功（Does Not Calibrate Properly）
+phenomenon:
+- Orion 2109XP Does Not Calibrate Properly
+- 2109XP 氟化物分析仪 Does Not Calibrate Properly
+triage:
+- id: q1
+  ask: 现场显示/铭牌对应的现象或代码是哪一个？
+  why: 先定位到手册原文的原因分支，再按对应处置核对；不确认的情况不硬套原因。
+  options:
+  - key: c1
+    text: Contaminated standards, pipet or pipet tips
+    conclude:
+    - c1
+  - key: c2
+    text: Standards interchanged
+    conclude:
+    - c2
+  - key: c3
+    text: Temperature probe failure
+    conclude:
+    - c3
+  - key: c4
+    text: Background concentration too high for standards
+    conclude:
+    - c4
+  - key: c5
+    text: Pipet technique error
+    conclude:
+    - c5
+  - key: c6
+    text: Reagent diluted or contaminated
+    conclude:
+    - c6
+  - key: c7
+    text: Flow cell contaminated
+    conclude:
+    - c7
+  - key: c8
+    text: Electronics failure or bad setup
+    conclude:
+    - c8
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: Contaminated standards, pipet or pipet tips
+  prior: medium
+  confirm: 核对标准液是否污染/过期、移液器与枪头是否污染；按原文使用新标准液并更换枪头。
+  fix: 按手册 Remedy：Use new standard solutions. Replace the pipet tips.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Contaminated standards, pipet or pipet tips Use new standard solutions. Replace the pipet tips.
+- id: c2
+  cause: Standards interchanged
+  prior: medium
+  confirm: 核对标准 1（默认 100 ppm）与标准 2（默认 1000 ppm）是否颠倒、顺序是否按 DKA 步骤加入；按正确顺序重做校准。
+  fix: 按手册 Remedy：Repeat calibration using standards in the correct sequence.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Standards interchanged Repeat calibration using standards in the correct sequence.
+- id: c3
+  cause: Temperature probe failure
+  prior: medium
+  confirm: 断开 ATC 后温度应显示 25 °C（E101）；必要时更换温度探头。
+  fix: 按手册 Remedy：Disconnect ATC. Temperature should read 25 °C (E101). Replace if necessary.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Temperature probe failure Disconnect ATC. Temperature should read 25 °C (E101). Replace if necessary.
+- id: c4
+  cause: Background concentration too high for standards
+  prior: medium
+  confirm: 样品本底浓度相对标准液过高；按手册第 IV 章改用更高浓度自定义标准重新校准。
+  fix: 按手册 Remedy：Repeat calibration using custom, higher concentration standards. Refer to Chapter IV.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Background concentration too high for standards Repeat calibration using custom, higher concentration standards. Refer to Chapter IV.
+- id: c5
+  cause: Pipet technique error
+  prior: medium
+  confirm: 按手册附录移液技术使用移液器（正向移液、排空至第二停点、避免裸手碰枪头等）。
+  fix: 按手册 Remedy：Use the correct pipet techniques. Refer to the Appendix section.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Pipet technique error Use the correct pipet techniques. Refer to the Appendix section.
+- id: c6
+  cause: Reagent diluted or contaminated
+  prior: medium
+  confirm: 检查甲酸试剂是否被稀释/污染；按原文更换试剂（手册 p24/p84，换试剂前关闭空气泵）。
+  fix: 按手册 Remedy：Replace the reagent. Refer to Chapter II.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Reagent diluted or contaminated Replace the reagent. Refer to Chapter II.
+- id: c7
+  cause: Flow cell contaminated
+  prior: medium
+  confirm: 按原文用去离子水冲洗流通池，并在校准液位过夜冲洗。
+  fix: 按手册 Remedy：Rinse the flow cell with deionized water. Flush the flow cell overnight at calibration liquid level. Refer to Chapter IV.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Flow cell contaminated Rinse the flow cell with deionized water. Flush the flow cell overnight at calibration liquid level. Refer to Chapter IV.
+- id: c8
+  cause: Electronics failure or bad setup
+  prior: low
+  confirm: 按手册第 VI 章复位分析仪并核对设置；仍失败时联系厂家/技术支持。
+  fix: 按手册 Remedy：Reset the analyzer. Refer to Chapter VI.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p98 VI-12 Troubleshooting Matrix — Does Not Calibrate Properly
+    quote: Electronics failure or bad setup Reset the analyzer. Refer to Chapter VI.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 2109XP 本体故障处置按分析仪手册：检查、维护、更换电极/流通池/空气泵/试剂扩散管/保险丝或接线前必须停机并切断电源；出现漏电、冒烟、焦糊、进水、试剂或样品大量泄漏、异常声响时立即停机断电并通知合格人员；不得在泵/空气泵运行或样品带压时拆装流路。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 2109XP 应按手册周期检查样品流量、参比填充液、试剂液位与扩散管、入口过滤器、限流管、电极与空气泵；甲酸试剂有腐蚀/刺激性，按手册戴防护眼镜和手套、在通风处/通风橱操作，并在换试剂前关闭空气泵；维护和故障排除仅允许合格人员，仅用原厂认可备件，未知型号不输出阈值/周期/备件号，不跨品牌套数值。

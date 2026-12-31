@@ -1,0 +1,83 @@
+id: fluoride-analyzer-thermo-orion-2109xp-low-flow-rate
+equipment: 在线氟化物分析仪
+applies_to:
+  brand: Thermo Scientific（赛默飞）
+  series: Orion 2109XP 在线氟化物分析仪（用户手册 263639-002 Rev. A 09-09）
+  models:
+  - 2109XP 氟化物分析仪（2109XP / 2109XPEN 保护罩型；订货配置按铭牌）
+title: 样品流量低（Low Flow Rate）
+phenomenon:
+- Orion 2109XP Low Flow Rate
+- 2109XP 氟化物分析仪 Low Flow Rate
+triage:
+- id: q1
+  ask: 现场显示/铭牌对应的现象或代码是哪一个？
+  why: 先定位到手册原文的原因分支，再按对应处置核对；不确认的情况不硬套原因。
+  options:
+  - key: c1
+    text: Sample pressure below 8 psi
+    conclude:
+    - c1
+  - key: c2
+    text: Pressure regulator set too low
+    conclude:
+    - c2
+  - key: c3
+    text: Inlet filter clogged
+    conclude:
+    - c3
+  - key: c4
+    text: Restrictor tubing crimped or clogged
+    conclude:
+    - c4
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: Sample pressure below 8 psi
+  prior: medium
+  confirm: 检查样品压力；低于 8 psi 时提高压力（手册样品要求 8–100 psig；p12 术语表另写 14–100 psig，照录并核对现场配置）。
+  fix: 按手册 Remedy：Check the sample pressure. If it is less than 8 psi, increase the pressure. Refer to Chapter II.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p97 VI-11 Troubleshooting Matrix — Low Flow Rate
+    quote: Sample pressure below 8 psi Check the sample pressure. If it is less than 8 psi, increase the pressure. Refer to Chapter II.
+- id: c2
+  cause: Pressure regulator set too low
+  prior: medium
+  confirm: 拉出压力调节器红色锁环，顺时针旋转黑色旋钮提高压力后推回锁环。
+  fix: 按手册 Remedy：Increase the pressure by pulling on the red locking ring and turning the black knob clockwise. Refer to Chapter II.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p97 VI-11 Troubleshooting Matrix — Low Flow Rate
+    quote: Pressure regulator set too low Increase the pressure by pulling on the red locking ring and turning the black knob clockwise. Refer to Chapter II.
+- id: c3
+  cause: Inlet filter clogged
+  prior: medium
+  confirm: 检查/更换或清洗 60 µm 不锈钢入口过滤器（手册 p83 更换步骤：关入口阀、拆滤芯、更换垫片与烧结滤芯）。
+  fix: 按手册 Remedy：Replace or clean the filter.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p97 VI-11 Troubleshooting Matrix — Low Flow Rate
+    quote: Inlet filter clogged Replace or clean the filter.
+- id: c4
+  cause: Restrictor tubing crimped or clogged
+  prior: medium
+  confirm: 检查限流管是否压扁或堵塞；按原文更换限流管组件（手册 p86）。
+  fix: 按手册 Remedy：Replace the restrictor tubing. Refer to Chapter II.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p97 VI-11 Troubleshooting Matrix — Low Flow Rate
+    quote: Restrictor tubing crimped or clogged Replace the restrictor tubing. Refer to Chapter II.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 2109XP 本体故障处置按分析仪手册：检查、维护、更换电极/流通池/空气泵/试剂扩散管/保险丝或接线前必须停机并切断电源；出现漏电、冒烟、焦糊、进水、试剂或样品大量泄漏、异常声响时立即停机断电并通知合格人员；不得在泵/空气泵运行或样品带压时拆装流路。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 2109XP 应按手册周期检查样品流量、参比填充液、试剂液位与扩散管、入口过滤器、限流管、电极与空气泵；甲酸试剂有腐蚀/刺激性，按手册戴防护眼镜和手套、在通风处/通风橱操作，并在换试剂前关闭空气泵；维护和故障排除仅允许合格人员，仅用原厂认可备件，未知型号不输出阈值/周期/备件号，不跨品牌套数值。

@@ -197,3 +197,9 @@
 {"id":"un194","text":"CA80SI 控制器主机 显示故障","expect":"unknown"}
 {"id":"un195","text":"锅炉给水硅酸根超标 原因分析","expect":"unknown"}
 {"id":"un196","text":"在线磷酸盐分析仪 故障","expect":"type:phosphate-analyzer"}
+{"id": "un197", "text": "在线氟化物分析仪 报警", "expect": "type:fluoride-analyzer"}
+{"id": "un198", "text": "在线氟离子分析仪 读数漂移", "expect": "type:fluoride-analyzer"}
+{"id": "un199", "text": "Thermo Orion 2109XP 氟化物分析仪 E042", "expect": "type:fluoride-analyzer"}
+{"id": "un200", "text": "2109XP 氟表 校准失败", "expect": "type:fluoride-analyzer"}
+{"id": "un201", "text": "fluoride analyzer Orion 2109XP noisy", "expect": "type:fluoride-analyzer"}
+{"id": "un202", "text": "饮用水氟化物在线监测仪 故障", "expect": "type:fluoride-analyzer"}

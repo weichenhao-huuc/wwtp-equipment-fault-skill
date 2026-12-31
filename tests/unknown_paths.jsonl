@@ -932,3 +932,46 @@
 {"id":"up921","type":"silica-analyzer","answers":["wear","metering"],"expect_outcome":"o_metering_timeout","expect_level":"confirmed"}
 {"id":"up922","type":"silica-analyzer","answers":["wear","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
 {"id":"up923","type":"silica-analyzer","answers":["other"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id": "up924", "type": "fluoride-analyzer", "answers": ["reading", "noisy"], "expect_outcome": "o_noisy", "expect_level": "confirmed"}
+{"id": "up925", "type": "fluoride-analyzer", "answers": ["reading", "drift"], "expect_outcome": "o_drift", "expect_level": "confirmed"}
+{"id": "up926", "type": "fluoride-analyzer", "answers": ["reading", "high"], "expect_outcome": "o_high_reading", "expect_level": "confirmed"}
+{"id": "up927", "type": "fluoride-analyzer", "answers": ["reading", "low"], "expect_outcome": "o_low_reading", "expect_level": "confirmed"}
+{"id": "up928", "type": "fluoride-analyzer", "answers": ["reading", "overrange"], "expect_outcome": "o_over_range", "expect_level": "confirmed"}
+{"id": "up929", "type": "fluoride-analyzer", "answers": ["reading", "default"], "expect_outcome": "o_default", "expect_level": "confirmed"}
+{"id": "up930", "type": "fluoride-analyzer", "answers": ["reading", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up931", "type": "fluoride-analyzer", "answers": ["flow", "low"], "expect_outcome": "o_low_flow", "expect_level": "confirmed"}
+{"id": "up932", "type": "fluoride-analyzer", "answers": ["flow", "nobubble"], "expect_outcome": "o_no_air_bubbles", "expect_level": "confirmed"}
+{"id": "up933", "type": "fluoride-analyzer", "answers": ["flow", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up934", "type": "fluoride-analyzer", "answers": ["calibration", "general"], "expect_outcome": "o_cal_general", "expect_level": "confirmed"}
+{"id": "up935", "type": "fluoride-analyzer", "answers": ["calibration", "timeout"], "expect_outcome": "o_cal_timeout", "expect_level": "confirmed"}
+{"id": "up936", "type": "fluoride-analyzer", "answers": ["calibration", "invalid_slope"], "expect_outcome": "o_invalid_slope", "expect_level": "confirmed"}
+{"id": "up937", "type": "fluoride-analyzer", "answers": ["calibration", "bad_slope"], "expect_outcome": "o_bad_slope", "expect_level": "confirmed"}
+{"id": "up938", "type": "fluoride-analyzer", "answers": ["calibration", "bad_offset"], "expect_outcome": "o_bad_offset", "expect_level": "confirmed"}
+{"id": "up939", "type": "fluoride-analyzer", "answers": ["calibration", "data_close"], "expect_outcome": "o_cal_data_close", "expect_level": "confirmed"}
+{"id": "up940", "type": "fluoride-analyzer", "answers": ["calibration", "cal_due"], "expect_outcome": "o_cal_due", "expect_level": "confirmed"}
+{"id": "up941", "type": "fluoride-analyzer", "answers": ["calibration", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up942", "type": "fluoride-analyzer", "answers": ["alarm", "power", "fail"], "expect_outcome": "o_power_fail", "expect_level": "confirmed"}
+{"id": "up943", "type": "fluoride-analyzer", "answers": ["alarm", "power", "return"], "expect_outcome": "o_power_return", "expect_level": "confirmed"}
+{"id": "up944", "type": "fluoride-analyzer", "answers": ["alarm", "power", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up945", "type": "fluoride-analyzer", "answers": ["alarm", "input", "keypad"], "expect_outcome": "o_keypad_failure", "expect_level": "confirmed"}
+{"id": "up946", "type": "fluoride-analyzer", "answers": ["alarm", "input", "calpass"], "expect_outcome": "o_cal_password", "expect_level": "confirmed"}
+{"id": "up947", "type": "fluoride-analyzer", "answers": ["alarm", "input", "syspass"], "expect_outcome": "o_system_password", "expect_level": "confirmed"}
+{"id": "up948", "type": "fluoride-analyzer", "answers": ["alarm", "input", "uservalue"], "expect_outcome": "o_user_value", "expect_level": "confirmed"}
+{"id": "up949", "type": "fluoride-analyzer", "answers": ["alarm", "input", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up950", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "blank"], "expect_outcome": "o_blank_incorrect", "expect_level": "confirmed"}
+{"id": "up951", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "timeout"], "expect_outcome": "o_cal_timeout", "expect_level": "confirmed"}
+{"id": "up952", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "invalid_slope"], "expect_outcome": "o_invalid_slope", "expect_level": "confirmed"}
+{"id": "up953", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "data_close"], "expect_outcome": "o_cal_data_close", "expect_level": "confirmed"}
+{"id": "up954", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "bad_slope"], "expect_outcome": "o_bad_slope", "expect_level": "confirmed"}
+{"id": "up955", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "cal_due"], "expect_outcome": "o_cal_due", "expect_level": "confirmed"}
+{"id": "up956", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "cal_overdue"], "expect_outcome": "o_cal_overdue", "expect_level": "confirmed"}
+{"id": "up957", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "bad_offset"], "expect_outcome": "o_bad_offset", "expect_level": "confirmed"}
+{"id": "up958", "type": "fluoride-analyzer", "answers": ["alarm", "calcode", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up959", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "default"], "expect_outcome": "o_default_values", "expect_level": "confirmed"}
+{"id": "up960", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "hw"], "expect_outcome": "o_hardware_fault", "expect_level": "confirmed"}
+{"id": "up961", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "temp"], "expect_outcome": "o_temp_fault", "expect_level": "confirmed"}
+{"id": "up962", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "measscale"], "expect_outcome": "o_measure_overrange_code", "expect_level": "confirmed"}
+{"id": "up963", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "maout"], "expect_outcome": "o_ma_output_range", "expect_level": "confirmed"}
+{"id": "up964", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up965", "type": "fluoride-analyzer", "answers": ["alarm", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up966", "type": "fluoride-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

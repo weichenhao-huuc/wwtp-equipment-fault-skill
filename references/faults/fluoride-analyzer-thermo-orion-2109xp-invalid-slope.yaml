@@ -1,0 +1,44 @@
+id: fluoride-analyzer-thermo-orion-2109xp-invalid-slope
+equipment: 在线氟化物分析仪
+applies_to:
+  brand: Thermo Scientific（赛默飞）
+  series: Orion 2109XP 在线氟化物分析仪（用户手册 263639-002 Rev. A 09-09）
+  models:
+  - 2109XP 氟化物分析仪（2109XP / 2109XPEN 保护罩型；订货配置按铭牌）
+title: 校准斜率无效（E042 INVALID SLOPE）
+phenomenon:
+- Orion 2109XP E042
+- 2109XP 氟化物分析仪 E042
+- 2109XP E042
+- Orion 2109XP E042 INVALID SLOPE
+triage:
+- id: q1
+  ask: E042  INVALID SLOPE  Invalid slope obtained during calibration  Check electrodes, electrode cables and connectors for defects or shorts. Replace electrodes, if necessary. Recalibrate using new standards in the correct calibration sequence.
+  why: 先定位到手册原文的原因分支，再按对应处置核对；不确认的情况不硬套原因。
+  options:
+  - key: c1
+    text: E042 INVALID SLOPE：Invalid slope obtained during calibration
+    conclude:
+    - c1
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: E042 INVALID SLOPE：Invalid slope obtained during calibration
+  prior: high
+  confirm: 核对显示屏滚动 marquee/主显示区代码为 E042（INVALID SLOPE），状态 LED 与现场状态同步核对；不确定代码原文时先拍照并查手册 Error/Event Codes。
+  fix: 按手册 Troubleshooting：Check electrodes, electrode cables and connectors for defects or shorts. Replace electrodes, if necessary. Recalibrate using new standards in the correct calibration sequence.
+  sources:
+  - type: manual
+    doc: fluoride-analyzer-thermo-orion-2109xp
+    section: PDF p100 VI-14 Error/Event Codes — E042 INVALID SLOPE
+    quote: E042  INVALID SLOPE  Invalid slope obtained during calibration  Check electrodes, electrode cables and connectors for defects or shorts. Replace electrodes, if necessary. Recalibrate using new standards in the correct calibration sequence.
+  note: 校准错误表（p75 IV-11）另给出：核对所用标准液、标准值输入是否正确且顺序正确、电极工作正常后重做校准。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 2109XP 本体故障处置按分析仪手册：检查、维护、更换电极/流通池/空气泵/试剂扩散管/保险丝或接线前必须停机并切断电源；出现漏电、冒烟、焦糊、进水、试剂或样品大量泄漏、异常声响时立即停机断电并通知合格人员；不得在泵/空气泵运行或样品带压时拆装流路。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 2109XP 应按手册周期检查样品流量、参比填充液、试剂液位与扩散管、入口过滤器、限流管、电极与空气泵；甲酸试剂有腐蚀/刺激性，按手册戴防护眼镜和手套、在通风处/通风橱操作，并在换试剂前关闭空气泵；维护和故障排除仅允许合格人员，仅用原厂认可备件，未知型号不输出阈值/周期/备件号，不跨品牌套数值。
