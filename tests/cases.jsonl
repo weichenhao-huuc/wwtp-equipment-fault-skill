@@ -1074,3 +1074,36 @@
 {"id": "c1067", "kind": "diagnose", "text": "Hach pHD 传感器 Replace a sensor.", "expect": "ph-orp-analyzer-hach-phd-analog-replace-sensor"}
 {"id": "c1068", "kind": "diagnose", "text": "Hach pHD 传感器 Calibration is in progress…", "expect": "ph-orp-analyzer-hach-phd-analog-calibration-in-progress"}
 {"id": "c1069", "kind": "diagnose", "text": "Hach pHD 传感器 Temperature is not calibrated.", "expect": "ph-orp-analyzer-hach-phd-analog-temperature-not-calibrated"}
+{"id": "c1070", "kind": "diagnose", "text": "Hach TU5300 sc 自动检查未工作 系统自动检查没有完成", "expect": "turbidity-analyzer-hach-tu5x00-auto-check-not-working"}
+{"id": "c1071", "kind": "diagnose", "text": "Hach TU5300 sc 执行校准 校准到期", "expect": "turbidity-analyzer-hach-tu5x00-calibration-due"}
+{"id": "c1072", "kind": "diagnose", "text": "Hach TU5300 sc 清洗模块 自动清洗单元故障", "expect": "turbidity-analyzer-hach-tu5x00-cleaning-module"}
+{"id": "c1073", "kind": "diagnose", "text": "Hach TU5300 sc 污染警报 小瓶或小瓶隔室有污染物", "expect": "turbidity-analyzer-hach-tu5x00-contamination-alarm"}
+{"id": "c1074", "kind": "diagnose", "text": "Hach TU5300 sc 干燥剂老化 已使用超过两年", "expect": "turbidity-analyzer-hach-tu5x00-desiccant-aging"}
+{"id": "c1075", "kind": "diagnose", "text": "Hach TU5300 sc 干燥机系列 干燥剂盒容量过低", "expect": "turbidity-analyzer-hach-tu5x00-desiccant-low"}
+{"id": "c1076", "kind": "diagnose", "text": "Hach TU5300 sc 干燥机停止运行 干燥剂盒寿命终止", "expect": "turbidity-analyzer-hach-tu5x00-dryer-shutdown"}
+{"id": "c1077", "kind": "diagnose", "text": "Hach TU5300 sc 无需干燥 仪器不能调节内部湿度", "expect": "turbidity-analyzer-hach-tu5x00-drying-unavailable"}
+{"id": "c1078", "kind": "diagnose", "text": "Hach TU5300 sc EE 预留出错 内置存储器出现问题", "expect": "turbidity-analyzer-hach-tu5x00-ee-reserved-error"}
+{"id": "c1079", "kind": "diagnose", "text": "Hach TU5300 sc 高流量 流速大于1250 mL/min", "expect": "turbidity-analyzer-hach-tu5x00-high-flow"}
+{"id": "c1080", "kind": "diagnose", "text": "Hach TU5300 sc 湿度 PCB SC 内部电子元件受潮", "expect": "turbidity-analyzer-hach-tu5x00-humidity-pcb-sc"}
+{"id": "c1081", "kind": "diagnose", "text": "Hach TU5300 sc 湿度 PCB 仪器中有水或潮湿", "expect": "turbidity-analyzer-hach-tu5x00-humidity-pcb"}
+{"id": "c1082", "kind": "diagnose", "text": "Hach TU5300 sc 湿度传感器 干燥系统通风系统故障", "expect": "turbidity-analyzer-hach-tu5x00-humidity-sensor"}
+{"id": "c1083", "kind": "diagnose", "text": "Hach TU5300 sc 激光温度高 激光温度高于限值", "expect": "turbidity-analyzer-hach-tu5x00-laser-temperature-high"}
+{"id": "c1084", "kind": "diagnose", "text": "Hach TU5300 sc 激光温度感应 温度传感器故障", "expect": "turbidity-analyzer-hach-tu5x00-laser-temperature-sensor"}
+{"id": "c1085", "kind": "diagnose", "text": "Hach TU5300 sc 激光过低 激光有故障", "expect": "turbidity-analyzer-hach-tu5x00-laser-too-low"}
+{"id": "c1086", "kind": "diagnose", "text": "Hach TU5300 sc 低流量 流速低于75 mL/min", "expect": "turbidity-analyzer-hach-tu5x00-low-flow"}
+{"id": "c1087", "kind": "diagnose", "text": "Hach TU5300 sc 测量单元错误 电子元件出现问题", "expect": "turbidity-analyzer-hach-tu5x00-measurement-cell-error"}
+{"id": "c1088", "kind": "diagnose", "text": "Hach TU5300 sc 测量头打开 测量头处于打开位置", "expect": "turbidity-analyzer-hach-tu5x00-measurement-head-open"}
+{"id": "c1089", "kind": "diagnose", "text": "Hach TU5300 sc 无气流 流速低于10 mL/min", "expect": "turbidity-analyzer-hach-tu5x00-no-air-flow"}
+{"id": "c1090", "kind": "diagnose", "text": "Hach TU5300 sc 干燥电路抽气泵故障", "expect": "turbidity-analyzer-hach-tu5x00-pump"}
+{"id": "c1091", "kind": "diagnose", "text": "Hach TU5300 sc 状态指示灯无变化 RFID 通信故障", "expect": "turbidity-analyzer-hach-tu5x00-status-led-no-change"}
+{"id": "c1092", "kind": "diagnose", "text": "Hach TU5300 sc 状态指示灯红色闪烁 校准设置不正确", "expect": "turbidity-analyzer-hach-tu5x00-status-led-red-flash-calibration-setting"}
+{"id": "c1093", "kind": "diagnose", "text": "Hach TU5400 sc 状态指示灯红色闪烁 试管已过期", "expect": "turbidity-analyzer-hach-tu5x00-status-led-red-flash-vial-expired"}
+{"id": "c1094", "kind": "diagnose", "text": "Hach TU5300 sc 存储失败 内置校准存储器损坏", "expect": "turbidity-analyzer-hach-tu5x00-storage-failure"}
+{"id": "c1095", "kind": "diagnose", "text": "Hach TU5300 sc 浊度太高 读数高于仪器量程 最大1000 FNU", "expect": "turbidity-analyzer-hach-tu5x00-turbidity-too-high"}
+{"id": "c1096", "kind": "diagnose", "text": "Hach TU5300 sc 执行检验 验证到期", "expect": "turbidity-analyzer-hach-tu5x00-verification-due"}
+{"id": "c1097", "kind": "diagnose", "text": "Hach TU5300 sc 小瓶安装情况 小瓶隔室中没有小瓶", "expect": "turbidity-analyzer-hach-tu5x00-vial-installation"}
+{"id": "c1098", "kind": "diagnose", "text": "Hach TU5300 sc 进水 小瓶破裂有裂缝", "expect": "turbidity-analyzer-hach-tu5x00-water-intrusion"}
+{"id": "c1099", "kind": "diagnose", "text": "Hach TU5300 sc 擦拭器更换 自动清洗单元擦拭器到期", "expect": "turbidity-analyzer-hach-tu5x00-wiper-replacement-due"}
+{"id": "c1100", "kind": "out_of_scope", "text": "Hach 1720E 低量程在线浊度仪 故障", "expect": null}
+{"id": "c1101", "kind": "out_of_scope", "text": "E+H Turbimax CUS51D 在线浊度传感器 故障", "expect": null}
+{"id": "c1102", "kind": "out_of_scope", "text": "在线浊度仪读数不准", "expect": null}

@@ -612,3 +612,13 @@
 {"id": "up601", "type": "ph-orp-analyzer", "answers": ["status", "replace"], "expect_outcome": "o_replace", "expect_level": "confirmed"}
 {"id": "up602", "type": "ph-orp-analyzer", "answers": ["status", "temp_uncal"], "expect_outcome": "o_temp_uncal", "expect_level": "confirmed"}
 {"id": "up603", "type": "ph-orp-analyzer", "answers": ["quality"], "expect_outcome": "o_observe", "expect_level": "suspected"}
+{"id": "up604", "type": "turbidity-analyzer", "answers": ["status", "red_flash"], "expect_outcome": "o_status_calibration", "expect_level": "confirmed"}
+{"id": "up605", "type": "turbidity-analyzer", "answers": ["contamination", "confirmed"], "expect_outcome": "o_contamination", "expect_level": "confirmed"}
+{"id": "up606", "type": "turbidity-analyzer", "answers": ["flow", "low"], "expect_outcome": "o_low_flow", "expect_level": "confirmed"}
+{"id": "up607", "type": "turbidity-analyzer", "answers": ["drying", "desiccant_due"], "expect_outcome": "o_desiccant", "expect_level": "confirmed"}
+{"id": "up608", "type": "turbidity-analyzer", "answers": ["cleaning", "wiper_due"], "expect_outcome": "o_wiper", "expect_level": "confirmed"}
+{"id": "up609", "type": "turbidity-analyzer", "answers": ["head_water", "water"], "expect_outcome": "o_water_intrusion", "expect_level": "safety"}
+{"id": "up610", "type": "turbidity-analyzer", "answers": ["head_water", "head_open"], "expect_outcome": "o_head_open", "expect_level": "confirmed"}
+{"id": "up611", "type": "turbidity-analyzer", "answers": ["electronics", "service"], "expect_outcome": "o_service", "expect_level": "suspected"}
+{"id": "up612", "type": "turbidity-analyzer", "answers": ["quality", "abnormal_found"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
+{"id": "up613", "type": "turbidity-analyzer", "answers": ["quality", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

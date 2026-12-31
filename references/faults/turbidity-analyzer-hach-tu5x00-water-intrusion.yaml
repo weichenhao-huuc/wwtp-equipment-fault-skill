@@ -1,0 +1,163 @@
+id: turbidity-analyzer-hach-tu5x00-water-intrusion
+equipment: 在线浊度分析仪（Hach TU5300 sc/TU5400 sc 激光浊度仪）
+applies_to:
+  brand: Hach（哈希）
+  series: TU5300 sc/TU5400 sc 在线激光浊度仪（DOC343.80.90477，08/2021 版本 6）
+  models:
+  - TU5300 sc
+  - TU5400 sc
+title: Hach TU5x00 进水错误——小瓶破裂/裂缝、O 形圈缺失/错位、隔室积水或冷凝水
+phenomenon:
+- 进水
+- 仪器进水
+- 小瓶破裂
+- 小瓶裂缝
+- O形圈缺失
+- O形圈位置不正确
+- 小瓶隔室有水
+- 冷凝水
+- Water in instrument
+triage:
+- id: q1
+  ask: 控制器显示“进水”错误时，先按手册立即停止向仪器输送流体、断开传感器电缆并等干燥剂测试卡冷却；随后检查进水原因：最符合哪一项？
+  why: 手册 9.4 给出 4 类进水原因，逐项检查并对应处置；不把进水错误本身当原因
+  options:
+  - key: a
+    text: 小瓶破裂或小瓶上有裂缝
+    conclude:
+    - c1
+  - key: b
+    text: 小瓶和测量头之间的绿色 O 形圈缺失或位置不正确
+    conclude:
+    - c2
+  - key: c
+    text: 小瓶隔室内部或顶部有水
+    conclude:
+    - c3
+  - key: d
+    text: 测量头内侧或小瓶隔室上有很多冷凝水
+    conclude:
+    - c4
+  - key: e
+    text: 均未检查/说不清/不是该消息
+    other: 尚未检查或无法确认：先执行手册 9.4.1 停流、断开传感器电缆、冷却并联系技术支持，不猜测原因。
+causes:
+- id: c1
+  cause: 小瓶破裂或小瓶上有裂缝
+  prior: high
+  confirm: 按手册 9.4 检查小瓶是否破裂或有裂缝；同时检查 O 形圈、小瓶螺母及小瓶接触面是否清洁无灰尘。
+  fix: 按手册 9.4-r1：更换小瓶；清洁 O 形圈和小瓶螺母上的小瓶接触面；清洁小瓶上的 O 形圈接触面；确保小瓶边缘和密封件清洁且无灰尘；用手拧紧小瓶螺母。并按 9.4.1 使用新的干燥剂盒执行“修复进水问题”程序，重新投用前目视检查并做泄漏测试。
+  note: 手册安全门：进水时立即停止向仪器输送流体、断开传感器电缆；干燥剂测试卡可能发热，仅当冷却至室温时方可触碰或移除；干燥剂盒进水后作废，必须使用新干燥剂盒；测量头保持垂直，抬起约 10 cm 释放小瓶。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r12（PDF p50 错误）
+    quote: 进水
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r12（PDF p50 说明）
+    quote: 仪器中有水。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r12（PDF p50 解决方法）
+    quote: 应立即停止向仪器输送流体。断开传感器电缆。干燥剂测试卡可能会发热。仅当干燥剂测试卡冷却至室温时才可以触碰或将其移除。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r1（PDF p51 原因）
+    quote: 小瓶破裂或小瓶上有裂缝。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r1（PDF p51 处置）
+    quote: 更换小瓶.
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r1（PDF p51 处置）
+    quote: 清洁 O 形圈和小瓶螺母上的小瓶接触面。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r1（PDF p51 处置）
+    quote: 清洁小瓶上的 O 形圈接触面。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r1（PDF p51 处置）
+    quote: 确保小瓶边缘和密封件清洁且无灰尘。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r1（PDF p51 处置）
+    quote: 用手拧紧小瓶螺母。
+- id: c2
+  cause: 小瓶和测量头之间的绿色 O 形圈缺失或位置不正确
+  prior: high
+  confirm: 按手册 9.4 检查小瓶和测量头之间的绿色 O 形圈是否缺失或位置不正确；检查 O 形圈和小瓶接触面是否清洁无灰尘。
+  fix: 按手册 9.4-r2：确保测量头或清洁装置的 O 形圈处于正确位置；使用工具 LZY906 安装小瓶；清洁 O 形圈和小瓶螺母上的小瓶接触面；清洁小瓶上的 O 形圈接触面；确保小瓶边缘和密封件清洁且无灰尘；用手拧紧小瓶螺母。并按 9.4.1 使用新干燥剂盒执行“修复进水问题”程序，重新投用前目视检查并做泄漏测试。
+  note: 本条为绿色 O 形圈缺失/错位；LZY906 仅为手册安装工具；不套用其他品牌扭矩。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r2（PDF p51 原因）
+    quote: 小瓶和测量头之间的绿色 O 形圈缺失或位置不正确。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r2（PDF p51 处置）
+    quote: 确保测量头或清洁装置的 O 形圈处于正确位置。使用工具 LZY906 安装小瓶。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r2（PDF p51 处置）
+    quote: 清洁 O 形圈和小瓶螺母上的小瓶接触面。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r2（PDF p51 处置）
+    quote: 清洁小瓶上的 O 形圈接触面。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r2（PDF p51 处置）
+    quote: 确保小瓶边缘和密封件清洁且无灰尘。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r2（PDF p51 处置）
+    quote: 用手拧紧小瓶螺母。
+- id: c3
+  cause: 小瓶隔室内部或顶部有水
+  prior: medium
+  confirm: 按手册 9.4 检查小瓶隔室内部或顶部是否有水。
+  fix: 按手册 9.4-r3：使用干净的无尘清洁布清洁小瓶隔室和小瓶隔室的顶部；确保测量头（或自动清洁模块）上没有水；擦干所有可能溢漏的液体，以防水进入小瓶隔室。并按 9.4.1 处理进水错误，重新投用前目视检查并做泄漏测试。
+  note: 不要用湿布/冲洗方式清洁小瓶隔室；禁用有机溶剂或硬物刮擦光学面（按手册安全提示）；进水后干燥剂盒作废。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r3（PDF p51 原因）
+    quote: 小瓶隔室内部或顶部有水。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r3（PDF p51 处置）
+    quote: 使用干净的无尘清洁布清洁小瓶隔室和小瓶隔室的顶部。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r3（PDF p51 处置）
+    quote: 确保测量头（或自动清洁模块）上没有水。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r3（PDF p51 处置）
+    quote: 擦干所有可能溢漏的液体，以防水进入小瓶隔室。
+- id: c4
+  cause: 测量头内侧或小瓶隔室上有很多冷凝水
+  prior: low
+  confirm: 按手册 9.4 检查测量头内侧或小瓶隔室上是否有大量冷凝水。
+  fix: 按手册 9.4-r4：用干净的无尘清洁布擦干水；按 9.4.1 检查/处理进水错误并用新干燥剂盒，重新投用前目视检查并做泄漏测试。
+  note: 冷凝水与干燥系统/干燥剂状态有关；不要自行拆解测量头或干燥系统，检查干燥剂盒并按手册处理。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r4（PDF p51 原因）
+    quote: 测量头内侧或小瓶隔室上有很多冷凝水。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.4-r4（PDF p51 处置）
+    quote: 用干净的无尘清洁布擦干水。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线激光浊度仪，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：仅具资格人员操作；测量头/传感器电缆断电后再拆装；通电时不得直视样品瓶室，激光为 850 nm 1 类、最大 0.55 mW；停流/断流后待样品冷却再维护；接触污水/校准液/清洗剂按 SDS 和现场规程佩戴 PPE，废液按法规处置；小瓶玻璃避免敲击、触碰或刮花；不得让水进入小瓶隔室；拆装测量头/自动清洗模块时保持垂直，抬起约 10 cm 释放小瓶；干燥剂盒进水后作废，必须使用新干燥剂盒；进水错误时立即停止向仪器输送流体、断开传感器电缆，干燥剂测试卡可能发热，仅冷却至室温方可触碰或移除；未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：校准按手册和现场规程，清洁小瓶/测量小瓶室、检查干燥剂盒与自动清洗单元擦拭器、检查流量与管路；具体周期、阈值、清洗剂与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

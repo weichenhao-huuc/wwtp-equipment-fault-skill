@@ -1,0 +1,79 @@
+id: turbidity-analyzer-hach-tu5x00-cleaning-module
+equipment: 在线浊度分析仪（Hach TU5300 sc/TU5400 sc 激光浊度仪）
+applies_to:
+  brand: Hach（哈希）
+  series: TU5300 sc/TU5400 sc 在线激光浊度仪（DOC343.80.90477，08/2021 版本 6）
+  models:
+  - TU5300 sc
+  - TU5400 sc
+title: Hach TU5x00 清洗模块警告/错误——自动清洗单元不正常工作或故障
+phenomenon:
+- 清洗模块
+- 自动清洗单元不正常工作
+- 自动清洗单元发生故障
+- 清洗模块报警
+- 自动清洗模块报警
+- 擦拭器臂不动
+- 擦拭器挂刷未装好
+triage:
+- id: q1
+  ask: 控制器是否显示“清洗模块”消息？警告说明为自动清洗单元不正常工作，错误说明为自动清洗单元发生故障，请按级别/现场检查选择：
+  why: 区分 9.2-r1 警告（先查擦拭器挂刷安装和擦拭器臂上下移动）与 9.3-r2 错误（自动清洗单元故障，联系技术支持），避免把轻微安装问题直接判为模块损坏
+  options:
+  - key: a
+    text: 警告级：自动清洗单元不正常工作
+    conclude:
+    - c1
+  - key: b
+    text: 错误级：自动清洗单元发生故障
+    conclude:
+    - c2
+  - key: c
+    text: 均未检查/说不清/不是该消息
+    other: 本条只覆盖清洗模块警告/错误；若是擦拭器到期，请按“擦拭器更换”条目排查。
+causes:
+- id: c1
+  cause: 自动清洗单元不正常工作（警告级；擦拭器挂刷未正确安装或擦拭器臂不能上下移动）
+  prior: high
+  confirm: 按手册 9.2-r1 检查：确保已正确安装擦拭器挂刷，并检查擦拭器臂是否可以上下移动。
+  fix: 确保已正确安装擦拭器挂刷和擦拭器臂可以上下移动。
+  note: 警告级对应 9.2-r1；若调整为错误级故障，按 c2 联系技术支持。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r1（PDF p49–p50 警告）
+    quote: 清洗模块
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r1（PDF p49–p50 说明）
+    quote: 自动清洗单元不正常工作。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r1（PDF p49–p50 解决方法）
+    quote: 请确保已正确安装擦拭器挂刷和擦拭器臂可以上下移动。
+- id: c2
+  cause: 自动清洗单元发生故障（错误级，联系技术支持）
+  prior: medium
+  confirm: 按手册 9.3-r2 核对错误级“清洗模块”消息；若警告级已排除且错误仍存在，联系技术支持。
+  fix: 按手册：请联系技术支持部门。
+  note: 错误级对应 9.3-r2；不要与擦拭器到期或警告级安装问题混用。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r2（PDF p50 错误）
+    quote: 清洗模块
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r2（PDF p50 说明）
+    quote: 自动清洗单元发生故障。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r2（PDF p50 解决方法）
+    quote: 请联系技术支持部门。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线激光浊度仪，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：仅具资格人员操作；测量头/传感器电缆断电后再拆装；通电时不得直视样品瓶室，激光为 850 nm 1 类、最大 0.55 mW；停流/断流后待样品冷却再维护；接触污水/校准液/清洗剂按 SDS 和现场规程佩戴 PPE，废液按法规处置；小瓶玻璃避免敲击、触碰或刮花；不得让水进入小瓶隔室；拆装测量头/自动清洗模块时保持垂直，抬起约 10 cm 释放小瓶；干燥剂盒进水后作废，必须使用新干燥剂盒；进水错误时立即停止向仪器输送流体、断开传感器电缆，干燥剂测试卡可能发热，仅冷却至室温方可触碰或移除；未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：校准按手册和现场规程，清洁小瓶/测量小瓶室、检查干燥剂盒与自动清洗单元擦拭器、检查流量与管路；具体周期、阈值、清洗剂与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

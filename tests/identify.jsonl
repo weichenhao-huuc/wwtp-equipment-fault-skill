@@ -510,3 +510,7 @@
 {"id": "i512", "text": "在线 pH/ORP 分析仪 校准失败", "expect": "type:ph-orp-analyzer"}
 {"id": "i513", "text": "在线 pH 传感器 温度报警", "expect": "type:ph-orp-analyzer"}
 {"id": "i514", "text": "ORP 探头 斜率过低", "expect": "type:ph-orp-analyzer"}
+{"id": "i515", "text": "在线浊度分析仪 故障", "expect": "type:turbidity-analyzer"}
+{"id": "i516", "text": "Hach TU5300 sc 激光浊度仪 污染警报", "expect": "line:turbidity-analyzer-hach-tu5x00"}
+{"id": "i517", "text": "TU5400 sc 在线浊度传感器 低流量", "expect": "line:turbidity-analyzer-hach-tu5x00"}
+{"id": "i518", "text": "在线激光浊度仪 读数偏高", "expect": "type:turbidity-analyzer"}

@@ -1,0 +1,78 @@
+id: turbidity-analyzer-hach-tu5x00-contamination-alarm
+equipment: 在线浊度分析仪（Hach TU5300 sc/TU5400 sc 激光浊度仪）
+applies_to:
+  brand: Hach（哈希）
+  series: TU5300 sc/TU5400 sc 在线激光浊度仪（DOC343.80.90477，08/2021 版本 6）
+  models:
+  - TU5300 sc
+  - TU5400 sc
+title: Hach TU5x00 污染警报——小瓶或小瓶隔室有污染物
+phenomenon:
+- 污染警报
+- 小瓶污染
+- 小瓶隔室污染
+- 测量小瓶脏污
+- 光学窗污染
+- Contamination alarm
+triage:
+- id: q1
+  ask: 控制器警告/错误列表是否显示“污染警报”且说明“小瓶或小瓶隔室有污染物”？
+  why: 9.2-r15 警告与 9.3-r11 错误内容相同，合并为一条原因但保留两处来源
+  options:
+  - key: a
+    text: 确认：显示“污染警报”且小瓶或小瓶隔室有污染物
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是该消息或未出现该现象
+    other: 本条只覆盖污染警报；若为进水、测量头打开或小瓶未安装，请按对应条目排查。
+  - key: c
+    text: 未查看/说不清
+    other: 本条只覆盖污染警报；若为进水、测量头打开或小瓶未安装，请按对应条目排查。
+causes:
+- id: c1
+  cause: 小瓶或小瓶隔室有污染物
+  prior: high
+  confirm: 核对控制器报警原文“污染警报”及说明“小瓶或小瓶隔室有污染物。”；检查小瓶及小瓶隔室是否有污染物。
+  fix: 按手册：清洁或擦干小瓶和小瓶隔室。
+  note: 警告级 9.2-r15 与错误级 9.3-r11 原文相同，合并为一条原因并保留两条来源；跨品牌案例仅旁证“光学窗口污染→读数不可靠→清洁”，不套用数值。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r15（PDF p49–p50 警告）
+    quote: 污染警报
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r15（PDF p49–p50 说明）
+    quote: 小瓶或小瓶隔室有污染物。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r15（PDF p49–p50 解决方法）
+    quote: 请清洁或擦干小瓶和小瓶隔室。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r11（PDF p50 错误）
+    quote: 污染警报
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r11（PDF p50 说明）
+    quote: 小瓶或小瓶隔室有污染物。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.3-r11（PDF p50 解决方法）
+    quote: 请清洁或擦干小瓶和小瓶隔室。
+  - type: case
+    case_id: basf-ludwigshafen-turbidity-biofouling-2021
+    title: Experiences with ultrasonic cleaning systems for turbidity sensors at BASF's Ludwigshafen wastewater treatment plant
+    author: Xylem Analytics Germany Sales GmbH & Co. KG（WTW）
+    year: 2021
+    venue: Xylem Application Note A200712
+    quote: This has a negative effect on the optical measurement windows of the sensors, as they become contaminated.
+    note: 跨品牌（WTW VisoTurb 700 IQ，非 Hach TU5x00）、跨结构（浸没式光学窗口+内置超声清洗，非小瓶测量室+擦拭器/手动清洗）低置信弱旁证；只旁证光学窗口污染→读数不可靠→清洁，不套用4周/6周、6 m等数值，不挂擦拭器更换/清洗模块，不计型号级覆盖。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线激光浊度仪，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：仅具资格人员操作；测量头/传感器电缆断电后再拆装；通电时不得直视样品瓶室，激光为 850 nm 1 类、最大 0.55 mW；停流/断流后待样品冷却再维护；接触污水/校准液/清洗剂按 SDS 和现场规程佩戴 PPE，废液按法规处置；小瓶玻璃避免敲击、触碰或刮花；不得让水进入小瓶隔室；拆装测量头/自动清洗模块时保持垂直，抬起约 10 cm 释放小瓶；干燥剂盒进水后作废，必须使用新干燥剂盒；进水错误时立即停止向仪器输送流体、断开传感器电缆，干燥剂测试卡可能发热，仅冷却至室温方可触碰或移除；未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：校准按手册和现场规程，清洁小瓶/测量小瓶室、检查干燥剂盒与自动清洗单元擦拭器、检查流量与管路；具体周期、阈值、清洗剂与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

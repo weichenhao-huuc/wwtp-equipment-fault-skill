@@ -1,0 +1,58 @@
+id: turbidity-analyzer-hach-tu5x00-humidity-pcb-sc
+equipment: 在线浊度分析仪（Hach TU5300 sc/TU5400 sc 激光浊度仪）
+applies_to:
+  brand: Hach（哈希）
+  series: TU5300 sc/TU5400 sc 在线激光浊度仪（DOC343.80.90477，08/2021 版本 6）
+  models:
+  - TU5300 sc
+  - TU5400 sc
+title: Hach TU5x00 警告——湿度 PCB SC（仪器内部电子元件受潮）
+phenomenon:
+- 湿度 PCB SC
+- 内部电子元件受潮
+- 湿度PCB SC
+- 电路板受潮
+- 仪器内部受潮
+- HUM PCB SC
+triage:
+- id: q1
+  ask: 控制器警告列表是否显示“湿度 PCB SC”且说明仪器内部电子元件受潮？
+  why: 手册 9.2-r5 警告；与 9.3-r5“湿度 PCB”错误区分
+  options:
+  - key: a
+    text: 确认：显示“湿度 PCB SC”且内部电子元件受潮
+    conclude:
+    - c1
+  - key: b
+    text: 否，不是该消息或未出现该现象
+    other: 本条只覆盖 9.2-r5 湿度 PCB SC 警告；若是 9.3-r5 湿度 PCB 错误，请按对应条目排查。
+  - key: c
+    text: 未查看/说不清
+    other: 本条只覆盖 9.2-r5 湿度 PCB SC 警告；若是 9.3-r5 湿度 PCB 错误，请按对应条目排查。
+causes:
+- id: c1
+  cause: 仪器内部电子元件受潮
+  prior: medium
+  confirm: 核对控制器诊断>TU5x00 sc>报警列表中的“湿度 PCB SC”原文；检查仪器是否进水/潮湿并确认测量是否仍可用。
+  fix: 按手册 9.2-r5：联系技术支持部门；在可用性受限的情况下仍可进行测量。
+  note: 保持“湿度 PCB SC”与 9.3-r5“湿度 PCB”两条独立；本条不写成电路板已损坏，不自行拆机烘干。
+  sources:
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r5（PDF p49–p50 警告）
+    quote: 湿度 PCB SC
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r5（PDF p49–p50 说明）
+    quote: 该仪器的内部电子元件受潮。
+  - type: manual
+    doc: turbidity-analyzer-hach-tu5x00
+    section: 9.2-r5（PDF p49–p50 解决方法）
+    quote: 请联系技术支持部门。在可用性受限的情况下仍可进行测量。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线激光浊度仪，不套用泵的断轴/轴承项；但仪表显示异常、漏电/冒烟/焦糊、异常声响或大量漏水时，按规程立即停机并通知合格人员。手册安全门：仅具资格人员操作；测量头/传感器电缆断电后再拆装；通电时不得直视样品瓶室，激光为 850 nm 1 类、最大 0.55 mW；停流/断流后待样品冷却再维护；接触污水/校准液/清洗剂按 SDS 和现场规程佩戴 PPE，废液按法规处置；小瓶玻璃避免敲击、触碰或刮花；不得让水进入小瓶隔室；拆装测量头/自动清洗模块时保持垂直，抬起约 10 cm 释放小瓶；干燥剂盒进水后作废，必须使用新干燥剂盒；进水错误时立即停止向仪器输送流体、断开传感器电缆，干燥剂测试卡可能发热，仅冷却至室温方可触碰或移除；未确认型号/配置不输出型号级阈值、备件号或替代品牌参数。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：校准按手册和现场规程，清洁小瓶/测量小瓶室、检查干燥剂盒与自动清洗单元擦拭器、检查流量与管路；具体周期、阈值、清洗剂与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

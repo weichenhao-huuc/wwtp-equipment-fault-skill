@@ -1,0 +1,251 @@
+# 通用在线浊度分析仪（在线激光/散射光浊度传感器，未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: turbidity-analyzer
+name: 在线浊度分析仪（在线浊度传感器/浊度仪，未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+  - 检查、拆装测量头、传感器电缆、小瓶或自动清洗单元前必须切断电源并确认安全；出现漏电、冒烟、焦糊、进水、异常声响或大量漏水时立即停机断电并通知合格人员处理。
+  - 通电时不得直视样品瓶室或激光光路；激光类传感器按随机手册的激光安全要求操作，不得擅自打开测量头或光学腔体。
+  - 接触污水、校准液、标准液、清洗剂或干燥剂时按 SDS 和现场规程佩戴防护，废液按法规处置；小瓶为玻璃件，轻取轻放，不得敲击、直接用手触碰破损玻璃或用硬物刮擦光学面。
+  - 显示“进水”错误时立即停止向仪器输送流体并断开传感器电缆；干燥剂测试卡可能发热，仅当冷却至室温时方可触碰或移除；干燥剂盒进水后作废，必须使用新的干燥剂盒。
+  - 拆装测量头或自动清洗模块时保持垂直，按随机手册抬起足够距离释放小瓶，避免冷凝水滴入小瓶隔室或小瓶破裂；重新投用前必须目视检查和泄漏测试。
+  - 控制器只作为报警显示、诊断菜单和输出保持的人机界面；控制器主机、继电器、通信或供电报警不按传感器本体原因处理。读数用于工艺或加药控制且发生异常时，按现场规程改为人工监测并通知运行人员。
+  - 未知品牌/型号不输出量程、流量、温度、压力、电导率、激光功率、清洗/校准周期、干燥剂寿命、扭矩或备件号；具体按铭牌和随机手册核对，不套用其他品牌/型号数值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 控制器报警或现场现象最接近哪一类？
+    options:
+      status:
+        text: 状态指示灯无变化/红色闪烁，或校准/验证启动提示 RFID、校准设置、试管过期
+        next: q_status
+      reading_high:
+        text: 浊度读数过高、超出量程或提示校准范围不适合
+        next: q_reading
+      contamination:
+        text: 污染警报/小瓶或小瓶隔室有污染物
+        next: q_contamination
+      flow:
+        text: 高流量、低流量、无气流或流量相关报警
+        next: q_flow
+      drying:
+        text: 干燥剂盒/干燥机提示、不能调节湿度、湿度传感器或湿度电路板报警
+        next: q_drying
+      cleaning:
+        text: 清洗模块报警或擦拭器更换提示
+        next: q_cleaning
+      head_water:
+        text: 测量头打开、小瓶未安装或进水错误
+        next: q_head_water
+      electronics:
+        text: 激光温度/激光过低、测量单元错误、存储器或自动检查错误
+        next: q_electronics
+      quality:
+        text: 读数漂移、不准、校准异常、其他现象或说不清
+        next: q_quality
+  q_status:
+    ask: 核对控制器提示原文与状态指示灯表现：最符合哪一项？
+    options:
+      rfid:
+        text: 状态指示灯无变化，提示 RFID 通信故障
+        result: o_status_rfid
+      red_flash:
+        text: 状态指示灯红色闪烁，提示校准设置不正确或试管过期
+        result: o_status_calibration
+      unclear:
+        text: 未核对或不是上述提示
+        result: o_need_observation
+  q_reading:
+    ask: 在安全条件下核对读数、量程设置并用独立校准过的便携/实验室浊度计比对水样：最符合哪一项？
+    options:
+      over_range:
+        text: 样品明显高浊/读数高于该型号手册规定量程，或校准范围选择不匹配
+        result: o_high_turbidity
+      normal_sample:
+        text: 独立比对样品正常，怀疑仪表污染、气泡或校准问题
+        result: o_field_check
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_contamination:
+    ask: 在停机、停流并确认安全后检查小瓶和小瓶隔室：是否可见污染物、污渍或残留物？
+    options:
+      confirmed:
+        text: 小瓶或小瓶隔室可见污染物/污渍/残留物
+        result: o_contamination
+      no_visible:
+        text: 未见明显污染物，但污染警报仍存在
+        result: o_need_observation
+      unclear:
+        text: 未检查或无法安全检查
+        result: o_need_observation
+  q_flow:
+    ask: 查看控制器流量读数并检查样水管/流量调节器：最符合哪一项？
+    options:
+      high:
+        text: 流量高于该型号手册规定上限，或流量调节器异常
+        result: o_high_flow
+      low:
+        text: 流量低于该型号手册规定下限但仍有水流
+        result: o_low_flow
+      none:
+        text: 几乎无流量、管路断流或堵塞
+        result: o_no_flow
+      unclear:
+        text: 未核对流量读数或无法确认
+        result: o_need_observation
+  q_drying:
+    ask: 核对控制器干燥/湿度类提示原文与干燥剂盒状态：最符合哪一项？
+    options:
+      desiccant_due:
+        text: 干燥剂盒容量过低、已超过手册使用年限或寿命终止
+        result: o_desiccant
+      drying_fault:
+        text: 仪器不能调节内部湿度，或干燥泵/湿度传感器/湿度电路板报警
+        result: o_drying_fault
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_cleaning:
+    ask: 核对控制器清洗模块提示及自动清洗单元外观：最符合哪一项？
+    options:
+      wiper_due:
+        text: 擦拭器到期/需更换，或擦拭器挂刷/擦拭器臂安装、移动异常
+        result: o_wiper
+      module_fault:
+        text: 清洗模块错误级故障，或更换/调整后仍报警
+        result: o_clean_fault
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_head_water:
+    ask: 核对控制器提示并检查测量头与小瓶隔室：最符合哪一项？
+    options:
+      head_open:
+        text: 测量头处于打开位置
+        result: o_head_open
+      vial_missing:
+        text: 小瓶隔室中没有小瓶或小瓶安装不到位
+        result: o_vial_missing
+      water:
+        text: 显示进水错误，小瓶破裂/开裂、O 形圈缺失/错位、隔室积水或冷凝水
+        result: o_water_intrusion
+      unclear:
+        text: 不是上述情况或无法确认
+        result: o_need_observation
+  q_electronics:
+    ask: 核对控制器激光/测量/存储类提示原文：最符合哪一项？
+    options:
+      laser_temp:
+        text: 激光温度高或仪器周围环境温度过高
+        result: o_laser_temp
+      service:
+        text: 激光过低、激光温度传感器故障、测量单元错误、存储器/自动检查错误，或需要专业维修的电子故障
+        result: o_service
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_quality:
+    ask: 按随机手册核对小瓶/小瓶隔室清洁、流量、干燥剂盒、校准记录并完成允许的外部清洁/校准后：最符合哪一项？
+    options:
+      abnormal_found:
+        text: 发现小瓶/隔室污染、流量异常、干燥剂失效或校准范围不匹配
+        result: o_field_check
+      checked_no_anomaly:
+        text: 上述基础检查均未见异常，读数仍漂移/不准/校准异常
+        result: o_field_check
+      unclear:
+        text: 尚未完成基础检查或无法确认
+        result: o_need_observation
+outcomes:
+  o_status_rfid:
+    level: confirmed
+    title: 状态指示灯无变化/RFID 通信故障
+    finding: 校准/验证启动时状态指示灯无变化，提示 RFID 通信故障；可能为传感器无 RFID 读取器、校准小瓶无 RFID 标签或标签缺陷（按该型号手册核对）。
+    action: 按随机手册核对传感器是否配置 RFID 读取器、校准小瓶是否为带 RFID 标签的合格试管；标签缺陷时更换合格小瓶；不确定型号不套用备件号和校准液型号。
+  o_status_calibration:
+    level: confirmed
+    title: 状态指示灯红色闪烁——校准设置不正确或试管过期
+    finding: 红色闪烁提示校准设置不正确或校准试管过期，属于校准启动/耗材状态问题，不直接判为传感器硬件损坏。
+    action: 按随机手册用规定的校准溶液重新配置校准设置，检查并更换过期试管；复校后确认指示灯与提示恢复，未知型号不套用校准液编号/有效期。
+  o_high_turbidity:
+    level: confirmed
+    title: 样品浊度高于量程或校准范围不匹配
+    finding: 读数高于该型号手册规定量程，或当前校准范围不适合样品浊度值；也可能是工艺样品本身高浊。
+    action: 用独立校准过的便携/实验室浊度计比对水样，确认是工艺高浊还是仪表量程/校准设置问题；按随机手册选择合适量程/校准范围，工艺高浊时通知运行人员调整工艺，未知型号不套用 1000 FNU 等具体量程。
+  o_contamination:
+    level: confirmed
+    title: 小瓶或小瓶隔室有污染物
+    finding: 停机停流检查见小瓶或小瓶隔室有污染物、污渍或残留物，触发污染警报；光学窗口污染可导致读数不可靠。
+    action: 按随机手册清洁或擦干小瓶和小瓶隔室，仅用允许的无尘清洁布/清洁方式，禁止硬物或有机溶剂刮擦光学面；复装后核对报警是否消除，未知型号不套用清洗周期/清洗剂浓度。
+  o_high_flow:
+    level: confirmed
+    title: 样水流量高于该型号手册上限或流量调节器异常
+    finding: 控制器流量读数高于随机手册规定上限，或流量调节器故障，触发高流量警告/影响测量。
+    action: 按随机手册调节流量调节器并确认其无故障；核对样水管路是否异常；具体流量限值以该型号铭牌/手册为准，不套用其他品牌数值。
+  o_low_flow:
+    level: confirmed
+    title: 样水流量低于该型号手册下限
+    finding: 控制器流量读数低于随机手册规定下限但仍有样水流动，可能为管路部分堵塞或流量调节器故障。
+    action: 按随机手册检查样水管堵塞并清除，必要时调节流量调节器并确认其无故障；具体流量限值以该型号铭牌/手册为准，不套用其他品牌数值。
+  o_no_flow:
+    level: confirmed
+    title: 样水断流/几乎无流量
+    finding: 样水管路断流、截断或严重堵塞，控制器显示无流量/无气流类警告。
+    action: 按随机手册检查样水管是否堵塞/截断并清除；确认样水供应和阀位正常后再投用；未知型号不套用流量阈值。
+  o_desiccant:
+    level: confirmed
+    title: 干燥剂盒容量过低、老化或寿命终止
+    finding: 控制器显示干燥剂盒容量过低、已超过手册使用年限或寿命终止；干燥剂失效会影响内部湿度调节。
+    action: 按随机手册更换干燥剂盒并参考干燥剂盒随附文档；确认新干燥剂盒安装正确；未知型号不套用干燥剂寿命年限或备件号。
+  o_drying_fault:
+    level: suspected
+    title: 干燥/湿度系统故障（不能调节湿度、泵/湿度传感器/湿度电路板报警）
+    finding: 控制器提示仪器不能调节内部湿度，或干燥泵、湿度传感器、湿度电路板异常；部分报警下测量仍可用但可靠性/耗材寿命受影响。
+    action: 先确认是否伴随进水错误；按随机手册执行允许的干燥剂盒更换/外部检查，记录报警原文与诊断读数并联系厂家/技术支持；不得自行拆解干燥系统或电路板，未知型号不套用阈值。
+  o_wiper:
+    level: confirmed
+    title: 自动清洗单元擦拭器到期或安装/移动异常
+    finding: 控制器提示擦拭器更换，或清洗模块警告提示擦拭器挂刷未正确安装、擦拭器臂不能上下移动。
+    action: 按随机手册和自动清洗单元随附文档检查/更换擦拭器，确保擦拭器挂刷正确安装、擦拭器臂可上下移动；未配自动清洗单元的型号不套用本条。
+  o_clean_fault:
+    level: suspected
+    title: 自动清洗单元故障（错误级或调整后仍报警）
+    finding: 控制器显示清洗模块错误级故障，或调整/更换擦拭器后仍报警，提示自动清洗单元本身异常。
+    action: 记录报警原文并联系厂家/技术支持；不要自行拆解自动清洗单元或短接其驱动；未知型号不套用备件号。
+  o_head_open:
+    level: confirmed
+    title: 测量头处于打开位置
+    finding: 控制器显示测量头打开；可能为测量头未旋转至关闭位置，或测量头检测器故障。
+    action: 按随机手册将测量头旋转至关闭位置并确认报警消除；若已关闭仍报警，联系厂家/技术支持，不得自行拆解测量头检测器。
+  o_vial_missing:
+    level: confirmed
+    title: 小瓶隔室中没有小瓶或小瓶安装不到位
+    finding: 控制器显示小瓶安装情况错误，检查发现小瓶隔室未装小瓶或安装不到位。
+    action: 停机停流并确认安全后按随机手册安装小瓶，确保小瓶/密封面清洁并正确拧紧；若小瓶破损按进水条目处理，未知型号不套用扭矩/备件号。
+  o_water_intrusion:
+    level: safety
+    title: 仪器进水错误——立即停流断电并检查进水原因
+    finding: 控制器显示进水错误；常见原因为小瓶破裂/开裂、绿色 O 形圈缺失/错位、小瓶隔室内部/顶部有水或冷凝水过多。
+    action: 立即停止向仪器输送流体并断开传感器电缆；干燥剂测试卡可能发热，仅冷却至室温方可触碰或移除；按随机手册使用新干燥剂盒执行进水处理程序，检查/更换小瓶、O 形圈并清洁擦干隔室，重新投用前必须目视检查和泄漏测试；不确定原因或处理后仍报错联系厂家/技术支持。
+  o_laser_temp:
+    level: confirmed
+    title: 激光温度高/仪器周围环境温度过高
+    finding: 控制器显示激光温度高，提示激光温度高于限值或仪器周围环境温度过高。
+    action: 按随机手册降低仪器周围环境温度、检查散热条件，待温度恢复后复核报警；不要自行拆解测量头或激光模块，未知型号不套用温度限值。
+  o_service:
+    level: suspected
+    title: 需专业维修的激光/测量/存储/电子故障
+    finding: 控制器提示激光过低、激光温度传感器故障、测量单元错误、EE 预留出错、存储失败或自动检查未工作等电子/测量类故障。
+    action: 记录控制器报警原文、诊断菜单读数和发生时间，联系厂家/技术支持处理；不得自行拆解测量头、激光模块或更换存储器，不把电子故障写成小瓶污染或校准问题；未知型号不输出阈值/备件号。
+  o_field_check:
+    level: suspected
+    title: 基础检查发现异常或未定位——按手册做现场核对
+    finding: 读数漂移/不准/校准异常，基础检查发现小瓶/隔室污染、流量异常、干燥剂失效或校准范围不匹配，或上述检查未见明确单一原因。
+    action: 按随机手册复核小瓶/小瓶隔室清洁、样水流量、干燥剂盒状态、校准范围与校准记录；只做手册允许的外部清洁/校准，禁止硬物/有机溶剂刮擦或拆解传感器；记录诊断菜单读数与报警原文，仍异常联系厂家/技术支持，未知型号不套用阈值/周期。
+  o_need_observation:
+    level: suspected
+    title: 现象或原因尚不明确——先安全核对报警与基础信息
+    finding: 现有信息不足以确认报警类型、小瓶/隔室状态、流量、干燥剂盒、测量头位置或电子诊断结果。
+    action: 保持安全运行或在输出保持期间改为人工监测，先记录控制器报警原文、诊断菜单读数、流量、校准/维护记录和小瓶/隔室检查结果；涉及进水时先停流断电；不得猜测原因、拆解传感器或输出未知型号的具体阈值/备件号。

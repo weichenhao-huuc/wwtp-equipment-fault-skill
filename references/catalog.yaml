@@ -2455,6 +2455,56 @@ categories:
               - ph-orp-analyzer-hach-phd-analog-calibration-in-progress
               - ph-orp-analyzer-hach-phd-analog-temperature-not-calibrated
 
+      - id: turbidity-analyzer
+        name: 在线浊度分析仪（在线浊度传感器/浊度仪）
+        status: active
+        aka: [在线浊度分析仪, 在线浊度仪, 在线浊度计, 在线浊度传感器, 浊度传感器, 浊度探头, 在线激光浊度仪, 激光浊度仪, 散射光浊度仪, 低量程在线浊度仪, 在线浊度监测仪, turbidity analyzer, online turbidity meter, turbidity sensor, turbidimeter, turbidity-analyzer]
+        typical_locations: [进水在线监测点, 生化池, 二沉池出水, 深度处理, 滤池出水, 消毒池, 排放口, 仪表间, 采样流通池]
+        traits: [90°散射光/360°接收光学测量, 激光光源与光电检测器, 小瓶式测量室/光学窗口, 自动清洗单元或手动清洁, 干燥剂盒/内部干燥系统, 电缆连接控制器, 连续在线浊度测量]
+        excludes: [控制器/变送器主机, 便携式/实验室/台式/手持浊度计, 比色计, 分光光度计, 污泥浓度计/MLSS/TSS/悬浮物分析仪, 污泥界面仪, pH/ORP, 余氯, 溶解氧, COD/氨氮等其他分析仪, 独立采样泵/采样系统, 独立清洗/刮刷/除泡/脱气/恒温/恒流装置, PLC/控制柜, 加药装置, 调节阀]
+        note: 当前只收 Hach TU5300 sc/TU5400 sc 在线激光浊度仪（DOC343.80.90477，08/2021 版本 6）一条 active 系列；不含 Hach 1720E、E+H Turbimax CUS51D、YSI、WTW 等其他品牌/系列，便携式/实验室/台式浊度计，污泥浓度/悬浮物/MLSS 分析仪，控制器/变送器主机（SC200/SC1000/SC4500 等）、独立采样/清洗/除泡/脱气系统或控制柜。测量头、小瓶室/小瓶、光学系统、干燥剂盒、内部干燥系统、传感器电缆与状态指示灯为本体；RFID、自动清洗单元、流量传感器、气泡收集器、校准盖、维修架按手册列为选配/附件，控制器只作显示与菜单背景。
+        lines:
+          - id: turbidity-analyzer-hach-tu5x00
+            brand: Hach（哈希）
+            series: TU5300 sc/TU5400 sc 在线激光浊度仪（DOC343.80.90477，08/2021 版本 6）
+            models: ["TU5300 sc", "TU5400 sc"]
+            status: active
+            manual: turbidity-analyzer-hach-tu5x00
+            aliases: [Hach, 哈希, Hach TU5300 sc, Hach TU5400 sc, TU5300 sc, TU5400 sc, TU5300, TU5400, Hach 浊度仪, 哈希浊度仪, 哈希在线浊度分析仪, 哈希在线激光浊度仪, TU5x00, TU5x00 sc, turbidity-analyzer-hach-tu5x00]
+            note: >-
+              主审裁定：以 Hach 官方 cdn.hach.com 公开中文《TU5300 sc/TU5400 sc 用户手册》（DOC343.80.90477，08/2021 版本 6，56 页）作为唯一 active 主源，provenance 登记 official_pdf。只收 TU5300 sc 与 TU5400 sc 在线激光浊度仪本体及手册所列组成；RFID、自动清洗单元、流量传感器、气泡收集器、校准盖、维修架按手册为选配/附件；不并入 SC 控制器主机、采样式/实验室浊度计、污泥浓度/悬浮物/MLSS 分析仪、独立采样/清洗/除泡/脱气系统或其他品牌/系列。6.3.1 故障排除表 3 行、9.1 设备提示 4 行、9.2 警告 15 行、9.3 错误 12 行、9.4 进水原因 4 类全部入线；同名消息按同一现象合并（擦拭器更换 9.1-r4+9.2-r14；污染警报 9.2-r15+9.3-r11；清洁模块警告/错误 9.2-r1+9.3-r2；浊度太高警告/错误 9.2-r13+9.3-r9；进水 9.3-r12 作现象、9.4-r1–r4 作 4 条原因），最终 30 条条目 / 35 条原因。阈值仅本手册适用：流量 100–1000 mL/min（最佳 200–500）、高流量 >1250、低流量 <75、无气流 <10 mL/min；量程 0–1000 NTU/FNU/TE/F/FTU、0–250 EBC、最大 1000 FNU；样温 2–60 °C、电导率最大 3000 µS/cm；压力 2–40 °C 最大 6 bar、40–60 °C 最大 3 bar；激光 850 nm 1 类、最大 0.55 mW；干燥剂盒“超过两年”为老化警告阈值。中文版两处海拔规格不一致（p5 2000 m vs p12 3100 m）照录不裁定；“干燥机系列”“干燥机停止运行”为中文版译名照录。案例：同型号四要素公开案例 0 篇；跨品牌跨结构低置信弱旁证 1 篇（BASF Ludwigshafen WTW VisoTurb 700 IQ 光学窗口生物膜/水垢污染，仅旁证污染警报 c1 光学污染→读数不可靠→清洁，不套数值、不计型号级覆盖）。
+            entries:
+              - turbidity-analyzer-hach-tu5x00-status-led-no-change
+              - turbidity-analyzer-hach-tu5x00-status-led-red-flash-calibration-setting
+              - turbidity-analyzer-hach-tu5x00-status-led-red-flash-vial-expired
+              - turbidity-analyzer-hach-tu5x00-desiccant-low
+              - turbidity-analyzer-hach-tu5x00-calibration-due
+              - turbidity-analyzer-hach-tu5x00-verification-due
+              - turbidity-analyzer-hach-tu5x00-wiper-replacement-due
+              - turbidity-analyzer-hach-tu5x00-cleaning-module
+              - turbidity-analyzer-hach-tu5x00-desiccant-aging
+              - turbidity-analyzer-hach-tu5x00-dryer-shutdown
+              - turbidity-analyzer-hach-tu5x00-high-flow
+              - turbidity-analyzer-hach-tu5x00-humidity-pcb-sc
+              - turbidity-analyzer-hach-tu5x00-laser-temperature-high
+              - turbidity-analyzer-hach-tu5x00-laser-temperature-sensor
+              - turbidity-analyzer-hach-tu5x00-low-flow
+              - turbidity-analyzer-hach-tu5x00-no-air-flow
+              - turbidity-analyzer-hach-tu5x00-drying-unavailable
+              - turbidity-analyzer-hach-tu5x00-pump
+              - turbidity-analyzer-hach-tu5x00-humidity-sensor
+              - turbidity-analyzer-hach-tu5x00-turbidity-too-high
+              - turbidity-analyzer-hach-tu5x00-contamination-alarm
+              - turbidity-analyzer-hach-tu5x00-auto-check-not-working
+              - turbidity-analyzer-hach-tu5x00-ee-reserved-error
+              - turbidity-analyzer-hach-tu5x00-storage-failure
+              - turbidity-analyzer-hach-tu5x00-humidity-pcb
+              - turbidity-analyzer-hach-tu5x00-laser-too-low
+              - turbidity-analyzer-hach-tu5x00-measurement-cell-error
+              - turbidity-analyzer-hach-tu5x00-measurement-head-open
+              - turbidity-analyzer-hach-tu5x00-vial-installation
+              - turbidity-analyzer-hach-tu5x00-water-intrusion
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]
