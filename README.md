@@ -43,6 +43,7 @@
 │   ├── manuals/                 # 厂家资料逐字摘录（每个 active 系列一份）
 │   ├── faults/                  # 追问树条目 YAML（现象→原因→confirm/fix/sources/safety）
 │   ├── cases/                   # 公开维修案例摘录（L2 旁证，独立文件）
+│   ├── case-boundaries/         # C3 边界记录（未挂载；不作为案例引用，不计覆盖）
 │   ├── unknown-model.md         # 未知型号模式：第一轮现场通用初筛说明
 │   ├── unknown-trees/           # 通用物理因果决策树 YAML（按 catalog 子类逐类一张）
 │   └── standards/               # CJJ 60-2011 安全门条文摘录

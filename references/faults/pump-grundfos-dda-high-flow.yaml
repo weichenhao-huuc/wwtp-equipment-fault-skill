@@ -47,6 +47,14 @@ causes:
     doc: dosing-pump-grundfos-dda
     section: 9 故障查找 9.1.1 计量流量过高 第1行（9.1.1-r1，p32）
     quote: 入口压力高于背压。
+  - type: case
+    case_id: "tomich-wtw-hypochlorite-siphon-overdose-2023"
+    title: "DWQR Incident Summary: Tomich WTW Disinfection Issue（事件编号 13368）"
+    author: "Drinking Water Quality Regulator for Scotland（DWQR）"
+    year: 2023
+    venue: "DWQR 官方事件评估报告（2023-04-28）"
+    note: "跨品牌、无型号、跨现象弱旁证（苏格兰饮用水厂次氯酸钠加药系统，原文未写加药泵品牌/型号/泵型，非 Grundfos DDA）：井口单向阀未正确回座，停厂时原水主管倒排形成负压头，排放侧压力低于常压药箱，次氯酸钠经加药管被虹吸进原水主管造成过量投加；原文只写“negative head with greater pressure than the chlorine dosing valves”，未用“入口压力高于背压”，仅支撑该通用机理（入口侧常压相对高于排放侧负压），不写 DDA 报警/校准/计量管线破损，不套 2.2 mg/L 等数值，不计型号级覆盖。 【审计边界：有条件套用】无品牌次氯酸钠加药系统→DDA，C 级跨品牌"
+    quote: "This created a negative head with greater pressure than the chlorine dosing valves, which lead to hypochlorite siphoning from the storage tanks into the raw water main."
 - id: c2
   cause: 校准有误。
   prior: medium

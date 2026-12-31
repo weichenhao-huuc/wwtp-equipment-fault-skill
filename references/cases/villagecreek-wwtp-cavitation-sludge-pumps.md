@@ -1,5 +1,7 @@
 # 案例：美国 Fort Worth Village Creek 污水厂污泥泵低流量下提前汽蚀、叶轮反复大修，改用 disc pump 后十年无汽蚀（厂商案例，弱旁证）
 
+- **挂载裁定（2026-12-31）：** 已按极弱旁证挂到 `pump-ebara-dkeu-dkexu-noise` c3（汽蚀或涡流）；只借原文直接写到的机理/原因层，具体不套用与限制见 fault 的 source note，不计型号级覆盖。
+
 - 作者：未署名（Discflo 客户案例；引述 Village Creek 高级给水系统机械师 Ken Collingsworth）
 - 标题：How Village Creek Eliminated Clogs and Cut Maintenance With Discflo
 - 来源性质：泵制造商官方客户案例（Discflo 官网；页面未标发布日期）

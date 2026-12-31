@@ -1,5 +1,7 @@
 # 案例：苏格兰 Tomich 水厂次氯酸钠倒虹吸致管网氯超标
 
+- **挂载裁定（2026-12-31）：** 已按极弱旁证挂到 `pump-grundfos-dda-high-flow` c1（入口压力高于背压）；只借原文直接写到的机理/原因层，具体不套用与限制见 fault 的 source note，不计型号级覆盖。
+
 - 作者：Drinking Water Quality Regulator for Scotland（DWQR，苏格兰饮用水水质监管机构），Inspector: Moira Malcolm
 - 标题：DWQR Incident Summary: Tomich WTW Disinfection Issue（事件编号 13368，事件等级 Significant）
 - 期刊 / 收录方：DWQR 官方事件评估报告（PDF，2023-04-28）

@@ -136,6 +136,14 @@ causes:
         doc: ebara-dkeu-dkexu
         section: "7"
         quote: "Cavitation or vortex."
+      - type: case
+        case_id: "villagecreek-wwtp-cavitation-sludge-pumps"
+        title: "Village Creek WWTP 污泥泵提前汽蚀与 Discflo 改造案例"
+        author: "Discflo（厂商案例）"
+        year: 2023
+        venue: "Discflo 厂商公开案例（Fort Worth Village Creek WWTP）"
+        note: "跨品牌、跨结构、厂商自述极弱旁证（初沉池底流污泥离心泵，原文未写品牌/型号，非 EBARA DKEU/DKEXU 潜水排污泵）：低流量（<300 GPM）下提前汽蚀，造成冲击波、快速磨损和反复叶轮大修，改 Discflo 后消除；原文直接写 premature cavitation，但未写噪声/振动症状，仅支撑“汽蚀或涡流”的机理层，不称噪声/振动现象已证实，不套 300 GPM/100 GPM/十年等数值，不计型号级覆盖。 【审计边界：有条件套用】无品牌污泥离心泵→EBARA 潜水排污泵，C 级跨结构；仅汽蚀机理"
+        quote: "**Premature cavitation:** The pumps began to cavitate even at flow rates under 300 GPM, conditions that should have been within a safe operating range. This led to damaging shockwaves, rapid wear, and the need for repeated impeller rebuilds."
   - id: c4
     cause: 管线或基础共振。
     prior: low
