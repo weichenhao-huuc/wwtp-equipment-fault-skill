@@ -1,0 +1,209 @@
+id: cod-analyzer-eh-ca80cod-unreasonable-measurement-value
+equipment: 在线COD分析仪（Endress+Hauser Liquiline System CA80COD 光度比色法化学需氧量分析仪）
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA80COD 光度比色法化学需氧量分析仪（BA01354C/28/ZH/08.24-00）
+  models:
+  - CA80COD-**C4（0...500 mg/l O2，自动量程切换）
+  - CA80COD-**C5（0...5000 mg/l O2，自动量程切换）
+  - CA80COD-**C6（0...5000 mg/l O2，带 1:4 稀释单元）
+  - CA80COD-HR（高量程型，手册正文列出的型号族）
+title: CA80COD 测量值不合理——输入故障、标定/调节失败、无试剂/试样、试剂或标液错误、试剂超质保期、软管连接错误
+phenomenon:
+- 测量值不合理
+- COD 数值异常
+- COD 测值不对
+- 无试剂
+- 标液浓度错误
+- 超质保期
+- 软管接错
+- CA80COD 测量值异常
+triage:
+- id: q1
+  ask: 核对 CA80COD 现场显示/诊断菜单中的报警原文、诊断代码及已做检查，最符合哪一项？
+  why: 按手册原表逐行区分本条的可能原因/诊断代码；不同代码和状态信号对应不同处置，不能混写。
+  options:
+  - key: a
+    text: 不合理的测量值——可能原因：输入故障
+    conclude:
+    - c1
+  - key: b
+    text: 不合理的测量值——可能原因：标定/调节失败
+    conclude:
+    - c2
+  - key: c
+    text: 不合理的测量值——可能原因：无试剂/试样
+    conclude:
+    - c3
+  - key: d
+    text: 不合理的测量值——可能原因：试剂错误
+    conclude:
+    - c4
+  - key: e
+    text: 不合理的测量值——可能原因：标液浓度错误
+    conclude:
+    - c5
+  - key: f
+    text: 不合理的测量值——可能原因：试剂已经超过质保期
+    conclude:
+    - c6
+  - key: g
+    text: 不合理的测量值——可能原因：软管系统连接错误
+    conclude:
+    - c7
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对现场显示/诊断代码与报警原文，不套用本条原因。
+causes:
+- id: c1
+  cause: 不合理的测量值——可能原因：输入故障
+  prior: high
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「输入故障」，按测试和/或补救措施逐项检查：‣ 将Memocheck Sim CYP03D 连接至输入，进行输入信号的功能检查。
+  fix: ‣ 将Memocheck Sim CYP03D 连接至输入，进行输入信号的功能检查。
+  note: 11.1.3-r5（11.1.3 设备类故障，p113）；问题：不合理的测量值；可能原因：输入故障。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r5（问题；p113）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r5（可能的原因；p113）
+    quote: 输入故障
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r5（测试和/或补救措施；p113）
+    quote: ‣ 将Memocheck Sim CYP03D 连接至输入，进行输入信号的功能检查。
+- id: c2
+  cause: 不合理的测量值——可能原因：标定/调节失败
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「标定/调节失败」，按测试和/或补救措施逐项检查：‣ 重新标定
+  fix: ‣ 重新标定
+  note: 11.1.3-r6（11.1.3 设备类故障，p113）；问题：不合理的测量值；可能原因：标定/调节失败。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r6（问题；p113）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r6（可能的原因；p113）
+    quote: 标定/调节失败
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r6（测试和/或补救措施；p113）
+    quote: ‣ 重新标定
+- id: c3
+  cause: 不合理的测量值——可能原因：无试剂/试样
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「无试剂/试样」，按测试和/或补救措施逐项检查：3. 检查试样
+  fix: 3. 检查试样
+  note: 11.1.3-r7（11.1.3 设备类故障，p113）；问题：不合理的测量值；可能原因：无试剂/试样。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r7（问题；p113）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r7（可能的原因；p113）
+    quote: 无试剂/试样
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r7（测试和/或补救措施；p113）
+    quote: 3. 检查试样
+- id: c4
+  cause: 不合理的测量值——可能原因：试剂错误
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「试剂错误」，按测试和/或补救措施逐项检查：‣ 检查测量参数设置和使用的试剂
+  fix: ‣ 检查测量参数设置和使用的试剂
+  note: 11.1.3-r9（11.1.3 设备类故障，p113）；问题：不合理的测量值；可能原因：试剂错误。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r9（问题；p113）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r9（可能的原因；p113）
+    quote: 试剂错误
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r9（测试和/或补救措施；p113）
+    quote: ‣ 检查测量参数设置和使用的试剂
+  - type: case
+    case_id: wuhu-mingyuan-wwtp-cod-silver-reagent-2021
+    title: 关于芜湖铭源污水处理有限公司出水 COD 值超标核查情况的报告
+    author: 芜湖市湾沚区生态环境分局
+    year: 2021
+    venue: 芜湖市人民政府官网
+    quote: 硫酸银试剂被污染对在线监测结果产生干扰, 导致3月19日在线监测结果超标
+    note: 跨品牌/无型号/无原理弱旁证：仅借“硫酸银试剂污染→测量偏高→更换试剂、清洗管路、重新校准后恢复”，旁证 CA80COD 手册 r9“试剂错误”；不把“设备未做样延续上一组数据”硬挂 216/951..958 保持激活，不套用超标倍数或 659.5 mg/L，不计型号级覆盖。
+  - type: case
+    case_id: zhangye-nanhua-wwtp-cod-reagent-masking-2023
+    title: 关于高台县南华污水处理厂排污口在线数据超标问题核查情况的报告
+    author: 张掖市生态环境局高台分局
+    year: 2023
+    venue: 张掖市人民政府官网
+    quote: 化学需氧量检测仪器试剂1 中掩蔽剂浓度不够,导致仪器检测数据与实际水样浓度相差较大
+    note: 跨品牌/无型号/无原理弱旁证：仅借“试剂1 掩蔽剂浓度不足→测量偏差→调整试剂并重新标定后恢复”，旁证 CA80COD 手册 r9“试剂错误”；不把氯离子干扰、掩蔽剂配方写成手册原因，不套用 63.019 mg/L、0.115 倍，不计型号级覆盖。
+- id: c5
+  cause: 不合理的测量值——可能原因：标液浓度错误
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「标液浓度错误」，按测试和/或补救措施逐项检查：检查标液浓度设定值
+  fix: 检查标液浓度设定值
+  note: 11.1.3-r10（11.1.3 设备类故障，p113）；问题：不合理的测量值；可能原因：标液浓度错误。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r10（问题；p113）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r10（可能的原因；p113）
+    quote: 标液浓度错误
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r10（测试和/或补救措施；p113）
+    quote: 检查标液浓度设定值
+- id: c6
+  cause: 不合理的测量值——可能原因：试剂已经超过质保期
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「试剂已经超过质保期」，按测试和/或补救措施逐项检查；手册原文补救措施单元格为空，不补造处置。
+  fix: 手册原文补救措施单元格为空（不补造处置）。
+  note: 11.1.3-r11（11.1.3 设备类故障，p113）；问题：不合理的测量值；可能原因：试剂已经超过质保期。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r11（问题；p113）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r11（可能的原因；p113）
+    quote: 试剂已经超过质保期
+- id: c7
+  cause: 不合理的测量值——可能原因：软管系统连接错误
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「软管系统连接错误」，按测试和/或补救措施逐项检查：‣ 对照软管安装连接图检查软管系统（参见“调试”章节）。
+  fix: ‣ 对照软管安装连接图检查软管系统（参见“调试”章节）。
+  note: 11.1.3-r12（11.1.3 设备类故障，p114）；问题：不合理的测量值；可能原因：软管系统连接错误。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r12（问题；p114）
+    quote: 不合理的测量值
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r12（可能的原因；p114）
+    quote: 软管系统连接错误
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.1.3-r12（测试和/或补救措施；p114）
+    quote: ‣ 对照软管安装连接图检查软管系统（参见“调试”章节）。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线湿化学 COD 分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂大量泄漏或机柜异常时，按规程立即停机断电并通知合格人员。手册安全门：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务和维护未完成前不得打开柜门；打开设备前确保断电；端子接线前必须断电；拆除软管前确保无运行或即将启动程序并切换手动模式；穿戴防护服/护目镜/防护手套，试剂溢洒用一次性布擦拭并清水冲洗；仅用原装备件，未在手册描述的维修仅由 E+H 或其服务机构执行；非户外型号不得在户外安装运行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：每周目视检查稀释容器/更改阀软管位置；按手册维护计划更换试剂、标液、滤网、柱塞泵、软管、反应器 O 型圈等，维护后按手册执行零点校正/标定；具体周期、试剂/标液牌号、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 CA80COD 数值。

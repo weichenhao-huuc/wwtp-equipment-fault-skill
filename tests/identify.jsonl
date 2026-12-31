@@ -530,3 +530,7 @@
 {"id": "i532", "text": "E+H CA80TP 总磷分析仪 标定失败", "expect": "line:total-phosphorus-analyzer-eh-ca80tp"}
 {"id": "i533", "text": "CA80TP 光度计失效 717", "expect": "line:total-phosphorus-analyzer-eh-ca80tp"}
 {"id": "i534", "text": "湿化学光度比色法总磷分析仪 消解反应器温度过高", "expect": "type:total-phosphorus-analyzer"}
+{"id":"i535","text":"在线COD分析仪 故障","expect":"type:cod-analyzer"}
+{"id":"i536","text":"E+H CA80COD 分析仪 定量失败","expect":"line:cod-analyzer-eh-ca80cod"}
+{"id":"i537","text":"CA80COD 安全盖板打开 378","expect":"line:cod-analyzer-eh-ca80cod"}
+{"id":"i538","text":"湿化学光度比色法化学需氧量分析仪 标定失败","expect":"type:cod-analyzer"}

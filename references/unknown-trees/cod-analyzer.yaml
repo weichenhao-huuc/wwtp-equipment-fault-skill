@@ -1,0 +1,554 @@
+# 通用在线 COD 分析仪（湿化学光度比色法，未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: cod-analyzer
+name: 在线 COD 分析仪（湿化学光度比色法，未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+- 安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；打开设备前确保断电并挂牌，端子接线前必须断电，服务和维护未完成前不得打开柜门。
+- 出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂大量泄漏或反应器/样品预热温度持续上升时，立即停机断电、撤离人员并通知合格人员，按现场应急规程处理。
+- 拆除软管前必须确保系统无正在运行或即将启动的程序（如泵取样/定量/消解），切换手动模式；接触污水、试剂、标液、清洗液或化学品时按 SDS 和现场规程穿戴防护服、护目镜、防护手套，试剂溢洒用一次性布擦拭并清水冲洗，废液按当地法规处置。
+- 清洁只按随机手册允许的方法和清洗剂进行，禁止浓酸浓碱、有机清洗液和高压蒸汽清洗；未在手册描述的维修仅由制造商/服务机构执行，仅用原装备件，不自行拆解分析仪或带电作业。
+- 信号状态 F=故障、S=超出规格、M=需要维护、C=功能检查；不得把 M/C 类提示写成停机级故障；关闭诊断信息只隐藏显示，不代表故障消失。输出保持或测量异常期间不得盲目依赖该信号做自动控制/加药，按现场规程改人工监测并通知运行人员。
+- 未知品牌/型号不输出测量范围、准确度、检出限、标液/试剂浓度、标定/维护周期、泵管/磨损件寿命、温度/压力/流量限值、清洗剂浓度或备件号；具体按铭牌和随机手册核对，不套用其他品牌/型号数值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场报警或现象最接近哪一类？
+    options:
+      display:
+        text: 显示屏不亮、数值恒定不变、无法操作仪表
+        next: q_display
+      value:
+        text: 测量值不合理、标定失败/失效、测量值超出规格、无法启动测量/标定
+        next: q_value
+      photometer:
+        text: 光度计失效报警，或比色皿污染/覆盖报警
+        next: q_photometer
+      liquid:
+        text: 试剂/标液/清洗液液位低或过期、无样品、泄漏、废液桶满
+        next: q_liquid
+      metering:
+        text: 计量单元故障、定量失败、泵超时、泵管或磨损件寿命、电磁阀故障
+        next: q_metering
+      thermal:
+        text: 反应器或样品预热温度异常、温度传感器、冷却/加热单元、风扇或电子模块温度异常
+        next: q_thermal
+      cover:
+        text: 安全盖板打开或安全盖板故障
+        next: q_cover
+      electrical:
+        text: 电流输出故障/无电流输出、输出保持、功耗/内部电压、设备内部/电子模块报警
+        next: q_electrical
+      valve:
+        text: 电磁阀故障
+        result: o_valve_fault
+      other:
+        text: 其他现象或说不清
+        result: o_need_observation
+  q_display:
+    ask: 在保证安全的前提下核对显示屏与供电、接线状态：最符合哪一项？
+    options:
+      power:
+        text: 显示屏不亮，未接通电源或基本模块故障
+        result: o_display_power
+      freeze:
+        text: 有数值但恒定不变/无法操作，模块接线错误或操作系统禁用
+        result: o_display_freeze
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_value:
+    ask: 核对报警原文与测量/标定状态：最符合哪一项？
+    options:
+      unreasonable:
+        text: 提示测量值不合理，可能涉及输入、标定、试剂/试样、试剂/标液或软管连接
+        next: q_unreasonable
+      calibration:
+        text: 标定失败、标定不可靠、最近一次标定失效或标定日期过久
+        next: q_calibration
+      process_range:
+        text: 测量值超出规格范围（不确定或无效）
+        next: q_process_range
+      cannot_start:
+        text: 无法启动测量/标定
+        next: q_cannot_start
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_unreasonable:
+    ask: 核对设备错误表原因与现场检查：最符合哪一项？
+    options:
+      reagent:
+        text: 无试剂/试样，或试剂/标液抽取不足，需查液位、试剂软管、试样和连接头
+        result: o_reagent_supply
+      calibration_failed:
+        text: 标定/调节失败，需要重新标定
+        result: o_calibration_failed
+      dirty_cuvette:
+        text: 比色皿脏污，需清洁并重新标定
+        result: o_cuvette_dirty
+      wrong_reagent:
+        text: 试剂错误，需核对测量参数设置和使用的试剂
+        result: o_reagent_wrong
+      wrong_standard:
+        text: 标液浓度错误，需检查标液浓度设定值
+        result: o_standard_wrong
+      expired:
+        text: 试剂已超过质保期
+        result: o_reagent_expired
+      tubing:
+        text: 软管系统连接错误，需对照软管安装连接图检查
+        result: o_tubing_connection
+      input_fault:
+        text: 输入故障，需按随机手册做输入信号功能检查
+        result: o_input_check
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_calibration:
+    ask: 核对标定历史与报警原文：最符合哪一项？
+    options:
+      expired:
+        text: 最近一次标定已失效/日期过久，仍可测量，可能因手动干预自动标定
+        result: o_calibration_expired
+      failed:
+        text: 标定失败或标定不可靠，可能因不满足稳定性标准
+        result: o_calibration_failed
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_process_range:
+    ask: 核对状态信号：是超出规格警告还是故障？
+    options:
+      warning:
+        text: S（超出规格）：测量值超出规格范围但测量值不确定
+        result: o_process_warning
+      fault:
+        text: F（故障）：测量值超出规格范围且测量值无效
+        result: o_process_fault
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_cannot_start:
+    ask: 核对无法启动时的提示与当前工作模式：最符合哪一项？
+    options:
+      in_progress:
+        text: 操作仍在进行中
+        result: o_operation_in_progress
+      sample_bottle:
+        text: 未正确使用采样瓶，需检查状态
+        result: o_sample_bottle
+      no_sample:
+        text: 无水样；检查水样供给是否充足
+        result: o_no_sample
+      fieldbus:
+        text: 仪表处于现场总线模式，无法进行手动操作
+        result: o_fieldbus_mode
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_photometer:
+    ask: 核对光度计/比色皿报警原文：最符合哪一项？
+    options:
+      failure:
+        text: 光度计失效/故障（可能光源断电或未接通电源）
+        result: o_photo_failure
+      contamination:
+        text: 比色皿脏污或严重污染
+        result: o_cuvette_contamination
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_liquid:
+    ask: 核对液位、样品、泄漏与废液桶状态：最符合哪一项？
+    options:
+      liquid_low:
+        text: 试剂/标液/清洗液液位低或质保期已过
+        result: o_liquid_low
+      no_sample:
+        text: 无样品/进样中断，吸液管道堵塞或泄漏、无进样
+        result: o_no_sample
+      leak:
+        text: 检测到泄漏，需检查软管、连接、电磁阀、泄漏传感器和排水口
+        result: o_leak
+      waste_full:
+        text: 废液桶满或废液桶未放置/未正确放置
+        result: o_waste_full
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_metering:
+    ask: 核对计量、定量、泵与磨损件报警：最符合哪一项？
+    options:
+      unit:
+        text: 计量单元/定量单元故障
+        result: o_metering_unit
+      failure:
+        text: 定量失败，进样过程错误
+        result: o_metering_failure
+      timeout:
+        text: 进样柱塞泵/液体管理器超时，可能光电隔栅故障或堵塞
+        result: o_pump_timeout
+      wear:
+        text: 泵管接近使用寿命或磨损件接近/超过使用寿命
+        next: q_wear
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_wear:
+    ask: 核对泵管/磨损件提示级别：最符合哪一项？
+    options:
+      tubing_life:
+        text: 泵管接近使用寿命（维护级）
+        result: o_tubing_life
+      wear_warning:
+        text: 磨损件几乎接近使用寿命（维护级）
+        result: o_wear_warning
+      wear_fault:
+        text: 磨损件超过使用寿命（故障级）
+        result: o_wear_fault
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_thermal:
+    ask: 核对温控类报警与部件：最符合哪一项？
+    options:
+      reactor_low:
+        text: 反应器温度过低
+        result: o_reactor_low
+      reactor_high:
+        text: 反应器温度过高
+        result: o_reactor_high
+      sensor:
+        text: 反应器/比色皿/样品预热系统的温度传感器故障
+        result: o_temp_sensor
+      preheat:
+        text: 样品预热温度低或高
+        next: q_preheat
+      cabinet:
+        text: 风扇故障、冷却/加热单元故障、外壳温度超范围或电子模块温度高
+        next: q_cabinet
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_preheat:
+    ask: 核对样品预热温度提示：最符合哪一项？
+    options:
+      low:
+        text: 未达到样品预热温度，需检查保险丝、电缆和连接头
+        result: o_preheat_low
+      high:
+        text: 样品预热温度过高，需监测样品温度并按需切断电源
+        result: o_preheat_high
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_cabinet:
+    ask: 核对柜内/冷却加热报警原文：最符合哪一项？
+    options:
+      fan:
+        text: 风扇故障
+        result: o_fan_fault
+      cooling_env:
+        text: 超出外壳温度范围，需检查安装条件和环境温度
+        result: o_cooling_env
+      cooling_fault:
+        text: 冷却/加热单元故障，未达到设定温度范围
+        result: o_cooling_fault
+      module_temp:
+        text: 电子模块温度高（维护级）
+        result: o_module_temp
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_cover:
+    ask: 核对安全盖板报警原文：最符合哪一项？
+    options:
+      open:
+        text: 安全盖板打开
+        result: o_cover_open
+      fault:
+        text: 安全盖板故障
+        result: o_cover_fault
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_electrical:
+    ask: 核对输出、供电、内部设备报警：最符合哪一项？
+    options:
+      output:
+        text: 电流输出故障、无电流输出或输出保持
+        next: q_output
+      power:
+        text: 总功耗过高或内部电压超出有效范围
+        result: o_power_fault
+      internal:
+        text: 设备内部故障、软件错误或电子模块/显示单元故障
+        next: q_internal
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_output:
+    ask: 核对电流输出与保持状态：最符合哪一项？
+    options:
+      fault:
+        text: 电流输出故障电流值（调节错误、负载过大、回路泄漏或对地短路）
+        result: o_current_output_fault
+      no_output:
+        text: 无电流输出信号（基本模块故障）
+        result: o_no_current_output
+      hold:
+        text: 输出值和测量通道处于保持状态
+        result: o_output_hold
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_internal:
+    ask: 核对设备内部/模块报警原文：最符合哪一项？
+    options:
+      device:
+        text: 设备故障/设备内部错误
+        result: o_device_fault
+      module:
+        text: 电子模块故障、模块不能通信、模块类型不兼容或模块参数设置错误
+        result: o_module_fault
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+outcomes:
+  o_display_power:
+    level: confirmed
+    title: 显示屏不亮——未接通电源或基本模块故障
+    finding: 显示屏不亮，手册设备错误表列为未接通电源或基本模块故障；不先判定为显示屏本身损坏。
+    action: 由合格电工确认供电与接线，检查电源是否接通；供电正常仍不亮时按随机手册排查基本模块并由授权人员处理，不自行拆修。
+  o_display_freeze:
+    level: suspected
+    title: 显示数值恒定不变或无法操作——核对模块接线/重启
+    finding: 有数值显示但恒定不变和/或无法操作，可能为模块接线错误或操作系统处于禁用状态。
+    action: 断电确认安全后检查模块和接线；按随机手册关闭仪表后重启；无效时联系厂家/授权服务，不自行拆解。
+  o_reagent_supply:
+    level: confirmed
+    title: 无试剂/试样或试剂/标液抽取不足
+    finding: 测量值不合理，可能为无试剂/试样；按手册检查液位、试剂软管、试样及所有连接头。
+    action: 核对试剂/标液/清洗液液位与质保期，检查试剂软管、试样和连接头并按需拧紧；具体周期/维护包以随机手册和现场规程为准，未知型号不套数值。
+  o_calibration_failed:
+    level: confirmed
+    title: 标定失败或标定不可靠——优先核对设置并重新手动标定
+    finding: 标定失败/调节失败或标定不可靠，手册列可能原因为不满足稳定性标准；需检查设置并重新标定，同时检查试剂软管。
+    action: 按随机手册检查标定设置、试剂软管和标定流程，重新执行手动标定；仍失败联系厂家/授权服务，不把临时中断当成校准完成，不自行修改未核对的参数。
+  o_cuvette_dirty:
+    level: confirmed
+    title: 比色皿脏污——清洁并重新标定
+    finding: 测量值不合理可能由比色皿脏污引起；手册设备类故障处置为先标定、再手动清洗并随后重新标定。
+    action: 按随机手册使用标液标定，随后进行手动清洗，清洗后再次使用标液标定；清洗剂和方法仅按随机手册，不硬刮比色皿。
+  o_cuvette_contamination:
+    level: confirmed
+    title: 比色皿严重污染——清洗并重新标定
+    finding: 诊断提示比色皿覆盖/严重污染，可能已无法可靠测量或无法继续测量；先按维护/故障级别区分，不把维护级提示写成已停机故障。
+    action: 按随机手册手动清洗分析仪，清洗后重新标定；故障级或清洗后仍不能恢复时联系厂家/授权服务，不把清洗当成已排除其他故障。
+  o_reagent_wrong:
+    level: confirmed
+    title: 试剂错误——核对测量参数设置和使用的试剂
+    finding: 测量值不合理，手册设备错误表将可能原因列为试剂错误。
+    action: 核对控制器测量参数设置与所用试剂牌号/类型是否匹配，按随机手册和试剂说明纠正；未知型号不输出具体试剂牌号或配方。
+  o_standard_wrong:
+    level: confirmed
+    title: 标液浓度错误——核对标液浓度设定值
+    finding: 测量值不合理，可能由标液浓度设定值与实际标液不匹配引起。
+    action: 核对标液瓶标签、当前标液浓度与控制器设定值是否一致，按随机手册修正并重新标定；不套用其他品牌量程/标液浓度。
+  o_reagent_expired:
+    level: suspected
+    title: 试剂已超过质保期
+    finding: 设备错误表将试剂超过质保期列为测量值不合理的可能原因；该行手册未给具体补救措施。
+    action: 核对试剂有效期与现场维护记录，按随机手册和试剂说明更换试剂并重新标定；具体处置以随机手册和厂家服务为准，不自行推断。
+  o_tubing_connection:
+    level: suspected
+    title: 软管系统连接错误——对照安装连接图检查
+    finding: 测量值不合理，可能为软管系统连接错误。
+    action: 在断电/安全确认后对照随机手册软管安装连接图检查软管走向和连接，按手册纠正；不自行改接未标识管路。
+  o_input_check:
+    level: suspected
+    title: 输入故障——按手册做输入信号功能检查
+    finding: 设备错误表将输入故障列为测量值不合理的可能原因，并指向过程类错误/输入信号功能检查。
+    action: 按随机手册使用规定信号源/检查程序核对输入信号，检查输入模块与接线；测试异常时联系厂家/授权服务，不把输入故障写成电极或光度计损坏。
+  o_calibration_expired:
+    level: confirmed
+    title: 最近一次标定已失效或日期过久
+    finding: 诊断提示最近一次标定失效/日期过于久远，仍可测量；可能因手动干预自动标定；状态为需要维护。
+    action: 按随机手册手动标定分析仪并检查设备设置，核对自动标定是否被干预；未知型号不套用标定周期。
+  o_process_warning:
+    level: confirmed
+    title: 测量值超出规格范围（警告级，测量值不确定）
+    finding: 状态 S 警告提示测量值超出规格范围、测量值不确定，但仪表仍可测量。
+    action: 按随机手册检查测量范围设置并重新标定系统；确认工艺水样是否超出当前量程，必要时按手册调整量程，未知型号不套用具体量程。
+  o_process_fault:
+    level: confirmed
+    title: 测量值超出规格范围（故障级，测量值无效）
+    finding: 状态 F 故障提示测量值超出规格范围且测量值无效，不能继续依赖该测量值。
+    action: 按随机手册检查测量范围设置并重新标定系统；故障期间按现场规程改人工监测并通知运行人员，仍无效联系厂家/授权服务。
+  o_operation_in_progress:
+    level: confirmed
+    title: 无法启动测量/标定——操作仍在进行中
+    finding: 手册设备错误表将“操作仍在进行中”列为无法启动测量/标定的可能原因；该行未给具体补救措施。
+    action: 等待当前操作结束并核对运行状态，不重复强行启动；仍无法启动时按随机手册通用流程记录并联系厂家/授权服务。
+  o_sample_bottle:
+    level: confirmed
+    title: 无法启动——未正确使用采样瓶
+    finding: 手册设备错误表将未正确使用采样瓶列为无法启动测量/标定的可能原因。
+    action: 按随机手册检查采样瓶状态和放置方式，按手册纠正后重试；不自行改造采样瓶或管路。
+  o_no_sample:
+    level: confirmed
+    title: 无水样/进样中断——核对水样供给、吸液管道和粗过滤
+    finding: 无法启动时提示无水样（手册处置为检查水样供给是否充足），或运行中提示无样品、吸入过程进样中断，可能为吸液管道堵塞/泄漏或无进样。
+    action: 安全确认后检查水样供给是否充足、吸液管道、粗过滤和进样是否中断/泄漏，清理或修复并按随机手册复位；不套用其他型号的滤芯/管路规格。
+  o_fieldbus_mode:
+    level: confirmed
+    title: 无法启动——仪表处于现场总线模式，无法手动操作
+    finding: 手册设备错误表将仪表处于现场总线模式列为无法手动操作的可能原因；该行未给具体补救措施。
+    action: 确认当前控制模式与现场总线/远程控制状态，由授权人员按随机手册切换至允许手动操作的模式后再试；不擅自断线或改总线参数。
+  o_photo_failure:
+    level: confirmed
+    title: 光度计失效/故障——可能光源断电或未接通电源
+    finding: 诊断提示光度计故障，手册列可能原因为光源断电或光源未接通电源；不得自行扩展为光源漂移/检测器故障。
+    action: 由合格人员检查供电与连接，按随机手册联系厂家/授权服务并提供诊断代码；不自行拆解或更换光源。
+  o_liquid_low:
+    level: confirmed
+    title: 液体液位低或质保期已过（警告/报警级）
+    finding: 诊断提示液体即将耗尽，可能为一种或多种液体液位低或质保期已过；警告/报警级仍可测量。
+    action: 核对试剂/标液/清洗液液位和有效期，按随机手册加满或更换对应液体并复位工作小时计数器；不套用其他品牌试剂浓度或更换周期。
+  o_leak:
+    level: safety
+    title: 泄漏检测报警——先隔离泄漏并检查软管/连接/电磁阀/排水口
+    finding: 诊断提示检测到样品预处理单元或分析仪泄漏；泄漏可能涉及带压/带电和污染介质，先保证人员安全。
+    action: 立即按现场规程隔离/停机并防滑防污染，由授权人员检查软管、连接、电磁阀、泄漏传感器和分析仪排水口，更换故障部件并复位计数；未确认安全前不得带电拆修。
+  o_waste_full:
+    level: confirmed
+    title: 废液桶满或废液桶未放置/未正确放置
+    finding: 诊断提示废液桶满或废液桶未放置/未正确放置；属于分析仪废液收集侧，不写成排水管路堵塞。
+    action: 按随机手册更换/清空废液桶并正确放置，确认废液液位检测复位后再启动测量；废液按当地法规处置，不自行改接排放管路。
+  o_metering_unit:
+    level: confirmed
+    title: 计量单元/定量单元故障
+    finding: 诊断提示计量单元/定量单元故障，属于分析仪进样定量部件；手册未在该代码下给出完整拆修步骤。
+    action: 安全确认后按随机手册检查计量单元/定量单元及连接，记录诊断代码联系厂家/授权服务；不自行拆解计量部件或更换非原厂件。
+  o_metering_failure:
+    level: confirmed
+    title: 定量失败——进样过程错误
+    finding: 诊断提示定量失败，手册列可能原因为进样过程错误；先核对进样管路、计量单元和样品供给，不直接判为光度计故障。
+    action: 安全确认后按随机手册检查进样过程、计量单元、样品供给与管路是否堵塞/泄漏，按手册复位并重试；仍失败联系厂家/授权服务。
+  o_pump_timeout:
+    level: confirmed
+    title: 进样柱塞泵/液体管理器超时——可能光电隔栅故障或堵塞
+    finding: 诊断提示进样柱塞泵/液体管理器超时，手册列可能原因为光电隔栅故障或堵塞。
+    action: 安全确认后按随机手册联系厂家/授权服务并检查堵塞/光电隔栅，不自行拆解柱塞泵或液体管理器；不得把超时直接写成泵电机烧坏。
+  o_tubing_life:
+    level: confirmed
+    title: 泵管接近使用寿命（维护级）
+    finding: 诊断提示接近泵软管使用寿命，状态为需要维护。
+    action: 查询工作时间信息，按随机手册计划更换泵管并在更换后复位工作时间；不套用其他型号泵管寿命数值。
+  o_wear_warning:
+    level: confirmed
+    title: 磨损件几乎接近使用寿命（维护级）
+    finding: 诊断提示一个或多个磨损件几乎接近使用寿命，状态为需要维护。
+    action: 核对工作时间信息，计划更换问题磨损件并在更换后按随机手册复位计数器；不套用其他型号寿命数值。
+  o_wear_fault:
+    level: confirmed
+    title: 磨损件超过使用寿命（故障级）
+    finding: 诊断提示一个或多个磨损件超过使用寿命，状态为故障。
+    action: 按随机手册更换问题磨损件并复位计数器；更换后重新标定并确认测量恢复，仍报警联系厂家/授权服务。
+  o_reactor_low:
+    level: confirmed
+    title: 反应器温度过低
+    finding: 诊断提示反应器温度过低，可能影响消解/反应；手册未在该代码下给出完整处置。
+    action: 记录诊断代码并联系厂家/授权服务，检查反应器加热与温度传感器；未确认安全前不得触碰反应器或自行改接加热回路。
+  o_reactor_high:
+    level: safety
+    title: 反应器温度过高——先监测/切断加热并联系合格人员
+    finding: 诊断提示反应器温度过高，反应器处于高温/带压风险，手册未在该代码下给出完整处置。
+    action: 按现场规程停止运行并切断加热电源，待反应器冷却后再由授权人员检查；不得在高温/带压状态下打开反应器或管路，立即通知合格人员。
+  o_temp_sensor:
+    level: confirmed
+    title: 温度传感器故障——反应器/比色皿/样品预热系统
+    finding: 诊断提示反应器、比色皿或样品预热系统中的温度传感器发生故障。
+    action: 记录诊断代码并联系厂家/授权服务；由授权人员检查温度传感器及连接，不自行拆解加热/反应部件。
+  o_preheat_low:
+    level: confirmed
+    title: 未达到样品预热温度（超出规格）
+    finding: 诊断提示未达到样品预热温度，状态 S；手册处置为检查保险丝、电缆和连接头。
+    action: 断电确认安全后由合格电工检查保险丝、电缆和连接头，按随机手册处理；不确定时联系厂家/授权服务，不擅自加大加热功率。
+  o_preheat_high:
+    level: safety
+    title: 样品预热温度过高——监测样品温度并按需切断电源
+    finding: 诊断提示样品预热温度过高，状态 S；手册要求监测样品温度，持续上升时切断电源。
+    action: 立即监测样品温度，若持续上升按手册切断电源并通知合格人员检查；未确认安全前不得继续运行或触碰加热部件。
+  o_fan_fault:
+    level: confirmed
+    title: 风扇故障
+    finding: 诊断提示风扇故障，状态为故障。
+    action: 按随机手册更换风扇或联系厂家/授权服务；断电确认安全后由授权人员处理，不自行带电拆风扇。
+  o_cooling_env:
+    level: confirmed
+    title: 超出外壳温度范围（功能检查）
+    finding: 诊断提示超出外壳温度范围，状态 C；可能为安装条件或环境温度超出允许范围。
+    action: 检查安装条件和环境温度，改善通风/环境后观察；必要时按随机手册联系厂家/授权服务，不套用其他型号温度限值。
+  o_cooling_fault:
+    level: confirmed
+    title: 冷却/加热单元故障——未达到设定温度范围
+    finding: 诊断提示冷却/加热单元故障，未达到设定温度范围，可能影响试剂功能；状态为故障。
+    action: 按随机手册检查试剂瓶保温盖是否密封安装，必要时更换冷却/加热单元或联系厂家/授权服务；不自行拆解温控单元。
+  o_module_temp:
+    level: confirmed
+    title: 电子模块温度高（维护级）
+    finding: 诊断提示电子模块温度高，状态 M 需要维护。
+    action: 按随机手册检查环境温度和能耗，改善通风/散热；持续升高或伴随其他报警时联系厂家/授权服务。
+  o_cover_open:
+    level: safety
+    title: 安全盖板打开——停止运行并确认盖板闭合后再启动
+    finding: 诊断提示安全盖板打开；安全盖板用于隔离高温/运动/光学部件，未关闭时不得运行测量。
+    action: 先停止运行并断电确认安全，检查安全盖板是否被打开、未闭合或异物阻挡；按随机手册闭合/复位后重启，仍报警联系厂家/授权服务，不得短接安全开关。
+  o_cover_fault:
+    level: confirmed
+    title: 安全盖板故障
+    finding: 诊断提示安全盖板故障，可能为安全盖板/安全开关或其连接异常；未确认安全前不得运行。
+    action: 停止运行并断电确认安全，按随机手册检查安全盖板与安全开关连接；不短接安全回路，仍报警联系厂家/授权服务。
+  o_current_output_fault:
+    level: confirmed
+    title: 电流输出故障电流值——调节错误、负载过大或回路泄漏/短路
+    finding: 设备错误表将调节错误、负载过大、电流回路泄漏或对地短路列为电流输出故障电流值的可能原因。
+    action: 按随机手册通过内置电流仿真检查，电流表直接连接电流输出；由合格电工检查负载与回路绝缘，不带电拆线；手册未给具体处置的原因不自行补造。
+  o_no_current_output:
+    level: confirmed
+    title: 无电流输出信号——可能基本模块故障
+    finding: 设备错误表将基本模块故障列为无电流输出信号的可能原因。
+    action: 按随机手册通过内置电流仿真检查，电流表直接连接电流输出；确认基本模块故障时联系厂家/授权服务，不自行更换模块。
+  o_output_hold:
+    level: confirmed
+    title: 输出/测量通道处于保持状态（功能检查）
+    finding: 诊断提示保持激活或通道保持，输出值和通道状态保持不变；属于功能检查/保持状态，不直接判为分析仪故障。
+    action: 确认是否处于校准/维护/自检流程，等待保持关闭；保持期间按现场规程改人工监测，不盲目依赖该信号做自动控制，不把保持写成测量值有效。
+  o_power_fault:
+    level: confirmed
+    title: 总功耗过高或内部电压超出有效范围
+    finding: 诊断提示总功耗过高或内部电压超出有效范围，可能涉及安装、供电或输入输出短路。
+    action: 由合格电工按随机手册检查供电电压、安装和输入输出是否短路，必要时拆除传感器/模块排查；不自行带电作业，仍报警联系厂家/授权服务。
+  o_device_fault:
+    level: confirmed
+    title: 设备故障/设备内部错误
+    finding: 诊断提示设备故障或设备内部错误；部分代码手册未给补救措施。
+    action: 记录诊断代码并联系厂家/授权服务；按随机手册由授权人员排查软件/背板等，不自行拆修或补造处置。
+  o_module_fault:
+    level: confirmed
+    title: 电子模块/显示单元故障、通信或模块数据错误
+    finding: 诊断提示电子模块故障、模块不能通信、模块类型不兼容或模块参数设置错误；手册处置涉及检查模块/系统信息、更换显示单元或联系厂家。
+    action: 记录诊断代码，断电确认安全后检查模块连接；由授权人员按随机手册检查模块/系统信息或更换显示单元，不自行拆修。
+  o_valve_fault:
+    level: confirmed
+    title: 电磁阀故障
+    finding: 诊断提示电磁阀故障，状态为故障。
+    action: 按随机手册联系厂家/授权服务并提供诊断代码；由授权人员检查电磁阀及其连接，不自行带电拆阀。
+  o_need_observation:
+    level: suspected
+    title: 现象或原因尚不明确——先安全核对报警与基础信息
+    finding: 现有信息不足以确认报警类别、测量/标定/流体/光度/温控/计量/安全盖板状态或部件检查结果。
+    action: 保持安全运行，输出保持或测量异常时按现场规程改人工监测；先记录报警原文、问题/诊断代码、状态信号、测量值、标定/维护记录和现场照片，不猜测原因、不拆解分析仪、不输出未知型号的阈值或备件号。

@@ -1,0 +1,126 @@
+id: cod-analyzer-eh-ca80cod-cabinet-thermal-fault
+equipment: 在线COD分析仪（Endress+Hauser Liquiline System CA80COD 光度比色法化学需氧量分析仪）
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA80COD 光度比色法化学需氧量分析仪（BA01354C/28/ZH/08.24-00）
+  models:
+  - CA80COD-**C4（0...500 mg/l O2，自动量程切换）
+  - CA80COD-**C5（0...5000 mg/l O2，自动量程切换）
+  - CA80COD-**C6（0...5000 mg/l O2，带 1:4 稀释单元）
+  - CA80COD-HR（高量程型，手册正文列出的型号族）
+title: CA80COD 机柜/电子模块热故障——风扇、冷却/加热、外壳温度、电子插件温度（335、360、361、373）
+phenomenon:
+- 风扇故障
+- 冷却加热故障
+- 外壳温度异常
+- 电子插件温度高
+- 机柜过热
+- CA80COD 机柜温度
+triage:
+- id: q1
+  ask: 核对 CA80COD 现场显示/诊断菜单中的报警原文、诊断代码及已做检查，最符合哪一项？
+  why: 按手册原表逐行区分本条的可能原因/诊断代码；不同代码和状态信号对应不同处置，不能混写。
+  options:
+  - key: a
+    text: 诊断代码 335「风扇」——风扇故障
+    conclude:
+    - c1
+  - key: b
+    text: 诊断代码 360「冷却/加热」——超出外壳温度范围
+    conclude:
+    - c2
+  - key: c
+    text: 诊断代码 361「冷却/加热」——冷却/加热模块故障
+    conclude:
+    - c3
+  - key: d
+    text: 诊断代码 373「电子插件温度高」——高电子模块温度
+    conclude:
+    - c4
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对现场显示/诊断代码与报警原文，不套用本条原因。
+causes:
+- id: c1
+  cause: 诊断代码 335「风扇」——风扇故障
+  prior: medium
+  confirm: 在诊断菜单/现场显示核对诊断代码 335「风扇」及出厂设置 F / 开 / 开，再按手册逐项检查：风扇故障
+  fix: 风扇故障
+  note: 11.6.1-r15（代码 335，风扇，出厂设置 F / 开 / 开，p117）。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r15（编号；p117）
+    quote: '335'
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r15（诊断信息；p117）
+    quote: 风扇
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r15（测试或补救措施；p117）
+    quote: 风扇故障
+- id: c2
+  cause: 诊断代码 360「冷却/加热」——超出外壳温度范围
+  prior: medium
+  confirm: 在诊断菜单/现场显示核对诊断代码 360「冷却/加热」及出厂设置 C / 开 / 关闭，再按手册逐项检查：超出外壳温度范围
+  fix: 超出外壳温度范围
+  note: 11.6.1-r17（代码 360，冷却/加热，出厂设置 C / 开 / 关闭，p117）。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r17（编号；p117）
+    quote: '360'
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r17（诊断信息；p117）
+    quote: 冷却/加热
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r17（测试或补救措施；p117）
+    quote: 超出外壳温度范围
+- id: c3
+  cause: 诊断代码 361「冷却/加热」——冷却/加热模块故障
+  prior: medium
+  confirm: 在诊断菜单/现场显示核对诊断代码 361「冷却/加热」及出厂设置 F / 开 / 开，再按手册逐项检查：冷却/加热模块故障
+  fix: 冷却/加热模块故障
+  note: 11.6.1-r18（代码 361，冷却/加热，出厂设置 F / 开 / 开，p117）。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r18（编号；p117）
+    quote: '361'
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r18（诊断信息；p117）
+    quote: 冷却/加热
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r18（测试或补救措施；p117）
+    quote: 冷却/加热模块故障
+- id: c4
+  cause: 诊断代码 373「电子插件温度高」——高电子模块温度
+  prior: medium
+  confirm: 在诊断菜单/现场显示核对诊断代码 373「电子插件温度高」及出厂设置 M / 开 / 关闭，再按手册逐项检查：高电子模块温度
+  fix: 高电子模块温度
+  note: 11.6.1-r26（代码 373，电子插件温度高，出厂设置 M / 开 / 关闭，p118）。
+  sources:
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r26（编号；p118）
+    quote: '373'
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r26（诊断信息；p118）
+    quote: 电子插件温度高
+  - type: manual
+    doc: cod-analyzer-eh-ca80cod
+    section: 11.6.1-r26（测试或补救措施；p118）
+    quote: 高电子模块温度
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线湿化学 COD 分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂大量泄漏或机柜异常时，按规程立即停机断电并通知合格人员。手册安全门：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务和维护未完成前不得打开柜门；打开设备前确保断电；端子接线前必须断电；拆除软管前确保无运行或即将启动程序并切换手动模式；穿戴防护服/护目镜/防护手套，试剂溢洒用一次性布擦拭并清水冲洗；仅用原装备件，未在手册描述的维修仅由 E+H 或其服务机构执行；非户外型号不得在户外安装运行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册定期检查/维护：每周目视检查稀释容器/更改阀软管位置；按手册维护计划更换试剂、标液、滤网、柱塞泵、软管、反应器 O 型圈等，维护后按手册执行零点校正/标定；具体周期、试剂/标液牌号、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 CA80COD 数值。

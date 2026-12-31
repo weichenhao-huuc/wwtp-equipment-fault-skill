@@ -136,3 +136,9 @@
 {"id": "un133", "text": "CA80TP 标定失败", "expect": "type:total-phosphorus-analyzer"}
 {"id": "un134", "text": "Liquiline System CA80TP 试剂耗尽", "expect": "type:total-phosphorus-analyzer"}
 {"id": "un135", "text": "湿化学法总磷分析仪 717 光度计失效", "expect": "type:total-phosphorus-analyzer"}
+{"id":"un136","text":"在线COD分析仪 故障","expect":"type:cod-analyzer"}
+{"id":"un137","text":"CA80COD 定量失败","expect":"type:cod-analyzer"}
+{"id":"un138","text":"Liquiline System CA80COD 废液桶满","expect":"type:cod-analyzer"}
+{"id":"un139","text":"湿化学法化学需氧量分析仪 安全盖板故障","expect":"type:cod-analyzer"}
+{"id":"un140","text":"CODmax II 试剂耗尽","expect":"type:cod-analyzer"}
+{"id":"un141","text":"Hach CODmax 标定失败","expect":"type:cod-analyzer"}

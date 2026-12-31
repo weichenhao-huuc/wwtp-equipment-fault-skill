@@ -84,6 +84,7 @@ CARD_TO_TYPE = {
     "ph_orp_analyzer": "ph-orp-analyzer",
     "turbidity_analyzer": "turbidity-analyzer",
     "conductivity_analyzer": "conductivity-analyzer",
+    "cod_analyzer": "cod-analyzer",
     "ammonia_analyzer": "ammonia-analyzer",
     "total_phosphorus_analyzer": "total-phosphorus-analyzer",
     "vortex_grit_separator": "vortex-grit-separator",

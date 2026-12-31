@@ -680,3 +680,30 @@
 {"id": "up669", "type": "total-phosphorus-analyzer", "answers": ["electrical", "output_hold"], "expect_outcome": "o_output_hold", "expect_level": "confirmed"}
 {"id": "up670", "type": "total-phosphorus-analyzer", "answers": ["safety", "cover_fault"], "expect_outcome": "o_cover_fault", "expect_level": "safety"}
 {"id": "up671", "type": "total-phosphorus-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id":"up672","type":"cod-analyzer","answers":["other"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id":"up673","type":"cod-analyzer","answers":["display","power"],"expect_outcome":"o_display_power","expect_level":"confirmed"}
+{"id":"up674","type":"cod-analyzer","answers":["display","freeze"],"expect_outcome":"o_display_freeze","expect_level":"suspected"}
+{"id":"up675","type":"cod-analyzer","answers":["value","unreasonable","reagent"],"expect_outcome":"o_reagent_supply","expect_level":"confirmed"}
+{"id":"up676","type":"cod-analyzer","answers":["value","calibration","failed"],"expect_outcome":"o_calibration_failed","expect_level":"confirmed"}
+{"id":"up677","type":"cod-analyzer","answers":["value","calibration","expired"],"expect_outcome":"o_calibration_expired","expect_level":"confirmed"}
+{"id":"up678","type":"cod-analyzer","answers":["value","process_range","warning"],"expect_outcome":"o_process_warning","expect_level":"confirmed"}
+{"id":"up679","type":"cod-analyzer","answers":["value","process_range","fault"],"expect_outcome":"o_process_fault","expect_level":"confirmed"}
+{"id":"up680","type":"cod-analyzer","answers":["value","cannot_start","no_sample"],"expect_outcome":"o_no_sample","expect_level":"confirmed"}
+{"id":"up681","type":"cod-analyzer","answers":["photometer","failure"],"expect_outcome":"o_photo_failure","expect_level":"confirmed"}
+{"id":"up682","type":"cod-analyzer","answers":["photometer","contamination"],"expect_outcome":"o_cuvette_contamination","expect_level":"confirmed"}
+{"id":"up683","type":"cod-analyzer","answers":["liquid","liquid_low"],"expect_outcome":"o_liquid_low","expect_level":"confirmed"}
+{"id":"up684","type":"cod-analyzer","answers":["liquid","leak"],"expect_outcome":"o_leak","expect_level":"safety"}
+{"id":"up685","type":"cod-analyzer","answers":["liquid","waste_full"],"expect_outcome":"o_waste_full","expect_level":"confirmed"}
+{"id":"up686","type":"cod-analyzer","answers":["metering","unit"],"expect_outcome":"o_metering_unit","expect_level":"confirmed"}
+{"id":"up687","type":"cod-analyzer","answers":["metering","failure"],"expect_outcome":"o_metering_failure","expect_level":"confirmed"}
+{"id":"up688","type":"cod-analyzer","answers":["metering","wear","wear_fault"],"expect_outcome":"o_wear_fault","expect_level":"confirmed"}
+{"id":"up689","type":"cod-analyzer","answers":["thermal","reactor_low"],"expect_outcome":"o_reactor_low","expect_level":"confirmed"}
+{"id":"up690","type":"cod-analyzer","answers":["thermal","reactor_high"],"expect_outcome":"o_reactor_high","expect_level":"safety"}
+{"id":"up691","type":"cod-analyzer","answers":["thermal","preheat","high"],"expect_outcome":"o_preheat_high","expect_level":"safety"}
+{"id":"up692","type":"cod-analyzer","answers":["thermal","cabinet","fan"],"expect_outcome":"o_fan_fault","expect_level":"confirmed"}
+{"id":"up693","type":"cod-analyzer","answers":["cover","open"],"expect_outcome":"o_cover_open","expect_level":"safety"}
+{"id":"up694","type":"cod-analyzer","answers":["cover","fault"],"expect_outcome":"o_cover_fault","expect_level":"confirmed"}
+{"id":"up695","type":"cod-analyzer","answers":["electrical","output","fault"],"expect_outcome":"o_current_output_fault","expect_level":"confirmed"}
+{"id":"up696","type":"cod-analyzer","answers":["electrical","output","hold"],"expect_outcome":"o_output_hold","expect_level":"confirmed"}
+{"id":"up697","type":"cod-analyzer","answers":["electrical","internal","device"],"expect_outcome":"o_device_fault","expect_level":"confirmed"}
+{"id":"up698","type":"cod-analyzer","answers":["valve"],"expect_outcome":"o_valve_fault","expect_level":"confirmed"}

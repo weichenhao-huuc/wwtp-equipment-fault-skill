@@ -700,6 +700,21 @@ TYPE_CARDS["total_phosphorus_analyzer"] = {
 }
 
 
+TYPE_CARDS["cod_analyzer"] = {
+    "name": "在线 COD 分析仪（湿化学光度比色法，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录显示/诊断原文并分清状态信号 F/S/M/C：F 故障、S 超出规格、M 需要维护、C 功能检查；不要把 M/C 类提示写成停机级故障。在线 COD 相关条目覆盖显示不亮/冻结、测量值不合理、无法启动测量/标定、标定失败/失效、电流输出/无输出、输出保持、设备内部/电子模块/供电故障、机柜风扇/冷却加热、光度计、比色皿污染、液体/样品/泄漏、泵管/磨损件与泵超时、计量单元/定量失败、反应器温度低/高、温度传感器、样品预热温度低/高、废液桶满、安全盖板打开/故障、电磁阀、测量值超出规格。外置样品预处理单元、平台 IT/日志/SD/固件/语言/许可/Modbus/计算变量/可选传感器输入不按分析仪本体原因处理。",
+        "不拆机先查外部、显示与设置：拍铭牌确认品牌/系列/型号（CA80COD-**C4、**C5、**C6、CA80COD-HR 等）；核对电源、显示屏/报警原文、问题/诊断代码、状态信号、测量范围/单位、标定历史/提醒、试剂/标液/清洗液液位与有效期、标液浓度设定值、样品/水样供给、软管与连接头、计量单元/柱塞泵、光度计/比色皿污染提示、反应器与样品预热温度、安全盖板、废液桶液位、输出保持/电流回路与供电接线。",
+        "停机断电并确认安全后按随机手册维护：检查试剂/标液/清洗液瓶与软管、液位、连接头、样品/水样管路、计量单元、安全盖板与废液桶；按手册允许的方法手动清洗比色皿/分析仪并重新用标液标定；不得用浓酸浓碱、有机清洗液或高压蒸汽清洗；试剂/标液更换后按手册执行标定；未在手册描述的维修仅由厂家/授权服务执行。",
+        "安全与边界：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；打开设备前断电并挂牌，端子接线前断电，服务/维护未完成前不得打开柜门；拆除软管前确保无运行或即将启动程序并切换手动模式；接触试剂/样品/清洗液按 SDS 和现场规程防护；出现泄漏、异常高温、冒烟、漏电等立即停机断电并通知合格人员；输出保持/测量异常期间改人工监测，不盲目自动控制。",
+        "未知品牌/型号不输出测量范围、准确度、检出限、标液/试剂浓度、标定/维护周期、泵管/磨损件寿命、温度/压力/流量限值、清洗剂浓度或备件号，不跨品牌套用具体数值；手册未给具体处置的代码不补造，基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号）、现场显示/诊断菜单报警页（问题/诊断代码/状态信号 S/D/F）、测量范围与标定设置、试剂/标液/清洗液瓶标签与液位、标液浓度设定、软管/连接头/样品供给管路、计量单元/柱塞泵、光度计与比色皿污染/清洗照片、反应器与样品预热温度显示、安全盖板与废液桶、电流输出/保持/供电接线、维护与标定记录、过程 COD 趋势；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装软管/部件、接线或维护前必须确认系统无运行或即将启动程序，切换手动模式；打开设备前确保断电并挂牌，开关触点可能由单独回路供电，端子接线前必须断电。出现漏电、冒烟、焦糊、进水、异常声响、大量泄漏或样品/反应器预热温度持续上升时立即停机断电/切断电源并通知合格人员。安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务/维护未完成前不得打开柜门，未在手册描述的维修仅由厂家/授权服务执行，仅用原装备件，不得自行拆解或带电作业。接触污水、试剂、标液、清洗液或化学品按 SDS 和现场规程穿戴防护服/护目镜/防护手套，溢洒用一次性布擦拭并清水冲洗，废液按当地法规处置；禁止浓酸浓碱、有机清洗液和高压蒸汽清洗。输出保持/测量异常期间改人工监测，不盲目依赖信号自动控制；未知型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["vortex_grit_separator"] = {
     "name": "旋流沉砂器（涡流沉砂器，未确认系列/型号）",
     "status": "active",
@@ -719,6 +734,8 @@ def classify_type(text: str):
         return "vortex_grit_separator"
     if "总氮" not in text and any(k in text for k in ("在线总磷分析仪", "总磷在线分析仪", "总磷在线监测仪", "总磷在线监测设备", "在线总磷监测仪", "总磷分析仪", "总磷水质分析仪", "总磷自动分析仪", "CA80TP", "Liquiline System CA80TP", "E+H CA80TP", "Endress+Hauser CA80TP", "恩德斯豪斯 CA80TP", "CA80TP-HR", "total phosphorus analyzer", "total phosphorus analyser", "TP analyzer", "TP analyser", "total-phosphorus-analyzer")):
         return "total_phosphorus_analyzer"
+    if any(k in text for k in ("在线COD分析仪", "在线 COD 分析仪", "COD在线分析仪", "COD 在线分析仪", "COD在线监测仪", "COD 在线监测仪", "在线COD监测仪", "在线 COD监测仪", "COD分析仪", "COD 分析仪", "化学需氧量分析仪", "化学需氧量在线分析仪", "在线化学需氧量分析仪", "CA80COD", "Liquiline System CA80COD", "E+H CA80COD", "Endress+Hauser CA80COD", "恩德斯豪斯 CA80COD", "Hach CODmax", "CODmax", "CODmax II", "CODmax III", "哈希 CODmax", "WTW CarboVis", "CarboVis", "Orion 8006cX", "COD analyzer", "COD analyser", "chemical oxygen demand analyzer", "cod-analyzer")):
+        return "cod_analyzer"
     if any(k in text for k in ("在线氨氮分析仪", "氨氮在线分析仪", "氨氮在线监测仪", "在线氨氮监测仪", "氨氮分析仪", "氨氮水质分析仪", "CA80AM", "Liquiline System CA80", "E+H CA80AM", "Endress+Hauser CA80AM", "恩德斯豪斯 CA80AM", "Hach Amtax", "Amtax sc", "Amtax Compact", "WTW TresCon NH4", "TresCon NH4-N", "NH4-N analyzer", "ammonia analyzer", "ammonia analyser", "ammonia nitrogen analyzer", "ammonia-analyzer")):
         return "ammonia_analyzer"
     if any(k in text for k in ("在线电导率分析仪", "在线电导率仪", "在线电导率计", "在线电导率传感器", "电导率传感器", "电导率探头", "电导率电极", "电导池", "接触式电导率", "感应式电导率", "电导率在线监测仪", "Hach 3400", "3400 Series sc", "3422 sc", "3433 sc", "3444 sc", "3455 sc", "Hach 3422", "Hach 3433", "Hach 3444", "Hach 3455", "conductivity analyzer", "conductivity sensor", "conductivity probe", "conductivity electrode", "contacting conductivity", "conductivity-analyzer")):
