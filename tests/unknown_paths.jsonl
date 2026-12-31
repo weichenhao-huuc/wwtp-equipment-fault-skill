@@ -622,3 +622,21 @@
 {"id": "up611", "type": "turbidity-analyzer", "answers": ["electronics", "service"], "expect_outcome": "o_service", "expect_level": "suspected"}
 {"id": "up612", "type": "turbidity-analyzer", "answers": ["quality", "abnormal_found"], "expect_outcome": "o_field_check", "expect_level": "suspected"}
 {"id": "up613", "type": "turbidity-analyzer", "answers": ["quality", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up614", "type": "chlorine-analyzer", "answers": ["display_dark_pump_stopped"], "expect_outcome": "o_display_dark_pump_stopped", "expect_level": "confirmed"}
+{"id": "up615", "type": "chlorine-analyzer", "answers": ["display_dark_pump_running"], "expect_outcome": "o_display_dark_pump_running", "expect_level": "suspected"}
+{"id": "up616", "type": "chlorine-analyzer", "answers": ["display_on_pump_stopped"], "expect_outcome": "o_display_on_pump_stopped", "expect_level": "confirmed"}
+{"id": "up617", "type": "chlorine-analyzer", "answers": ["zero_reading"], "expect_outcome": "o_zero_reading", "expect_level": "confirmed"}
+{"id": "up618", "type": "chlorine-analyzer", "answers": ["overflow"], "expect_outcome": "o_overflow", "expect_level": "confirmed"}
+{"id": "up619", "type": "chlorine-analyzer", "answers": ["condensation"], "expect_outcome": "o_condensation", "expect_level": "confirmed"}
+{"id": "up620", "type": "chlorine-analyzer", "answers": ["low_reading"], "expect_outcome": "o_low_reading", "expect_level": "confirmed"}
+{"id": "up621", "type": "chlorine-analyzer", "answers": ["system_alarm", "ee"], "expect_outcome": "o_ee_error", "expect_level": "suspected"}
+{"id": "up622", "type": "chlorine-analyzer", "answers": ["system_alarm", "a2d"], "expect_outcome": "o_a2d_error", "expect_level": "suspected"}
+{"id": "up623", "type": "chlorine-analyzer", "answers": ["system_alarm", "led"], "expect_outcome": "o_led_failure", "expect_level": "suspected"}
+{"id": "up624", "type": "chlorine-analyzer", "answers": ["system_alarm", "motor"], "expect_outcome": "o_motor_failure", "expect_level": "suspected"}
+{"id": "up625", "type": "chlorine-analyzer", "answers": ["system_alarm", "scr"], "expect_outcome": "o_scr_error", "expect_level": "suspected"}
+{"id": "up626", "type": "chlorine-analyzer", "answers": ["power_warning"], "expect_outcome": "o_power_warning", "expect_level": "suspected"}
+{"id": "up627", "type": "chlorine-analyzer", "answers": ["low_signal"], "expect_outcome": "o_low_signal", "expect_level": "suspected"}
+{"id": "up628", "type": "chlorine-analyzer", "answers": ["calibration_warning", "marginal_gain"], "expect_outcome": "o_marginal_gain", "expect_level": "confirmed"}
+{"id": "up629", "type": "chlorine-analyzer", "answers": ["calibration_warning", "marginal_zero"], "expect_outcome": "o_marginal_zero", "expect_level": "confirmed"}
+{"id": "up630", "type": "chlorine-analyzer", "answers": ["calibration_warning", "marginal_offset"], "expect_outcome": "o_marginal_offset", "expect_level": "confirmed"}
+{"id": "up631", "type": "chlorine-analyzer", "answers": ["other"], "expect_outcome": "o_observe", "expect_level": "suspected"}

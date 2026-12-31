@@ -749,6 +749,13 @@ manuals:
     note: 'Hach（哈希）《TU5300 sc/TU5400 sc 用户手册》，封面印刷文档号 DOC343.80.90477（官方文件名 DOC3438090477_6ed.pdf），08/2021 版本 6，中文，56 页；official_pdf，cdn.hach.com 官方直链，2026-12-31 本机下载核对（HTTP 200/206，application/pdf，5,412,169 B；本地副本 C:\Users\31315\AppData\Local\Temp\task163\tu5300_5400_6ed_zh.pdf）。覆盖 Hach TU5300 sc 与 TU5400 sc 在线激光浊度仪本体及手册所列组成（测量头/小瓶室/小瓶/光学系统/干燥剂盒/内部干燥系统/传感器电缆/状态指示灯）；RFID、自动清洗单元、流量传感器、气泡收集器、校准盖、维修架按手册为选配/附件；SC 控制器主机仅作显示与菜单背景，不并入。含 6.3.1 故障排除表（PDF p33，3 行）、9.1 设备提示（p49，4 行）、9.2 警告（p49–p50，15 行）、9.3 错误（p50，12 行）、9.4 进水原因（p51，4 类）与 9.4.1 进水处理流程（p51–p52）。中文版两处海拔规格不一致（p5 最高 2000 m vs p12 最高 3100 m）如实登记；DRYER RANGE/DRYER EXHAUS’D 中文译名照录。案例：C 岗多渠道检索同型号四要素公开案例 0 篇；跨品牌跨结构低置信弱旁证 1 篇（BASF Ludwigshafen WTW VisoTurb 700 IQ 光学窗口生物膜/水垢污染，仅挂污染警报），不套数值、不计型号级覆盖。'
     excerpt_date: '2026-12-31'
 
+  chlorine-analyzer-hach-cl17:
+    source_tier: official_pdf
+    verified_at: '2026-12-31'
+    source_url: https://cdn.hach.com/7FYZVWYB/at/qxk4cr7cbwh9ssbqptqqg9rb/5440018_CL17_Chlorine_Analyzer_User_Manual.pdf
+    note: 'Hach 官方 cdn.hach.com 公开 PDF《CL17 Chlorine Analyzer USER MANUAL》（Catalog Number 5440018，10/2019 Edition 14，英文，56 页，完整 User Manual，第 7 章 Table 9/10/11 共 23 条原因/处置行）；2026-12-31 下载核对 GET 200 application/pdf。同厂 CL17sc 04/2026 10ed 文件仅 Installation Manual，未作主源；本摘录只收 legacy CL17（Cat. No. 5440018），不并入 CL17sc 或控制器主机。'
+    excerpt_date: '2026-12-31'
+
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article

@@ -80,6 +80,7 @@ CARD_TO_TYPE = {
     "ozone_generator": "ozone-generator",
     "chlorinator": "chlorinator",
     "dissolved_oxygen_analyzer": "dissolved-oxygen-analyzer",
+    "chlorine_analyzer": "chlorine-analyzer",
     "ph_orp_analyzer": "ph-orp-analyzer",
     "turbidity_analyzer": "turbidity-analyzer",
     "vortex_grit_separator": "vortex-grit-separator",

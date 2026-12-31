@@ -1,0 +1,164 @@
+id: chlorine-analyzer-hach-cl17-display-lit-pump-not-running
+equipment: 在线余氯/游离氯分析仪（Hach CL17 Chlorine Analyzer）
+applies_to:
+  brand: Hach（哈希）
+  series: CL17 Chlorine Analyzer（Catalog Number 5440018，10/2019 Edition 14）
+  models:
+  - CL17 Chlorine Analyzer（Cat. No. 5440018）
+title: Hach CL17 余氯分析仪 显示亮但泵电机不运转（供电、电压选择、电机电缆或电机）
+phenomenon:
+- 显示亮但泵不转
+- Display lights and the pump motor does not operate
+- CL17 显示亮 电机不转
+- 余氯分析仪 泵电机不运转
+- 余氯仪 有显示 泵不动
+triage:
+- id: q1
+  ask: 确认显示亮且泵电机不运转：是否为该症状？
+  why: 手册表 9 该症状对应 4 条原因（供电、电压选择开关、电机电缆、电机）；先确认症状再按先便宜后拆机排查。
+  options:
+  - key: a
+    text: 确认：显示亮，泵电机不转
+    then: q2
+  - key: b
+    text: 否，不是该症状
+    other: 当前症状不符合本条定义；请按显示/泵电机实际状态与手册对应条目排查。
+  - key: c
+    text: 未查看/说不清
+    other: 尚未确认显示与泵电机状态；请先记录显示是否亮、泵电机是否运转、供电与报警显示后再处理。
+- id: q2
+  ask: 由合格人员断电检查仪器内部电源选择开关位置：是否与现场供电电压不一致/设置错误？
+  why: 先查无需换件的电压选择开关设置（7.1-r4），再查输入电压与电机电缆。
+  options:
+  - key: a
+    text: 确认：电压选择开关位置错误/与现场供电不符
+    conclude:
+    - c2
+  - key: b
+    text: 开关位置正确/与供电一致
+    then: q3
+  - key: c
+    text: 未检查/说不清
+    then: q3
+- id: q3
+  ask: 按手册测量输入线电压：是否低于规格或不在仪器供电规格范围内？
+  why: 区分低工作功率（7.1-r3）与电压选择开关/电机电缆/电机本体原因。
+  options:
+  - key: a
+    text: 确认：输入线电压过低或不在规格范围内
+    conclude:
+    - c1
+  - key: b
+    text: 输入线电压在规格范围内
+    then: q4
+  - key: c
+    text: 未测量/说不清
+    then: q4
+- id: q4
+  ask: 断电检查电机电缆：电机电缆是否未连接到主电路板或连接松脱？
+  why: 排除电机电缆未连接（7.1-r5）；确认后再判电机本体。
+  options:
+  - key: a
+    text: 确认：电机电缆未连接/松脱
+    conclude:
+    - c3
+  - key: b
+    text: 电机电缆已连接
+    then: q5
+  - key: c
+    text: 未检查/说不清
+    then: q5
+- id: q5
+  ask: 在上述供电、电压选择和电机电缆均正常后，泵电机仍不运转：是否按手册判定为电机故障？
+  why: 最后才判电机本体故障（7.1-r6），避免在供电/接线未排除前换电机。
+  options:
+  - key: a
+    text: 确认：供电/选择开关/电缆正常，电机仍不转，判为电机故障
+    conclude:
+    - c4
+  - key: b
+    text: 未见电机故障或无法确认
+    other: 表 9 的 4 条原因均未确认；请按手册检查供电、电压选择开关、电机电缆与电机，仍不能定位时联系 Hach 服务，不自行拆解或补造原因。
+  - key: c
+    text: 未检查/说不清
+    other: 尚未完成电机故障判定；请由合格人员按手册继续检查，无法确认时联系 Hach 服务。
+causes:
+- id: c1
+  cause: Low operating power（工作电源电压低）
+  prior: medium
+  confirm: 确认显示亮、泵电机不转；测量输入线电压是否低于规格或不在 100–115/230 VAC（内部选择开关）允许范围。
+  fix: Verify the line voltage is within specifications.
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r3（Table 9 第3行症状；p45 / PDF p47）
+    quote: Display lights and the pump motor does not operate.
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r3（Table 9 第3行原因；p45 / PDF p47）
+    quote: Low operating power
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r3（Table 9 第3行处置；p45 / PDF p47）
+    quote: Verify the line voltage is within specifications.
+- id: c2
+  cause: Incorrect line voltage selector switch setting（输入电压选择开关设置错误）
+  prior: high
+  confirm: 由合格人员断电检查仪器内部电源选择开关位置是否与现场供电电压一致。
+  fix: Check the line voltage selector switch position.
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r4（Table 9 第4行症状；p45 / PDF p47）
+    quote: Display lights and the pump motor does not operate.
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r4（Table 9 第4行原因；p45 / PDF p47）
+    quote: Incorrect line voltage selector switch setting
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r4（Table 9 第4行处置；p45 / PDF p47）
+    quote: Check the line voltage selector switch position.
+- id: c3
+  cause: Motor cable not connected to the circuit board（电机电缆未连接到主电路板）
+  prior: medium
+  confirm: 断电检查电机电缆是否插接到主电路板且连接牢固。
+  fix: Check the motor cable connection.
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r5（Table 9 第5行症状；p45 / PDF p47）
+    quote: Display lights and the pump motor does not operate.
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r5（Table 9 第5行原因；p45 / PDF p47）
+    quote: Motor cable not connected to the circuit board
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r5（Table 9 第5行处置；p45 / PDF p47）
+    quote: Check the motor cable connection.
+- id: c4
+  cause: Defective motor（电机故障）
+  prior: low
+  confirm: 显示亮且泵电机不转，供电电压、电压选择开关和电机电缆均正常，泵电机仍不转；由合格人员按手册更换电机。
+  fix: Replace motor.
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r6（Table 9 第6行症状；p45 / PDF p47）
+    quote: Display lights and the pump motor does not operate.
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r6（Table 9 第6行原因；p45 / PDF p47）
+    quote: Defective motor
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r6（Table 9 第6行处置；p45 / PDF p47）
+    quote: Replace motor.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 DPD 比色分析仪，不套用泵的断轴/轴承项；但出现漏电/冒烟/焦糊/异常声响或大量漏水时，立即停机断电并通知合格人员。手册安全门：仅合格人员安装/电气/维护；安装 10 A 本地断路器；仅用于水样/含水样品（防火）；用于法规监管的消毒过程监测时，使用方须确保仪表故障时仍符合适用法规；报警继电器限 5 A resistive 且须可本地断电；保险丝更换需远程断电（仪器电源开关不切断保险丝电源）；试剂/标准/19.2 N 硫酸清洗按 MSDS/SDS 佩戴护目镜，样品排液与试剂泄漏按当地法规处置；比色池酸洗静置 15 分钟、勿用塑料棉签；不得自行拆解光路/电路，仅用原厂认可备件；未知型号不输出阈值、维护周期或备件号。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册维护：缓冲液/指示剂约每月更换（每种 500 mL）；泵管环境温度 <27 °C 每 6 个月、>27 °C 每 3 个月更换；比色池建议每月用 19.2 N 硫酸标准溶液清洗（静置 15 分钟，按污染可增加频次）；sample conditioning filter 按 6.2.4 更换。具体周期、阈值、试剂与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

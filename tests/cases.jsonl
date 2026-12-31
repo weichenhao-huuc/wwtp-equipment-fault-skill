@@ -1107,3 +1107,20 @@
 {"id": "c1100", "kind": "out_of_scope", "text": "Hach 1720E 低量程在线浊度仪 故障", "expect": null}
 {"id": "c1101", "kind": "out_of_scope", "text": "E+H Turbimax CUS51D 在线浊度传感器 故障", "expect": null}
 {"id": "c1102", "kind": "out_of_scope", "text": "在线浊度仪读数不准", "expect": null}
+{"id": "c1103", "kind": "diagnose", "text": "Hach CL17 余氯分析仪 显示不亮且泵不转", "expect": "chlorine-analyzer-hach-cl17-display-dark-pump-not-running"}
+{"id": "c1104", "kind": "diagnose", "text": "Hach CL17 显示不亮但泵在转", "expect": "chlorine-analyzer-hach-cl17-display-dark-pump-running"}
+{"id": "c1105", "kind": "diagnose", "text": "Hach CL17 显示亮但泵不转", "expect": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running"}
+{"id": "c1106", "kind": "diagnose", "text": "Hach CL17 余氯分析仪 零点读数", "expect": "chlorine-analyzer-hach-cl17-zero-reading"}
+{"id": "c1107", "kind": "diagnose", "text": "Hach CL17 比色池溢流", "expect": "chlorine-analyzer-hach-cl17-colorimeter-overflow"}
+{"id": "c1108", "kind": "diagnose", "text": "Hach CL17 比色池凝露", "expect": "chlorine-analyzer-hach-cl17-colorimeter-condensation"}
+{"id": "c1109", "kind": "diagnose", "text": "Hach CL17 读数偏低", "expect": "chlorine-analyzer-hach-cl17-low-reading"}
+{"id": "c1110", "kind": "diagnose", "text": "Hach CL17 EE Error", "expect": "chlorine-analyzer-hach-cl17-ee-error"}
+{"id": "c1111", "kind": "diagnose", "text": "Hach CL17 A2D Error", "expect": "chlorine-analyzer-hach-cl17-a2d-error"}
+{"id": "c1112", "kind": "diagnose", "text": "Hach CL17 LED Failure", "expect": "chlorine-analyzer-hach-cl17-led-failure"}
+{"id": "c1113", "kind": "diagnose", "text": "Hach CL17 Motor Failure", "expect": "chlorine-analyzer-hach-cl17-motor-failure"}
+{"id": "c1114", "kind": "diagnose", "text": "Hach CL17 SCR Error", "expect": "chlorine-analyzer-hach-cl17-scr-error"}
+{"id": "c1115", "kind": "diagnose", "text": "Hach CL17 POWER 警告", "expect": "chlorine-analyzer-hach-cl17-power-warning"}
+{"id": "c1116", "kind": "diagnose", "text": "Hach CL17 Low Signal", "expect": "chlorine-analyzer-hach-cl17-low-signal"}
+{"id": "c1117", "kind": "diagnose", "text": "Hach CL17 Marginal Gain", "expect": "chlorine-analyzer-hach-cl17-marginal-gain"}
+{"id": "c1118", "kind": "diagnose", "text": "Hach CL17 Marginal Zero", "expect": "chlorine-analyzer-hach-cl17-marginal-zero"}
+{"id": "c1119", "kind": "diagnose", "text": "Hach CL17 Marginal Offset", "expect": "chlorine-analyzer-hach-cl17-marginal-offset"}

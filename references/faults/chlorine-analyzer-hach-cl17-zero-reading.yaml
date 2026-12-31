@@ -1,0 +1,156 @@
+id: chlorine-analyzer-hach-cl17-zero-reading
+equipment: 在线余氯/游离氯分析仪（Hach CL17 Chlorine Analyzer）
+applies_to:
+  brand: Hach（哈希）
+  series: CL17 Chlorine Analyzer（Catalog Number 5440018，10/2019 Edition 14）
+  models:
+  - CL17 Chlorine Analyzer（Cat. No. 5440018）
+title: Hach CL17 余氯分析仪 零点读数（搅拌棒、夹板螺钉、样品流或多余搅拌棒）
+phenomenon:
+- 零点读数
+- Zero reading
+- CL17 零点
+- 余氯仪 读数为零
+- 余氯分析仪 显示 0
+- 余氯分析仪 零读数
+triage:
+- id: q1
+  ask: 确认分析仪显示 Zero reading（零点读数）：是否为该现象？
+  why: 手册表 9 将 Zero reading 的 4 条原因合并列出；先确认读数类型再按不拆机外观/流路检查。
+  options:
+  - key: a
+    text: 确认：显示 Zero reading / 零点读数
+    then: q2
+  - key: b
+    text: 否，不是 Zero reading
+    other: 当前现象不符合 Zero reading；请按实际显示与读数状态核对，不套用本条原因。
+  - key: c
+    text: 未查看/说不清
+    other: 尚未确认显示内容；请先记录显示读数、报警与样品流量后再处理。
+- id: q2
+  ask: 在安全条件下查看比色池内搅拌棒数量（必要时打开顶塞用手电照入）：没有搅拌棒、超过一个，还是正好一个？
+  why: 先区分无搅拌棒、多个搅拌棒与搅拌棒正常三种情况（7.1-r7/r10）。
+  options:
+  - key: a
+    text: 没有搅拌棒
+    conclude:
+    - c1
+  - key: b
+    text: 多于一个搅拌棒
+    conclude:
+    - c4
+  - key: c
+    text: 正好一个搅拌棒
+    then: q3
+  - key: d
+    text: 未检查/说不清
+    then: q3
+- id: q3
+  ask: 检查 pinch plate 手拧螺钉：是否未完全拧紧？
+  why: 区分夹板螺钉未拧紧（7.1-r8）；这是不拆机可做的检查。
+  options:
+  - key: a
+    text: 确认：手拧螺钉未完全拧紧
+    conclude:
+    - c2
+  - key: b
+    text: 手拧螺钉已拧紧
+    then: q4
+  - key: c
+    text: 未检查/说不清
+    then: q4
+- id: q4
+  ask: 检查样品是否流入仪器（样品预处理、样品供给管线）：是否无样品流入？
+  why: 排除样品未流动（7.1-r9）；若样品正常流入而仍为零读数，则表 9 原因均已排除。
+  options:
+  - key: a
+    text: 确认：样品未流入仪器
+    conclude:
+    - c3
+  - key: b
+    text: 样品正常流入
+    other: 表 9 的 4 条原因均未确认；请按手册检查样品、试剂与比色池，仍不能定位时联系 Hach 服务。
+  - key: c
+    text: 未检查/说不清
+    other: 尚未确认样品是否流入；请先检查样品预处理和供样管线后再处理。
+causes:
+- id: c1
+  cause: No Stir Bar（无磁力搅拌棒）
+  prior: high
+  confirm: 在安全条件下查看比色池内是否没有磁力搅拌棒。
+  fix: Place Stir Bar into Colorimeter
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r7（Table 9 第7行症状；p45 / PDF p47）
+    quote: Zero reading
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r7（Table 9 第7行原因；p45 / PDF p47）
+    quote: No Stir Bar
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r7（Table 9 第7行处置；p45 / PDF p47）
+    quote: Place Stir Bar into Colorimeter
+- id: c2
+  cause: Pinch Plate thumb screws are not fully tightened.（夹板手拧螺钉未完全拧紧）
+  prior: medium
+  confirm: 检查 pinch plate 手拧螺钉是否已完全拧紧。
+  fix: Tighten the thumb screws.
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r8（Table 9 第8行症状；p45 / PDF p47）
+    quote: Zero reading
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r8（Table 9 第8行原因；p45 / PDF p47）
+    quote: Pinch Plate thumb screws are not fully tightened.
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r8（Table 9 第8行处置；p45 / PDF p47）
+    quote: Tighten the thumb screws.
+- id: c3
+  cause: Sample is not flowing to the instrument.（样品未流入仪器）
+  prior: medium
+  confirm: 检查样品预处理系统及其他样品供给管线，确认样品是否流入仪器。
+  fix: Check the sample conditioning and other sample supply lines.
+  note: sample conditioning kit、过滤网与外部样品管线仅作上游/维护边界，不另建独立设备条目。
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r9（Table 9 第9行症状；p45 / PDF p47）
+    quote: Zero reading
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r9（Table 9 第9行原因；p45 / PDF p47）
+    quote: Sample is not flowing to the instrument.
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r9（Table 9 第9行处置；p45 / PDF p47）
+    quote: Check the sample conditioning and other sample supply lines.
+- id: c4
+  cause: More than one stir bar（多于一个磁力搅拌棒）
+  prior: low
+  confirm: 手电照入比色池检查是否多于一个搅拌棒；如有多余搅拌棒，按手册说明取出多余搅拌棒。
+  fix: Remove the plug from the top of the colorimeter and use a flashlight to illuminate the inside of the cell. Look into the colorimeter to determine if more than one stir bar is inside. Remove excess stir bars.
+  sources:
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r10（Table 9 第10行症状；p45 / PDF p47）
+    quote: Zero reading
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r10（Table 9 第10行原因；p45 / PDF p47）
+    quote: More than one stir bar
+  - type: manual
+    doc: chlorine-analyzer-hach-cl17
+    section: 7.1-r10（Table 9 第10行处置；p45 / PDF p47）
+    quote: Remove the plug from the top of the colorimeter and use a flashlight to illuminate the inside of the cell. Look into the colorimeter to determine if more than one stir bar is inside. Remove excess stir bars.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 DPD 比色分析仪，不套用泵的断轴/轴承项；但出现漏电/冒烟/焦糊/异常声响或大量漏水时，立即停机断电并通知合格人员。手册安全门：仅合格人员安装/电气/维护；安装 10 A 本地断路器；仅用于水样/含水样品（防火）；用于法规监管的消毒过程监测时，使用方须确保仪表故障时仍符合适用法规；报警继电器限 5 A resistive 且须可本地断电；保险丝更换需远程断电（仪器电源开关不切断保险丝电源）；试剂/标准/19.2 N 硫酸清洗按 MSDS/SDS 佩戴护目镜，样品排液与试剂泄漏按当地法规处置；比色池酸洗静置 15 分钟、勿用塑料棉签；不得自行拆解光路/电路，仅用原厂认可备件；未知型号不输出阈值、维护周期或备件号。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按手册维护：缓冲液/指示剂约每月更换（每种 500 mL）；泵管环境温度 <27 °C 每 6 个月、>27 °C 每 3 个月更换；比色池建议每月用 19.2 N 硫酸标准溶液清洗（静置 15 分钟，按污染可增加频次）；sample conditioning filter 按 6.2.4 更换。具体周期、阈值、试剂与备件以随机手册和铭牌为准，未知型号不套用 Hach 数值。

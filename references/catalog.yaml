@@ -2505,6 +2505,43 @@ categories:
               - turbidity-analyzer-hach-tu5x00-vial-installation
               - turbidity-analyzer-hach-tu5x00-water-intrusion
 
+      - id: chlorine-analyzer
+        name: 在线余氯/游离氯分析仪（DPD 比色法）
+        status: active
+        aka: [在线余氯分析仪, 在线余氯仪, 在线余氯计, 在线余氯传感器, 余氯分析仪, 余氯仪, 余氯传感器, 余氯探头, 游离氯分析仪, 游离氯传感器, 总氯分析仪, 总氯传感器, 余氯在线监测仪, 余氯监测仪, chlorine analyzer, chlorine analyser, free chlorine analyzer, residual chlorine analyzer, total chlorine analyzer, chlorine sensor, chlorine-analyzer]
+        typical_locations: [消毒池, 接触池, 加氯间, 出水在线监测点, 管网末梢, 再生水消毒出水, 仪表间, 采样流通池]
+        traits: [DPD 比色法, 缓冲液与指示剂试剂, 蠕动泵/阀模块与试剂管路, 比色池与磁力搅拌棒, LED 光源与光电检测, 2.5 分钟分析周期, 报警继电器与 4–20 mA 记录输出, 连续在线余氯/总氯测量]
+        excludes: [控制器/变送器主机, SC 系列控制器, CL17sc 新一代分析仪, 外置采样泵/采样系统, 独立过滤/清洗/恒温/脱气/流通池系统, 便携式/实验室/手持余氯计, DPD 比色盒/试纸, ORP/pH/浊度/电导率/COD/氨氮分析仪, 加氯机, 次氯酸钠/二氧化氯/臭氧发生器, 加药/投加系统, PLC/控制柜]
+        note: 当前只收 Hach CL17 Chlorine Analyzer（Cat. No. 5440018，10/2019 Edition 14）一条 active 系列；不含 CL17sc 新一代（当前 cdn 文件仅 Installation Manual，后续如采用须另取完整 expanded user manual 并另立线）、SC 系列控制器主机、外置采样泵/过滤/清洗/恒温/脱气/流通池系统、便携式/实验室余氯计、DPD 比色盒/试纸、ORP/pH/浊度/COD/氨氮/二氧化氯/臭氧分析仪、加氯机或消毒剂发生器。CL17 同一硬件通过 buffer/indicator 试剂选择游离氯或总氯（p6 `free or total chlorine`，p4 另写 `free or residual chlorine`；两处照录不统一），不拆成两条系列；sample conditioning kit、过滤网、外部样品管线/排液管只作维护/上游边界。手册内部 p4 LED 峰值 520 nm 与 p7 比色 510 nm 两处并存，照录不统一。第 7 章 Table 9/10/11 共 23 条原因行全部入线，按现象合并后 17 条条目/23 条原因；Table 11 标题为 Sensor warnings 但 CL17 为 DPD 比色分析仪，不写成电极故障；POWER 警告默认 disabled 单列保留；Call/Contact Hach Service 原样保留。C 岗两轮多渠道检索合格公开案例 0 篇，C3 已记录 8 类渠道与近失边界；17 条条目/23 条原因全部零案例，不硬挂、不套他牌数值、不计型号级覆盖。
+        lines:
+          - id: chlorine-analyzer-hach-cl17
+            brand: Hach（哈希）
+            series: CL17 Chlorine Analyzer（Catalog Number 5440018，10/2019 Edition 14）
+            models: ["CL17 Chlorine Analyzer（Cat. No. 5440018）"]
+            status: active
+            manual: chlorine-analyzer-hach-cl17
+            aliases: [Hach, 哈希, Hach CL17, 哈希 CL17, Hach CL17 Chlorine Analyzer, CL17 Chlorine Analyzer, Hach CL17 余氯分析仪, Hach CL17 余氯仪, Hach CL17 SCR Error, Hach CL17 SCR, CL17 余氯分析仪, CL17 余氯仪, CL17 余氯, 哈希 CL17 余氯分析仪, 哈希 CL17 余氯仪, Hach 余氯分析仪, 哈希余氯分析仪, 哈希在线余氯分析仪, chlorine-analyzer-hach-cl17]
+            note: >-
+              主审裁定：以 Hach 官方 cdn.hach.com 公开 PDF《CL17 Chlorine Analyzer USER MANUAL》（Catalog Number 5440018，10/2019 Edition 14，英文，56 页，完整 User Manual，第 7 章 p45–47）作为唯一 active 主源，provenance 登记 official_pdf；同厂 CL17sc 04/2026 10ed 文件仅为 Installation Manual（DOC023.97.80614 102 页、DOC023.98.80614 236 页），未采用、未拼接其报警文字或阈值。只收 CL17 分析仪本体及手册所列分析仪侧组成（微处理器控制、DPD 比色计/比色池与磁力搅拌棒、泵/阀模块与 pinch plate、试剂瓶/试剂管路、LED 与光电检测、主电路板/电源/显示键盘、2 路无源 SPDT 报警继电器、4–20/0–20 mA 记录输出、IP62 室内壁挂机箱）；不并入 CL17sc、SC 控制器主机、外置采样/过滤/清洗/恒温/脱气/流通池系统、便携式/实验室余氯计、DPD 比色盒/试纸、ORP/pH/浊度/COD/氨氮/二氧化氯/臭氧分析仪、加氯机、次氯酸钠/二氧化氯/臭氧发生器、加药/投加系统、PLC/控制柜；sample conditioning kit、过滤网、外部样品管线/排液管只作上游/维护边界。Table 9 Troubleshooting guide 7 症状/13 原因行（7.1-r1–r13）、Table 10 System alarms 5 行（7.2-r1–r5）、Table 11 Sensor warnings 5 行（7.3-r1–r5）共 23 个 cause_key 全部入线，按现象合并为 17 条条目/23 条原因：display-dark-pump-not-running（7.1-r1）、display-dark-pump-running（7.1-r2）、display-lit-pump-not-running（7.1-r3–r6）、zero-reading（7.1-r7–r10）、colorimeter-overflow（7.1-r11）、colorimeter-condensation（7.1-r12）、low-reading（7.1-r13）、ee-error（7.2-r1）、a2d-error（7.2-r2）、led-failure（7.2-r3）、motor-failure（7.2-r4）、scr-error（7.2-r5）、power-warning（7.3-r1）、low-signal（7.3-r2）、marginal-gain（7.3-r3）、marginal-zero（7.3-r4）、marginal-offset（7.3-r5）。阈值仅 CL17 手册适用：0–5 mg/L free or residual chlorine（p4）/free or total chlorine（p6）；准确度 ±5% or ±0.04 ppm whichever is greater；精密度 ±5% or ±0.01 ppm；定量限 0.09 ppm；检出限 0.03 ppm；循环 2.5 minutes；样品流量至 sample conditioning 200–500 mL/min；仪器入口压力 1–5 psig（1.5 psig optimum；>5 psig 无 sample conditioning 可能损坏样品管）；样品/工作温度 5–40 °C；电源 100–115/230 VAC 内部选择、90 VA、50/60 Hz、T 2.5A 250V；LED Class 1 峰值 520 nm（p7 比色写 510 nm）；Table 11 阈值：Low Signal <2000 A/D counts、LED Failure <100 A/D counts、A2D Error reference=0 A/D counts、Marginal Gain >1.1 或 <0.9、Marginal Zero >0.2 且 <0.5、Marginal Offset 为 LED off 高 offset count 通常漏光；p36 的 CAL ZERO 调整 >0.2 mg/L 与 CAL STD 调整 >10% 属校准叙述，不混写为 Table 11 因子阈值。安全/维护：仅合格人员安装/电气/维护；10 A 本地断路器；仅用于水样/含水样品防火；法规监管过程监测须确保仪表故障时仍合规；继电器 5 A resistive 可本地断电；保险丝更换需远程断电（电源开关不切断保险丝电源）；试剂/SDS/护目镜；样品排液与试剂泄漏按当地法规处置；比色池建议每月 19.2 N 硫酸标准液清洗（静置 15 分钟、勿用塑料棉签）；缓冲液/指示剂约每月更换；泵管 <27 °C 每 6 个月、>27 °C 每 3 个月更换。C 岗两轮多渠道检索合格公开案例 0 篇、跨品牌同机理可挂弱旁证 0 篇；C3 记录 8 类渠道及近失（Hach 技术比较/应用文、匿名美国大型污水厂 ECD 案例、合肥第五水厂加氯自控文章、上海 X 水厂在线仪表管理、深圳第三方运营监管等），均不硬挂；17 条条目/23 条原因全部零案例。
+            entries:
+              - chlorine-analyzer-hach-cl17-display-dark-pump-not-running
+              - chlorine-analyzer-hach-cl17-display-dark-pump-running
+              - chlorine-analyzer-hach-cl17-display-lit-pump-not-running
+              - chlorine-analyzer-hach-cl17-zero-reading
+              - chlorine-analyzer-hach-cl17-colorimeter-overflow
+              - chlorine-analyzer-hach-cl17-colorimeter-condensation
+              - chlorine-analyzer-hach-cl17-low-reading
+              - chlorine-analyzer-hach-cl17-ee-error
+              - chlorine-analyzer-hach-cl17-a2d-error
+              - chlorine-analyzer-hach-cl17-led-failure
+              - chlorine-analyzer-hach-cl17-motor-failure
+              - chlorine-analyzer-hach-cl17-scr-error
+              - chlorine-analyzer-hach-cl17-power-warning
+              - chlorine-analyzer-hach-cl17-low-signal
+              - chlorine-analyzer-hach-cl17-marginal-gain
+              - chlorine-analyzer-hach-cl17-marginal-zero
+              - chlorine-analyzer-hach-cl17-marginal-offset
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]

@@ -514,3 +514,7 @@
 {"id": "i516", "text": "Hach TU5300 sc 激光浊度仪 污染警报", "expect": "line:turbidity-analyzer-hach-tu5x00"}
 {"id": "i517", "text": "TU5400 sc 在线浊度传感器 低流量", "expect": "line:turbidity-analyzer-hach-tu5x00"}
 {"id": "i518", "text": "在线激光浊度仪 读数偏高", "expect": "type:turbidity-analyzer"}
+{"id": "i519", "text": "Hach CL17 余氯分析仪 零点读数", "expect": "line:chlorine-analyzer-hach-cl17"}
+{"id": "i520", "text": "在线余氯分析仪 显示 LED Failure", "expect": "type:chlorine-analyzer"}
+{"id": "i521", "text": "游离氯传感器 校准 Marginal Gain", "expect": "type:chlorine-analyzer"}
+{"id": "i522", "text": "Hach CL17 余氯仪 比色池溢流", "expect": "line:chlorine-analyzer-hach-cl17"}

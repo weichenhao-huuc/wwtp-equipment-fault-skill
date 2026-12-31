@@ -4262,3 +4262,61 @@
 {"fault": "turbidity-analyzer-hach-tu5x00-wiper-replacement-due", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4249"}
 {"fault": "turbidity-analyzer-hach-tu5x00-wiper-replacement-due", "answers": {"q1": "b"}, "expect": "other", "id": "t4250"}
 {"fault": "turbidity-analyzer-hach-tu5x00-wiper-replacement-due", "answers": {"q1": "c"}, "expect": "other", "id": "t4251"}
+{"fault": "chlorine-analyzer-hach-cl17-display-dark-pump-not-running", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4252"}
+{"fault": "chlorine-analyzer-hach-cl17-display-dark-pump-not-running", "answers": {"q1": "b"}, "expect": "other", "id": "t4253"}
+{"fault": "chlorine-analyzer-hach-cl17-display-dark-pump-not-running", "answers": {"q1": "c"}, "expect": "other", "id": "t4254"}
+{"fault": "chlorine-analyzer-hach-cl17-display-dark-pump-running", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4255"}
+{"fault": "chlorine-analyzer-hach-cl17-display-dark-pump-running", "answers": {"q1": "b"}, "expect": "other", "id": "t4256"}
+{"fault": "chlorine-analyzer-hach-cl17-display-dark-pump-running", "answers": {"q1": "c"}, "expect": "other", "id": "t4257"}
+{"fault": "chlorine-analyzer-hach-cl17-colorimeter-overflow", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4258"}
+{"fault": "chlorine-analyzer-hach-cl17-colorimeter-overflow", "answers": {"q1": "b"}, "expect": "other", "id": "t4259"}
+{"fault": "chlorine-analyzer-hach-cl17-colorimeter-overflow", "answers": {"q1": "c"}, "expect": "other", "id": "t4260"}
+{"fault": "chlorine-analyzer-hach-cl17-colorimeter-condensation", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4261"}
+{"fault": "chlorine-analyzer-hach-cl17-colorimeter-condensation", "answers": {"q1": "b"}, "expect": "other", "id": "t4262"}
+{"fault": "chlorine-analyzer-hach-cl17-colorimeter-condensation", "answers": {"q1": "c"}, "expect": "other", "id": "t4263"}
+{"fault": "chlorine-analyzer-hach-cl17-low-reading", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4264"}
+{"fault": "chlorine-analyzer-hach-cl17-low-reading", "answers": {"q1": "b"}, "expect": "other", "id": "t4265"}
+{"fault": "chlorine-analyzer-hach-cl17-low-reading", "answers": {"q1": "c"}, "expect": "other", "id": "t4266"}
+{"fault": "chlorine-analyzer-hach-cl17-ee-error", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4267"}
+{"fault": "chlorine-analyzer-hach-cl17-ee-error", "answers": {"q1": "b"}, "expect": "other", "id": "t4268"}
+{"fault": "chlorine-analyzer-hach-cl17-ee-error", "answers": {"q1": "c"}, "expect": "other", "id": "t4269"}
+{"fault": "chlorine-analyzer-hach-cl17-a2d-error", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4270"}
+{"fault": "chlorine-analyzer-hach-cl17-a2d-error", "answers": {"q1": "b"}, "expect": "other", "id": "t4271"}
+{"fault": "chlorine-analyzer-hach-cl17-a2d-error", "answers": {"q1": "c"}, "expect": "other", "id": "t4272"}
+{"fault": "chlorine-analyzer-hach-cl17-led-failure", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4273"}
+{"fault": "chlorine-analyzer-hach-cl17-led-failure", "answers": {"q1": "b"}, "expect": "other", "id": "t4274"}
+{"fault": "chlorine-analyzer-hach-cl17-led-failure", "answers": {"q1": "c"}, "expect": "other", "id": "t4275"}
+{"fault": "chlorine-analyzer-hach-cl17-motor-failure", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4276"}
+{"fault": "chlorine-analyzer-hach-cl17-motor-failure", "answers": {"q1": "b"}, "expect": "other", "id": "t4277"}
+{"fault": "chlorine-analyzer-hach-cl17-motor-failure", "answers": {"q1": "c"}, "expect": "other", "id": "t4278"}
+{"fault": "chlorine-analyzer-hach-cl17-scr-error", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4279"}
+{"fault": "chlorine-analyzer-hach-cl17-scr-error", "answers": {"q1": "b"}, "expect": "other", "id": "t4280"}
+{"fault": "chlorine-analyzer-hach-cl17-scr-error", "answers": {"q1": "c"}, "expect": "other", "id": "t4281"}
+{"fault": "chlorine-analyzer-hach-cl17-power-warning", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4282"}
+{"fault": "chlorine-analyzer-hach-cl17-power-warning", "answers": {"q1": "b"}, "expect": "other", "id": "t4283"}
+{"fault": "chlorine-analyzer-hach-cl17-power-warning", "answers": {"q1": "c"}, "expect": "other", "id": "t4284"}
+{"fault": "chlorine-analyzer-hach-cl17-low-signal", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4285"}
+{"fault": "chlorine-analyzer-hach-cl17-low-signal", "answers": {"q1": "b"}, "expect": "other", "id": "t4286"}
+{"fault": "chlorine-analyzer-hach-cl17-low-signal", "answers": {"q1": "c"}, "expect": "other", "id": "t4287"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-gain", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4288"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-gain", "answers": {"q1": "b"}, "expect": "other", "id": "t4289"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-gain", "answers": {"q1": "c"}, "expect": "other", "id": "t4290"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-zero", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4291"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-zero", "answers": {"q1": "b"}, "expect": "other", "id": "t4292"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-zero", "answers": {"q1": "c"}, "expect": "other", "id": "t4293"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-offset", "answers": {"q1": "a"}, "expect": "conclude:c1", "id": "t4294"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-offset", "answers": {"q1": "b"}, "expect": "other", "id": "t4295"}
+{"fault": "chlorine-analyzer-hach-cl17-marginal-offset", "answers": {"q1": "c"}, "expect": "other", "id": "t4296"}
+{"fault": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c2", "id": "t4297"}
+{"fault": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running", "answers": {"q1": "a", "q2": "b", "q3": "a"}, "expect": "conclude:c1", "id": "t4298"}
+{"fault": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "a"}, "expect": "conclude:c3", "id": "t4299"}
+{"fault": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "a"}, "expect": "conclude:c4", "id": "t4300"}
+{"fault": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running", "answers": {"q1": "a", "q2": "b", "q3": "b", "q4": "b", "q5": "b"}, "expect": "other", "id": "t4301"}
+{"fault": "chlorine-analyzer-hach-cl17-display-lit-pump-not-running", "answers": {"q1": "b"}, "expect": "other", "id": "t4302"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "a", "q2": "a"}, "expect": "conclude:c1", "id": "t4303"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "a", "q2": "b"}, "expect": "conclude:c4", "id": "t4304"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "a", "q2": "c", "q3": "a"}, "expect": "conclude:c2", "id": "t4305"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "a", "q2": "c", "q3": "b", "q4": "a"}, "expect": "conclude:c3", "id": "t4306"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "a", "q2": "c", "q3": "b", "q4": "b"}, "expect": "other", "id": "t4307"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "b"}, "expect": "other", "id": "t4308"}
+{"fault": "chlorine-analyzer-hach-cl17-zero-reading", "answers": {"q1": "c"}, "expect": "other", "id": "t4309"}

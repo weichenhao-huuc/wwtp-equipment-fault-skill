@@ -120,3 +120,7 @@
 {"text": "激光浊度传感器 污染警报", "expect": "type:turbidity-analyzer", "id": "un117"}
 {"text": "TU5300 sc 浊度仪 低流量", "expect": "type:turbidity-analyzer", "id": "un118"}
 {"text": "在线浊度分析仪 进水", "expect": "type:turbidity-analyzer", "id": "un119"}
+{"text": "在线余氯分析仪 零点读数", "expect": "type:chlorine-analyzer", "id": "un120"}
+{"text": "游离氯传感器 LED Failure", "expect": "type:chlorine-analyzer", "id": "un121"}
+{"text": "Hach CL17 余氯仪 校准 Marginal Gain", "expect": "type:chlorine-analyzer", "id": "un122"}
+{"text": "余氯传感器 读数偏低", "expect": "type:chlorine-analyzer", "id": "un123"}

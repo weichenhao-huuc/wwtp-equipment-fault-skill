@@ -641,6 +641,20 @@ TYPE_CARDS["turbidity_analyzer"] = {
 }
 
 
+TYPE_CARDS["chlorine_analyzer"] = {
+    "name": "在线余氯/游离氯分析仪（DPD 比色法，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录显示/报警原文并分清类别：Table 9 症状（显示不亮且泵不转、显示不亮但泵在转、显示亮但泵不转、零读数、比色池溢流、比色池凝露、读数偏低）；Table 10 系统报警（EE Error/EE ERROR、A2D Error/A/D ERROR - EXIT TO RESTART、LED Failure/LED ERROR - EXIT TO RESTART、Motor Failure/MOTOR ERROR - EXIT TO RESTART、SCR Error/SCR ERROR - EXIT TO RESTART）；Table 11 警告（POWER、Low Signal/LOWSIG、Marginal Gain/MARG G、Marginal Zero/MARG Z、Marginal Offset/MARG 0）。Table 11 虽名为 Sensor warnings，但本类型为 DPD 比色分析仪，不写成电极故障；POWER 原文注明默认配置 disabled。",
+        "不拆机先查显示、供电与流路：显示/泵电机状态；电源开关位置、保险丝与电源线；由合格人员断电查内部电压选择开关与电机电缆；零读数查比色池搅拌棒数量（无/多于一个）、pinch plate 手拧螺钉、样品是否流入（预处理/供样管线）；溢流查排液管堵塞/气锁；凝露查样品与环境温差；低读数查样品/试剂管路堵塞；校准警告查标准液/零值、CAL Defaults、比色池端盖与漏光。",
+        "安全条件与边界：仅合格人员做电气/保险丝/主电路板/电机/色度计/光开关处理；保险丝更换前远程断电（仪器电源开关不切断保险丝电源）；安装 10 A 本地断路器；继电器限 5 A resistive 且可本地断电；仅用于水样/含水样品（防火）；试剂/标准/19.2 N 硫酸清洗按 SDS 佩戴护目镜，排液与泄漏按当地法规处置；比色池酸洗静置 15 分钟、勿用塑料棉签；不得自行拆解光路/电路，仅用原厂认可备件。",
+        "未知品牌/型号不输出测量范围、准确度、样品流量/压力/温度、电源、报警/警告阈值（如 A/D counts、增益/偏移因子）、维护/更换周期或备件号，不跨品牌套用具体数值；sample conditioning kit/过滤网/外部样品管线/排液管仅作上游/维护边界；基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号）、显示/报警页（EE/A2D/LED/Motor/SCR、POWER、LOWSIG、MARG G/Z/0）、电源开关/保险丝/电压选择开关/主电路板与电机电缆接口、泵/阀模块与 pinch plate、比色池/搅拌棒/端盖、试剂瓶与试剂/样品管路、sample conditioning 与排液管、校准记录与标准液标签、安装位置与环境照片或视频；确认型号后按对应系列条目继续。",
+    "safety": "安装、接线、维修或更换主电路板/电机/色度计/光开关前必须由合格人员断电并确认安全，不得带电作业；更换保险丝前必须远程断开电源（仪器电源开关不切断保险丝电源）；安装 10 A 本地断路器；报警继电器限 5 A resistive 且可本地断电；仅用于水样/含水样品，防火；出现漏电、冒烟、焦糊、进水、异常声响或大量漏水立即停机断电并通知合格人员。用于法规监管的消毒过程监测时，使用方须确保仪表故障时仍符合适用法规；读数/报警异常或输出异常期间不得盲目继续自动加氯控制，应按现场规程人工监测并通知运行人员。处理试剂、标准液、19.2 N 硫酸清洗液或样品排液时按 MSDS/SDS 和现场规程佩戴护目镜/防护，废液按当地法规处置；比色池酸洗静置 15 分钟、勿用塑料棉签；不得自行拆解光路/电路，仅用原厂认可备件；未知型号不输出阈值、周期或备件号，不套用其他品牌/型号数值。",
+}
+
+
 TYPE_CARDS["vortex_grit_separator"] = {
     "name": "旋流沉砂器（涡流沉砂器，未确认系列/型号）",
     "status": "active",
@@ -662,6 +676,8 @@ def classify_type(text: str):
         return "ph_orp_analyzer"
     if any(k in text for k in ("在线浊度分析仪", "在线浊度仪", "在线浊度计", "在线浊度传感器", "浊度传感器", "浊度探头", "在线激光浊度仪", "激光浊度仪", "散射光浊度仪", "低量程在线浊度仪", "在线浊度监测仪", "TU5300 sc", "TU5400 sc", "TU5300", "TU5400", "TU5x00", "turbidity analyzer", "online turbidity meter", "turbidity sensor", "turbidimeter", "turbidity-analyzer")):
         return "turbidity_analyzer"
+    if any(k in text for k in ("在线余氯分析仪", "在线余氯仪", "在线余氯计", "在线余氯传感器", "余氯分析仪", "余氯仪", "余氯传感器", "余氯探头", "游离氯分析仪", "游离氯传感器", "总氯分析仪", "总氯传感器", "余氯在线监测仪", "余氯监测仪", "CL17", "Hach CL17", "哈希 CL17", "CL17 余氯", "chlorine analyzer", "chlorine analyser", "free chlorine analyzer", "residual chlorine analyzer", "total chlorine analyzer", "chlorine sensor", "chlorine-analyzer")):
+        return "chlorine_analyzer"
     if any(k in text for k in ("在线溶解氧分析仪", "在线溶解氧仪", "在线溶解氧", "溶解氧分析仪", "溶解氧传感器", "溶解氧探头", "溶解氧仪", "荧光法溶解氧", "荧光法溶氧", "光学溶解氧", "LDO 溶解氧", "LDO溶解氧", "LDO 传感器", "LDO传感器", "LDO 探头", "LDO探头", "LDO sc", "Hach LDO", "哈希 LDO", "哈希溶解氧", "DO 探头", "DO探头", "DO 传感器", "DO传感器", "optical dissolved oxygen", "luminescent dissolved oxygen", "dissolved oxygen analyzer", "dissolved-oxygen-analyzer")):
         return "dissolved_oxygen_analyzer"
     if any(k in text for k in ("连续砂滤器", "连续砂滤池", "连续流砂过滤器", "连续上向流砂滤器", "连续上向流移动床", "连续反冲洗砂滤", "活性砂滤池", "活性砂滤器", "移动床砂滤器", "DynaSand", "DYNASAND", "dynasand", "DSF-50", "DSF50", "DSF-50 DBTF", "DSF-50FT2", "continuous sand filter", "continuous backwash sand filter")):
