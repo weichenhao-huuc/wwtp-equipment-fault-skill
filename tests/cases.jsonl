@@ -1228,4 +1228,4 @@
 {"id":"c1221","kind":"out_of_scope","text":"便携式 COD 分析仪 测量值偏高","expect":null}
 {"id":"c1222","kind":"out_of_scope","text":"实验室 COD 消解器 加热故障","expect":null}
 {"id":"c1223","kind":"out_of_scope","text":"TOC 分析仪 测量值异常","expect":null}
-{"id":"c1224","kind":"out_of_scope","text":"总磷在线分析仪 试剂耗尽","expect":null}
+{"id":"c1224","kind":"diagnose","text":"总磷在线分析仪 试剂耗尽","expect":"total-phosphorus-analyzer-eh-ca80tp-liquid-supply-low"}
