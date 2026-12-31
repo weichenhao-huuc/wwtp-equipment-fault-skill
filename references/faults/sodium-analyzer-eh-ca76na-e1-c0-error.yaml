@@ -1,0 +1,60 @@
+id: sodium-analyzer-eh-ca76na-e1-c0-error
+equipment: 在线钠离子分析仪
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA76NA 钠离子分析仪（操作手册 BA01706C/28/ZH/05.25-00）
+  models:
+  - CA76NA-**AD（1...6 通道）、CA76NA-**AE（1 通道）
+title: 标定初始浓度过高（E1 C0 Error !）
+phenomenon:
+- CA76NA E1
+- CA76NA C0 Error
+- CA76NA 钠离子分析仪 E1 C0 Error
+- CA76NA 标定后初始浓度过高
+triage:
+- id: q1
+  ask: CA76NA 显示 E1 C0 Error !，核对标定记录与 MBF 通道设置：最符合哪一项？
+  why: 先核对诊断代码与现场证据，再按手册诊断列表定位对应原因；不确认时按“其他/不清楚”处理，不硬套。
+  options:
+  - key: c1
+    text: C0 Error：回路初始浓度大于 50 ppb Na+（仅发生在标定后）
+    conclude:
+    - c1
+  - key: c2
+    text: MBF 通道未选择连续供水且钠离子浓度尽可能低的通道，影响标定程序正常执行
+    conclude:
+    - c2
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: 回路的初始浓度大于 50 ppb Na+（仅发生在标定后）
+  prior: high
+  confirm: 核对 Diagnosis/Status 或测量值界面显示 E1 C0 Error !，查看 Na Calibration 的 C0 系数/标定记录，确认该错误仅在标定后出现且 C0 超出 50 ppb Na+。
+  fix: 按手册 10.1：重新标定；检查 MBF 通道。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E1 C0 Error !
+    quote: E1 C0 Error ! 回路的初始浓度大于 50 ppb Na+（仅发生在标定后） ‣ 重新标定。 ‣ 检查 MBF 通道。
+  note: C0 错误在 PROFIBUS 警告位为 bit1（钠离子标定的 C0 系数过高）。
+- id: c2
+  cause: MBF 通道未选择连续供水且钠离子浓度尽可能低（<50 µg/l）的通道，影响标定程序正常执行
+  prior: medium
+  confirm: 查看 Parameters/Basic Settings/MBF-Channel 及对应通道供水是否连续、钠离子浓度是否尽可能低（手册要求 <50 µg/l）。
+  fix: 按手册 Parameters/Basic Settings/MBF-Channel：选择介质供给连续且钠离子浓度尽可能低（<50 µg/l）的通道，确保标定程序正常执行，然后重新标定。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p34 9.5 参数 — MBF-Channel
+    quote: MBF-Channel 选择 MBF 水供给通道（MBF = 混合床过滤器）。选择介质供给连续且钠离子浓度尽可能低的通道（< 50 µg/l (ppb)）。确保标定程序正常执行。
+  note: 手册在 E1 补救措施中要求检查 MBF 通道，并在 MBF-Channel 参数说明中给出选通道原则。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: CA76NA 本体故障处置按分析仪手册：故障排除仅允许经培训的授权人员；维护或拆装前先关闭自动模式并切断电源，样品管路可能带压，接触化学品按 SDS 佩戴护目镜/防护手套/实验服并在通风处操作；出现漏电、冒烟、焦糊、进水、大量试剂/样品泄漏、异常声响时立即停机断电并通知合格人员。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: CA76NA 应按手册维护计划检查样品流量/供给管道、碱化试剂瓶液位与软管、pH/钠电极、标液瓶与软管、样品预处理过滤单元、报警和信号传输；二异丙胺为危险物质，操作前确保无火源、禁止吸烟并按 SDS 防护；未知品牌/型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。
+note: E1 属标定警告类错误（手册 p33 将 E1...E7 归为警告继电器 2 类）。处置前先核对诊断信息为 E1 C0 Error !，不要与其他代码混用。

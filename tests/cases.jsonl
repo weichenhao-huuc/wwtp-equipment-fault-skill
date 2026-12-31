@@ -1445,3 +1445,28 @@
 {"id": "c1438", "kind": "out_of_scope", "text": "在线氟化物分析仪 控制器主机 通信故障", "expect": null}
 {"id": "c1439", "kind": "out_of_scope", "text": "氟化物分析仪 外置采样泵故障", "expect": null}
 {"id": "c1440", "kind": "out_of_scope", "text": "加氟加药装置 计量泵故障", "expect": null}
+{"id": "c1441", "kind": "diagnose", "text": "CA76NA 标定后初始浓度过高", "expect": "sodium-analyzer-eh-ca76na-e1-c0-error"}
+{"id": "c1442", "kind": "diagnose", "text": "CA76NA E2 Delta U too large 标定电位差过大", "expect": "sodium-analyzer-eh-ca76na-e2-delta-u-too-large"}
+{"id": "c1443", "kind": "diagnose", "text": "CA76NA E3 STABW too large 标定标准偏差过大", "expect": "sodium-analyzer-eh-ca76na-e3-stabw-too-large"}
+{"id": "c1444", "kind": "diagnose", "text": "CA76NA E4 S Na too small 钠电极斜率过低", "expect": "sodium-analyzer-eh-ca76na-e4-s-na-too-small"}
+{"id": "c1445", "kind": "diagnose", "text": "CA76NA E5 S Na too large 钠电极斜率过高", "expect": "sodium-analyzer-eh-ca76na-e5-s-na-too-large"}
+{"id": "c1446", "kind": "diagnose", "text": "CA76NA E6 S pH too small pH电极斜率过低", "expect": "sodium-analyzer-eh-ca76na-e6-s-ph-too-small"}
+{"id": "c1447", "kind": "diagnose", "text": "CA76NA E7 S pH too large pH电极斜率过高", "expect": "sodium-analyzer-eh-ca76na-e7-s-ph-too-large"}
+{"id": "c1448", "kind": "diagnose", "text": "CA76NA E10 No Sample 集液器流量偏低无样品", "expect": "sodium-analyzer-eh-ca76na-e10-no-sample"}
+{"id": "c1449", "kind": "diagnose", "text": "CA76NA E20 Limit 钠浓度超限报警", "expect": "sodium-analyzer-eh-ca76na-e20-limit"}
+{"id": "c1450", "kind": "diagnose", "text": "CA76NA E30 No Reagent 供给容器标液不足", "expect": "sodium-analyzer-eh-ca76na-e30-no-reagent"}
+{"id": "c1451", "kind": "diagnose", "text": "CA76NA E31 Cal No Reagent 校准期间无标液", "expect": "sodium-analyzer-eh-ca76na-e31-cal-no-reagent"}
+{"id": "c1452", "kind": "diagnose", "text": "CA76NA E32 pH too small 碱化试剂瓶空 pH过低", "expect": "sodium-analyzer-eh-ca76na-e32-ph-too-small"}
+{"id": "c1453", "kind": "diagnose", "text": "CA76NA 首次标定误差", "expect": "sodium-analyzer-eh-ca76na-commissioning-first-calibration-error"}
+{"id": "c1454", "kind": "diagnose", "text": "CA76NA 换标液后标定不准", "expect": "sodium-analyzer-eh-ca76na-standard-replacement-air"}
+{"id": "c1455", "kind": "diagnose", "text": "CA76NA 碱化不足 钠测量异常", "expect": "sodium-analyzer-eh-ca76na-h-interference-low-ph"}
+{"id": "c1456", "kind": "out_of_scope", "text": "便携式钠离子计 故障", "expect": null}
+{"id": "c1457", "kind": "out_of_scope", "text": "实验室钠离子计 校准失败", "expect": null}
+{"id": "c1458", "kind": "out_of_scope", "text": "单支钠电极 斜率异常", "expect": null}
+{"id": "c1459", "kind": "out_of_scope", "text": "钠离子选择性电极 探头损坏", "expect": null}
+{"id": "c1460", "kind": "out_of_scope", "text": "火焰光度计 钠测量不准", "expect": null}
+{"id": "c1461", "kind": "out_of_scope", "text": "在线pH分析仪 电极故障", "expect": null}
+{"id": "c1462", "kind": "out_of_scope", "text": "在线电导率分析仪 读数异常", "expect": null}
+{"id": "c1463", "kind": "out_of_scope", "text": "钠分析仪 外置采样泵故障", "expect": null}
+{"id": "c1464", "kind": "out_of_scope", "text": "软化除盐加药装置 计量泵故障", "expect": null}
+{"id": "c1465", "kind": "out_of_scope", "text": "在线钠离子分析仪 控制器主机故障", "expect": null}

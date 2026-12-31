@@ -203,3 +203,9 @@
 {"id": "un200", "text": "2109XP 氟表 校准失败", "expect": "type:fluoride-analyzer"}
 {"id": "un201", "text": "fluoride analyzer Orion 2109XP noisy", "expect": "type:fluoride-analyzer"}
 {"id": "un202", "text": "饮用水氟化物在线监测仪 故障", "expect": "type:fluoride-analyzer"}
+{"id": "un203", "text": "在线钠离子分析仪 CA76NA 报 E2 Delta U too large", "expect": "type:sodium-analyzer"}
+{"id": "un204", "text": "电厂在线钠表 E32 pH too small", "expect": "type:sodium-analyzer"}
+{"id": "un205", "text": "在线钠离子监测仪 标定失败", "expect": "type:sodium-analyzer"}
+{"id": "un206", "text": "CA76NA 钠表 无样品报警", "expect": "type:sodium-analyzer"}
+{"id": "un207", "text": "在线钠离子分析仪 更换标液后测量误差大", "expect": "type:sodium-analyzer"}
+{"id": "un208", "text": "sodium analyzer calibration error", "expect": "type:sodium-analyzer"}

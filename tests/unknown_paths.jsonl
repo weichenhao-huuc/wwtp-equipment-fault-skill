@@ -975,3 +975,28 @@
 {"id": "up964", "type": "fluoride-analyzer", "answers": ["alarm", "hardware", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up965", "type": "fluoride-analyzer", "answers": ["alarm", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up966", "type": "fluoride-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up967", "type": "sodium-analyzer", "answers": ["cal", "c0"], "expect_outcome": "o_c0", "expect_level": "confirmed"}
+{"id": "up968", "type": "sodium-analyzer", "answers": ["cal", "delta_u"], "expect_outcome": "o_delta_u", "expect_level": "confirmed"}
+{"id": "up969", "type": "sodium-analyzer", "answers": ["cal", "stabw"], "expect_outcome": "o_stabw", "expect_level": "confirmed"}
+{"id": "up970", "type": "sodium-analyzer", "answers": ["cal", "na_low"], "expect_outcome": "o_na_slope_low", "expect_level": "confirmed"}
+{"id": "up971", "type": "sodium-analyzer", "answers": ["cal", "na_high"], "expect_outcome": "o_na_slope_high", "expect_level": "confirmed"}
+{"id": "up972", "type": "sodium-analyzer", "answers": ["cal", "ph_low"], "expect_outcome": "o_ph_slope_low", "expect_level": "confirmed"}
+{"id": "up973", "type": "sodium-analyzer", "answers": ["cal", "ph_high"], "expect_outcome": "o_ph_slope_high", "expect_level": "confirmed"}
+{"id": "up974", "type": "sodium-analyzer", "answers": ["cal", "first"], "expect_outcome": "o_first_cal", "expect_level": "suspected"}
+{"id": "up975", "type": "sodium-analyzer", "answers": ["cal", "after_std"], "expect_outcome": "o_after_std", "expect_level": "confirmed"}
+{"id": "up976", "type": "sodium-analyzer", "answers": ["cal", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up977", "type": "sodium-analyzer", "answers": ["no_sample", "low_flow"], "expect_outcome": "o_no_sample", "expect_level": "confirmed"}
+{"id": "up978", "type": "sodium-analyzer", "answers": ["no_sample", "leak"], "expect_outcome": "o_no_sample", "expect_level": "confirmed"}
+{"id": "up979", "type": "sodium-analyzer", "answers": ["no_sample", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up980", "type": "sodium-analyzer", "answers": ["limit"], "expect_outcome": "o_limit", "expect_level": "confirmed"}
+{"id": "up981", "type": "sodium-analyzer", "answers": ["reagent", "low_std"], "expect_outcome": "o_reagent_low", "expect_level": "confirmed"}
+{"id": "up982", "type": "sodium-analyzer", "answers": ["reagent", "cal_no_std"], "expect_outcome": "o_cal_no_reagent", "expect_level": "confirmed"}
+{"id": "up983", "type": "sodium-analyzer", "answers": ["reagent", "ph_too_small", "empty"], "expect_outcome": "o_ph_bottle_empty", "expect_level": "confirmed"}
+{"id": "up984", "type": "sodium-analyzer", "answers": ["reagent", "ph_too_small", "tube_leak"], "expect_outcome": "o_ph_tube_leak", "expect_level": "confirmed"}
+{"id": "up985", "type": "sodium-analyzer", "answers": ["reagent", "ph_too_small", "electrode"], "expect_outcome": "o_ph_electrode", "expect_level": "confirmed"}
+{"id": "up986", "type": "sodium-analyzer", "answers": ["reagent", "ph_too_small", "pump"], "expect_outcome": "o_ph_pump", "expect_level": "confirmed"}
+{"id": "up987", "type": "sodium-analyzer", "answers": ["reagent", "ph_too_small", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up988", "type": "sodium-analyzer", "answers": ["reagent", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up989", "type": "sodium-analyzer", "answers": ["h_interference", "low_ph"], "expect_outcome": "o_h_interference", "expect_level": "suspected"}
+{"id": "up990", "type": "sodium-analyzer", "answers": ["h_interference", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up991", "type": "sodium-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

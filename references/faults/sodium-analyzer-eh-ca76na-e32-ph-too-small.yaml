@@ -1,0 +1,90 @@
+id: sodium-analyzer-eh-ca76na-e32-ph-too-small
+equipment: 在线钠离子分析仪
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA76NA 钠离子分析仪（操作手册 BA01706C/28/ZH/05.25-00）
+  models:
+  - CA76NA-**AD（1...6 通道）、CA76NA-**AE（1 通道）
+title: 水样pH过低/碱化异常（E32 pH too small!）
+phenomenon:
+- CA76NA E32
+- CA76NA pH too small
+- CA76NA 钠离子分析仪 E32
+- CA76NA 水样 pH 过低
+triage:
+- id: q1
+  ask: CA76NA 显示 E32 pH too small!，按以下顺序核对碱化试剂、连接软管、pH 电极与碱化试剂泵：最符合哪一项？
+  why: 先核对诊断代码与现场证据，再按手册诊断列表定位对应原因；不确认时按“其他/不清楚”处理，不硬套。
+  options:
+  - key: c1
+    text: 碱化试剂瓶已空/液位不足
+    conclude:
+    - c1
+  - key: c2
+    text: 碱化试剂瓶的连接软管发生泄漏（检查气体供给管道是否泄漏）
+    conclude:
+    - c2
+  - key: c3
+    text: pH 电极发生故障、未标定或标定错误
+    conclude:
+    - c3
+  - key: c4
+    text: 碱化试剂泵故障
+    conclude:
+    - c4
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: 空碱化试剂瓶（碱化试剂液位不足）
+  prior: high
+  confirm: 核对显示 E32 pH too small!；查看碱化试剂瓶液位及更换记录（手册 11.1 每周目视检查碱化试剂瓶液位）。
+  fix: 按手册 10.1：检查碱化试剂瓶的液位；如空按 11.2.8 更换碱化试剂（二异丙胺 DIPA，佩戴护目镜/防护手套/实验服，确保通风、无火源、禁止吸烟）。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E32 pH too small!
+    quote: E32 pH too small! 空碱化试剂瓶。碱化试剂瓶的连接软管发生泄漏。 pH 电极发生故障、未标定或标定错误。 碱化试剂泵故障。 ‣ 检查碱化试剂瓶的液位。 ‣ 检查气体供给管道是否存在泄漏。 ‣ 重新标定 pH 电极或更换电极。 ‣ 检查碱化试剂泵，确保正常工作。
+  note: E32 属报警继电器 1 类。
+- id: c2
+  cause: 碱化试剂瓶的连接软管发生泄漏（检查气体供给管道是否泄漏）
+  prior: medium
+  confirm: 核对显示 E32 pH too small!；检查碱化试剂瓶连接软管/接头及气体供给管道是否泄漏、松动或断开。
+  fix: 按手册 10.1：检查气体供给管道是否存在泄漏；检查并紧固/更换碱化试剂瓶连接软管，清理泄漏后按 SDS 处置废液并重新确认碱化。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E32 pH too small!
+    quote: E32 pH too small! 空碱化试剂瓶。碱化试剂瓶的连接软管发生泄漏。 pH 电极发生故障、未标定或标定错误。 碱化试剂泵故障。 ‣ 检查碱化试剂瓶的液位。 ‣ 检查气体供给管道是否存在泄漏。 ‣ 重新标定 pH 电极或更换电极。 ‣ 检查碱化试剂泵，确保正常工作。
+  note: 原表原因列写“碱化试剂瓶的连接软管发生泄漏”，补救措施列写“检查气体供给管道是否存在泄漏”，两处都照录，不扩大解释。
+- id: c3
+  cause: pH 电极发生故障、未标定或标定错误
+  prior: medium
+  confirm: 核对显示 E32 pH too small!；查看 pH 测量值/详细状态、pH Calibration 斜率/零点漂移及最近标定记录，检查 pH 电极外观/连接。
+  fix: 按手册 10.1：重新标定 pH 电极或更换电极；按 11.2.4 使用 pH 4/7 缓冲液标定，损坏时按 11.2.6 更换 pH 电极。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E32 pH too small!
+    quote: E32 pH too small! 空碱化试剂瓶。碱化试剂瓶的连接软管发生泄漏。 pH 电极发生故障、未标定或标定错误。 碱化试剂泵故障。 ‣ 检查碱化试剂瓶的液位。 ‣ 检查气体供给管道是否存在泄漏。 ‣ 重新标定 pH 电极或更换电极。 ‣ 检查碱化试剂泵，确保正常工作。
+  note: pH 电极同时作为钠电极参比电极并测量 pH；其标定/更换属 CA76NA 本体维护。
+- id: c4
+  cause: 碱化试剂泵故障
+  prior: medium
+  confirm: 核对显示 E32 pH too small!；确认碱化试剂瓶有液位且管路无泄漏后，检查碱化试剂泵是否工作/输送碱化试剂。
+  fix: 按手册 10.1：检查碱化试剂泵，确保正常工作；泵故障按厂家备件/维修渠道处理，不自行带电拆泵。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E32 pH too small!
+    quote: E32 pH too small! 空碱化试剂瓶。碱化试剂瓶的连接软管发生泄漏。 pH 电极发生故障、未标定或标定错误。 碱化试剂泵故障。 ‣ 检查碱化试剂瓶的液位。 ‣ 检查气体供给管道是否存在泄漏。 ‣ 重新标定 pH 电极或更换电极。 ‣ 检查碱化试剂泵，确保正常工作。
+  note: 碱化试剂泵属 CA76NA 样品碱化单元组成。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: CA76NA 本体故障处置按分析仪手册：故障排除仅允许经培训的授权人员；维护或拆装前先关闭自动模式并切断电源，样品管路可能带压，接触化学品按 SDS 佩戴护目镜/防护手套/实验服并在通风处操作；出现漏电、冒烟、焦糊、进水、大量试剂/样品泄漏、异常声响时立即停机断电并通知合格人员。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: CA76NA 应按手册维护计划检查样品流量/供给管道、碱化试剂瓶液位与软管、pH/钠电极、标液瓶与软管、样品预处理过滤单元、报警和信号传输；二异丙胺为危险物质，操作前确保无火源、禁止吸烟并按 SDS 防护；未知品牌/型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。
+note: E32 属报警类错误（报警继电器 1 类）；二异丙胺为危险物质，操作前确保附近无火源、禁止吸烟，佩戴护目镜/防护手套/实验服并遵守 SDS（手册 p25、p51）。

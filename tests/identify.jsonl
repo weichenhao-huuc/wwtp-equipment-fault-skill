@@ -581,3 +581,9 @@
 {"id": "i583", "text": "在线氟表 读数漂移", "expect": "type:fluoride-analyzer"}
 {"id": "i584", "text": "饮用水氟化物在线分析仪 报警", "expect": "type:fluoride-analyzer"}
 {"id": "i585", "text": "fluoride analyzer Orion 2109XP noisy", "expect": "line:fluoride-analyzer-thermo-orion-2109xp"}
+{"id": "i586", "text": "在线钠离子分析仪 CA76NA", "expect": "line:sodium-analyzer-eh-ca76na"}
+{"id": "i587", "text": "E+H CA76NA 钠表", "expect": "line:sodium-analyzer-eh-ca76na"}
+{"id": "i588", "text": "电厂 在线钠离子分析仪 故障", "expect": "type:sodium-analyzer"}
+{"id": "i589", "text": "在线钠表 微量钠离子监测仪", "expect": "type:sodium-analyzer"}
+{"id": "i590", "text": "sodium analyzer", "expect": "type:sodium-analyzer"}
+{"id": "i591", "text": "钠离子在线监测仪 校准失败", "expect": "type:sodium-analyzer"}

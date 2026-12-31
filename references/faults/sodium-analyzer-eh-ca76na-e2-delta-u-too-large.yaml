@@ -1,0 +1,45 @@
+id: sodium-analyzer-eh-ca76na-e2-delta-u-too-large
+equipment: 在线钠离子分析仪
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA76NA 钠离子分析仪（操作手册 BA01706C/28/ZH/05.25-00）
+  models:
+  - CA76NA-**AD（1...6 通道）、CA76NA-**AE（1 通道）
+title: 标定电位差过大（E2 Delta U too large !）
+phenomenon:
+- CA76NA E2
+- CA76NA Delta U too large
+- CA76NA 钠离子分析仪 E2
+- CA76NA 标定 ∆U 过高
+triage:
+- id: q1
+  ask: CA76NA 显示 E2 Delta U too large !（∆U 过高），核对标定记录：最符合哪一项？
+  why: 先核对诊断代码与现场证据，再按手册诊断列表定位对应原因；不确认时按“其他/不清楚”处理，不硬套。
+  options:
+  - key: c1
+    text: E2 Delta U too large !：∆U 过高
+    conclude:
+    - c1
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: ∆U 过高（标定电位差超出允许范围）
+  prior: high
+  confirm: 核对 Diagnosis/Status 或测量值界面显示 E2 Delta U too large !，查看 Na Calibration 标定记录。
+  fix: 按手册 10.1：重新标定。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E2 Delta U too large !
+    quote: E2 Delta U too large ! ∆U 过高 ‣ 重新标定。
+  note: PROFIBUS 警告位 bit2 为“增量 U 过大/Delta U 过大”。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: CA76NA 本体故障处置按分析仪手册：故障排除仅允许经培训的授权人员；维护或拆装前先关闭自动模式并切断电源，样品管路可能带压，接触化学品按 SDS 佩戴护目镜/防护手套/实验服并在通风处操作；出现漏电、冒烟、焦糊、进水、大量试剂/样品泄漏、异常声响时立即停机断电并通知合格人员。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: CA76NA 应按手册维护计划检查样品流量/供给管道、碱化试剂瓶液位与软管、pH/钠电极、标液瓶与软管、样品预处理过滤单元、报警和信号传输；二异丙胺为危险物质，操作前确保无火源、禁止吸烟并按 SDS 防护；未知品牌/型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。
+note: E2 属标定警告类错误（E1...E7 警告继电器 2 类）；处置后仍存在联系分析仪支持部门。

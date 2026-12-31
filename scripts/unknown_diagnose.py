@@ -93,6 +93,7 @@ CARD_TO_TYPE = {
     "total_nitrogen_analyzer": "total-nitrogen-analyzer",
     "alkalinity_analyzer": "alkalinity-analyzer",
     "fluoride_analyzer": "fluoride-analyzer",
+    "sodium_analyzer": "sodium-analyzer",
     "toc_analyzer": "toc-analyzer",
     "nitrate_analyzer": "nitrate-analyzer",
     "vortex_grit_separator": "vortex-grit-separator",

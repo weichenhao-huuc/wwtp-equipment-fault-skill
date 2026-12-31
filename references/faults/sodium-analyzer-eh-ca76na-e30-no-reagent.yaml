@@ -1,0 +1,45 @@
+id: sodium-analyzer-eh-ca76na-e30-no-reagent
+equipment: 在线钠离子分析仪
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA76NA 钠离子分析仪（操作手册 BA01706C/28/ZH/05.25-00）
+  models:
+  - CA76NA-**AD（1...6 通道）、CA76NA-**AE（1 通道）
+title: 标液供给不足（E30 No Reagent!）
+phenomenon:
+- CA76NA E30
+- CA76NA No Reagent
+- CA76NA 钠离子分析仪 E30
+- CA76NA 标液不足
+triage:
+- id: q1
+  ask: CA76NA 显示 E30 No Reagent!，核对标液瓶与液位：最符合哪一项？
+  why: 先核对诊断代码与现场证据，再按手册诊断列表定位对应原因；不确认时按“其他/不清楚”处理，不硬套。
+  options:
+  - key: c1
+    text: E30 No Reagent!：供给容器中的标液不足
+    conclude:
+    - c1
+  - key: z
+    text: 以上都不是/不清楚/需要现场补充
+    other: true
+causes:
+- id: c1
+  cause: 供给容器中的标液不足
+  prior: high
+  confirm: 核对显示 E30 No Reagent!，查看标液瓶液位/效期与管路；必要时查看 PROFIBUS 错误位“钠离子原液几乎已空！/无钠离子原液！”（手册 p39）。
+  fix: 按手册 10.1：加满标液或更换标液瓶；按手册 11.2.8 更换标液后执行 Fill 程序并确认管路无空气。
+  sources:
+  - type: manual
+    doc: sodium-analyzer-eh-ca76na
+    section: PDF p41 10.1 诊断列表 — E30 No Reagent!
+    quote: E30 No Reagent! 供给容器中的标液不充足 ‣ 加满标液或更换标液瓶。
+  note: E30 属报警继电器 1 类；更换标液后若管路有空气会导致标定不准确，按 11.2.8 执行 Fill。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: CA76NA 本体故障处置按分析仪手册：故障排除仅允许经培训的授权人员；维护或拆装前先关闭自动模式并切断电源，样品管路可能带压，接触化学品按 SDS 佩戴护目镜/防护手套/实验服并在通风处操作；出现漏电、冒烟、焦糊、进水、大量试剂/样品泄漏、异常声响时立即停机断电并通知合格人员。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: CA76NA 应按手册维护计划检查样品流量/供给管道、碱化试剂瓶液位与软管、pH/钠电极、标液瓶与软管、样品预处理过滤单元、报警和信号传输；二异丙胺为危险物质，操作前确保无火源、禁止吸烟并按 SDS 防护；未知品牌/型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。
+note: E30 属报警类错误（报警继电器 1 类）；标液更换按手册 11.2.8：关闭自动模式，操作时不得触碰软管，确保通风，按 SDS 防护。
