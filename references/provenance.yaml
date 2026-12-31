@@ -18,6 +18,12 @@ manuals:
     source_url: https://bdih-download.endress.com/file/3d7d9b0b1c1b0e9972b3a8db58d6e1e6/BA01706CZH_0525-00.pdf
     note: Endress+Hauser（E+H）官方下载域 bdih-download.endress.com 公开的中文完整操作手册《操作手册 CA76NA 钠离子分析仪》，文档号 BA01706C/28/ZH/05.25-00，物料号 71729159，日期 2025-05-31，自 V1.14.00 起生效，中文，PDF 64 页，文件 3,040,181 B；2026-12-31 本机下载核对。同版英文线索 BA01706CEN_0525-00.pdf 仅作对照，同手册旧版 2019/2017 不替代主源。摘录 PDF p1、p3–p61（第 10.1 节诊断列表 13 个错误代码 13 行全部入线，另收手册原文排故说明 3 条）；覆盖 CA76NA-**AD 1...6 通道与 CA76NA-**AE 1 通道，只收在线钠离子分析仪本体及分析仪侧组成（含 pH 电极作参比/碱化控制，不并入独立 pH 分析仪）。同品牌同型号 CA76NA 四要素公开现场故障案例 0 篇，见共享施工单 C 区。本地副本 C:\Users\31315\AppData\Local\Temp\task178\CA76NA_ZH.pdf。
     excerpt_date: '2026-12-31'
+  nitrite-analyzer-eh-ca80no:
+    source_tier: official_pdf
+    verified_at: '2026-12-31'
+    source_url: https://bdih-download.endress.com/files/DLA/005056A500261EEF8BC15A3372A6C404/BA01574CZH_0724-00.pdf
+    note: Endress+Hauser（E+H）官方下载域 bdih-download.endress.com 公开的中文完整操作手册《操作手册 Liquiline System CA80NO 光度比色法亚硝酸盐分析仪》，文档号 BA01574C/28/ZH/07.24-00，物料号 71660282，日期 2024-04-30，自版本 01.12.00 起生效，中文，PDF 172 页，文件 7,773,802 B；2026-12-31 本机下载核对。同版英文线索 BA01574CEN_0724-00.pdf 仅作对照，旧版 BA01574CZH_0521-00/BA01574CZH_0317 与简明指南 KA01222CZH_0621-00 不替代主源。摘录 PDF p1、p3、p7–p17、p119–p129、p141–p149、p157–p167；11.1.3 设备类故障 22 行全部入线，11.6.1 常规设备诊断信息 93 行中纳入分析仪本体相关 39 行，排除平台 IT/日志/SD/配置、可选传感器/I/O/控制器、CAT8x0 样品预处理及其他参数通道 54 行；覆盖 CA80NO-**G2/**G3/**G4，只收在线亚硝酸盐分析仪本体及分析仪侧组成。同品牌同型号 CA80NO 四要素公开现场故障案例 0 篇，见共享施工单 C 区。本地副本 C:\Users\31315\AppData\Local\Temp\task179\CA80NO_ZH.pdf。
+    excerpt_date: '2026-12-31'
   vortex-grit-separator-spirac-spirosep:
     source_tier: official_pdf
     verified_at: '2026-12-30'

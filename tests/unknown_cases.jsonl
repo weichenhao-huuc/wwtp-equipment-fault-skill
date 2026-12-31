@@ -241,3 +241,9 @@
 {"id":"un238","text":"沉淀后铁离子升高原因分析","expect":"unknown"}
 {"id":"un239","text":"过滤后铁离子超标 原因分析","expect":"unknown"}
 {"id":"un240","text":"在线锰分析仪 故障","expect":"unknown"}
+{"id": "un241", "text": "在线亚硝酸盐分析仪 读数不合理", "expect": "type:nitrite-analyzer"}
+{"id": "un242", "text": "CA80NO 比色皿污染", "expect": "type:nitrite-analyzer"}
+{"id": "un243", "text": "在线亚硝酸盐监测仪 标定失败", "expect": "type:nitrite-analyzer"}
+{"id": "un244", "text": "污水处理厂出水 在线亚硝酸盐分析仪 无样品", "expect": "type:nitrite-analyzer"}
+{"id": "un245", "text": "nitrite analyzer", "expect": "type:nitrite-analyzer"}
+{"id": "un246", "text": "在线NO2-N分析仪 泄漏", "expect": "type:nitrite-analyzer"}

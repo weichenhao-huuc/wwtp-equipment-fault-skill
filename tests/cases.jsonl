@@ -1539,3 +1539,36 @@
 {"id":"c1532","kind":"out_of_scope","text":"沉淀后铁离子升高原因分析","expect":null}
 {"id":"c1533","kind":"out_of_scope","text":"过滤后铁离子超标 原因分析","expect":null}
 {"id":"c1534","kind":"out_of_scope","text":"在线锰分析仪 故障","expect":null}
+{"id": "c1535", "kind": "diagnose", "text": "CA80NO 显示屏不亮", "expect": "nitrite-analyzer-eh-ca80no-display-not-lit"}
+{"id": "c1536", "kind": "diagnose", "text": "CA80NO 显示数值恒定不变 无法操作仪表", "expect": "nitrite-analyzer-eh-ca80no-display-frozen-unresponsive"}
+{"id": "c1537", "kind": "diagnose", "text": "CA80NO 不合理的测量值 比色皿脏污", "expect": "nitrite-analyzer-eh-ca80no-unreasonable-measurement-value"}
+{"id": "c1538", "kind": "diagnose", "text": "CA80NO 无法启动测量标定 无水样", "expect": "nitrite-analyzer-eh-ca80no-cannot-start-measurement-calibration"}
+{"id": "c1539", "kind": "diagnose", "text": "CA80NO 标定失败 不满足稳定性标准", "expect": "nitrite-analyzer-eh-ca80no-calibration-failed"}
+{"id": "c1540", "kind": "diagnose", "text": "CA80NO 电流输出故障电流值", "expect": "nitrite-analyzer-eh-ca80no-current-output-fault"}
+{"id": "c1541", "kind": "diagnose", "text": "CA80NO 保持激活 951-958", "expect": "nitrite-analyzer-eh-ca80no-output-hold"}
+{"id": "c1542", "kind": "diagnose", "text": "CA80NO 诊断代码 241 设备故障", "expect": "nitrite-analyzer-eh-ca80no-device-internal-fault"}
+{"id": "c1543", "kind": "diagnose", "text": "CA80NO 诊断代码 261 电子模块故障", "expect": "nitrite-analyzer-eh-ca80no-electronic-module-fault"}
+{"id": "c1544", "kind": "diagnose", "text": "CA80NO 诊断代码 335 风扇故障", "expect": "nitrite-analyzer-eh-ca80no-power-fan-fault"}
+{"id": "c1545", "kind": "diagnose", "text": "CA80NO 诊断代码 714 过滤垫改变", "expect": "nitrite-analyzer-eh-ca80no-wear-parts-life"}
+{"id": "c1546", "kind": "diagnose", "text": "CA80NO 诊断代码 361 冷却加热模块故障", "expect": "nitrite-analyzer-eh-ca80no-heating-cooling-temp-fault"}
+{"id": "c1547", "kind": "diagnose", "text": "CA80NO 诊断代码 717 光度计失效", "expect": "nitrite-analyzer-eh-ca80no-photometer-fault"}
+{"id": "c1548", "kind": "diagnose", "text": "CA80NO 诊断代码 364 液体管理器超时", "expect": "nitrite-analyzer-eh-ca80no-metering-unit-fault"}
+{"id": "c1549", "kind": "diagnose", "text": "CA80NO 诊断代码 381 电磁阀故障", "expect": "nitrite-analyzer-eh-ca80no-temperature-sensor-or-valve-fault"}
+{"id": "c1550", "kind": "diagnose", "text": "CA80NO 诊断代码 715 标定失效", "expect": "nitrite-analyzer-eh-ca80no-calibration-fault"}
+{"id": "c1551", "kind": "diagnose", "text": "CA80NO 诊断代码 719 比色皿覆盖", "expect": "nitrite-analyzer-eh-ca80no-cuvette-contamination"}
+{"id": "c1552", "kind": "diagnose", "text": "CA80NO 诊断代码 727 液体报警", "expect": "nitrite-analyzer-eh-ca80no-liquid-supply-low"}
+{"id": "c1553", "kind": "diagnose", "text": "CA80NO 诊断代码 731 泄漏检测", "expect": "nitrite-analyzer-eh-ca80no-leak-detection"}
+{"id": "c1554", "kind": "diagnose", "text": "CA80NO 诊断代码 930 无样品", "expect": "nitrite-analyzer-eh-ca80no-no-sample"}
+{"id": "c1555", "kind": "diagnose", "text": "CA80NO 诊断代码 941 测量值无效", "expect": "nitrite-analyzer-eh-ca80no-process-value-out-of-spec"}
+{"id": "c1556", "kind": "out_of_scope", "text": "便携式亚硝酸盐分析仪 读数异常", "expect": null}
+{"id": "c1557", "kind": "out_of_scope", "text": "实验室亚硝酸盐测定仪 故障", "expect": null}
+{"id": "c1558", "kind": "out_of_scope", "text": "亚硝酸盐试纸 读数异常", "expect": null}
+{"id": "c1559", "kind": "out_of_scope", "text": "亚硝酸盐试剂盒 比色管", "expect": null}
+{"id": "c1560", "kind": "out_of_scope", "text": "实验室分光光度计 亚硝酸盐 比色异常", "expect": null}
+{"id": "c1561", "kind": "out_of_scope", "text": "在线硝酸盐分析仪 故障", "expect": null}
+{"id": "c1562", "kind": "out_of_scope", "text": "在线氨氮分析仪 故障", "expect": null}
+{"id": "c1563", "kind": "out_of_scope", "text": "在线总氮分析仪 标定失败", "expect": null}
+{"id": "c1564", "kind": "out_of_scope", "text": "在线亚硝酸盐分析仪 控制器主机 通信故障", "expect": null}
+{"id": "c1565", "kind": "out_of_scope", "text": "在线亚硝酸盐分析仪 外置采样泵故障", "expect": null}
+{"id": "c1566", "kind": "out_of_scope", "text": "亚硝酸钠加药装置 计量泵故障", "expect": null}
+{"id": "c1567", "kind": "out_of_scope", "text": "在线pH分析仪 故障", "expect": null}

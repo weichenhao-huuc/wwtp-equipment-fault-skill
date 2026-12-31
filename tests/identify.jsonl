@@ -603,3 +603,9 @@
 {"id":"i605","text":"E+H CA80FE 光度计故障","expect":"line:iron-analyzer-eh-ca80fe"}
 {"id":"i606","text":"恩德斯豪斯铁分析仪 无样品","expect":"line:iron-analyzer-eh-ca80fe"}
 {"id":"i607","text":"CA80FE 比色皿脏污","expect":"line:iron-analyzer-eh-ca80fe"}
+{"id": "i608", "text": "在线亚硝酸盐分析仪 CA80NO", "expect": "line:nitrite-analyzer-eh-ca80no"}
+{"id": "i609", "text": "E+H CA80NO 亚硝酸盐分析仪", "expect": "line:nitrite-analyzer-eh-ca80no"}
+{"id": "i610", "text": "在线亚硝酸盐分析仪 故障", "expect": "type:nitrite-analyzer"}
+{"id": "i611", "text": "亚硝酸盐在线监测仪 标定失败", "expect": "type:nitrite-analyzer"}
+{"id": "i612", "text": "nitrite analyzer", "expect": "type:nitrite-analyzer"}
+{"id": "i613", "text": "CA80NO 光度比色法亚硝酸盐分析仪 比色皿污染", "expect": "line:nitrite-analyzer-eh-ca80no"}

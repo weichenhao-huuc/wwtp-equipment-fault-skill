@@ -1069,3 +1069,31 @@
 {"id":"up1058","type":"iron-analyzer","answers":["wear","metering"],"expect_outcome":"o_metering_timeout","expect_level":"confirmed"}
 {"id":"up1059","type":"iron-analyzer","answers":["wear","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
 {"id":"up1060","type":"iron-analyzer","answers":["other"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id": "up1061", "type": "nitrite-analyzer", "answers": ["display", "dark"], "expect_outcome": "o_display_dark", "expect_level": "suspected"}
+{"id": "up1062", "type": "nitrite-analyzer", "answers": ["display", "frozen"], "expect_outcome": "o_display_frozen", "expect_level": "suspected"}
+{"id": "up1063", "type": "nitrite-analyzer", "answers": ["display", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1064", "type": "nitrite-analyzer", "answers": ["reading", "reagent"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1065", "type": "nitrite-analyzer", "answers": ["reading", "cuvette"], "expect_outcome": "o_cuvette", "expect_level": "confirmed"}
+{"id": "up1066", "type": "nitrite-analyzer", "answers": ["reading", "cal_fail"], "expect_outcome": "o_cal", "expect_level": "confirmed"}
+{"id": "up1067", "type": "nitrite-analyzer", "answers": ["reading", "nope"], "expect_outcome": "o_cannot_start", "expect_level": "suspected"}
+{"id": "up1068", "type": "nitrite-analyzer", "answers": ["reading", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1069", "type": "nitrite-analyzer", "answers": ["cal", "failed"], "expect_outcome": "o_cal", "expect_level": "confirmed"}
+{"id": "up1070", "type": "nitrite-analyzer", "answers": ["cal", "stale"], "expect_outcome": "o_cal_stale", "expect_level": "confirmed"}
+{"id": "up1071", "type": "nitrite-analyzer", "answers": ["cal", "regulation"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1072", "type": "nitrite-analyzer", "answers": ["cal", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1073", "type": "nitrite-analyzer", "answers": ["liquid", "level"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1074", "type": "nitrite-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_leak", "expect_level": "confirmed"}
+{"id": "up1075", "type": "nitrite-analyzer", "answers": ["liquid", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1076", "type": "nitrite-analyzer", "answers": ["photo"], "expect_outcome": "o_photo", "expect_level": "confirmed"}
+{"id": "up1077", "type": "nitrite-analyzer", "answers": ["sample"], "expect_outcome": "o_no_sample", "expect_level": "confirmed"}
+{"id": "up1078", "type": "nitrite-analyzer", "answers": ["hardware", "wear"], "expect_outcome": "o_wear", "expect_level": "confirmed"}
+{"id": "up1079", "type": "nitrite-analyzer", "answers": ["hardware", "pump_timeout"], "expect_outcome": "o_pump_timeout", "expect_level": "suspected"}
+{"id": "up1080", "type": "nitrite-analyzer", "answers": ["hardware", "temp"], "expect_outcome": "o_temp", "expect_level": "confirmed"}
+{"id": "up1081", "type": "nitrite-analyzer", "answers": ["hardware", "electronics"], "expect_outcome": "o_electronics", "expect_level": "suspected"}
+{"id": "up1082", "type": "nitrite-analyzer", "answers": ["hardware", "valve"], "expect_outcome": "o_valve", "expect_level": "suspected"}
+{"id": "up1083", "type": "nitrite-analyzer", "answers": ["hardware", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1084", "type": "nitrite-analyzer", "answers": ["output", "current"], "expect_outcome": "o_current", "expect_level": "confirmed"}
+{"id": "up1085", "type": "nitrite-analyzer", "answers": ["output", "hold"], "expect_outcome": "o_hold", "expect_level": "confirmed"}
+{"id": "up1086", "type": "nitrite-analyzer", "answers": ["output", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1087", "type": "nitrite-analyzer", "answers": ["process"], "expect_outcome": "o_process", "expect_level": "confirmed"}
+{"id": "up1088", "type": "nitrite-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
