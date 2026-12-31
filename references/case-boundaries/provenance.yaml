@@ -25,6 +25,12 @@ cases:
     source_url: https://yjglj.wulanchabu.gov.cn/yjdctj/1704645.html
     note: 地方应急管理部门事故调查报告（政府公开）
     excerpt_date: '2026-12-29'
+  bidcenter-yulin-b3500c-spares-2026:
+    source_tier: industry_media
+    verified_at: '2026-12-31'
+    source_url: https://m.bidcenter.com.cn/news-1-447564293.html
+    note: 采招网转载榆林化工哈希分析仪配件单一来源采购公示，2026-10-16；B3500C 样品泵/酸阀/碱阀备件采购，无故障四要素
+    excerpt_date: '2026-12-31'
   bjwsa-point-south-dda-vapor-lock-2022:
     source_tier: manufacturer_article
     verified_at: '2026-12-29'
@@ -91,6 +97,24 @@ cases:
     source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/tipperary/Fethard-Regional-Audit-13-07-22.pdf
     note: 爱尔兰环境保护署（EPA）饮用水审计报告（官方监管 PDF）
     excerpt_date: '2026-12-29'
+  hach-biotector-b3500c-petrochemical-condensate-2025:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://m.chem17.com/solution/show-8359.html
+    note: 化工仪器网解决方案页，哈希上海发布，2025-12-01；B3500c 替代 UV 法监测冷凝液，匿名石化企业，无 B3500c 故障
+    excerpt_date: '2026-12-31'
+  hach-biotector-b3500e-nanjing-petrochemical-2018:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.hach.com.cn/supportcenter/biotectorb3500e
+    note: 哈希中国支持中心，2018-02-24；B3500e 在南京某石化企业运行无故障，异型号（非 B3500c/B3500s）
+    excerpt_date: '2026-12-31'
+  hach-biotector-b3500s-wwtp-practice-report-2016:
+    source_tier: third_party_copy
+    verified_at: '2026-12-31'
+    source_url: https://www.detagg.com/media/documents/catalog/hach-hach-biotector-b3500e-online-toc-analyser-0-250-mg-l-c-1-stream-230-v-ac-bebaaa152aab2/004-8e26d08a0b4f9924.pdf
+    note: Hach PRACTICE REPORT TOC ANALYSIS，第三方代理商托管 PDF，2016-07；匿名市政污水厂 B3500s 替换旧机与比对，非 B3500s 故障
+    excerpt_date: '2026-12-31'
   hbzhan-pd1r1-pd1p1-maintenance-2016:
     source_tier: manufacturer_article
     verified_at: '2026-12-31'
