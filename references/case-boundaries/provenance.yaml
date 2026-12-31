@@ -438,3 +438,15 @@ cases:
     source_url: https://www.grundfos.com/ca/fr/about-us/cases/grundfos-cr-pumps-for-trouble-free-operation
     note: 'Grundfos 官网客户案例（未署名），页面日期 2022-05-23。丹麦 Kappa CorrPack AS 纸板厂冷凝水回送泵，旧泵为他牌、外接冷却水保护轴封不足而反复故障/泄漏，换用带空冷轴封的 Grundfos CR Air-Cooled Top 新泵后运行一年无故障；CR 为替换新泵，不是故障对象，且属高温冷凝水工况，只作 C3 边界，不挂载、不计覆盖。'
     excerpt_date: '2026-12-31'
+  qidong-binhai-liancheng-wq-repair-list-2026:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://www.qdwaterenvironmentmanagement.com/html/tonggaotonggao/tongzhitonggao/3401.html
+    note: '启东市城市水处理有限公司官网 2026-11-03《污水泵站设备维修服务项目市场询价公告》及附件《工程量清单市场询价表》。具名滨海1#、2#、3#、4#、7#、8#泵站，上海连成品牌潜污泵故障现象列电流过大/叶轮堵塞、绝缘为零/电机进水、线圈烧毁、轴承卡死等；但全部型号为 WQ 系列（200WQ300-7-11、300WQ500-7-18.5、350WQ1100-13-55、250WQ650-7-22），不是 WQX 切割型；且属招标前维修询价，无检查原因与完工结果。同品牌不同系列不借挂，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  wuji-wqx-submersible-pump-repair-tender-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-31'
+    source_url: https://m.chinabidding.cn/cgxx/U-vzCfPVV.html
+    note: '采购与招标网 2025-11-28《中部区域中心无极水务公司提标托管项目2026年集水池提升泵、含炭废水泵房提升泵、户村泵站提升泵，合计7台潜水电泵委外维修竞争性谈判公告（变更）》。含水泵型号 WQX-X-X（BP） 的中修项目清单（更换叶轮、SKF 机械密封、NTN 轴承、密封环、换油、绕组烘干、泵壳外防腐等），但品牌/完整型号/参数被平台打码，无法确认上海连成 WQX；且为采购公告，无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
