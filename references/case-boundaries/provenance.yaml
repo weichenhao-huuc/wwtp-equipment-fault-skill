@@ -91,6 +91,12 @@ cases:
     - https://www.riversideiowa.gov/files/meetings/2023-05-15_packet_8388.pdf
     - https://www.riversideiowa.gov/files/meetings/2023-06-05_packet_7523.pdf
     - https://www.riversideiowa.gov/files/meetings/2023-09-05_packet_4648.pdf
+  empoweringpumps-graco-husky-1050e-lime-slurry-2016:
+    source_tier: industry_media
+    verified_at: '2026-12-31'
+    source_url: https://empoweringpumps.com/weighing-options-pumping-lime-slurry-large-waste-water-applications-graco/
+    note: Empowering Pumps，Jeffrey Shaffer（Graco），2016-10-11；匿名能源服务公司 Husky 1050e 替代两台蠕动泵，异型号且无 1050e/1050 故障
+    excerpt_date: '2026-12-31'
   grundfos-dda-fethard-pac-foot-valve-2022:
     source_tier: official_public
     verified_at: '2026-12-29'
@@ -157,6 +163,12 @@ cases:
     source_url: https://www.rotary-blower.com/25664.html
     note: 山东锦工有限公司官网，2021-10-08
     excerpt_date: '2026-12-26'
+  jmesales-graco-husky-1050-manual-2014:
+    source_tier: third_party_copy
+    verified_at: '2026-12-31'
+    source_url: https://www.jmesales.com/content/docs/Graco/333085EN-A.pdf
+    note: Graco 经销商托管的 Husky 1050 Instructions/Parts 手册 333085EN-A，标注 2014 年；通用 Troubleshooting 表，无具体维修事件
+    excerpt_date: '2026-12-31'
   ksb-amarex-krt-shaft-break-2018:
     source_tier: industry_media
     verified_at: '2026-12-29'
