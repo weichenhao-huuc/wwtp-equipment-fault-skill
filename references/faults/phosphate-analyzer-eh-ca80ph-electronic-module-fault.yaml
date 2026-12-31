@@ -1,0 +1,139 @@
+id: phosphate-analyzer-eh-ca80ph-electronic-module-fault
+equipment: 在线正磷酸盐分析仪（Endress+Hauser Liquiline System CA80PH 光度比色法正磷酸盐分析仪，钼蓝法）
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA80PH 光度比色法正磷酸盐分析仪（钼蓝法，BA01416C/28/ZH/07.24-00）
+  models:
+  - CA80PH-**E1（0...2.5 mg/l PO4-P）
+  - CA80PH-**E2（0.05...10 mg/l PO4-P，带稀释单元）
+title: CA80PH 电子模块故障——电子模块、模块连接、检测到不兼容或模块数据异常
+phenomenon:
+- 电子模块故障
+- 模块连接
+- 检测到不兼容
+- 模块数据
+- CA80PH 电子模块故障
+triage:
+- id: q1
+  ask: 核对 CA80PH 现场显示/诊断菜单中的报警原文、诊断代码及已做检查，最符合哪一项？
+  why: 按手册原表逐行区分本条的可能原因/诊断代码；不同代码和状态信号对应不同处置，不能混写。
+  options:
+  - key: a
+    text: 诊断代码 261「电子模块」——电子模块故障
+    conclude:
+    - c1
+  - key: b
+    text: 诊断代码 262「模块连接」——电子模块不能正常通信
+    conclude:
+    - c2
+  - key: c
+    text: 诊断代码 263「检测到不兼容」——电子模块类型错误
+    conclude:
+    - c3
+  - key: d
+    text: 诊断代码 304「模块数据」——至少有1个模块的参数设置错误
+    conclude:
+    - c4
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对现场显示/诊断代码与报警原文，不套用本条原因。
+causes:
+- id: c1
+  cause: 诊断代码 261「电子模块」——电子模块故障
+  prior: high
+  confirm: 核对诊断代码 261「电子模块」及状态信号/出厂设置，按测试或补救措施逐项检查：1.更换模块。2.联系Endress+Hauser服务工程师。
+  fix: 1.更换模块。2.联系Endress+Hauser服务工程师。
+  note: 11.6.1 代码 261（常规设备诊断信息，p122）；显示信息：电子模块；说明/补救：电子模块故障。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 261；p122）
+    quote: '261'
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 261 显示/说明；p122）
+    quote: 电子模块
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 261 说明；p122）
+    quote: 电子模块故障
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 261 测试或补救措施；p122）
+    quote: 1.更换模块。2.联系Endress+Hauser服务工程师。
+- id: c2
+  cause: 诊断代码 262「模块连接」——电子模块不能正常通信
+  prior: high
+  confirm: 核对诊断代码 262「模块连接」及状态信号/出厂设置，按测试或补救措施逐项检查：1.检查电子模块；如需要，更换电子模块。2.联系Endress+Hauser服务工程师。
+  fix: 1.检查电子模块；如需要，更换电子模块。2.联系Endress+Hauser服务工程师。
+  note: 11.6.1 代码 262（常规设备诊断信息，p122）；显示信息：模块连接；说明/补救：电子模块不能正常通信。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 262；p122）
+    quote: '262'
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 262 显示/说明；p122）
+    quote: 模块连接
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 262 说明；p122）
+    quote: 电子模块不能正常通信
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 262 测试或补救措施；p122）
+    quote: 1.检查电子模块；如需要，更换电子模块。2.联系Endress+Hauser服务工程师。
+- id: c3
+  cause: 诊断代码 263「检测到不兼容」——电子模块类型错误
+  prior: high
+  confirm: 核对诊断代码 263「检测到不兼容」及状态信号/出厂设置，按测试或补救措施逐项检查：1.更换模块。2.联系Endress+Hauser服务工程师。
+  fix: 1.更换模块。2.联系Endress+Hauser服务工程师。
+  note: 11.6.1 代码 263（常规设备诊断信息，p123）；显示信息：检测到不兼容；说明/补救：电子模块类型错误。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 263；p123）
+    quote: '263'
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 263 显示/说明；p123）
+    quote: 检测到不兼容
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 263 说明；p123）
+    quote: 电子模块类型错误
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 263 测试或补救措施；p123）
+    quote: 1.更换模块。2.联系Endress+Hauser服务工程师。
+- id: c4
+  cause: 诊断代码 304「模块数据」——至少有1个模块的参数设置错误
+  prior: medium
+  confirm: 核对诊断代码 304「模块数据」及状态信号/出厂设置，按测试或补救措施逐项检查：1.检查系统信息。2.联系Endress+Hauser服务工程师。
+  fix: 1.检查系统信息。2.联系Endress+Hauser服务工程师。
+  note: 11.6.1 代码 304（常规设备诊断信息，p123）；显示信息：模块数据；说明/补救：至少有1个模块的参数设置错误。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 304；p123）
+    quote: '304'
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 304 显示/说明；p123）
+    quote: 模块数据
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 304 说明；p123）
+    quote: 至少有1个模块的参数设置错误
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.6.1（代码 304 测试或补救措施；p123）
+    quote: 1.检查系统信息。2.联系Endress+Hauser服务工程师。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线湿化学正磷酸盐分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂/清洗液大量泄漏或机柜异常时，按规程立即停机断电并通知合格人员。手册安全门：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务和维护未完成前不得打开柜门；打开设备前确保断电；端子接线时必须断电；拆除软管前确保无运行或即将启动程序并切换手动模式；穿戴防护服/护目镜/防护手套，试剂溢洒用一次性布擦拭并清水冲洗；仅用原装备件，未在手册描述的维修仅由 E+H 或其服务机构执行；非户外型号不得在户外安装运行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护计划定期检查/维护：每周外观检查；无冷却单元约每3周更换试剂 CY80PH（典型值，取决于温度和测量范围），约每4个月更换标液 CY80PH（标定间隔48小时典型值），带冷却单元约每5.5个月更换试剂和清洗液 CY800，约每6个月清洗滤网并更换柱塞泵，按测量间隔每6或12个月更换液体管理器，按需/按周期更换软管、滤网、集液器盖板 O 型圈；每次更换试剂后/调试/维护/修理后执行零点校正；具体周期、试剂/标液牌号、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 CA80PH 数值。

@@ -152,3 +152,10 @@
 {"id": "un149", "text": "CA80TN 标定失败", "expect": "type:total-nitrogen-analyzer"}
 {"id": "un150", "text": "Liquiline System CA80TN 试剂耗尽", "expect": "type:total-nitrogen-analyzer"}
 {"id": "un151", "text": "湿化学法总氮分析仪 941 过程值", "expect": "type:total-nitrogen-analyzer"}
+{"id":"un152","text":"在线正磷酸盐分析仪 读数异常","expect":"type:phosphate-analyzer"}
+{"id":"un153","text":"CA80PH 标定失败","expect":"type:phosphate-analyzer"}
+{"id":"un154","text":"Liquiline System CA80PH 试剂耗尽","expect":"type:phosphate-analyzer"}
+{"id":"un155","text":"恩德斯豪斯 CA80PH 电磁阀故障","expect":"type:phosphate-analyzer"}
+{"id":"un156","text":"钼蓝法正磷酸盐分析仪 比色皿污染","expect":"type:phosphate-analyzer"}
+{"id":"un157","text":"正磷酸盐在线监测仪 无样品","expect":"type:phosphate-analyzer"}
+{"id":"un158","text":"实验室磷酸盐比色计 故障","expect":"unknown"}

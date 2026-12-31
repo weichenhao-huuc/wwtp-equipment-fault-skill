@@ -542,3 +542,9 @@
 {"id": "i544", "text": "E+H CA80TN 总氮分析仪 标定失败", "expect": "line:total-nitrogen-analyzer-eh-ca80tn"}
 {"id": "i545", "text": "CA80TN 光度计失效 717", "expect": "line:total-nitrogen-analyzer-eh-ca80tn"}
 {"id": "i546", "text": "湿化学法总氮分析仪 样品预热温度过高", "expect": "type:total-nitrogen-analyzer"}
+{"id":"i547","text":"在线正磷酸盐分析仪 故障","expect":"type:phosphate-analyzer"}
+{"id":"i548","text":"E+H CA80PH 正磷酸盐分析仪 标定失败","expect":"line:phosphate-analyzer-eh-ca80ph"}
+{"id":"i549","text":"CA80PH 光度计失效 717","expect":"line:phosphate-analyzer-eh-ca80ph"}
+{"id":"i550","text":"湿化学法钼蓝正磷酸盐分析仪 测量值异常","expect":"type:phosphate-analyzer"}
+{"id":"i551","text":"Liquiline System CA80PH 电磁阀故障","expect":"line:phosphate-analyzer-eh-ca80ph"}
+{"id":"i552","text":"在线磷酸盐分析仪 清洗失效","expect":"type:phosphate-analyzer"}

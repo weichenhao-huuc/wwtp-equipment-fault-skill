@@ -1,0 +1,215 @@
+id: phosphate-analyzer-eh-ca80ph-unreasonable-measurement-value
+equipment: 在线正磷酸盐分析仪（Endress+Hauser Liquiline System CA80PH 光度比色法正磷酸盐分析仪，钼蓝法）
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA80PH 光度比色法正磷酸盐分析仪（钼蓝法，BA01416C/28/ZH/07.24-00）
+  models:
+  - CA80PH-**E1（0...2.5 mg/l PO4-P）
+  - CA80PH-**E2（0.05...10 mg/l PO4-P，带稀释单元）
+title: CA80PH 不合理的测量值——输入故障、标定/调节失败、无试剂/试样、比色皿脏污、试剂或标液错误、试剂超质保期、软管连接错误
+phenomenon:
+- 不合理的测量值
+- 测量值不合理
+- 磷酸盐测值异常
+- CA80PH 测量值异常
+- 正磷酸盐读数异常
+triage:
+- id: q1
+  ask: 核对 CA80PH 现场显示/诊断菜单中的报警原文、诊断代码及已做检查，最符合哪一项？
+  why: 按手册原表逐行区分本条的可能原因/诊断代码；不同代码和状态信号对应不同处置，不能混写。
+  options:
+  - key: a
+    text: 不合理的测量值——输入故障
+    conclude:
+    - c1
+  - key: b
+    text: 不合理的测量值——标定/调节失败
+    conclude:
+    - c2
+  - key: c
+    text: 不合理的测量值——无试剂/试样
+    conclude:
+    - c3
+  - key: d
+    text: 不合理的测量值——比色皿脏污
+    conclude:
+    - c4
+  - key: e
+    text: 不合理的测量值——试剂错误
+    conclude:
+    - c5
+  - key: f
+    text: 不合理的测量值——标液浓度错误
+    conclude:
+    - c6
+  - key: g
+    text: 不合理的测量值——试剂已经超过质保期
+    conclude:
+    - c7
+  - key: h
+    text: 不合理的测量值——软管系统连接错误
+    conclude:
+    - c8
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对现场显示/诊断代码与报警原文，不套用本条原因。
+causes:
+- id: c1
+  cause: 不合理的测量值——输入故障
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「输入故障」，按测试和/或补救措施检查：首先按过程类错误章节测试，并将 Memocheck Sim CYP03D 连接至输入做输入信号功能检查。
+  fix: 首先进行测试，参见“过程类错误”章节中列举的相应措施。测试输入信号：将 Memocheck Sim CYP03D 连接至输入，进行输入信号的功能检查。
+  note: 11.1.3-r5（11.1.3 设备类故障，p119）；问题：不合理的测量值；可能原因：输入故障。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r5（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r5（可能的原因；p119）
+    quote: 输入故障
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r5（测试和/或补救措施；p119）
+    quote: 首先进行测试，参见“过程类错误”章节中列举的相应措施。
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r5（测试和/或补救措施；p119）
+    quote: 将MemocheckSimCYP03D连接至输入，进行输入信号的功能检查。
+- id: c2
+  cause: 不合理的测量值——标定/调节失败
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「标定/调节失败」，按测试和/或补救措施检查：‣ 重新标定。
+  fix: ‣ 重新标定。
+  note: 11.1.3-r6（11.1.3 设备类故障，p119）；问题：不合理的测量值；可能原因：标定/调节失败。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r6（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r6（可能的原因；p119）
+    quote: 标定/调节失败
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r6（测试和/或补救措施；p119）
+    quote: ‣重新标定
+- id: c3
+  cause: 不合理的测量值——无试剂/试样
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「无试剂/试样」，按测试和/或补救措施逐项检查液位、试剂软管、试样和所有连接头。
+  fix: 1. 检查液位 2. 检查试剂软管 3. 检查试样（仅当自动充满时） 4. 检查所有连接头；如需要，拧紧连接头。
+  note: 11.1.3-r7（11.1.3 设备类故障，p119）；问题：不合理的测量值；可能原因：无试剂/试样。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r7（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r7（可能的原因；p119）
+    quote: 无试剂/试样
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r7（测试和/或补救措施；p119）
+    quote: 1.检查液位2.检查试剂软管3.检查试样（仅当自动充满时）4.检查所有连接头；如需要，拧紧连接头。
+- id: c4
+  cause: 不合理的测量值——比色皿脏污
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「比色皿脏污」，按测试和/或补救措施检查：使用零点标液标定，进行手动清洗，随后重新使用零点标液标定。
+  fix: 1. 使用零点标液标定 2. 进行手动清洗；随后重新使用零点标液标定。
+  note: 11.1.3-r8（11.1.3 设备类故障，p119）；问题：不合理的测量值；可能原因：比色皿脏污。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r8（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r8（可能的原因；p119）
+    quote: 比色皿脏污
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r8（测试和/或补救措施；p119）
+    quote: 1.使用零点标液标定2.进行手动清洗；随后重新使用零点标液标定
+- id: c5
+  cause: 不合理的测量值——试剂错误
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「试剂错误」，按测试和/或补救措施检查：‣ 检查测量参数设置和使用的试剂。
+  fix: ‣ 检查测量参数设置和使用的试剂。
+  note: 11.1.3-r9（11.1.3 设备类故障，p119）；问题：不合理的测量值；可能原因：试剂错误。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r9（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r9（可能的原因；p119）
+    quote: 试剂错误
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r9（测试和/或补救措施；p119）
+    quote: ‣检查测量参数设置和使用的试剂
+- id: c6
+  cause: 不合理的测量值——标液浓度错误
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「标液浓度错误」，检查标液浓度设定值。
+  fix: 检查标液浓度设定值。
+  note: 11.1.3-r10（11.1.3 设备类故障，p119）；问题：不合理的测量值；可能原因：标液浓度错误。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r10（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r10（可能的原因；p119）
+    quote: 标液浓度错误
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r10（测试和/或补救措施；p119）
+    quote: 检查标液浓度设定值
+- id: c7
+  cause: 不合理的测量值——试剂已经超过质保期
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「试剂已经超过质保期」；手册原文补救措施单元格为空，不补造处置。
+  fix: 手册原文补救措施单元格为空（不补造处置）；可在现场按试剂有效期管理核对并更换在效期内的试剂。
+  note: 11.1.3-r11（11.1.3 设备类故障，p120）；问题：不合理的测量值；可能原因：试剂已经超过质保期；测试和/或补救措施单元格原文为空。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r11（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r11（可能的原因；p120）
+    quote: 试剂已经超过质保期
+- id: c8
+  cause: 不合理的测量值——软管系统连接错误
+  prior: medium
+  confirm: 核对 11.1.3 设备类故障表中的问题「不合理的测量值」与可能原因「软管系统连接错误」，按测试和/或补救措施对照软管安装连接图检查软管系统。
+  fix: ‣ 对照软管安装连接图检查软管系统（参见“调试”章节）。
+  note: 11.1.3-r12（11.1.3 设备类故障，p120）；问题：不合理的测量值；可能原因：软管系统连接错误。
+  sources:
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r12（问题；p119）
+    quote: 不合理的测量值
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r12（可能的原因；p120）
+    quote: 软管系统连接错误
+  - type: manual
+    doc: phosphate-analyzer-eh-ca80ph
+    section: 11.1.3-r12（测试和/或补救措施；p120）
+    quote: ‣对照软管安装连接图检查软管系统（参见“调试”章节）。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线湿化学正磷酸盐分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂/清洗液大量泄漏或机柜异常时，按规程立即停机断电并通知合格人员。手册安全门：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务和维护未完成前不得打开柜门；打开设备前确保断电；端子接线时必须断电；拆除软管前确保无运行或即将启动程序并切换手动模式；穿戴防护服/护目镜/防护手套，试剂溢洒用一次性布擦拭并清水冲洗；仅用原装备件，未在手册描述的维修仅由 E+H 或其服务机构执行；非户外型号不得在户外安装运行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护计划定期检查/维护：每周外观检查；无冷却单元约每3周更换试剂 CY80PH（典型值，取决于温度和测量范围），约每4个月更换标液 CY80PH（标定间隔48小时典型值），带冷却单元约每5.5个月更换试剂和清洗液 CY800，约每6个月清洗滤网并更换柱塞泵，按测量间隔每6或12个月更换液体管理器，按需/按周期更换软管、滤网、集液器盖板 O 型圈；每次更换试剂后/调试/维护/修理后执行零点校正；具体周期、试剂/标液牌号、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 CA80PH 数值。

@@ -700,6 +700,21 @@ TYPE_CARDS["total_phosphorus_analyzer"] = {
 }
 
 
+TYPE_CARDS["phosphate_analyzer"] = {
+    "name": "在线正磷酸盐分析仪（湿化学光度比色法，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录显示/诊断原文并分清状态信号 F/S/M/C：F 故障、S 超出规格、M 需要维护、C 功能检查；不要把 M/C 类提示写成停机级故障。在线正磷酸盐（湿化学光度比色）相关条目覆盖显示不亮/冻结、测量值不合理、无法启动测量/清洗/标定、标定失败/失效/过期、电流输出/无电流、输出保持、设备内部/电子模块/功耗/风扇、冷却加热/外壳温度、光度计温度高/低/光度计连接/失效、电子模块温度高、比色皿覆盖/污染、液体/清洗液液位低、无样品/取样时间、清洗失效、泄漏、泵管/过滤垫/磨损件、泵/液体管理器超时、电磁阀、样品预热温度低/高、温度传感器、过程值超出规格。",
+        "不拆机先查外部、显示与设置：拍铭牌确认品牌/系列/型号及测量范围；核对电源、现场显示/报警原文、问题/诊断代码、状态信号、测量范围/单位、标定历史/提醒、试剂/标液/清洗液液位与有效期、标液浓度设定值、采样瓶/水样供给、软管与连接头、光度计/比色皿污染提示、冷却/加热与样品预热温度、输出保持/电流回路与供电接线。",
+        "停机断电并确认安全后按随机手册维护：检查试剂/标液/清洗液瓶与软管、液位、连接头、采样瓶和进样/计量管路；按手册允许的方法手动清洗比色皿/分析仪并用零点标液重新标定；不得用浓酸浓碱、有机清洗液或高压蒸汽清洗；试剂/标液更换后按手册执行零点校正和标定；未在手册描述的维修仅由厂家/授权服务执行。",
+        "安全与边界：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；打开设备前断电并挂牌，端子接线前断电，服务/维护未完成前不得打开柜门；拆除软管前确保无运行或即将启动程序并切换手动模式；接触试剂/样品/清洗液按 SDS 和现场规程防护；出现泄漏、异常高温、冒烟、漏电等立即停机断电并通知合格人员；输出保持/测量异常期间改人工监测，不盲目自动除磷加药控制。",
+        "只收在线正磷酸盐/磷酸盐（湿化学光度比色法）分析仪本体及手册所列分析仪侧组成；不含总磷（含消解）分析仪、便携式/实验室磷酸盐仪、试纸/试剂盒/比色管、分光光度计、离子计/离子色谱、总氮/氨氮/硝氮/COD/TOC/pH/ORP/余氯/浊度/电导率等其他分析仪、外部控制器主机、PLC/控制柜、外置采样/过滤/清洗/加药系统及可选样品预处理单元。未知品牌/型号不输出测量范围、准确度、检出限、标液/试剂浓度、标定/维护周期、泵管/磨损件寿命、样品预热温度/时间、温度/压力/流量限值、清洗剂浓度或备件号，不跨品牌套用具体数值；手册未给具体处置的代码不补造，基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/测量范围）、现场显示/诊断菜单报警页（问题/诊断代码/状态信号 S/D/F）、测量范围与标定设置、试剂/标液/清洗液瓶标签与液位、标液浓度设定、软管/连接头/采样瓶/进样管路、光度计与比色皿污染/清洗照片、冷却/加热与样品预热温度显示、电流输出/保持/供电接线、维护与标定记录、过程正磷酸盐趋势；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装软管/部件、接线或维护前必须确认系统无运行或即将启动程序，切换手动模式；打开设备前确保断电并挂牌，开关触点可能由单独回路供电，端子接线前必须断电。出现漏电、冒烟、焦糊、进水、异常声响、大量泄漏或样品预热温度持续上升时立即停机断电/切断电源并通知合格人员。安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务/维护未完成前不得打开柜门，未在手册描述的维修仅由厂家/授权服务执行，仅用原装备件，不得自行拆解或带电作业。接触污水、试剂、标液、清洗液或化学品按 SDS 和现场规程穿戴防护服/护目镜/防护手套，溢洒用一次性布擦拭并清水冲洗，废液按当地法规处置；禁止浓酸浓碱、有机清洗液和高压蒸汽清洗。输出保持/测量异常期间改人工监测，不盲目依赖信号自动控制；未知型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["total_nitrogen_analyzer"] = {
     "name": "在线总氮分析仪（湿化学光度比色法，未确认系列/型号）",
     "status": "active",
@@ -767,6 +782,8 @@ def classify_type(text: str):
         return "total_nitrogen_analyzer"
     if "总氮" not in text and any(k in text for k in ("在线总磷分析仪", "总磷在线分析仪", "总磷在线监测仪", "总磷在线监测设备", "在线总磷监测仪", "总磷分析仪", "总磷水质分析仪", "总磷自动分析仪", "CA80TP", "Liquiline System CA80TP", "E+H CA80TP", "Endress+Hauser CA80TP", "恩德斯豪斯 CA80TP", "CA80TP-HR", "total phosphorus analyzer", "total phosphorus analyser", "TP analyzer", "TP analyser", "total-phosphorus-analyzer")):
         return "total_phosphorus_analyzer"
+    if "总磷" not in text and "总氮" not in text and not any(b in text for b in ("便携", "实验室", "试纸", "试剂盒", "比色计", "分光光度计", "离子计", "离子色谱")) and any(k in text for k in ("在线正磷酸盐分析仪", "在线磷酸盐分析仪", "正磷酸盐分析仪", "磷酸盐分析仪", "正磷酸盐在线分析仪", "磷酸盐在线分析仪", "正磷酸盐在线监测仪", "磷酸盐在线监测仪", "正磷酸盐水质分析仪", "活性磷酸盐分析仪", "在线磷酸盐监测仪", "PO4-P 分析仪", "PO4-P分析仪", "PO4 分析仪", "PO4分析仪", "CA80PH", "Liquiline System CA80PH", "E+H CA80PH", "Endress+Hauser CA80PH", "恩德斯豪斯 CA80PH", "CA80PH-**E1", "CA80PH-**E2", "PHOSPHAX sc", "PHOSPHAX sigma", "TresCon P511", "orthophosphate analyzer", "orthophosphate analyser", "phosphate analyzer", "phosphate analyser", "PO4 analyzer", "PO4 analyser", "phosphate-analyzer")):
+        return "phosphate_analyzer"
     if any(k in text for k in ("在线COD分析仪", "在线 COD 分析仪", "COD在线分析仪", "COD 在线分析仪", "COD在线监测仪", "COD 在线监测仪", "在线COD监测仪", "在线 COD监测仪", "COD分析仪", "COD 分析仪", "化学需氧量分析仪", "化学需氧量在线分析仪", "在线化学需氧量分析仪", "CA80COD", "Liquiline System CA80COD", "E+H CA80COD", "Endress+Hauser CA80COD", "恩德斯豪斯 CA80COD", "Hach CODmax", "CODmax", "CODmax II", "CODmax III", "哈希 CODmax", "WTW CarboVis", "CarboVis", "Orion 8006cX", "COD analyzer", "COD analyser", "chemical oxygen demand analyzer", "cod-analyzer")):
         return "cod_analyzer"
     if any(k in text for k in ("在线氨氮分析仪", "氨氮在线分析仪", "氨氮在线监测仪", "在线氨氮监测仪", "氨氮分析仪", "氨氮水质分析仪", "CA80AM", "Liquiline System CA80", "E+H CA80AM", "Endress+Hauser CA80AM", "恩德斯豪斯 CA80AM", "Hach Amtax", "Amtax sc", "Amtax Compact", "WTW TresCon NH4", "TresCon NH4-N", "NH4-N analyzer", "ammonia analyzer", "ammonia analyser", "ammonia nitrogen analyzer", "ammonia-analyzer")):

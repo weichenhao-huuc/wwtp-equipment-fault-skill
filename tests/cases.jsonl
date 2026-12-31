@@ -1272,3 +1272,35 @@
 {"id": "c1265", "kind": "out_of_scope", "text": "WTW TresCon 总氮分析仪 消解模块故障", "expect": null}
 {"id": "c1266", "kind": "out_of_scope", "text": "TOC分析仪 燃烧管故障", "expect": null}
 {"id": "c1267", "kind": "out_of_scope", "text": "总氮消解器 加热异常", "expect": null}
+{"id":"c1268","kind":"diagnose","text":"CA80PH 标定失败","expect":"phosphate-analyzer-eh-ca80ph-calibration-fault"}
+{"id":"c1269","kind":"diagnose","text":"CA80PH 无法启动测量","expect":"phosphate-analyzer-eh-ca80ph-cannot-start-measurement-calibration"}
+{"id":"c1270","kind":"diagnose","text":"CA80PH 清洗失效","expect":"phosphate-analyzer-eh-ca80ph-cleaning-failed"}
+{"id":"c1271","kind":"diagnose","text":"CA80PH 风扇故障","expect":"phosphate-analyzer-eh-ca80ph-cooling-fan-fault"}
+{"id":"c1272","kind":"diagnose","text":"CA80PH 电流输出故障电流值","expect":"phosphate-analyzer-eh-ca80ph-current-output-fault"}
+{"id":"c1273","kind":"diagnose","text":"CA80PH 比色皿覆盖","expect":"phosphate-analyzer-eh-ca80ph-cuvette-contamination"}
+{"id":"c1274","kind":"diagnose","text":"CA80PH 设备内部错误","expect":"phosphate-analyzer-eh-ca80ph-device-internal-fault"}
+{"id":"c1275","kind":"diagnose","text":"CA80PH 显示数值恒定不变","expect":"phosphate-analyzer-eh-ca80ph-display-frozen-unresponsive"}
+{"id":"c1276","kind":"diagnose","text":"CA80PH 显示屏不亮","expect":"phosphate-analyzer-eh-ca80ph-display-not-lit"}
+{"id":"c1277","kind":"diagnose","text":"CA80PH 电子模块故障","expect":"phosphate-analyzer-eh-ca80ph-electronic-module-fault"}
+{"id":"c1278","kind":"diagnose","text":"CA80PH 电子插件温度高","expect":"phosphate-analyzer-eh-ca80ph-electronic-module-overtemp"}
+{"id":"c1279","kind":"diagnose","text":"CA80PH 冷却/加热模块故障","expect":"phosphate-analyzer-eh-ca80ph-heating-cooling-fault"}
+{"id":"c1280","kind":"diagnose","text":"CA80PH 分析仪泄漏","expect":"phosphate-analyzer-eh-ca80ph-leak-detection"}
+{"id":"c1281","kind":"diagnose","text":"CA80PH 液体即将耗尽","expect":"phosphate-analyzer-eh-ca80ph-liquid-supply-low"}
+{"id":"c1282","kind":"diagnose","text":"CA80PH 液体管理器/定量柱塞泵超时","expect":"phosphate-analyzer-eh-ca80ph-metering-unit-fault"}
+{"id":"c1283","kind":"diagnose","text":"CA80PH 无样品","expect":"phosphate-analyzer-eh-ca80ph-no-sample"}
+{"id":"c1284","kind":"diagnose","text":"CA80PH 保持激活","expect":"phosphate-analyzer-eh-ca80ph-output-hold"}
+{"id":"c1285","kind":"diagnose","text":"CA80PH 光度计故障","expect":"phosphate-analyzer-eh-ca80ph-photometer-fault"}
+{"id":"c1286","kind":"diagnose","text":"CA80PH 光度计的温度过高","expect":"phosphate-analyzer-eh-ca80ph-photometer-temperature-fault"}
+{"id":"c1287","kind":"diagnose","text":"CA80PH 总功率消耗过高","expect":"phosphate-analyzer-eh-ca80ph-power-supply-fault"}
+{"id":"c1288","kind":"diagnose","text":"CA80PH 测量值超出规格范围","expect":"phosphate-analyzer-eh-ca80ph-process-value-out-of-spec"}
+{"id":"c1289","kind":"diagnose","text":"CA80PH 样品预热温度过高","expect":"phosphate-analyzer-eh-ca80ph-sample-preheat-temp-fault"}
+{"id":"c1290","kind":"diagnose","text":"CA80PH 电磁阀故障","expect":"phosphate-analyzer-eh-ca80ph-solenoid-valve-fault"}
+{"id":"c1291","kind":"diagnose","text":"CA80PH 温度传感器故障","expect":"phosphate-analyzer-eh-ca80ph-temperature-sensor-fault"}
+{"id":"c1292","kind":"diagnose","text":"CA80PH 不合理的测量值","expect":"phosphate-analyzer-eh-ca80ph-unreasonable-measurement-value"}
+{"id":"c1293","kind":"diagnose","text":"CA80PH 磨损件超过使用寿命","expect":"phosphate-analyzer-eh-ca80ph-wear-parts-life"}
+{"id":"c1294","kind":"out_of_scope","text":"便携式正磷酸盐分析仪 测值不准","expect":null}
+{"id":"c1295","kind":"out_of_scope","text":"实验室磷酸盐比色计 故障","expect":null}
+{"id":"c1296","kind":"out_of_scope","text":"正磷酸盐试纸 显色异常","expect":null}
+{"id":"c1297","kind":"out_of_scope","text":"总磷分析仪 消解反应器故障","expect":null}
+{"id":"c1298","kind":"out_of_scope","text":"磷酸盐在线分析仪配套加药装置 计量泵故障","expect":null}
+{"id":"c1299","kind":"out_of_scope","text":"Hach PHOSPHAX sc 正磷酸盐分析仪 比色池污染","expect":null}

@@ -795,6 +795,13 @@ manuals:
     note: 'Hach（哈希）《NITRATAX sc USER MANUAL》，文档号 DOC023.52.03211（官方文件名 DOC0235203211_ed7.pdf），12/2022 Edition 7，英文 41 页；official_pdf，cdn.hach.com 官方直链，2026-12-31 本机下载核对（本地副本 C:\Users\31315\Doubao\chats\2026-12-24\new-chat-3\Temp\no3_170\nitratax_sc_en.pdf）。覆盖 NITRATAX plus sc（1/2/5 mm 光程）、eco sc（1 mm）、clear sc（5 mm）、sc tank sensor 传感器本体及手册所列传感器侧组成（光学测量窗、紫外光源/闪光测量部件、检测器、内置擦拭器/刮刷及驱动电机、湿度/温度检测、内置参比/校准、传感器电缆/连接器）；不并入 SC 控制器主机、流通池/安装支架/延长电缆/标液等附件、PLC/控制柜、外置采样/过滤/清洗/反冲洗/加药系统、便携式/实验室硝氮仪、试纸/试剂盒、分光光度计、其他参数分析仪。第 7 章 Table 1 Error messages 9 行（不含 NONE）+ Table 2 Warnings 8 行（不含 NONE）共 17 个 cause_key 全部入线，17 条条目/17 条原因。Hach NT3100sc 官方链接当前返回 Edition 6 Installation Manual（294 页，无故障表），第三方 Edition 5 User Manual（556 页）不采用；不拼 E+H/YSI/WTW/岛津/国产手册。p19 菜单别名与 Table 1/2 差异照录；p25 磨损件寿命与计数器数值仅本手册适用；无轴承温度/振动烈度独立故障行。同品牌同系列/型号四要素案例 0 篇，同品牌 Nitratax 佛罗里达污水厂 2021 探头更换案例缺具体型号/故障代码/根因只记 C3 近失，跨原理《净水技术》2025 只记 C3 边界，不硬挂、不套数值。'
     excerpt_date: '2026-12-31'
 
+  phosphate-analyzer-eh-ca80ph:
+    source_tier: official_pdf
+    verified_at: '2026-12-31'
+    source_url: https://bdih-download.endress.com/files/DLA/005056A500261EEF8BC17507D179C404/BA01416CZH_0724-00.pdf
+    note: 'Endress+Hauser《操作手册 Liquiline System CA80PH 光度比色法正磷酸盐分析仪（钼蓝法）》中文原版，文档号 BA01416C/28/ZH/07.24-00，物料号 71660304，日期 2024-04-30，自版本 01.12.00 起生效，PDF 174 页；official_pdf，E+H 官方下载域名 bdih-download.endress.com 直链，2026-12-31 下载核对（本地副本 Temp\phos172\ca80ph_zh_0724.pdf）。覆盖 Liquiline System CA80PH 正磷酸盐分析仪（CA80PH-**E1 0...2.5 mg/l PO4-P、CA80PH-**E2 0.05...10 mg/l PO4-P 带稀释单元）本体及手册所列分析仪侧组成（内置现场显示/控制器、光度计、比色皿/光学窗口、液体管理器/定量单元、柱塞泵、进样/计量管路、阀组、试剂/标液/清洗液瓶与软管、内置稀释单元、模拟量/继电器/通信接口、机柜冷却/加热单元与过滤垫）；不并入外置 CAT8x0 样品预处理单元、外部采样/过滤/清洗/反冲洗/加药系统、外部控制器主机、PLC/控制柜、便携式/实验室磷酸盐仪、试纸/试剂盒、分光光度计、总磷及其他参数分析仪。第 11 章 11.1.3 设备类故障 22 行全部入线（11.1.3-r1–r22）；11.6.1 常规设备诊断信息 93 行按分析仪本体边界纳入 39 行（覆盖 46 个诊断代码，951..958 按 1 行 8 个代码计），合计 61 个 cause_key，合并为 26 条条目/61 条原因；不纳入 54 行：外置 CAT8x0 367/565/729/730/936；平台 IT/日志/固件/SD/备份/语言/许可/Modbus/服务/复位/电池/重启/限位/诊断模块等 202/242/284/285/302/401/405/412/413/436/437/438/455/502/503/529/530/531/532/540/541/542/543/544/545/583/910/961..968/969/974/975；平台通用电流/PFM/ChemoClean/冗余/计算变量等 460/461/976/977/978/990/991/992/993/994；可选 Memosens 输入 374、可选电流输入 970/971/972/973、控制器/控制变量 937/938/939。空补救单元格 11.1.3 r11/r13/r16/r17 与 11.6.1 的 243 等照原文不补造。测量原理按手册只写湿化学/光度比色法（钼蓝法），不拼版钼钒法 BA01435C 或旧版 BA01416CZH_0622-00。C 岗多渠道检索同品牌同型号 CA80PH 四要素公开案例 0 篇、跨品牌同机理可挂弱旁证 0 篇；C3 记 E+H smart-support、CA80TP Wayne 白皮书、Hach Phosphax Sigma 论坛、化工仪器网泛论、Xylem Watertown 等近失，不硬挂、不套数值、不计型号级覆盖。'
+    excerpt_date: '2026-12-31'
+
 cases:
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article
