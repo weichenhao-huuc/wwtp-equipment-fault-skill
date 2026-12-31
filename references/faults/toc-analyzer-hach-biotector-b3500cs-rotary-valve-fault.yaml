@@ -1,0 +1,86 @@
+id: toc-analyzer-hach-biotector-b3500cs-rotary-valve-fault
+equipment: 在线总有机碳（TOC）分析仪（Hach BioTector B3500c/B3500s）
+applies_to:
+  brand: Hach（哈希）
+  series: BioTector B3500c/B3500s 在线 TOC 分析仪（安装和操作 DOC023.52.90713 12/2025 版本4；维护和故障排除 DOC023.52.90712 12/2025 版本5）
+  models:
+  - B3500c（单流/双流，具体配置按铭牌）
+  - B3500s（单流/双流，具体配置按铭牌；仅 B3500s 可连接可选 Sigmatax 样品制备系统）
+title: 旋转阀停止——旋转传感器持续显示打开或关闭
+phenomenon:
+- 旋转阀停止
+- 旋转阀卡住
+- 旋转阀传感器故障
+- ROTARY V STOP:ON
+- ROTARY V STOP:OFF
+triage:
+- id: q1
+  ask: 核对《维护和故障排除手册》故障存档/报警原文、消息代码与已做检查，最符合哪一项？
+  why: 按维护卷表2/表3/表4逐行区分报警代码及“原因和解决方案/解决方法”；不同报警等级的状态、是否停机、4–20 mA 输出和继电器动作不同，不能混写。
+  options:
+  - key: a
+    text: 100_ROTARY V STOP:ON（旋转阀停止：打开）
+    conclude:
+    - c1
+  - key: b
+    text: 101_ROTARY V STOP:OFF（旋转阀停止：关闭）
+    conclude:
+    - c2
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对故障存档中的报警原文、代码和已做检查，不套用本条原因或数值。
+causes:
+- id: c1
+  cause: 100_ROTARY V STOP:ON（旋转阀停止：打开）
+  prior: high
+  confirm: 核对《维护和故障排除手册》表3 报警原文“100_ROTARY V STOP:ON（旋转阀停止：打开）”（PDF p24）：旋转传感器开启时，旋转阀停止（传感器信号 1）。传感器工作不正常，因为它始终显示开启（传感器信号
+    1）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）> SIMULATE（模拟）> MFC。将 MFC 设置为 20 升/小时。检查旋转阀的旋转情况。选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）>
+    O2-CTRL STATUS（O2 控制状态）。当阀门旋转时，检查旋转阀信号（1 = 开启，0 = 关闭）。更换氧气浓缩器的旋转阀。请参阅备件与附件第 41 页。当警告消失时，氧气印刷电路板上的绿色 LED（步进器）亮起。
+  note: 维护和故障排除 表3，100_ROTARY V STOP:ON（旋转阀停止：打开），PDF p24；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p24） 消息
+    quote: 100_ROTARY V STOP:ON（旋转阀停止：打开）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p24） 说明
+    quote: 旋转传感器开启时，旋转阀停止（传感器信号 1）。传感器工作不正常，因为它始终显示开启（传感器信号 1）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p24） 原因和解决方案/解决方法
+    quote: 选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）> SIMULATE（模拟）> MFC。将 MFC 设置为 20 升/小时。检查旋转阀的旋转情况。选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）>
+      O2-CTRL STATUS（O2 控制状态）。当阀门旋转时，检查旋转阀信号（1 = 开启，0 = 关闭）。更换氧气浓缩器的旋转阀。请参阅备件与附件第 41 页。当警告消失时，氧气印刷电路板上的绿色 LED（步进器）亮起。
+- id: c2
+  cause: 101_ROTARY V STOP:OFF（旋转阀停止：关闭）
+  prior: high
+  confirm: 核对《维护和故障排除手册》表3 报警原文“101_ROTARY V STOP:OFF（旋转阀停止：关闭）”（PDF p24）：旋转传感器关闭时，旋转阀停止（传感器信号 0）。传感器工作不正常，因为它始终显示关闭（传感器信号
+    0）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）> SIMULATE（模拟）> MFC。将 MFC 设置为 20 升/小时。检查旋转阀的旋转情况。选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）>
+    O2-CTRL STATUS（O2 控制状态）。当阀门旋转时，检查旋转阀信号（1 = 开启，0 = 关闭）。更换氧气浓缩器的旋转阀。请参阅备件与附件第 41 页。当警告消失时，氧气印刷电路板上的绿色 LED（步进器）亮起。
+  note: 维护和故障排除 表3，101_ROTARY V STOP:OFF（旋转阀停止：关闭），PDF p24；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。原文该行与 T3-100 共用合并原因单元格，按原表照录合并单元格内容。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p24） 消息
+    quote: 101_ROTARY V STOP:OFF（旋转阀停止：关闭）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p24） 说明
+    quote: 旋转传感器关闭时，旋转阀停止（传感器信号 0）。传感器工作不正常，因为它始终显示关闭（传感器信号 0）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p24） 原因和解决方案/解决方法
+    quote: 选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）> SIMULATE（模拟）> MFC。将 MFC 设置为 20 升/小时。检查旋转阀的旋转情况。选择 MAINTENANCE（维护）> DIAGNOSTICS（诊断）>
+      O2-CTRL STATUS（O2 控制状态）。当阀门旋转时，检查旋转阀信号（1 = 开启，0 = 关闭）。更换氧气浓缩器的旋转阀。请参阅备件与附件第 41 页。当警告消失时，氧气印刷电路板上的绿色 LED（步进器）亮起。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 TOC 分析仪（Hach BioTector B3500c/B3500s），不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、臭氧/化学品泄漏或机柜异常时，按规程立即停机断电并通知合格人员。维护和故障排除手册第
+    1 节要求：只有具备资质的专业人员才能从事维护/故障排除；电气外壳电源含充电至危险电压的电容器，断开主电源后至少等待 1 分钟再打开外壳；更换保险丝前隔离所有电源并断开仪器和继电器连接的所有电源；仪表空气/氧气/臭氧/沸石分子筛等按手册防护，臭氧废气接通风柜或排至室外，接触试剂/样品按
+    SDS 佩戴 PPE，废液按当地法规处置；仅用同类型同额定电流保险丝及原装备件，不自行带电拆修。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护计划：每周由受训 Hach 操作员或维护人员检查仪表空气/O2 压力、试剂液位、试剂泵/样品泵/阀门泄漏、样品与排放/排气管路及风扇/通气壳体过滤网；6 个月维护和故障排除由受训 Hach 维护人员进行；按需更换试剂、保险丝等。具体周期、试剂浓度、标液配方、保险丝规格、压力和流量限值以随机手册、铭牌和现场规程为准，未知型号不套用
+    B3500c/s 数值。

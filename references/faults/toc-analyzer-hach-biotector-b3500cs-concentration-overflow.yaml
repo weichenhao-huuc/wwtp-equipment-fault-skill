@@ -1,0 +1,120 @@
+id: toc-analyzer-hach-biotector-b3500cs-concentration-overflow
+equipment: 在线总有机碳（TOC）分析仪（Hach BioTector B3500c/B3500s）
+applies_to:
+  brand: Hach（哈希）
+  series: BioTector B3500c/B3500s 在线 TOC 分析仪（安装和操作 DOC023.52.90713 12/2025 版本4；维护和故障排除 DOC023.52.90712 12/2025 版本5）
+  models:
+  - B3500c（单流/双流，具体配置按铭牌）
+  - B3500s（单流/双流，具体配置按铭牌；仅 B3500s 可连接可选 Sigmatax 样品制备系统）
+title: TIC/TOC/TC 读数过高或溢流——超出检查值或运行范围不匹配
+phenomenon:
+- TIC 溢流
+- TOC 溢出
+- TOC 读数过高
+- TC 过高
+- TIC OVERFLOW
+- TOC OVERFLOW
+- TC OVERFLOW
+triage:
+- id: q1
+  ask: 核对《维护和故障排除手册》故障存档/报警原文、消息代码与已做检查，最符合哪一项？
+  why: 按维护卷表2/表3/表4逐行区分报警代码及“原因和解决方案/解决方法”；不同报警等级的状态、是否停机、4–20 mA 输出和继电器动作不同，不能混写。
+  options:
+  - key: a
+    text: 50_TIC OVERFLOW（TIC 溢流）
+    conclude:
+    - c1
+  - key: b
+    text: 51_TOC OVERFLOW（TOC 溢流）
+    conclude:
+    - c2
+  - key: c
+    text: 91_TC OVERFLOW（TC 过高）
+    conclude:
+    - c3
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对故障存档中的报警原文、代码和已做检查，不套用本条原因或数值。
+causes:
+- id: c1
+  cause: 50_TIC OVERFLOW（TIC 溢流）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“50_TIC OVERFLOW（TIC 溢流）”（PDF p21）：TIC 分析结束时的 TIC 读数大于 TIC CHECK（TIC 检查）设置。此外，在 TIC 喷扫时间增加
+    300 秒后，TIC 读数大于 TIC CHECK（TIC 检查）设置。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> REACTION CHECK（反应检查）> TIC CHECK（TIC
+    检查）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: TIC 读数过高。查看 OPERATION（运行）> SYSTEM RANGE DATA（系统范围数据）菜单中的运行范围。在 MAINTENANCE（维护）> COMMISSIONING（调试）> STREAM PROGRAM（流设定）菜单中更改运行范围（例如，从
+    1 更改为 2），以减少添加至反应器的样品量。增大 TIC SPARGE TIME（TIC 喷扫时间）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> OXIDATION PROGRAM（氧化设定）>
+    TIC SPARGE TIME（TIC 喷扫时间）。
+  note: 维护和故障排除 表3，50_TIC OVERFLOW（TIC 溢流），PDF p21；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 消息
+    quote: 50_TIC OVERFLOW（TIC 溢流）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 说明
+    quote: TIC 分析结束时的 TIC 读数大于 TIC CHECK（TIC 检查）设置。此外，在 TIC 喷扫时间增加 300 秒后，TIC 读数大于 TIC CHECK（TIC 检查）设置。请参阅 MAINTENANCE（维护）>
+      SYSTEM CONFIGURATION（系统配置）> REACTION CHECK（反应检查）> TIC CHECK（TIC 检查）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 原因和解决方案/解决方法
+    quote: TIC 读数过高。查看 OPERATION（运行）> SYSTEM RANGE DATA（系统范围数据）菜单中的运行范围。在 MAINTENANCE（维护）> COMMISSIONING（调试）> STREAM PROGRAM（流设定）菜单中更改运行范围（例如，从
+      1 更改为 2），以减少添加至反应器的样品量。增大 TIC SPARGE TIME（TIC 喷扫时间）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> OXIDATION PROGRAM（氧化设定）>
+      TIC SPARGE TIME（TIC 喷扫时间）。
+- id: c2
+  cause: 51_TOC OVERFLOW（TOC 溢流）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“51_TOC OVERFLOW（TOC 溢流）”（PDF p22）：在 TOC 喷扫时间增加 300 秒后，TIC 分析结束时的 TOC 读数大于 TOC CHECK（TOC 检查）设置。请参阅
+    MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> REACTION CHECK（反应检查）> TOC CHECK（TOC 检查）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: TOC 读数过高。查看 OPERATION（运行）> SYSTEM RANGE DATA（系统范围数据）菜单中的运行范围。在 MAINTENANCE（维护）> COMMISSIONING（调试）> STREAM PROGRAM（流设定）菜单中更改运行范围（例如，从
+    1 更改为 2），以减少添加至反应器的样品量。增大 TOC SPARGE TIME（TOC 喷扫时间）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> OXIDATION PROGRAM（氧化设定）>
+    TOC SPARGE TIME（TOC 喷扫时间）。
+  note: 维护和故障排除 表3，51_TOC OVERFLOW（TOC 溢流），PDF p22；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p22） 消息
+    quote: 51_TOC OVERFLOW（TOC 溢流）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p22） 说明
+    quote: 在 TOC 喷扫时间增加 300 秒后，TIC 分析结束时的 TOC 读数大于 TOC CHECK（TOC 检查）设置。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> REACTION
+      CHECK（反应检查）> TOC CHECK（TOC 检查）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p22） 原因和解决方案/解决方法
+    quote: TOC 读数过高。查看 OPERATION（运行）> SYSTEM RANGE DATA（系统范围数据）菜单中的运行范围。在 MAINTENANCE（维护）> COMMISSIONING（调试）> STREAM PROGRAM（流设定）菜单中更改运行范围（例如，从
+      1 更改为 2），以减少添加至反应器的样品量。增大 TOC SPARGE TIME（TOC 喷扫时间）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> OXIDATION PROGRAM（氧化设定）>
+      TOC SPARGE TIME（TOC 喷扫时间）。
+- id: c3
+  cause: 91_TC OVERFLOW（TC 过高）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“91_TC OVERFLOW（TC 过高）”（PDF p23）：即使 TC 时间延长至 300 秒的最大时间后，TC 读数也很高。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 检查 SYSTEM RANGE DATA（系统范围数据）菜单中的运行范围。增大运行范围以减小样品量。在 SYSTEM PROGRAM（系统设定）> SYSTEM PROGRAM（系统设定） 1（系统设定 1）中增加 TC SPARGE
+    TIME（TC 喷扫时间）。
+  note: 维护和故障排除 表3，91_TC OVERFLOW（TC 过高），PDF p23；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 消息
+    quote: 91_TC OVERFLOW（TC 过高）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 说明
+    quote: 即使 TC 时间延长至 300 秒的最大时间后，TC 读数也很高。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 原因和解决方案/解决方法
+    quote: 检查 SYSTEM RANGE DATA（系统范围数据）菜单中的运行范围。增大运行范围以减小样品量。在 SYSTEM PROGRAM（系统设定）> SYSTEM PROGRAM（系统设定） 1（系统设定 1）中增加 TC
+      SPARGE TIME（TC 喷扫时间）。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 TOC 分析仪（Hach BioTector B3500c/B3500s），不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、臭氧/化学品泄漏或机柜异常时，按规程立即停机断电并通知合格人员。维护和故障排除手册第
+    1 节要求：只有具备资质的专业人员才能从事维护/故障排除；电气外壳电源含充电至危险电压的电容器，断开主电源后至少等待 1 分钟再打开外壳；更换保险丝前隔离所有电源并断开仪器和继电器连接的所有电源；仪表空气/氧气/臭氧/沸石分子筛等按手册防护，臭氧废气接通风柜或排至室外，接触试剂/样品按
+    SDS 佩戴 PPE，废液按当地法规处置；仅用同类型同额定电流保险丝及原装备件，不自行带电拆修。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护计划：每周由受训 Hach 操作员或维护人员检查仪表空气/O2 压力、试剂液位、试剂泵/样品泵/阀门泄漏、样品与排放/排气管路及风扇/通气壳体过滤网；6 个月维护和故障排除由受训 Hach 维护人员进行；按需更换试剂、保险丝等。具体周期、试剂浓度、标液配方、保险丝规格、压力和流量限值以随机手册、铭牌和现场规程为准，未知型号不套用
+    B3500c/s 数值。

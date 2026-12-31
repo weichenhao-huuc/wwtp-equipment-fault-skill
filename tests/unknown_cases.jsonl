@@ -159,3 +159,9 @@
 {"id":"un156","text":"钼蓝法正磷酸盐分析仪 比色皿污染","expect":"type:phosphate-analyzer"}
 {"id":"un157","text":"正磷酸盐在线监测仪 无样品","expect":"type:phosphate-analyzer"}
 {"id":"un158","text":"实验室磷酸盐比色计 故障","expect":"unknown"}
+{"id": "un159", "text": "在线 TOC 分析仪 故障", "expect": "type:toc-analyzer"}
+{"id": "un160", "text": "总有机碳在线监测仪 读数异常", "expect": "type:toc-analyzer"}
+{"id": "un161", "text": "BioTector B3500c TOC 分析仪 报警", "expect": "type:toc-analyzer"}
+{"id": "un162", "text": "Hach B3500s 总有机碳分析仪 校准失败", "expect": "type:toc-analyzer"}
+{"id": "un163", "text": "TOC analyzer 故障", "expect": "type:toc-analyzer"}
+{"id": "un164", "text": "CA79TOC 在线总有机碳分析仪 报警", "expect": "type:toc-analyzer"}

@@ -2702,6 +2702,50 @@ categories:
               - total-nitrogen-analyzer-eh-ca80tn-electronic-module-fault
               - total-nitrogen-analyzer-eh-ca80tn-power-fan-fault
 
+      - id: toc-analyzer
+        name: 在线总有机碳（TOC）分析仪
+        status: active
+        aka: [在线总有机碳分析仪, 总有机碳在线分析仪, 在线总有机碳, 总有机碳分析仪, 在线TOC分析仪, 在线 TOC 分析仪, TOC在线分析仪, TOC 在线分析仪, TOC分析仪, TOC 分析仪, 总有机碳水质分析仪, 总有机碳在线监测仪, TOC在线监测仪, 在线TOC监测仪, 在线TOC监测设备, 总有机碳水质在线分析仪, TOC水质分析仪, TOC analyzer, TOC analyser, total organic carbon analyzer, online TOC analyzer, BioTector, Hach BioTector, B3500c, B3500s, B3500c/B3500s, toc-analyzer]
+        typical_locations: [污水处理厂进水口, 污水处理厂出水口, 工业废水处理控制点, 工艺用水控制点, 地表水监测点, 海水监测点, 在线监测站房, 仪表间]
+        traits: [在线总有机碳分析仪, 内部氧浓缩器, 羟基自由基两级高级氧化工艺 TSAO, 氧化后 CO2 的 NDIR 非色散红外测量, 酸/碱试剂与样品泵, 混合器反应器, 内置 CO2 分析仪, 臭氧发生器与臭氧分解器, 冷却器与冷却风扇, 质量流量控制器 MFC, 0 至 25 mgC/L（可选 0 至 100 mgC/L）, 内置显示键盘与 4–20 mA/继电器/Modbus/MMC-SD 接口]
+        excludes: [便携式/实验室/手持/台式 TOC 分析仪, 实验室燃烧氧化-NDIR TOC 仪, TOC 消解器/燃烧管炉, TOC 试纸/试剂盒/预制试剂管, 实验室分光光度计, COD/总氮/总磷/氨氮/硝酸盐/亚硝酸盐/UV254/pH/ORP/余氯/浊度/溶解氧/电导率/硅表等其他分析仪, 多参数平台其他参数通道, 外部 PLC/控制柜/外部控制器主机, 外置采样/过滤/清洗/反冲洗/稀释/加药系统, 可选 Sigmatax 样品制备系统及外部样品故障输入设备, 仪器空气压缩机/空气过滤器等外部配套, B3500e/B3500ul/B3500dw/B7000 等其他型号]
+        note: 当前只收 Hach BioTector B3500c/B3500s 在线 TOC 分析仪一条 active 系列；不含 CA79TOC、Shimadzu TOC-4200、WTW 或国产等其他品牌/系列，不含 Hach B3500e/B3500ul/B3500dw/B7000，不含便携式/实验室/手持/台式 TOC 仪、实验室燃烧氧化-NDIR TOC 仪、TOC 消解器/燃烧管炉、试纸/试剂盒/预制试剂管、实验室分光光度计、COD/总氮/总磷/氨氮/硝酸盐/亚硝酸盐/UV254/pH/ORP/余氯/浊度/溶解氧/电导率/硅表等其他分析仪、外部 PLC/控制柜/控制器主机、外置采样/过滤/清洗/反冲洗/稀释/加药系统、可选 Sigmatax 样品制备系统及外部样品故障输入设备、仪器空气压缩机/空气过滤器等外部配套。分析仪本体及手册所列分析仪侧组成（机柜与门、显示/键盘、内部氧浓缩器、样品泵、酸泵、碱泵、混合器反应器、CO2 分析仪及 NDIR 光学部件、臭氧发生器及臭氧分解器、冷却器及冷却风扇、质量流量控制器 MFC、样品阀/反应器阀/排气阀/流阀/手动阀、内部试剂/样品/排气/排放管路、主板及 O2 控制器板/电源与 I/O 板、4–20 mA/继电器/Modbus/MMC-SD 接口等）为本体。测量原理与范围按安装和操作手册：表 4 氧化方法为羟基自由基两级高级氧化工艺 (TSAO)，TOC 测定为氧化后 CO2 的 NDIR（非色散红外传感器）测量；运行范围 0 至 25 mgC/L（可选—0 至 100 mgC/L），TOC 重复性 0 至 25 mgC/L 为读数 ±3% 或 ±0.03 mgC/L（取较大值）、0 至 100 mgC/L 为读数 ±5% 或 ±0.5 mgC/L（取较大值），检测限 TOC 0.06 mg/L（带自动范围选择、0 至 25 ppm），周期时间 TIC+TOC 最少 5.5 分钟；以上仅为 B3500c/B3500s 手册数值，不外推到其他品牌/型号。B3500c/B3500s 有单流/双流配置，仅 B3500s 可连接可选 Sigmatax 样品制备系统；不并入 B3500e/B3500ul 等其他型号或外置样品制备系统。主源为 Hach 官方 cdn.hach.com 公开的两卷中文完整手册：安装和操作 DOC023.52.90713（DOC0238090713_4ed.pdf，12/2025 版本4，88 页，8,087,703 B）+ 维护和故障排除 DOC023.52.90712（DOC0238090712_3ed.pdf，12/2025 版本5，48 页，6,459,202 B），同一厂家同一系列同一版次文档组；不拼 CA79TOC、Shimadzu TOC-4200 或其他厂家手册、不拼英文版/旧版。维护卷第 2–3 节表 2 系统故障 16 行全部入线（T2-r1–T2-r16）+ 表 3 系统警告 44 行全部入线（T3-r1–T3-r44）+ 表 4 系统通知 4 行按边界纳入 3 行（85/86/87，T4-r1–T4-r3），合计 63 个 cause_key（61 行，其中 30/31、33/34 各为同一行双代码），覆盖 14 个故障行 + 44 个警告行 + 3 个通知行 = 61 行，合并为 24 条条目/61 条原因。表 2 的 06、表 3 的 33/34、43、63、82、90、101 行与上一行共用合并“原因和解决方案”单元格，照原表沿用合并单元格内容，不补造。排除的边界行：表 2 的 130_NO SIGMATAX SIGNAL、131_SIGMATAX FAULT 为可选 Sigmatax 样品制备系统（外置样品制备）信号；表 4 的 122/123/124_SAMPLE FAULT 为外部设备发送的样品故障输入信号；均不纳入 active 条目，只作边界。报警等级按手册状态消息照录：系统故障（SYSTEM FAULT）测量停止、4–20 mA 输出置故障级别默认 1 mA、故障继电器接通；系统警告（SYSTEM WARNING）测量继续、故障继电器接通；系统通知（SYSTEM NOTE）不停止测量；不把警告/通知写成停机级故障。手册未给 B3500c 与 B3500s 各自独立量程/精度差异、样品预处理/稀释系统参数、泵管/保险丝/磨损件寿命、维护周期外的备件号或现场案例，不补造。案例：同品牌同型号 B3500c/B3500s 四要素公开现场案例 0 篇；C3 近失为：瑞典某市政污水厂（150,000 PE，接纳机场除冰废水）B3500s 与实验室比对实践报告（2016，shturl.cc 转载，仅应用验证非故障）、哈希水中国 B3500c 在某大型炼化一体化企业冷凝液 TOC 监测应用（企业匿名/厂家宣传应用文，仅替代旧 UV 分析仪、非 B3500c 故障）、Hach BIOTECTOR 系列介绍视频（提及故障原理但无具体厂/机案例）、瑞典 Mälarenergi 污水厂 B3500s 应用报告及 MEGGLE/Dow/Glanbia 等 B7000/B7000i 其他型号案例（型号不同且无故障四要素）；均只记 C3 边界，不硬挂、不套数值、不计型号级覆盖；24 条条目/61 条原因全部零案例。
+        lines:
+          - id: toc-analyzer-hach-biotector-b3500cs
+            brand: Hach（哈希）
+            series: BioTector B3500c/B3500s 在线 TOC 分析仪（安装和操作 DOC023.52.90713 12/2025 版本4；维护和故障排除 DOC023.52.90712 12/2025 版本5）
+            models: ["B3500c（单流/双流，具体配置按铭牌）", "B3500s（单流/双流，具体配置按铭牌；仅 B3500s 可连接可选 Sigmatax 样品制备系统）"]
+            status: active
+            manual: toc-analyzer-hach-biotector-b3500cs
+            aliases: [Hach BioTector, Hach BioTector B3500c, Hach BioTector B3500s, BioTector B3500c, BioTector B3500s, BioTector B3500c/B3500s, Hach B3500c, Hach B3500s, 哈希 BioTector, 哈希 B3500c, 哈希 B3500s, 哈希在线TOC分析仪, 哈希总有机碳分析仪, B3500c, B3500s, B3500c/B3500s, TOC analyzer, toc-analyzer-hach-biotector-b3500cs]
+            note: >-
+              主审裁定：以 Hach 官方 cdn.hach.com 公开的 BioTector B3500c/B3500s 中文两卷完整手册作为唯一 active 主源：①安装和操作 DOC023.52.90713（DOC0238090713_4ed.pdf，12/2025 版本4，88 页，8,087,703 B，https://cdn.hach.com/7FYZVWYB/at/696mfqswbmc9fzpzp9mz3vkv/DOC0238090713_4ed.pdf）；②维护和故障排除 DOC023.52.90712（DOC0238090712_3ed.pdf，12/2025 版本5，48 页，6,459,202 B，https://cdn.hach.com/7FYZVWYB/at/66wpq4s5bfrz3vxgbht5tf/DOC0238090712_3ed.pdf）；两卷为同一厂家同一系列同一版次文档组，official_pdf，2026-12-31 本机下载核对。只收 B3500c/B3500s 分析仪本体及手册所列分析仪侧组成（机柜与门、显示/键盘、内部氧浓缩器、样品泵、酸泵、碱泵、混合器反应器、CO2 分析仪及 NDIR 光学部件、臭氧发生器及臭氧分解器、冷却器及冷却风扇、质量流量控制器 MFC、样品阀/反应器阀/排气阀/流阀/手动阀、内部试剂/样品/排气/排放管路、主板及 O2 控制器板/电源与 I/O 板、4–20 mA/继电器/Modbus/MMC-SD 接口等）；不并入可选 Sigmatax 样品制备系统及外部样品故障输入设备、仪器空气压缩机/空气过滤器等外部配套、外置采样/过滤/清洗/反冲洗/稀释/加药系统、外部 PLC/控制柜/控制器主机、便携式/实验室/手持/台式 TOC 分析仪、实验室燃烧氧化-NDIR TOC 仪、TOC 消解器/燃烧管炉、试纸/试剂盒/预制试剂管、实验室分光光度计、COD/总氮/总磷/氨氮/硝酸盐/亚硝酸盐/UV254/pH/ORP/余氯/浊度/溶解氧/电导率/硅表等其他分析仪，不并入 B3500e/B3500ul/B3500dw/B7000 等其他型号。测量原理与范围按手册原文（不把产品页或标准表述当手册原文）：表 4 氧化方法为“羟基自由基两级高级氧化工艺 (TSAO)”，TOC 测定为“氧化后 CO2 的 NDIR（非色散红外传感器）测量”；运行范围 0 至 25 mgC/L（可选—0 至 100 mgC/L），TOC 重复性 0 至 25 mgC/L 为读数 ±3% 或 ±0.03 mgC/L（取较大值）、0 至 100 mgC/L 为读数 ±5% 或 ±0.5 mgC/L（取较大值），检测限 TOC 0.06 mg/L（带自动范围选择、0 至 25 ppm），周期时间 TIC+TOC 最少 5.5 分钟；仅 B3500s 可连接可选 Sigmatax 样品制备系统。故障表：维护卷第 2–3 节表 2 系统故障 16 行全部入线（T2-r1–T2-r16）+ 表 3 系统警告 44 行全部入线（T3-r1–T3-r44）+ 表 4 系统通知 4 行纳入 3 行（T4-r1–T4-r3，85/86/87），合计 61 行 / 63 个代码（30/31、33/34 各为同一行双代码），合并为 24 条条目 / 61 条原因（low-o2-flow 4、high-o2-flow 1、pressure-test-fault 5、reaction-error 1、co2-analyzer-fault 4、liquid-leak-detection 1、reagent-supply-fault 3、calibration-fault 6、concentration-overflow 3、sample-pump-fault 2、atmospheric-pressure-sensor-fault 2、maintenance-due 2、o2-controller-communication-fault 1、air-pressure-fault 4、o2-pressure-fault 4、rotary-valve-fault 2、ozone-generator-fault 2、cooler-fault 2、electronic-fuse-fault 2、analyzer-temperature-fault 5、io-warning 1、reactor-purge-fault 2、modbus-warning 1、power-up-notice 1）。排除的边界行：130_NO SIGMATAX SIGNAL、131_SIGMATAX FAULT（可选 Sigmatax 样品制备系统，外置样品制备）与 122/123/124_SAMPLE FAULT 1/2/3（外部设备样品故障输入信号），不建 active 条目；表 2 的 06、表 3 的 33/34、43、63、82、90、101 行与上一行共用合并“原因和解决方案”单元格，照原表沿用合并单元格内容，不补造。报警等级与状态语义按安装和操作手册第 9.3 节照录：系统故障（SYSTEM FAULT）测量停止、4–20 mA 输出置故障级别（默认 1 mA）、故障继电器接通；系统警告（SYSTEM WARNING）测量继续、故障继电器接通；系统通知（SYSTEM NOTE）不停止测量；不把警告/通知写成停机级故障。手册未给 B3500c 与 B3500s 各自独立量程/精度差异、样品预处理/稀释系统参数、泵管/保险丝/磨损件寿命或缺失行处置，不补造。案例：同品牌同型号 B3500c/B3500s 四要素公开现场案例 0 篇；C3 近失为：瑞典某市政污水厂（150,000 PE，接纳机场除冰废水）B3500s 与实验室比对实践报告（2016，shturl.cc 转载，仅应用验证非故障）、哈希水中国 B3500c 在某大型炼化一体化企业冷凝液 TOC 监测应用（企业匿名/厂家宣传应用文，仅替代旧 UV 分析仪、非 B3500c 故障）、Hach BIOTECTOR 系列介绍视频（提及故障原理但无具体厂/机案例）、瑞典 Mälarenergi 污水厂 B3500s 应用报告及 MEGGLE/Dow/Glanbia 等 B7000/B7000i 其他型号案例（型号不同且无故障四要素）；均只记 C3 边界，不硬挂、不套数值、不计型号级覆盖；24 条条目/61 条原因全部零案例。
+            entries:
+              - toc-analyzer-hach-biotector-b3500cs-low-o2-flow
+              - toc-analyzer-hach-biotector-b3500cs-high-o2-flow
+              - toc-analyzer-hach-biotector-b3500cs-pressure-test-fault
+              - toc-analyzer-hach-biotector-b3500cs-reaction-error
+              - toc-analyzer-hach-biotector-b3500cs-co2-analyzer-fault
+              - toc-analyzer-hach-biotector-b3500cs-liquid-leak-detection
+              - toc-analyzer-hach-biotector-b3500cs-reagent-supply-fault
+              - toc-analyzer-hach-biotector-b3500cs-calibration-fault
+              - toc-analyzer-hach-biotector-b3500cs-concentration-overflow
+              - toc-analyzer-hach-biotector-b3500cs-sample-pump-fault
+              - toc-analyzer-hach-biotector-b3500cs-atmospheric-pressure-sensor-fault
+              - toc-analyzer-hach-biotector-b3500cs-maintenance-due
+              - toc-analyzer-hach-biotector-b3500cs-o2-controller-communication-fault
+              - toc-analyzer-hach-biotector-b3500cs-air-pressure-fault
+              - toc-analyzer-hach-biotector-b3500cs-o2-pressure-fault
+              - toc-analyzer-hach-biotector-b3500cs-rotary-valve-fault
+              - toc-analyzer-hach-biotector-b3500cs-ozone-generator-fault
+              - toc-analyzer-hach-biotector-b3500cs-cooler-fault
+              - toc-analyzer-hach-biotector-b3500cs-electronic-fuse-fault
+              - toc-analyzer-hach-biotector-b3500cs-analyzer-temperature-fault
+              - toc-analyzer-hach-biotector-b3500cs-io-warning
+              - toc-analyzer-hach-biotector-b3500cs-reactor-purge-fault
+              - toc-analyzer-hach-biotector-b3500cs-modbus-warning
+              - toc-analyzer-hach-biotector-b3500cs-power-up-notice
+
       - id: cod-analyzer
         name: 在线COD分析仪（湿化学光度比色法）
         status: active

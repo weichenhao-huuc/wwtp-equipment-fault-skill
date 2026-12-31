@@ -730,6 +730,21 @@ TYPE_CARDS["total_nitrogen_analyzer"] = {
 }
 
 
+TYPE_CARDS["toc_analyzer"] = {
+    "name": "在线总有机碳（TOC）分析仪（未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录故障存档/报警原文并分清报警等级：系统故障（SYSTEM FAULT，测量停止、4–20 mA 输出置故障级别默认 1 mA、故障继电器接通）、系统警告（SYSTEM WARNING，测量继续、故障继电器接通）、系统通知（SYSTEM NOTE，不停止测量）；不同品牌/型号的报警文字、阈值和处置以随机手册为准，不要把警告/通知写成停机级故障。在线 TOC 相关条目覆盖显示不亮、反应错误、TIC/TOC/TC 读数过高/溢流、零点和量程校准/检查失败、CO2 分析仪故障/警告/透镜脏污/氧气中 CO2 过高、O2 流量过低/过高、压力测试失败/警告/未执行/关闭、仪表空气与氧气压力异常、O2 控制器通信、反应器吹扫失败/警告、旋转阀停止、液体泄漏、无试剂/试剂低/碱试剂 CO2 高、样品泵停止、大气压力传感器异常、MPU/分析仪温度异常、温度传感器、主板保险丝、冷却器/冷却器风扇、臭氧发生器/臭氧风扇、I/O 与 Modbus 警告、保养提醒、通电通知。",
+        "不拆机先查外部、显示与设置：拍铭牌确认品牌/系列/型号及配置；核对电源、显示屏/故障存档报警原文与代码、报警等级、测量范围/运行范围、样品/试剂液位与效期、试剂管路与 CO2 过滤器、样品泵/酸泵/碱泵及管路、O2 与仪表空气压力/流量、冷却/通风过滤网与环境温度、4–20 mA/继电器输出与供电接线。",
+        "停机断电并确认安全后按随机手册维护：隔离所有电源并等待危险电压电容器放电（至少 1 分钟）；更换保险丝前断开仪器和继电器连接的所有电源，仅用同类型同额定电流保险丝；检查试剂/样品管路、泵、阀、CO2 过滤器与通风过滤网；按手册执行压力测试、流量测试、臭氧测试、样品泵测试、pH 值测试或模拟测试；不得自行拆修 NDIR CO2 分析仪、臭氧发生器、冷却器、主板或电源板，未在手册描述的维修由厂家/授权服务执行。",
+        "安全与边界：维护和故障排除仅允许具备资质的专业人员；出现漏电、冒烟、焦糊、进水、异常声响、臭氧/化学品/样品大量泄漏时立即停机断电并通知合格人员；臭氧废气接通风柜或排至室外，避免吸入臭氧；氧浓缩器分子筛材料故障时可能释放，接触时佩戴防护手套、护目镜和呼吸防护；接触试剂/样品按 SDS 佩戴 PPE，废液按当地法规处置。",
+        "只收在线 TOC 分析仪本体及手册所列分析仪侧组成；不含便携式/实验室/手持/台式 TOC 分析仪、TOC 消解器/燃烧管炉、试纸/试剂盒、COD/总氮/总磷/氨氮/硝酸盐/亚硝酸盐/UV254/pH/ORP/余氯/浊度/溶解氧/电导率等其他分析仪、外部 PLC/控制柜/控制器主机、外置采样/过滤/清洗/反冲洗/稀释/加药系统及可选 Sigmatax 样品制备系统。未知品牌/型号不输出测量范围、准确度、检出限、试剂/标液浓度、校准/维护周期、泵管/保险丝/磨损件寿命、压力/温度/流量限值或备件号，不跨品牌套数值；手册未给具体处置的代码不补造，基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/配置）、现场显示与故障存档报警页（报警原文/代码/等级）、测量范围与运行范围设置、试剂瓶标签与液位、酸/碱/样品泵与管路、CO2 分析仪与透镜、O2/仪表空气压力与流量显示、冷却器/通风过滤网与环境温度、保险丝/电源/输出接线、维护与校准记录；确认型号后按对应系列条目继续。",
+    "safety": "检查、拆装部件、更换保险丝或接线前必须隔离所有电源并等待危险电压电容器放电至少 1 分钟；更换保险丝前断开仪器和继电器连接的所有电源，仅用同类型同额定电流保险丝。出现漏电、冒烟、焦糊、进水、异常声响、臭氧/化学品/样品大量泄漏时立即停机断电并通知合格人员。维护和故障排除仅允许具备资质的专业人员；臭氧废气接通风柜或排至室外，避免吸入臭氧；氧浓缩器分子筛材料故障时可能释放，接触时佩戴防护手套、护目镜和呼吸防护；接触试剂/样品按 SDS 和现场规程佩戴防护服/护目镜/防护手套，废液按当地法规处置。不得自行带电拆装 NDIR CO2 分析仪、臭氧发生器、冷却器、主板或电源板，未在手册描述的维修由厂家/授权服务执行，仅用原装备件。输出异常期间改人工监测，不盲目依赖信号自动控制；未知型号不输出阈值、周期、试剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["cod_analyzer"] = {
     "name": "在线 COD 分析仪（湿化学光度比色法，未确认系列/型号）",
     "status": "active",
@@ -780,6 +795,8 @@ def classify_type(text: str):
         return "nitrate_analyzer"
     if any(k in text for k in ("在线总氮分析仪", "总氮在线分析仪", "总氮在线分析仪", "总氮在线监测仪", "在线总氮监测仪", "总氮在线监测设备", "总氮分析仪", "总氮水质分析仪", "总氮自动分析仪", "总氮水质在线分析仪", "湿化学法总氮分析仪", "CA80TN", "Liquiline System CA80TN", "E+H CA80TN", "Endress+Hauser CA80TN", "恩德斯豪斯 CA80TN", "CA80TN-HR", "total nitrogen analyzer", "total nitrogen analyser", "TN analyzer", "TN analyser", "total-nitrogen-analyzer")) and not any(b in text for b in ("便携", "实验室", "消解器", "试纸", "试剂盒")):
         return "total_nitrogen_analyzer"
+    if any(k in text for k in ("在线总有机碳分析仪", "总有机碳在线分析仪", "在线总有机碳", "总有机碳分析仪", "在线 TOC 分析仪", "在线TOC分析仪", "TOC 在线分析仪", "TOC在线分析仪", "TOC 分析仪", "TOC分析仪", "总有机碳水质分析仪", "总有机碳在线监测仪", "TOC 在线监测仪", "TOC在线监测仪", "Hach BioTector", "BioTector", "B3500c", "B3500s", "B3500c/B3500s", "B3500e", "B3500ul", "B7000", "CA79TOC", "Liquiline System CA79TOC", "岛津 TOC-4200", "TOC-4200", "TOC analyzer", "TOC analyser", "total organic carbon analyzer", "total organic carbon analyser", "online TOC analyzer", "online TOC analyser", "toc-analyzer")) and not any(b in text for b in ("便携", "实验室", "手持", "台式", "离线", "总氮", "总磷", "氨氮", "硝氮", "硝酸盐", "亚硝酸盐", "COD", "UV254", "浊度", "溶解氧", "余氯", "电导率", "pH", "ORP")):
+        return "toc_analyzer"
     if "总氮" not in text and any(k in text for k in ("在线总磷分析仪", "总磷在线分析仪", "总磷在线监测仪", "总磷在线监测设备", "在线总磷监测仪", "总磷分析仪", "总磷水质分析仪", "总磷自动分析仪", "CA80TP", "Liquiline System CA80TP", "E+H CA80TP", "Endress+Hauser CA80TP", "恩德斯豪斯 CA80TP", "CA80TP-HR", "total phosphorus analyzer", "total phosphorus analyser", "TP analyzer", "TP analyser", "total-phosphorus-analyzer")):
         return "total_phosphorus_analyzer"
     if "总磷" not in text and "总氮" not in text and not any(b in text for b in ("便携", "实验室", "试纸", "试剂盒", "比色计", "分光光度计", "离子计", "离子色谱")) and any(k in text for k in ("在线正磷酸盐分析仪", "在线磷酸盐分析仪", "正磷酸盐分析仪", "磷酸盐分析仪", "正磷酸盐在线分析仪", "磷酸盐在线分析仪", "正磷酸盐在线监测仪", "磷酸盐在线监测仪", "正磷酸盐水质分析仪", "活性磷酸盐分析仪", "在线磷酸盐监测仪", "PO4-P 分析仪", "PO4-P分析仪", "PO4 分析仪", "PO4分析仪", "CA80PH", "Liquiline System CA80PH", "E+H CA80PH", "Endress+Hauser CA80PH", "恩德斯豪斯 CA80PH", "CA80PH-**E1", "CA80PH-**E2", "PHOSPHAX sc", "PHOSPHAX sigma", "TresCon P511", "orthophosphate analyzer", "orthophosphate analyser", "phosphate analyzer", "phosphate analyser", "PO4 analyzer", "PO4 analyser", "phosphate-analyzer")):

@@ -548,3 +548,9 @@
 {"id":"i550","text":"湿化学法钼蓝正磷酸盐分析仪 测量值异常","expect":"type:phosphate-analyzer"}
 {"id":"i551","text":"Liquiline System CA80PH 电磁阀故障","expect":"line:phosphate-analyzer-eh-ca80ph"}
 {"id":"i552","text":"在线磷酸盐分析仪 清洗失效","expect":"type:phosphate-analyzer"}
+{"id": "i553", "text": "在线总有机碳分析仪 故障", "expect": "type:toc-analyzer"}
+{"id": "i554", "text": "Hach BioTector B3500c 故障", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
+{"id": "i555", "text": "B3500s TOC 分析仪 O2 流量警告", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
+{"id": "i556", "text": "BioTector B3500c/B3500s 在线总有机碳分析仪 校准失败", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}
+{"id": "i557", "text": "总有机碳在线监测仪 校准失败", "expect": "type:toc-analyzer"}
+{"id": "i558", "text": "online TOC analyzer BioTector B3500c fault", "expect": "line:toc-analyzer-hach-biotector-b3500cs"}

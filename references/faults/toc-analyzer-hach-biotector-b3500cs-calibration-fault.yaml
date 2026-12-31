@@ -1,0 +1,187 @@
+id: toc-analyzer-hach-biotector-b3500cs-calibration-fault
+equipment: 在线总有机碳（TOC）分析仪（Hach BioTector B3500c/B3500s）
+applies_to:
+  brand: Hach（哈希）
+  series: BioTector B3500c/B3500s 在线 TOC 分析仪（安装和操作 DOC023.52.90713 12/2025 版本4；维护和故障排除 DOC023.52.90712 12/2025 版本5）
+  models:
+  - B3500c（单流/双流，具体配置按铭牌）
+  - B3500s（单流/双流，具体配置按铭牌；仅 B3500s 可连接可选 Sigmatax 样品制备系统）
+title: 校准/检查失败——TOC/TIC/TC 量程或零点校准/检查结果超出范围
+phenomenon:
+- TOC 校准失败
+- TOC 校准检查失败
+- TOC 量程校准失败
+- TOC 量程检查失败
+- TOC 零点校准失败
+- TOC 零点检查失败
+- TC 量程校准失败
+- SPAN CAL FAIL
+- ZERO CAL FAIL
+triage:
+- id: q1
+  ask: 核对《维护和故障排除手册》故障存档/报警原文、消息代码与已做检查，最符合哪一项？
+  why: 按维护卷表2/表3/表4逐行区分报警代码及“原因和解决方案/解决方法”；不同报警等级的状态、是否停机、4–20 mA 输出和继电器动作不同，不能混写。
+  options:
+  - key: a
+    text: 30_TOC SPAN CAL FAIL（TOC 量程校准失败）（TOC 量程校准失败） 31_TIC SPAN CAL FAIL（TIC 量程校准失败）
+    conclude:
+    - c1
+  - key: b
+    text: 33_TOC SPAN CHCK FAIL（TOC 量程检查失败） 34_ TIC SPAN CHCK FAIL（TIC 量程检查失败）
+    conclude:
+    - c2
+  - key: c
+    text: 42_ZERO CAL FAIL（零点校准失败）
+    conclude:
+    - c3
+  - key: d
+    text: 43_ ZERO CHCK FAIL（零点检查失败）
+    conclude:
+    - c4
+  - key: e
+    text: 89_TC SPAN CAL FAIL（TC 量程校准失败）
+    conclude:
+    - c5
+  - key: f
+    text: 90_TC SPAN CHCK FAIL（TC 量程检查失败）
+    conclude:
+    - c6
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对故障存档中的报警原文、代码和已做检查，不套用本条原因或数值。
+causes:
+- id: c1
+  cause: 30_TOC SPAN CAL FAIL（TOC 量程校准失败）（TOC 量程校准失败） 31_TIC SPAN CAL FAIL（TIC 量程校准失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“30_TOC SPAN CAL FAIL（TOC 量程校准失败）（TOC 量程校准失败） 31_TIC SPAN CAL FAIL（TIC 量程校准失败）”（PDF p21）：TIC
+    或 TOC 量程校准结果超出了 TIC BAND（TIC 范围）或 TOC BAND （TOC 范围）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> SEQUENCE PROGRAM
+    （序列设定）> SPAN PROGRAM （量程设定）> TIC BAND（TIC 范围）或 TOC BAND（TOC 范围）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 确保所制备的标准液浓度正确。确保 CALIBRATION（校准）> SPAN CALIBRATION （量程校准）菜单中的设置正确。检查分析仪是否工作正常。
+  note: 维护和故障排除 表3，30_TOC SPAN CAL FAIL（TOC 量程校准失败）（TOC 量程校准失败） 31_TIC SPAN CAL FAIL（TIC 量程校准失败），PDF p21；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 消息
+    quote: 30_TOC SPAN CAL FAIL（TOC 量程校准失败）（TOC 量程校准失败） 31_TIC SPAN CAL FAIL（TIC 量程校准失败）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 说明
+    quote: TIC 或 TOC 量程校准结果超出了 TIC BAND（TIC 范围）或 TOC BAND （TOC 范围）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> SEQUENCE
+      PROGRAM （序列设定）> SPAN PROGRAM （量程设定）> TIC BAND（TIC 范围）或 TOC BAND（TOC 范围）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 原因和解决方案/解决方法
+    quote: 确保所制备的标准液浓度正确。确保 CALIBRATION（校准）> SPAN CALIBRATION （量程校准）菜单中的设置正确。检查分析仪是否工作正常。
+- id: c2
+  cause: 33_TOC SPAN CHCK FAIL（TOC 量程检查失败） 34_ TIC SPAN CHCK FAIL（TIC 量程检查失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“33_TOC SPAN CHCK FAIL（TOC 量程检查失败） 34_ TIC SPAN CHCK FAIL（TIC 量程检查失败）”（PDF p21）：TIC 或 TOC 量程检查结果超出了
+    TIC BAND（TIC 范围）或 TOC BAND （TOC 范围）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> SEQUENCE PROGRAM （序列设定）> SPAN
+    PROGRAM （量程设定）> TIC BAND（TIC 范围）或 TOC BAND（TOC 范围）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 确保所制备的标准液浓度正确。确保 CALIBRATION（校准）> SPAN CALIBRATION （量程校准）菜单中的设置正确。检查分析仪是否工作正常。
+  note: 维护和故障排除 表3，33_TOC SPAN CHCK FAIL（TOC 量程检查失败） 34_ TIC SPAN CHCK FAIL（TIC 量程检查失败），PDF p21；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。原文该行与
+    T3-30 共用合并原因单元格，按原表照录合并单元格内容。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 消息
+    quote: 33_TOC SPAN CHCK FAIL（TOC 量程检查失败） 34_ TIC SPAN CHCK FAIL（TIC 量程检查失败）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 说明
+    quote: TIC 或 TOC 量程检查结果超出了 TIC BAND（TIC 范围）或 TOC BAND （TOC 范围）设置值。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> SEQUENCE
+      PROGRAM （序列设定）> SPAN PROGRAM （量程设定）> TIC BAND（TIC 范围）或 TOC BAND（TOC 范围）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 原因和解决方案/解决方法
+    quote: 确保所制备的标准液浓度正确。确保 CALIBRATION（校准）> SPAN CALIBRATION （量程校准）菜单中的设置正确。检查分析仪是否工作正常。
+- id: c3
+  cause: 42_ZERO CAL FAIL（零点校准失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“42_ZERO CAL FAIL（零点校准失败）”（PDF p21）：零点校准结果不在 ZERO BAND（零点范围）设置范围内。请参阅 MAINTENANCE（维护）> SYSTEM
+    CONFIGURATION（系统配置）> SEQUENCE PROGRAM（序列设定）> ZERO PROGRAM（零点设定）> ZERO BAND（零点范围）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 检查零点反应的稳定性以及试剂的质量。检查 ZERO PROGRAM（零点设定）菜单中的设置。执行零点校准。请参阅《安装与操作手册》。
+  note: 维护和故障排除 表3，42_ZERO CAL FAIL（零点校准失败），PDF p21；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 消息
+    quote: 42_ZERO CAL FAIL（零点校准失败）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 说明
+    quote: 零点校准结果不在 ZERO BAND（零点范围）设置范围内。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> SEQUENCE PROGRAM（序列设定）> ZERO PROGRAM（零点设定）>
+      ZERO BAND（零点范围）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 原因和解决方案/解决方法
+    quote: 检查零点反应的稳定性以及试剂的质量。检查 ZERO PROGRAM（零点设定）菜单中的设置。执行零点校准。请参阅《安装与操作手册》。
+- id: c4
+  cause: 43_ ZERO CHCK FAIL（零点检查失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“43_ ZERO CHCK FAIL（零点检查失败）”（PDF p21）：零点检查结果不在 ZERO BAND（零点范围）设置范围内。请参阅 MAINTENANCE（维护）> SYSTEM
+    CONFIGURATION（系统配置）> SEQUENCE PROGRAM（序列设定）> ZERO PROGRAM（零点设定）> ZERO BAND（零点范围）。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 检查零点反应的稳定性以及试剂的质量。检查 ZERO PROGRAM（零点设定）菜单中的设置。执行零点校准。请参阅《安装与操作手册》。
+  note: 维护和故障排除 表3，43_ ZERO CHCK FAIL（零点检查失败），PDF p21；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。原文该行与 T3-42 共用合并原因单元格，按原表照录合并单元格内容。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 消息
+    quote: 43_ ZERO CHCK FAIL（零点检查失败）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 说明
+    quote: 零点检查结果不在 ZERO BAND（零点范围）设置范围内。请参阅 MAINTENANCE（维护）> SYSTEM CONFIGURATION（系统配置）> SEQUENCE PROGRAM（序列设定）> ZERO PROGRAM（零点设定）>
+      ZERO BAND（零点范围）。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p21） 原因和解决方案/解决方法
+    quote: 检查零点反应的稳定性以及试剂的质量。检查 ZERO PROGRAM（零点设定）菜单中的设置。执行零点校准。请参阅《安装与操作手册》。
+- id: c5
+  cause: 89_TC SPAN CAL FAIL（TC 量程校准失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“89_TC SPAN CAL FAIL（TC 量程校准失败）”（PDF p23）：TC 量程校准结果不在 TC BAND （TC 范围）设置范围内。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 检查标准溶液的浓度。检查 SPAN CALIBRATION（量程校准）设置。
+  note: 维护和故障排除 表3，89_TC SPAN CAL FAIL（TC 量程校准失败），PDF p23；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 消息
+    quote: 89_TC SPAN CAL FAIL（TC 量程校准失败）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 说明
+    quote: TC 量程校准结果不在 TC BAND （TC 范围）设置范围内。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 原因和解决方案/解决方法
+    quote: 检查标准溶液的浓度。检查 SPAN CALIBRATION（量程校准）设置。
+- id: c6
+  cause: 90_TC SPAN CHCK FAIL（TC 量程检查失败）
+  prior: medium
+  confirm: 核对《维护和故障排除手册》表3 报警原文“90_TC SPAN CHCK FAIL（TC 量程检查失败）”（PDF p23）：TC 量程检查结果不在 TC BAND （TC 范围）设置范围内。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 检查标准溶液的浓度。检查 SPAN CALIBRATION（量程校准）设置。
+  note: 维护和故障排除 表3，90_TC SPAN CHCK FAIL（TC 量程检查失败），PDF p23；系统警告（SYSTEM WARNING，测量继续、故障继电器接通）。原文该行与 T3-89 共用合并原因单元格，按原表照录合并单元格内容。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 消息
+    quote: 90_TC SPAN CHCK FAIL（TC 量程检查失败）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 说明
+    quote: TC 量程检查结果不在 TC BAND （TC 范围）设置范围内。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表3（PDF p23） 原因和解决方案/解决方法
+    quote: 检查标准溶液的浓度。检查 SPAN CALIBRATION（量程校准）设置。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 TOC 分析仪（Hach BioTector B3500c/B3500s），不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、臭氧/化学品泄漏或机柜异常时，按规程立即停机断电并通知合格人员。维护和故障排除手册第
+    1 节要求：只有具备资质的专业人员才能从事维护/故障排除；电气外壳电源含充电至危险电压的电容器，断开主电源后至少等待 1 分钟再打开外壳；更换保险丝前隔离所有电源并断开仪器和继电器连接的所有电源；仪表空气/氧气/臭氧/沸石分子筛等按手册防护，臭氧废气接通风柜或排至室外，接触试剂/样品按
+    SDS 佩戴 PPE，废液按当地法规处置；仅用同类型同额定电流保险丝及原装备件，不自行带电拆修。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护计划：每周由受训 Hach 操作员或维护人员检查仪表空气/O2 压力、试剂液位、试剂泵/样品泵/阀门泄漏、样品与排放/排气管路及风扇/通气壳体过滤网；6 个月维护和故障排除由受训 Hach 维护人员进行；按需更换试剂、保险丝等。具体周期、试剂浓度、标液配方、保险丝规格、压力和流量限值以随机手册、铭牌和现场规程为准，未知型号不套用
+    B3500c/s 数值。

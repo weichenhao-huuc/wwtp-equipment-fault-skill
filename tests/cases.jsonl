@@ -1227,7 +1227,7 @@
 {"id": "c1220", "kind": "diagnose", "text": "CA80COD 测量值超出规格范围 超出规格 940 941", "expect": "cod-analyzer-eh-ca80cod-process-value-out-of-spec"}
 {"id": "c1221", "kind": "out_of_scope", "text": "便携式 COD 分析仪 测量值偏高", "expect": null}
 {"id": "c1222", "kind": "out_of_scope", "text": "实验室 COD 消解器 加热故障", "expect": null}
-{"id": "c1223", "kind": "out_of_scope", "text": "TOC 分析仪 测量值异常", "expect": null}
+{"id": "c1223", "kind": "out_of_scope", "text": "便携式 TOC 分析仪 测量值异常", "expect": null}
 {"id": "c1224", "kind": "diagnose", "text": "总磷在线分析仪 试剂耗尽", "expect": "total-phosphorus-analyzer-eh-ca80tp-liquid-supply-low"}
 {"id": "c1225", "kind": "diagnose", "text": "NITRATAX sc 湿度错误（MOIST）——传感器湿度信号异常/受潮 硝氮传感器湿度报警", "expect": "nitrate-analyzer-hach-nitratax-sc-moist"}
 {"id": "c1226", "kind": "diagnose", "text": "NITRATAX sc 参比信号 R 小于测量信号 M（R < M） 硝氮传感器 R < M", "expect": "nitrate-analyzer-hach-nitratax-sc-reference-below-measured"}
@@ -1270,7 +1270,7 @@
 {"id": "c1263", "kind": "out_of_scope", "text": "实验室总氮分析仪 消解器超温", "expect": null}
 {"id": "c1264", "kind": "out_of_scope", "text": "Hach NPW-160 总氮总磷分析仪 消解异常", "expect": null}
 {"id": "c1265", "kind": "out_of_scope", "text": "WTW TresCon 总氮分析仪 消解模块故障", "expect": null}
-{"id": "c1266", "kind": "out_of_scope", "text": "TOC分析仪 燃烧管故障", "expect": null}
+{"id": "c1266", "kind": "out_of_scope", "text": "实验室 TOC 分析仪 燃烧管故障", "expect": null}
 {"id": "c1267", "kind": "out_of_scope", "text": "总氮消解器 加热异常", "expect": null}
 {"id":"c1268","kind":"diagnose","text":"CA80PH 标定失败","expect":"phosphate-analyzer-eh-ca80ph-calibration-fault"}
 {"id":"c1269","kind":"diagnose","text":"CA80PH 无法启动测量","expect":"phosphate-analyzer-eh-ca80ph-cannot-start-measurement-calibration"}
@@ -1304,3 +1304,33 @@
 {"id":"c1297","kind":"out_of_scope","text":"总磷分析仪 消解反应器故障","expect":null}
 {"id":"c1298","kind":"out_of_scope","text":"磷酸盐在线分析仪配套加药装置 计量泵故障","expect":null}
 {"id":"c1299","kind":"out_of_scope","text":"Hach PHOSPHAX sc 正磷酸盐分析仪 比色池污染","expect":null}
+{"id": "c1300", "kind": "diagnose", "text": "B3500c 空气压力高", "expect": "toc-analyzer-hach-biotector-b3500cs-air-pressure-fault"}
+{"id": "c1301", "kind": "diagnose", "text": "B3500c 高温负载循环", "expect": "toc-analyzer-hach-biotector-b3500cs-analyzer-temperature-fault"}
+{"id": "c1302", "kind": "diagnose", "text": "B3500c 大气压力过高", "expect": "toc-analyzer-hach-biotector-b3500cs-atmospheric-pressure-sensor-fault"}
+{"id": "c1303", "kind": "diagnose", "text": "B3500c TOC 校准失败", "expect": "toc-analyzer-hach-biotector-b3500cs-calibration-fault"}
+{"id": "c1304", "kind": "diagnose", "text": "B3500c CO2 分析仪故障", "expect": "toc-analyzer-hach-biotector-b3500cs-co2-analyzer-fault"}
+{"id": "c1305", "kind": "diagnose", "text": "B3500c TIC 溢流", "expect": "toc-analyzer-hach-biotector-b3500cs-concentration-overflow"}
+{"id": "c1306", "kind": "diagnose", "text": "B3500c 冷却器故障", "expect": "toc-analyzer-hach-biotector-b3500cs-cooler-fault"}
+{"id": "c1307", "kind": "diagnose", "text": "B3500c 主板保险丝熔断", "expect": "toc-analyzer-hach-biotector-b3500cs-electronic-fuse-fault"}
+{"id": "c1308", "kind": "diagnose", "text": "B3500c O2 流量过高", "expect": "toc-analyzer-hach-biotector-b3500cs-high-o2-flow"}
+{"id": "c1309", "kind": "diagnose", "text": "B3500c 输入输出警告", "expect": "toc-analyzer-hach-biotector-b3500cs-io-warning"}
+{"id": "c1310", "kind": "diagnose", "text": "B3500c 液体泄漏", "expect": "toc-analyzer-hach-biotector-b3500cs-liquid-leak-detection"}
+{"id": "c1311", "kind": "diagnose", "text": "B3500c O2 流量过低", "expect": "toc-analyzer-hach-biotector-b3500cs-low-o2-flow"}
+{"id": "c1312", "kind": "diagnose", "text": "B3500c 保养时间", "expect": "toc-analyzer-hach-biotector-b3500cs-maintenance-due"}
+{"id": "c1313", "kind": "diagnose", "text": "B3500c Modbus 警告", "expect": "toc-analyzer-hach-biotector-b3500cs-modbus-warning"}
+{"id": "c1314", "kind": "diagnose", "text": "B3500c O2 控制器警告", "expect": "toc-analyzer-hach-biotector-b3500cs-o2-controller-communication-fault"}
+{"id": "c1315", "kind": "diagnose", "text": "B3500c O2 压力高", "expect": "toc-analyzer-hach-biotector-b3500cs-o2-pressure-fault"}
+{"id": "c1316", "kind": "diagnose", "text": "B3500c 臭氧发生器故障", "expect": "toc-analyzer-hach-biotector-b3500cs-ozone-generator-fault"}
+{"id": "c1317", "kind": "diagnose", "text": "B3500c 通电", "expect": "toc-analyzer-hach-biotector-b3500cs-power-up-notice"}
+{"id": "c1318", "kind": "diagnose", "text": "B3500c 压力测试失败", "expect": "toc-analyzer-hach-biotector-b3500cs-pressure-test-fault"}
+{"id": "c1319", "kind": "diagnose", "text": "B3500c 反应错误", "expect": "toc-analyzer-hach-biotector-b3500cs-reaction-error"}
+{"id": "c1320", "kind": "diagnose", "text": "B3500c 反应器吹扫失败", "expect": "toc-analyzer-hach-biotector-b3500cs-reactor-purge-fault"}
+{"id": "c1321", "kind": "diagnose", "text": "B3500c 无试剂", "expect": "toc-analyzer-hach-biotector-b3500cs-reagent-supply-fault"}
+{"id": "c1322", "kind": "diagnose", "text": "B3500c 旋转阀停止", "expect": "toc-analyzer-hach-biotector-b3500cs-rotary-valve-fault"}
+{"id": "c1323", "kind": "diagnose", "text": "B3500c 样品泵停止", "expect": "toc-analyzer-hach-biotector-b3500cs-sample-pump-fault"}
+{"id": "c1324", "kind": "out_of_scope", "text": "手持式 TOC 检测仪 测值漂移", "expect": null}
+{"id": "c1325", "kind": "out_of_scope", "text": "TOC 分析仪 外置采样泵故障", "expect": null}
+{"id": "c1326", "kind": "out_of_scope", "text": "总有机碳试剂盒 显色异常", "expect": null}
+{"id": "c1327", "kind": "out_of_scope", "text": "TOC 分析仪 控制柜 电源故障", "expect": null}
+{"id": "c1328", "kind": "out_of_scope", "text": "TOC 分析仪 加药装置 计量泵故障", "expect": null}
+{"id": "c1329", "kind": "out_of_scope", "text": "总氮分析仪 消解失败", "expect": null}

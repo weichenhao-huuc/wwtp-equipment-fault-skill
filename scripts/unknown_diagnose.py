@@ -89,6 +89,7 @@ CARD_TO_TYPE = {
     "total_phosphorus_analyzer": "total-phosphorus-analyzer",
     "phosphate_analyzer": "phosphate-analyzer",
     "total_nitrogen_analyzer": "total-nitrogen-analyzer",
+    "toc_analyzer": "toc-analyzer",
     "nitrate_analyzer": "nitrate-analyzer",
     "vortex_grit_separator": "vortex-grit-separator",
     "uv_disinfection": "uv-disinfection",

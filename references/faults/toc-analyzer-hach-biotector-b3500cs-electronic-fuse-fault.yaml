@@ -1,0 +1,84 @@
+id: toc-analyzer-hach-biotector-b3500cs-electronic-fuse-fault
+equipment: 在线总有机碳（TOC）分析仪（Hach BioTector B3500c/B3500s）
+applies_to:
+  brand: Hach（哈希）
+  series: BioTector B3500c/B3500s 在线 TOC 分析仪（安装和操作 DOC023.52.90713 12/2025 版本4；维护和故障排除 DOC023.52.90712 12/2025 版本5）
+  models:
+  - B3500c（单流/双流，具体配置按铭牌）
+  - B3500s（单流/双流，具体配置按铭牌；仅 B3500s 可连接可选 Sigmatax 样品制备系统）
+title: 主板保险丝 F4/F5 熔断——冷却器/臭氧发生器或泵/阀/反应器/风扇回路
+phenomenon:
+- 主板保险丝熔断
+- F4 熔断
+- F5 熔断
+- 保险丝故障
+- MOTHERBOARD FUSE4
+- MOTHERBOARD FUSE5
+triage:
+- id: q1
+  ask: 核对《维护和故障排除手册》故障存档/报警原文、消息代码与已做检查，最符合哪一项？
+  why: 按维护卷表2/表3/表4逐行区分报警代码及“原因和解决方案/解决方法”；不同报警等级的状态、是否停机、4–20 mA 输出和继电器动作不同，不能混写。
+  options:
+  - key: a
+    text: 104_MOTHERBOARD FUSE4（主板保险丝 4）
+    conclude:
+    - c1
+  - key: b
+    text: 105_MOTHERBOARD FUSE5（主板保险丝 5）
+    conclude:
+    - c2
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对故障存档中的报警原文、代码和已做检查，不套用本条原因或数值。
+causes:
+- id: c1
+  cause: 104_MOTHERBOARD FUSE4（主板保险丝 4）
+  prior: high
+  confirm: 核对《维护和故障排除手册》表2 报警原文“104_MOTHERBOARD FUSE4（主板保险丝 4）”（PDF p19）：主板上的保险丝 4 熔断。注：保险丝 4 用于保护冷却器和臭氧生成器。 按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 如果保险丝 4 (F4) 熔断，请更换保险丝。请参阅更换保险丝第 7 页。确保保险丝完全位于保险丝座中。
+  note: 维护和故障排除 表2，104_MOTHERBOARD FUSE4（主板保险丝 4），PDF p19；系统故障（SYSTEM FAULT，测量停止、4–20 mA 输出置故障级别默认 1 mA、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表2（PDF p19） 消息
+    quote: 104_MOTHERBOARD FUSE4（主板保险丝 4）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表2（PDF p19） 说明
+    quote: 主板上的保险丝 4 熔断。注：保险丝 4 用于保护冷却器和臭氧生成器。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表2（PDF p19） 原因和解决方案/解决方法
+    quote: 如果保险丝 4 (F4) 熔断，请更换保险丝。请参阅更换保险丝第 7 页。确保保险丝完全位于保险丝座中。
+- id: c2
+  cause: 105_MOTHERBOARD FUSE5（主板保险丝 5）
+  prior: high
+  confirm: 核对《维护和故障排除手册》表2 报警原文“105_MOTHERBOARD FUSE5（主板保险丝 5）”（PDF p19）：主板上的保险丝 F5 熔断。注： F5 用于保护泵、阀门、混合器反应器、冷却器风扇、臭氧分解器和臭氧生成器风扇。
+    按“原因和解决方案/解决方法”逐项检查并排除。
+  fix: 如果保险丝 5 (F5) 熔断，请更换保险丝。请参阅更换保险丝第 7 页。确保保险丝完全位于保险丝座中。选择 MAINTENANCE（维护）> DIAGNOSTICS （诊断）> SIMULATE（模拟）。操作连接至 F5 的每个设备。F5
+    连接到泵、阀门、混合器反应器、冷却器风扇、臭氧分解器和臭氧生成器风扇。
+  note: 维护和故障排除 表2，105_MOTHERBOARD FUSE5（主板保险丝 5），PDF p19；系统故障（SYSTEM FAULT，测量停止、4–20 mA 输出置故障级别默认 1 mA、故障继电器接通）。
+  sources:
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表2（PDF p19） 消息
+    quote: 105_MOTHERBOARD FUSE5（主板保险丝 5）
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表2（PDF p19） 说明
+    quote: 主板上的保险丝 F5 熔断。注： F5 用于保护泵、阀门、混合器反应器、冷却器风扇、臭氧分解器和臭氧生成器风扇。
+  - type: manual
+    doc: toc-analyzer-hach-biotector-b3500cs
+    section: 表2（PDF p19） 原因和解决方案/解决方法
+    quote: 如果保险丝 5 (F5) 熔断，请更换保险丝。请参阅更换保险丝第 7 页。确保保险丝完全位于保险丝座中。选择 MAINTENANCE（维护）> DIAGNOSTICS （诊断）> SIMULATE（模拟）。操作连接至 F5
+      的每个设备。F5 连接到泵、阀门、混合器反应器、冷却器风扇、臭氧分解器和臭氧生成器风扇。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 TOC 分析仪（Hach BioTector B3500c/B3500s），不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、臭氧/化学品泄漏或机柜异常时，按规程立即停机断电并通知合格人员。维护和故障排除手册第
+    1 节要求：只有具备资质的专业人员才能从事维护/故障排除；电气外壳电源含充电至危险电压的电容器，断开主电源后至少等待 1 分钟再打开外壳；更换保险丝前隔离所有电源并断开仪器和继电器连接的所有电源；仪表空气/氧气/臭氧/沸石分子筛等按手册防护，臭氧废气接通风柜或排至室外，接触试剂/样品按
+    SDS 佩戴 PPE，废液按当地法规处置；仅用同类型同额定电流保险丝及原装备件，不自行带电拆修。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护计划：每周由受训 Hach 操作员或维护人员检查仪表空气/O2 压力、试剂液位、试剂泵/样品泵/阀门泄漏、样品与排放/排气管路及风扇/通气壳体过滤网；6 个月维护和故障排除由受训 Hach 维护人员进行；按需更换试剂、保险丝等。具体周期、试剂浓度、标液配方、保险丝规格、压力和流量限值以随机手册、铭牌和现场规程为准，未知型号不套用
+    B3500c/s 数值。

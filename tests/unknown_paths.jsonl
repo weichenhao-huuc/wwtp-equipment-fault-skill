@@ -807,3 +807,53 @@
 {"id":"up796","type":"phosphate-analyzer","answers":["electrical","module"],"expect_outcome":"o_module_fault","expect_level":"confirmed"}
 {"id":"up797","type":"phosphate-analyzer","answers":["electrical","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
 {"id":"up798","type":"phosphate-analyzer","answers":["other"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id": "up799", "type": "toc-analyzer", "answers": ["display", "power"], "expect_outcome": "o_display_power", "expect_level": "confirmed"}
+{"id": "up800", "type": "toc-analyzer", "answers": ["display", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up801", "type": "toc-analyzer", "answers": ["reading", "reaction", "reagent"], "expect_outcome": "o_reaction_reagent", "expect_level": "confirmed"}
+{"id": "up802", "type": "toc-analyzer", "answers": ["reading", "reaction", "pump"], "expect_outcome": "o_reaction_pump", "expect_level": "confirmed"}
+{"id": "up803", "type": "toc-analyzer", "answers": ["reading", "reaction", "reactor"], "expect_outcome": "o_reaction_reactor", "expect_level": "confirmed"}
+{"id": "up804", "type": "toc-analyzer", "answers": ["reading", "reaction", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up805", "type": "toc-analyzer", "answers": ["reading", "calibration", "span"], "expect_outcome": "o_calibration_span", "expect_level": "confirmed"}
+{"id": "up806", "type": "toc-analyzer", "answers": ["reading", "calibration", "zero"], "expect_outcome": "o_calibration_zero", "expect_level": "confirmed"}
+{"id": "up807", "type": "toc-analyzer", "answers": ["reading", "calibration", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up808", "type": "toc-analyzer", "answers": ["reading", "overflow"], "expect_outcome": "o_overflow", "expect_level": "confirmed"}
+{"id": "up809", "type": "toc-analyzer", "answers": ["reading", "co2", "fault"], "expect_outcome": "o_co2_fault", "expect_level": "confirmed"}
+{"id": "up810", "type": "toc-analyzer", "answers": ["reading", "co2", "dirty"], "expect_outcome": "o_co2_lens_dirty", "expect_level": "confirmed"}
+{"id": "up811", "type": "toc-analyzer", "answers": ["reading", "co2", "high_o2"], "expect_outcome": "o_co2_in_o2", "expect_level": "confirmed"}
+{"id": "up812", "type": "toc-analyzer", "answers": ["reading", "co2", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up813", "type": "toc-analyzer", "answers": ["reading", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up814", "type": "toc-analyzer", "answers": ["gas", "low_flow"], "expect_outcome": "o_low_o2_flow", "expect_level": "confirmed"}
+{"id": "up815", "type": "toc-analyzer", "answers": ["gas", "high_flow"], "expect_outcome": "o_high_o2_flow", "expect_level": "confirmed"}
+{"id": "up816", "type": "toc-analyzer", "answers": ["gas", "pressure_test", "fail"], "expect_outcome": "o_pressure_test_fail", "expect_level": "confirmed"}
+{"id": "up817", "type": "toc-analyzer", "answers": ["gas", "pressure_test", "setting"], "expect_outcome": "o_pressure_test_setting", "expect_level": "suspected"}
+{"id": "up818", "type": "toc-analyzer", "answers": ["gas", "pressure_test", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up819", "type": "toc-analyzer", "answers": ["gas", "air_pressure"], "expect_outcome": "o_air_pressure", "expect_level": "confirmed"}
+{"id": "up820", "type": "toc-analyzer", "answers": ["gas", "o2_pressure"], "expect_outcome": "o_o2_pressure", "expect_level": "confirmed"}
+{"id": "up821", "type": "toc-analyzer", "answers": ["gas", "o2_controller"], "expect_outcome": "o_o2_controller", "expect_level": "confirmed"}
+{"id": "up822", "type": "toc-analyzer", "answers": ["gas", "reactor_purge"], "expect_outcome": "o_reactor_purge", "expect_level": "confirmed"}
+{"id": "up823", "type": "toc-analyzer", "answers": ["gas", "rotary_valve"], "expect_outcome": "o_rotary_valve", "expect_level": "confirmed"}
+{"id": "up824", "type": "toc-analyzer", "answers": ["gas", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up825", "type": "toc-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_liquid_leak", "expect_level": "confirmed"}
+{"id": "up826", "type": "toc-analyzer", "answers": ["liquid", "reagent", "empty"], "expect_outcome": "o_reagent_empty", "expect_level": "confirmed"}
+{"id": "up827", "type": "toc-analyzer", "answers": ["liquid", "reagent", "low"], "expect_outcome": "o_reagent_low", "expect_level": "confirmed"}
+{"id": "up828", "type": "toc-analyzer", "answers": ["liquid", "reagent", "co2_base"], "expect_outcome": "o_reagent_co2_base", "expect_level": "confirmed"}
+{"id": "up829", "type": "toc-analyzer", "answers": ["liquid", "reagent", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up830", "type": "toc-analyzer", "answers": ["liquid", "sample_pump"], "expect_outcome": "o_sample_pump", "expect_level": "confirmed"}
+{"id": "up831", "type": "toc-analyzer", "answers": ["liquid", "external_sample"], "expect_outcome": "o_external_sample", "expect_level": "confirmed"}
+{"id": "up832", "type": "toc-analyzer", "answers": ["liquid", "thermal", "mpu_high"], "expect_outcome": "o_mpu_temp_high", "expect_level": "confirmed"}
+{"id": "up833", "type": "toc-analyzer", "answers": ["liquid", "thermal", "high"], "expect_outcome": "o_analyzer_high_temp", "expect_level": "confirmed"}
+{"id": "up834", "type": "toc-analyzer", "answers": ["liquid", "thermal", "low"], "expect_outcome": "o_analyzer_low_temp", "expect_level": "confirmed"}
+{"id": "up835", "type": "toc-analyzer", "answers": ["liquid", "thermal", "sensor"], "expect_outcome": "o_temp_sensor_fault", "expect_level": "confirmed"}
+{"id": "up836", "type": "toc-analyzer", "answers": ["liquid", "thermal", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up837", "type": "toc-analyzer", "answers": ["liquid", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up838", "type": "toc-analyzer", "answers": ["electrical", "fuse"], "expect_outcome": "o_fuse_fault", "expect_level": "confirmed"}
+{"id": "up839", "type": "toc-analyzer", "answers": ["electrical", "cooler"], "expect_outcome": "o_cooler_fault", "expect_level": "confirmed"}
+{"id": "up840", "type": "toc-analyzer", "answers": ["electrical", "ozone", "gen"], "expect_outcome": "o_ozone_gen_fault", "expect_level": "confirmed"}
+{"id": "up841", "type": "toc-analyzer", "answers": ["electrical", "ozone", "fan"], "expect_outcome": "o_ozone_fan_fault", "expect_level": "confirmed"}
+{"id": "up842", "type": "toc-analyzer", "answers": ["electrical", "ozone", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up843", "type": "toc-analyzer", "answers": ["electrical", "io"], "expect_outcome": "o_io_warning", "expect_level": "confirmed"}
+{"id": "up844", "type": "toc-analyzer", "answers": ["electrical", "modbus"], "expect_outcome": "o_modbus_warning", "expect_level": "confirmed"}
+{"id": "up845", "type": "toc-analyzer", "answers": ["electrical", "power_up"], "expect_outcome": "o_power_up_notice", "expect_level": "confirmed"}
+{"id": "up846", "type": "toc-analyzer", "answers": ["electrical", "service"], "expect_outcome": "o_service_time", "expect_level": "confirmed"}
+{"id": "up847", "type": "toc-analyzer", "answers": ["electrical", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up848", "type": "toc-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
