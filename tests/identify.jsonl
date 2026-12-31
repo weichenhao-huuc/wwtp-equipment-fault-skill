@@ -653,3 +653,11 @@
 {"id": "i654", "text": "Hach EZ2302 copper analyzer alarm", "expect": "line:copper-analyzer-hach-ez2302"}
 {"id": "i655", "text": "在线铜表 故障", "expect": "type:copper-analyzer"}
 {"id": "i656", "text": "哈希 EZ2302 结果报警", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i657", "text": "在线六价铬分析仪 故障", "expect": "type:chromium-analyzer"}
+{"id": "i658", "text": "六价铬在线监测仪 读数异常", "expect": "type:chromium-analyzer"}
+{"id": "i659", "text": "铬酸盐在线分析仪 报警", "expect": "type:chromium-analyzer"}
+{"id": "i660", "text": "CA80CR 六价铬分析仪 标定失败", "expect": "line:chromium-analyzer-eh-ca80cr"}
+{"id": "i661", "text": "E+H CA80CR 显示不亮", "expect": "line:chromium-analyzer-eh-ca80cr"}
+{"id": "i662", "text": "Endress+Hauser CA80CR 光度计故障", "expect": "line:chromium-analyzer-eh-ca80cr"}
+{"id": "i663", "text": "CA80CR 在线铬酸盐分析仪 测量值异常", "expect": "line:chromium-analyzer-eh-ca80cr"}
+{"id": "i664", "text": "恩德斯豪斯 CA80CR 六价铬分析仪 维护", "expect": "line:chromium-analyzer-eh-ca80cr"}

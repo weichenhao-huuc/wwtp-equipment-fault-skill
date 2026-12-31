@@ -101,6 +101,7 @@ CARD_TO_TYPE = {
     "aluminum_analyzer": "aluminum-analyzer",
     "copper_analyzer": "copper-analyzer",
     "chloride_analyzer": "chloride-analyzer",
+    "chromium_analyzer": "chromium-analyzer",
     "nitrite_analyzer": "nitrite-analyzer",
     "toc_analyzer": "toc-analyzer",
     "nitrate_analyzer": "nitrate-analyzer",

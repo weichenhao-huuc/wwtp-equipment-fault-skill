@@ -3379,6 +3379,48 @@ categories:
               - chloride-analyzer-hach-ez3005sc-temperature-sensor-connection-failed
               - chloride-analyzer-hach-ez3005sc-validation-out-of-range
 
+      - id: chromium-analyzer
+        name: 在线六价铬（铬酸盐 Cr(VI)）分析仪（湿化学光度比色法）
+        status: active
+        aka: [在线六价铬分析仪, 在线六价铬监测仪, 六价铬在线分析仪, 六价铬在线监测仪, 水中六价铬在线分析仪, 在线水质六价铬分析仪, 在线铬酸盐分析仪, 铬酸盐在线分析仪, 在线六价铬监测系统, 在线铬分析仪, chromium analyzer, chromium analyser, hexavalent chromium analyzer, hexavalent chromium analyser, Cr(VI) analyzer, Cr6+ analyzer, chromate analyzer, online chromium analyzer, chromium-analyzer]
+        typical_locations: [工业废水处理厂出水/净化能力监测点, 饮用水监测点, 膜过滤系统监测点, 工业废水排放口, 电镀/表面处理/皮革/冶金/采矿/化工园区废水监测点, 在线监测仪表间]
+        traits: [在线六价铬（铬酸盐 Cr(VI)）分析仪, 湿化学光度比色法, 光度计/比色皿/光学窗口/光源, 液体管理器/定量柱塞泵/软管系统, 试剂/标液/清洗液瓶与可选集液器, 试剂/标液 CY80CR、清洗液 CY800、软管 CAC880、维护套件 CAV800, 可选稀释单元系数 1/5/10/50, 测量变量 Cr(VI) mg/l、µg/l、ppm、ppb, 测量范围 0.03...2.5 mg/l 或 0.2...5.0 mg/l Cr(VI), 样品温度 4…40 °C, 样品均匀性低含固量均匀水溶液（浊度 <50 FNU）, 样品供给常压, 环境温度非户外 +5...+40 °C / 户外 -20...+40 °C, 防护 IP55/TYPE 3R, 分析仪电子模块/基本模块/背板/显示/模拟量与继电器输出, 诊断代码见手册 11.1.3 与 11.6.1]
+        excludes: [总铬（含消解）在线分析仪, 便携式/实验室/手持/台式/离线六价铬或总铬分析仪, 铬离子计/六价铬测定仪, 试纸/试剂盒/比色管, 实验室分光光度计/比色计/离子色谱/原子吸收AAS/电感耦合等离子体ICP, 铜/铁/锰/铝/镍/锌/铅/砷/汞/镉/硬度/碱度/硅酸盐/氟化物/钠/亚硝酸盐/硝酸盐/氨氮/总氮/总磷/COD/TOC/UV254/磷酸盐/pH/ORP/电导率/余氯/溶解氧/浊度/悬浮物等其他参数分析仪, 控制器/变送器主机, 外置采样泵/采样系统, 独立过滤/预处理/消解/清洗/恒温/冷却/脱气/流通池系统（含CAT8x0样品预处理单元）, PLC/控制柜, 加药/投加系统/调节阀, 电镀/皮革/冶金/采矿工艺设备, 可选Memosens传感器和其他参数通道, 其他品牌/型号]
+        note: >-
+          当前只收 Endress+Hauser Liquiline System CA80CR 在线六价铬（铬酸盐 Cr(VI)）分析仪一条 active 系列；仅湿化学光度比色法六价铬 Cr(VI) 测量，不覆盖总铬（含消解），不拼 Hach EZ-series Chromium、Hach 在线六价铬/总铬、WTW TresCon、Thermo Orion、SWAN、Pyxis 或国产等其他品牌/型号；六价铬与总铬不互套量程、消解、校准、阈值和故障原因。只收 CA80CR 分析仪本体及手册所列分析仪侧组成：机柜型/开放式/立柜型/户外安装型外壳（带或不带冷却单元/试剂保温箱）、窗口、冷却通风口、托盘、光度计/比色皿/光学窗口/光源、液体管理器与定量柱塞泵、软管系统、试剂瓶/标液瓶/清洗液瓶（CY80CR/CY800）、可选集液器（带液位检测/电磁阀）、样品预热/冷却/加热模块、电子模块/基本模块/背板、显示屏与操作按键、模拟量/继电器/数字量输入输出/现场总线接口、诊断菜单。CA80CR 最多可接 4 路可选 Memosens 传感器及可选 I/O，本线只收六价铬/Cr(VI) 测量、校准、诊断及分析仪本体硬件，其他参数通道、可选传感器、可选 I/O、控制器、CAT8x0 样品预处理单元与外部清洗/加药均列边界。主源为 E+H 官方 bdih-download.endress.com 公开完整中文操作手册 BA01575C/28/ZH/07.24-00（物料号 71660220，2024-04-30，自版本 01.12.00 起生效，PDF 174 页，7,717,921 B）：湿化学光度比色法；测量变量 Cr(VI) mg/l、µg/l、ppm、ppb，量程 CA80CR-**AF 0.03...2.5 mg/l Cr(VI)、CA80CR-**AG 0.2...5.0 mg/l Cr(VI)，带稀释单元（选配）设置量程 0.2…5.0 mg/l、稀释系数 1/5/10/50，对应有效量程 0.2…5.0（关闭）/1…25/2…50/10…250 mg/l；最大测量误差为最大量程的 2%（稀释系数 5 再增加 3.0%）；重复性 <0.5 mg/l：±10 µg/l Cr(VI)，≥0.5 mg/l：显示值 ±2%（稀释系数 5 再增加 1.5%）；测量间隔连续约 5 分钟，可设 10 分钟–24 小时；样品消耗无稀释 22 ml/测量，有稀释样品 11…15 ml、稀释水 17…21 ml/测量；试剂消耗每次每种约 65 µl，10 分钟间隔一套约 3.5 个月；标液消耗 48h 标定时约 420 ml/月；标定间隔 1 小时–90 天；维护间隔每 3...6 个月；样品温度 4…40 °C；样品均匀性低含固量均匀水溶液（浊度 <50 FNU）；样品供给常压；环境温度非户外 +5...+40 °C、户外 -20...+40 °C；储存 -20…60 °C；相对湿度 10…95% 无冷凝；防护 IP55/TYPE 3R；供电 100...120 V AC / 200...240 V AC 或 24 V DC（24 V DC 不可用于户外型），50/60 Hz；非户外功率 130 VA + 660 VA/伴热软管 max 1450 VA，24V max 105 W，户外 680 VA+660 VA max 2000 VA（带冷却）；输出 2/4/6 路 0/4...20 mA、1 报警继电器+2/4 可选继电器；重量机柜型 39.5 kg/开放式 31.5 kg/立柜型 72.5 kg；以上仅 CA80CR 手册数值，不套其他品牌/型号；手册未写明显色剂化学成分/测定波长、未给试剂配方，不补造。故障表：11.1.3 设备类故障 22 行全部入线；11.6.1 常规设备诊断信息共 93 行，纳入分析仪本体相关 39 行；共 21 条条目 / 61 条原因。案例：同品牌同型号 CA80CR 四要素公开现场故障案例 0 篇；C3 近失只作边界，不硬挂、不套数值、不计型号级覆盖；21 条条目/61 条原因全部零案例。
+        lines:
+          - id: chromium-analyzer-eh-ca80cr
+            brand: Endress+Hauser（E+H，恩德斯豪斯）
+            series: Liquiline System CA80CR 光度比色法铬酸盐分析仪（BA01575C/28/ZH/07.24-00）
+            models: ["CA80CR（机柜型，壁挂/底座安装）", "CA80CR（开放式）", "CA80CR（立柜型）", "CA80CR（户外安装型）"]
+            status: active
+            manual: chromium-analyzer-eh-ca80cr
+            aliases: [Endress+Hauser CA80CR, E+H CA80CR, 恩德斯豪斯 CA80CR, Liquiline System CA80CR, CA80CR 铬酸盐分析仪, CA80CR 六价铬分析仪, CA80CR 在线六价铬分析仪, CA80CR, chromium-analyzer-eh-ca80cr]
+            note: >-
+              当前只收 Endress+Hauser Liquiline System CA80CR 在线六价铬（铬酸盐 Cr(VI)）分析仪一条 active 系列；仅六价铬 Cr(VI) 比色法，不含总铬（含消解），不含 Hach EZ-series Chromium、Hach 在线六价铬/总铬、WTW TresCon、Thermo Orion、SWAN、Pyxis 或国产等其他品牌/型号。分析仪本体及手册所列分析仪侧组成（外壳/光度计/比色皿/光源、液体管理器/定量柱塞泵/软管、试剂瓶/标液瓶/清洗液瓶、可选集液器、样品预热/冷却/加热模块、电子模块/基本模块/背板、显示按键、模拟量/继电器/数字量输入输出/现场总线接口、诊断菜单）为本体；可选 Memosens 传感器、可选 I/O、其他参数通道、控制器/变送器主机、CAT8x0 样品预处理单元、外置采样/过滤/清洗/加药系统、PLC/控制柜不在本线范围。主源 E+H 官方中文操作手册 BA01575C/28/ZH/07.24-00（物料号 71660220，2024-04-30，01.12.00 起生效，PDF 174 页，7,717,921 B，https://bdih-download.endress.com/file/005056A5E3831EEF8BC0ED7C3B5D7972/BA01575CZH_0724-00.pdf）；测量变量 Cr(VI) mg/l、µg/l、ppm、ppb，量程 CA80CR-**AF 0.03...2.5 mg/l Cr(VI)、CA80CR-**AG 0.2...5.0 mg/l Cr(VI)，带稀释单元（选配）设置量程 0.2…5.0 mg/l、稀释系数 1/5/10/50（有效量程 0.2…5.0/1…25/2…50/10…250 mg/l），测量误差最大量程 2%（稀释系数 5 再增加 3.0%），重复性 <0.5 mg/l ±10 µg/l Cr(VI)、≥0.5 mg/l 显示值 ±2%（稀释系数 5 再增加 1.5%），测量间隔连续约 5 分钟/可设 10 分钟–24 小时，样品消耗无稀释 22 ml/测量、有稀释样品 11…15 ml、稀释水 17…21 ml/测量，样品温度 4…40 °C、低含固量均匀水溶液（浊度 <50 FNU）、常压，环境温度非户外 +5...+40 °C/户外 -20...+40 °C，相对湿度 10…95% 无冷凝，防护 IP55/TYPE 3R，供电 100...120 V AC/200...240 V AC 或 24 V DC（24 V DC 不可用于户外型），50/60 Hz；以上仅 CA80CR 手册数值，不套其他品牌/型号，不混写 µg/L、ppb 与 mg/L 单位；手册未写明显色剂化学成分/测定波长、未给试剂配方，不补造。故障表：11.1.3 设备类故障 22 行全部入线；11.6.1 常规设备诊断信息 93 行中纳入分析仪本体相关 39 行；共 21 条条目 / 61 条原因。案例：同品牌同型号 CA80CR 四要素公开现场故障案例 0 篇；C3 近失只作边界，不硬挂、不套数值、不计型号级覆盖；21 条条目/61 条原因全部零案例。
+            entries:
+              - chromium-analyzer-eh-ca80cr-display-not-lit
+              - chromium-analyzer-eh-ca80cr-display-frozen-unresponsive
+              - chromium-analyzer-eh-ca80cr-unreasonable-measurement-value
+              - chromium-analyzer-eh-ca80cr-cannot-start-measurement-calibration
+              - chromium-analyzer-eh-ca80cr-calibration-failed
+              - chromium-analyzer-eh-ca80cr-current-output-fault
+              - chromium-analyzer-eh-ca80cr-output-hold
+              - chromium-analyzer-eh-ca80cr-device-internal-fault
+              - chromium-analyzer-eh-ca80cr-electronic-module-fault
+              - chromium-analyzer-eh-ca80cr-power-fan-fault
+              - chromium-analyzer-eh-ca80cr-wear-parts-life
+              - chromium-analyzer-eh-ca80cr-heating-cooling-temp-fault
+              - chromium-analyzer-eh-ca80cr-photometer-fault
+              - chromium-analyzer-eh-ca80cr-metering-unit-fault
+              - chromium-analyzer-eh-ca80cr-temperature-sensor-or-valve-fault
+              - chromium-analyzer-eh-ca80cr-calibration-fault
+              - chromium-analyzer-eh-ca80cr-cuvette-contamination
+              - chromium-analyzer-eh-ca80cr-liquid-supply-low
+              - chromium-analyzer-eh-ca80cr-leak-detection
+              - chromium-analyzer-eh-ca80cr-no-sample
+              - chromium-analyzer-eh-ca80cr-process-value-out-of-spec
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]

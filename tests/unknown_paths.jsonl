@@ -1219,3 +1219,31 @@
 {"id": "up1207", "type": "copper-analyzer", "answers": ["bias", "sample"], "expect_outcome": "o_sample_alarm", "expect_level": "confirmed"}
 {"id": "up1208", "type": "copper-analyzer", "answers": ["bias", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up1209", "type": "copper-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1210", "type": "chromium-analyzer", "answers": ["display", "dark"], "expect_outcome": "o_display_dark", "expect_level": "suspected"}
+{"id": "up1211", "type": "chromium-analyzer", "answers": ["display", "frozen"], "expect_outcome": "o_display_frozen", "expect_level": "suspected"}
+{"id": "up1212", "type": "chromium-analyzer", "answers": ["display", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1213", "type": "chromium-analyzer", "answers": ["reading", "reagent"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1214", "type": "chromium-analyzer", "answers": ["reading", "cuvette"], "expect_outcome": "o_cuvette", "expect_level": "confirmed"}
+{"id": "up1215", "type": "chromium-analyzer", "answers": ["reading", "cal_fail"], "expect_outcome": "o_cal", "expect_level": "confirmed"}
+{"id": "up1216", "type": "chromium-analyzer", "answers": ["reading", "nope"], "expect_outcome": "o_cannot_start", "expect_level": "suspected"}
+{"id": "up1217", "type": "chromium-analyzer", "answers": ["reading", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1218", "type": "chromium-analyzer", "answers": ["cal", "failed"], "expect_outcome": "o_cal", "expect_level": "confirmed"}
+{"id": "up1219", "type": "chromium-analyzer", "answers": ["cal", "stale"], "expect_outcome": "o_cal_stale", "expect_level": "confirmed"}
+{"id": "up1220", "type": "chromium-analyzer", "answers": ["cal", "regulation"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1221", "type": "chromium-analyzer", "answers": ["cal", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1222", "type": "chromium-analyzer", "answers": ["liquid", "level"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1223", "type": "chromium-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_leak", "expect_level": "confirmed"}
+{"id": "up1224", "type": "chromium-analyzer", "answers": ["liquid", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1225", "type": "chromium-analyzer", "answers": ["photo"], "expect_outcome": "o_photo", "expect_level": "confirmed"}
+{"id": "up1226", "type": "chromium-analyzer", "answers": ["sample"], "expect_outcome": "o_no_sample", "expect_level": "confirmed"}
+{"id": "up1227", "type": "chromium-analyzer", "answers": ["hardware", "wear"], "expect_outcome": "o_wear", "expect_level": "confirmed"}
+{"id": "up1228", "type": "chromium-analyzer", "answers": ["hardware", "pump_timeout"], "expect_outcome": "o_pump_timeout", "expect_level": "suspected"}
+{"id": "up1229", "type": "chromium-analyzer", "answers": ["hardware", "temp"], "expect_outcome": "o_temp", "expect_level": "confirmed"}
+{"id": "up1230", "type": "chromium-analyzer", "answers": ["hardware", "electronics"], "expect_outcome": "o_electronics", "expect_level": "suspected"}
+{"id": "up1231", "type": "chromium-analyzer", "answers": ["hardware", "valve"], "expect_outcome": "o_valve", "expect_level": "suspected"}
+{"id": "up1232", "type": "chromium-analyzer", "answers": ["hardware", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1233", "type": "chromium-analyzer", "answers": ["output", "current"], "expect_outcome": "o_current", "expect_level": "confirmed"}
+{"id": "up1234", "type": "chromium-analyzer", "answers": ["output", "hold"], "expect_outcome": "o_hold", "expect_level": "confirmed"}
+{"id": "up1235", "type": "chromium-analyzer", "answers": ["output", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1236", "type": "chromium-analyzer", "answers": ["process"], "expect_outcome": "o_process", "expect_level": "confirmed"}
+{"id": "up1237", "type": "chromium-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

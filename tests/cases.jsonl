@@ -1694,3 +1694,38 @@
 {"id": "c1687", "kind": "out_of_scope", "text": "在线镍分析仪 故障", "expect": null}
 {"id": "c1688", "kind": "out_of_scope", "text": "电镀废水 铜离子 超标原因分析", "expect": null}
 {"id": "c1689", "kind": "out_of_scope", "text": "在线铝分析仪 故障", "expect": null}
+{"id": "c1690", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 标定失败 标定不稳定 六价铬标定失败", "expect": "chromium-analyzer-eh-ca80cr-calibration-failed"}
+{"id": "c1691", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 标定失效 标定不可靠 标定日期过久", "expect": "chromium-analyzer-eh-ca80cr-calibration-fault"}
+{"id": "c1692", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 无法启动测量 不能启动标定 测量无法启动", "expect": "chromium-analyzer-eh-ca80cr-cannot-start-measurement-calibration"}
+{"id": "c1693", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 电流输出异常 无电流输出信号 4-20mA 输出异常", "expect": "chromium-analyzer-eh-ca80cr-current-output-fault"}
+{"id": "c1694", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 比色皿脏污 比色皿污染 严重污染 光度计检查", "expect": "chromium-analyzer-eh-ca80cr-cuvette-contamination"}
+{"id": "c1695", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 设备故障 内部固件错误 固件不兼容", "expect": "chromium-analyzer-eh-ca80cr-device-internal-fault"}
+{"id": "c1696", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 显示数值恒定不变 无法操作仪表 死机", "expect": "chromium-analyzer-eh-ca80cr-display-frozen-unresponsive"}
+{"id": "c1697", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 显示屏不亮 黑屏 无显示", "expect": "chromium-analyzer-eh-ca80cr-display-not-lit"}
+{"id": "c1698", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 电子模块故障 模块连接错误 检测到不兼容", "expect": "chromium-analyzer-eh-ca80cr-electronic-module-fault"}
+{"id": "c1699", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 冷却/加热模块故障 样品预热温度异常 外壳温度异常", "expect": "chromium-analyzer-eh-ca80cr-heating-cooling-temp-fault"}
+{"id": "c1700", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 泄漏检测 分析仪漏液 样品泄漏 软管泄漏", "expect": "chromium-analyzer-eh-ca80cr-leak-detection"}
+{"id": "c1701", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 试剂液位低 标液液位低 试剂超质保期 液体即将耗尽", "expect": "chromium-analyzer-eh-ca80cr-liquid-supply-low"}
+{"id": "c1702", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 定量柱塞泵超时 液体管理器超时 柱塞泵超时", "expect": "chromium-analyzer-eh-ca80cr-metering-unit-fault"}
+{"id": "c1703", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 无样品 吸液管道堵塞 进样中断", "expect": "chromium-analyzer-eh-ca80cr-no-sample"}
+{"id": "c1704", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 输出值保持 保持激活 HOLD 保持状态", "expect": "chromium-analyzer-eh-ca80cr-output-hold"}
+{"id": "c1705", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 光度计故障 光度计连接异常 光度计失效", "expect": "chromium-analyzer-eh-ca80cr-photometer-fault"}
+{"id": "c1706", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 风扇故障 功耗异常 内部电压异常", "expect": "chromium-analyzer-eh-ca80cr-power-fan-fault"}
+{"id": "c1707", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 过程值 测量值超出规格范围 测量值无效", "expect": "chromium-analyzer-eh-ca80cr-process-value-out-of-spec"}
+{"id": "c1708", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 温度传感器故障 电磁阀故障 电磁阀有问题", "expect": "chromium-analyzer-eh-ca80cr-temperature-sensor-or-valve-fault"}
+{"id": "c1709", "kind": "diagnose", "text": "CA80CR 测值异常 读数不对", "expect": "chromium-analyzer-eh-ca80cr-unreasonable-measurement-value"}
+{"id": "c1710", "kind": "diagnose", "text": "CA80CR 六价铬分析仪 磨损部件到期 泵软管 更换滤网 耗材到期", "expect": "chromium-analyzer-eh-ca80cr-wear-parts-life"}
+{"id": "c1711", "kind": "out_of_scope", "text": "便携式六价铬分析仪 故障", "expect": null}
+{"id": "c1712", "kind": "out_of_scope", "text": "实验室六价铬测定仪 测值不准", "expect": null}
+{"id": "c1713", "kind": "out_of_scope", "text": "手持式六价铬检测仪 故障", "expect": null}
+{"id": "c1714", "kind": "out_of_scope", "text": "台式总铬分析仪 故障", "expect": null}
+{"id": "c1715", "kind": "out_of_scope", "text": "六价铬试纸 显色异常", "expect": null}
+{"id": "c1716", "kind": "out_of_scope", "text": "六价铬在线分析仪 总铬 测量异常", "expect": null}
+{"id": "c1717", "kind": "out_of_scope", "text": "Hach EZ-series 总铬分析仪 故障", "expect": null}
+{"id": "c1718", "kind": "out_of_scope", "text": "在线总铬分析仪 故障", "expect": null}
+{"id": "c1719", "kind": "out_of_scope", "text": "在线铜分析仪 故障", "expect": null}
+{"id": "c1720", "kind": "out_of_scope", "text": "在线铝分析仪 故障", "expect": null}
+{"id": "c1721", "kind": "out_of_scope", "text": "SC4500 控制器主机 显示故障", "expect": null}
+{"id": "c1722", "kind": "out_of_scope", "text": "CAT8x0 样品预处理单元 故障", "expect": null}
+{"id": "c1723", "kind": "out_of_scope", "text": "电镀废水 六价铬超标原因分析", "expect": null}
+{"id": "c1724", "kind": "out_of_scope", "text": "实验室分光光度计 六价铬 测定异常", "expect": null}

@@ -316,3 +316,23 @@
 {"id": "un313", "text": "ICP-MS 铜元素测定 故障", "expect": "unknown"}
 {"id": "un314", "text": "实验室分光光度计 铜 测定异常", "expect": "unknown"}
 {"id": "un315", "text": "在线铝分析仪 故障", "expect": "type:aluminum-analyzer"}
+{"id": "un316", "text": "在线六价铬分析仪 读数异常", "expect": "type:chromium-analyzer"}
+{"id": "un317", "text": "六价铬在线监测仪 故障", "expect": "type:chromium-analyzer"}
+{"id": "un318", "text": "铬酸盐在线分析仪 报警", "expect": "type:chromium-analyzer"}
+{"id": "un319", "text": "在线六价铬监测系统 校准失败", "expect": "type:chromium-analyzer"}
+{"id": "un320", "text": "hexavalent chromium analyzer error", "expect": "type:chromium-analyzer"}
+{"id": "un321", "text": "CA80CR 六价铬分析仪 故障", "expect": "type:chromium-analyzer"}
+{"id": "un322", "text": "CA80CR 标定失败", "expect": "type:chromium-analyzer"}
+{"id": "un323", "text": "便携式六价铬分析仪 故障", "expect": "unknown"}
+{"id": "un324", "text": "实验室六价铬分析仪 故障", "expect": "unknown"}
+{"id": "un325", "text": "手持式六价铬测定仪 故障", "expect": "unknown"}
+{"id": "un326", "text": "台式总铬分析仪 故障", "expect": "unknown"}
+{"id": "un327", "text": "六价铬试纸 显色异常", "expect": "unknown"}
+{"id": "un328", "text": "在线总铬分析仪 故障", "expect": "unknown"}
+{"id": "un329", "text": "总铬在线监测仪 读数异常", "expect": "unknown"}
+{"id": "un330", "text": "SC4500 控制器主机 显示故障", "expect": "unknown"}
+{"id": "un331", "text": "CAT8x0 样品预处理单元 故障", "expect": "unknown"}
+{"id": "un332", "text": "电镀废水六价铬超标原因分析", "expect": "unknown"}
+{"id": "un333", "text": "实验室分光光度计 六价铬 测定异常", "expect": "unknown"}
+{"id": "un334", "text": "六价铬单电极 故障", "expect": "unknown"}
+{"id": "un335", "text": "在线镍分析仪 故障", "expect": "unknown"}
