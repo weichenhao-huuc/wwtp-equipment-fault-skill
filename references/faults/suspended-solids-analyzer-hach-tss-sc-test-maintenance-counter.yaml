@@ -1,0 +1,70 @@
+id: suspended-solids-analyzer-hach-tss-sc-test-maintenance-counter
+equipment: 在线悬浮物/污泥浓度（浊度与固体）传感器（Hach TSS sc 系列）
+applies_to:
+  brand: Hach（哈希）
+  series: TSS sc / TSS W sc / TSS HT sc / TSS VARI sc / TSS XL sc / TSS TITANIUM2 sc / TSS TITANIUM7 sc 在线悬浮物/污泥浓度（浊度与固体）传感器（DOC023.80.90154，09/2022 版本 4）
+  models:
+  - TSS sc
+  - TSS W sc
+  - TSS HT sc
+  - TSS VARI sc
+  - TSS XL sc
+  - TSS TITANIUM2 sc
+  - TSS TITANIUM7 sc
+title: TSS sc TEST/MAINT（测试/维护）警告——计数器到期，需联系制造商客户服务部门
+phenomenon:
+- TEST/MAINT 计数器到期
+- 测试/维护计数器到期
+- TEST/MAINT
+- 维护计数器报警
+triage:
+- id: q1
+  ask: 核对控制器显示的报警原文（ERROR LIST/WARNING LIST）及现场检查，最符合哪一项？
+  why: 按手册第 6 节表 1/表 2 逐行区分报警原文与原因；不同报警对应不同校准、安装位置或联系制造商处置，不能混写。
+  options:
+  - key: a
+    text: TEST/MAINT（测试/维护）——计数器到期
+    conclude:
+    - c1
+  - key: z
+    text: 未核对报警原文、说不清或不是上述情况
+    other: 当前不符合本条定义；先按手册核对控制器显示的报警原文、原因与解决办法，不套用本条原因。
+causes:
+- id: c1
+  cause: TEST/MAINT（测试/维护）——计数器到期
+  prior: high
+  confirm: 核对控制器 WARNING LIST 显示 TEST/MAINT（测试/维护）、原因计数器到期，按手册表 2 寻求制造商客户服务部门帮助；不要与更换擦拭器片的计数器为零混淆。
+  fix: 寻求制造商客户服务部门的帮助。
+  note: 6.2-r2（表 2 警告，p27）；显示：TEST/MAINT（测试/维护）；原因：计数器到期；解决办法：寻求制造商客户服务部门的帮助。
+  sources:
+  - type: manual
+    doc: suspended-solids-analyzer-hach-tss-sc
+    section: 6.2-r2（显示的警告；p27）
+    quote: TEST/MAINT
+  - type: manual
+    doc: suspended-solids-analyzer-hach-tss-sc
+    section: 6.2-r2（显示的警告；p27）
+    quote: 测试/ 维
+  - type: manual
+    doc: suspended-solids-analyzer-hach-tss-sc
+    section: 6.2-r2（显示的警告；p27）
+    quote: 护）
+  - type: manual
+    doc: suspended-solids-analyzer-hach-tss-sc
+    section: 6.2-r2（原因；p27）
+    quote: 计数器到期
+  - type: manual
+    doc: suspended-solids-analyzer-hach-tss-sc
+    section: 6.2-r2（解决办法/分辨率列；p27）
+    quote: 寻求制造商
+  - type: manual
+    doc: suspended-solids-analyzer-hach-tss-sc
+    section: 6.2-r2（解决办法/分辨率列；p27）
+    quote: 客户服务部门的帮助
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线悬浮物/污泥浓度传感器，不套用泵的断轴/轴承项；但出现漏电/触电、冒烟、焦糊、进水或湿度报警、异常声响、机械冲击损坏、化学品泄漏等异常时，立即按现场规程停机断电、撤离人员并通知合格人员。手册安全门：TSS sc 传感器不得在危险区域使用（爆炸危险）；安装必须由合格专业人员按当地安全法规执行；只有合格人员可执行手册所述维护任务，请勿拆卸仪器进行维护或维修，必须清洁或维修内部组件时联系制造商；清洁 5% 盐酸等化学品时穿戴防护眼镜、手套、工作服并遵循化学品安全规程；电缆和软管横放防绊倒；不得使传感器遭受强烈机械冲击。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册维护日程定期检查：每月目视检查测量窗污物与擦拭器刮片磨损；每月校准检查（根据使用环境）；每六个月按计数器检查；每年按计数器更换擦拭器轴垫片（未定期更换垫片湿气可能进入传感器感测头造成不可修复损坏）；按计数器 20,000 周期更换擦拭器刮片并重置计数器；耗损件平均寿命为擦拭器组 1 年（正常含沙量）、垫片组（含擦拭器轴）1 年；顽固沉积物可用 5% 盐酸清洁；具体周期、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 TSS sc 数值。

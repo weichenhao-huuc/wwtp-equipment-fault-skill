@@ -2878,6 +2878,33 @@ categories:
               - phosphate-analyzer-eh-ca80ph-unreasonable-measurement-value
               - phosphate-analyzer-eh-ca80ph-wear-parts-life
 
+      - id: suspended-solids-analyzer
+        name: 在线悬浮物/污泥浓度（TSS/MLSS）分析仪
+        status: active
+        aka: [在线悬浮物分析仪, 在线悬浮物传感器, 在线悬浮物浓度计, 在线污泥浓度计, 在线污泥浓度仪, 在线污泥浓度分析仪, 污泥浓度传感器, 悬浮物传感器, 悬浮物浓度计, 悬浮固体传感器, MLSS 分析仪, MLSS分析仪, MLSS 传感器, MLSS传感器, TSS 分析仪, TSS分析仪, TSS 传感器, TSS传感器, suspended solids analyzer, suspended solids sensor, total suspended solids analyzer, total suspended solids sensor, mixed liquor suspended solids analyzer, MLSS analyzer, MLSS sensor, TSS sensor, suspended-solids-analyzer]
+        typical_locations: [污水处理厂进水口, 初沉池, 曝气池, 二沉池, 污泥浓缩池, 污泥回流/剩余污泥管路, 污水处理厂出水口, 工业废水处理控制点, 自来水厂, 地表水, 仪表间]
+        traits: [在线浸没式光学传感器, 红外二极管复合多光束可变光, 浊度双通道90°散射光与八通道多角度验证, 固体（悬浮物/污泥浓度）修正吸光度八通道多角度测量, 内置擦拭器刮片与擦拭器轴, 测量窗与感测头, 擦拭器轴垫片, 计数器与诊断报警]
+        excludes: [低量程在线浊度仪, 污泥界面仪/泥位计, 便携式/实验室/手持/台式悬浮物或污泥浓度仪, 试纸/试剂盒/比色管, 实验室分光光度计/天平/烘箱, COD/TOC/总氮/总磷/氨氮/硝氮/磷酸盐/pH/ORP/余氯/电导率/溶解氧/硅表等其他分析仪, 多参数平台其他参数通道, 控制器/变送器主机/SC系列控制器/PLC/控制柜, 外置采样/过滤/清洗/反冲洗/刮刷/加药系统, 独立清洗及采样系统]
+        note: 当前只收 Hach TSS sc 系列在线悬浮物/污泥浓度（浊度与固体）传感器一条 active 系列；不含 Hach SOLITAX sc、E+H Turbimax CUS51D/CUS52D、WTW ViSolid 700 IQ、Pyxis、联测或国产等其他品牌/系列，不含 Hach TSS Portable 便携式或实验室仪器；不含低量程在线浊度仪、污泥界面仪、控制器/变送器主机、外置采样/过滤/清洗/反冲洗/刮刷/加药系统及独立清洗/采样系统。手册第 6 节表 1 错误消息 8 行（6.1-r1–r8）+ 表 2 警告 3 行（6.2-r1–r3）共 11 行全部入线，合并为 7 条条目/11 条原因：measurement-overrange 1、calibration-fault 4、probe-electronics-fault 2、led-failure 1、replace-wiper-blade 1、test-maintenance-counter 1、gasket-counter 1。测量范围、精度、压力/温度/流速限值、维护/校准周期、刮片/垫片寿命、响应/记录/清洗间隔等仅本手册适用，不外推到其他品牌/型号；错误/警告原文与表列解决办法照录，不补造备件号、扭矩或阈值。案例：同品牌同系列 TSS sc 四要素公开案例 0 篇、可挂弱旁证 0 篇；C3 近失包括 Hach TSS sc 纸厂纤维流失应用文（仅应用与服务合同、无 TSS sc 故障）、WIOA 2022 Yarra Valley Water TSS/MLSS 传感器可靠性报告（校准曲线优化、跨品牌且无具体故障报警）、United Water Santa Clara Solitax SC 浊度传感器污染致错误读数报告（跨系列、无 TSS sc 四要素）、BGMU Hach Solitax/SC1000 污泥脱水应用案例（无故障）、仪器信息网哈希 TSS 系列常见问题帖（匿名论坛、原理与应用宣传、无具体故障处置）、上海仰光帕泰克 228531 便携式污泥浓度计维修帖（异品牌便携式）及 Pyxis/联测/日本 MLSS 手册（异品牌边界）；均只记 C3 不挂 active cause，7 条条目/11 条原因全部零案例。
+        lines:
+          - id: suspended-solids-analyzer-hach-tss-sc
+            brand: Hach（哈希）
+            series: TSS sc / TSS W sc / TSS HT sc / TSS VARI sc / TSS XL sc / TSS TITANIUM2 sc / TSS TITANIUM7 sc 在线悬浮物/污泥浓度（浊度与固体）传感器（DOC023.80.90154，09/2022 版本 4）
+            models: ["TSS sc", "TSS W sc", "TSS HT sc", "TSS VARI sc", "TSS XL sc", "TSS TITANIUM2 sc", "TSS TITANIUM7 sc"]
+            status: active
+            manual: suspended-solids-analyzer-hach-tss-sc
+            aliases: [Hach TSS sc, 哈希 TSS sc, Hach TSS W sc, Hach TSS HT sc, Hach TSS VARI sc, Hach TSS XL sc, Hach TSS TITANIUM2 sc, Hach TSS TITANIUM7 sc, TSS sc, TSS W sc, TSS HT sc, TSS VARI sc, TSS XL sc, TSS TITANIUM2 sc, TSS TITANIUM7 sc, 哈希 TSS, 哈希悬浮物传感器, 哈希污泥浓度传感器, Hach TSS 系列, Hach TSS sc 悬浮物传感器, Hach TSS sc 污泥浓度计, 哈希在线悬浮物分析仪, 哈希在线污泥浓度计, 哈希污泥浓度分析仪, TSS sc 悬浮物, TSS sc 污泥浓度, suspended-solids-analyzer-hach-tss-sc]
+            note: >-
+              主审裁定：以 Hach 官方 Brandfolder CDN 公开的《TSS sc 系列 在线悬浮物/污泥浓度（浊度与固体）传感器 用户手册》中文第 4 版（DOC023.80.90154，09/2022，PDF 36 页，official_pdf，https://cdn.bfldr.com/7FYZVWYB/at/gqrbf8rvjtbc7nwg63cbwnf/DOC0238090154_4ed.pdf）作为唯一 active 主源，不拼 SOLITAX sc、E+H Turbimax CUS51D/CUS52D、WTW ViSolid 700 IQ、Pyxis、联测或国产等其他手册。只收 TSS sc/TSS W sc/TSS HT sc/TSS VARI sc/TSS XL sc/TSS TITANIUM2 sc/TSS TITANIUM7 sc 传感器本体及手册所列传感器侧组成（测量窗、感测头、内置擦拭器刮片与擦拭器轴、擦拭器轴垫片、内置温度/电子部件、内置诊断与计数器、固定电缆）；不并入控制器/变送器主机（SC系列控制器等）、PLC/控制柜、便携式/实验室/手持/台式悬浮物或污泥浓度仪、低量程在线浊度仪、污泥界面仪、试纸/试剂盒、实验室分光光度计/天平/烘箱、COD/TOC/总氮/总磷/氨氮/硝氮/磷酸盐/pH/ORP/余氯/电导率/溶解氧等其他分析仪、多参数平台其他参数通道、外置采样/过滤/清洗/反冲洗/刮刷/加药系统及独立清洗/采样系统。测量原理与参数按手册照录：浊度为双通道 90° 散射光 860 nm + 八通道多角度验证，固体为修正吸光度八通道多角度测量；全部型号浊度/固体范围 0.001–9999 FNU、0.001–500 g/L；浊度精度最高 1000 FNU/NTU 时 < 测量值的 5% ± 0.01 FNU/NTU；再现性浊度 <3%、TS <4%；响应 1 秒 < T90 < 300 秒；压力 TSS sc/TSS HT sc/TSS TITANIUM2 sc/TSS TITANIUM7 sc <10 bar、TSS W sc <6 bar、TSS VARI sc/TSS XL sc <16 bar；环境温度 TSS sc/Ti2/Ti7 0–60 °C（短时 80 °C）、TSS W sc 0–50 °C（短时 70 °C）、TSS HT sc 0–90 °C（短时 95 °C）、TSS VARI sc/TSS XL sc 0–80 °C（短时 95 °C）；流速最大 3 m/s；电缆 10 m、最长 100 m；清洗间隔可设 15 分钟/30 分钟/1 小时/4 小时/12 小时/1 天/3 天/7 天，出厂 4 小时；响应时间 1–300 秒默认 60 秒；记录间隔默认 10 分钟；刮片计数器从 20,000 倒数；因子 0.10–10.00；偏差 -100 至 +100；维护通常 1 小时/月。故障表：第 6 节表 1 错误消息 8 行（6.1-r1–r8）+ 表 2 警告 3 行（6.2-r1–r3）全部入线，共 11 个 cause_key、合并为 7 条条目/11 条原因：measurement-overrange（MEAS OVERRANGE，6.1-r1，1 条）、calibration-fault（CAL. INSUFF. --、CAL. INSUFF. +、ZERO、CAL REQUIRED，6.1-r2–r5，4 条）、probe-electronics-fault（EE RSRVD ERR/探头错误，6.1-r6–r7，2 条）、led-failure（LED FAILURE，6.1-r8，1 条）、replace-wiper-blade（6.2-r1，1 条）、test-maintenance-counter（TEST/MAINT，6.2-r2，1 条）、gasket-counter（GASKET，6.2-r3，1 条）。原文不一致照录：p17 菜单警告写“更换配置文件”，表 2 写“更换擦拭器片”；表 2 第三列表头原文误为“分辨率”；不自行统一或补造。安全与维护按手册：TSS sc 传感器不得在危险区域使用（爆炸危险）；安装必须由合格专业人员按当地安全法规执行；只有合格人员可执行手册所述维护任务，请勿拆卸仪器进行维护或维修，需清洁或维修内部组件时联系制造商；出现漏电/触电、冒烟、焦糊、进水或湿度报警、异常声响、化学泄漏等立即停机断电并通知合格人员；清洁测量窗用普通清洁剂/软布，顽固沉积物可用 5% 盐酸，需 PPE；每月目视检查测量窗与擦拭器刮片，每月校准检查（依环境），每六个月按计数器检查，每年按计数器更换擦拭器轴垫片（未换垫片湿气进入感测头可造成不可修复损坏），按计数器 20,000 周期更换刮片并重置；耗损件平均寿命擦拭器组 1 年（正常含沙量）、垫片组（含擦拭器轴）1 年。手册未给扭矩、备件号、各型号独立清洗/校准周期或现场案例，不补造。案例：同品牌同系列 TSS sc 四要素公开案例 0 篇、可挂弱旁证 0 篇；C3 近失为 Hach TSS sc 纸厂纤维流失应用文（仅应用与服务合同、无 TSS sc 故障）、WIOA 2022 Yarra Valley Water TSS/MLSS 传感器可靠性报告（校准曲线优化、跨品牌且无具体故障报警）、United Water Santa Clara Solitax SC 浊度传感器污染致错误读数报告（跨系列、无 TSS sc 四要素）、BGMU Hach Solitax/SC1000 污泥脱水应用案例（无故障）、仪器信息网哈希 TSS 系列常见问题帖（匿名论坛、原理与应用宣传、无具体故障处置）、上海仰光帕泰克 228531 便携式污泥浓度计维修帖（异品牌便携式）及 Pyxis/联测/日本 MLSS 手册（异品牌边界）；均只记 C3 不挂任何 active cause，不套数值、不计型号级覆盖；7 条条目/11 条原因全部零案例。
+            entries:
+              - suspended-solids-analyzer-hach-tss-sc-measurement-overrange
+              - suspended-solids-analyzer-hach-tss-sc-calibration-fault
+              - suspended-solids-analyzer-hach-tss-sc-probe-electronics-fault
+              - suspended-solids-analyzer-hach-tss-sc-led-failure
+              - suspended-solids-analyzer-hach-tss-sc-replace-wiper-blade
+              - suspended-solids-analyzer-hach-tss-sc-test-maintenance-counter
+              - suspended-solids-analyzer-hach-tss-sc-gasket-counter
+
   - id: grit-removal
     name: 沉砂设备
     aka: [沉砂设备, 除砂设备, 沉砂器, 除砂器, 旋流沉砂器, 旋流沉砂池, 涡流沉砂器, 沉砂池设备, grit removal, grit separator]

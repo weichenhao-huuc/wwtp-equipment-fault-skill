@@ -1,0 +1,136 @@
+# 通用在线悬浮物/污泥浓度分析仪（未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: suspended-solids-analyzer
+name: 在线悬浮物/污泥浓度分析仪（未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+- 本类型为在线悬浮物/污泥浓度（浊度与固体）传感器；安装必须由合格专业人员按当地安全法规执行，只有合格人员可执行手册所述维护任务，请勿拆卸仪器进行维护或维修，必须清洁或维修内部组件时联系制造商。
+- 存在爆炸危险：传感器不得在危险区域使用；出现漏电/触电、冒烟、焦糊、进水/湿度报警、异常声响、强烈机械冲击损坏或化学品泄漏时，立即按现场规程停机断电、撤离人员并通知合格人员。
+- 清洁测量窗或处理化学品时穿戴防护眼镜、手套、工作服并遵循化学品安全规程；手册对顽固沉积物推荐使用规定浓度的盐酸，未知型号不得套用具体浓度或自行混用清洗剂；电缆和软管横放防绊倒，不得使传感器遭受强烈机械冲击。
+- 出现错误或警告时先按控制器 ERROR LIST/WARNING LIST 核对报警原文、原因与解决办法，不得把错误与警告混写；警示期间不得盲目依赖该信号做自动控制/排泥/加药，按现场规程改人工监测；未核对报警原文、说不清或不是所列情况时按观察项处理。
+- 未知品牌/型号不输出测量范围、精度/重复性、响应时间、压力/温度/流速限值、安装距离、清洗/校准/维护周期、擦拭器/垫片寿命周期、校准点数量、因子/偏差范围、螺丝扭矩、电缆长度、备件号或软件版本；具体按铭牌和随机手册核对，不套用其他品牌/型号或低量程浊度仪数值。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场报警或现象最接近哪一类？
+    options:
+      error:
+        text: 控制器错误列表有报警（测量值异常/校准/探头电子/LED）
+        next: q_error
+      warning:
+        text: 控制器警告列表有报警（擦拭器/测试维护/垫片计数器）
+        next: q_warning
+      reading:
+        text: 读数异常但没有报警（偏高、偏低、波动、固定等）
+        result: o_need_observation
+      other:
+        text: 其他现象或说不清
+        result: o_need_observation
+  q_error:
+    ask: 核对错误列表报警原文：最符合哪一项？
+    options:
+      overrange:
+        text: 测量超出量程，信号太弱，传感器不再测量此浓度
+        result: o_overrange
+      cal:
+        text: 校准不足、测量零值或需要校准
+        next: q_cal
+      electronics:
+        text: 探头电子部件出错/探头错误
+        result: o_probe_electronics
+      led:
+        text: LED 故障
+        result: o_led_failure
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_cal:
+    ask: 核对校准报警原文与校准记录：最符合哪一项？
+    options:
+      minus:
+        text: 校准不足，需在浓度较低的位置寻找另一个校准点
+        result: o_cal_minus
+      plus:
+        text: 校准不足，需在浓度较高的位置寻找另一个校准点
+        result: o_cal_plus
+      zero:
+        text: 测量零值，校准过于靠近零点，需使用更高浓度再次校准
+        result: o_zero
+      required:
+        text: 需要校准，没有校准
+        result: o_cal_required
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_warning:
+    ask: 核对警告列表报警原文：最符合哪一项？
+    options:
+      wiper:
+        text: 更换擦拭器片，计数器为零
+        result: o_replace_wiper
+      test_maint:
+        text: 测试/维护，计数器到期
+        result: o_test_maint
+      gasket:
+        text: 垫片，计数器到期
+        result: o_gasket
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+outcomes:
+  o_overrange:
+    level: confirmed
+    title: 测量超出量程——超出量程范围、信号太弱，传感器不再测量此浓度
+    finding: 控制器错误列表提示测量超出量程，原因列为超出量程范围、信号太弱，传感器不再测量此浓度。
+    action: 核对测量范围与过程介质是否超出传感器能力；如果错误出现频率增加，则按随机手册寻找另一安装位置，不自行修改量程或拆修传感器。
+  o_cal_minus:
+    level: confirmed
+    title: 校准不足（需在较低浓度寻找另一个校准点）
+    finding: 控制器错误列表提示校准不足（需较低浓度方向），原因列为校准不足，传感器需要在浓度较低的位置寻找另一个校准点。
+    action: 检查固体物质校准参数与校准点，按随机手册在浓度较低的位置增加一个校准点；校准前不得盲目改用更高浓度点。
+  o_cal_plus:
+    level: confirmed
+    title: 校准不足（需在较高浓度寻找另一个校准点）
+    finding: 控制器错误列表提示校准不足（需较高浓度方向），原因列为校准不足，传感器需要在浓度较高的位置寻找另一个校准点。
+    action: 检查固体物质校准参数与校准点，按随机手册在浓度较高的位置增加一个校准点；校准前不得盲目改用更低浓度点。
+  o_zero:
+    level: confirmed
+    title: 测量零值/校准过于靠近零点
+    finding: 控制器错误列表提示测量零值，原因列为校准过于靠近零点，解决办法为使用更高浓度再次校准。
+    action: 按随机手册使用更高浓度再次校准，并检查校准点设置；不把该报警当成传感器零点损坏。
+  o_cal_required:
+    level: confirmed
+    title: 需要校准——没有校准
+    finding: 控制器错误列表提示需要校准，原因列为没有校准，解决办法为校准传感器。
+    action: 按随机手册设定正确测量参数并校准传感器（固体物质测量需现场至少一个点校准；浊度装运前已校准）；不补造校准数值。
+  o_probe_electronics:
+    level: confirmed
+    title: 探头电子部件出错
+    finding: 控制器错误列表提示探头电子部件出错（显示报文或探头错误），解决办法为寻求制造商客户服务部门帮助。
+    action: 记录报警原文与控制器诊断信息，寻求制造商客户服务部门帮助；不自行拆解传感器或维修内部电子部件。
+  o_led_failure:
+    level: confirmed
+    title: LED 故障
+    finding: 控制器错误列表提示 LED 故障，原因列为 LED 故障，解决办法为寻求制造商客户服务部门帮助。
+    action: 核对并记录报警原文，寻求制造商客户服务部门帮助；不自行拆解传感器或更换 LED。
+  o_replace_wiper:
+    level: confirmed
+    title: 更换擦拭器片警告——擦拭器计数器为零
+    finding: 控制器警告列表提示更换擦拭器片，原因列为计数器为零，解决办法为更换擦拭器刮片并重置计数器。
+    action: 确认安全后按随机手册维护章节更换擦拭器刮片并重置计数器；不把该警告与测试/维护计数器到期或垫片计数器到期混淆。
+  o_test_maint:
+    level: confirmed
+    title: 测试/维护计数器到期警告
+    finding: 控制器警告列表提示测试/维护，原因列为计数器到期，解决办法为寻求制造商客户服务部门帮助。
+    action: 记录报警原文并寻求制造商客户服务部门帮助；不自行修改计数器或拆修传感器。
+  o_gasket:
+    level: confirmed
+    title: 垫片计数器到期警告
+    finding: 控制器警告列表提示垫片，原因列为计数器到期，解决办法为寻求制造商客户服务部门帮助；未定期更换擦拭器轴垫片湿气可能进入感测头。
+    action: 记录报警原文并寻求制造商客户服务部门帮助，按随机手册维护要求安排更换擦拭器轴垫片；不自行拆解传感器。
+  o_need_observation:
+    level: suspected
+    title: 现象或原因尚不明确——先核对报警原文与基础信息
+    finding: 现有信息不足以确认控制器报警原文、校准/维护记录或现场检查结果。
+    action: 保持安全运行，输出保持或测量异常时按现场规程改人工监测；先记录控制器 ERROR LIST/WARNING LIST 原文、报警名称、传感器型号/序列号、测量参数与单位、校准与维护记录、安装位置/介质状况和现场照片，不猜测原因、不拆修传感器、不输出未知型号的阈值或备件号。

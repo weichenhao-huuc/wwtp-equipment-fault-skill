@@ -165,3 +165,14 @@
 {"id": "un162", "text": "Hach B3500s 总有机碳分析仪 校准失败", "expect": "type:toc-analyzer"}
 {"id": "un163", "text": "TOC analyzer 故障", "expect": "type:toc-analyzer"}
 {"id": "un164", "text": "CA79TOC 在线总有机碳分析仪 报警", "expect": "type:toc-analyzer"}
+{"id":"un165","text":"在线悬浮物分析仪 读数异常","expect":"type:suspended-solids-analyzer"}
+{"id":"un166","text":"在线污泥浓度计 校准失败","expect":"type:suspended-solids-analyzer"}
+{"id":"un167","text":"污泥浓度传感器 LED 故障","expect":"type:suspended-solids-analyzer"}
+{"id":"un168","text":"Hach TSS sc 测量超出量程","expect":"type:suspended-solids-analyzer"}
+{"id":"un169","text":"哈希 TSS W sc 更换擦拭器片","expect":"type:suspended-solids-analyzer"}
+{"id":"un170","text":"TSS sc 传感器配套控制器 报警","expect":"type:suspended-solids-analyzer"}
+{"id":"un171","text":"污泥浓度计 自动清洗系统 故障","expect":"type:suspended-solids-analyzer"}
+{"id":"un172","text":"MLSS 传感器 读数漂移","expect":"type:suspended-solids-analyzer"}
+{"id":"un173","text":"便携式污泥浓度计 故障","expect":"unknown"}
+{"id":"un174","text":"实验室悬浮物分析仪 故障","expect":"unknown"}
+{"id":"un175","text":"在线污泥界面仪 泥位检测异常","expect":"unknown"}

@@ -1334,3 +1334,17 @@
 {"id": "c1327", "kind": "out_of_scope", "text": "TOC 分析仪 控制柜 电源故障", "expect": null}
 {"id": "c1328", "kind": "out_of_scope", "text": "TOC 分析仪 加药装置 计量泵故障", "expect": null}
 {"id": "c1329", "kind": "out_of_scope", "text": "总氮分析仪 消解失败", "expect": null}
+{"id":"c1330","kind":"diagnose","text":"Hach TSS sc 校准不足","expect":"suspended-solids-analyzer-hach-tss-sc-calibration-fault"}
+{"id":"c1331","kind":"diagnose","text":"Hach TSS sc GASKET 计数器到期","expect":"suspended-solids-analyzer-hach-tss-sc-gasket-counter"}
+{"id":"c1332","kind":"diagnose","text":"Hach TSS sc LED 故障","expect":"suspended-solids-analyzer-hach-tss-sc-led-failure"}
+{"id":"c1333","kind":"diagnose","text":"Hach TSS sc 测量超出量程","expect":"suspended-solids-analyzer-hach-tss-sc-measurement-overrange"}
+{"id":"c1334","kind":"diagnose","text":"Hach TSS sc 探头电子部件出错","expect":"suspended-solids-analyzer-hach-tss-sc-probe-electronics-fault"}
+{"id":"c1335","kind":"diagnose","text":"Hach TSS sc 更换擦拭器片","expect":"suspended-solids-analyzer-hach-tss-sc-replace-wiper-blade"}
+{"id":"c1336","kind":"diagnose","text":"Hach TSS sc TEST/MAINT 计数器到期","expect":"suspended-solids-analyzer-hach-tss-sc-test-maintenance-counter"}
+{"id":"c1337","kind":"out_of_scope","text":"便携式污泥浓度计 测值不准","expect":null}
+{"id":"c1338","kind":"out_of_scope","text":"实验室悬浮物分析仪 故障","expect":null}
+{"id":"c1339","kind":"out_of_scope","text":"悬浮物试纸 显色异常","expect":null}
+{"id":"c1340","kind":"out_of_scope","text":"低量程在线浊度仪 读数漂移","expect":null}
+{"id":"c1341","kind":"out_of_scope","text":"在线污泥界面仪 泥位检测异常","expect":null}
+{"id":"c1342","kind":"out_of_scope","text":"TSS sc 传感器配套 SC 控制器 显示屏故障","expect":null}
+{"id":"c1343","kind":"out_of_scope","text":"污泥浓度计配套自动清洗系统 清洗泵故障","expect":null}

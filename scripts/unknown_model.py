@@ -627,6 +627,20 @@ TYPE_CARDS["ph_orp_analyzer"] = {
 
 
 
+TYPE_CARDS["suspended_solids_analyzer"] = {
+    "name": "在线悬浮物/污泥浓度（TSS/MLSS）分析仪（在线悬浮物/污泥浓度传感器，未确认系列/型号）",
+    "status": "active",
+    "checks": [
+        "先记录控制器 ERROR LIST/WARNING LIST 的报警原文并分清错误与警告：错误如测量超出量程、校准不足（需较低或较高浓度校准点）、测量零值、需要校准、探头电子部件出错/探头错误、LED 故障；警告如更换擦拭器片、测试/维护计数器到期、垫片计数器到期。不同品牌/型号的报警文字和处置以随机手册为准；控制器主机、供电、继电器、通信报警不按传感器本体原因处理。",
+        "不拆传感器先查外部与连接：拍铭牌确认品牌/系列/型号（TSS sc/TSS W sc/TSS HT sc/TSS VARI sc/TSS XL sc/TSS TITANIUM2 sc/TSS TITANIUM7 sc 或对应系列）、序列号与测量参数；核对传感器是否浸入/安装在测量路径、电缆与连接器是否插到位/进水/破损、控制器是否识别传感器；检查测量窗与内置擦拭器刮片有无污泥、纤维、杂物、结垢或机械卡阻，记录校准与维护计数器状态。",
+        "确认安全后按随机手册维护：拆装、清洁传感器或接线前断电、隔离工艺并确认安全；仅用随机手册允许的普通清洁剂/软布清洁测量窗，顽固沉积物可按手册用稀盐酸（如 5% 盐酸）并佩戴防护眼镜/手套/工作服，之后彻底冲洗；禁止硬物刮擦测量窗；按手册校准（固体测量通常需现场至少一个校准点，浊度装运前已校准）；按计数器更换擦拭器刮片并重置、按维护日程更换擦拭器轴垫片；不得自行拆解传感器或维修内部电子部件，仅用厂家认可备件。",
+        "边界与数值：只查在线悬浮物/污泥浓度传感器本体及内置测量窗、擦拭器刮片与擦拭器轴、垫片、电子部件与诊断/计数器；不并入低量程在线浊度仪、污泥界面仪、便携式/实验室/手持/台式仪器、试纸/试剂盒、实验室分光光度计、COD/TOC/总氮/总磷/氨氮/硝氮/磷酸盐/pH/ORP/余氯/电导率/溶解氧等其他分析仪、控制器/变送器主机、PLC/控制柜及外置/独立采样/过滤/清洗/反冲洗/刮刷/加药系统。手册门：传感器不得在危险区域使用（爆炸危险）；安装和维护仅由合格专业人员按当地安全法规执行；未知品牌/型号不输出测量范围、精度、压力/温度/流速限值、响应/记录/清洗/校准/维护周期、刮片/垫片计数器阈值或寿命、因子/偏差范围、清洗剂浓度、扭矩或备件号，不跨品牌套用具体数值；基础检查无法定位时联系厂家/技术支持。",
+    ],
+    "media": "拍铭牌（品牌/系列/型号/序列号/测量参数与单位）、传感器与光学测量窗、内置擦拭器刮片/擦拭器轴与垫片、传感器电缆/连接器与控制器或接线模块、控制器 ERROR LIST/WARNING LIST 报警页（测量超出量程/校准不足/零值/需要校准/探头电子/LED/更换擦拭器片/测试维护/垫片）、校准与维护计数器、安装位置与介质/污染/结垢/卡阻照片或视频、校准与维护记录；确认型号后按对应系列条目继续。",
+    "safety": "检查、清洁、拆装传感器或接线前必须切断电源、隔离工艺流体并确认安全，不得带电作业；出现漏电、冒烟、焦糊、进水/湿度报警、异常声响、强烈机械冲击损坏、化学品泄漏或大量漏水立即停机断电并通知合格人员。传感器不得在危险区域使用（爆炸危险）；安装必须由合格专业人员按当地安全法规执行，只有合格人员可执行手册所述维护任务，请勿拆卸仪器进行维护或维修，需清洁或维修内部组件时联系制造商。从池体或带压管路拆传感器前按随机手册/安全规程隔离泄压；进入池体/有限空间按有限空间规程作业；接触污水、清洗液或化学品按 SDS 和现场规程佩戴防护（手册对顽固沉积可用 5% 盐酸），清洗后按手册冲洗，废液按当地法规处置；仅用随机手册允许方法清洁测量窗，禁止硬物刮擦；擦拭器可能夹伤，维护前确认设备停止运行；仅用厂家认可备件。测量异常或报警期间不得盲目依赖该信号做排泥/回流/加药等自动控制，应按现场规程改人工监测并通知运行人员；未知型号不输出阈值、周期、清洗剂浓度或备件号，不跨品牌套数值。",
+}
+
+
 TYPE_CARDS["turbidity_analyzer"] = {
     "name": "在线浊度分析仪（在线浊度传感器/浊度仪，未确认系列/型号）",
     "status": "active",
@@ -809,6 +823,8 @@ def classify_type(text: str):
         return "conductivity_analyzer"
     if any(k in text for k in ("在线 pH/ORP", "在线pH/ORP", "在线 pH ORP", "在线pH ORP", "pH/ORP 分析仪", "pH/ORP分析仪", "pH/ORP 传感器", "pH/ORP传感器", "pH/ORP 电极", "pH/ORP电极", "pH/ORP analyzer", "pH ORP analyzer", "pH 分析仪", "pH分析仪", "PH 分析仪", "PH分析仪", "ORP 分析仪", "ORP分析仪", "在线 pH 传感器", "在线 pH传感器", "在线pH传感器", "在线 pH 探头", "在线 pH探头", "在线pH探头", "在线 pH 电极", "在线 pH电极", "在线pH电极", "在线 ORP 传感器", "在线 ORP传感器", "在线ORP传感器", "在线 ORP 探头", "在线 ORP探头", "在线ORP探头", "在线 ORP 电极", "在线 ORP电极", "在线ORP电极", "pH 传感器", "pH传感器", "pH 探头", "pH探头", "pH 电极", "pH电极", "PH 传感器", "PH传感器", "PH 电极", "PH电极", "ORP 传感器", "ORP传感器", "ORP 探头", "ORP探头", "ORP 电极", "ORP电极", "酸碱度分析仪", "氧化还原电位分析仪", "氧化还原分析仪", "差分 pH 传感器", "差分 pH传感器", "差分 ORP 传感器", "差分 ORP传感器", "pHD Analog", "pHD", "Memosens CPS71D", "Memosens CPS91D", "CPS71D", "CPS91D", "ph-orp-analyzer")):
         return "ph_orp_analyzer"
+    if not any(b in text for b in ("便携", "实验室", "手持", "台式", "试纸", "试剂盒", "比色计", "分光光度计", "污泥界面", "界面仪", "泥位计")) and any(k in text for k in ("在线悬浮物分析仪", "在线悬浮物传感器", "在线悬浮物浓度计", "在线污泥浓度计", "在线污泥浓度仪", "在线污泥浓度分析仪", "污泥浓度传感器", "污泥浓度分析仪", "污泥浓度计", "污泥浓度仪", "悬浮物传感器", "悬浮物分析仪", "悬浮物浓度计", "悬浮固体传感器", "悬浮物水质分析仪", "MLSS 分析仪", "MLSS分析仪", "MLSS 传感器", "MLSS传感器", "MLSS 监测仪", "MLSS监测仪", "TSS 分析仪", "TSS分析仪", "TSS 传感器", "TSS传感器", "Hach TSS", "哈希 TSS", "TSS sc", "TSS W sc", "TSS HT sc", "TSS VARI sc", "TSS XL sc", "TSS TITANIUM2 sc", "TSS TITANIUM7 sc", "SOLITAX", "Solitax", "Turbimax CUS51D", "Turbimax CUS52D", "CUS51D", "CUS52D", "ViSolid", "ViSolid 700 IQ", "suspended solids analyzer", "suspended solids analyser", "suspended solids sensor", "total suspended solids analyzer", "total suspended solids sensor", "mixed liquor suspended solids analyzer", "mixed liquor suspended solids sensor", "MLSS analyzer", "MLSS analyser", "MLSS sensor", "TSS analyzer", "TSS analyser", "TSS sensor", "suspended-solids-analyzer")):
+        return "suspended_solids_analyzer"
     if any(k in text for k in ("在线浊度分析仪", "在线浊度仪", "在线浊度计", "在线浊度传感器", "浊度传感器", "浊度探头", "在线激光浊度仪", "激光浊度仪", "散射光浊度仪", "低量程在线浊度仪", "在线浊度监测仪", "TU5300 sc", "TU5400 sc", "TU5300", "TU5400", "TU5x00", "turbidity analyzer", "online turbidity meter", "turbidity sensor", "turbidimeter", "turbidity-analyzer")):
         return "turbidity_analyzer"
     if any(k in text for k in ("在线余氯分析仪", "在线余氯仪", "在线余氯计", "在线余氯传感器", "余氯分析仪", "余氯仪", "余氯传感器", "余氯探头", "游离氯分析仪", "游离氯传感器", "总氯分析仪", "总氯传感器", "余氯在线监测仪", "余氯监测仪", "CL17", "Hach CL17", "哈希 CL17", "CL17 余氯", "chlorine analyzer", "chlorine analyser", "free chlorine analyzer", "residual chlorine analyzer", "total chlorine analyzer", "chlorine sensor", "chlorine-analyzer")):

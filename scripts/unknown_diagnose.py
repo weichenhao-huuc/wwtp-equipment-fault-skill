@@ -88,6 +88,7 @@ CARD_TO_TYPE = {
     "ammonia_analyzer": "ammonia-analyzer",
     "total_phosphorus_analyzer": "total-phosphorus-analyzer",
     "phosphate_analyzer": "phosphate-analyzer",
+    "suspended_solids_analyzer": "suspended-solids-analyzer",
     "total_nitrogen_analyzer": "total-nitrogen-analyzer",
     "toc_analyzer": "toc-analyzer",
     "nitrate_analyzer": "nitrate-analyzer",

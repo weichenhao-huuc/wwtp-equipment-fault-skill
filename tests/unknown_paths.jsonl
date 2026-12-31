@@ -857,3 +857,18 @@
 {"id": "up846", "type": "toc-analyzer", "answers": ["electrical", "service"], "expect_outcome": "o_service_time", "expect_level": "confirmed"}
 {"id": "up847", "type": "toc-analyzer", "answers": ["electrical", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up848", "type": "toc-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id":"up849","type":"suspended-solids-analyzer","answers":["error","overrange"],"expect_outcome":"o_overrange","expect_level":"confirmed"}
+{"id":"up850","type":"suspended-solids-analyzer","answers":["error","cal","minus"],"expect_outcome":"o_cal_minus","expect_level":"confirmed"}
+{"id":"up851","type":"suspended-solids-analyzer","answers":["error","cal","plus"],"expect_outcome":"o_cal_plus","expect_level":"confirmed"}
+{"id":"up852","type":"suspended-solids-analyzer","answers":["error","cal","zero"],"expect_outcome":"o_zero","expect_level":"confirmed"}
+{"id":"up853","type":"suspended-solids-analyzer","answers":["error","cal","required"],"expect_outcome":"o_cal_required","expect_level":"confirmed"}
+{"id":"up854","type":"suspended-solids-analyzer","answers":["error","cal","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id":"up855","type":"suspended-solids-analyzer","answers":["error","electronics"],"expect_outcome":"o_probe_electronics","expect_level":"confirmed"}
+{"id":"up856","type":"suspended-solids-analyzer","answers":["error","led"],"expect_outcome":"o_led_failure","expect_level":"confirmed"}
+{"id":"up857","type":"suspended-solids-analyzer","answers":["error","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id":"up858","type":"suspended-solids-analyzer","answers":["warning","wiper"],"expect_outcome":"o_replace_wiper","expect_level":"confirmed"}
+{"id":"up859","type":"suspended-solids-analyzer","answers":["warning","test_maint"],"expect_outcome":"o_test_maint","expect_level":"confirmed"}
+{"id":"up860","type":"suspended-solids-analyzer","answers":["warning","gasket"],"expect_outcome":"o_gasket","expect_level":"confirmed"}
+{"id":"up861","type":"suspended-solids-analyzer","answers":["warning","unclear"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id":"up862","type":"suspended-solids-analyzer","answers":["reading"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
+{"id":"up863","type":"suspended-solids-analyzer","answers":["other"],"expect_outcome":"o_need_observation","expect_level":"suspected"}
