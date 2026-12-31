@@ -43,6 +43,12 @@ cases:
     source_url: https://image.bearing.cn/cnbearing/zylw_pic/lw-1062.pdf
     note: 工业、生产，2018 年第 4 期（页面页码显示 1）
     excerpt_date: '2026-12-24'
+  changhui-ph-electrode-faults-2021:
+    source_tier: industry_media
+    verified_at: '2026-12-31'
+    source_url: http://m.yunrun.com.cn/tech/3868.html
+    note: 昌晖仪表网技术文章，何持平（浙江金华市自来水公司检测中心），2021-07-01；通用在线 pH 计安装/校准/维护总结，无 Hach 型号与具体厂事件
+    excerpt_date: '2026-12-31'
   cqswjt-wulong-np3171-2025:
     source_tier: official_public
     verified_at: '2026-12-29'
@@ -85,6 +91,12 @@ cases:
     source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/tipperary/Fethard-Regional-Audit-13-07-22.pdf
     note: 爱尔兰环境保护署（EPA）饮用水审计报告（官方监管 PDF）
     excerpt_date: '2026-12-29'
+  hbzhan-pd1r1-pd1p1-maintenance-2016:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.hbzhan.com/tech_news/detail/304219.html
+    note: 环保在线技术文章，发布来源上海谷雨环保科技有限公司，2016-08-20；哈希 PD1R1/PD1P1 探头常规检修维护步骤，无具体厂/机故障事件
+    excerpt_date: '2026-12-31'
   henderson-segler-wrf-mixer-moisture-2012:
     source_tier: industry_media
     verified_at: '2026-12-29'
@@ -103,6 +115,12 @@ cases:
     source_url: https://www.chinaqikan.com/thesis/view/2502856
     note: 企业技术人员论文（页面标注作者单位与作者简介；未标注期刊名、卷期页，原刊待核；电力行业，不是市政污水厂）
     excerpt_date: '2026-12-27'
+  instrument-eh-cps-auto-clean-2021:
+    source_tier: community_ugc
+    verified_at: '2026-12-31'
+    source_url: https://m.instrument.com.cn/bbs/d-7902780-1.html
+    note: 仪器信息网社区技术文章，黄明聪，2021-11-22；匿名公司水系统 24 点位 E+H CPS/CM442 改造，跨品牌且非 Hach pHD
+    excerpt_date: '2026-12-31'
   jiangxi-hongcheng-daosan-aerator-bearing-2025:
     source_tier: official_public
     verified_at: '2026-12-29'
@@ -354,3 +372,21 @@ cases:
     source_url: https://zcpt.citicenvirotech.com/cms/webfile/ebi_bulletin/2026-11-16/109584.html
     note: 中信环境技术招标采购电子交易平台，2026-11-16（变更公告 2026-11-18）
     excerpt_date: '2026-12-25'
+  ksb-etanorm-syt-seal-leak-spring-sludge:
+    source_tier: manufacturer_article
+    verified_at: '2026-12-31'
+    source_url: https://www.expump.com/index.html
+    note: '南京亿鑫泵业有限公司官网“水泵应用常见故障典型案例”《论多弹簧式机械密封泄露的一种常见情况》（服务商技术文章，未标日期）。对象为化工新项目 4 台 KSB Etanorm SYT 高温热水泵（非本线 Etanorm ETN/ETNF 清水泵；匿名厂、无型号规格），停运近半年后 3 台机封大漏；拆检机封接触面无明显损伤、弹簧处污泥残留，污垢沉积导致弹簧工作异常、密封面不能贴合；用管道水冲洗机封腔并正反盘车后暂时解决，建议加装冲洗系统。因变型不同、无具名厂/机、原因不在现有 seal-leak cause 表，只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  bulawayo-etanorm-bearing-rehab-tender-2024:
+    source_tier: official_public
+    verified_at: '2026-12-31'
+    source_url: https://egp.praz.org.zw/portal_documents/bid_notice_documents/bid_notice_8060/bid_notice_document/1726222852_Maintenance_and_Rehabilitation_of_Pumps_and_Motors___FINAL.pdf
+    note: '津巴布韦电子政府采购系统（eGP）公开招标文件《MAINTENANCE AND REHABILITATION OF PUMPS AND MOTORS》，Procurement Ref. COB/ESD/23/2024，采购人 City of Bulawayo，Date of Issue 2024-09-02。Lot 1 列“Rewind motor and change bearings at Anold,s Way [3 pump sets]”及拟供应/安装 KSB Etanorm 150-100-150 x4、KSB Etanorm 100-80-215 x2 等；仅采购工作清单，无具体泵故障现象、检查原因和处置结果，且换轴承可能指电机，不能归因于 Etanorm 泵本体。只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'
+  nama-khoi-overberg-etanorm-donation-2025:
+    source_tier: industry_media
+    verified_at: '2026-12-31'
+    source_url: https://lbnntv.com/pump-donation-revives-nama-khoi-municipality-water-infrastructure/
+    note: 'LBNN 2025-01-14 报道，作者 Simon Osuji，《Pump Donation Revives Nama-Khoi Municipality Water Infrastructure》。南非 Nama-Khoi 市 Overberg 饮用水泵站发生泵故障后，KSB 捐赠一台 Etanorm 泵替换；原文未写故障泵品牌/系列/型号，Etanorm 不是故障对象；仅写泵站故障、剩余泵难以满负荷及多方协助修复/捐赠，无故障现象、检查原因、处置结果四要素。只作 C3 边界，不挂载、不计覆盖。'
+    excerpt_date: '2026-12-31'

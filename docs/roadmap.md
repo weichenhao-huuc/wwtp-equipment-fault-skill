@@ -6,7 +6,7 @@
 
 - 15 大类 / 76 类型 / 129 个 active 系列 + 1 个 planned 系列（`flygt-n` 为未单列型号占位，不是缺口）。
 - 1287 条故障中 425 条有案例旁证、862 条整条零案例；4052 条原因中 945 条有案例旁证、3107 条零案例。
-- 413 篇案例全部已引用（未挂载 0 篇）；另有 54 篇不满足挂载条件的 C3 边界记录单独存放在 `references/case-boundaries/`，不计案例数。
+- 413 篇案例全部已引用（未挂载 0 篇）；另有 57 篇不满足挂载条件的 C3 边界记录单独存放在 `references/case-boundaries/`，不计案例数。
 - 37 个 active 系列整线零案例，其中 23 个是仪表；零案例故障数：instrumentation 501/506、pump 104/262、dosing-disinfection 68/82、blower-aeration 38/85、valve-gate 26/42、dosing-mixing 25/51、filtration-membrane 21/24、screening 19/34、dewatering 16/105。
 
 ## 近期优先级
