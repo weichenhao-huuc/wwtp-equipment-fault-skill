@@ -14,6 +14,8 @@
 
 > 教训：v1 拿 CJJ 60 条文当排故主体，被用户指出“本质是照条文照搬”。排故知识在手册故障表和现场案例里。
 
+> 边界分流：查过但四要素不足、跨结构、采购/项目公告、仅故障描述无处置结果等不能挂载的材料，**不写进 `references/cases/`**，改写到 `references/case-boundaries/` 并在同目录 `provenance.yaml` 登记；边界记录不计案例数、不挂任何 cause、不计覆盖率。
+
 ## 1. 选型与抓手册
 
 1. 一次只做一个型号系列（试点：Sulzer J / JS / J LS，7 个型号）。
@@ -70,7 +72,10 @@
 4. 案例提出手册没列的原因 → 新增一条 cause，`cause` 文本写明“**表 6 未列，案例补充**”，并在 `triage` 里加一问分支；
 5. 题录不全（查不到原刊名）就如实写“原刊未标注”，不编；能补的再补；
 5.5 在 `references/provenance.yaml` 的 `cases.<case_id>` 登记 `source_tier`（`journal_article` / `official_public` / `manufacturer_article` / `industry_media` / `community_ugc` / `third_party_copy` 等）、`verified_at`、`source_url`、`note`；原刊未标注/待核的期刊网页面归 `third_party_copy`，不冒充 `journal_article`；无链接写 `no_url_reason`；
-6. 找不到合适案例就空着、记进 roadmap，**不硬凑**。
+6. 找不到合格挂载案例（四要素不足、跨品牌/跨型号/跨结构仅机理沾边、采购/项目公告、无故障现象或无处置结果等）时，**不写进 `references/cases/`，也不硬凑**：
+   - 有原文可摘、值得留审计链的，写到 `references/case-boundaries/<slug>.md`，并在 `references/case-boundaries/provenance.yaml` 登记来源；文件头写明“C3 边界，不挂载、不计覆盖”；
+   - 只有零结果、没有可摘原文的，在施工单 C3 和 `docs/roadmap.md` 记一句即可；
+   - 边界记录以后复审满足四要素时，再按正常流程移回 `references/cases/` 并补挂到具体 cause。
 6.5 来源链接巡检用 `python scripts/link_check.py --write` 生成 `docs/audits/link-check-<date>.md`；巡检只反映执行时网络环境，受限/超时不直接判失效，404/410 需人工复核后再决定是否补链或降级。
 
 ## 6. 安全门（safety）
