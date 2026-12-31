@@ -5063,144 +5063,224 @@
 {"id":"t5050","fault":"silica-analyzer-eh-ca80si-wear-parts-life","answers":{"q1":"c"},"expect":"conclude:c3"}
 {"id":"t5051","fault":"silica-analyzer-eh-ca80si-wear-parts-life","answers":{"q1":"d"},"expect":"conclude:c4"}
 {"id":"t5052","fault":"silica-analyzer-eh-ca80si-wear-parts-life","answers":{"q1":"z"},"expect":"other"}
-{"id": "t5053", "fault": "fluoride-analyzer-thermo-orion-2109xp-bad-offset", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5054", "fault": "fluoride-analyzer-thermo-orion-2109xp-bad-offset", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5055", "fault": "fluoride-analyzer-thermo-orion-2109xp-bad-slope", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5056", "fault": "fluoride-analyzer-thermo-orion-2109xp-bad-slope", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5057", "fault": "fluoride-analyzer-thermo-orion-2109xp-blank-incorrect", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5058", "fault": "fluoride-analyzer-thermo-orion-2109xp-blank-incorrect", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5059", "fault": "fluoride-analyzer-thermo-orion-2109xp-cal-due", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5060", "fault": "fluoride-analyzer-thermo-orion-2109xp-cal-due", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5061", "fault": "fluoride-analyzer-thermo-orion-2109xp-cal-overdue", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5062", "fault": "fluoride-analyzer-thermo-orion-2109xp-cal-overdue", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5063", "fault": "fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5064", "fault": "fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5065", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5066", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5067", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5068", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5069", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5070", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5071", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c5"}, "expect": "conclude:c5"}
-{"id": "t5072", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c6"}, "expect": "conclude:c6"}
-{"id": "t5073", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c7"}, "expect": "conclude:c7"}
-{"id": "t5074", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "c8"}, "expect": "conclude:c8"}
-{"id": "t5075", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5076", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-timeout", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5077", "fault": "fluoride-analyzer-thermo-orion-2109xp-calibration-timeout", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5078", "fault": "fluoride-analyzer-thermo-orion-2109xp-default-values", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5079", "fault": "fluoride-analyzer-thermo-orion-2109xp-default-values", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5080", "fault": "fluoride-analyzer-thermo-orion-2109xp-display-default", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5081", "fault": "fluoride-analyzer-thermo-orion-2109xp-display-default", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5082", "fault": "fluoride-analyzer-thermo-orion-2109xp-display-default", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5083", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5084", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5085", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5086", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5087", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "c5"}, "expect": "conclude:c5"}
-{"id": "t5088", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "c6"}, "expect": "conclude:c6"}
-{"id": "t5089", "fault": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5090", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5091", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5092", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5093", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5094", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c5"}, "expect": "conclude:c5"}
-{"id": "t5095", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c6"}, "expect": "conclude:c6"}
-{"id": "t5096", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c7"}, "expect": "conclude:c7"}
-{"id": "t5097", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c8"}, "expect": "conclude:c8"}
-{"id": "t5098", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c9"}, "expect": "conclude:c9"}
-{"id": "t5099", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c10"}, "expect": "conclude:c10"}
-{"id": "t5100", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c11"}, "expect": "conclude:c11"}
-{"id": "t5101", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "c12"}, "expect": "conclude:c12"}
-{"id": "t5102", "fault": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5103", "fault": "fluoride-analyzer-thermo-orion-2109xp-high-readings", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5104", "fault": "fluoride-analyzer-thermo-orion-2109xp-high-readings", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5105", "fault": "fluoride-analyzer-thermo-orion-2109xp-high-readings", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5106", "fault": "fluoride-analyzer-thermo-orion-2109xp-high-readings", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5107", "fault": "fluoride-analyzer-thermo-orion-2109xp-high-readings", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5108", "fault": "fluoride-analyzer-thermo-orion-2109xp-invalid-slope", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5109", "fault": "fluoride-analyzer-thermo-orion-2109xp-invalid-slope", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5110", "fault": "fluoride-analyzer-thermo-orion-2109xp-keypad-failure", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5111", "fault": "fluoride-analyzer-thermo-orion-2109xp-keypad-failure", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5112", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5113", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5114", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5115", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5116", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5117", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-readings", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5118", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-readings", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5119", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-readings", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5120", "fault": "fluoride-analyzer-thermo-orion-2109xp-low-readings", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5121", "fault": "fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5122", "fault": "fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5123", "fault": "fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5124", "fault": "fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5125", "fault": "fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5126", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5127", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5128", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5129", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5130", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "c5"}, "expect": "conclude:c5"}
-{"id": "t5131", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "c6"}, "expect": "conclude:c6"}
-{"id": "t5132", "fault": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5133", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5134", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5135", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5136", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5137", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "c5"}, "expect": "conclude:c5"}
-{"id": "t5138", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "c6"}, "expect": "conclude:c6"}
-{"id": "t5139", "fault": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5140", "fault": "fluoride-analyzer-thermo-orion-2109xp-power-fail", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5141", "fault": "fluoride-analyzer-thermo-orion-2109xp-power-fail", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5142", "fault": "fluoride-analyzer-thermo-orion-2109xp-power-return", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5143", "fault": "fluoride-analyzer-thermo-orion-2109xp-power-return", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5144", "fault": "fluoride-analyzer-thermo-orion-2109xp-sout-overrange", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5145", "fault": "fluoride-analyzer-thermo-orion-2109xp-sout-overrange", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5146", "fault": "fluoride-analyzer-thermo-orion-2109xp-sout-underrange", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5147", "fault": "fluoride-analyzer-thermo-orion-2109xp-sout-underrange", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5148", "fault": "fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5149", "fault": "fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5150", "fault": "fluoride-analyzer-thermo-orion-2109xp-temp-broken", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5151", "fault": "fluoride-analyzer-thermo-orion-2109xp-temp-broken", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5152", "fault": "fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5153", "fault": "fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5154", "fault": "fluoride-analyzer-thermo-orion-2109xp-tout-overrange", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5155", "fault": "fluoride-analyzer-thermo-orion-2109xp-tout-overrange", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5156", "fault": "fluoride-analyzer-thermo-orion-2109xp-tout-underrange", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5157", "fault": "fluoride-analyzer-thermo-orion-2109xp-tout-underrange", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5158", "fault": "fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5159", "fault": "fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5160", "fault": "sodium-analyzer-eh-ca76na-e1-c0-error", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5161", "fault": "sodium-analyzer-eh-ca76na-e1-c0-error", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5162", "fault": "sodium-analyzer-eh-ca76na-e1-c0-error", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5163", "fault": "sodium-analyzer-eh-ca76na-e2-delta-u-too-large", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5164", "fault": "sodium-analyzer-eh-ca76na-e2-delta-u-too-large", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5165", "fault": "sodium-analyzer-eh-ca76na-e3-stabw-too-large", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5166", "fault": "sodium-analyzer-eh-ca76na-e3-stabw-too-large", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5167", "fault": "sodium-analyzer-eh-ca76na-e4-s-na-too-small", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5168", "fault": "sodium-analyzer-eh-ca76na-e4-s-na-too-small", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5169", "fault": "sodium-analyzer-eh-ca76na-e5-s-na-too-large", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5170", "fault": "sodium-analyzer-eh-ca76na-e5-s-na-too-large", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5171", "fault": "sodium-analyzer-eh-ca76na-e6-s-ph-too-small", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5172", "fault": "sodium-analyzer-eh-ca76na-e6-s-ph-too-small", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5173", "fault": "sodium-analyzer-eh-ca76na-e7-s-ph-too-large", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5174", "fault": "sodium-analyzer-eh-ca76na-e7-s-ph-too-large", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5175", "fault": "sodium-analyzer-eh-ca76na-e10-no-sample", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5176", "fault": "sodium-analyzer-eh-ca76na-e10-no-sample", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5177", "fault": "sodium-analyzer-eh-ca76na-e20-limit", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5178", "fault": "sodium-analyzer-eh-ca76na-e20-limit", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5179", "fault": "sodium-analyzer-eh-ca76na-e30-no-reagent", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5180", "fault": "sodium-analyzer-eh-ca76na-e30-no-reagent", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5181", "fault": "sodium-analyzer-eh-ca76na-e31-cal-no-reagent", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5182", "fault": "sodium-analyzer-eh-ca76na-e31-cal-no-reagent", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5183", "fault": "sodium-analyzer-eh-ca76na-e32-ph-too-small", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5184", "fault": "sodium-analyzer-eh-ca76na-e32-ph-too-small", "answers": {"q1": "c2"}, "expect": "conclude:c2"}
-{"id": "t5185", "fault": "sodium-analyzer-eh-ca76na-e32-ph-too-small", "answers": {"q1": "c3"}, "expect": "conclude:c3"}
-{"id": "t5186", "fault": "sodium-analyzer-eh-ca76na-e32-ph-too-small", "answers": {"q1": "c4"}, "expect": "conclude:c4"}
-{"id": "t5187", "fault": "sodium-analyzer-eh-ca76na-e32-ph-too-small", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5188", "fault": "sodium-analyzer-eh-ca76na-commissioning-first-calibration-error", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5189", "fault": "sodium-analyzer-eh-ca76na-commissioning-first-calibration-error", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5190", "fault": "sodium-analyzer-eh-ca76na-standard-replacement-air", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5191", "fault": "sodium-analyzer-eh-ca76na-standard-replacement-air", "answers": {"q1": "z"}, "expect": "other"}
-{"id": "t5192", "fault": "sodium-analyzer-eh-ca76na-h-interference-low-ph", "answers": {"q1": "c1"}, "expect": "conclude:c1"}
-{"id": "t5193", "fault": "sodium-analyzer-eh-ca76na-h-interference-low-ph", "answers": {"q1": "z"}, "expect": "other"}
+{"id":"t5053","fault":"fluoride-analyzer-thermo-orion-2109xp-bad-offset","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5054","fault":"fluoride-analyzer-thermo-orion-2109xp-bad-offset","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5055","fault":"fluoride-analyzer-thermo-orion-2109xp-bad-slope","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5056","fault":"fluoride-analyzer-thermo-orion-2109xp-bad-slope","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5057","fault":"fluoride-analyzer-thermo-orion-2109xp-blank-incorrect","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5058","fault":"fluoride-analyzer-thermo-orion-2109xp-blank-incorrect","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5059","fault":"fluoride-analyzer-thermo-orion-2109xp-cal-due","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5060","fault":"fluoride-analyzer-thermo-orion-2109xp-cal-due","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5061","fault":"fluoride-analyzer-thermo-orion-2109xp-cal-overdue","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5062","fault":"fluoride-analyzer-thermo-orion-2109xp-cal-overdue","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5063","fault":"fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5064","fault":"fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5065","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5066","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5067","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5068","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5069","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5070","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5071","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c5"},"expect":"conclude:c5"}
+{"id":"t5072","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c6"},"expect":"conclude:c6"}
+{"id":"t5073","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c7"},"expect":"conclude:c7"}
+{"id":"t5074","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"c8"},"expect":"conclude:c8"}
+{"id":"t5075","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5076","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-timeout","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5077","fault":"fluoride-analyzer-thermo-orion-2109xp-calibration-timeout","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5078","fault":"fluoride-analyzer-thermo-orion-2109xp-default-values","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5079","fault":"fluoride-analyzer-thermo-orion-2109xp-default-values","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5080","fault":"fluoride-analyzer-thermo-orion-2109xp-display-default","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5081","fault":"fluoride-analyzer-thermo-orion-2109xp-display-default","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5082","fault":"fluoride-analyzer-thermo-orion-2109xp-display-default","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5083","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5084","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5085","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5086","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5087","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"c5"},"expect":"conclude:c5"}
+{"id":"t5088","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"c6"},"expect":"conclude:c6"}
+{"id":"t5089","fault":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5090","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5091","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5092","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5093","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5094","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c5"},"expect":"conclude:c5"}
+{"id":"t5095","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c6"},"expect":"conclude:c6"}
+{"id":"t5096","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c7"},"expect":"conclude:c7"}
+{"id":"t5097","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c8"},"expect":"conclude:c8"}
+{"id":"t5098","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c9"},"expect":"conclude:c9"}
+{"id":"t5099","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c10"},"expect":"conclude:c10"}
+{"id":"t5100","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c11"},"expect":"conclude:c11"}
+{"id":"t5101","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"c12"},"expect":"conclude:c12"}
+{"id":"t5102","fault":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5103","fault":"fluoride-analyzer-thermo-orion-2109xp-high-readings","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5104","fault":"fluoride-analyzer-thermo-orion-2109xp-high-readings","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5105","fault":"fluoride-analyzer-thermo-orion-2109xp-high-readings","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5106","fault":"fluoride-analyzer-thermo-orion-2109xp-high-readings","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5107","fault":"fluoride-analyzer-thermo-orion-2109xp-high-readings","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5108","fault":"fluoride-analyzer-thermo-orion-2109xp-invalid-slope","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5109","fault":"fluoride-analyzer-thermo-orion-2109xp-invalid-slope","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5110","fault":"fluoride-analyzer-thermo-orion-2109xp-keypad-failure","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5111","fault":"fluoride-analyzer-thermo-orion-2109xp-keypad-failure","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5112","fault":"fluoride-analyzer-thermo-orion-2109xp-low-flow-rate","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5113","fault":"fluoride-analyzer-thermo-orion-2109xp-low-flow-rate","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5114","fault":"fluoride-analyzer-thermo-orion-2109xp-low-flow-rate","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5115","fault":"fluoride-analyzer-thermo-orion-2109xp-low-flow-rate","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5116","fault":"fluoride-analyzer-thermo-orion-2109xp-low-flow-rate","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5117","fault":"fluoride-analyzer-thermo-orion-2109xp-low-readings","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5118","fault":"fluoride-analyzer-thermo-orion-2109xp-low-readings","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5119","fault":"fluoride-analyzer-thermo-orion-2109xp-low-readings","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5120","fault":"fluoride-analyzer-thermo-orion-2109xp-low-readings","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5121","fault":"fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5122","fault":"fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5123","fault":"fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5124","fault":"fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5125","fault":"fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5126","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5127","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5128","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5129","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5130","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"c5"},"expect":"conclude:c5"}
+{"id":"t5131","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"c6"},"expect":"conclude:c6"}
+{"id":"t5132","fault":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5133","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5134","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5135","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5136","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5137","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"c5"},"expect":"conclude:c5"}
+{"id":"t5138","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"c6"},"expect":"conclude:c6"}
+{"id":"t5139","fault":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5140","fault":"fluoride-analyzer-thermo-orion-2109xp-power-fail","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5141","fault":"fluoride-analyzer-thermo-orion-2109xp-power-fail","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5142","fault":"fluoride-analyzer-thermo-orion-2109xp-power-return","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5143","fault":"fluoride-analyzer-thermo-orion-2109xp-power-return","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5144","fault":"fluoride-analyzer-thermo-orion-2109xp-sout-overrange","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5145","fault":"fluoride-analyzer-thermo-orion-2109xp-sout-overrange","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5146","fault":"fluoride-analyzer-thermo-orion-2109xp-sout-underrange","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5147","fault":"fluoride-analyzer-thermo-orion-2109xp-sout-underrange","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5148","fault":"fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5149","fault":"fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5150","fault":"fluoride-analyzer-thermo-orion-2109xp-temp-broken","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5151","fault":"fluoride-analyzer-thermo-orion-2109xp-temp-broken","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5152","fault":"fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5153","fault":"fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5154","fault":"fluoride-analyzer-thermo-orion-2109xp-tout-overrange","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5155","fault":"fluoride-analyzer-thermo-orion-2109xp-tout-overrange","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5156","fault":"fluoride-analyzer-thermo-orion-2109xp-tout-underrange","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5157","fault":"fluoride-analyzer-thermo-orion-2109xp-tout-underrange","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5158","fault":"fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5159","fault":"fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5160","fault":"sodium-analyzer-eh-ca76na-e1-c0-error","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5161","fault":"sodium-analyzer-eh-ca76na-e1-c0-error","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5162","fault":"sodium-analyzer-eh-ca76na-e1-c0-error","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5163","fault":"sodium-analyzer-eh-ca76na-e2-delta-u-too-large","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5164","fault":"sodium-analyzer-eh-ca76na-e2-delta-u-too-large","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5165","fault":"sodium-analyzer-eh-ca76na-e3-stabw-too-large","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5166","fault":"sodium-analyzer-eh-ca76na-e3-stabw-too-large","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5167","fault":"sodium-analyzer-eh-ca76na-e4-s-na-too-small","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5168","fault":"sodium-analyzer-eh-ca76na-e4-s-na-too-small","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5169","fault":"sodium-analyzer-eh-ca76na-e5-s-na-too-large","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5170","fault":"sodium-analyzer-eh-ca76na-e5-s-na-too-large","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5171","fault":"sodium-analyzer-eh-ca76na-e6-s-ph-too-small","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5172","fault":"sodium-analyzer-eh-ca76na-e6-s-ph-too-small","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5173","fault":"sodium-analyzer-eh-ca76na-e7-s-ph-too-large","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5174","fault":"sodium-analyzer-eh-ca76na-e7-s-ph-too-large","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5175","fault":"sodium-analyzer-eh-ca76na-e10-no-sample","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5176","fault":"sodium-analyzer-eh-ca76na-e10-no-sample","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5177","fault":"sodium-analyzer-eh-ca76na-e20-limit","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5178","fault":"sodium-analyzer-eh-ca76na-e20-limit","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5179","fault":"sodium-analyzer-eh-ca76na-e30-no-reagent","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5180","fault":"sodium-analyzer-eh-ca76na-e30-no-reagent","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5181","fault":"sodium-analyzer-eh-ca76na-e31-cal-no-reagent","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5182","fault":"sodium-analyzer-eh-ca76na-e31-cal-no-reagent","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5183","fault":"sodium-analyzer-eh-ca76na-e32-ph-too-small","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5184","fault":"sodium-analyzer-eh-ca76na-e32-ph-too-small","answers":{"q1":"c2"},"expect":"conclude:c2"}
+{"id":"t5185","fault":"sodium-analyzer-eh-ca76na-e32-ph-too-small","answers":{"q1":"c3"},"expect":"conclude:c3"}
+{"id":"t5186","fault":"sodium-analyzer-eh-ca76na-e32-ph-too-small","answers":{"q1":"c4"},"expect":"conclude:c4"}
+{"id":"t5187","fault":"sodium-analyzer-eh-ca76na-e32-ph-too-small","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5188","fault":"sodium-analyzer-eh-ca76na-commissioning-first-calibration-error","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5189","fault":"sodium-analyzer-eh-ca76na-commissioning-first-calibration-error","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5190","fault":"sodium-analyzer-eh-ca76na-standard-replacement-air","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5191","fault":"sodium-analyzer-eh-ca76na-standard-replacement-air","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5192","fault":"sodium-analyzer-eh-ca76na-h-interference-low-ph","answers":{"q1":"c1"},"expect":"conclude:c1"}
+{"id":"t5193","fault":"sodium-analyzer-eh-ca76na-h-interference-low-ph","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5194","fault":"hardness-analyzer-eh-ca80ha-calibration-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5195","fault":"hardness-analyzer-eh-ca80ha-calibration-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5196","fault":"hardness-analyzer-eh-ca80ha-calibration-fault","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t5197","fault":"hardness-analyzer-eh-ca80ha-calibration-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5198","fault":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5199","fault":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5200","fault":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t5201","fault":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration","answers":{"q1":"d"},"expect":"conclude:c4"}
+{"id":"t5202","fault":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration","answers":{"q1":"e"},"expect":"conclude:c5"}
+{"id":"t5203","fault":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5204","fault":"hardness-analyzer-eh-ca80ha-cooling-fan-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5205","fault":"hardness-analyzer-eh-ca80ha-cooling-fan-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5206","fault":"hardness-analyzer-eh-ca80ha-current-output-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5207","fault":"hardness-analyzer-eh-ca80ha-current-output-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5208","fault":"hardness-analyzer-eh-ca80ha-current-output-fault","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t5209","fault":"hardness-analyzer-eh-ca80ha-current-output-fault","answers":{"q1":"d"},"expect":"conclude:c4"}
+{"id":"t5210","fault":"hardness-analyzer-eh-ca80ha-current-output-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5211","fault":"hardness-analyzer-eh-ca80ha-device-internal-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5212","fault":"hardness-analyzer-eh-ca80ha-device-internal-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5213","fault":"hardness-analyzer-eh-ca80ha-display-frozen-unresponsive","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5214","fault":"hardness-analyzer-eh-ca80ha-display-frozen-unresponsive","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5215","fault":"hardness-analyzer-eh-ca80ha-display-frozen-unresponsive","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5216","fault":"hardness-analyzer-eh-ca80ha-display-not-lit","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5217","fault":"hardness-analyzer-eh-ca80ha-display-not-lit","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5218","fault":"hardness-analyzer-eh-ca80ha-display-not-lit","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5219","fault":"hardness-analyzer-eh-ca80ha-electronic-module-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5220","fault":"hardness-analyzer-eh-ca80ha-electronic-module-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5221","fault":"hardness-analyzer-eh-ca80ha-electronic-module-fault","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t5222","fault":"hardness-analyzer-eh-ca80ha-electronic-module-fault","answers":{"q1":"d"},"expect":"conclude:c4"}
+{"id":"t5223","fault":"hardness-analyzer-eh-ca80ha-electronic-module-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5224","fault":"hardness-analyzer-eh-ca80ha-electronic-module-overtemp","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5225","fault":"hardness-analyzer-eh-ca80ha-electronic-module-overtemp","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5226","fault":"hardness-analyzer-eh-ca80ha-heating-cooling-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5227","fault":"hardness-analyzer-eh-ca80ha-heating-cooling-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5228","fault":"hardness-analyzer-eh-ca80ha-heating-cooling-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5229","fault":"hardness-analyzer-eh-ca80ha-leak-detection","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5230","fault":"hardness-analyzer-eh-ca80ha-leak-detection","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5231","fault":"hardness-analyzer-eh-ca80ha-liquid-supply-low","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5232","fault":"hardness-analyzer-eh-ca80ha-liquid-supply-low","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5233","fault":"hardness-analyzer-eh-ca80ha-liquid-supply-low","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5234","fault":"hardness-analyzer-eh-ca80ha-metering-unit-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5235","fault":"hardness-analyzer-eh-ca80ha-metering-unit-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5236","fault":"hardness-analyzer-eh-ca80ha-no-sample","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5237","fault":"hardness-analyzer-eh-ca80ha-no-sample","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5238","fault":"hardness-analyzer-eh-ca80ha-output-hold","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5239","fault":"hardness-analyzer-eh-ca80ha-output-hold","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5240","fault":"hardness-analyzer-eh-ca80ha-output-hold","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5241","fault":"hardness-analyzer-eh-ca80ha-photometer-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5242","fault":"hardness-analyzer-eh-ca80ha-photometer-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5243","fault":"hardness-analyzer-eh-ca80ha-photometer-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5244","fault":"hardness-analyzer-eh-ca80ha-photometer-temperature-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5245","fault":"hardness-analyzer-eh-ca80ha-photometer-temperature-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5246","fault":"hardness-analyzer-eh-ca80ha-photometer-temperature-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5247","fault":"hardness-analyzer-eh-ca80ha-power-supply-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5248","fault":"hardness-analyzer-eh-ca80ha-power-supply-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5249","fault":"hardness-analyzer-eh-ca80ha-power-supply-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5250","fault":"hardness-analyzer-eh-ca80ha-process-value-out-of-spec","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5251","fault":"hardness-analyzer-eh-ca80ha-process-value-out-of-spec","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5252","fault":"hardness-analyzer-eh-ca80ha-process-value-out-of-spec","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5253","fault":"hardness-analyzer-eh-ca80ha-sample-preheat-temp-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5254","fault":"hardness-analyzer-eh-ca80ha-sample-preheat-temp-fault","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5255","fault":"hardness-analyzer-eh-ca80ha-sample-preheat-temp-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5256","fault":"hardness-analyzer-eh-ca80ha-solenoid-valve-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5257","fault":"hardness-analyzer-eh-ca80ha-solenoid-valve-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5258","fault":"hardness-analyzer-eh-ca80ha-temperature-sensor-fault","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5259","fault":"hardness-analyzer-eh-ca80ha-temperature-sensor-fault","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5260","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5261","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5262","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t5263","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"d"},"expect":"conclude:c4"}
+{"id":"t5264","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"e"},"expect":"conclude:c5"}
+{"id":"t5265","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"f"},"expect":"conclude:c6"}
+{"id":"t5266","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"g"},"expect":"conclude:c7"}
+{"id":"t5267","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"h"},"expect":"conclude:c8"}
+{"id":"t5268","fault":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value","answers":{"q1":"z"},"expect":"other"}
+{"id":"t5269","fault":"hardness-analyzer-eh-ca80ha-wear-parts-life","answers":{"q1":"a"},"expect":"conclude:c1"}
+{"id":"t5270","fault":"hardness-analyzer-eh-ca80ha-wear-parts-life","answers":{"q1":"b"},"expect":"conclude:c2"}
+{"id":"t5271","fault":"hardness-analyzer-eh-ca80ha-wear-parts-life","answers":{"q1":"c"},"expect":"conclude:c3"}
+{"id":"t5272","fault":"hardness-analyzer-eh-ca80ha-wear-parts-life","answers":{"q1":"d"},"expect":"conclude:c4"}
+{"id":"t5273","fault":"hardness-analyzer-eh-ca80ha-wear-parts-life","answers":{"q1":"z"},"expect":"other"}

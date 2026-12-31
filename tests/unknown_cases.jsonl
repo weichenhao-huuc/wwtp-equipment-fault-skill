@@ -197,15 +197,31 @@
 {"id":"un194","text":"CA80SI 控制器主机 显示故障","expect":"unknown"}
 {"id":"un195","text":"锅炉给水硅酸根超标 原因分析","expect":"unknown"}
 {"id":"un196","text":"在线磷酸盐分析仪 故障","expect":"type:phosphate-analyzer"}
-{"id": "un197", "text": "在线氟化物分析仪 报警", "expect": "type:fluoride-analyzer"}
-{"id": "un198", "text": "在线氟离子分析仪 读数漂移", "expect": "type:fluoride-analyzer"}
-{"id": "un199", "text": "Thermo Orion 2109XP 氟化物分析仪 E042", "expect": "type:fluoride-analyzer"}
-{"id": "un200", "text": "2109XP 氟表 校准失败", "expect": "type:fluoride-analyzer"}
-{"id": "un201", "text": "fluoride analyzer Orion 2109XP noisy", "expect": "type:fluoride-analyzer"}
-{"id": "un202", "text": "饮用水氟化物在线监测仪 故障", "expect": "type:fluoride-analyzer"}
-{"id": "un203", "text": "在线钠离子分析仪 CA76NA 报 E2 Delta U too large", "expect": "type:sodium-analyzer"}
-{"id": "un204", "text": "电厂在线钠表 E32 pH too small", "expect": "type:sodium-analyzer"}
-{"id": "un205", "text": "在线钠离子监测仪 标定失败", "expect": "type:sodium-analyzer"}
-{"id": "un206", "text": "CA76NA 钠表 无样品报警", "expect": "type:sodium-analyzer"}
-{"id": "un207", "text": "在线钠离子分析仪 更换标液后测量误差大", "expect": "type:sodium-analyzer"}
-{"id": "un208", "text": "sodium analyzer calibration error", "expect": "type:sodium-analyzer"}
+{"id":"un197","text":"在线氟化物分析仪 报警","expect":"type:fluoride-analyzer"}
+{"id":"un198","text":"在线氟离子分析仪 读数漂移","expect":"type:fluoride-analyzer"}
+{"id":"un199","text":"Thermo Orion 2109XP 氟化物分析仪 E042","expect":"type:fluoride-analyzer"}
+{"id":"un200","text":"2109XP 氟表 校准失败","expect":"type:fluoride-analyzer"}
+{"id":"un201","text":"fluoride analyzer Orion 2109XP noisy","expect":"type:fluoride-analyzer"}
+{"id":"un202","text":"饮用水氟化物在线监测仪 故障","expect":"type:fluoride-analyzer"}
+{"id":"un203","text":"在线钠离子分析仪 CA76NA 报 E2 Delta U too large","expect":"type:sodium-analyzer"}
+{"id":"un204","text":"电厂在线钠表 E32 pH too small","expect":"type:sodium-analyzer"}
+{"id":"un205","text":"在线钠离子监测仪 标定失败","expect":"type:sodium-analyzer"}
+{"id":"un206","text":"CA76NA 钠表 无样品报警","expect":"type:sodium-analyzer"}
+{"id":"un207","text":"在线钠离子分析仪 更换标液后测量误差大","expect":"type:sodium-analyzer"}
+{"id":"un208","text":"sodium analyzer calibration error","expect":"type:sodium-analyzer"}
+{"id":"un209","text":"在线硬度分析仪 读数异常","expect":"type:hardness-analyzer"}
+{"id":"un210","text":"在线总硬度分析仪 测量值不合理","expect":"type:hardness-analyzer"}
+{"id":"un211","text":"在线水硬度分析仪 故障","expect":"type:hardness-analyzer"}
+{"id":"un212","text":"水硬度在线分析仪 故障","expect":"type:hardness-analyzer"}
+{"id":"un213","text":"CA80HA 标定失败","expect":"type:hardness-analyzer"}
+{"id":"un214","text":"Hach AD4040 在线硬度分析仪 故障","expect":"type:hardness-analyzer"}
+{"id":"un215","text":"JENSPRIMA PACON 5000 在线硬度分析仪 故障","expect":"type:hardness-analyzer"}
+{"id":"un216","text":"便携式水硬度计 故障","expect":"unknown"}
+{"id":"un217","text":"便携式总硬度分析仪 故障","expect":"unknown"}
+{"id":"un218","text":"实验室总硬度分析仪 故障","expect":"unknown"}
+{"id":"un219","text":"台式水硬度仪 故障","expect":"unknown"}
+{"id":"un220","text":"总硬度试纸 显色异常","expect":"unknown"}
+{"id":"un221","text":"CA80HA 控制器主机 显示故障","expect":"unknown"}
+{"id":"un222","text":"软化水硬度超标 原因分析","expect":"unknown"}
+{"id":"un223","text":"锅炉水硬度超标原因分析","expect":"unknown"}
+{"id":"un224","text":"在线磷酸盐分析仪 故障","expect":"type:phosphate-analyzer"}

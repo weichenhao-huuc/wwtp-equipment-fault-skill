@@ -1405,68 +1405,102 @@
 {"id":"c1398","kind":"out_of_scope","text":"CA80SI 外置自动清洗系统 清洗泵故障","expect":null}
 {"id":"c1399","kind":"out_of_scope","text":"锅炉给水硅酸根超标 原因分析","expect":null}
 {"id":"c1400","kind":"out_of_scope","text":"在线磷酸盐分析仪 故障","expect":null}
-{"id": "c1401", "kind": "diagnose", "text": "Orion 2109XP Noisy", "expect": "fluoride-analyzer-thermo-orion-2109xp-noisy-reading"}
-{"id": "c1402", "kind": "diagnose", "text": "Orion 2109XP Excessive Drift", "expect": "fluoride-analyzer-thermo-orion-2109xp-excessive-drift"}
-{"id": "c1403", "kind": "diagnose", "text": "Orion 2109XP Low Flow Rate", "expect": "fluoride-analyzer-thermo-orion-2109xp-low-flow-rate"}
-{"id": "c1404", "kind": "diagnose", "text": "Orion 2109XP No Air Bubbles", "expect": "fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles"}
-{"id": "c1405", "kind": "diagnose", "text": "Orion 2109XP Does Not Calibrate Properly", "expect": "fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper"}
-{"id": "c1406", "kind": "diagnose", "text": "Orion 2109XP High Readings", "expect": "fluoride-analyzer-thermo-orion-2109xp-high-readings"}
-{"id": "c1407", "kind": "diagnose", "text": "Orion 2109XP Over-Range Readings", "expect": "fluoride-analyzer-thermo-orion-2109xp-over-range-readings"}
-{"id": "c1408", "kind": "diagnose", "text": "Orion 2109XP Low Readings", "expect": "fluoride-analyzer-thermo-orion-2109xp-low-readings"}
-{"id": "c1409", "kind": "diagnose", "text": "Orion 2109XP Default", "expect": "fluoride-analyzer-thermo-orion-2109xp-display-default"}
-{"id": "c1410", "kind": "diagnose", "text": "Orion 2109XP E028 POWER FAIL", "expect": "fluoride-analyzer-thermo-orion-2109xp-power-fail"}
-{"id": "c1411", "kind": "diagnose", "text": "Orion 2109XP E033 KEYPAD FAILURE", "expect": "fluoride-analyzer-thermo-orion-2109xp-keypad-failure"}
-{"id": "c1412", "kind": "diagnose", "text": "Orion 2109XP E034 CAL PASS INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect"}
-{"id": "c1413", "kind": "diagnose", "text": "Orion 2109XP E035 SYSTEM PASS INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect"}
-{"id": "c1414", "kind": "diagnose", "text": "Orion 2109XP E036 USER VALUE INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect"}
-{"id": "c1415", "kind": "diagnose", "text": "Orion 2109XP E037 POWER RETURN", "expect": "fluoride-analyzer-thermo-orion-2109xp-power-return"}
-{"id": "c1416", "kind": "diagnose", "text": "Orion 2109XP E040 BLANK INCORRECT", "expect": "fluoride-analyzer-thermo-orion-2109xp-blank-incorrect"}
-{"id": "c1417", "kind": "diagnose", "text": "Orion 2109XP E041 CALIBRATION TIMEOUT", "expect": "fluoride-analyzer-thermo-orion-2109xp-calibration-timeout"}
-{"id": "c1418", "kind": "diagnose", "text": "Orion 2109XP E042 INVALID SLOPE", "expect": "fluoride-analyzer-thermo-orion-2109xp-invalid-slope"}
-{"id": "c1419", "kind": "diagnose", "text": "Orion 2109XP E107 CALIBRATION DATA TOO CLOSE TOGETHER", "expect": "fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close"}
-{"id": "c1420", "kind": "diagnose", "text": "Orion 2109XP E004 DEFAULT VALUES", "expect": "fluoride-analyzer-thermo-orion-2109xp-default-values"}
-{"id": "c1421", "kind": "diagnose", "text": "Orion 2109XP E001 HARDWARE FAULT", "expect": "fluoride-analyzer-thermo-orion-2109xp-hardware-fault"}
-{"id": "c1422", "kind": "diagnose", "text": "Orion 2109XP E101 CH1 TEMP OUT OF RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range"}
-{"id": "c1423", "kind": "diagnose", "text": "Orion 2109XP E111 CH1 CAL DUE", "expect": "fluoride-analyzer-thermo-orion-2109xp-cal-due"}
-{"id": "c1424", "kind": "diagnose", "text": "Orion 2109XP E127 CH1 SOUT mA OVER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-sout-overrange"}
-{"id": "c1425", "kind": "diagnose", "text": "Orion 2109XP E128 CH1 SOUT mA UNDER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-sout-underrange"}
-{"id": "c1426", "kind": "diagnose", "text": "Orion 2109XP E129 CH1 TOUT mA OVER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-tout-overrange"}
-{"id": "c1427", "kind": "diagnose", "text": "Orion 2109XP E130 CH1 TOUT mA UNDER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-tout-underrange"}
-{"id": "c1428", "kind": "diagnose", "text": "Orion 2109XP E103 CH1 MEAS OVER RANGE", "expect": "fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error"}
-{"id": "c1429", "kind": "diagnose", "text": "Orion 2109XP E109 CH1 BAD SLOPE", "expect": "fluoride-analyzer-thermo-orion-2109xp-bad-slope"}
-{"id": "c1430", "kind": "diagnose", "text": "Orion 2109XP E113 CH1 CAL OVERDUE", "expect": "fluoride-analyzer-thermo-orion-2109xp-cal-overdue"}
-{"id": "c1431", "kind": "diagnose", "text": "Orion 2109XP E121 CH1 TEMP BROKEN", "expect": "fluoride-analyzer-thermo-orion-2109xp-temp-broken"}
-{"id": "c1432", "kind": "diagnose", "text": "Orion 2109XP E125 CH1 BAD OFFSET", "expect": "fluoride-analyzer-thermo-orion-2109xp-bad-offset"}
-{"id": "c1433", "kind": "out_of_scope", "text": "便携式氟离子计 读数漂移", "expect": null}
-{"id": "c1434", "kind": "out_of_scope", "text": "实验室氟离子计 校准失败", "expect": null}
-{"id": "c1435", "kind": "out_of_scope", "text": "氟离子选择性电极 单电极故障", "expect": null}
-{"id": "c1436", "kind": "out_of_scope", "text": "氟化物试纸 读数异常", "expect": null}
-{"id": "c1437", "kind": "out_of_scope", "text": "pH 计 玻璃电极故障", "expect": null}
-{"id": "c1438", "kind": "out_of_scope", "text": "在线氟化物分析仪 控制器主机 通信故障", "expect": null}
-{"id": "c1439", "kind": "out_of_scope", "text": "氟化物分析仪 外置采样泵故障", "expect": null}
-{"id": "c1440", "kind": "out_of_scope", "text": "加氟加药装置 计量泵故障", "expect": null}
-{"id": "c1441", "kind": "diagnose", "text": "CA76NA 标定后初始浓度过高", "expect": "sodium-analyzer-eh-ca76na-e1-c0-error"}
-{"id": "c1442", "kind": "diagnose", "text": "CA76NA E2 Delta U too large 标定电位差过大", "expect": "sodium-analyzer-eh-ca76na-e2-delta-u-too-large"}
-{"id": "c1443", "kind": "diagnose", "text": "CA76NA E3 STABW too large 标定标准偏差过大", "expect": "sodium-analyzer-eh-ca76na-e3-stabw-too-large"}
-{"id": "c1444", "kind": "diagnose", "text": "CA76NA E4 S Na too small 钠电极斜率过低", "expect": "sodium-analyzer-eh-ca76na-e4-s-na-too-small"}
-{"id": "c1445", "kind": "diagnose", "text": "CA76NA E5 S Na too large 钠电极斜率过高", "expect": "sodium-analyzer-eh-ca76na-e5-s-na-too-large"}
-{"id": "c1446", "kind": "diagnose", "text": "CA76NA E6 S pH too small pH电极斜率过低", "expect": "sodium-analyzer-eh-ca76na-e6-s-ph-too-small"}
-{"id": "c1447", "kind": "diagnose", "text": "CA76NA E7 S pH too large pH电极斜率过高", "expect": "sodium-analyzer-eh-ca76na-e7-s-ph-too-large"}
-{"id": "c1448", "kind": "diagnose", "text": "CA76NA E10 No Sample 集液器流量偏低无样品", "expect": "sodium-analyzer-eh-ca76na-e10-no-sample"}
-{"id": "c1449", "kind": "diagnose", "text": "CA76NA E20 Limit 钠浓度超限报警", "expect": "sodium-analyzer-eh-ca76na-e20-limit"}
-{"id": "c1450", "kind": "diagnose", "text": "CA76NA E30 No Reagent 供给容器标液不足", "expect": "sodium-analyzer-eh-ca76na-e30-no-reagent"}
-{"id": "c1451", "kind": "diagnose", "text": "CA76NA E31 Cal No Reagent 校准期间无标液", "expect": "sodium-analyzer-eh-ca76na-e31-cal-no-reagent"}
-{"id": "c1452", "kind": "diagnose", "text": "CA76NA E32 pH too small 碱化试剂瓶空 pH过低", "expect": "sodium-analyzer-eh-ca76na-e32-ph-too-small"}
-{"id": "c1453", "kind": "diagnose", "text": "CA76NA 首次标定误差", "expect": "sodium-analyzer-eh-ca76na-commissioning-first-calibration-error"}
-{"id": "c1454", "kind": "diagnose", "text": "CA76NA 换标液后标定不准", "expect": "sodium-analyzer-eh-ca76na-standard-replacement-air"}
-{"id": "c1455", "kind": "diagnose", "text": "CA76NA 碱化不足 钠测量异常", "expect": "sodium-analyzer-eh-ca76na-h-interference-low-ph"}
-{"id": "c1456", "kind": "out_of_scope", "text": "便携式钠离子计 故障", "expect": null}
-{"id": "c1457", "kind": "out_of_scope", "text": "实验室钠离子计 校准失败", "expect": null}
-{"id": "c1458", "kind": "out_of_scope", "text": "单支钠电极 斜率异常", "expect": null}
-{"id": "c1459", "kind": "out_of_scope", "text": "钠离子选择性电极 探头损坏", "expect": null}
-{"id": "c1460", "kind": "out_of_scope", "text": "火焰光度计 钠测量不准", "expect": null}
-{"id": "c1461", "kind": "out_of_scope", "text": "在线pH分析仪 电极故障", "expect": null}
-{"id": "c1462", "kind": "out_of_scope", "text": "在线电导率分析仪 读数异常", "expect": null}
-{"id": "c1463", "kind": "out_of_scope", "text": "钠分析仪 外置采样泵故障", "expect": null}
-{"id": "c1464", "kind": "out_of_scope", "text": "软化除盐加药装置 计量泵故障", "expect": null}
-{"id": "c1465", "kind": "out_of_scope", "text": "在线钠离子分析仪 控制器主机故障", "expect": null}
+{"id":"c1401","kind":"diagnose","text":"Orion 2109XP Noisy","expect":"fluoride-analyzer-thermo-orion-2109xp-noisy-reading"}
+{"id":"c1402","kind":"diagnose","text":"Orion 2109XP Excessive Drift","expect":"fluoride-analyzer-thermo-orion-2109xp-excessive-drift"}
+{"id":"c1403","kind":"diagnose","text":"Orion 2109XP Low Flow Rate","expect":"fluoride-analyzer-thermo-orion-2109xp-low-flow-rate"}
+{"id":"c1404","kind":"diagnose","text":"Orion 2109XP No Air Bubbles","expect":"fluoride-analyzer-thermo-orion-2109xp-no-air-bubbles"}
+{"id":"c1405","kind":"diagnose","text":"Orion 2109XP Does Not Calibrate Properly","expect":"fluoride-analyzer-thermo-orion-2109xp-calibration-not-proper"}
+{"id":"c1406","kind":"diagnose","text":"Orion 2109XP High Readings","expect":"fluoride-analyzer-thermo-orion-2109xp-high-readings"}
+{"id":"c1407","kind":"diagnose","text":"Orion 2109XP Over-Range Readings","expect":"fluoride-analyzer-thermo-orion-2109xp-over-range-readings"}
+{"id":"c1408","kind":"diagnose","text":"Orion 2109XP Low Readings","expect":"fluoride-analyzer-thermo-orion-2109xp-low-readings"}
+{"id":"c1409","kind":"diagnose","text":"Orion 2109XP Default","expect":"fluoride-analyzer-thermo-orion-2109xp-display-default"}
+{"id":"c1410","kind":"diagnose","text":"Orion 2109XP E028 POWER FAIL","expect":"fluoride-analyzer-thermo-orion-2109xp-power-fail"}
+{"id":"c1411","kind":"diagnose","text":"Orion 2109XP E033 KEYPAD FAILURE","expect":"fluoride-analyzer-thermo-orion-2109xp-keypad-failure"}
+{"id":"c1412","kind":"diagnose","text":"Orion 2109XP E034 CAL PASS INCORRECT","expect":"fluoride-analyzer-thermo-orion-2109xp-cal-password-incorrect"}
+{"id":"c1413","kind":"diagnose","text":"Orion 2109XP E035 SYSTEM PASS INCORRECT","expect":"fluoride-analyzer-thermo-orion-2109xp-system-password-incorrect"}
+{"id":"c1414","kind":"diagnose","text":"Orion 2109XP E036 USER VALUE INCORRECT","expect":"fluoride-analyzer-thermo-orion-2109xp-user-value-incorrect"}
+{"id":"c1415","kind":"diagnose","text":"Orion 2109XP E037 POWER RETURN","expect":"fluoride-analyzer-thermo-orion-2109xp-power-return"}
+{"id":"c1416","kind":"diagnose","text":"Orion 2109XP E040 BLANK INCORRECT","expect":"fluoride-analyzer-thermo-orion-2109xp-blank-incorrect"}
+{"id":"c1417","kind":"diagnose","text":"Orion 2109XP E041 CALIBRATION TIMEOUT","expect":"fluoride-analyzer-thermo-orion-2109xp-calibration-timeout"}
+{"id":"c1418","kind":"diagnose","text":"Orion 2109XP E042 INVALID SLOPE","expect":"fluoride-analyzer-thermo-orion-2109xp-invalid-slope"}
+{"id":"c1419","kind":"diagnose","text":"Orion 2109XP E107 CALIBRATION DATA TOO CLOSE TOGETHER","expect":"fluoride-analyzer-thermo-orion-2109xp-calibration-data-too-close"}
+{"id":"c1420","kind":"diagnose","text":"Orion 2109XP E004 DEFAULT VALUES","expect":"fluoride-analyzer-thermo-orion-2109xp-default-values"}
+{"id":"c1421","kind":"diagnose","text":"Orion 2109XP E001 HARDWARE FAULT","expect":"fluoride-analyzer-thermo-orion-2109xp-hardware-fault"}
+{"id":"c1422","kind":"diagnose","text":"Orion 2109XP E101 CH1 TEMP OUT OF RANGE","expect":"fluoride-analyzer-thermo-orion-2109xp-temp-out-of-range"}
+{"id":"c1423","kind":"diagnose","text":"Orion 2109XP E111 CH1 CAL DUE","expect":"fluoride-analyzer-thermo-orion-2109xp-cal-due"}
+{"id":"c1424","kind":"diagnose","text":"Orion 2109XP E127 CH1 SOUT mA OVER RANGE","expect":"fluoride-analyzer-thermo-orion-2109xp-sout-overrange"}
+{"id":"c1425","kind":"diagnose","text":"Orion 2109XP E128 CH1 SOUT mA UNDER RANGE","expect":"fluoride-analyzer-thermo-orion-2109xp-sout-underrange"}
+{"id":"c1426","kind":"diagnose","text":"Orion 2109XP E129 CH1 TOUT mA OVER RANGE","expect":"fluoride-analyzer-thermo-orion-2109xp-tout-overrange"}
+{"id":"c1427","kind":"diagnose","text":"Orion 2109XP E130 CH1 TOUT mA UNDER RANGE","expect":"fluoride-analyzer-thermo-orion-2109xp-tout-underrange"}
+{"id":"c1428","kind":"diagnose","text":"Orion 2109XP E103 CH1 MEAS OVER RANGE","expect":"fluoride-analyzer-thermo-orion-2109xp-measure-overrange-error"}
+{"id":"c1429","kind":"diagnose","text":"Orion 2109XP E109 CH1 BAD SLOPE","expect":"fluoride-analyzer-thermo-orion-2109xp-bad-slope"}
+{"id":"c1430","kind":"diagnose","text":"Orion 2109XP E113 CH1 CAL OVERDUE","expect":"fluoride-analyzer-thermo-orion-2109xp-cal-overdue"}
+{"id":"c1431","kind":"diagnose","text":"Orion 2109XP E121 CH1 TEMP BROKEN","expect":"fluoride-analyzer-thermo-orion-2109xp-temp-broken"}
+{"id":"c1432","kind":"diagnose","text":"Orion 2109XP E125 CH1 BAD OFFSET","expect":"fluoride-analyzer-thermo-orion-2109xp-bad-offset"}
+{"id":"c1433","kind":"out_of_scope","text":"便携式氟离子计 读数漂移","expect":null}
+{"id":"c1434","kind":"out_of_scope","text":"实验室氟离子计 校准失败","expect":null}
+{"id":"c1435","kind":"out_of_scope","text":"氟离子选择性电极 单电极故障","expect":null}
+{"id":"c1436","kind":"out_of_scope","text":"氟化物试纸 读数异常","expect":null}
+{"id":"c1437","kind":"out_of_scope","text":"pH 计 玻璃电极故障","expect":null}
+{"id":"c1438","kind":"out_of_scope","text":"在线氟化物分析仪 控制器主机 通信故障","expect":null}
+{"id":"c1439","kind":"out_of_scope","text":"氟化物分析仪 外置采样泵故障","expect":null}
+{"id":"c1440","kind":"out_of_scope","text":"加氟加药装置 计量泵故障","expect":null}
+{"id":"c1441","kind":"diagnose","text":"CA76NA 标定后初始浓度过高","expect":"sodium-analyzer-eh-ca76na-e1-c0-error"}
+{"id":"c1442","kind":"diagnose","text":"CA76NA E2 Delta U too large 标定电位差过大","expect":"sodium-analyzer-eh-ca76na-e2-delta-u-too-large"}
+{"id":"c1443","kind":"diagnose","text":"CA76NA E3 STABW too large 标定标准偏差过大","expect":"sodium-analyzer-eh-ca76na-e3-stabw-too-large"}
+{"id":"c1444","kind":"diagnose","text":"CA76NA E4 S Na too small 钠电极斜率过低","expect":"sodium-analyzer-eh-ca76na-e4-s-na-too-small"}
+{"id":"c1445","kind":"diagnose","text":"CA76NA E5 S Na too large 钠电极斜率过高","expect":"sodium-analyzer-eh-ca76na-e5-s-na-too-large"}
+{"id":"c1446","kind":"diagnose","text":"CA76NA E6 S pH too small pH电极斜率过低","expect":"sodium-analyzer-eh-ca76na-e6-s-ph-too-small"}
+{"id":"c1447","kind":"diagnose","text":"CA76NA E7 S pH too large pH电极斜率过高","expect":"sodium-analyzer-eh-ca76na-e7-s-ph-too-large"}
+{"id":"c1448","kind":"diagnose","text":"CA76NA E10 No Sample 集液器流量偏低无样品","expect":"sodium-analyzer-eh-ca76na-e10-no-sample"}
+{"id":"c1449","kind":"diagnose","text":"CA76NA E20 Limit 钠浓度超限报警","expect":"sodium-analyzer-eh-ca76na-e20-limit"}
+{"id":"c1450","kind":"diagnose","text":"CA76NA E30 No Reagent 供给容器标液不足","expect":"sodium-analyzer-eh-ca76na-e30-no-reagent"}
+{"id":"c1451","kind":"diagnose","text":"CA76NA E31 Cal No Reagent 校准期间无标液","expect":"sodium-analyzer-eh-ca76na-e31-cal-no-reagent"}
+{"id":"c1452","kind":"diagnose","text":"CA76NA E32 pH too small 碱化试剂瓶空 pH过低","expect":"sodium-analyzer-eh-ca76na-e32-ph-too-small"}
+{"id":"c1453","kind":"diagnose","text":"CA76NA 首次标定误差","expect":"sodium-analyzer-eh-ca76na-commissioning-first-calibration-error"}
+{"id":"c1454","kind":"diagnose","text":"CA76NA 换标液后标定不准","expect":"sodium-analyzer-eh-ca76na-standard-replacement-air"}
+{"id":"c1455","kind":"diagnose","text":"CA76NA 碱化不足 钠测量异常","expect":"sodium-analyzer-eh-ca76na-h-interference-low-ph"}
+{"id":"c1456","kind":"out_of_scope","text":"便携式钠离子计 故障","expect":null}
+{"id":"c1457","kind":"out_of_scope","text":"实验室钠离子计 校准失败","expect":null}
+{"id":"c1458","kind":"out_of_scope","text":"单支钠电极 斜率异常","expect":null}
+{"id":"c1459","kind":"out_of_scope","text":"钠离子选择性电极 探头损坏","expect":null}
+{"id":"c1460","kind":"out_of_scope","text":"火焰光度计 钠测量不准","expect":null}
+{"id":"c1461","kind":"out_of_scope","text":"在线pH分析仪 电极故障","expect":null}
+{"id":"c1462","kind":"out_of_scope","text":"在线电导率分析仪 读数异常","expect":null}
+{"id":"c1463","kind":"out_of_scope","text":"钠分析仪 外置采样泵故障","expect":null}
+{"id":"c1464","kind":"out_of_scope","text":"软化除盐加药装置 计量泵故障","expect":null}
+{"id":"c1465","kind":"out_of_scope","text":"在线钠离子分析仪 控制器主机故障","expect":null}
+{"id":"c1466","kind":"diagnose","text":"CA80HA 标定失效","expect":"hardness-analyzer-eh-ca80ha-calibration-fault"}
+{"id":"c1467","kind":"diagnose","text":"CA80HA 无法启动测量","expect":"hardness-analyzer-eh-ca80ha-cannot-start-measurement-calibration"}
+{"id":"c1468","kind":"diagnose","text":"CA80HA 风扇故障","expect":"hardness-analyzer-eh-ca80ha-cooling-fan-fault"}
+{"id":"c1469","kind":"diagnose","text":"CA80HA 电流输出故障","expect":"hardness-analyzer-eh-ca80ha-current-output-fault"}
+{"id":"c1470","kind":"diagnose","text":"CA80HA 设备故障 241","expect":"hardness-analyzer-eh-ca80ha-device-internal-fault"}
+{"id":"c1471","kind":"diagnose","text":"CA80HA 显示数值恒定不变","expect":"hardness-analyzer-eh-ca80ha-display-frozen-unresponsive"}
+{"id":"c1472","kind":"diagnose","text":"CA80HA 显示屏不亮","expect":"hardness-analyzer-eh-ca80ha-display-not-lit"}
+{"id":"c1473","kind":"diagnose","text":"CA80HA 电子模块故障","expect":"hardness-analyzer-eh-ca80ha-electronic-module-fault"}
+{"id":"c1474","kind":"diagnose","text":"CA80HA 电子插件温度高","expect":"hardness-analyzer-eh-ca80ha-electronic-module-overtemp"}
+{"id":"c1475","kind":"diagnose","text":"CA80HA 冷却加热故障","expect":"hardness-analyzer-eh-ca80ha-heating-cooling-fault"}
+{"id":"c1476","kind":"diagnose","text":"CA80HA 泄漏检测","expect":"hardness-analyzer-eh-ca80ha-leak-detection"}
+{"id":"c1477","kind":"diagnose","text":"CA80HA 液体警告","expect":"hardness-analyzer-eh-ca80ha-liquid-supply-low"}
+{"id":"c1478","kind":"diagnose","text":"CA80HA 液体管理器超时","expect":"hardness-analyzer-eh-ca80ha-metering-unit-fault"}
+{"id":"c1479","kind":"diagnose","text":"CA80HA 无样品","expect":"hardness-analyzer-eh-ca80ha-no-sample"}
+{"id":"c1480","kind":"diagnose","text":"CA80HA 保持激活","expect":"hardness-analyzer-eh-ca80ha-output-hold"}
+{"id":"c1481","kind":"diagnose","text":"CA80HA 光度计故障","expect":"hardness-analyzer-eh-ca80ha-photometer-fault"}
+{"id":"c1482","kind":"diagnose","text":"CA80HA 光度计温度高","expect":"hardness-analyzer-eh-ca80ha-photometer-temperature-fault"}
+{"id":"c1483","kind":"diagnose","text":"CA80HA 功率消耗故障","expect":"hardness-analyzer-eh-ca80ha-power-supply-fault"}
+{"id":"c1484","kind":"diagnose","text":"CA80HA 过程值超范围","expect":"hardness-analyzer-eh-ca80ha-process-value-out-of-spec"}
+{"id":"c1485","kind":"diagnose","text":"CA80HA 样品预热温度低","expect":"hardness-analyzer-eh-ca80ha-sample-preheat-temp-fault"}
+{"id":"c1486","kind":"diagnose","text":"CA80HA 电磁阀故障","expect":"hardness-analyzer-eh-ca80ha-solenoid-valve-fault"}
+{"id":"c1487","kind":"diagnose","text":"CA80HA 温度传感器故障","expect":"hardness-analyzer-eh-ca80ha-temperature-sensor-fault"}
+{"id":"c1488","kind":"diagnose","text":"CA80HA 不合理的测量值","expect":"hardness-analyzer-eh-ca80ha-unreasonable-measurement-value"}
+{"id":"c1489","kind":"diagnose","text":"CA80HA 泵管寿命到期","expect":"hardness-analyzer-eh-ca80ha-wear-parts-life"}
+{"id":"c1490","kind":"out_of_scope","text":"便携式水硬度计 故障","expect":null}
+{"id":"c1491","kind":"out_of_scope","text":"实验室总硬度分析仪 测值不准","expect":null}
+{"id":"c1492","kind":"out_of_scope","text":"手持式硬度计 读数异常","expect":null}
+{"id":"c1493","kind":"out_of_scope","text":"总硬度试纸 显色异常","expect":null}
+{"id":"c1494","kind":"out_of_scope","text":"EDTA 滴定管 硬度滴定异常","expect":null}
+{"id":"c1495","kind":"out_of_scope","text":"CA80HA 配套 CAT820 样品预处理单元 故障","expect":null}
+{"id":"c1496","kind":"out_of_scope","text":"CA80HA 控制器主机 显示屏故障","expect":null}
+{"id":"c1497","kind":"out_of_scope","text":"软化水硬度超标 原因分析","expect":null}
+{"id":"c1498","kind":"out_of_scope","text":"反渗透产水硬度升高原因分析","expect":null}
+{"id":"c1499","kind":"out_of_scope","text":"在线磷酸盐分析仪 故障","expect":null}
