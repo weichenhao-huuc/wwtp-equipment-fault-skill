@@ -638,3 +638,18 @@
 {"id": "i639", "text": "哈希在线氯化物分析仪 验证值超限", "expect": "line:chloride-analyzer-hach-ez3005sc"}
 {"id": "i640", "text": "EZ3005sc 在线氯离子分析仪 故障", "expect": "line:chloride-analyzer-hach-ez3005sc"}
 {"id": "i641", "text": "EZ3000sc 氯化物分析仪 测量通道超限", "expect": "line:chloride-analyzer-hach-ez3005sc"}
+{"id": "i642", "text": "在线铜分析仪 故障", "expect": "type:copper-analyzer"}
+{"id": "i643", "text": "铜离子在线分析仪 读数异常", "expect": "type:copper-analyzer"}
+{"id": "i644", "text": "在线总铜分析仪 报警", "expect": "type:copper-analyzer"}
+{"id": "i645", "text": "在线溶解铜分析仪 维护", "expect": "type:copper-analyzer"}
+{"id": "i646", "text": "在线总铜分析仪 结果不稳定", "expect": "type:copper-analyzer"}
+{"id": "i647", "text": "Hach EZ2302 总铜分析仪 故障", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i648", "text": "哈希在线铜分析仪 报警", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i649", "text": "EZ2302 铜分析仪 测量结果不稳定", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i650", "text": "哈希总铜分析仪 分配器报警", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i651", "text": "EZ2302 铜(II)分析仪 无样品", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i652", "text": "在线铜监测仪 电池电量耗尽", "expect": "type:copper-analyzer"}
+{"id": "i653", "text": "在线水质铜分析仪 计算报警", "expect": "type:copper-analyzer"}
+{"id": "i654", "text": "Hach EZ2302 copper analyzer alarm", "expect": "line:copper-analyzer-hach-ez2302"}
+{"id": "i655", "text": "在线铜表 故障", "expect": "type:copper-analyzer"}
+{"id": "i656", "text": "哈希 EZ2302 结果报警", "expect": "line:copper-analyzer-hach-ez2302"}

@@ -1668,3 +1668,29 @@
 {"id": "c1661", "kind": "out_of_scope", "text": "出厂水氯离子超标原因分析", "expect": null}
 {"id": "c1662", "kind": "out_of_scope", "text": "在线氟化物分析仪 故障", "expect": null}
 {"id": "c1663", "kind": "out_of_scope", "text": "实验室分光光度计 氯化物 测定异常", "expect": null}
+{"id": "c1664", "kind": "diagnose", "text": "EZ2302 铜分析仪 Event alarm No air pressure 无压缩空气", "expect": "copper-analyzer-hach-ez2302-air-pressure-event"}
+{"id": "c1665", "kind": "diagnose", "text": "EZ2302 铜分析仪 Battery discharged 显示屏电池耗尽", "expect": "copper-analyzer-hach-ez2302-battery-discharged"}
+{"id": "c1666", "kind": "diagnose", "text": "EZ2302 铜分析仪 Calculation alarm 计算报警 除零", "expect": "copper-analyzer-hach-ez2302-calculation-alarm"}
+{"id": "c1667", "kind": "diagnose", "text": "EZ2302 铜分析仪 DI Alarm 无气压 流量报警 外部组件 流量传感器", "expect": "copper-analyzer-hach-ez2302-di-alarm"}
+{"id": "c1668", "kind": "diagnose", "text": "EZ2302 铜分析仪 Dispenser alarm 分配器故障", "expect": "copper-analyzer-hach-ez2302-dispenser-alarm"}
+{"id": "c1669", "kind": "diagnose", "text": "EZ2302 铜分析仪 E-stop Reinitialize the dispenser 急停", "expect": "copper-analyzer-hach-ez2302-estop-dispenser"}
+{"id": "c1670", "kind": "diagnose", "text": "EZ2302 铜分析仪 No stream selected 未选择流路", "expect": "copper-analyzer-hach-ez2302-no-stream-selected"}
+{"id": "c1671", "kind": "diagnose", "text": "EZ2302 铜分析仪 Result alarm 结果报警 测值偏高", "expect": "copper-analyzer-hach-ez2302-result-alarm"}
+{"id": "c1672", "kind": "diagnose", "text": "EZ2302 铜分析仪 Sample alarm 样品报警 分析池内没有样品", "expect": "copper-analyzer-hach-ez2302-sample-alarm"}
+{"id": "c1673", "kind": "diagnose", "text": "EZ2302 铜分析仪 微型泵 蠕动泵 阀 分配器 分析结果不稳定", "expect": "copper-analyzer-hach-ez2302-unstable-fluidics"}
+{"id": "c1674", "kind": "diagnose", "text": "EZ2302 铜分析仪 试剂过期 分析结果不稳定", "expect": "copper-analyzer-hach-ez2302-unstable-reagents"}
+{"id": "c1675", "kind": "diagnose", "text": "EZ2302 铜分析仪 测量池搅拌异常 分析结果不稳定", "expect": "copper-analyzer-hach-ez2302-unstable-stirrer-tubing"}
+{"id": "c1676", "kind": "out_of_scope", "text": "便携式铜分析仪 故障", "expect": null}
+{"id": "c1677", "kind": "out_of_scope", "text": "实验室铜分析仪 测值不准", "expect": null}
+{"id": "c1678", "kind": "out_of_scope", "text": "手持式铜离子计 故障", "expect": null}
+{"id": "c1679", "kind": "out_of_scope", "text": "台式总铜分析仪 故障", "expect": null}
+{"id": "c1680", "kind": "out_of_scope", "text": "铜试纸 显色异常", "expect": null}
+{"id": "c1681", "kind": "out_of_scope", "text": "铜离子选择电极 单电极 故障", "expect": null}
+{"id": "c1682", "kind": "out_of_scope", "text": "原子吸收光谱仪 测铜 异常", "expect": null}
+{"id": "c1683", "kind": "out_of_scope", "text": "ICP-MS 铜元素测定 故障", "expect": null}
+{"id": "c1684", "kind": "out_of_scope", "text": "SC4500 控制器主机 显示故障", "expect": null}
+{"id": "c1685", "kind": "out_of_scope", "text": "外置样品预处理过滤系统 故障", "expect": null}
+{"id": "c1686", "kind": "out_of_scope", "text": "在线铜分析仪 加药系统 故障", "expect": null}
+{"id": "c1687", "kind": "out_of_scope", "text": "在线镍分析仪 故障", "expect": null}
+{"id": "c1688", "kind": "out_of_scope", "text": "电镀废水 铜离子 超标原因分析", "expect": null}
+{"id": "c1689", "kind": "out_of_scope", "text": "在线铝分析仪 故障", "expect": null}

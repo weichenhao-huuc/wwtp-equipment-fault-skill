@@ -1197,3 +1197,25 @@
 {"id": "up1185", "type": "chloride-analyzer", "answers": ["status", "questionable"], "expect_outcome": "o_questionable", "expect_level": "confirmed"}
 {"id": "up1186", "type": "chloride-analyzer", "answers": ["status", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up1187", "type": "chloride-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1188", "type": "copper-analyzer", "answers": ["unstable", "micropump"], "expect_outcome": "o_unstable_micropump", "expect_level": "confirmed"}
+{"id": "up1189", "type": "copper-analyzer", "answers": ["unstable", "peristaltic"], "expect_outcome": "o_unstable_peristaltic", "expect_level": "confirmed"}
+{"id": "up1190", "type": "copper-analyzer", "answers": ["unstable", "valve"], "expect_outcome": "o_unstable_valve", "expect_level": "confirmed"}
+{"id": "up1191", "type": "copper-analyzer", "answers": ["unstable", "stirrer"], "expect_outcome": "o_unstable_stirrer", "expect_level": "confirmed"}
+{"id": "up1192", "type": "copper-analyzer", "answers": ["unstable", "dispenser"], "expect_outcome": "o_unstable_dispenser", "expect_level": "confirmed"}
+{"id": "up1193", "type": "copper-analyzer", "answers": ["unstable", "tubing"], "expect_outcome": "o_unstable_tubing", "expect_level": "confirmed"}
+{"id": "up1194", "type": "copper-analyzer", "answers": ["unstable", "reagents"], "expect_outcome": "o_unstable_reagents", "expect_level": "confirmed"}
+{"id": "up1195", "type": "copper-analyzer", "answers": ["unstable", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1196", "type": "copper-analyzer", "answers": ["alarm", "estop"], "expect_outcome": "o_estop_dispenser", "expect_level": "confirmed"}
+{"id": "up1197", "type": "copper-analyzer", "answers": ["alarm", "result"], "expect_outcome": "o_result_alarm", "expect_level": "confirmed"}
+{"id": "up1198", "type": "copper-analyzer", "answers": ["alarm", "sample"], "expect_outcome": "o_sample_alarm", "expect_level": "confirmed"}
+{"id": "up1199", "type": "copper-analyzer", "answers": ["alarm", "dispenser"], "expect_outcome": "o_dispenser_alarm", "expect_level": "confirmed"}
+{"id": "up1200", "type": "copper-analyzer", "answers": ["alarm", "air"], "expect_outcome": "o_air_pressure", "expect_level": "confirmed"}
+{"id": "up1201", "type": "copper-analyzer", "answers": ["alarm", "di"], "expect_outcome": "o_di_alarm", "expect_level": "confirmed"}
+{"id": "up1202", "type": "copper-analyzer", "answers": ["alarm", "calculation"], "expect_outcome": "o_calculation", "expect_level": "confirmed"}
+{"id": "up1203", "type": "copper-analyzer", "answers": ["alarm", "stream"], "expect_outcome": "o_no_stream", "expect_level": "confirmed"}
+{"id": "up1204", "type": "copper-analyzer", "answers": ["alarm", "battery"], "expect_outcome": "o_battery", "expect_level": "confirmed"}
+{"id": "up1205", "type": "copper-analyzer", "answers": ["alarm", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1206", "type": "copper-analyzer", "answers": ["bias", "calibration"], "expect_outcome": "o_result_bias", "expect_level": "suspected"}
+{"id": "up1207", "type": "copper-analyzer", "answers": ["bias", "sample"], "expect_outcome": "o_sample_alarm", "expect_level": "confirmed"}
+{"id": "up1208", "type": "copper-analyzer", "answers": ["bias", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1209", "type": "copper-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

@@ -1,0 +1,52 @@
+id: copper-analyzer-hach-ez2302-estop-dispenser
+equipment: 在线铜分析仪（Hach EZ2302 总铜/铜(II) 比色法在线分析仪）
+applies_to:
+  brand: Hach（哈希）
+  series: EZ2302 在线总铜/铜(II)分析仪（EZ-series User Manual DOC0235290633_9ed + 型号方法/试剂表 DOC3135394197）
+  models:
+  - EZ2302（总铜 Total Cu 与铜(II) Cu(II)）
+title: EZ2302 铜分析仪急停后分配器停止——需重新初始化分配器
+phenomenon:
+  - EZ2302 铜分析仪 急停
+  - EZ2302 铜分析仪 E-stop
+  - EZ2302 Reinitialize the dispenser
+  - EZ2302 分配器不动作
+triage:
+- id: q1
+  ask: 核对 EZ2302 分析仪显示/记录中的报警或错误消息原文（Cu/总铜比色法）及已完成的检查，最符合哪一项？
+  why: 按主源手册第 9 节逐行区分可能原因与纠正措施；EZ2302 为比色法总铜/铜(II)分析仪，不把平台其他型号（pH 电极/滴定）原因套入；总铜消解与 Cu(II) 方法分别核对。
+  options:
+  - key: a
+    text: E-stop/ Reinitialize the dispenser!——急停后分配器停止需重新初始化（When Emergency stop is pushed, the dispenser stops and must be started again.）
+    conclude:
+    - c1
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按随机手册核对报警原文、诊断/状态画面与现场条件，不套用本条原因。
+causes:
+- id: c1
+  cause: E-stop/ Reinitialize the dispenser!——急停后分配器停止需重新初始化（When Emergency stop is pushed, the dispenser stops and must be started again.）
+  prior: high
+  confirm: 核对主源手册第 9 节消息「E-stop/ Reinitialize the dispenser!」及现场状态，按可能原因「When Emergency stop is pushed, the dispenser stops and must be started again.」逐项检查；检查分配器；按 F2 > Dispenser 重新启动分配器，确认急停已复位、分配器活塞与管路正常。
+  fix: 检查分配器；按 F2 > Dispenser 重新启动分配器，确认急停已复位、分配器活塞与管路正常。
+  note: 主源手册 Section 9 Troubleshooting（印刷页 51，PDF p53）；错误/警告消息：E-stop/ Reinitialize the dispenser!；可能原因：When Emergency stop is pushed, the dispenser stops and must be started again.。quote 为英文原文，中文为项目译文/操作整理，原文见手册摘录第 4 节与第 2 节 A2 表。
+  sources:
+  - type: manual
+    doc: copper-analyzer-hach-ez2302
+    section: Section 9 Troubleshooting 消息（p51–52）
+    quote: E-stop/ Reinitialize the dispenser!
+  - type: manual
+    doc: copper-analyzer-hach-ez2302
+    section: Section 9 Troubleshooting 可能原因（p51–52）
+    quote: When Emergency stop is pushed, the dispenser stops and must be started again.
+  - type: manual
+    doc: copper-analyzer-hach-ez2302
+    section: Section 9 Troubleshooting 纠正措施（p51–52）
+    quote: Examine the dispenser. Push F2 > Dispenser to start the dispenser again.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为 Hach EZ2302 在线比色法总铜/铜(II)分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂/清洗液大量泄漏或机柜异常时，立即停机断电并通知合格人员。手册安全门：仅允许合格人员执行安装、维护和故障排除；安装于室内、非危险、无腐蚀性流体、清洁干燥通风温控环境，不直射阳光/热源；进入分析仪前必须断电，维护前断电并防止运动部件夹手；化学品暴露风险须穿戴劳保、查阅当前 SDS/MSDS、化学品和废液（含铜/硝酸/氨水废液）按当地/区域/国家法规处置；如使用易燃试剂须远离热源火花明火、禁止饮食吸烟、局部排风/防爆电器照明、防静电；不混合新旧试剂，使用认证公司试剂，旧试剂按法规处置；更换玻璃组件（注射器等）防止割伤；更换保险丝前断电、同类型同电流规格、先查熔断原因（F3 1A、F4 3.15/4 A、F5 500 mA）；样品/溢流/排液/排气管对大气开放、不得加背压和堵塞；仪表空气必须干燥无油；总铜消解加热至 120 °C（可编程至 150 °C）、使用硝酸酸液存在高温/酸雾/化学灼伤风险，按手册防护并避免接触高温部件和酸液。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按主源手册 Section 8 维护（Table 10，印刷页 39–40）及 EZ2302 方法/试剂表：按周期查看活动报警、检查泄漏与故障、准备并更换试剂、清洁分析仪部件和排液管、更换蠕动泵管（具体周期按 Table 10；手册未给光源/泵管/单向阀/保险丝固定寿命的不补造）；EZ2302 方法/试剂表要求每 1 个月刷新试剂（除非另述），试剂冷藏、避光、不混新旧；酸溶液（1 M 总铜、0.25 M Cu）由 HNO3 65% 配制，Colour solution 含氨水/盐酸羟胺/双辛可宁酸二钾盐，REF1 为 0 mg/L Cu 去离子水，REF2 按量程配 0.30/0.75/1.50/3.0/12/30 mg/L Cu；清洗液为选配（facultative），需按现场试验确定清洗液和周期；Table 10 的电极检查/校准/更换项目属 pH/滴定平台，不适用于 EZ2302 比色法总铜/铜(II)分析仪；实际周期、试剂、清洗液和备件以随机手册、铭牌及现场规程为准，未知型号不套用 EZ2302 数值。

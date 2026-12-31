@@ -1,0 +1,192 @@
+# 通用在线铜分析仪（未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
+schema_version: 1
+id: copper-analyzer
+name: 在线铜分析仪（未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+- 本类型为在线铜（总铜/铜(II)/溶解铜）分析仪，可能采用湿化学光度比色、离子选择性电极、阳极溶出/伏安或在线原子吸收等原理；安装、维护和故障排除仅允许合格人员按随机手册和当地安全法规执行。
+- 存在化学、电气、高温和机械夹伤风险：进入分析仪/打开电气舱前必须断电并执行 LOTO；试剂、酸液（如硝酸）、碱液（如氨水）、标准液、清洗液和含铜废液须按 SDS/MSDS 穿戴劳保并交当地法规合规处置；不得混合新旧试剂；总铜消解/加热单元、比色/反应池、计量泵/柱塞泵/注射器、蠕动泵、阀和运动部件存在高温、酸碱腐蚀、压力/夹伤风险，维护前按随机手册降温、泄压、停机并防止误启动。
+- 出现漏电/触电、冒烟、焦糊、进水、异常声响、样品/试剂/清洗液大量泄漏、酸雾或高温异常、机械冲击损坏时，立即按现场规程停机断电、撤离人员并通知合格人员；可燃试剂须按随机手册防火防爆、通风、防静电；排液/溢流/排气管须对大气开放、不得加背压或堵塞；仪表空气须干燥无油。
+- 核对报警/错误/警告原文（区分报警、错误、警告、维护提示），按随机手册读取结果、校准、清洗、验证、压力/流量/阀/泵/光度计/电极状态；未知品牌/型号和原理不输出量程、LOD、精度、周期、样品温度/流量/压力/颗粒/浊度限值、消解温度/时间、试剂配方/浓度/消耗、校准/清洗/维护/更换周期、报警上下限、寿命、备件号或软件版本；不得跨品牌/型号/原理/形态（总铜/铜(II)/溶解铜）套用其他参数分析仪或同平台其他型号的阈值、故障和试剂。
+- 未确认报警原文、原因或现场条件，或涉及控制器/变送器主机、外置采样/预处理/过滤/消解/清洗/加药系统、便携式/实验室铜仪、铜离子计、单电极/探头、试纸/试剂盒、比色管、AAS/ICP/ICP-MS 等边界设备时，按观察项/边界处理，不猜测传感器或分析仪内部原因。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场报警或现象最接近哪一类？
+    options:
+      unstable:
+        text: 分析结果不稳定/波动/重复性差（Analysis results are unstable）
+        next: q_unstable
+      alarm:
+        text: 控制器/分析仪显示报警或错误消息（结果、样品、分配器、气压、DI、计算、无流路、电池等）
+        next: q_alarm
+      bias:
+        text: 读数持续偏高/偏低/无响应但没有错误或警告
+        next: q_bias
+      other:
+        text: 其他现象、无显示/断电或说不清
+        result: o_need_observation
+  q_unstable:
+    ask: 核对报警原文与现场已完成的检查：导致分析结果不稳定的最可能原因是哪一项？
+    options:
+      micropump:
+        text: 微型泵/试剂计量异常（试剂量不正确或管路有空气）
+        result: o_unstable_micropump
+      peristaltic:
+        text: 蠕动泵异常（排液泵/样品泵运行异常）
+        result: o_unstable_peristaltic
+      valve:
+        text: 阀异常（样品/REF1/REF2/清洗阀动作异常）
+        result: o_unstable_valve
+      stirrer:
+        text: 搅拌器异常（分析池内无磁力搅拌子或分析期间未搅拌）
+        result: o_unstable_stirrer
+      dispenser:
+        text: 分配器异常（分配器活塞未充满液体或管路有空气）
+        result: o_unstable_dispenser
+      tubing:
+        text: 分析池内管路位置不正确（排液管不在后侧/定位环内，其他管路未在液位上方）
+        result: o_unstable_tubing
+      reagents:
+        text: 试剂过期/失效（需更换试剂并冲洗/灌注管路）
+        result: o_unstable_reagents
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_alarm:
+    ask: 核对报警/错误消息原文：最符合哪一项？
+    options:
+      estop:
+        text: 急停/需重新初始化分配器（E-stop/Reinitialize the dispenser）
+        result: o_estop_dispenser
+      result:
+        text: 结果报警（测量结果高于或低于结果报警设定值）
+        result: o_result_alarm
+      sample:
+        text: 样品报警（分析开始时分析池内没有样品）
+        result: o_sample_alarm
+      dispenser:
+        text: 分配器报警（分配器故障）
+        result: o_dispenser_alarm
+      air:
+        text: 事件报警：无压缩空气/仪表空气
+        result: o_air_pressure
+      di:
+        text: DI 报警（无气压/流量报警，外部组件如流量传感器/气压传感器异常）
+        result: o_di_alarm
+      calculation:
+        text: 计算报警（计算结果编程错误或出现无穷大/除零）
+        result: o_calculation
+      stream:
+        text: 未选择流路（自动序列启动方法时未选择流路）
+        result: o_no_stream
+      battery:
+        text: 电池电量耗尽（显示电池放电，时间日期可能丢失）
+        result: o_battery
+      unclear:
+        text: 未核对报警原文或无法确认
+        result: o_need_observation
+  q_bias:
+    ask: 读数持续偏高/偏低/不响应时，已完成哪些核对？
+    options:
+      calibration:
+        text: 上次校准/斜率/标液或比对结果异常，或测量池/比色池不干净
+        result: o_result_bias
+      sample:
+        text: 样品管路/进样/预处理异常或样品本身无代表性
+        result: o_sample_alarm
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+outcomes:
+  o_unstable_micropump:
+    level: confirmed
+    title: 分析结果不稳定——微型泵/试剂计量异常
+    finding: 报警/现象为分析结果不稳定，原因列为微型泵故障（Micropump is defective），试剂计量不正确或管路中有空气。
+    action: 确认试剂计量正确且管路中无空气；检查微型泵动作/单向阀，按随机手册维护或更换微型泵单向阀；不自行拆修未授权部件。
+  o_unstable_peristaltic:
+    level: confirmed
+    title: 分析结果不稳定——蠕动泵异常
+    finding: 报警/现象为分析结果不稳定，原因列为蠕动泵故障（Peristaltic pump is defective）。
+    action: 确认排液泵和样品泵运行正常；检查蠕动泵管、卡位、堵塞或泄漏，按随机手册更换蠕动泵管；仍异常联系合格服务人员。
+  o_unstable_valve:
+    level: confirmed
+    title: 分析结果不稳定——阀异常
+    finding: 报警/现象为分析结果不稳定，原因列为阀故障（Valve is defective），涉及样品、REF1、REF2、清洗阀。
+    action: 确认样品、REF1、REF2、清洗阀动作正常，检查阀接线/堵塞/泄漏；按随机手册清洁或更换阀；仍异常联系合格服务人员。
+  o_unstable_stirrer:
+    level: confirmed
+    title: 分析结果不稳定——搅拌器异常
+    finding: 报警/现象为分析结果不稳定，原因列为搅拌器故障（Stirrer is defective）。
+    action: 检查分析池内是否有磁力搅拌子，分析期间溶液是否实际搅拌；按随机手册处理搅拌器/搅拌子，不自行拆修未授权部件。
+  o_unstable_dispenser:
+    level: confirmed
+    title: 分析结果不稳定——分配器异常
+    finding: 报警/现象为分析结果不稳定，原因列为分配器故障（Dispenser is defective），分配器活塞未充满液体或管路有空气。
+    action: 确认分配器活塞充满液体且管路无空气；检查分配器动作/注射器/阀，按随机手册排气、清洁或更换；仍异常联系合格服务人员。
+  o_unstable_tubing:
+    level: confirmed
+    title: 分析结果不稳定——分析池内管路位置不正确
+    finding: 报警/现象为分析结果不稳定，原因列为分析池内管路位置不正确（排液管未在分析池后侧和定位环内，其他管路未在液位上方）。
+    action: 按随机手册检查并调整分析池内管路位置：排液管在分析池后侧和定位环内，其他管路在液位上方；调整后重新确认测量稳定性。
+  o_unstable_reagents:
+    level: confirmed
+    title: 分析结果不稳定——试剂过期/失效
+    finding: 报警/现象为分析结果不稳定，原因列为试剂过期（The reagents have expired）。
+    action: 试剂瓶空时按随机手册准备新一套试剂，测量前冲洗/灌注所有管路；不混合新旧试剂，旧试剂按当地法规处置；核对试剂有效期/储存条件并记录更换。
+  o_estop_dispenser:
+    level: confirmed
+    title: 急停/需重新初始化分配器
+    finding: 按下急停时分配器停止，必须重新启动；报警/消息为 E-stop/Reinitialize the dispenser。
+    action: 检查分配器，按随机手册在软件菜单（如 F2 > Dispenser）重新启动分配器；确认急停原因已排除并记录，仍不能恢复联系合格服务人员。
+  o_result_alarm:
+    level: confirmed
+    title: 结果报警——测量结果超出设定上下限
+    finding: 测量结果高于或低于结果报警设定值（Result alarm，设置位置在结果报警菜单），可能涉及校准、样品浓度或测量池清洁度。
+    action: 核对上次校准是否正确（斜率是否正常）、样品浓度是否合适、测量池是否清洁（必要时清洗）；核对结果报警设定是否合理；不自行把报警上下限当通用值，必要时用标准液核对并联系合格服务人员。
+  o_sample_alarm:
+    level: confirmed
+    title: 样品报警——分析开始时分析池内无样品
+    finding: 分析开始时分析池内未检到样品（Sample alarm），可能涉及样品管路无样品/堵塞、阀动作异常、夹管阀管泄漏或未关闭、池内样品不足或光度计异常。
+    action: 检查样品管路是否有样品、管路是否堵塞，检查样品/清洗/排液阀动作和夹管阀管是否泄漏或不能保持关闭；确认分析池内样品充足且光度计正常；按随机手册清洁/更换管路或阀，仍异常联系合格服务人员。
+  o_dispenser_alarm:
+    level: confirmed
+    title: 分配器报警——分配器故障
+    finding: 报警消息为 Dispenser alarm，原因列为分配器故障（Dispenser is defective）。
+    action: 检查分配器，按随机手册在软件菜单（如 F2 > Dispenser）重新启动分配器；检查注射器/阀/管路是否存在空气、泄漏或卡涩；按手册维护或更换，仍不能恢复联系合格服务人员。
+  o_air_pressure:
+    level: confirmed
+    title: 事件报警——无压缩空气/仪表空气
+    finding: 报警消息为 Event alarm (No air pressure)，原因列为无压缩空气（There is no pressurized air）。
+    action: 检查压缩空气/仪表空气是否连接并开启，压力是否符合随机手册要求；仪表空气须干燥无油；无气压期间按现场规程停机/禁止自动控制并通知合格人员。
+  o_di_alarm:
+    level: confirmed
+    title: DI 报警——无气压/流量报警（外部组件异常）
+    finding: 报警消息为 DI Alarm (No air pressure, flow alarm)，原因列为外部组件故障（如流量传感器、气压传感器）。
+    action: 检查外部流量传感器、气压传感器及相关连接和状态；确认仪表空气/样品流量正常；不把外部组件或控制器故障套成分析仪内部原因，仍异常联系合格服务人员。
+  o_calculation:
+    level: confirmed
+    title: 计算报警——计算结果编程错误或无穷大/除零
+    finding: 报警消息为 Calculation alarm，原因为计算结果编程错误或测得无穷大结果（除零）。
+    action: 检查计算公式和测量输入（AI），核对方法/常数/量程设置；由授权人员在随机手册指导下修正计算配置并重新验证，不盲目改报警阈值。
+  o_no_stream:
+    level: confirmed
+    title: 未选择流路——自动序列启动时未选择流路
+    finding: 报警消息为 No stream selected，原因为自动序列启动方法时未选择流路。
+    action: 按随机手册在方法/播放列表/自动序列中选择至少一个流路后再启动方法；多流路外置阀组属边界，不并入分析仪本体。
+  o_battery:
+    level: confirmed
+    title: 电池电量耗尽——显示电池放电、时间日期可能丢失
+    finding: 报警消息为 Battery discharged，原因为显示屏电池放电；断电时时间和日期设置可能丢失。
+    action: 按随机手册更换显示屏电池（参考手册图示位置）；更换前记录当前方法/校准/时间日期配置，断电按规程执行，更换后核对时间日期和记录，避免静电损坏。
+  o_result_bias:
+    level: suspected
+    title: 读数持续偏高/偏低或异常——先核对校准、标液、测量池与样品
+    finding: 无明确报警/错误，仅表现为读数偏高、偏低或不响应；现有信息不足以确认具体原因，可能与校准/斜率、标液、测量池污染、样品代表性或前处理有关。
+    action: 按随机手册逐项核对上次校准/斜率、标液/质控样、测量池/比色池清洁度、试剂有效期与管路气泡、样品取样点/过滤/消解状态和测量单位（总铜/铜(II)/溶解铜）；用标准液核查并记录，不把总铜与溶解铜/铜(II)量程互套；仍不能确认联系合格服务人员。
+  o_need_observation:
+    level: suspected
+    title: 现象或原因尚不明确——先核对报警原文与基础信息
+    finding: 现有信息不足以确认报警/错误原文、原理、现场检查结果或是否属其他参数/边界设备。
+    action: 保持安全运行，输出异常时按现场规程改人工监测并通知运行人员；先记录分析仪/控制器报警原文、品牌型号/序列号、测量原理、结果与单位（总铜/铜(II)/溶解铜，mg/L Cu 等）、校准/试剂/维护记录、样品状态和现场照片；不猜测原因、不拆修分析仪、不输出未知型号的阈值、试剂配方、周期或备件号；涉及控制器主机、外置采样/预处理/清洗/加药、便携式/实验室铜仪、铜离子计/单电极/试纸/比色管、AAS/ICP 等按边界转专业人员处理。
