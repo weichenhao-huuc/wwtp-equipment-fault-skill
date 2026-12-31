@@ -1640,3 +1640,31 @@
 {"id": "c1633", "kind": "out_of_scope", "text": "污泥界面仪 外置清洗系统 反冲洗泵故障", "expect": null}
 {"id": "c1634", "kind": "out_of_scope", "text": "刮泥机 桥架 机械故障", "expect": null}
 {"id": "c1635", "kind": "out_of_scope", "text": "污泥界面仪 加药装置 计量泵故障", "expect": null}
+{"id": "c1636", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Parameter 1 calibration has failed! 校准失败", "expect": "chloride-analyzer-hach-ez3005sc-calibration-failed"}
+{"id": "c1637", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Electrode temperature is too high 电极加热块温度过高", "expect": "chloride-analyzer-hach-ez3005sc-electrode-temp-high-low"}
+{"id": "c1638", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Instrument error 仪器错误", "expect": "chloride-analyzer-hach-ez3005sc-instrument-error"}
+{"id": "c1639", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Instrument warning 仪器警告", "expect": "chloride-analyzer-hach-ez3005sc-instrument-warning"}
+{"id": "c1640", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 I/O communication has failed!", "expect": "chloride-analyzer-hach-ez3005sc-io-communication-failed"}
+{"id": "c1641", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 测量通道超出范围 Measurement channel 3 out of range", "expect": "chloride-analyzer-hach-ez3005sc-measurement-channel-out-of-range"}
+{"id": "c1642", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Measurement error 测量错误", "expect": "chloride-analyzer-hach-ez3005sc-measurement-error"}
+{"id": "c1643", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Measurements within limits 测量限值警告", "expect": "chloride-analyzer-hach-ez3005sc-measurement-limit-warning"}
+{"id": "c1644", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Measurement system error 测量系统错误", "expect": "chloride-analyzer-hach-ez3005sc-measurement-system-error"}
+{"id": "c1645", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 mV 值超出范围", "expect": "chloride-analyzer-hach-ez3005sc-mv-out-of-range"}
+{"id": "c1646", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Questionable measurement 测量环境存疑", "expect": "chloride-analyzer-hach-ez3005sc-questionable-measurement"}
+{"id": "c1647", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Reagent level is low. 试剂液位低", "expect": "chloride-analyzer-hach-ez3005sc-reagent-low-or-overdue"}
+{"id": "c1648", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Prognosys Tubing replacement 管路更换到期", "expect": "chloride-analyzer-hach-ez3005sc-replacement-due"}
+{"id": "c1649", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Examine sensor 1. 电极信号不稳定", "expect": "chloride-analyzer-hach-ez3005sc-sensor-signal-unstable"}
+{"id": "c1650", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Temperature sensor 1 connection has failed!", "expect": "chloride-analyzer-hach-ez3005sc-temperature-sensor-connection-failed"}
+{"id": "c1651", "kind": "diagnose", "text": "EZ3005sc 氯化物分析仪 Validation value is out of range! 验证值超出范围", "expect": "chloride-analyzer-hach-ez3005sc-validation-out-of-range"}
+{"id": "c1652", "kind": "out_of_scope", "text": "便携式氯化物分析仪 故障", "expect": null}
+{"id": "c1653", "kind": "out_of_scope", "text": "实验室氯离子分析仪 测值不准", "expect": null}
+{"id": "c1654", "kind": "out_of_scope", "text": "手持式氯离子测定仪 故障", "expect": null}
+{"id": "c1655", "kind": "out_of_scope", "text": "台式氯化物分析仪 故障", "expect": null}
+{"id": "c1656", "kind": "out_of_scope", "text": "氯化物试纸 显色异常", "expect": null}
+{"id": "c1657", "kind": "out_of_scope", "text": "氯离子选择电极 单电极 故障", "expect": null}
+{"id": "c1658", "kind": "out_of_scope", "text": "SC4500 控制器主机 显示故障", "expect": null}
+{"id": "c1659", "kind": "out_of_scope", "text": "Moduplex 多流路阀组 故障", "expect": null}
+{"id": "c1660", "kind": "out_of_scope", "text": "原水氯化物升高原因分析", "expect": null}
+{"id": "c1661", "kind": "out_of_scope", "text": "出厂水氯离子超标原因分析", "expect": null}
+{"id": "c1662", "kind": "out_of_scope", "text": "在线氟化物分析仪 故障", "expect": null}
+{"id": "c1663", "kind": "out_of_scope", "text": "实验室分光光度计 氯化物 测定异常", "expect": null}

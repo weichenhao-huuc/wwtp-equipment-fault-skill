@@ -1168,3 +1168,32 @@
 {"id": "up1156", "type": "sludge-blanket-analyzer", "answers": ["warning", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up1157", "type": "sludge-blanket-analyzer", "answers": ["no_display"], "expect_outcome": "o_controller_boundary", "expect_level": "suspected"}
 {"id": "up1158", "type": "sludge-blanket-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1159", "type": "chloride-analyzer", "answers": ["measure", "sensor"], "expect_outcome": "o_sensor_signal", "expect_level": "confirmed"}
+{"id": "up1160", "type": "chloride-analyzer", "answers": ["measure", "mv"], "expect_outcome": "o_mv_range", "expect_level": "confirmed"}
+{"id": "up1161", "type": "chloride-analyzer", "answers": ["measure", "validation"], "expect_outcome": "o_validation", "expect_level": "confirmed"}
+{"id": "up1162", "type": "chloride-analyzer", "answers": ["measure", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1163", "type": "chloride-analyzer", "answers": ["reagent", "low"], "expect_outcome": "o_reagent_low", "expect_level": "confirmed"}
+{"id": "up1164", "type": "chloride-analyzer", "answers": ["reagent", "overdue"], "expect_outcome": "o_reagent_overdue", "expect_level": "confirmed"}
+{"id": "up1165", "type": "chloride-analyzer", "answers": ["reagent", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1166", "type": "chloride-analyzer", "answers": ["range_temp", "channel"], "expect_outcome": "o_channel", "expect_level": "confirmed"}
+{"id": "up1167", "type": "chloride-analyzer", "answers": ["range_temp", "high"], "expect_outcome": "o_temp_high", "expect_level": "confirmed"}
+{"id": "up1168", "type": "chloride-analyzer", "answers": ["range_temp", "low"], "expect_outcome": "o_temp_low", "expect_level": "confirmed"}
+{"id": "up1169", "type": "chloride-analyzer", "answers": ["range_temp", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1170", "type": "chloride-analyzer", "answers": ["hardware", "io"], "expect_outcome": "o_io", "expect_level": "suspected"}
+{"id": "up1171", "type": "chloride-analyzer", "answers": ["hardware", "tsen"], "expect_outcome": "o_temp_sensor_conn", "expect_level": "confirmed"}
+{"id": "up1172", "type": "chloride-analyzer", "answers": ["hardware", "cal"], "expect_outcome": "o_cal_fail", "expect_level": "confirmed"}
+{"id": "up1173", "type": "chloride-analyzer", "answers": ["hardware", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1174", "type": "chloride-analyzer", "answers": ["status", "replacement", "tubing"], "expect_outcome": "o_tubing", "expect_level": "confirmed"}
+{"id": "up1175", "type": "chloride-analyzer", "answers": ["status", "replacement", "micropump"], "expect_outcome": "o_micropump", "expect_level": "confirmed"}
+{"id": "up1176", "type": "chloride-analyzer", "answers": ["status", "replacement", "chemicals"], "expect_outcome": "o_chemicals", "expect_level": "confirmed"}
+{"id": "up1177", "type": "chloride-analyzer", "answers": ["status", "replacement", "electrode"], "expect_outcome": "o_electrode", "expect_level": "confirmed"}
+{"id": "up1178", "type": "chloride-analyzer", "answers": ["status", "replacement", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1179", "type": "chloride-analyzer", "answers": ["status", "instrument_error"], "expect_outcome": "o_instrument_error", "expect_level": "suspected"}
+{"id": "up1180", "type": "chloride-analyzer", "answers": ["status", "instrument_warning"], "expect_outcome": "o_instrument_warning", "expect_level": "suspected"}
+{"id": "up1181", "type": "chloride-analyzer", "answers": ["status", "blank_solution", "system"], "expect_outcome": "o_system_error", "expect_level": "suspected"}
+{"id": "up1182", "type": "chloride-analyzer", "answers": ["status", "blank_solution", "measurement"], "expect_outcome": "o_measurement_error", "expect_level": "suspected"}
+{"id": "up1183", "type": "chloride-analyzer", "answers": ["status", "blank_solution", "limits"], "expect_outcome": "o_limit_warning", "expect_level": "suspected"}
+{"id": "up1184", "type": "chloride-analyzer", "answers": ["status", "blank_solution", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1185", "type": "chloride-analyzer", "answers": ["status", "questionable"], "expect_outcome": "o_questionable", "expect_level": "confirmed"}
+{"id": "up1186", "type": "chloride-analyzer", "answers": ["status", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1187", "type": "chloride-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

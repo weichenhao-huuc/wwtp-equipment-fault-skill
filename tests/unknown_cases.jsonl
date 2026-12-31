@@ -275,3 +275,23 @@
 {"id": "un272", "text": "SONATAX sc 湿气报警", "expect": "type:sludge-blanket-analyzer"}
 {"id": "un273", "text": "sludge blanket analyzer", "expect": "type:sludge-blanket-analyzer"}
 {"id": "un274", "text": "超声波污泥界面仪 更换刮刷条提醒", "expect": "type:sludge-blanket-analyzer"}
+{"id": "un275", "text": "在线氯化物分析仪 读数异常", "expect": "type:chloride-analyzer"}
+{"id": "un276", "text": "在线氯离子分析仪 故障", "expect": "type:chloride-analyzer"}
+{"id": "un277", "text": "氯离子在线分析仪 报警", "expect": "type:chloride-analyzer"}
+{"id": "un278", "text": "在线氯化物监测仪 校准失败", "expect": "type:chloride-analyzer"}
+{"id": "un279", "text": "online chloride analyzer error", "expect": "type:chloride-analyzer"}
+{"id": "un280", "text": "氯化物分析仪 测量通道超限", "expect": "type:chloride-analyzer"}
+{"id": "un281", "text": "EZ3005sc 电极信号异常", "expect": "type:chloride-analyzer"}
+{"id": "un282", "text": "Hach EZ3005sc 校准失败", "expect": "type:chloride-analyzer"}
+{"id": "un283", "text": "便携式氯化物分析仪 故障", "expect": "unknown"}
+{"id": "un284", "text": "实验室氯离子分析仪 故障", "expect": "unknown"}
+{"id": "un285", "text": "手持式氯离子测定仪 故障", "expect": "unknown"}
+{"id": "un286", "text": "台式氯化物分析仪 故障", "expect": "unknown"}
+{"id": "un287", "text": "氯化物试纸 显色异常", "expect": "unknown"}
+{"id": "un288", "text": "高氯酸盐分析仪 故障", "expect": "unknown"}
+{"id": "un289", "text": "EZ3000sc 故障", "expect": "unknown"}
+{"id": "un290", "text": "SC4500 控制器主机 显示故障", "expect": "unknown"}
+{"id": "un291", "text": "原水氯化物升高原因分析", "expect": "unknown"}
+{"id": "un292", "text": "过滤后氯离子超标原因分析", "expect": "unknown"}
+{"id": "un293", "text": "氯离子选择电极 单电极 故障", "expect": "unknown"}
+{"id": "un294", "text": "Moduplex 多流路阀组 故障", "expect": "unknown"}

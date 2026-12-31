@@ -1,0 +1,69 @@
+# 任务184 Hach EZ3005sc 氯化物分析仪：EZ3005sc 氯化物分析仪参数 1 校准失败——斜率或 REF1/REF2 超限
+id: chloride-analyzer-hach-ez3005sc-calibration-failed
+equipment: 在线氯化物（氯离子）分析仪（Hach EZ3000sc 系列 EZ3005sc ISE 分析仪）
+applies_to:
+  brand: Hach（哈希）
+  series: EZ3000 系列 ISE 平台在线氯化物分析仪（EZ3005sc；EZ3000sc User Manual DOC343.98.90845 + EZ3005sc 技术数据表 DOC053.52.35186）
+  models:
+  - EZ3005sc（氯化物，EZ3000 系列 ISE 平台）
+title: EZ3005sc 氯化物分析仪参数 1 校准失败——斜率或 REF1/REF2 超限
+phenomenon:
+- Parameter 1 calibration has failed
+- 斜率超限
+- REF1 REF2 超限
+- EZ3005sc 校准报警
+triage:
+- id: q1
+  ask: 核对 EZ3005sc 氯化物分析仪显示/记录中的 Warning/Error/Prognosys 消息原文及已完成的检查，最符合哪一项？
+  why: 按主源手册第 9 节 Table 10/11/12 逐行区分可能原因与纠正措施；Table 12 空白 Solution 照原文不补造，不把氟化物或其他机型消息套到 EZ3005sc。
+  options:
+  - key: a
+    text: Parameter 1 calibration has failed!——参数 1 校准失败（斜率或 REF1/REF2 超限）（The slope is out of range and/or the REF1 and REF2 solutions are out of range.）
+    conclude:
+    - c1
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: 当前不符合本条定义；先按随机手册核对消息原文、诊断/状态画面与现场条件，不套用本条原因。
+causes:
+- id: c1
+  cause: Parameter 1 calibration has failed!——参数 1 校准失败（斜率或 REF1/REF2 超限）（The slope is out of range and/or the REF1 and REF2 solutions are out of range.）
+  prior: high
+  confirm: 核对主源手册第 9 节消息「Parameter 1 calibration has failed!」及现场状态，按可能原因「The slope is out of range and/or the REF1 and REF2 solutions are out of range.」逐项检查；校准失败时原校准配置保留；检查管路安装（p35）、分析仪运行（参比液是否加入流通池）、REF1/REF2 是否匹配正确量程且配制正确；排除后按手册重新校准，不擅自篡改校准配置。
+  fix: 校准失败时原校准配置保留；检查管路安装（p35）、分析仪运行（参比液是否加入流通池）、REF1/REF2 是否匹配正确量程且配制正确；排除后按手册重新校准，不擅自篡改校准配置。
+  note: 主源手册 Section 9 Troubleshooting（印刷页 61，PDF p61）；消息：Parameter 1 calibration has failed!；可能原因：The slope is out of range and/or the REF1 and REF2 solutions are out of range.。原文明确校准失败时保留原校准配置（former calibration configurations are kept），不得写成沿用新校准参数。 quote 为英文原文，中文为项目译文/操作整理，原文见手册摘录第 4 节与第 2 节 A2 表。
+  sources:
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 消息（p61）
+    quote: Parameter 1 calibration has failed!
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 可能原因（p61）
+    quote: The slope is out of range and/or the REF1 and REF2 solutions are out of range.
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 纠正措施（p61）
+    quote: If a calibration failure occurs, the former calibration configurations are kept.
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 纠正措施（p61）
+    quote: Make sure that the tubing is correctly installed.
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 纠正措施（p61）
+    quote: Refer to Plumb the solutions and sample on page 35.
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 纠正措施（p61）
+    quote: Examine the analyzer operation (e.g., is the reference solution added to the flow cell).
+  - type: manual
+    doc: chloride-analyzer-hach-ez3005sc
+    section: Table 10/11/12 纠正措施（p61）
+    quote: Make sure that the REF1 and REF2 solutions are for the correct range and correctly prepared.
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线 ISE 氯化物（氯离子）分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂/清洗液大量泄漏或分析仪异常时，立即停机断电并通知合格人员。手册安全门：仅允许合格人员执行安装、维护、故障排除；维护/维修前必须断电并防电击，运动部件夹手危险禁止触碰；接触试剂、参比液、清洗液、样品和废液按实验室安全规程/SDS 佩戴护目镜、防护手套、防护服，废液按当地法规处置；可燃试剂防火防爆、通风、防静电；不得混合新旧试剂；使用认证公司/厂家专用试剂或按随机 Method & Reagent Sheet 配制；更换保险丝仅用同类型同额定电流并先查熔断原因（F3 1A T、F4 3.15A T、F5 不使用）；仅用原厂认可备件；安装于室内非危险、清洁干燥通风温控环境，远离直射阳光/热源。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按主源手册 Section 8（Table 8，印刷页 50–51，按列位置核对）：1 天及按需查看报警/警告与泄漏/故障；30 天准备/更换试剂与校准；7/30 天清洁分析仪部件；90 天校准、更换管路和清洁部件；6 个月更换氯离子/氟离子电极；1 年校准并更换微型泵鸭嘴阀；按需清洁排液管、更换保险丝。p52 试剂寿命计数器可设 14/28/56/84 天（默认 28 天）；p53 每 90 天更换样品/Ref1/Ref2/清洗液管路及排液管；p55 微泵鸭嘴阀计数设 1 年；p56 电极计数设 6 个月并校准；p58 更换保险丝前断电。实际周期、试剂配方/浓度和备件号以随机手册/铭牌及 Method & Reagent Sheet 为准，未知型号不套用 EZ3005sc 数值。

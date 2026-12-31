@@ -630,3 +630,11 @@
 {"id": "i631", "text": "SONATAX sc 报 SENSOR MEASURE", "expect": "line:sludge-blanket-analyzer-hach-sonatax-sc"}
 {"id": "i632", "text": "sludge blanket analyzer", "expect": "type:sludge-blanket-analyzer"}
 {"id": "i633", "text": "超声波污泥界面仪 角度报警", "expect": "type:sludge-blanket-analyzer"}
+{"id": "i634", "text": "在线氯化物分析仪 故障", "expect": "type:chloride-analyzer"}
+{"id": "i635", "text": "在线氯离子分析仪 读数异常", "expect": "type:chloride-analyzer"}
+{"id": "i636", "text": "氯离子在线分析仪 报警", "expect": "type:chloride-analyzer"}
+{"id": "i637", "text": "EZ3005sc 电极信号异常", "expect": "line:chloride-analyzer-hach-ez3005sc"}
+{"id": "i638", "text": "Hach EZ3005sc 校准失败", "expect": "line:chloride-analyzer-hach-ez3005sc"}
+{"id": "i639", "text": "哈希在线氯化物分析仪 验证值超限", "expect": "line:chloride-analyzer-hach-ez3005sc"}
+{"id": "i640", "text": "EZ3005sc 在线氯离子分析仪 故障", "expect": "line:chloride-analyzer-hach-ez3005sc"}
+{"id": "i641", "text": "EZ3000sc 氯化物分析仪 测量通道超限", "expect": "line:chloride-analyzer-hach-ez3005sc"}
