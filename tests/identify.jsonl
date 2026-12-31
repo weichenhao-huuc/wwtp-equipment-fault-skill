@@ -617,3 +617,10 @@
 {"id":"i619","text":"哈希总锰在线分析仪 报警","expect":"line:manganese-analyzer-hach-ez-sc"}
 {"id":"i620","text":"EZ1025sc 在线溶解锰分析仪 故障","expect":"line:manganese-analyzer-hach-ez-sc"}
 {"id":"i621","text":"EZ2725sc 未选择样品流","expect":"line:manganese-analyzer-hach-ez-sc"}
+
+{"id": "i622", "text": "在线铝分析仪 CA80AL", "expect": "line:aluminum-analyzer-eh-ca80al"}
+{"id": "i623", "text": "E+H CA80AL 铝离子分析仪", "expect": "line:aluminum-analyzer-eh-ca80al"}
+{"id": "i624", "text": "在线铝分析仪 故障", "expect": "type:aluminum-analyzer"}
+{"id": "i625", "text": "铝分析仪 标定失败", "expect": "type:aluminum-analyzer"}
+{"id": "i626", "text": "aluminum analyzer", "expect": "type:aluminum-analyzer"}
+{"id": "i627", "text": "CA80AL 光度比色法铝离子分析仪 比色皿污染", "expect": "line:aluminum-analyzer-eh-ca80al"}

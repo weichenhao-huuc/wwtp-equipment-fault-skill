@@ -97,6 +97,7 @@ CARD_TO_TYPE = {
     "alkalinity_analyzer": "alkalinity-analyzer",
     "fluoride_analyzer": "fluoride-analyzer",
     "sodium_analyzer": "sodium-analyzer",
+    "aluminum_analyzer": "aluminum-analyzer",
     "nitrite_analyzer": "nitrite-analyzer",
     "toc_analyzer": "toc-analyzer",
     "nitrate_analyzer": "nitrate-analyzer",

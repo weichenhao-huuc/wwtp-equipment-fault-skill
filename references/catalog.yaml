@@ -2824,6 +2824,48 @@ categories:
               - nitrite-analyzer-eh-ca80no-no-sample
               - nitrite-analyzer-eh-ca80no-process-value-out-of-spec
 
+      - id: aluminum-analyzer
+        name: 在线铝分析仪（在线铝离子/总铝/溶解铝监测，湿化学光度比色法）
+        status: active
+        aka: [在线铝分析仪, 在线铝离子分析仪, 在线总铝分析仪, 总铝在线分析仪, 铝离子在线分析仪, 在线铝监测仪, 在线溶解铝分析仪, 水中铝在线分析仪, 在线铝含量分析仪, 在线水质铝分析仪, 铝离子分析仪, 铝分析仪, 在线铝表, 铝表, aluminum analyzer, aluminum analyser, aluminium analyzer, aluminium analyser, online aluminum analyzer, online aluminium analyser, total aluminum analyzer, dissolved aluminum analyzer, aluminum ion analyzer, aluminum monitor, E+H CA80AL, Endress+Hauser CA80AL, 恩德斯豪斯 CA80AL, Liquiline System CA80AL, CA80AL, aluminum-analyzer]
+        typical_locations: [自来水厂沉淀/过滤出水监测点, 污水处理厂化学除磷/磷酸盐沉淀控制点, 污水处理厂沉淀监测点, 给水处理厂铝盐混凝剂投加后出水监测点, 饮用水/工业用水水质监测点, 在线监测仪表间]
+        traits: [在线铝分析仪, 湿化学光度比色法铝离子分析仪, 光度计/比色皿/光学窗口/光源, 液体管理器/定量柱塞泵/软管系统, 试剂 RB/RK/RN 与标液 S1/清洗液 C, 试剂/标液 CY80AL、清洗液 CY800, 试剂瓶/标液瓶/清洗液瓶, 可选集液器与液位检测, 样品预热/冷却/加热模块, 分析仪电子模块/基本模块/背板/显示/模拟量与继电器输出, 测量范围 15...1000 µg/l（ppb）Al, 可选稀释单元系数 1/5/10/20, 故障与诊断代码 216/241/242/243/261/262/263/304/305/306/335/337/360/361/362/363/364/365/370/373/380/381/385/386/714/715/716/717/718/719/726/727/731/732/733/930/940/941/951-958]
+        excludes: [便携式/实验室/手持/台式/离线铝分析仪, 铝离子计/铝测定仪, 试纸/试剂盒/比色管, 实验室分光光度计/比色计/离子色谱/原子吸收AAS/电感耦合等离子体ICP, 铁/锰/铜/锌/镍/铬/铅/砷/汞/镉/硬度/碱度/硅酸盐/氟化物/钠/亚硝酸盐/硝酸盐/氨氮/总氮/总磷/COD/TOC/UV254/磷酸盐/pH/ORP/电导率/余氯/溶解氧/浊度/悬浮物等其他参数分析仪, 控制器/变送器主机, 外置采样泵/采样系统, 独立过滤/预处理/消解/清洗/恒温/冷却/脱气/流通池系统（含CAT8x0样品预处理单元）, PLC/控制柜, 加药/投加系统/调节阀, 可选Memosens传感器和其他参数通道, 其他品牌/型号]
+        note: >-
+          当前只收 Endress+Hauser Liquiline System CA80AL 在线铝分析仪（光度比色法铝离子分析仪）一条 active 系列；不含 Hach EZ-series Aluminum、Hach 在线铝/总铝、WTW TresCon 铝/金属模块或国产等其他品牌/型号，不含便携式/实验室/手持/台式/离线铝分析仪、铝离子计/铝测定仪、试纸/试剂盒/比色管、实验室分光光度计/比色计/离子色谱/原子吸收（AAS）/电感耦合等离子体（ICP）。只收 CA80AL 在线铝分析仪本体及手册所列分析仪侧组成：机柜型/开放式/立柜型/户外安装型外壳（带或不带冷却单元/试剂保温箱）、窗口、冷却通风口、托盘、光度计/比色皿/光学窗口/光源、液体管理器与定量柱塞泵、软管系统、试剂瓶/标液瓶/清洗液瓶（CY80AL/CY800）、可选集液器（带液位检测/电磁阀）、样品预热/冷却/加热模块、电子模块/基本模块/背板、显示屏与操作按键、模拟量/继电器/数字量输入输出/现场总线接口、诊断菜单。CA80AL 最多可接 4 路可选 Memosens 传感器及可选 I/O，本线只收铝/Al 测量、校准、诊断及分析仪本体硬件，其他参数通道、可选传感器、可选 I/O、控制器、CAT8x0 样品预处理单元与外部清洗/加药均列边界。主源为 E+H 官方 bdih-download.endress.com 公开完整中文操作手册 BA01585C/28/ZH/06.24-00（2024-04-30，自版本 01.12.00 起生效，PDF 174 页，7,717,786 B）：湿化学光度比色法；测量变量 Al [µg/l、ppb]，测量范围 15...1000 µg/l（ppb）Al，带稀释单元（选配）设置量程 15…1000 µg/l（ppb）、稀释系数 1/5/10/20，对应有效量程 15…1000/75…5000/150…10000/300…20000 µg/l（ppb）Al；最大测量误差为最大量程的 2%（稀释系数 5 再增加 2.0%）；重复性 <300 µg/l ±10 µg/l、300...1000 µg/l ±20 µg/l（稀释系数 5 再增加 1.5%）；测量间隔连续测量 10.5 分钟、可设置 10 分钟至 24 小时；样品消耗量无稀释单元 20.5 ml/测量，有稀释单元样品 18…22 ml、稀释水 17…21 ml/测量；样品温度 4…40 °C，样品均匀性低含固量均匀水溶液（浊度小于 50 FNU），样品 pH <6，样品供给常压，环境温度非户外 +5...+40 °C/户外 -20...+40 °C，相对湿度 10…95% 无冷凝，防护 IP55/TYPE 3R，供电 100...120 V AC/200...240 V AC 或 24 V DC（24 V DC 不可用于户外安装型），50/60 Hz；以上仅 CA80AL 手册数值，不套其他品牌/型号，不混写 µg/L、ppb 与 mg/L 单位；手册未写明显色剂化学成分或测定波长，不补造。故障表：11.1.3 设备类故障 22 行全部入线；11.6.1 常规设备诊断信息共 93 行，纳入分析仪本体相关 39 行（代码 216、241、242、243、261、262、263、304、305、306、335、337、360、361、362、363、364、365、370、373、380、381、385、386、714、715、716、717、718、719、726、727、731、732、733、930、940、941、951-958），排除平台 IT/日志/SD/配置/语言/固件升级、可选传感器/可选 I/O/算术/控制器、CAT8x0 样品预处理（367/565/729/730/931/936）及其他参数通道（990–994）等 54 行；共 21 条条目 / 61 条原因。案例：同品牌同型号 CA80AL 四要素公开现场故障案例 0 篇；C3 近失只作边界，不硬挂、不套数值、不计型号级覆盖；21 条条目/61 条原因全部零案例。
+        lines:
+          - id: aluminum-analyzer-eh-ca80al
+            brand: Endress+Hauser（E+H，恩德斯豪斯）
+            series: Liquiline System CA80AL 光度比色法铝分析仪（BA01585C/28/ZH/06.24-00）
+            models: ["CA80AL（机柜型，壁挂/底座安装）", "CA80AL（开放式）", "CA80AL（立柜型）", "CA80AL（户外安装型）"]
+            status: active
+            manual: aluminum-analyzer-eh-ca80al
+            aliases: [Endress+Hauser CA80AL, E+H CA80AL, 恩德斯豪斯 CA80AL, Liquiline System CA80AL, CA80AL 铝分析仪, CA80AL 铝离子分析仪, CA80AL 在线铝分析仪, CA80AL, aluminum-analyzer-eh-ca80al]
+            note: >-
+              当前只收 Endress+Hauser Liquiline System CA80AL 在线铝分析仪一条 active 系列；不含 Hach EZ-series Aluminum、Hach 在线铝/总铝、WTW TresCon 铝/金属模块或国产等其他品牌/型号。分析仪本体及手册所列分析仪侧组成（外壳/光度计/比色皿/光源、液体管理器/定量柱塞泵/软管、试剂瓶/标液瓶/清洗液瓶、可选集液器、样品预热/冷却/加热模块、电子模块/基本模块/背板、显示按键、模拟量/继电器/数字量输入输出/现场总线接口、诊断菜单）为本体；可选 Memosens 传感器、可选 I/O、其他参数通道、控制器/变送器主机、CAT8x0 样品预处理单元、外置采样/过滤/清洗/加药系统、PLC/控制柜不在本线范围。主源 E+H 官方中文操作手册 BA01585C/28/ZH/06.24-00（2024-04-30，01.12.00 起生效，PDF 174 页，7,717,786 B，https://bdih-download.endress.com/files/DLA/005056A500261EEF8BC02FEF3FB20402/BA01585CZH_0624-00.pdf）；测量变量 Al [µg/l、ppb]，测量范围 15...1000 µg/l（ppb）Al，带稀释单元选配稀释系数 1/5/10/20，样品温度 4…40 °C，样品 pH <6；故障表 11.1.3 设备类故障 22 行全部入线 + 11.6.1 常规设备诊断信息 93 行中纳入分析仪本体相关 39 行，共 21 条条目 / 61 条原因；同品牌同型号 CA80AL 四要素公开现场故障案例 0 篇，C3 近失只作边界、不硬挂、不套数值、不计型号级覆盖；21 条条目/61 条原因全部零案例。
+            entries:
+              - aluminum-analyzer-eh-ca80al-display-not-lit
+              - aluminum-analyzer-eh-ca80al-display-frozen-unresponsive
+              - aluminum-analyzer-eh-ca80al-unreasonable-measurement-value
+              - aluminum-analyzer-eh-ca80al-cannot-start-measurement-calibration
+              - aluminum-analyzer-eh-ca80al-calibration-failed
+              - aluminum-analyzer-eh-ca80al-current-output-fault
+              - aluminum-analyzer-eh-ca80al-output-hold
+              - aluminum-analyzer-eh-ca80al-device-internal-fault
+              - aluminum-analyzer-eh-ca80al-electronic-module-fault
+              - aluminum-analyzer-eh-ca80al-power-fan-fault
+              - aluminum-analyzer-eh-ca80al-wear-parts-life
+              - aluminum-analyzer-eh-ca80al-heating-cooling-temp-fault
+              - aluminum-analyzer-eh-ca80al-photometer-fault
+              - aluminum-analyzer-eh-ca80al-metering-unit-fault
+              - aluminum-analyzer-eh-ca80al-temperature-sensor-or-valve-fault
+              - aluminum-analyzer-eh-ca80al-calibration-fault
+              - aluminum-analyzer-eh-ca80al-cuvette-contamination
+              - aluminum-analyzer-eh-ca80al-liquid-supply-low
+              - aluminum-analyzer-eh-ca80al-leak-detection
+              - aluminum-analyzer-eh-ca80al-no-sample
+              - aluminum-analyzer-eh-ca80al-process-value-out-of-spec
+
       - id: fluoride-analyzer
         name: 在线氟化物分析仪（在线氟离子/氟化物 ISE）
         status: active

@@ -263,3 +263,10 @@
 {"id":"un260","text":"EZ1025sc 控制器主机 显示故障","expect":"unknown"}
 {"id":"un261","text":"原水锰升高原因分析","expect":"unknown"}
 {"id":"un262","text":"过滤后锰超标 原因分析","expect":"unknown"}
+
+{"id": "un263", "text": "在线铝分析仪 读数不合理", "expect": "type:aluminum-analyzer"}
+{"id": "un264", "text": "CA80AL 比色皿污染", "expect": "type:aluminum-analyzer"}
+{"id": "un265", "text": "铝分析仪 标定失败", "expect": "type:aluminum-analyzer"}
+{"id": "un266", "text": "污水处理厂 在线铝分析仪 无样品", "expect": "type:aluminum-analyzer"}
+{"id": "un267", "text": "aluminum analyzer", "expect": "type:aluminum-analyzer"}
+{"id": "un268", "text": "在线铝离子分析仪 泄漏", "expect": "type:aluminum-analyzer"}

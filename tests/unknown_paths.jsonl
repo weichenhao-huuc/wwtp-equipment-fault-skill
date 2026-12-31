@@ -1120,3 +1120,32 @@
 {"id":"up1109","type":"manganese-analyzer","answers":["calc"],"expect_outcome":"o_calculation_alarm","expect_level":"confirmed"}
 {"id":"up1110","type":"manganese-analyzer","answers":["battery"],"expect_outcome":"o_battery_discharged","expect_level":"confirmed"}
 {"id":"up1111","type":"manganese-analyzer","answers":["other"],"expect_outcome":"o_observation","expect_level":"suspected"}
+
+{"id": "up1112", "type": "aluminum-analyzer", "answers": ["display", "dark"], "expect_outcome": "o_display_dark", "expect_level": "suspected"}
+{"id": "up1113", "type": "aluminum-analyzer", "answers": ["display", "frozen"], "expect_outcome": "o_display_frozen", "expect_level": "suspected"}
+{"id": "up1114", "type": "aluminum-analyzer", "answers": ["display", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1115", "type": "aluminum-analyzer", "answers": ["reading", "reagent"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1116", "type": "aluminum-analyzer", "answers": ["reading", "cuvette"], "expect_outcome": "o_cuvette", "expect_level": "confirmed"}
+{"id": "up1117", "type": "aluminum-analyzer", "answers": ["reading", "cal_fail"], "expect_outcome": "o_cal", "expect_level": "confirmed"}
+{"id": "up1118", "type": "aluminum-analyzer", "answers": ["reading", "nope"], "expect_outcome": "o_cannot_start", "expect_level": "suspected"}
+{"id": "up1119", "type": "aluminum-analyzer", "answers": ["reading", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1120", "type": "aluminum-analyzer", "answers": ["cal", "failed"], "expect_outcome": "o_cal", "expect_level": "confirmed"}
+{"id": "up1121", "type": "aluminum-analyzer", "answers": ["cal", "stale"], "expect_outcome": "o_cal_stale", "expect_level": "confirmed"}
+{"id": "up1122", "type": "aluminum-analyzer", "answers": ["cal", "regulation"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1123", "type": "aluminum-analyzer", "answers": ["cal", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1124", "type": "aluminum-analyzer", "answers": ["liquid", "level"], "expect_outcome": "o_reagent", "expect_level": "confirmed"}
+{"id": "up1125", "type": "aluminum-analyzer", "answers": ["liquid", "leak"], "expect_outcome": "o_leak", "expect_level": "confirmed"}
+{"id": "up1126", "type": "aluminum-analyzer", "answers": ["liquid", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1127", "type": "aluminum-analyzer", "answers": ["photo"], "expect_outcome": "o_photo", "expect_level": "confirmed"}
+{"id": "up1128", "type": "aluminum-analyzer", "answers": ["sample"], "expect_outcome": "o_no_sample", "expect_level": "confirmed"}
+{"id": "up1129", "type": "aluminum-analyzer", "answers": ["hardware", "wear"], "expect_outcome": "o_wear", "expect_level": "confirmed"}
+{"id": "up1130", "type": "aluminum-analyzer", "answers": ["hardware", "pump_timeout"], "expect_outcome": "o_pump_timeout", "expect_level": "suspected"}
+{"id": "up1131", "type": "aluminum-analyzer", "answers": ["hardware", "temp"], "expect_outcome": "o_temp", "expect_level": "confirmed"}
+{"id": "up1132", "type": "aluminum-analyzer", "answers": ["hardware", "electronics"], "expect_outcome": "o_electronics", "expect_level": "suspected"}
+{"id": "up1133", "type": "aluminum-analyzer", "answers": ["hardware", "valve"], "expect_outcome": "o_valve", "expect_level": "suspected"}
+{"id": "up1134", "type": "aluminum-analyzer", "answers": ["hardware", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1135", "type": "aluminum-analyzer", "answers": ["output", "current"], "expect_outcome": "o_current", "expect_level": "confirmed"}
+{"id": "up1136", "type": "aluminum-analyzer", "answers": ["output", "hold"], "expect_outcome": "o_hold", "expect_level": "confirmed"}
+{"id": "up1137", "type": "aluminum-analyzer", "answers": ["output", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
+{"id": "up1138", "type": "aluminum-analyzer", "answers": ["process"], "expect_outcome": "o_process", "expect_level": "confirmed"}
+{"id": "up1139", "type": "aluminum-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}

@@ -1,0 +1,126 @@
+id: aluminum-analyzer-eh-ca80al-current-output-fault
+equipment: 在线铝分析仪（Endress+Hauser Liquiline System CA80AL 光度比色法铝分析仪）
+applies_to:
+  brand: Endress+Hauser（E+H，恩德斯豪斯）
+  series: Liquiline System CA80AL 光度比色法铝分析仪（BA01585C/28/ZH/06.24-00）
+  models:
+  - CA80AL（机柜型，壁挂/底座安装）
+  - CA80AL（开放式）
+  - CA80AL（立柜型）
+  - CA80AL（户外安装型）
+title: CA80AL 电流输出故障电流值/无电流输出信号——调节错误、负载过大、泄漏电流/对地短路或基本模块故障
+phenomenon:
+- 电流输出故障电流值
+- 无电流输出信号
+- 电流输出异常
+- CA80AL 4-20mA 输出异常
+- CA80AL 无电流输出
+- 电流输出故障
+triage:
+- id: q1
+  ask: 核对 CA80AL 现场显示/诊断菜单中的报警原文、诊断代码及已做检查，最符合哪一项？
+  why: 按手册原表逐行区分本条的可能原因/诊断代码；不同代码和状态信号对应不同处置，不能混写。
+  options:
+  - key: c1
+    text: 11.1.3 设备类故障「电流输出故障电流值」——调节错误
+    conclude:
+    - c1
+  - key: c2
+    text: 11.1.3 设备类故障「电流输出故障电流值」——负载过大
+    conclude:
+    - c2
+  - key: c3
+    text: 11.1.3 设备类故障「电流输出故障电流值」——电流回路存在泄漏电流或对地短路
+    conclude:
+    - c3
+  - key: c4
+    text: 11.1.3 设备类故障「无电流输出信号」——基本模块故障
+    conclude:
+    - c4
+  - key: z
+    text: 未核对、说不清或不是上述情况
+    other: true
+causes:
+- id: c1
+  cause: 11.1.3 设备类故障「电流输出故障电流值」——调节错误
+  prior: high
+  confirm: 核对 CA80AL 现场显示/设备类故障表：问题「电流输出故障电流值」、可能原因「调节错误」；按手册通过内置电流仿真检查，电流表直接连接电流输出。
+  fix: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+  note: 11.1.3-r19（设备类故障表，问题：电流输出故障电流值；可能原因：调节错误；p120）。
+  sources:
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r19（问题；p120）
+    quote: 电流输出故障电流值
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r19（可能原因；p120）
+    quote: 调节错误
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r19（测试和/或补救措施；p120）
+    quote: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+- id: c2
+  cause: 11.1.3 设备类故障「电流输出故障电流值」——负载过大
+  prior: high
+  confirm: 核对 CA80AL 现场显示/设备类故障表：问题「电流输出故障电流值」、可能原因「负载过大」；按手册通过内置电流仿真检查，电流表直接连接电流输出，并核对回路负载。
+  fix: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+  note: 11.1.3-r20（设备类故障表，问题：电流输出故障电流值；可能原因：负载过大；p120）。
+  sources:
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r20（问题；p120）
+    quote: 电流输出故障电流值
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r20（可能原因；p120）
+    quote: 负载过大
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r20（测试和/或补救措施；p120）
+    quote: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+- id: c3
+  cause: 11.1.3 设备类故障「电流输出故障电流值」——电流回路存在泄漏电流或对地短路
+  prior: high
+  confirm: 核对 CA80AL 现场显示/设备类故障表：问题「电流输出故障电流值」、可能原因「电流回路存在泄漏电流或对地短路」；按手册通过内置电流仿真检查，电流表直接连接电流输出，并检查回路绝缘/接地。
+  fix: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+  note: 11.1.3-r21（设备类故障表，问题：电流输出故障电流值；可能原因：电流回路存在泄漏电流或对地短路；p120）。
+  sources:
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r21（问题；p120）
+    quote: 电流输出故障电流值
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r21（可能原因；p120）
+    quote: 电流回路存在泄漏电流或对地短路
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r21（测试和/或补救措施；p120）
+    quote: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+- id: c4
+  cause: 11.1.3 设备类故障「无电流输出信号」——基本模块故障
+  prior: medium
+  confirm: 核对 CA80AL 现场显示/设备类故障表：问题「无电流输出信号」、可能原因「基本模块故障」；按手册通过内置电流仿真检查，电流表直接连接电流输出，必要时更换基本模块。
+  fix: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+  note: 11.1.3-r22（设备类故障表，问题：无电流输出信号；可能原因：基本模块故障；p120）。
+  sources:
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r22（问题；p120）
+    quote: 无电流输出信号
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r22（可能原因；p120）
+    quote: 基本模块故障
+  - type: manual
+    doc: aluminum-analyzer-eh-ca80al
+    section: 11.1.3-r22（测试和/或补救措施；p120）
+    quote: 通过内置电流仿真进行检查，电流表直接连接电流输出。
+safety:
+- clause: 3.2.5
+  quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。
+  note: 本系列为在线湿化学铝分析仪，不套用泵的断轴/轴承项；但出现漏电、冒烟、焦糊、进水、异常声响、样品/试剂大量泄漏或机柜异常时，按规程立即停机断电并通知合格人员。手册安全门：安装、调试、操作、维护仅允许经培训的专业技术人员，电气连接仅允许电工，故障排除仅允许经培训的授权人员；服务和维护未完成前不得打开柜门；打开设备前确保断电并挂牌，端子接线前必须断电；拆除软管前确保无运行或即将启动程序并切换手动模式；穿戴防护服/护目镜/防护手套，试剂溢洒用一次性布擦拭并清水冲洗；仅用原装备件，未在手册描述的维修仅由 E+H 或其服务机构执行；非户外型号不得在户外安装运行。
+- clause: 3.1.6
+  quote: 对传动机构应定期检查，并应保证设备处于良好的运行状态。
+  note: 按随机手册 12 章维护计划定期检查/维护：每次更换试剂后、在调试/维护/修理过程中执行零点校正；6 周（无冷却单元的分析仪型号，典型值，取决于温度和测量范围）更换试剂 CY80AL、更换标液 CY80AL（典型值，标定间隔 48 小时）；3 个月（取决于应用、按需）清洗选配集液器；5 个月更换清洗液 CY800（典型值，清洗间隔 48 小时）；6 个月清洗滤网并更换柱塞泵；12 个月按需更换 Norprene 软管（黑色）、滤网和集液器盖板 O 型圈；2 至 3 年按需更换内径 3.2/6.4 mm C-Flex 软管（白色）；测量间隔 <1 小时每 2 年、≥1 小时每 4 年更换液体管理器；按需清洁外壳、检查/吸尘清洁冷却风扇、清洗 CAT8x0 样品预处理单元、冲洗系统。实际周期、试剂/标液/清洗液牌号、备件和数值以随机手册、铭牌和现场规程为准，未知型号不套用 CA80AL 数值。

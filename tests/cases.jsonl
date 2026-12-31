@@ -1595,3 +1595,32 @@
 {"id":"c1588","kind":"out_of_scope","text":"过滤后锰超标 原因分析","expect":null}
 {"id":"c1589","kind":"out_of_scope","text":"在线铁分析仪 故障","expect":null}
 {"id":"c1590","kind":"out_of_scope","text":"实验室分光光度计 锰 测定异常","expect":null}
+
+{"id": "c1591", "kind": "diagnose", "text": "CA80AL 显示屏不亮", "expect": "aluminum-analyzer-eh-ca80al-display-not-lit"}
+{"id": "c1592", "kind": "diagnose", "text": "CA80AL 显示数值恒定不变 无法操作仪表", "expect": "aluminum-analyzer-eh-ca80al-display-frozen-unresponsive"}
+{"id": "c1593", "kind": "diagnose", "text": "CA80AL 不合理的测量值 比色皿脏污", "expect": "aluminum-analyzer-eh-ca80al-unreasonable-measurement-value"}
+{"id": "c1594", "kind": "diagnose", "text": "CA80AL 无法启动测量标定 无水样", "expect": "aluminum-analyzer-eh-ca80al-cannot-start-measurement-calibration"}
+{"id": "c1595", "kind": "diagnose", "text": "CA80AL 标定失败 不满足稳定性标准", "expect": "aluminum-analyzer-eh-ca80al-calibration-failed"}
+{"id": "c1596", "kind": "diagnose", "text": "CA80AL 电流输出故障电流值", "expect": "aluminum-analyzer-eh-ca80al-current-output-fault"}
+{"id": "c1597", "kind": "diagnose", "text": "CA80AL 保持激活 951-958", "expect": "aluminum-analyzer-eh-ca80al-output-hold"}
+{"id": "c1598", "kind": "diagnose", "text": "CA80AL 诊断代码 241 设备故障", "expect": "aluminum-analyzer-eh-ca80al-device-internal-fault"}
+{"id": "c1599", "kind": "diagnose", "text": "CA80AL 诊断代码 261 电子模块故障", "expect": "aluminum-analyzer-eh-ca80al-electronic-module-fault"}
+{"id": "c1600", "kind": "diagnose", "text": "CA80AL 诊断代码 335 风扇故障", "expect": "aluminum-analyzer-eh-ca80al-power-fan-fault"}
+{"id": "c1601", "kind": "diagnose", "text": "CA80AL 诊断代码 714 过滤垫改变", "expect": "aluminum-analyzer-eh-ca80al-wear-parts-life"}
+{"id": "c1602", "kind": "diagnose", "text": "CA80AL 诊断代码 361 冷却加热模块故障", "expect": "aluminum-analyzer-eh-ca80al-heating-cooling-temp-fault"}
+{"id": "c1603", "kind": "diagnose", "text": "CA80AL 诊断代码 717 光度计失效", "expect": "aluminum-analyzer-eh-ca80al-photometer-fault"}
+{"id": "c1604", "kind": "diagnose", "text": "CA80AL 诊断代码 364 液体管理器超时", "expect": "aluminum-analyzer-eh-ca80al-metering-unit-fault"}
+{"id": "c1605", "kind": "diagnose", "text": "CA80AL 诊断代码 381 电磁阀故障", "expect": "aluminum-analyzer-eh-ca80al-temperature-sensor-or-valve-fault"}
+{"id": "c1606", "kind": "diagnose", "text": "CA80AL 诊断代码 715 标定失效", "expect": "aluminum-analyzer-eh-ca80al-calibration-fault"}
+{"id": "c1607", "kind": "diagnose", "text": "CA80AL 诊断代码 719 比色皿覆盖", "expect": "aluminum-analyzer-eh-ca80al-cuvette-contamination"}
+{"id": "c1608", "kind": "diagnose", "text": "CA80AL 诊断代码 727 液体报警", "expect": "aluminum-analyzer-eh-ca80al-liquid-supply-low"}
+{"id": "c1609", "kind": "diagnose", "text": "CA80AL 诊断代码 731 泄漏检测", "expect": "aluminum-analyzer-eh-ca80al-leak-detection"}
+{"id": "c1610", "kind": "diagnose", "text": "CA80AL 诊断代码 930 无样品", "expect": "aluminum-analyzer-eh-ca80al-no-sample"}
+{"id": "c1611", "kind": "diagnose", "text": "CA80AL 诊断代码 941 测量值无效", "expect": "aluminum-analyzer-eh-ca80al-process-value-out-of-spec"}
+{"id": "c1612", "kind": "out_of_scope", "text": "实验室分光光度计 铝 比色异常", "expect": null}
+{"id": "c1613", "kind": "out_of_scope", "text": "便携式铝离子计 故障", "expect": null}
+{"id": "c1614", "kind": "out_of_scope", "text": "在线铁分析仪 故障", "expect": null}
+{"id": "c1615", "kind": "out_of_scope", "text": "在线锰分析仪 故障", "expect": null}
+{"id": "c1616", "kind": "out_of_scope", "text": "在线铝分析仪 控制器主机 通信故障", "expect": null}
+{"id": "c1617", "kind": "out_of_scope", "text": "在线铝分析仪 外置采样泵故障", "expect": null}
+{"id": "c1618", "kind": "out_of_scope", "text": "铝盐加药装置 计量泵故障", "expect": null}

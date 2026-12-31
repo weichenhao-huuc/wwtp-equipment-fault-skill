@@ -1,0 +1,234 @@
+schema_version: 1
+id: aluminum-analyzer
+name: 在线铝分析仪（未确认系列/型号）
+category: instrumentation
+catalog_status: active
+safety:
+- 维护和故障排除仅允许经培训的授权人员；维护前切断电源并确认无运行或即将启动程序（如泵取样），拆除软管前切换手动模式；更换保险丝仅用同类型同额定电流保险丝。
+- 出现漏电、冒烟、焦糊、进水、化学品或样品大量泄漏、异常声响或分析仪异常时立即停机断电、撤离人员并通知合格人员。
+- 不得带电拆装电子模块、基本模块、背板、电源、泵阀、传感器或接线；打开柜门前确保服务和维护已完成。
+- 接触试剂、标液、清洗液、样品和废液时按 SDS 与现场规程佩戴护目镜、防护手套、防护服；试剂溢洒用一次性布擦拭并清水冲洗，废液按当地法规处置。
+- 样品可能带腐蚀性或污染性；拆除软管、集液器、比色皿或泵前先停止样品流并隔离泄压，避免试剂/样品喷溅。
+- 未知品牌/型号不输出测量范围、准确度、响应时间、样品流量/温度/压力/浊度限值、试剂/标液浓度、校准/维护周期或备件号；不把其他品牌/型号数值套用到本设备。
+- 报警或输出异常期间不得盲目依赖测量值/继电器做自动控制，按现场规程改人工监测并通知运行人员；仅收在线铝分析仪本体，便携式/实验室仪器、铁/锰/铜/锌/镍/铬/铅/砷/汞/镉/硬度/碱度/硅酸盐/氟化物/钠等其他参数分析仪、控制器主机、外置样品预处理/采样/清洗/加药系统不在本树范围。
+start: q_symptom
+nodes:
+  q_symptom:
+    ask: 现场现象/信息属于哪一类？
+    options:
+      display:
+        text: 显示屏不亮、显示数值恒定不变或无法操作仪表
+        next: q_display
+      reading:
+        text: 不合理的测量值、读数异常或无法启动测量/标定
+        next: q_reading
+      cal:
+        text: 标定失败、标定失效或标定不可靠
+        next: q_cal
+      liquid:
+        text: 试剂/标液/清洗液液位低、超质保期、泄漏或液体将耗尽
+        next: q_liquid
+      photo:
+        text: 光度计故障、光度计温度/连接异常或比色皿污染/覆盖
+        result: o_photo
+      sample:
+        text: 无样品、进样中断、吸液管道堵塞或泄漏
+        result: o_no_sample
+      hardware:
+        text: 泵/阀/温度/电源/电子模块/风扇异常或耗材寿命到期
+        next: q_hardware
+      output:
+        text: 电流输出异常、无电流输出或输出/通道保持
+        next: q_output
+      process:
+        text: 过程值超出规格范围、测量值不确定或无效
+        result: o_process
+      other:
+        text: 其他现象、设备不明确或说不清
+        result: o_need_observation
+  q_display:
+    ask: 显示/操作现象最符合哪一项？
+    options:
+      dark:
+        text: 显示屏不亮（黑屏/无显示）
+        result: o_display_dark
+      frozen:
+        text: 有数值显示但数值恒定不变、死机或无法操作仪表
+        result: o_display_frozen
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_reading:
+    ask: 读数异常/无法启动测量标定的核对结果最符合哪一项？
+    options:
+      reagent:
+        text: 无试剂/试样、试剂错误、标液浓度错误、试剂超质保期或软管连接错误
+        result: o_reagent
+      cuvette:
+        text: 比色皿脏污或污染（读数不合理/偏低/漂移）
+        result: o_cuvette
+      cal_fail:
+        text: 标定/调节失败导致测量值不合理，或标定不满足稳定性标准
+        result: o_cal
+      nope:
+        text: 标定后仍无法启动测量/标定（操作进行中、采样瓶使用不当、无水样、现场总线模式或柱塞泵使用次数超限）
+        result: o_cannot_start
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_cal:
+    ask: 标定相关现象最符合哪一项？
+    options:
+      failed:
+        text: 标定失败、标定不可靠或不满足稳定性标准
+        result: o_cal
+      stale:
+        text: 最近一次标定已失效/标定日期过久，但仪器仍可测量
+        result: o_cal_stale
+      regulation:
+        text: 标定/调节失败、输入故障或标液/试剂问题导致读数不合理
+        result: o_reagent
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_liquid:
+    ask: 液体/泄漏相关现象最符合哪一项？
+    options:
+      level:
+        text: 试剂/标液/清洗液液位低、将耗尽、已超质保期或提示液体警告/报警
+        result: o_reagent
+      leak:
+        text: 检测到样品预处理单元或分析仪泄漏（软管/接头/电磁阀/泄漏传感器/排水口）
+        result: o_leak
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_hardware:
+    ask: 硬件/耗材异常最符合哪一项？
+    options:
+      wear:
+        text: 泵管/泵软管、过滤垫/滤网或磨损件寿命到期/接近到期
+        result: o_wear
+      pump_timeout:
+        text: 液体管理器/定量柱塞泵超时（可能为光电隔栅故障或堵塞）
+        result: o_pump_timeout
+      temp:
+        text: 冷却/加热、外壳温度、样品预热温度、光度计温度异常或温度传感器故障
+        result: o_temp
+      electronics:
+        text: 设备内部故障、固件不兼容、电子模块/连接/数据错误、功率消耗/内部电压异常、风扇故障或电子插件温度高
+        result: o_electronics
+      valve:
+        text: 电磁阀故障
+        result: o_valve
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+  q_output:
+    ask: 输出相关现象最符合哪一项？
+    options:
+      current:
+        text: 电流输出故障电流值或无电流输出信号（调节错误、负载过大、泄漏电流/对地短路、基本模块故障）
+        result: o_current
+      hold:
+        text: 保持激活，输出值和测量通道处于保持状态
+        result: o_hold
+      unclear:
+        text: 未核对或无法确认
+        result: o_need_observation
+outcomes:
+  o_display_dark:
+    level: suspected
+    title: 显示屏不亮——先查供电，再怀疑基本模块
+    finding: 未接通电源或基本模块故障都可导致显示屏不亮。
+    action: 先检查是否已接通电源、保险丝和供电接线；电源正常仍不亮时记录型号/序列号并联系厂家服务，不自行带电拆装基本模块；对应 display-not-lit 条目。
+  o_display_frozen:
+    level: suspected
+    title: 显示数值恒定不变/无法操作——查模块接线或重启
+    finding: 模块接线错误或操作系统处于禁用状态可导致显示冻结或无法操作。
+    action: 按手册检查模块和接线；由合格人员关闭仪表后重启；仍异常记录诊断代码并联系厂家服务；对应 display-frozen-unresponsive 条目。
+  o_reagent:
+    level: confirmed
+    title: 试剂/标液/试样异常——核对液位、效期、浓度与软管连接
+    finding: 无试剂/试样、试剂错误、标液浓度错误、试剂超质保期或软管连接错误均可表现为测量值不合理或液体警告/报警。
+    action: 逐项检查试剂/标液/清洗液液位与效期、测量参数与标液浓度设定、试剂软管和所有连接头；更换在质保期内且正确的试剂/标液，复位相关计数器；按手册检查软管安装连接图；对应 unreasonable-measurement-value、liquid-supply-low 条目。
+  o_cuvette:
+    level: confirmed
+    title: 比色皿脏污/覆盖——手动清洗并按需启动清洗程序
+    finding: 比色皿严重污染可导致测量值不合理，诊断代码 718（M）提示很快无法可靠测量，719（F）提示无法继续测量。
+    action: 按手册先使用零点标液标定，再进行手动清洗并重新使用零点标液标定；若提示 718/719，按手册手动清洗或启动清洗程序并联系厂家服务；不要用硬物刮擦比色皿/光学窗口；对应 unreasonable-measurement-value、cuvette-contamination 条目。
+  o_cal:
+    level: confirmed
+    title: 标定失败/标定不可靠——查设置、试剂软管后重新手动标定
+    finding: 标定失败或不满足稳定性标准，可能伴随读数不合理；诊断代码 715（M）表示上次标定失效但仍可测量，716（S）表示标定失败或不可靠。
+    action: 按手册检查设置、标液/试剂软管与比色皿状态，重新执行手动标定；检查是否满足稳定性标准；仍失败记录诊断代码并联系厂家服务；对应 calibration-failed、calibration-fault 条目。
+  o_cal_stale:
+    level: confirmed
+    title: 标定已失效/标定日期过久（715，M）
+    finding: 最近一次标定已失效或日期过久，仪器仍可进行测量，但测量可靠性下降。
+    action: 按手册手动标定分析仪并检查设备设置；仅用当前机型规定标液；对应 calibration-fault 条目。
+  o_cannot_start:
+    level: suspected
+    title: 无法启动测量/标定——查当前操作/采样瓶/水样/现场总线模式/柱塞泵
+    finding: 操作仍在进行中、未正确使用采样瓶、无水样、仪表处于现场总线模式无法手动操作或柱塞泵使用次数超限均可阻止启动。
+    action: 等待当前操作结束；检查采样瓶使用状态、水样与液位（仅带集液器型号支持液位检测）、控制模式/现场总线状态及柱塞泵使用次数；无样品检查吸液管道和粗过滤；内部原因联系厂家服务；对应 cannot-start-measurement-calibration、no-sample 条目。
+  o_photo:
+    level: confirmed
+    title: 光度计/比色皿异常——先清洗比色皿，再查光度计连接/光源/温度
+    finding: 光度计温度过高/过低、光度计无法通信、光度计失效（光源断电/未接通电源）或比色皿覆盖均可导致光度测量异常。
+    action: 比色皿污染按手册手动清洗/启动清洗程序；光度计连接/温度/光源问题记录诊断代码 362/363/365/717 并联系厂家服务；不自行带电拆装光度计；对应 photometer-fault、cuvette-contamination 条目。
+  o_no_sample:
+    level: confirmed
+    title: 无样品/进样中断（930）——检查吸液管道、粗过滤和进样
+    finding: 抽吸过程中进样中断，可能为吸液管道堵塞或泄漏，或无进样。
+    action: 检查吸液管道和粗过滤是否堵塞/泄漏，检查进样与样品供给；检查前先停止样品流、隔离泄压；对应 no-sample、cannot-start-measurement-calibration 条目。
+  o_wear:
+    level: confirmed
+    title: 耗材/磨损件寿命到期或接近到期（337/714/732/733）
+    finding: 泵管接近寿命、过滤垫超过工作小时限值，或一个/多个磨损件超过或接近使用寿命。
+    action: 按维护计划更换泵管/过滤垫/相关磨损件，并在诊断菜单中复位工作时间计数器；仅用原厂认可备件；对应 wear-parts-life 条目。
+  o_pump_timeout:
+    level: suspected
+    title: 液体管理器/定量柱塞泵超时（364）
+    finding: 液体管理器或定量柱塞泵超时，可能为光电隔栅故障或堵塞。
+    action: 检查吸液/排液管路是否堵塞或软管连接错误；内部光电隔栅/计量单元故障联系厂家服务，不自行拆解泵体；对应 metering-unit-fault 条目。
+  o_temp:
+    level: confirmed
+    title: 冷却/加热、样品预热、光度计温度或温度传感器异常（360/361/362/363/380/385/386）
+    finding: 外壳温度超范围、冷却/加热模块故障、样品预热温度低/高、光度计温度高/低或反应器/比色皿/样品预热温度传感器故障。
+    action: 检查安装条件、环境温度、试剂瓶保温盖、保险丝、电缆和连接头；样品预热高温时切断电源；冷却/加热模块、光度计温度或温度传感器故障联系厂家服务；对应 heating-cooling-temp-fault、photometer-fault、temperature-sensor-or-valve-fault 条目。
+  o_electronics:
+    level: suspected
+    title: 设备内部/电子模块/供电/风扇/电子插件温度异常
+    finding: 设备内部错误、固件不兼容、电子模块故障/连接/类型/数据错误、总功率消耗过高、内部电压超范围、风扇故障或电子插件温度高。
+    action: 检查供电电压、输入输出短路、安装条件和环境温度/通风/风扇滤网；记录诊断代码 241/242/243/261/262/263/304/305/306/335/370/373；更新软件/更换背板/电子模块/风扇等由厂家服务执行，不自行带电拆装；对应 device-internal-fault、electronic-module-fault、power-fan-fault 条目。
+  o_valve:
+    level: suspected
+    title: 电磁阀故障（381）
+    finding: 诊断代码 381 表示电磁阀故障，会影响流路切换/进样/排液。
+    action: 记录诊断代码并检查电磁阀接线/阀体是否卡滞或泄漏；电磁阀更换由厂家/授权服务执行；对应 temperature-sensor-or-valve-fault 条目。
+  o_current:
+    level: confirmed
+    title: 电流输出异常/无电流输出——查调节、负载、回路绝缘及基本模块
+    finding: 调节错误、负载过大、电流回路存在泄漏电流或对地短路可导致电流输出故障电流值；基本模块故障可导致无电流输出信号。
+    action: 按手册使用内置电流仿真，将电流表直接连接电流输出，逐项检查输出设置、回路负载和回路绝缘/接地；基本模块故障联系厂家服务；对应 current-output-fault 条目。
+  o_hold:
+    level: confirmed
+    title: 输出/测量通道保持激活（216/951–958）
+    finding: 输出值和通道处于保持状态，测量/输出不随过程变化；通常用于维护、标定或外部保持。
+    action: 核对保持来源，等待保持功能停用；维护/标定结束后确认保持解除并恢复正常控制；不要把保持状态误判为分析仪硬件故障；对应 output-hold 条目。
+  o_process:
+    level: confirmed
+    title: 过程值超出规格范围（940 S 或 941 F）——测量值不确定/无效
+    finding: 测量值超出规格范围，S 类测量值不确定但仍可测，F 类测量值无效。
+    action: 核对量程设置与实际水样浓度，按手册更改测量范围并标定系统；检查试剂/比色皿/样品条件；F 类按故障处理并在恢复前不依赖该值进行控制；对应 process-value-out-of-spec 条目。
+  o_leak:
+    level: confirmed
+    title: 检测到泄漏（731，F）——查软管连接、电磁阀、泄漏传感器和排水口
+    finding: 分析仪或样品预处理单元检测到泄漏，可能来自软管/接头、电磁阀、泄漏传感器或排水口。
+    action: 立即按现场规程停止进样/运行并切断电源；检查软管和连接、电磁阀、泄漏传感器、分析仪排水口；更换故障部件并在需要时复位工作时间计数器；清理泄漏按 SDS 防护；对应 leak-detection 条目。
+  o_need_observation:
+    level: suspected
+    title: 信息不足或不属于上述现象——先核对现场信息
+    finding: 未提供明确现象、诊断代码、显示或设备状态，无法对应本类型手册故障/诊断表。
+    action: 先记录品牌/系列/型号铭牌、显示与诊断/报警原文、诊断代码及 F/S/M/C 状态、继电器/模拟量/现场总线状态、试剂/标液/清洗液液位与效期、软管/吸液管道/样品供给、比色皿/光度计、环境温度/通风、最近标定与维护记录；出现漏电、冒烟、化学品泄漏、异常声响时停机断电并通知合格人员；不凭猜测套用原因或数值。
