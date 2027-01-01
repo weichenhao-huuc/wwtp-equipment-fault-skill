@@ -10,6 +10,7 @@
 - 新增 `references/unknown-legacy-baseline.json`，`unknown_diagnose.py --check` 只拦 v1 树新增无判别 suspected/teardown，存量冻结不一次清完。
 - 新增 `scripts/unknown_audit.py` 与 `docs/audits/unknown-tree-endpoints-2027-01-02.md`，按违规终点数量/占比排出最差 10 棵树迁移队列。
 - 存量 76 张 v1 树全部迁移至 schema v2（`scripts/migrate_unknown_trees_v2.py`）：全库 77 张树 / 1803 个终点，`concluded` 1125、`safety_stop` 22、`blocked_on` 656、违规 0；`tests/unknown_paths.jsonl` 354 条 suspected 期望同步改为 teardown，共享试验库新增 5 条仪表类试验与默认分支。
+- 按审计清单人工细化前 3 棵高风险树（`dry-powder-dosing`、`dry-scrubber`、`bar-screen`）的 `blocked_on` 判别试验与结果分支；共享判别试验库扩充至 32 条（新增加药参数/供水/输入信号/阀门/驱动/总线/机械卡阻/安装边界/系统静压/工况/介质/风机机械/电机/格栅机械控制工艺等试验）。
 
 > 这里只保留按版本/日期整理的变更摘要；逐任务主审整合记录与历史状态快照已归档到 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)。当前仓库统计以自动生成的 [`docs/STATUS.md`](docs/STATUS.md) 为准。
 
