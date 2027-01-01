@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2027-01-01 — 未知树终点 schema v2（样板：长轴液下泵）
+- 新增 `docs/unknown-tree-endpoints.md` 与共享判别试验库 `references/unknown-discriminators.yaml`。
+- `long-shaft-pump.yaml` 升为 `schema_version: 2`：24 个终点改为 `concluded` 9 / `safety_stop` 1 / `blocked_on` 14，全部 `blocked_on` 带 `blocked_on` 合同与 `discriminators`；`o_need_observation` 拆为问题节点 `q_basic_observe` + 挂起终点 `o_observe_blocked`。
+- `scripts/unknown_diagnose.py` 支持 v2 校验与渲染（并列嫌疑保留、必须带判别试验/谁做/结果映射）；v1 树兼容不变；更新 `tests/unknown_paths.jsonl` 11 条长轴路径期望。
+
 > 这里只保留按版本/日期整理的变更摘要；逐任务主审整合记录与历史状态快照已归档到 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)。当前仓库统计以自动生成的 [`docs/STATUS.md`](docs/STATUS.md) 为准。
 
 ## v2.1.0（2027-01-01）并发连锁层与长轴液下泵通用树

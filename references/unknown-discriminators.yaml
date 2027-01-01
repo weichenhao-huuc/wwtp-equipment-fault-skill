@@ -1,0 +1,58 @@
+schema_version: 1
+instruments:
+- none
+- flashlight
+- multimeter
+- megger
+- teardown
+tests:
+  visual-basic:
+    name: 现场五项安全观察
+    instrument: flashlight
+    who: 值班人员
+    how: 在安全位置查看控制柜指示/电流表、听电机声音、看出口阀开度与液位、观察有无异响或漏水；不接触转动部位、不带电开柜。
+  manual-barring:
+    name: 断电挂牌后盘车
+    instrument: none
+    who: 设备人员
+    how: 停机断电、验电并挂牌上锁后，按规程手动盘动联轴器或传动轴，记录能否盘动、有无卡滞或摩擦声；禁止强行加力。
+  insulation-resistance:
+    name: 测电机绝缘电阻
+    instrument: megger
+    who: 持证电工
+    how: 断电挂牌后拆开接线盒，用兆欧表测绕组对地绝缘并记录数值；禁止带电测量。
+  phase-voltage:
+    name: 测三相电压与缺相
+    instrument: multimeter
+    who: 持证电工
+    how: 由电工在安全位置测量三相电压、检查熔断器/接触器/缺相保护，不带电开柜。
+  running-current:
+    name: 测三相运行电流
+    instrument: multimeter
+    who: 持证电工
+    how: 由电工用钳形电流表测三相运行电流，与铭牌/保护整定核对；禁止跨接保护强行启动。
+  protection-setting:
+    name: 核对保护整定与接触器
+    instrument: multimeter
+    who: 持证电工
+    how: 由电工核对热保护/过载整定值、接触器动作及控制回路，不擅自放大整定。
+  leak-trace:
+    name: 擦干后观察渗漏点
+    instrument: flashlight
+    who: 设备人员
+    how: 停泵、断电、隔离并泄压后擦干外部，观察渗水/渗油起点；禁止带压紧固。
+  noise-localize:
+    name: 分区听诊定位噪声来源
+    instrument: none
+    who: 设备人员
+    how: 停机过程或点动时在安全位置听诊/观察电机、联轴器、传动轴、泵体的噪声和振动来源；不靠近转动部位。
+  disassembly-inspect:
+    name: 拆检检查
+    instrument: teardown
+    who: 设备人员
+    how: 按规程停机断电、隔离、吊装或拆立柱后检查叶轮、泵壳、传动轴、轴承、密封和间隙，拍照记录；有限空间、吊装按专项规程执行。
+  performance-test:
+    name: 性能测试与工况核对
+    instrument: multimeter
+    who: 设备人员
+    how: 在安全条件下记录出口压力、流量、电流和液位，与铭牌/选型工况核对；不擅自改变工艺运行。

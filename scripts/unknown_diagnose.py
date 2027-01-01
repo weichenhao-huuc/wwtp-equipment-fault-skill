@@ -25,6 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 TREES_DIR = ROOT / "references" / "unknown-trees"
 CATALOG = ROOT / "references" / "catalog.yaml"
+DISCRIMINATORS = ROOT / "references" / "unknown-discriminators.yaml"
 
 LEVELS = {
     "confirmed": "已确认",
@@ -32,6 +33,13 @@ LEVELS = {
     "teardown": "待拆检/待试验",
     "safety": "安全停机",
 }
+KINDS = {
+    "concluded": "已收口（单一故障族/部件）",
+    "safety_stop": "安全停机",
+    "blocked_on": "挂起待判别（附试验合同）",
+}
+KIND_TO_LEVEL = {"concluded": "confirmed", "safety_stop": "safety", "blocked_on": "teardown"}
+INSTRUMENTS = {"none", "flashlight", "multimeter", "megger", "teardown"}
 FORBIDDEN_BRANDS = [
     "Sulzer", "Flygt", "KSB", "EBARA", "Wilo", "Grundfos", "格兰富",
     "南方泵业", "上海连成", "DESMI", "Xylem", "华东风机", "百事德",
@@ -175,6 +183,20 @@ def load_tree(path: Path) -> dict:
     return data
 
 
+def load_discriminators() -> dict[str, dict]:
+    """共享判别试验库：未知树 blocked_on 终点按 test id 引用，不各写一遍。"""
+    data = yaml.safe_load(DISCRIMINATORS.read_text(encoding="utf-8")) or {}
+    return data.get("tests") or {}
+
+
+def outcome_level(tree: dict, oid: str) -> str:
+    """兼容 v1（level）与 v2（kind）终点，返回旧版 level 口径供测试/交互复用。"""
+    out = tree["outcomes"][oid]
+    if "level" in out:
+        return str(out["level"])
+    return KIND_TO_LEVEL[str(out.get("kind") or "")]
+
+
 def iter_strings(obj):
     if isinstance(obj, str):
         yield obj
@@ -184,6 +206,71 @@ def iter_strings(obj):
     elif isinstance(obj, list):
         for v in obj:
             yield from iter_strings(v)
+
+
+def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict]) -> list[str]:
+    """schema_version 2 终点校验：三类 kind；blocked_on 必须有判别合同。"""
+    errs: list[str] = []
+    allowed = {"kind", "title", "finding", "action", "needs", "discriminators", "blocked_on"}
+    extra = set(out) - allowed
+    if extra:
+        errs.append(f"outcome[{oid}] 有多余字段: {sorted(extra)}")
+    kind = out.get("kind")
+    if kind not in KINDS:
+        errs.append(f"outcome[{oid}].kind 必须是 {sorted(KINDS)} 之一，实际 {kind!r}")
+    for k in ("title", "finding", "action"):
+        if not out.get(k) or not str(out[k]).strip():
+            errs.append(f"outcome[{oid}] 缺 {k}")
+    title = str(out.get("title") or "")
+    if kind == "concluded":
+        if "discriminators" in out or "blocked_on" in out:
+            errs.append(f"outcome[{oid}] concluded 不应再带 discriminators/blocked_on")
+    elif kind == "safety_stop":
+        if "discriminators" in out or "blocked_on" in out:
+            errs.append(f"outcome[{oid}] safety_stop 不应带 discriminators/blocked_on")
+    elif kind == "blocked_on":
+        bo = out.get("blocked_on")
+        if not isinstance(bo, dict):
+            errs.append(f"outcome[{oid}] blocked_on 必须是映射（who/what/resume_map）")
+        else:
+            extra_bo = set(bo) - {"who", "what", "resume_map"}
+            if extra_bo:
+                errs.append(f"outcome[{oid}].blocked_on 有多余字段: {sorted(extra_bo)}")
+            for k in ("who", "what"):
+                if not bo.get(k) or not str(bo[k]).strip():
+                    errs.append(f"outcome[{oid}].blocked_on 缺 {k}")
+            rm = bo.get("resume_map")
+            if not isinstance(rm, dict) or len(rm) < 2:
+                errs.append(f"outcome[{oid}].blocked_on.resume_map 至少要有 2 个结果映射")
+            else:
+                for k, v in rm.items():
+                    if not str(k).strip() or not str(v).strip():
+                        errs.append(f"outcome[{oid}].blocked_on.resume_map 键值不得为空")
+        discs = out.get("discriminators")
+        if not isinstance(discs, list) or not discs:
+            errs.append(f"outcome[{oid}] blocked_on 必须至少挂 1 条 discriminators 判别试验")
+        else:
+            for i, disc in enumerate(discs, 1):
+                if not isinstance(disc, dict):
+                    errs.append(f"outcome[{oid}].discriminators[{i}] 不是映射")
+                    continue
+                extra_d = set(disc) - {"test", "instrument", "outcomes", "note"}
+                if extra_d:
+                    errs.append(f"outcome[{oid}].discriminators[{i}] 有多余字段: {sorted(extra_d)}")
+                tid = str(disc.get("test") or "")
+                if tid not in tests:
+                    errs.append(f"outcome[{oid}].discriminators[{i}] test={tid!r} 不在共享判别试验库")
+                inst = disc.get("instrument")
+                if inst is not None and inst not in INSTRUMENTS:
+                    errs.append(f"outcome[{oid}].discriminators[{i}].instrument 必须是 {sorted(INSTRUMENTS)} 之一")
+                oc = disc.get("outcomes")
+                if not isinstance(oc, dict) or len(oc) < 2:
+                    errs.append(f"outcome[{oid}].discriminators[{i}].outcomes 至少 2 个结果分支")
+                else:
+                    for k, v in oc.items():
+                        if not str(k).strip() or not str(v).strip():
+                            errs.append(f"outcome[{oid}].discriminators[{i}].outcomes 键值不得为空")
+    return errs
 
 
 def validate_tree(tree: dict, path: Path, catalog_types: dict[str, dict]) -> list[str]:
@@ -215,9 +302,14 @@ def validate_tree(tree: dict, path: Path, catalog_types: dict[str, dict]) -> lis
     if not start or start not in nodes:
         errs.append(f"start({start!r}) 不在 nodes 中")
 
+    schema_version = int(tree.get("schema_version") or 1)
+    discriminator_tests = load_discriminators()
     for oid, out in outcomes.items():
         if not isinstance(out, dict):
             errs.append(f"outcome[{oid}] 不是映射")
+            continue
+        if schema_version >= 2:
+            errs.extend(_validate_v2_outcome(oid, out, discriminator_tests))
             continue
         extra = set(out) - {"level", "title", "finding", "action", "needs"}
         if extra:
@@ -409,18 +501,44 @@ def print_options(tree: dict, node_id: str) -> None:
 
 def render_outcome(tree: dict, oid: str) -> str:
     out = tree["outcomes"][oid]
+    if "kind" in out:
+        verdict = KINDS[str(out["kind"])]
+    else:
+        verdict = LEVELS[str(out["level"])]
     lines = [
         "",
         "== 未知型号通用诊断 ==",
         f"设备类型：{tree['name']}（未确认品牌/系列/型号）",
-        f"判定：{LEVELS[out['level']]}",
+        f"判定：{verdict}",
         f"最终问题：{out['title']}",
         f"现场依据：{out['finding']}",
         f"处置：{out['action']}",
     ]
     if out.get("needs"):
         lines.append(f"还需要：{out['needs']}")
-    lines.append("说明：这是按现场物理证据收敛的通用结论，不引用具体型号的原因表、阈值或案例；确认型号后再按型号级条目复核。")
+    bo = out.get("blocked_on")
+    if isinstance(bo, dict):
+        lines.append(f"挂起待办：{bo.get('who', '')} 负责 {bo.get('what', '')}")
+        lines.append("结果对应：")
+        for k, v in (bo.get("resume_map") or {}).items():
+            lines.append(f"- {k}：{v}")
+    tests = load_discriminators()
+    discs = out.get("discriminators") or []
+    if discs:
+        lines.append("判别试验（共享试验库）：")
+        for disc in discs:
+            tid = str(disc.get("test") or "")
+            meta = tests.get(tid) or {}
+            label = meta.get("name") or tid
+            inst = disc.get("instrument") or meta.get("instrument") or "none"
+            how = meta.get("how") or ""
+            who = meta.get("who") or ""
+            lines.append(f"- {label}（test={tid}；instrument={inst}；执行人：{who}）")
+            if how:
+                lines.append(f"  做法：{how}")
+            for k, v in (disc.get("outcomes") or {}).items():
+                lines.append(f"  · {k} → {v}")
+    lines.append("说明：这是按现场物理证据收敛的通用结论/挂起合同，不引用具体型号的原因表、阈值或案例；确认型号后再按型号级条目复核。")
     lines.append("")
     lines.append("安全提示：")
     for s in tree.get("safety") or []:
@@ -476,7 +594,7 @@ def simulate_tree(tree: dict, answers: list[str]) -> dict:
             rid = str(opt["result"])
             if idx < len(answers):
                 raise AnswerError("extra", f"已到终点，但还有多余回答：{answers[idx:]}")
-            return {"outcome": rid, "level": str(tree["outcomes"][rid]["level"]), "path": used}
+            return {"outcome": rid, "level": outcome_level(tree, rid), "path": used}
         node_id = str(opt["next"])
 
 

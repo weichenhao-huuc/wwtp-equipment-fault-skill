@@ -1120,7 +1120,6 @@
 {"id":"up1109","type":"manganese-analyzer","answers":["calc"],"expect_outcome":"o_calculation_alarm","expect_level":"confirmed"}
 {"id":"up1110","type":"manganese-analyzer","answers":["battery"],"expect_outcome":"o_battery_discharged","expect_level":"confirmed"}
 {"id":"up1111","type":"manganese-analyzer","answers":["other"],"expect_outcome":"o_observation","expect_level":"suspected"}
-
 {"id": "up1112", "type": "aluminum-analyzer", "answers": ["display", "dark"], "expect_outcome": "o_display_dark", "expect_level": "suspected"}
 {"id": "up1113", "type": "aluminum-analyzer", "answers": ["display", "frozen"], "expect_outcome": "o_display_frozen", "expect_level": "suspected"}
 {"id": "up1114", "type": "aluminum-analyzer", "answers": ["display", "unclear"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
@@ -1248,26 +1247,26 @@
 {"id": "up1236", "type": "chromium-analyzer", "answers": ["process"], "expect_outcome": "o_process", "expect_level": "confirmed"}
 {"id": "up1237", "type": "chromium-analyzer", "answers": ["other"], "expect_outcome": "o_need_observation", "expect_level": "suspected"}
 {"id": "up1238", "type": "long-shaft-pump", "answers": ["danger"], "expect_outcome": "o_safety_stop", "expect_level": "safety"}
-{"id": "up1239", "type": "long-shaft-pump", "answers": ["unclear", "unknown"], "expect_outcome": "o_need_observation", "expect_level": "teardown"}
+{"id": "up1239", "type": "long-shaft-pump", "answers": ["unclear", "unknown", "no_idea"], "expect_outcome": "o_observe_blocked", "expect_level": "teardown"}
 {"id": "up1240", "type": "long-shaft-pump", "answers": ["low_flow", "running", "throttled"], "expect_outcome": "o_valve_throttled", "expect_level": "confirmed"}
 {"id": "up1241", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_high_pressure"], "expect_outcome": "o_downstream_blocked", "expect_level": "confirmed"}
 {"id": "up1242", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "low_level_air"], "expect_outcome": "o_low_level", "expect_level": "confirmed"}
 {"id": "up1243", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "blocked"], "expect_outcome": "o_inlet_blocked", "expect_level": "confirmed"}
 {"id": "up1244", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "clear", "wrong"], "expect_outcome": "o_wrong_rotation", "expect_level": "confirmed"}
-{"id": "up1245", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "clear", "correct", "abnormal"], "expect_outcome": "o_shaft_problem", "expect_level": "suspected"}
-{"id": "up1246", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "clear", "correct", "normal", "wear"], "expect_outcome": "o_pump_wear", "expect_level": "teardown"}
+{"id": "up1245", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "clear", "correct", "abnormal"], "expect_outcome": "o_shaft_problem", "expect_level": "teardown"}
+{"id": "up1246", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "clear", "correct", "normal", "wear"], "expect_outcome": "o_pump_wear", "expect_level": "confirmed"}
 {"id": "up1247", "type": "long-shaft-pump", "answers": ["low_flow", "running", "open_low_pressure", "enough", "clear", "correct", "normal", "performance"], "expect_outcome": "o_teardown_performance", "expect_level": "teardown"}
-{"id": "up1248", "type": "long-shaft-pump", "answers": ["no_run", "no_power"], "expect_outcome": "o_electrical_or_control", "expect_level": "suspected"}
-{"id": "up1249", "type": "long-shaft-pump", "answers": ["no_run", "has_power", "jammed"], "expect_outcome": "o_blockage_or_bent_shaft", "expect_level": "suspected"}
-{"id": "up1250", "type": "long-shaft-pump", "answers": ["no_run", "has_power", "free"], "expect_outcome": "o_electrical_or_motor", "expect_level": "suspected"}
+{"id": "up1248", "type": "long-shaft-pump", "answers": ["no_run", "no_power"], "expect_outcome": "o_electrical_or_control", "expect_level": "teardown"}
+{"id": "up1249", "type": "long-shaft-pump", "answers": ["no_run", "has_power", "jammed"], "expect_outcome": "o_blockage_or_bent_shaft", "expect_level": "teardown"}
+{"id": "up1250", "type": "long-shaft-pump", "answers": ["no_run", "has_power", "free"], "expect_outcome": "o_electrical_or_motor", "expect_level": "teardown"}
 {"id": "up1251", "type": "long-shaft-pump", "answers": ["no_run", "has_power", "unknown"], "expect_outcome": "o_no_run_teardown", "expect_level": "teardown"}
-{"id": "up1252", "type": "long-shaft-pump", "answers": ["trip", "jammed"], "expect_outcome": "o_blockage_or_jam_trip", "expect_level": "suspected"}
-{"id": "up1253", "type": "long-shaft-pump", "answers": ["trip", "free"], "expect_outcome": "o_trip_free", "expect_level": "suspected"}
+{"id": "up1252", "type": "long-shaft-pump", "answers": ["trip", "jammed"], "expect_outcome": "o_blockage_or_jam_trip", "expect_level": "teardown"}
+{"id": "up1253", "type": "long-shaft-pump", "answers": ["trip", "free"], "expect_outcome": "o_trip_free", "expect_level": "teardown"}
 {"id": "up1254", "type": "long-shaft-pump", "answers": ["trip", "unknown"], "expect_outcome": "o_trip_teardown", "expect_level": "teardown"}
-{"id": "up1255", "type": "long-shaft-pump", "answers": ["noise", "motor"], "expect_outcome": "o_motor_noise", "expect_level": "suspected"}
-{"id": "up1256", "type": "long-shaft-pump", "answers": ["noise", "pump"], "expect_outcome": "o_pump_noise", "expect_level": "suspected"}
+{"id": "up1255", "type": "long-shaft-pump", "answers": ["noise", "motor"], "expect_outcome": "o_motor_noise", "expect_level": "confirmed"}
+{"id": "up1256", "type": "long-shaft-pump", "answers": ["noise", "pump"], "expect_outcome": "o_pump_noise", "expect_level": "teardown"}
 {"id": "up1257", "type": "long-shaft-pump", "answers": ["noise", "unknown"], "expect_outcome": "o_noise_teardown", "expect_level": "teardown"}
 {"id": "up1258", "type": "long-shaft-pump", "answers": ["leak", "pipe"], "expect_outcome": "o_external_leak", "expect_level": "confirmed"}
-{"id": "up1259", "type": "long-shaft-pump", "answers": ["leak", "seal"], "expect_outcome": "o_seal_leak", "expect_level": "suspected"}
+{"id": "up1259", "type": "long-shaft-pump", "answers": ["leak", "seal"], "expect_outcome": "o_seal_leak", "expect_level": "teardown"}
 {"id": "up1260", "type": "long-shaft-pump", "answers": ["leak", "electrical"], "expect_outcome": "o_electrical_water", "expect_level": "confirmed"}
 {"id": "up1261", "type": "long-shaft-pump", "answers": ["leak", "unknown"], "expect_outcome": "o_leak_teardown", "expect_level": "teardown"}
