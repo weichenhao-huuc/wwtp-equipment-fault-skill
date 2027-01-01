@@ -5,6 +5,20 @@
 - 对象是**设备本体故障**（泵、格栅、鼓风机、脱水机、输送机、搅拌器、闸门/启闭机、冷却塔、表面曝气机、吸泥机等），不是工艺异常诊断（出水超标、污泥膨胀那类明确不接）。
 - **零大模型调用、零密钥**：仓库里只有知识条目 + 纯 Python 脚本，模型由宿主 Agent 自带。
 
+## 快速开始（30 秒）
+
+```bash
+pip install pyyaml
+python scripts/resolve.py "进水泵房的泵坑边 4 号 ABS 进水潜污泵又跳了"   # 先定位：ABS 泵→Sulzer J / ABS XFP 二选一，不误判成分析仪
+python scripts/lookup.py "Sulzer J7 的泵一启动就跳，热保护动作"           # 按系列查条目
+python scripts/triage.py pump-sulzer-j-trip --answers "q1=b"              # 沿追问树走一步
+```
+
+**输入 → 输出长什么样**
+
+> 输入：“Sulzer J7 的泵一启动就跳，热保护动作”
+> 输出：命中 `pump-sulzer-j-trip` → 按 triage 第一问“断电挂牌后，手动盘叶轮能不能盘动？有没有卡阻、缠绕？”逐问收敛 → `conclude` 给原因、怎么确认、处置、厂家原文 quote 与 CJJ 60-2011 安全条文；零案例时如实说无案例，不编造。
+
 > 当前仓库统计（大类/类型/系列、故障条目、原因、案例、测试项、校验计数）统一由脚本生成在 [`docs/STATUS.md`](docs/STATUS.md)，CI 会校验该文件与仓库现状一致；本 README 不再手写容易漂移的汇总数字。
 
 ## 和最近的邻居差在哪

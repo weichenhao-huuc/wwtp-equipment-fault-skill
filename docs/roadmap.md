@@ -11,6 +11,7 @@
 
 ## 近期优先级
 
+0. **v2.0.1（已完成，2027-01-01）**：A1 跨设备查库错配、A2 ABS 品牌别称歧义、A3 事实类选项核实、A5 结案复盘识别、C1/C2 发布入口、C3 回归用例；整改记录见 [`audits/skill-test-2027-01-01.md`](audits/skill-test-2027-01-01.md)。
 1. **存量补案例优先，暂停继续扩张在线分析仪新类型**：instrumentation 已有 23 个整线零案例系列、501/506 条零案例，继续新增分析仪类型只会扩大零案例债务。先用 C 岗按现有 line 回补：pH/ORP 传感器（Hach pHD，25 条）、TOC（24）、总磷（22）、总氮（20）、硝酸盐（17）、余氯（17）、溶解氧（6）、悬浮物/污泥界面（各 7）。同品牌同系列/型号四要素优先；跨品牌/跨型号/跨设备仅作分级弱旁证，不套数值、不计型号级覆盖。
 2. **非仪表整线零案例按可检索性 + 运维价值分批补**：第一梯队 KSB Etanorm、Grundfos CR、Graco Husky 1050、连成 WQX、Prominent CDLB 二氧化氯发生器；第二梯队 Parkson RDT400、Huber Stepscreen、Amiad M100、AVK 闸阀、威联启闭机；冷却塔/微滤机/网格筛等 2–3 条小线暂缓。鼓风机曝气、加药混合、输送、除臭没有整线零案例，后续按高频原因补局部零案例。
 3. **C3 边界分流**：未挂载材料统一进 `references/case-boundaries/` 并在同目录 `provenance.yaml` 登记，不再放进 `references/cases/`；边界记录不计覆盖、不硬挂，流程见 `docs/authoring-workflow.md` 第 5 节。今后新增/修改案例与手册同步登记 `references/provenance.yaml`。

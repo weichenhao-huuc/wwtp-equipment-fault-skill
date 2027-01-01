@@ -19,9 +19,9 @@
 
 ## 种子测试集（`scripts/eval.py`）
 
-- 合计：**9713 项**
-  - `tests/cases.jsonl`：1731
-  - `tests/identify.jsonl`：662
+- 合计：**9720 项**
+  - `tests/cases.jsonl`：1735
+  - `tests/identify.jsonl`：665
   - `tests/triage_paths.jsonl`：5734
   - `tests/unknown_cases.jsonl`：338
   - `tests/unknown_paths.jsonl`：1248

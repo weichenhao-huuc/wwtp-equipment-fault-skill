@@ -1729,3 +1729,7 @@
 {"id": "c1722", "kind": "out_of_scope", "text": "CAT8x0 样品预处理单元 故障", "expect": null}
 {"id": "c1723", "kind": "out_of_scope", "text": "电镀废水 六价铬超标原因分析", "expect": null}
 {"id": "c1724", "kind": "out_of_scope", "text": "实验室分光光度计 六价铬 测定异常", "expect": null}
+{"id": "c1725", "kind": "ambiguous", "text": "进水泵房的泵坑边 4 号 ABS 进水潜污泵又跳了", "expect": null, "note": "A1 回归：不得命中在线浊度分析仪；ABS 同时关联 Sulzer J 与 ABS XFP，先回问系列"}
+{"id": "c1726", "kind": "ambiguous", "text": "ABS 泵坏了", "expect": null, "note": "A2 回归：只报品牌 ABS 应返回 Sulzer J / ABS XFP 歧义清单"}
+{"id": "c1727", "kind": "ambiguous", "text": "ABS", "expect": null, "note": "A2 回归：品牌别称反查（含 ABS RW 搅拌器）"}
+{"id": "c1728", "kind": "out_of_scope", "text": "absolute pressure sensor fault", "expect": null, "note": "ABS 别称按词边界匹配，不命中 absolute"}

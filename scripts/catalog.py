@@ -43,6 +43,80 @@ def _split_outside_parens(text: str) -> list[str]:
     return parts
 
 
+@lru_cache(maxsize=8192)
+def _ascii_token_pattern(token_norm: str) -> re.Pattern:
+    """把去标点的小写 ASCII token 编成允许分隔符（空格/连字符/斜线）的边界正则。"""
+    core = r"[^a-z0-9]*".join(re.escape(ch) for ch in token_norm)
+    return re.compile(rf"(?<![a-z0-9]){core}(?![a-z0-9])")
+
+
+def match_token(token: str, text: str) -> bool:
+    """token 是否出现在原始文本里。
+
+    纯 ASCII 字母数字 token（如 ABS、J4、XFP、KSB）按词边界匹配，允许中间夹空格/连字符，
+    避免 ABS 命中 absolute，同时兼容 “KSB Amarex N” 这类品牌与型号连写；
+    含中文的 token 仍按去标点后的子串匹配。
+    """
+    t = norm(token)
+    if not t:
+        return False
+    if re.fullmatch(r"[a-z]+", t) and len(t) <= 3:
+        return _ascii_token_pattern(t).search(str(text).lower()) is not None
+    return t in norm(text)
+
+
+def pick_dominant_line_hits(hits: list) -> list:
+    """同一句里命中多个系列时，判断是否有一个系列明显更具体。
+
+    hits 为 [(matched, category, type, line), ...]。只有当最长命中词只属于一个系列，
+    且其他系列命中的词都包含在该系列已命中的某个更长词里时才收窄（如
+    “ABS XFP 100G-CB1”归 XFP，“KSB KRTK”归 Amarex KRT）；“Sulzer 和 DESMI”这类
+    不同品牌的并列仍保留为多系列歧义。
+    """
+    if len({x[3]["id"] for x in hits}) <= 1:
+        return hits
+    longest = max(len(x[0]) for x in hits)
+    top_ids = {x[3]["id"] for x in hits if len(x[0]) == longest}
+    if len(top_ids) != 1:
+        return hits
+    top_id = next(iter(top_ids))
+    top_tokens = [tok for x in hits if x[3]["id"] == top_id for tok in (x[4] if len(x) > 4 else [x[0]])]
+    others = [x for x in hits if x[3]["id"] != top_id]
+    if all(any(om in tok for om in (x[4] if len(x) > 4 else [x[0]]) for tok in top_tokens) for x in others):
+        return [x for x in hits if x[3]["id"] == top_id]
+    return hits
+
+
+def narrow_line_hits_by_device(cat: dict, hits: list, text: str) -> list:
+    """多个系列同时命中时，用文本里出现的子类/大类词把无关设备筛掉。
+
+    hits 为 [(matched, category, type, line), ...]；只在筛选后非空时收窄。
+    """
+    if len({x[3]["id"] for x in hits}) <= 1:
+        return hits
+    type_ids = set()
+    for c, t in iter_types(cat):
+        toks = (t.get("aka") or []) + [t.get("name", "")]
+        if any(match_token(x, text) for x in toks):
+            type_ids.add(str(t["id"]))
+    if type_ids:
+        narrowed = [x for x in hits if str(x[2]["id"]) in type_ids]
+        if narrowed:
+            hits = narrowed
+    if len({x[3]["id"] for x in hits}) <= 1:
+        return hits
+    cat_ids = set()
+    for c in cat.get("categories", []):
+        toks = (c.get("aka") or []) + [c.get("name", "")]
+        if any(match_token(x, text) for x in toks):
+            cat_ids.add(str(c["id"]))
+    if cat_ids:
+        narrowed = [x for x in hits if str(x[1]["id"]) in cat_ids]
+        if narrowed:
+            hits = narrowed
+    return hits
+
+
 def generic_type_terms(cat: dict) -> set[str]:
     """子类通用名（aka/name）的归一化集合；这些词只该定位到 type，不能靠 line 的 series 碎片抢先命中。"""
     out = set()

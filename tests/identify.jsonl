@@ -661,3 +661,6 @@
 {"id": "i662", "text": "Endress+Hauser CA80CR 光度计故障", "expect": "line:chromium-analyzer-eh-ca80cr"}
 {"id": "i663", "text": "CA80CR 在线铬酸盐分析仪 测量值异常", "expect": "line:chromium-analyzer-eh-ca80cr"}
 {"id": "i664", "text": "恩德斯豪斯 CA80CR 六价铬分析仪 维护", "expect": "line:chromium-analyzer-eh-ca80cr"}
+{"id": "i665", "text": "ABS 泵坏了", "expect": "lines:abs-xfp-pe1-pe3,sulzer-j"}
+{"id": "i666", "text": "ABS", "expect": "lines:abs-rw400-650-ng,abs-xfp-pe1-pe3,sulzer-j"}
+{"id": "i667", "text": "ABS 进水潜污泵", "expect": "lines:abs-xfp-pe1-pe3,sulzer-j"}

@@ -17,7 +17,8 @@ from __future__ import annotations
 import re
 import sys
 
-from catalog import generic_type_terms, iter_lines, iter_types, line_tokens, load_catalog
+from catalog import (generic_type_terms, iter_lines, iter_types, line_tokens, load_catalog,
+                     match_token, narrow_line_hits_by_device, pick_dominant_line_hits)
 
 _PUNCT = r"[\s，。、；：！？,.;:!?（）()\[\]\"'“”‘’\-—/]"
 
@@ -47,23 +48,17 @@ def identify(text: str) -> dict:
     line_hits = []
     for c, t, line in iter_lines(cat):
         toks = line_tokens(line, generic)
-        matched = [norm(tok) for tok in toks if norm(tok) in nt]
+        matched = [norm(tok) for tok in toks if match_token(tok, text)]
         if matched:
-            line_hits.append((max(matched, key=len), c, t, line))
+            line_hits.append((max(matched, key=len), c, t, line, matched))
     if line_hits:
-        # 同一品牌下出现“Amarex N”与“Amarex N S 32-160”这类包含关系时，
-        # 只在最长命中词确实包含其他命中的最长词时优先更具体的系列；
-        # 不同品牌并列（如“Sulzer 和 DESMI”）仍然返回多个系列。
-        longest = max((m for m, _, _, _ in line_hits), key=len)
-        top = [x for x in line_hits if x[0] == longest]
-        if len(top) == 1 and all(m in longest for m, _, _, _ in line_hits):
-            c, t, line = top[0][1], top[0][2], top[0][3]
-            return {"kind": "line", "category": c, "type": t, "line": line, "status": line.get("status")}
-        ids = {l["id"] for _, _, _, l in line_hits}
+        line_hits = narrow_line_hits_by_device(cat, line_hits, text)
+        line_hits = pick_dominant_line_hits(line_hits)
+        ids = {x[3]["id"] for x in line_hits}
         if len(ids) == 1:
             c, t, line = line_hits[0][1], line_hits[0][2], line_hits[0][3]
             return {"kind": "line", "category": c, "type": t, "line": line, "status": line.get("status")}
-        return {"kind": "lines", "lines": [l for _, _, _, l in line_hits]}
+        return {"kind": "lines", "lines": [x[3] for x in line_hits]}
 
     # 2) 子类打分
     tscores = []

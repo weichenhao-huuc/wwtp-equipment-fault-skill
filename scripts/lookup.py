@@ -5,7 +5,9 @@
 1. 先看有没有提到型号/品牌（Sulzer、J7、DESMI、WQX…）：
    - 命中已收录系列 → 只在该系列条目里打分；
    - 命中已建目录但未收录条目的系列/子类 → 直接返回空（不跨品牌凑答案）；
-2. 没提型号 → 全部已收录条目打分，但最高分并列且分属不同系列时视为歧义，返回空让上层追问型号；
+   - 命中多个系列且无法按设备类型/大类收窄 → 返回歧义清单，让上层追问；
+2. 没提型号 → 全部条目打分；打分后用设备定位结果做跨设备防错配（命中条目的
+   设备类型必须与定位到的具体设备一致），最高分并列且分属不同系列时视为歧义；
 3. 分数不够（< MIN_SCORE）返回空，由上层回 need_more_info / 未收录。
 
 用法：
@@ -21,7 +23,9 @@ from pathlib import Path
 
 import yaml
 
-from catalog import entry_index, generic_type_terms, iter_lines, iter_types, line_tokens, load_catalog
+from catalog import (entry_index, generic_type_terms, iter_lines, iter_types, line_tokens,
+                     load_catalog, match_token, narrow_line_hits_by_device, pick_dominant_line_hits)
+from resolve import identify_all
 
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = ROOT / "references" / "faults"
@@ -62,24 +66,20 @@ def scope(text: str) -> dict:
     hits = []
     for c, t, line in iter_lines(cat):
         toks = line_tokens(line, generic)
-        matched = [norm(tok) for tok in toks if norm(tok) in nt]
+        matched = [norm(tok) for tok in toks if match_token(tok, text)]
         if matched:
-            hits.append((max(matched, key=len), c, t, line))
+            hits.append((max(matched, key=len), c, t, line, matched))
     if hits:
-        longest = max((m for m, _, _, _ in hits), key=len)
-        top = [x for x in hits if x[0] == longest]
-        if len(top) == 1 and all(m in longest for m, _, _, _ in hits):
-            hits = top
-        hits = [(c, t, line) for _, c, t, line in hits]
-    if hits:
-        active = [x for x in hits if x[2].get("status") == "active" and x[2].get("entries")]
+        hits = narrow_line_hits_by_device(cat, hits, text)
+        hits = pick_dominant_line_hits(hits)
+        active = [x for x in hits if x[3].get("status") == "active" and x[3].get("entries")]
         if active:
-            ids = {x[2]["id"] for x in active}
+            ids = {x[3]["id"] for x in active}
             if len(ids) == 1:
-                c, t, line = active[0]
+                c, t, line = active[0][1], active[0][2], active[0][3]
                 return {"kind": "active", "line": line, "allowed": set(line.get("entries") or [])}
-            return {"kind": "ambiguous", "lines": [x[2] for x in active]}
-        c, t, line = hits[0]
+            return {"kind": "ambiguous", "lines": [x[3] for x in active]}
+        c, t, line = hits[0][1], hits[0][2], hits[0][3]
         return {"kind": "planned", "category": c, "type": t, "line": line}
 
     for c, t in iter_types(cat):
@@ -117,12 +117,30 @@ def lookup(text: str, topk: int = 3) -> list[dict]:
         if s > 0:
             results.append({"score": s, "hits": hits, "item": item})
     results.sort(key=lambda r: (-r["score"], r["item"]["id"]))
-    # 最高分并列且分属不同系列 → 歧义，不硬选
+    # 最高分并列且分属不同系列 → 歧义，不硬选（先判并列，再做跨设备防错配）
     if len(results) > 1 and results[0]["score"] == results[1]["score"]:
         l0 = idx.get(results[0]["item"]["id"], {}).get("line", {}).get("id")
         l1 = idx.get(results[1]["item"]["id"], {}).get("line", {}).get("id")
         if l0 != l1:
             return []
+    # 没提型号时，条目按原逻辑打分后用设备定位结果做跨设备防错配：
+    # 命中条目的设备类型/系列必须和现场定位到的具体设备一致，否则不能用它下结论。
+    # （只用具体 type/line，不用泛大类；避免“微型泵/蠕动泵”这类描述词误伤分析仪。）
+    if sc["kind"] == "none":
+        want_types, want_lines = set(), set()
+        for r in identify_all(text):
+            if r["kind"] == "line":
+                want_lines.add(str(r["line"]["id"]))
+            elif r["kind"] == "lines":
+                want_lines.update(str(l["id"]) for l in r["lines"])
+            elif r["kind"] == "type":
+                want_types.add(str(r["type"]["id"]))
+        if want_types or want_lines:
+            results = [
+                r for r in results
+                if str(idx.get(r["item"]["id"], {}).get("type", {}).get("id")) in want_types
+                or str(idx.get(r["item"]["id"], {}).get("line", {}).get("id")) in want_lines
+            ]
     return results[:topk]
 
 
