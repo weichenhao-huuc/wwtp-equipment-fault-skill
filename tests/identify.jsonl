@@ -664,3 +664,5 @@
 {"id": "i665", "text": "ABS 泵坏了", "expect": "lines:abs-xfp-pe1-pe3,sulzer-j"}
 {"id": "i666", "text": "ABS", "expect": "lines:abs-rw400-650-ng,abs-xfp-pe1-pe3,sulzer-j"}
 {"id": "i667", "text": "ABS 进水潜污泵", "expect": "lines:abs-xfp-pe1-pe3,sulzer-j"}
+{"id": "i668", "text": "立式长轴液下泵不转了", "expect": "type:long-shaft-pump"}
+{"id": "i669", "text": "很长一根从地下集水井伸到泵房顶的泵不转了", "expect": "type:long-shaft-pump"}

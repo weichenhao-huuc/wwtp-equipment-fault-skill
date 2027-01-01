@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import find_line, iter_types, load_catalog  # noqa: E402
+from cascade import match as cascade_match  # noqa: E402
 from lookup import MIN_SCORE, lookup  # noqa: E402
 from resolve import identify_all  # noqa: E402
 from triage import load_faults, walk  # noqa: E402
@@ -43,6 +44,7 @@ PATHS = ROOT / "tests" / "triage_paths.jsonl"
 IDENTIFY = ROOT / "tests" / "identify.jsonl"
 UNKNOWN_CASES = ROOT / "tests" / "unknown_cases.jsonl"
 UNKNOWN_PATHS = ROOT / "tests" / "unknown_paths.jsonl"
+CASCADE_CASES = ROOT / "tests" / "cascade_cases.jsonl"
 
 
 def identify_outcome(res: dict) -> str:
@@ -328,6 +330,42 @@ def main() -> int:
             print(f"  未命中 {pid}: 期望 {exp}，实际 {got}")
         total += len(uprows)
         bad += len(upmiss)
+
+    # 6) 多设备并发/连锁故障层（cascade.match）
+    if CASCADE_CASES.exists():
+        crows = [] if scope else [
+            json.loads(l) for l in CASCADE_CASES.read_text(encoding="utf-8").splitlines() if l.strip()
+        ]
+        cok, cmiss = 0, []
+        for r in crows:
+            res = cascade_match(r["text"])
+            got_order = list(res.get("order") or [])
+            ok = True
+            reasons: list[str] = []
+            if "expect" in r and got_order != list(r["expect"]):
+                ok = False
+                reasons.append(f"顺序期望 {r['expect']}，实际 {got_order}")
+            if "expect_contains" in r:
+                missing = [x for x in r["expect_contains"] if x not in got_order]
+                if missing:
+                    ok = False
+                    reasons.append(f"缺少 {missing}，实际 {got_order}")
+            if "expect_out_of_scope" in r and bool(res.get("out_of_scope")) != bool(r["expect_out_of_scope"]):
+                ok = False
+                reasons.append(f"out_of_scope 期望 {r['expect_out_of_scope']}，实际 {res.get('out_of_scope')}")
+            if "expect_need_choice" in r and bool(res.get("need_user_choice")) != bool(r["expect_need_choice"]):
+                ok = False
+                reasons.append(f"need_user_choice 期望 {r['expect_need_choice']}，实际 {res.get('need_user_choice')}")
+            if ok:
+                cok += 1
+            else:
+                cmiss.append((r["id"], "；".join(reasons)))
+        print("\n== 多设备/连锁故障（cascade） ==")
+        print(f"  合计 {cok}/{len(crows)}")
+        for cid, why in cmiss:
+            print(f"  未命中 {cid}: {why}")
+        total += len(crows)
+        bad += len(cmiss)
 
     print(f"\n总计 {total} 项，通过 {total - bad} 项")
     return 0 if bad == 0 else 1

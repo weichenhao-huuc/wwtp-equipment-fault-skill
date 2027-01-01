@@ -57,6 +57,7 @@ VALVE_SPECIFIC_WORDS = (
 # unknown_model.classify_type 的内部 key -> catalog 子类 id
 CARD_TO_TYPE = {
     "pump_sub": "submersible-sewage-pump",
+    "pump_long_shaft": "long-shaft-pump",
     "pump_cutting": "submersible-cutting-pump",
     "pump_screw": "screw-pump",
     "dosing_system_integrated": "integrated-dosing-system",

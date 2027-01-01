@@ -1,20 +1,22 @@
 # 路线图
 
-> 已完成事项与逐任务整合记录见 [`../CHANGELOG.md`](../CHANGELOG.md)；当前条目、原因、案例和测试统计见 [`STATUS.md`](STATUS.md)。本路线图最后更新：2026-12-31。
+> 已完成事项与版本摘要见 [`../CHANGELOG.md`](../CHANGELOG.md)（逐任务整合记录归档在 [`archive/CHANGELOG-history.md`](archive/CHANGELOG-history.md)）；当前条目、原因、案例和测试统计见 [`STATUS.md`](STATUS.md)。本路线图最后更新：2027-01-01。
 
 ## 当前基线
 
-- 15 大类 / 76 类型 / 129 个 active 系列 + 1 个 planned 系列（`flygt-n` 为未单列型号占位，不是缺口）。
-- 1287 条故障中 426 条有案例旁证、861 条整条零案例；4052 条原因中 946 条有案例旁证、3106 条零案例。
+- 15 大类 / 77 类型 / 129 个 active 系列 + 1 个 planned 系列（`flygt-n` 为未单列型号占位，不是缺口；新增 planned 类型 `long-shaft-pump` 立式长轴液下泵，只有通用树、无品牌系列与条目）。
+- 1287 条故障中 427 条有案例旁证、860 条整条零案例；4052 条原因中 947 条有案例旁证、3105 条零案例。
 - 414 篇案例全部已引用（未挂载 0 篇）；另有 70 篇不满足挂载条件的 C3 边界记录单独存放在 `references/case-boundaries/`，不计案例数。
+- 12 条 active 多设备连锁模式（24 条原文引用，无 draft），见 [`cascade.md`](cascade.md)。
 - 37 个 active 系列整线零案例，其中 23 个是仪表；零案例故障数：instrumentation 501/506、pump 104/262、dosing-disinfection 68/82、blower-aeration 38/85、valve-gate 26/42、dosing-mixing 25/51、filtration-membrane 21/24、screening 19/34、dewatering 16/105。
 
 ## 近期优先级
 
-0. **v2.0.1（已完成，2027-01-01）**：A1 跨设备查库错配、A2 ABS 品牌别称歧义、A3 事实类选项核实、A5 结案复盘识别、C1/C2 发布入口、C3 回归用例；整改记录见 [`audits/skill-test-2027-01-01.md`](audits/skill-test-2027-01-01.md)。
-1. **存量补案例优先，暂停继续扩张在线分析仪新类型**：instrumentation 已有 23 个整线零案例系列、501/506 条零案例，继续新增分析仪类型只会扩大零案例债务。先用 C 岗按现有 line 回补：pH/ORP 传感器（Hach pHD，25 条）、TOC（24）、总磷（22）、总氮（20）、硝酸盐（17）、余氯（17）、溶解氧（6）、悬浮物/污泥界面（各 7）。同品牌同系列/型号四要素优先；跨品牌/跨型号/跨设备仅作分级弱旁证，不套数值、不计型号级覆盖。
-2. **非仪表整线零案例按可检索性 + 运维价值分批补**：第一梯队 KSB Etanorm、Grundfos CR、Graco Husky 1050、连成 WQX、Prominent CDLB 二氧化氯发生器；第二梯队 Parkson RDT400、Huber Stepscreen、Amiad M100、AVK 闸阀、威联启闭机；冷却塔/微滤机/网格筛等 2–3 条小线暂缓。鼓风机曝气、加药混合、输送、除臭没有整线零案例，后续按高频原因补局部零案例。
-3. **C3 边界分流**：未挂载材料统一进 `references/case-boundaries/` 并在同目录 `provenance.yaml` 登记，不再放进 `references/cases/`；边界记录不计覆盖、不硬挂，流程见 `docs/authoring-workflow.md` 第 5 节。今后新增/修改案例与手册同步登记 `references/provenance.yaml`。
-4. **来源质量复核（排在存量补案例之后）**：优先把高价值条目中的第三方副本/来源不明转载替换为原厂或官方公开链接；换不到的保留 `source_tier: third_party_copy` 如实标注，不冒充原厂来源。链接巡检用独立脚本 `python scripts/link_check.py --write` 生成 `docs/audits/link-check-<date>.md`（不属 CI）。
-5. **数据维护**：每次整合后运行 `python scripts/stats.py --write` 更新 `docs/STATUS.md`，再跑全量校验（`validate.py`、`unknown_diagnose.py --check` / `--check-paths`、`eval.py`）。
-6. **内容边界**：未找到可溯源的完整公开手册/故障表的系列停在 planned 或明确「未收录」；不用论坛登录附件、通用 FAQ、跨品牌弱案例凑数。
+0. **v2.1.0（已完成，2027-01-01）**：A4 多设备/连锁故障层 cascade（12 条 active 有源模式、`scripts/cascade.py`、validate/eval/SKILL 集成，来源表见 [`cascade.md`](cascade.md)）；B1 立式长轴液下泵 planned 类型 + 通用未知型号树；C4 CHANGELOG 瘦身（历史归档）。未动 B2 零案例回补、B3 来源质量复核。
+1. **v2.0.1（已完成，2027-01-01）**：A1 跨设备查库错配、A2 ABS 品牌别称歧义、A3 事实类选项核实、A5 结案复盘识别、C1/C2 发布入口、C3 回归用例；整改记录见 [`audits/skill-test-2027-01-01.md`](audits/skill-test-2027-01-01.md)。
+2. **存量补案例优先，暂停继续扩张在线分析仪新类型**：instrumentation 已有 23 个整线零案例系列、501/506 条零案例，继续新增分析仪类型只会扩大零案例债务。先用 C 岗按现有 line 回补：pH/ORP 传感器（Hach pHD，25 条）、TOC（24）、总磷（22）、总氮（20）、硝酸盐（17）、余氯（17）、溶解氧（6）、悬浮物/污泥界面（各 7）。同品牌同系列/型号四要素优先；跨品牌/跨型号/跨设备仅作分级弱旁证，不套数值、不计型号级覆盖。
+3. **非仪表整线零案例按可检索性 + 运维价值分批补**：第一梯队 KSB Etanorm、Grundfos CR、Graco Husky 1050、连成 WQX、Prominent CDLB 二氧化氯发生器；第二梯队 Parkson RDT400、Huber Stepscreen、Amiad M100、AVK 闸阀、威联启闭机；冷却塔/微滤机/网格筛等 2–3 条小线暂缓。鼓风机曝气、加药混合、输送、除臭没有整线零案例，后续按高频原因补局部零案例。
+4. **C3 边界分流**：未挂载材料统一进 `references/case-boundaries/` 并在同目录 `provenance.yaml` 登记，不再放进 `references/cases/`；边界记录不计覆盖、不硬挂，流程见 `docs/authoring-workflow.md` 第 5 节。今后新增/修改案例与手册同步登记 `references/provenance.yaml`。
+5. **来源质量复核（排在存量补案例之后）**：优先把高价值条目中的第三方副本/来源不明转载替换为原厂或官方公开链接；换不到的保留 `source_tier: third_party_copy` 如实标注，不冒充原厂来源。链接巡检用独立脚本 `python scripts/link_check.py --write` 生成 `docs/audits/link-check-<date>.md`（不属 CI）。
+6. **数据维护**：每次整合后运行 `python scripts/stats.py --write` 更新 `docs/STATUS.md`，再跑全量校验（`validate.py`、`unknown_diagnose.py --check` / `--check-paths`、`eval.py`）。
+7. **内容边界**：未找到可溯源的完整公开手册/故障表的系列停在 planned 或明确「未收录」；不用论坛登录附件、通用 FAQ、跨品牌弱案例凑数。

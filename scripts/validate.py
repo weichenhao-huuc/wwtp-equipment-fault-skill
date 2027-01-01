@@ -468,6 +468,120 @@ def check_provenance(data) -> list[str]:
     return errs
 
 
+def check_cascade(excerpts, provenance: dict | None) -> tuple[list[str], int]:
+    """校验 references/cascade.yaml：只允许 active 有源模式，不留下 draft。"""
+    errs: list[str] = []
+    path = ROOT / "references" / "cascade.yaml"
+    if not path.exists():
+        return ["references/cascade.yaml 不存在"], 0
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return [f"读取/解析失败: {e}"], 0
+    if not isinstance(data, dict):
+        return ["顶层不是 mapping"], 0
+    if data.get("schema_version") != 1:
+        errs.append(f"schema_version 应为 1，实际为 {data.get('schema_version')!r}")
+    pats = data.get("patterns")
+    if not isinstance(pats, list) or not pats:
+        return errs + ["patterns 必须是非空列表"], 0
+    try:
+        from unknown_diagnose import FORBIDDEN_BRANDS
+    except Exception:  # noqa: BLE001
+        FORBIDDEN_BRANDS = ["Sulzer", "Flygt", "KSB", "Grundfos", "ABS"]
+    seen: set[str] = set()
+    for i, p in enumerate(pats):
+        where = f"patterns[{i}]"
+        if not isinstance(p, dict):
+            errs.append(f"{where}: 不是 mapping")
+            continue
+        pid = str(p.get("id") or "")
+        where = f"{where}({pid or '无id'})"
+        if not re.fullmatch(r"cascade-\d{3}", pid):
+            errs.append(f"{where}: id 必须形如 cascade-001")
+        elif pid in seen:
+            errs.append(f"{where}: id 重复")
+        seen.add(pid)
+        for k in ("name", "trigger", "effect", "mechanism", "observable"):
+            if not str(p.get(k) or "").strip():
+                errs.append(f"{where}: 缺 {k}")
+        if p.get("status") != "active":
+            errs.append(f"{where}: status 只能为 active（draft/未挂源模式不得随仓库发布，实际 {p.get('status')!r}）")
+        if p.get("direction") not in {"downstream", "upstream", "parallel"}:
+            errs.append(f"{where}: direction 必须是 downstream/upstream/parallel 之一")
+        if p.get("severity_hint") not in {"high", "medium", "low"}:
+            errs.append(f"{where}: severity_hint 必须是 high/medium/low 之一")
+        tier = p.get("source_tier")
+        if tier not in TIER_LABELS or tier == "pending":
+            errs.append(f"{where}: source_tier={tier!r} 不在来源分层枚举内（active 不得为 pending）")
+        mech = str(p.get("mechanism") or "")
+        if re.search(r"\d", mech):
+            errs.append(f"{where}: mechanism 不得含数值/阈值: {mech[:60]}")
+        low = mech.lower()
+        for brand in FORBIDDEN_BRANDS:
+            if brand.lower() in low:
+                errs.append(f"{where}: mechanism 不得含品牌/系列名 {brand!r}")
+                break
+
+        sources = p.get("sources")
+        if not isinstance(sources, list) or not sources:
+            errs.append(f"{where}: active 模式必须至少有一条可溯源原文（sources 非空）")
+        else:
+            for j, s in enumerate(sources):
+                sw = f"{where}.sources[{j}]"
+                if not isinstance(s, dict):
+                    errs.append(f"{sw}: 不是 mapping")
+                    continue
+                st = s.get("type")
+                quote = str(s.get("quote") or "")
+                if st not in {"regulation", "case"}:
+                    errs.append(f"{sw}: type 必须是 regulation/case 之一（本仓库只认本地可核原文），实际 {st!r}")
+                    continue
+                if not quote.strip():
+                    errs.append(f"{sw}: 缺 quote")
+                    continue
+                if st == "regulation":
+                    clause = str(s.get("clause") or "")
+                    base = excerpt_base(clause, excerpts)
+                    if not str(s.get("standard") or "").strip():
+                        errs.append(f"{sw}: regulation 来源缺 standard")
+                    if base is None:
+                        errs.append(f"{sw}: 条文 {clause!r} 不在 CJJ 60 摘录中")
+                    elif norm(quote) not in excerpts[base]:
+                        errs.append(f"{sw}: quote 与 {clause} 原文对不上（需逐字抄录）")
+                else:
+                    cid = str(s.get("case_id") or "")
+                    cnote = str(s.get("note") or "")
+                    if not cid:
+                        errs.append(f"{sw}: case 来源缺 case_id")
+                    if not cnote.strip():
+                        errs.append(f"{sw}: case 来源必须有 note 写明借用边界")
+                    elif not any(h in cnote for h in CASE_NOTE_HINTS):
+                        errs.append(f"{sw}: case note 未写明限制/借用边界（如不套数值、仅作弱旁证）")
+                    if cid:
+                        cp = CASES / f"{cid}.md"
+                        if not cp.exists():
+                            errs.append(f"{sw}: 案例摘录 references/cases/{cid}.md 不存在")
+                        else:
+                            if norm(quote) not in norm(cp.read_text(encoding="utf-8")):
+                                errs.append(f"{sw}: quote 与案例摘录 {cid} 对不上（需逐字抄录）")
+                            if provenance is not None:
+                                entry = (provenance.get("cases") or {}).get(cid)
+                                if not isinstance(entry, dict):
+                                    errs.append(f"{sw}: 案例 {cid} 未在 references/provenance.yaml 登记来源层级")
+
+        cues = p.get("cues")
+        if not isinstance(cues, list) or len(cues) < 2:
+            errs.append(f"{where}: cues 至少要有 2 组（每组 any 为关键词列表）")
+        else:
+            for j, g in enumerate(cues):
+                if not isinstance(g, dict) or not isinstance(g.get("any"), list) or not g["any"]:
+                    errs.append(f"{where}.cues[{j}] 必须形如 {{any: [关键词, ...]}} 且非空")
+                elif not all(isinstance(x, str) and x.strip() for x in g["any"]):
+                    errs.append(f"{where}.cues[{j}].any 每项必须是非空字符串")
+    return errs, len(pats)
+
+
 def select_entries(args) -> tuple[list[str] | None, str]:
     """按 --series / --category 返回要校验的条目 id；无筛选返回 None。"""
     if not args.series and not args.category:
@@ -567,10 +681,18 @@ def main() -> int:
             print(f"   - {e}")
     else:
         print("[ OK ] references/provenance.yaml")
+    cascade_errs, cascade_count = check_cascade(excerpts, provenance)
+    if cascade_errs:
+        print("[FAIL] references/cascade.yaml")
+        for e in cascade_errs:
+            print(f"   - {e}")
+    else:
+        print(f"[ OK ] references/cascade.yaml（{cascade_count} 条 active，均有原文出处）")
 
     print(f"\n故障条目 {len(targets)} 条{scope}：通过 {len(targets) - fault_bad} 条，失败 {fault_bad} 条；"
-          f"目录校验：{'失败' if cat_errs else '通过'}；来源分层校验：{'失败' if prov_errs else '通过'}")
-    return 1 if (bad or cat_errs or prov_errs) else 0
+          f"目录校验：{'失败' if cat_errs else '通过'}；来源分层校验：{'失败' if prov_errs else '通过'}；"
+          f"连锁层校验：{'失败' if cascade_errs else '通过'}")
+    return 1 if (bad or cat_errs or prov_errs or cascade_errs) else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+{"id": "csc001", "text": "1号进水泵停了以后，2号泵启停特别频繁，昨天热继又跳了一次", "expect": ["cascade-001", "cascade-006"], "expect_out_of_scope": false, "expect_need_choice": false}
+{"id": "csc002", "text": "1# 进水提升泵按了没反应转不起来，排查发现轴承损坏需返厂，2# 泵拆下顶替 1#，拆装中发现泵被垃圾堵、粗格栅机不运行，人工清垃圾、借液位差清堵，全部修复", "expect_contains": ["cascade-004"], "expect_out_of_scope": false}
+{"id": "csc003", "text": "泵坏了导致出水氨氮超标", "expect": [], "expect_out_of_scope": true, "expect_need_choice": false}
+{"id": "csc004", "text": "1号泵和格栅都坏了，你看着办", "expect": [], "expect_out_of_scope": false, "expect_need_choice": true}
+{"id": "csc005", "text": "液位计坏了导致鼓风机跳闸", "expect": [], "expect_out_of_scope": false, "expect_need_choice": false}
+{"id": "csc006", "text": "两台主潜污泵同时故障，片区污水输送通道中断，极易造成污水溢流", "expect": ["cascade-005", "cascade-002"], "expect_out_of_scope": false}
+{"id": "csc007", "text": "集泥池杂物没及时清，回流污泥泵叶片被卡住，回流污泥量不足", "expect": ["cascade-011"], "expect_out_of_scope": false}
+{"id": "csc008", "text": "泵房除臭风机停了，泵房里有毒有害气体超标", "expect": ["cascade-010"], "expect_out_of_scope": false}
+{"id": "csc009", "text": "止回阀关不严，停泵时水泵倒转", "expect": ["cascade-009"], "expect_out_of_scope": false}
+{"id": "csc010", "text": "集水池泥砂沉积，有效池容减少，水泵工作不正常", "expect": ["cascade-012"], "expect_out_of_scope": false}
+{"id": "csc011", "text": "液位计卡死，泵一直运行不停机", "expect": ["cascade-007"], "expect_out_of_scope": false}
+{"id": "csc012", "text": "格栅耙齿卡阻，栅前后液位差增大", "expect": ["cascade-008"], "expect_out_of_scope": false}
+{"id": "csc013", "text": "备用泵长期不切换，吸水口侧集泥池泥砂沉积", "expect": ["cascade-013"], "expect_out_of_scope": false}

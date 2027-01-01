@@ -116,6 +116,14 @@ cases:
 4. `source_url` 写文件头中的原始 URL（含括号、查询串原样保留），不要从正文里截断；确实没有可访问链接时写 `no_url_reason`（如原文链接已失效/未保留）；
 5. 链接巡检用 `python scripts/link_check.py --write` 生成 `docs/audits/link-check-<date>.md`；巡检结果只反映执行时网络环境（403/419/412 等受限、超时、5xx 不等同于内容失效），不作为直接删源的单一依据。
 
+## 多设备连锁模式（`references/cascade.yaml`，v2.1.0）
+
+- 顶层 `schema_version: 1` + `patterns` 列表；每条模式字段：`id`（`cascade-001` 形）、`name`、`trigger`、`effect`、`mechanism`、`direction`（downstream / upstream / parallel）、`severity_hint`（high / medium / low）、`observable`、`source_tier`、`status`、`sources`、`cues`。
+- `status` 只允许 `active`：draft / 未挂源模式不得随仓库发布；挂不到 CJJ 60-2011 条文或仓库案例逐字原文的链宁可删除。
+- `sources` 每项为 `regulation`（standard / clause / quote，quote 必须在 CJJ 60 摘录对应条文中逐字出现）或 `case`（case_id / quote / note，quote 必须在 `references/cases/<case_id>.md` 中逐字出现，note 写明借用边界，case 需已在 `provenance.yaml` 登记）。
+- `mechanism` 只写机理，不得含数字或品牌/系列名；`cues` 至少 2 组，每组 `{any: [关键词, ...]}`，全部组都命中才算匹配，避免单关键词误报。
+- `scripts/cascade.py --match` 输出候选顺序（按描述中最早出现位置排）、来源条数与 `out_of_scope` / `need_user_choice` 提示；`validate.py` 逐条校验上述规则，`tests/cascade_cases.jsonl` 为回归用例。详见 [`../docs/cascade.md`](../docs/cascade.md)。
+
 ## 校验规则（`scripts/validate.py`）
 
 1. 必填字段齐全，`id` = 文件名；`applies_to` 要写全 brand / series / models；`prior` ∈ high/medium/low；

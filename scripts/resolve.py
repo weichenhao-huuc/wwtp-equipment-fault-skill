@@ -60,6 +60,18 @@ def identify(text: str) -> dict:
             return {"kind": "line", "category": c, "type": t, "line": line, "status": line.get("status")}
         return {"kind": "lines", "lines": [x[3] for x in line_hits]}
 
+    # 1.5) 长轴液下泵：显式叫法或“电机在地上、很长一根轴伸到池底/泵房顶”的描述
+    long_shaft_desc = (
+        "长轴" in nt or "液下" in nt
+        or ("很长" in nt and any(k in nt for k in ("泵房顶", "房顶", "伸到", "伸入", "通到", "从地下", "从池底")))
+    )
+    if long_shaft_desc and "泵" in nt:
+        for c, t in iter_types(cat):
+            if t.get("id") == "long-shaft-pump":
+                lines = [l for c2, t2, l in iter_lines(cat) if t2 is t]
+                return {"kind": "type", "category": c, "type": t,
+                        "hits": ["长轴液下泵（名称或现场描述）"], "status": t.get("status"), "lines": lines}
+
     # 2) 子类打分
     tscores = []
     for c, t in iter_types(cat):

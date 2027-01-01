@@ -59,6 +59,19 @@ TYPE_CARDS = {
         "media": "拍铭牌（品牌/系列/型号/功率/电压/频率）、控制柜、吊出后的叶轮/蜗壳照片；拿到型号后再按对应系列追问树继续。",
         "safety": SAFETY_STOP + "\n" + SAFETY_LIFT,
     },
+    "pump_long_shaft": {
+        "name": "立式长轴液下泵（未确认系列/型号）",
+        "status": "planned",
+        "checks": [
+            "先分清现象：不出水或流量小；启动不了或保护跳闸；振动、异响；泵体/管接头/轴封渗漏。",
+            "停机断电挂牌后由设备人员盘动联轴器或传动轴（上肢不能直接伸手进池），检查传动轴、联轴器、轴承是否卡滞、偏摆、缺油或松动；电气检查由电工做。",
+            "查出口阀是否全开、出口压力与流量；查集水池液位是否足够、泵吸入口/滤网/底阀是否露出或吸空气。",
+            "查泵入口滤网、叶轮是否被垃圾、纤维、塑料袋堵塞或缠绕；核对电机转向是否与铭牌箭头一致，近期是否动过电气或换相。",
+            "查轴封/填料和泵体接合面渗漏点；下集水池或拆立柱、吊泵前按有限空间和吊装规程执行，严禁牵提电缆或带电作业。",
+        ],
+        "media": "拍铭牌（品牌/系列/型号/功率/转速/扬程/流量）、控制柜/保护、地上电机与联轴器、长传动轴/立柱、泵头入口与出口管路、渗漏部位照片；该类型目前目录已建但品牌系列与故障条目未收录，不能套用潜水排污泵或其他泵类结论或阈值。",
+        "safety": "检查电机、联轴器、传动轴、轴承或泵体前必须停机断电、挂牌上锁，电气检查由合格电工做；进入集水池、泵坑或格栅井前按有限空间规程先通风、再检测、后作业，有人监护并佩戴防护；吊装或拆立柱由专业人员按规程执行，严禁牵提电缆或用手转动未断电设备；出现漏电、冒烟、焦糊味、异常巨响、大量漏水或集水池液位失控时立即停机断电撤离并上报；未知型号不输出具体阈值、轴承/密封型号或保护整定值。",
+    },
     "pump_cutting": {
         "name": "切割型潜水排污泵（未确认系列/型号）",
         "status": "active",
@@ -999,6 +1012,10 @@ TYPE_CARDS["vortex_grit_separator"] = {
 
 def classify_type(text: str):
     # ordered specific -> generic
+    if any(k in text for k in ("长轴液下泵", "立式长轴泵", "立式长轴液下泵", "长轴液下排污泵", "液下泵", "长轴泵", "长轴液下")):
+        return "pump_long_shaft"
+    if "很长" in text and "泵" in text and any(k in text for k in ("泵房顶", "房顶", "伸到", "伸入", "通到", "从地下", "从池底")):
+        return "pump_long_shaft"
     if any(k in text for k in ("旋流沉砂器", "旋流沉砂池", "涡流沉砂器", "涡流沉砂池", "旋流除砂器", "旋流沉砂机", "grit vortex", "Grit Vortex", "vortex grit separator", "Vortex Grit Separator", "vortex grit trap", "Vortex Grit Trap", "SPIROSEP", "SPIRAC", "vortex-grit-separator")):
         return "vortex_grit_separator"
     if any(k in text for k in ("在线污泥界面仪", "污泥界面仪", "在线泥位计", "泥位计", "污泥界面计", "污泥界面监测仪", "污泥界面传感器", "污泥界面探头", "污泥层界面仪", "污泥层高度仪", "泥位仪", "污泥泥位计", "泥位传感器", "泥位监测仪", "超声波污泥界面仪", "超声波泥位计", "Sonatax sc", "SONATAX sc", "Sonatax", "Hach Sonatax", "哈希 Sonatax", "Turbimax CUS71D", "CUS71D", "sludge blanket analyzer", "sludge blanket analyser", "sludge blanket level", "sludge level meter", "sludge level analyzer", "blanket level sensor", "sludge-blanket-analyzer")) and not any(b in text for b in ("便携", "实验室", "手持", "台式", "离线", "试纸", "试剂盒", "单支", "单电极", "单探头", "普通液位", "液位计", "水位计", "泥位开关", "浮球", "悬浮物", "污泥浓度", "MLSS", "TSS", "浊度", "pH", "ORP", "COD", "氨氮", "总磷", "总氮", "硝酸盐", "亚硝酸盐", "TOC", "电导率", "溶解氧", "余氯", "加药", "投加", "控制器主机", "变送器主机", "PLC", "控制柜", "刮泥机", "吸泥机", "污泥泵", "排泥设备")):

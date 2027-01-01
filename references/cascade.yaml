@@ -1,0 +1,298 @@
+# 多设备并发/连锁故障模式库（cascade layer）
+#
+# 用途：用户一次描述多个设备/多个现象时，scripts/cascade.py 把描述对到下面的
+# “触发条件 → 连锁后果”模式，给出候选链、先后排查顺序和每条的原文出处。
+# 边界：
+#   1. 只做候选提示，不替代单设备追问树，不把相关当因果，不现场编链。
+#   2. 每条 active 模式必须有可溯源原文（CJJ 60-2011 条文/条文说明，或本仓库已收录案例），
+#      挂不到原文的不进本文件；validate.py 会逐条核对 quote 与本地原文。
+#   3. mechanism 只写机理，不写品牌、型号、阈值或数值。
+#   4. 涉及工艺异常（出水氨氮/COD/总氮/总磷超标、污泥膨胀等）的连锁不在设备排故范围。
+schema_version: 1
+patterns:
+  - id: cascade-001
+    name: 进水泵开启台数减少 → 集水池液位上升、剩余泵负担增加
+    trigger: 部分进水提升泵停机、退出或开启台数少于来水量所需
+    effect: 集水池液位上升，剩余运行泵抽升负担增加、启停工况改变
+    mechanism: 进水量与水泵开启台数不匹配，剩余运行泵需要承担更多流量
+    direction: parallel
+    severity_hint: medium
+    observable: 集水池液位趋势上升或波动；剩余运行泵运行时间变长、电流上升或启停变频繁
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 进水量是指通过进水流量计测量出的实际流量，应与进水泵的抽升量一致，即进水量与水泵开启台数相匹配。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 同时抽升量不宜持续大于来水量，使水泵处于低效能状态，损坏设备。
+    cues:
+      - any: [进水提升泵, 进水泵, 提升泵]
+      - any: [停机, 停了, 停运, 退出, 无法启动, 不转, 没反应, 转不起来, 故障停机]
+      - any: [启停, 运行时间, 负担, 液位上升, 液位升高, 顶替, 剩余泵]
+
+  - id: cascade-002
+    name: 进水泵抽排能力不足 → 集水池高液位、泵房淹水与溢流风险
+    trigger: 进水提升泵抽排能力不足或部分/全部停机，而来水未减少
+    effect: 集水池液位持续升高，地下或半地下泵房出现淹水与污水外溢风险
+    mechanism: 抽排能力小于来水量，集水池调蓄余量被逐步耗尽
+    direction: upstream
+    severity_hint: high
+    observable: 液位趋势持续向上并接近高液位报警线；泵房地面或集水井出现溢流迹象
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 进水泵房应设有溢流措施，防止地下和半地下式泵房出现淹水现象，造成设备、人身伤害事故及影响生产
+      - type: case
+        case_id: huang-gang-xinqiaojie-2026
+        quote: 因两台主潜污泵同时故障，片区污水输送通道中断，极易造成污水溢流至黄婆汊湖，对水体产生污染。
+        note: 旁证：原文只写两台主泵同时故障后输送通道中断与溢流风险，未写集水池液位读数；不套数值，不当作液位上升的直接测量记录。
+    cues:
+      - any: [进水提升泵, 进水泵, 提升泵, 主潜污泵, 主泵]
+      - any: [停机, 全停, 同时故障, 都坏了, 无法启动, 抽排能力不足]
+      - any: [液位升高, 液位持续升高, 液位上升, 高液位, 溢流, 外溢, 淹水, 输送通道中断, 集水井满]
+
+  - id: cascade-004
+    name: 格栅失效或栅渣未清 → 栅渣进入泵坑、泵堵塞或缠绕
+    trigger: 格栅停运、耙齿或链条卡阻，或栅渣未及时清除
+    effect: 栅渣越过格栅进入集水井或泵坑，泵叶轮堵塞、缠绕及负荷异常风险上升
+    mechanism: 拦截断面失效或截留物被过栅水流带入下游，大块杂物进入泵坑并缠绕叶轮
+    direction: downstream
+    severity_hint: high
+    observable: 集水井或泵坑漂浮垃圾增多；泵运行电流异常、流量下降、异响或跳闸；格栅前后液位差变化
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.1.3-条文说明
+        quote: 栅条（鼓、耙）上的截留物如不及时清除将造成栅条（鼓、耙）阻塞，造成污水过栅流速太大，容易把需要截留下来的软性栅渣冲走，影响后续处理过程的运转，严重时使水位差超过允许范围，导致污水外溢和栅筛承压变形。
+      - type: case
+        case_id: yiyang-zilongjun-2025
+        quote: 此前，运维人员通过泵站智能监控系统在日常巡查中发现潜水泵运行电流持续异常，经分析研判确定为格栅遭杂物堵塞导致泵体负荷过大。
+        note: 旁证：政府网站水务新闻，未写泵品牌/型号与电流数值；只支持“格栅堵塞/杂物进入→泵体负荷过大、叶轮缠绕”的机理方向，不套数值。
+    cues:
+      - any: [格栅]
+      - any: [停运, 不运行, 没运行, 卡阻, 卡住, 故障, 栅渣不清, 垃圾不清, 捞渣不及时, 未及时清除, 停]
+      - any: [泵被垃圾堵, 泵堵塞, 泵堵, 泵缠绕, 泵坑垃圾, 漂浮垃圾, 垃圾进入泵, 叶轮堵, 叶轮缠绕, 电流异常, 负荷过大]
+
+  - id: cascade-005
+    name: 多台主泵同时退出且无备用 → 输送通道中断、污水外溢风险
+    trigger: 两台及以上主泵同时故障，或无可用备用泵
+    effect: 污水输送通道中断，污水外溢风险升高
+    mechanism: 并联泵组失去冗余，剩余通道无法承担全部输送量
+    direction: parallel
+    severity_hint: high
+    observable: 主泵全停报警；输送流量为零；泵前水位上升或泵房外出现溢流
+    source_tier: official_public
+    status: active
+    sources:
+      - type: case
+        case_id: huang-gang-xinqiaojie-2026
+        quote: 因两台主潜污泵同时故障，片区污水输送通道中断，极易造成污水溢流至黄婆汊湖，对水体产生污染。
+        note: 旁证：原文只写两台主泵同时故障、输送通道中断与溢流风险，未写液位数值；仅作“多泵同时退出且无可用备用→输送中断/溢流风险”的旁证，不套型号参数。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 进水泵房应设有溢流措施，防止地下和半地下式泵房出现淹水现象，造成设备、人身伤害事故及影响生产
+    cues:
+      - any: [两台, 多台, 主泵, 主潜污泵, 潜污泵, 提升泵, 进水泵]
+      - any: [同时故障, 同时停机, 都坏了, 全停, 均无法启动, 无备用, 没有备用, 备用泵也坏]
+      - any: [输送通道中断, 污水溢流, 溢流, 外溢, 无备用, 紧急申购, 中断]
+
+  - id: cascade-006
+    name: 水泵频繁启停 → 电机损坏与高温报警风险上升
+    trigger: 水泵频繁启停
+    effect: 电机损坏或高温报警风险上升，使用寿命降低
+    mechanism: 启动冲击与频繁开停使电机及电气元件负担加重
+    direction: parallel
+    severity_hint: medium
+    observable: 启停记录明显变密；接触器或热继电器动作增多；电机温度偏高
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 水泵的开停次数不可过于频繁，否则易损坏电机、降低使用寿命。
+    cues:
+      - any: [启停频繁, 启停特别频繁, 启停变频繁, 频繁启停, 启停次数多, 又启又停, 开停频繁, 启停明显变密, 启动频繁]
+      - any: [热继, 跳闸, 高温, 电机损坏, 寿命, 接触器, 过热, 烧]
+
+  - id: cascade-007
+    name: 液位计或浮球信号失真 → 泵该启不启、该停不停
+    trigger: 液位计、浮球开关等液位信号脏污、卡死或误动作
+    effect: 泵该启不启、该停不停，表现为持续运行或完全不运行
+    mechanism: 液位信号失真或丢失，控制系统得不到真实液位
+    direction: parallel
+    severity_hint: high
+    observable: 实际液位与显示或设定不符；浮球卡在某一位置；泵持续运行或完全不启动
+    source_tier: manufacturer_article
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.8
+        quote: 应检修集水池液位计及其转换装置。
+      - type: case
+        case_id: bestech-grease-level-2026
+        quote: The submersible transmitter that gave the pump controller its level stopped transmitting a usable reading, and the mechanical float switches installed as its backup seized. With no level signal from either source, the pumps ran either constantly or not at all, and the technicians had to intervene quickly to keep the wider sewer system running.
+        note: 旁证：厂商案例文章，未写污水厂名与泵型号；只支持“液位信号丢失/浮球卡死→泵持续运行或完全不运行”的机理方向，不套型号与数值。
+    cues:
+      - any: [液位计, 浮球, 液位开关, 液位变送器, 液位传感器, 液位信号]
+      - any: [脏, 卡死, 卡住, 误动作, 故障, 失效, 不准, 失真, 没信号, 糊住, 坏了]
+      - any: [该启不启, 该停不停, 不启动, 不启, 不停机, 持续运行, 完全不运行, 泵不启动, 一直转, 一直运行]
+
+  - id: cascade-008
+    name: 格栅堵塞或卡阻 → 栅前壅水、栅前后液位差增大
+    trigger: 格栅耙齿或链条卡阻、栅条堵塞或栅渣堆积
+    effect: 栅前壅水、栅前后液位差增大，栅筛承压或污水外溢风险上升
+    mechanism: 拦污断面过流面积减小，过栅流速与水位差升高
+    direction: upstream
+    severity_hint: high
+    observable: 栅前栅后液位差增大；栅面垃圾堆积；栅前水位抬升或渠道漫溢
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.1.12
+        quote: 污水通过格栅的前后水位差宜小于0.3m。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.1.12-条文说明
+        quote: 格栅前后的液位差过高，会造成过栅流速增加，容易把需要截流的污物冲走，影响下步工艺的运行
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.1.3-条文说明
+        quote: 严重时使水位差超过允许范围，导致污水外溢和栅筛承压变形。
+    cues:
+      - any: [格栅]
+      - any: [卡阻, 卡住, 卡死, 耙齿, 链条, 堵塞, 栅渣堆积, 垃圾堆积, 栅渣不清, 栅条堵]
+      - any: [液位差, 水位差, 壅水, 栅前水位, 外溢, 承压, 漫溢, 过流不足]
+
+  - id: cascade-009
+    name: 出口止回阀关不严 → 停泵倒流、水锤冲击管路
+    trigger: 泵出口止回阀或出口阀关不严、污堵或故障
+    effect: 停泵时水倒流、水泵倒转，或水锤冲击导致管路震动、渗漏甚至破裂
+    mechanism: 停泵瞬间出口止回失效，管内水流反向冲击管路与泵
+    direction: downstream
+    severity_hint: high
+    observable: 停泵时管路异响或震动；泵反转记录；止回阀前后压差或倒流迹象
+    source_tier: standard
+    status: active
+    sources:
+      - type: case
+        case_id: toronto-cherry-street-check-valve-fouling-2026
+        quote: During SAT, per-pump flowmeters showed water flowing backwards from the gravity screens through a stopped pump. The check valves had fouled during the extended inactive period.
+        note: 旁证：雨水处理厂项目运行总结（行业媒体），原文未写止回阀品牌/型号/结构；只支持“止回阀污堵关不严→停泵后倒流”的机理方向，不套数值，不当作污水厂型号案例。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 2.3.2-条文说明
+        quote: 或管道中产生的水锤冲击等的破坏，造成管道渗漏、破裂
+    cues:
+      - any: [止回阀, 出口阀, 液控蝶阀, 拍门, 出水阀]
+      - any: [关不严, 关不下去, 关不上, 失效, 损坏, 故障, 卡住, 无法关闭, 污堵]
+      - any: [倒转, 反转, 倒流, 水锤, 水击, 异响, 震动, 震动大]
+
+  - id: cascade-010
+    name: 泵房通风或除臭失效 → 有毒有害气体聚积
+    trigger: 泵房、格栅间或污泥泵房的通风、换气或除臭系统停运失效
+    effect: 有毒有害气体聚积，作业环境恶化，人员中毒风险上升
+    mechanism: 地下或半地下空间换气不足，污泥和污水产生的有毒有害气体无法排出
+    direction: parallel
+    severity_hint: high
+    observable: 泵房气体检测报警；异味骤增；通风机停转或风量明显不足
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 2.2.26
+        quote: 在易燃易爆、有毒有害气体、异味、粉尘和环境潮湿的场所，应进行强制通风，确保安全。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 2.2.26-条文说明
+        quote: 加氯间、污泥控制室、污泥脱水机房、泵房等车间，必须做好通风，防止有毒有害气体超标，危害人身健康。
+    cues:
+      - any: [通风, 换气, 除臭, 排风, 通风机, 风机]
+      - any: [停运, 停了, 失效, 故障, 不运行, 坏]
+      - any: [有毒有害气体, 硫化氢, 气体超标, 异味, 中毒, 聚积, 报警]
+
+  - id: cascade-011
+    name: 集泥池杂物未清 → 卡住回流污泥泵叶片、回流污泥量不足
+    trigger: 集泥池杂物未及时清捞
+    effect: 卡住污泥回流泵叶片、损坏设备，回流污泥量不足
+    mechanism: 杂物随回流污泥被提升进入回流泵，叶轮受卡阻，泵体或叶片损坏后输送能力下降
+    direction: downstream
+    severity_hint: medium
+    observable: 回流污泥泵异响、流量下降或跳闸；集泥池表面漂浮杂物
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.8.2
+        quote: 对泵房集泥池内杂物应及时清捞。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.8.2-条文说明
+        quote: 集泥池中的杂物不及时清除，会随回流污泥一起被提升，卡住污泥回流泵叶片，严重时会损坏设备。叶片、泵体等出现问题时，回流污泥量不足，会降低生物反应池的处理效率。
+    cues:
+      - any: [集泥池, 回流污泥, 回流泵]
+      - any: [杂物, 垃圾, 漂浮物, 未清捞, 不清捞, 没及时清]
+      - any: [卡住, 卡住叶片, 卡叶, 叶片卡, 堵塞, 损坏, 回流污泥量不足, 流量不足, 跳闸, 异响]
+
+  - id: cascade-012
+    name: 集水池泥砂沉积 → 有效池容减少、水泵工作受影响
+    trigger: 集水池泥砂沉积或未定期清淤
+    effect: 有效池容减少，影响水泵正常工作
+    mechanism: 泥砂占据集水池容积并改变吸水口进流条件
+    direction: upstream
+    severity_hint: medium
+    observable: 集水池底部明显积泥；液位波动或泵抽吸工况变差
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.8-条文说明
+        quote: 污水进入集水池后速度放慢，一些泥砂沉积下来，使有效池容减少，影响水泵的正常工作，因此集水池要根据具体情况定期清理。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.8
+        quote: 对泵房的集水池应每年至少清洗一次
+    cues:
+      - any: [集水池, 集水井, 泵坑]
+      - any: [泥砂沉积, 积泥, 淤积, 清淤, 没清, 未清理, 泥砂, 沉泥]
+      - any: [有效池容, 池容减少, 水泵, 泵工作, 影响, 液位波动, 抽吸]
+
+  - id: cascade-013
+    name: 备用泵长期不切换 → 备用侧泥砂沉积、设备磨损不均
+    trigger: 备用泵长期不切换运行
+    effect: 备用泵侧泥砂沉积，设备磨损不均，需要投用时可靠性下降
+    mechanism: 泵组投运次数和时间不均，长期不投运泵吸水口区域泥砂沉积
+    direction: parallel
+    severity_hint: medium
+    observable: 备用泵长期无运行记录；其吸水口侧集水池泥砂沉积；设备磨损不均
+    source_tier: standard
+    status: active
+    sources:
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 泵组内每台水泵的投运次数及时间应基本均匀，避免因某台泵长时间不投运，其吸水口对应的集水池内区域泥砂沉积，造成死角。
+      - type: regulation
+        standard: CJJ 60-2011
+        clause: 3.2.1-条文说明
+        quote: 备用泵应定期切换运行。使各设备的磨损等情况均衡。
+    cues:
+      - any: [备用泵, 备用机组, 热备]
+      - any: [长期不切换, 不切换, 长期不投运, 长时间不投运, 没定期切换, 未切换]
+      - any: [泥砂沉积, 积泥, 磨损不均, 可靠性, 启动不了, 卡住, 死角]

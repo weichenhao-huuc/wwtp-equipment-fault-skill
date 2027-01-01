@@ -75,6 +75,11 @@ def compute() -> dict:
 
     manuals = len(list((ROOT / "references" / "manuals").glob("*.md")))
     unknown_trees = len(list((ROOT / "references" / "unknown-trees").glob("*.yaml")))
+    cascade_doc = _load_yaml(ROOT / "references" / "cascade.yaml")
+    cascade_patterns = [
+        p for p in (cascade_doc.get("patterns") or []) if isinstance(p, dict) and p.get("status") == "active"
+    ]
+    cascade_sources = sum(len(p.get("sources") or []) for p in cascade_patterns)
 
     prov = load_provenance()
     prov_manuals = prov.get("manuals") or {}
@@ -94,6 +99,7 @@ def compute() -> dict:
         "triage_paths.jsonl",
         "unknown_cases.jsonl",
         "unknown_paths.jsonl",
+        "cascade_cases.jsonl",
     ]
     test_counts = {}
     for name in test_files:
@@ -125,6 +131,8 @@ def compute() -> dict:
         "case_cit_tiers": dict(case_cit_tiers),
         "provenance_date": prov.get("verified_at", ""),
         "unknown_trees": unknown_trees,
+        "cascade_patterns": len(cascade_patterns),
+        "cascade_sources": cascade_sources,
         "tests_total": sum(test_counts.values()),
         "test_counts": test_counts,
     }
@@ -153,7 +161,9 @@ def render(s: dict) -> str:
         f"- 维修案例：**{s['cases']} 篇**（已引用 {s['cited_cases']} 篇，未挂载 {s['uncited_cases']} 篇；"
         f"共 {s['citations']} 次引用）\n"
         f"- 手册摘录：**{s['manuals']} 份**\n"
-        f"- 未知型号通用诊断树：**{s['unknown_trees']} 张**\n\n"
+        f"- 未知型号通用诊断树：**{s['unknown_trees']} 张**\n"
+        f"- 多设备连锁模式（`references/cascade.yaml`）：**{s['cascade_patterns']} 条 active**"
+        f"（来源引用 {s['cascade_sources']} 条；无未挂源 draft）\n\n"
         f"## 来源分层（`references/provenance.yaml`，盘点日 {s['provenance_date']}）\n\n"
         f"- 手册摘录 **{s['manuals']} 份**：{_tier_summary(s['manual_tiers'])}；"
         f"直接引文 **{s['manual_citations']} 条**（{_tier_summary(s['manual_cit_tiers'])}）\n"
@@ -167,10 +177,11 @@ def render(s: dict) -> str:
         f"  - `tests/identify.jsonl`：{t['identify.jsonl']}\n"
         f"  - `tests/triage_paths.jsonl`：{t['triage_paths.jsonl']}\n"
         f"  - `tests/unknown_cases.jsonl`：{t['unknown_cases.jsonl']}\n"
-        f"  - `tests/unknown_paths.jsonl`：{t['unknown_paths.jsonl']}\n\n"
+        f"  - `tests/unknown_paths.jsonl`：{t['unknown_paths.jsonl']}\n"
+        f"  - `tests/cascade_cases.jsonl`：{t['cascade_cases.jsonl']}\n\n"
         "## 校验入口\n\n"
         "- `python scripts/stats.py --check`：本文件与仓库现状一致\n"
-        "- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性、provenance 来源分层覆盖\n"
+        "- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性、provenance 来源分层覆盖、连锁层 active 有源校验\n"
         "- `python scripts/link_check.py`：按 provenance 清单巡检来源链接可达性（独立脚本，不属 CI）\n"
         "- `python scripts/unknown_diagnose.py --check`：通用树全覆盖、可达性、无环、无品牌名\n"
         "- `python scripts/unknown_diagnose.py --check-paths`：全部根→终点路径逐条实跑\n"

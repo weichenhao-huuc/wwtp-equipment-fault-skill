@@ -3,6 +3,7 @@
 一个给 AI Agent 用的**设备故障排故知识包**：把设备厂家说明书里的「故障现象—原因—排除方法」表，改写成**能一步步追问的决策树**，每条原因都带原文出处；安全红线用《城镇污水处理厂运行、维护及安全技术规程》（CJJ 60-2011）条文做兜底，公开维修案例作为旁证单独存放、单独分级。
 
 - 对象是**设备本体故障**（泵、格栅、鼓风机、脱水机、输送机、搅拌器、闸门/启闭机、冷却塔、表面曝气机、吸泥机等），不是工艺异常诊断（出水超标、污泥膨胀那类明确不接）。
+- **多设备并发/连锁**：先过 `scripts/cascade.py` 给候选链与排查顺序（每条模式都有 CJJ 60-2011 或仓库案例原文出处），再逐台走单设备追问树；不把相关当因果、不现场编链。
 - **零大模型调用、零密钥**：仓库里只有知识条目 + 纯 Python 脚本，模型由宿主 Agent 自带。
 
 ## 快速开始（30 秒）
@@ -12,6 +13,7 @@ pip install pyyaml
 python scripts/resolve.py "进水泵房的泵坑边 4 号 ABS 进水潜污泵又跳了"   # 先定位：ABS 泵→Sulzer J / ABS XFP 二选一，不误判成分析仪
 python scripts/lookup.py "Sulzer J7 的泵一启动就跳，热保护动作"           # 按系列查条目
 python scripts/triage.py pump-sulzer-j-trip --answers "q1=b"              # 沿追问树走一步
+python scripts/cascade.py --match "1号进水泵停了以后，2号泵启停特别频繁"   # 多设备/连锁：给候选链和排查顺序
 ```
 
 **输入 → 输出长什么样**
@@ -37,21 +39,24 @@ python scripts/triage.py pump-sulzer-j-trip --answers "q1=b"              # 沿�
 .
 ├── SKILL.md                     # 给宿主 Agent 的入口：流程、未知型号模式、输出模板、硬规则
 ├── README.md                    # 本文件：定位、结构、用法、边界、许可
-├── CHANGELOG.md                 # 逐任务主审整合记录与历史状态快照（从 README 拆出）
+├── CHANGELOG.md                 # 版本变更摘要（逐任务主审记录归档在 docs/archive/CHANGELOG-history.md）
 ├── LICENSE                      # MITNC-1.0（MIT + NO CLAUDE）
 ├── docs/
 │   ├── STATUS.md                # 自动生成的当前统计（单一真源）
 │   ├── roadmap.md               # 后续路线图
 │   ├── framework.md             # 框架与目录设计说明
+│   ├── cascade.md               # 多设备并发/连锁故障层说明、来源表与未启用种子说明
 │   ├── authoring-workflow.md    # 写条目的工作流 SOP、triage 规则、案例规范
 │   ├── prior-art.md             # 动手前的查重记录
 │   ├── unknown-mode-demo.md     # 未知型号模式演示与验收记录
 │   ├── audits/                  # 大型审计/对照文档
 │   │   ├── cross-brand-audit.md
 │   │   └── multisource-comparison.md
+│   ├── archive/                 # 历史归档（v1 旧条目、CHANGELOG 逐任务记录）
 │   └── archive/v1/              # 早期 CJJ 60 条文版 3 条，只作对照，不参与校验
 ├── references/
 │   ├── catalog.yaml             # 设备目录：大类→子类→品牌系列→条目索引（含位置/特征/别称）
+│   ├── cascade.yaml             # 多设备连锁模式（触发→后果机理 + 逐条原文出处）
 │   ├── coverage.md              # 逐系列规格、手册版本、覆盖边界、数据来源索引（按需查阅）
 │   ├── schema.md                # 条目字段定义与校验规则
 │   ├── manuals/                 # 厂家资料逐字摘录（每个 active 系列一份）
@@ -65,9 +70,10 @@ python scripts/triage.py pump-sulzer-j-trip --answers "q1=b"              # 沿�
 │   ├── resolve.py               # 未知设备定位（大类/子类/系列/拆句多候选）
 │   ├── lookup.py                # 按品牌/系列过滤的条目检索
 │   ├── triage.py                # 沿 triage 树走路径
+│   ├── cascade.py               # 多设备/连锁故障候选匹配与排序
 │   ├── unknown_model.py         # 未知型号静态通用初筛
 │   ├── unknown_diagnose.py      # 未知型号通用诊断树交互/脚本/自检
-│   ├── validate.py              # 条目结构、追问树、引文溯源、目录一致性校验
+│   ├── validate.py              # 条目结构、追问树、引文溯源、目录一致性、连锁层校验
 │   ├── eval.py                  # 全量种子测试集
 │   ├── catalog.py               # 目录列表/辅助
 │   └── stats.py                 # 生成/校验 docs/STATUS.md
@@ -76,7 +82,8 @@ python scripts/triage.py pump-sulzer-j-trip --answers "q1=b"              # 沿�
 │   ├── identify.jsonl           # 设备定位用例
 │   ├── triage_paths.jsonl       # 追问路径用例
 │   ├── unknown_cases.jsonl      # 未知型号类型推断用例
-│   └── unknown_paths.jsonl      # 未知型号通用树路径用例
+│   ├── unknown_paths.jsonl      # 未知型号通用树路径用例
+│   └── cascade_cases.jsonl      # 多设备/连锁候选链用例
 └── .github/workflows/ci.yml
 ```
 
@@ -171,7 +178,7 @@ python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 
 ## 变更记录与路线图
 
-- 逐任务主审整合记录、历史状态快照：[`CHANGELOG.md`](CHANGELOG.md)
+- 版本变更摘要：[`CHANGELOG.md`](CHANGELOG.md)；逐任务主审整合记录与历史状态快照归档在 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)
 - 后续优先级与待做事项：[`docs/roadmap.md`](docs/roadmap.md)
 - 当前仓库统计：[`docs/STATUS.md`](docs/STATUS.md)
 

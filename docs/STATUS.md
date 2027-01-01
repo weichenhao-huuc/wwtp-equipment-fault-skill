@@ -4,12 +4,13 @@
 
 ## 目录与知识量
 
-- 设备目录：**15 大类 / 76 类型 / 129 个 active 系列 + 1 个 planned 系列**
+- 设备目录：**15 大类 / 77 类型 / 129 个 active 系列 + 1 个 planned 系列**
 - 故障条目：**1287 条**（427 条至少挂 1 条案例旁证，860 条整条零案例）
 - 原因记录：**4052 条**（947 条至少挂 1 条案例旁证，3105 条零案例）
 - 维修案例：**414 篇**（已引用 414 篇，未挂载 0 篇；共 1198 次引用）
 - 手册摘录：**129 份**
-- 未知型号通用诊断树：**76 张**
+- 未知型号通用诊断树：**77 张**
+- 多设备连锁模式（`references/cascade.yaml`）：**12 条 active**（来源引用 24 条；无未挂源 draft）
 
 ## 来源分层（`references/provenance.yaml`，盘点日 2026-12-29）
 
@@ -19,17 +20,18 @@
 
 ## 种子测试集（`scripts/eval.py`）
 
-- 合计：**9720 项**
+- 合计：**9761 项**
   - `tests/cases.jsonl`：1735
-  - `tests/identify.jsonl`：665
+  - `tests/identify.jsonl`：667
   - `tests/triage_paths.jsonl`：5734
-  - `tests/unknown_cases.jsonl`：338
-  - `tests/unknown_paths.jsonl`：1248
+  - `tests/unknown_cases.jsonl`：340
+  - `tests/unknown_paths.jsonl`：1272
+  - `tests/cascade_cases.jsonl`：13
 
 ## 校验入口
 
 - `python scripts/stats.py --check`：本文件与仓库现状一致
-- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性、provenance 来源分层覆盖
+- `python scripts/validate.py`：条目结构、追问树、引文逐字溯源、catalog 一致性、provenance 来源分层覆盖、连锁层 active 有源校验
 - `python scripts/link_check.py`：按 provenance 清单巡检来源链接可达性（独立脚本，不属 CI）
 - `python scripts/unknown_diagnose.py --check`：通用树全覆盖、可达性、无环、无品牌名
 - `python scripts/unknown_diagnose.py --check-paths`：全部根→终点路径逐条实跑

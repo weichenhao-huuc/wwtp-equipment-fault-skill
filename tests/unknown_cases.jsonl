@@ -336,3 +336,5 @@
 {"id": "un333", "text": "实验室分光光度计 六价铬 测定异常", "expect": "unknown"}
 {"id": "un334", "text": "六价铬单电极 故障", "expect": "unknown"}
 {"id": "un335", "text": "在线镍分析仪 故障", "expect": "unknown"}
+{"id": "un336", "text": "集水井里有一台立式长轴液下泵，启动不了", "expect": "type:long-shaft-pump"}
+{"id": "un337", "text": "很长一根从地下集水井伸到泵房顶的泵不转了", "expect": "type:long-shaft-pump"}
