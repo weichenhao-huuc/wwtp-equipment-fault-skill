@@ -53,6 +53,14 @@ causes:
     doc: total-phosphorus-analyzer-eh-ca80tp
     section: 11.6.1-r70（测试或补救措施；p119）
     quote: • 吸液管道堵塞或泄漏• 无进样1. 检查吸液管道和粗过滤。2. 检查进样。
+  - type: case
+    case_id: wayne-mountainview-ca80tp-sample-tube-2017
+    title: Advances in Online Colorimetric Analyzer Technology
+    author: Howard Breder; Mark Schwind; Chris Garaffa; Endress+Hauser
+    year: "未标注（运行数据 2017-08 至 2017-10）"
+    venue: Endress+Hauser 白皮书（Water Online Case Study，厂商与用户合著）
+    quote: During the first four months of operation, process conditions did lead to plugging of the sample tube which was quickly detected by the system and resolved by maintenance personnel almost immediately.
+    note: 同型号、具名厂（美国新泽西州 Wayne Township Mountain View WWTP，2017-08 安装 CA80TP）；只旁证“取样管堵塞→系统快速检测→维护人员处理恢复”。原文未写诊断代码 930/报警原文、是否泄漏或无进样，也未写具体清洗/更换步骤与用时；厂商与用户合著非独立第三方；不套用项目规模/周期/PAC 等数值，不确认其他 cause。
 safety:
 - clause: 3.2.5
   quote: 水泵运行中发现下列情况时，必须立即停机：1 水泵发生断轴故障；2 电机发生严重故障；3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

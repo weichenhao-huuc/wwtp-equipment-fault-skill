@@ -522,3 +522,39 @@ cases:
     source_url: https://www.rahwayvalleysa.com/pdfs/minutes/2020/082020_Regular_Meeting.pdf
     note: '美国 Rahway Valley Sewerage Authority 2020-08-20 例会纪要，仅提及 UV 与转鼓浓缩机存在多为控制类的问题并耗费时间精力资金修复；无品牌型号、无具体故障现象/检查原因/维修范围与结果，只作 C3 边界，不挂载、不计覆盖。'
     excerpt_date: '2026-12-31'
+  pidu-wwtp-om-equipment-list-ca80tp-ca80tn-2024:
+    source_tier: third_party_copy
+    verified_at: '2027-01-01'
+    source_url: https://m.cgwenjian.com/view/file/202411080001578399?wd=
+    note: 文兜托管的郫都区污水处理厂(站)水污染源在线监测系统运维服务采购文档（2024-11-08），设备清单列安唐片区再生水厂、安德园区第二污水处理厂（一期）进/出水口使用 E+H CA80TN 总氮分析仪与 CA80TP 总磷分析仪；仅设备清单与通用运维条款，无故障现象/检查原因/处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-01'
+  jiangnan-wwtp-om-equipment-list-ca80tp-ca80tn-2025:
+    source_tier: third_party_copy
+    verified_at: '2027-01-01'
+    source_url: https://www.yfbzb.com/inviteBid/detail/20251211_561882112.html
+    note: 乙方宝转载广西绿城水务江南水质净化厂2026年进、出水口在线监测运维服务采购公告（2025-12-11），设备清单列德国 E+H CA80TN 总氮分析仪 2 台、CA80TP 总磷分析仪 2 台；故障维修、试剂泄漏/漂移诊断仅为服务范围与评分条款，无实际故障记录，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-01'
+  shenyang-yili-acceptance-ca80tp-2021:
+    source_tier: third_party_copy
+    verified_at: '2027-01-01'
+    source_url: http://newfile.123jcb.com/reports/%E6%B2%88%E9%98%B3%E4%BC%8A%E5%88%A9%E6%B0%B4%E6%B1%A1%E6%9F%93%E6%BA%90%E5%9C%A8%E7%BA%BF%E7%9B%91%E6%B5%8B%E7%B3%BB%E7%BB%9F%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A%E5%8F%8A%E9%AA%8C%E6%94%B6%E6%84%8F%E8%A7%81.pdf
+    note: 第三方托管的沈阳伊利乳品有限责任公司水污染源在线监测系统验收报告（2021-10），总磷在线分析仪规格型号 CA80TP，2020-06 安装、2021-07 验收比对，验收期间设备运行正常稳定；无故障四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-01'
+  endress-dillingen-ca80tp-2025:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-01'
+    source_url: https://www.es.endress.com/_storage/asset/11479016/storage/master/file/60173846/download/CS01988X60EN0125_Klaeranlage_Dillingen_web.pdf
+    note: Endress+Hauser 官方案例《Keeping a constant eye on nutrient elimination》（CS01988X60EN0125），德国 Dillingen 污水处理厂出水站配置 CA80TP 总磷分析仪、CA80AM、CAS51D、CAT820 等；内容为方案配置与正向运行结果（过程可靠性提高、自动校准清洗降低维护成本），无 CA80TP 故障事件，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-01'
+  ainstru-za80tn-reagent-distributor:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-01'
+    source_url: https://www.ainstru.com/newsinfo/1628179.html
+    note: 阿仪科技（E+H 仪表服务商）短文《E+H总氮ZA80TN抽取试剂不顺畅》，匿名某企业 ZA80TN（CA80TN 上代异型号）单一试剂抽取不畅报警，检查管路/电磁阀正常后拆开集液分配器发现对应管道口堵塞，清洗后正常；使用单位匿名、异型号异结构，CA80TN 手册无集液分配器维护项且未确认任一 CA80TN cause，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-01'
+  zhuanglang-wwtp-ca80tn-replacement-acceptance-2023:
+    source_tier: official_public
+    verified_at: '2027-01-01'
+    source_url: http://sthj.pingliang.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileName=%E5%9F%8E%E5%8C%BA%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86%E5%8E%82%EF%BC%88COD%E3%80%81%E6%80%BB%E7%A3%B7%E3%80%81%E6%B0%A8%E6%B0%AE%E3%80%81PH%EF%BC%89.pdf
+    note: 平凉市生态环境局公开的庄浪县城区生活污水处理厂污染源自动监控设施自主验收公告（2023-04-03），出水口因旧总氮设备老化无法准确稳定测量，更换 E+H CA80TN 1 台，2022-05-23 安装、06-15 至 18 调试合格、06-19 起 168 小时试运行正常；CA80TN 为新机验收无故障，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-01'

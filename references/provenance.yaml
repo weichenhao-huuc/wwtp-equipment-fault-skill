@@ -902,6 +902,12 @@ manuals:
     excerpt_date: '2026-12-31'
 
 cases:
+  wayne-mountainview-ca80tp-sample-tube-2017:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-01'
+    source_url: https://images.cx.endress.com/Web/EndressHauserInfoserveGmbhCo/%7B32bdf73e-31c3-4c2c-a3cc-b0a76ad6af19%7D_Endress_Hauser_-_Whitepaper_-Online_Colorimetric_Analyzer_Technology.pdf
+    note: 'Endress+Hauser 白皮书《Advances in Online Colorimetric Analyzer Technology》（Howard Breder、Mark Schwind、Chris Garaffa、Endress+Hauser 合著；Water Online 同步标为 Case Study / Source: Endress+Hauser, Inc.；原文未标注发布日期，运行数据截至 2017-10）。美国新泽西州 Wayne Township 的 Mountain View WWTP（13.5 MGD）2017-08 安装 Liquiline System CA80TP；投运前四个月 process conditions 导致 sample tube plugging，被系统快速检测并由维护人员几乎立即解决；空试剂瓶也被系统检测并由操作员纠正，仅短时中断测量。厂商与用户合著、非独立第三方；仅挂 CA80TP no-sample c1 的“吸液管道堵塞”分支，原文未写诊断代码 930/报警名，不确认是否泄漏或无进样，不写具体维修步骤/用时；不挂 liquid-supply-low 的 726/727（原文未区分警告/报警），不套用 13.5 MGD、45 分钟、PAC 等数值，不外推到 CA80TN 或其他型号。'
+    excerpt_date: '2027-01-01'
   toray-tmr140-muiwo-seawater-manifold-corrosion-2021:
     source_tier: manufacturer_article
     verified_at: '2026-12-30'
