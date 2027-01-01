@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 id: sodium-analyzer
 name: 在线钠离子分析仪（未确认系列/型号）
 category: instrumentation
@@ -123,97 +123,133 @@ nodes:
         result: o_need_observation
 outcomes:
   o_c0:
-    level: confirmed
+    kind: concluded
     title: 标定初始浓度过高（C0 错误）
     finding: 标定后提示回路初始浓度大于允许值（C0 系数过高）。
     action: 重新标定；按对应条目检查标液/标定数据和 MBF 通道设置，不套用其他品牌阈值；引用 e1-c0-error 条目。
   o_delta_u:
-    level: confirmed
+    kind: concluded
     title: 标定电位差过大（Delta U too large）
     finding: 标定过程中电位差超出允许范围。
     action: 按手册诊断表重新标定；若重新标定后仍出现，联系厂家/技术支持；引用 e2-delta-u-too-large 条目。
   o_stabw:
-    level: confirmed
+    kind: concluded
     title: 标定标准偏差过大（STABW too large）
     finding: 标定测量重复性差、标准偏差过大。
     action: 按手册诊断表重新标定；检查气泡/流量稳定性与标液状态；仍存在联系厂家/技术支持；引用 e3-stabw-too-large 条目。
   o_na_slope_low:
-    level: confirmed
+    kind: concluded
     title: 钠电极斜率过低（S Na too small）
     finding: 标定后钠离子电极系统斜率低于允许范围。
     action: 检查钠电极是否损坏、标定数据与标液，重新标定；必要时更换钠电极；引用 e4-s-na-too-small 条目。
   o_na_slope_high:
-    level: confirmed
+    kind: concluded
     title: 钠电极斜率过高（S Na too large）
     finding: 标定后钠离子电极系统斜率高于允许范围。
     action: 检查钠电极是否损坏、标定数据与标液，重新标定；必要时更换钠电极；引用 e5-s-na-too-large 条目。
   o_ph_slope_low:
-    level: confirmed
+    kind: concluded
     title: pH 电极斜率过低（S pH too small）
     finding: 标定后 pH 电极斜率低于允许范围。
     action: 按手册 pH 电极标定步骤重新标定，检查 pH 电极/缓冲液/标定数据；必要时更换 pH 电极；引用 e6-s-ph-too-small 条目。
   o_ph_slope_high:
-    level: confirmed
+    kind: concluded
     title: pH 电极斜率过高（S pH too large）
     finding: 标定后 pH 电极斜率高于允许范围。
     action: 按手册 pH 电极标定步骤重新标定，检查 pH 电极/缓冲液/标定数据；必要时更换 pH 电极；引用 e7-s-ph-too-large 条目。
   o_first_cal:
-    level: suspected
+    kind: blocked_on
     title: 调试后首次标定误差
     finding: 新安装/调试后首次标定受运输、安装、调试过程杂质影响。
     action: 按手册运行足够时间并吹扫系统后重新标定，不以首次标定误差直接判定电极故障；若反复出现具体错误代码按对应条目排查；引用 commissioning-first-calibration-error 条目。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_after_std:
-    level: confirmed
+    kind: concluded
     title: 更换标液后管路有空气
     finding: 刚更换标液后进样管路混入空气，导致标定结果不准确或后续测量误差偏大。
     action: 按手册执行 Fill 程序排出软管空气，确认管路无空气后重新标定；更换标液时不得触碰软管；引用 standard-replacement-air 条目。
   o_no_sample:
-    level: confirmed
+    kind: concluded
     title: 无样品/集液器流量偏低
     finding: 集液器中的流量偏低，可能因供样流量不足或供给管道泄漏。
     action: 检查流量并按要求调节；检查供给管道是否存在泄漏并修复；检查带压管路前先隔离泄压；引用 e10-no-sample 条目。
   o_limit:
-    level: confirmed
+    kind: concluded
     title: 钠浓度超限报警（Limit）
     finding: 测量钠浓度超出设定限定值；可能是真实工艺升高，也可能与限定值设置或测量条件有关。
     action: 核对限定值设置、测量趋势与实验室样品/比对结果，检查当前测量条件；按工艺规程降低水中钠浓度；不凭单点高值断定分析仪故障；引用 e20-limit 条目。
   o_reagent_low:
-    level: confirmed
+    kind: concluded
     title: 供标液不足（No Reagent）
     finding: 供给容器中的标液不足。
     action: 加满标液或更换标液瓶；更换后执行 Fill 程序确认管路无空气；按 SDS 防护；引用 e30-no-reagent 条目。
   o_cal_no_reagent:
-    level: confirmed
+    kind: concluded
     title: '校准期间无标液（Cal: No Reagent）'
     finding: 校准过程中无 Na+ 标液供给。
     action: 加满标液或更换标液瓶；执行 Fill 程序排出软管空气后重新标定；引用 e31-cal-no-reagent 条目。
   o_ph_bottle_empty:
-    level: confirmed
+    kind: concluded
     title: 碱化试剂瓶空/液位低（pH too small）
     finding: 碱化试剂瓶液位不足，水样 pH 过低。
     action: 检查碱化试剂瓶液位；关闭自动模式并按 SDS/防火要求更换碱化试剂，确认管路无泄漏；引用 e32-ph-too-small 条目。
   o_ph_tube_leak:
-    level: confirmed
+    kind: concluded
     title: 碱化试剂连接软管/供给管路泄漏（pH too small）
     finding: 碱化试剂瓶连接软管发生泄漏或气体供给管道泄漏，导致碱化异常。
     action: 检查供给管道/连接软管并修复；清理泄漏并按 SDS 处置废液；引用 e32-ph-too-small 条目。
   o_ph_electrode:
-    level: confirmed
+    kind: concluded
     title: pH 电极故障/未标定/标定错误（pH too small）
     finding: pH 电极故障、未标定或标定错误，导致水样 pH 测量/碱化控制异常。
     action: 核对 pH 测量/标定记录，按手册重新标定 pH 电极；必要时更换；引用 e32-ph-too-small 条目。
   o_ph_pump:
-    level: confirmed
+    kind: concluded
     title: 碱化试剂泵故障（pH too small）
     finding: 确认碱化试剂瓶有液位且管路无泄漏后，碱化试剂泵仍不工作/不输送。
     action: 检查碱化试剂泵，确保正常工作；不自行带电拆泵，按厂家备件/维修渠道处理；引用 e32-ph-too-small 条目。
   o_h_interference:
-    level: suspected
+    kind: blocked_on
     title: 水样 pH 偏低/碱化不足，氢离子干扰钠测量
     finding: 水样 pH 未达到手册要求，H+ 干扰 Na+ 测量，可表现为钠读数异常/偏低。
     action: 检查 pH 测量值与碱化试剂液位/管路/泵；按手册添加碱化试剂并通过 pH 测量调节添加量；若出现 pH too small 报警按对应条目处置；引用 h-interference-low-ph 条目。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 信息不足或不属于上述现象——先核对现场信息
     finding: 未提供明确现象、错误代码/报警原文、显示或设备状态，无法对应本类型手册诊断表。
     action: 先记录品牌/系列/型号铭牌、显示与诊断/报警原文、通道与测量趋势、样品流量/温度/压力、pH/碱化状态、试剂与电极状态及最近校准维护情况；出现漏电、冒烟、化学品泄漏、异常声响时停机断电并通知合格人员；不凭猜测套用原因或数值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

@@ -1,12 +1,12 @@
-schema_version: 1
+schema_version: 2
 id: bar-screen
 name: 格栅机（回转式/阶梯式/链条式）
 category: screening
 catalog_status: active
 safety:
-  - 清理栅条/耙齿必须停机断电挂牌，使用长柄工具，严禁把手伸入栅渠或链条/链轮。
-  - 栅渠属于有限空间/临水作业区域，下渠按有限空间和防坠落、防滑倒规程执行。
-  - 电机、限位和过载保护复位由合格电工/设备人员操作，禁止短接过载保护强行运行。
+- 清理栅条/耙齿必须停机断电挂牌，使用长柄工具，严禁把手伸入栅渠或链条/链轮。
+- 栅渠属于有限空间/临水作业区域，下渠按有限空间和防坠落、防滑倒规程执行。
+- 电机、限位和过载保护复位由合格电工/设备人员操作，禁止短接过载保护强行运行。
 start: q_symptom
 nodes:
   q_symptom:
@@ -245,176 +245,401 @@ nodes:
         result: o_step_drive_teardown
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补充现场观察
     finding: 描述不足以判断过载、跑偏、卸渣不净还是电气问题。
     action: 先安全观察报警/保护状态、栅条是否卡杂物、链条是否跑偏、耙齿是否粘渣。
     needs: 至少补充“是否过载报警、栅条有无杂物、链条/耙齿外观、卸渣口是否堵”。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；至少补充“是否过载报警、栅条有无杂物、链条/耙齿外观、卸渣口是否堵”。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_debris_jam:
-    level: confirmed
+    kind: concluded
     title: 栅条/耙齿被大块杂物或纤维卡住
     finding: 停机断电后看到大块杂物、纤维、布条等卡在栅条/耙齿间，清理后可动作。
     action: 用工具清理杂物；检查上游是否有大块垃圾进入，必要时加粗格栅或及时清渣。
     needs: 清理后点动确认链条和耙齿运行正常。
   o_chain_jam:
-    level: confirmed
+    kind: concluded
     title: 链条脱轨/卡死、耙齿变形或导轨卡阻
     finding: 看到链条脱轨、卡死、耙齿变形或导轨卡阻等机械问题。
     action: 停机断电挂牌后修复/更换链条、耙齿、导轨并重新张紧校正；不要强行启动。
     needs: 修复后手动盘车确认无卡阻，再点动试运。
   o_drive_fault:
-    level: suspected
+    kind: blocked_on
     title: 减速机/轴承/电机故障或过载整定不当
     finding: 减速机漏油/卡滞、轴承异常、电机过热或过载保护整定过小。
     action: 检查减速机油位油质、轴承和电机；由电工核对过载保护整定。
     needs: 减速机/轴承拆检或电工测量确认。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；减速机/轴承拆检或电工测量确认。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_overload_teardown:
-    level: teardown
+    kind: blocked_on
     title: 外部未发现卡阻，需复查过载保护与传动
     finding: 栅条、链条、耙齿和减速机外观正常，但运行仍过载。
     action: 复查过载保护整定、电机电流、减速机内部和链条实际阻力。
     needs: 运行电流、保护整定值和减速机拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；运行电流、保护整定值和减速机拆检记录。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_chain_tension:
-    level: confirmed
+    kind: concluded
     title: 链条张紧不当或左右张紧不一致
     finding: 现场看到链条明显过松或两侧张紧不一致。
     action: 停机断电后按厂家要求调整张紧装置，保证两侧一致。
     needs: 调整后手动盘车和点动检查是否还跑偏。
   o_chain_wear:
-    level: suspected
+    kind: blocked_on
     title: 链条/链轮磨损或链轮偏斜
     finding: 链轮、链条或销轴明显磨损、偏斜或节距拉长。
     action: 按厂家资料成对更换磨损链条/链轮，校正链轮对中。
     needs: 具体磨损限值/节距需查型号手册。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；具体磨损限值/节距需查型号手册。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_guide_wear:
-    level: suspected
+    kind: blocked_on
     title: 耙齿/导向块/导轨变形或磨损
     finding: 耙齿变形/缺失、导向块磨损或导轨卡偏，导致链条跑偏。
     action: 校正/更换耙齿、导向块和导轨，检查两侧间隙。
     needs: 修复后点动确认无偏磨；必要时查厂家间隙要求。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；修复后点动确认无偏磨；必要时查厂家间隙要求。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_chain_teardown:
-    level: teardown
+    kind: blocked_on
     title: 跑偏原因未确认，需复查链条与导轨对中
     finding: 链条张紧、链轮和导轨外观未见明显异常，但仍跑偏。
     action: 检查机架变形、链轮轴线对中、导轨平行度和耙齿受力。
     needs: 对中测量或拆检记录、铭牌型号。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；对中测量或拆检记录、铭牌型号。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_sticky_rake:
-    level: confirmed
+    kind: concluded
     title: 耙齿/栅条粘附油泥、油脂或纤维
     finding: 现场看到耙齿或栅条粘满油泥、油脂、纤维，卸渣时粘连。
     action: 停机断电后清理耙齿/栅条；排查上游油脂/纤维来源，必要时加清洗措施。
     needs: 清理后观察卸渣是否恢复。
   o_chute_blocked:
-    level: confirmed
+    kind: concluded
     title: 卸渣口/落渣溜槽或下游输送机堵塞
     finding: 耙齿不粘但卸渣口、溜槽或下游输送机堵住，栅渣排不出去。
     action: 停机断电后清理卸渣口/溜槽和下游输送机，检查落料是否顺畅。
     needs: 清理后试运行确认排渣通畅。
   o_rake_damage:
-    level: suspected
+    kind: blocked_on
     title: 耙齿变形/缺损或耙齿与栅条间隙过大
     finding: 看到耙齿变形、缺损或与栅条间隙明显大，导致刮渣不净。
     action: 按厂家资料校正/更换耙齿，调整耙齿与栅条间隙。
     needs: 具体间隙值需查型号手册。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；具体间隙值需查型号手册。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_discharge_teardown:
-    level: teardown
+    kind: blocked_on
     title: 卸渣不净原因未确认，需复查耙齿与运行行程
     finding: 耙齿、卸渣口和栅条外观正常，但卸渣仍不净。
     action: 检查耙齿行程/限位、链条同步、栅条间距和来渣量是否超负荷。
     needs: 行程记录、视频或拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；行程记录、视频或拆检结果。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_electrical_control:
-    level: suspected
+    kind: blocked_on
     title: 电源/保护/急停/限位控制异常
     finding: 控制柜无电、过载/急停/限位动作或接触器不吸合。
     action: 由合格电工检查电源、接触器、热保护和限位开关；不要短接保护强启。
     needs: 电工测量与保护/限位状态记录。
+    blocked_on:
+      who: 持证电工/仪表维护人员、持证电工
+      what: 检查供电、保险与接线；核对保护整定与接触器；电工测量与保护/限位状态记录。
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_electrical_motor:
-    level: suspected
+    kind: blocked_on
     title: 电气回路或电机故障嫌疑
     finding: 有电、无保护动作、机械能盘动但电机不转。
     action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
     needs: 电工测量结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_need_measure:
-    level: teardown
+    kind: blocked_on
     title: 不转原因未确认，需电工测量或拆检传动
     finding: 无法区分电气故障和机械卡阻。
     action: 先由电工测绝缘、缺相和电流，再停机拆检链条/减速机。
     needs: 电工测量记录或传动拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；电工测量记录或传动拆检结果。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_noise_teardown:
-    level: teardown
+    kind: blocked_on
     title: 异响/振动原因未确认，需拆检
     finding: 外部未发现明显杂物卡阻、链条跑偏或减速机异常。
     action: 检查链条/链轮磨损、耙齿刮擦、导轮轴承和机架振动。
     needs: 拆检与试运记录。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；拆检与试运记录。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_step_bars_dirty:
-    level: confirmed
+    kind: concluded
     title: 阶梯栅片/栅面沉积、弯曲或底部卡砂
     finding: 停机断电后看到栅条弯曲/断裂、栅渣沉积压实，或底部台阶卡砂。
     action: 清理栅面/底部台阶，按设备资料更换弯曲/断裂栅片；清理后手动确认活动栅片无卡阻。
     needs: 清理/修复后点动确认提升和停放正常；具体栅片/连杆轴承检查按型号手册。
   o_step_motion_fault:
-    level: confirmed
+    kind: concluded
     title: 阶梯格栅提升行程不足或停放位置不齐
     finding: 连续运行时提升行程不完整/局部不提，或停放时可动与固定栅条不形成均匀台阶。
     action: 停机断电挂牌后清理底部卡砂，检查栅片是否弯曲/断裂、连杆轴承是否磨损；由设备人员调整停放位置传感器/触发器，不得强行拉紧传动件补偿。
     needs: 检查栅片、连杆轴承和传感器；具体调整值按型号手册。
   o_step_process:
-    level: suspected
+    kind: blocked_on
     title: 高流量、水位差或启动频率异常影响栅渣毯形成
     finding: 当前高流量，或栅前栅后水位差过大/过小，或格栅启动过于频繁。
     action: 先在高流量回落后复查；持续异常时由设备人员按厂家要求整定启动液位/水位差，避免水位差过大或启动过频。
     needs: 流量、上下游液位和启动记录；整定值按型号手册。
+    blocked_on:
+      who: 持证电工
+      what: 核对保护整定与接触器；流量、上下游液位和启动记录；整定值按型号手册。
+      resume_map:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_step_teardown:
-    level: teardown
+    kind: blocked_on
     title: 栅渣提升差/栅渣毯不成形原因未确认
     finding: 栅片、栅面、提升行程、流量、水位差和启动频率外观/读数均未见明显异常。
     action: 复查低流量工况、连杆/轴承磨损、栅片间隙和启动液位整定，联系厂家或服务商处理。
     needs: 连续运行视频、水位差/启动记录和铭牌型号。
+    blocked_on:
+      who: 持证电工
+      what: 核对保护整定与接触器；连续运行视频、水位差/启动记录和铭牌型号。
+      resume_map:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_step_high_flow:
-    level: confirmed
+    kind: concluded
     title: 高流量下连续运行
     finding: 当前处于高流量，高流量下阶梯格栅连续运行可能属正常；流量回落后恢复间歇运行。
     action: 观察流量回落后的启停；若流量正常仍连续运行，转查启动液位传感器和停放位置传感器。
     needs: 流量/液位记录与回落后的启停观察。
   o_step_control_sensor:
-    level: confirmed
+    kind: concluded
     title: 液位传感器挂渣或停放位置传感器/触发无停止脉冲
     finding: 启动液位传感器挂渣，或停放位置传感器/触发器松动、偏移、收不到停止脉冲。
     action: 停机断电挂牌后清理启动液位传感器；调整/紧固停放位置传感器和触发器，损坏则更换。
     needs: 清理/调整后观察能否按液位和停放位置正常启停。
   o_step_control_teardown:
-    level: teardown
+    kind: blocked_on
     title: 连续运行/停放位置异常原因未确认
     finding: 流量、液位传感器和停放位置传感器/触发器外观未见明显异常，但仍连续运行或停放不对。
     action: 由合格电工检查控制柜、过载监视器和启停回路；设备人员复查传感器/触发器动作和过载保护整定。
     needs: 控制回路检查记录、传感器动作记录和型号手册。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；控制回路检查记录、传感器动作记录和型号手册。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_step_drive_normal:
-    level: confirmed
+    kind: concluded
     title: 减速机噪声/温升在正常范围
     finding: 仅在提升负载变化时有声音，温度不过热且无漏油/油液浑浊，符合手册所述正常现象。
     action: 保持巡检，定期检查油位/油质和泄漏；若出现持续异响或超温转拆检。
     needs: 定期巡检记录；异常时测温和油液检查。
   o_step_drive_fault:
-    level: suspected
+    kind: blocked_on
     title: 减速机/轴承异常或油液问题
     finding: 持续金属摩擦/撞击异响、明显超温、漏油或油液浑浊。
     action: 停机检查减速机油位/油质/泄漏和轴承、蜗轮蜗杆；油液进水浑浊应换油，必要时联系厂家。
     needs: 油位/油质检查、测温记录和拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；油位/油质检查、测温记录和拆检结果。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_step_drive_teardown:
-    level: teardown
+    kind: blocked_on
     title: 减速机异响/发热原因未确认
     finding: 无法确认声音类型或减速机温度，缺少测温/听诊记录。
     action: 用测温仪测减速机外壳温度，安全距离听诊轴承和齿轮，并检查油位/油质/泄漏。
     needs: 测温记录、听诊结果和油液检查。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；测温记录、听诊结果和油液检查。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_step_motion_teardown:
-    level: teardown
+    kind: blocked_on
     title: 提升行程/停放位置未确认，需现场观察
     finding: 缺乏连续运行观察或不会判断提升行程、停放位置是否正常。
     action: 让格栅连续运行，用参照物检查全栅面提升行程；停机后检查停放时固定/可动栅条是否形成均匀台阶，并检查底部台阶卡砂。
     needs: 连续运行视频或现场检查记录、铭牌型号。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；连续运行视频或现场检查记录、铭牌型号。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_step_process_teardown:
-    level: teardown
+    kind: blocked_on
     title: 流量/水位差/启动频率未确认
     finding: 没有流量、液位读数或启动记录，无法判断工况是否导致栅渣毯不成形。
     action: 记录正常流量下栅前栅后水位差和启动频次，核对启动液位设定；持续异常时联系厂家。
     needs: 流量、上下游液位和启停记录。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；流量、上下游液位和启停记录。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表

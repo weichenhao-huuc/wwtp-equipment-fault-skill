@@ -1,5 +1,4 @@
-# 通用在线总有机碳（TOC）分析仪（未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
-schema_version: 1
+schema_version: 2
 id: toc-analyzer
 name: 在线总有机碳（TOC）分析仪（未确认系列/型号）
 category: instrumentation
@@ -241,192 +240,216 @@ nodes:
         result: o_need_observation
 outcomes:
   o_display_power:
-    level: confirmed
+    kind: concluded
     title: 显示屏不亮——先检查供电与主板保险丝
     finding: 主电源开关打开且分析仪通电时显示屏未亮；维护手册故障排除将检查/更换主板保险丝列为处置。
     action: 由合格人员核对供电和主板保险丝；更换保险丝前隔离所有电源并等待电容器放电，仅用同类型同额定电流保险丝；不自行带电拆修。
   o_reaction_reagent:
-    level: confirmed
+    kind: concluded
     title: 反应错误——试剂或试剂管路问题
     finding: 连续反应未出现 CO2 峰值或峰值低于设定，手册列酸/碱试剂浓度不正确、试剂容器空、试剂管路堵塞或气泡为可能原因。
     action: 按手册检查/更换酸试剂和碱试剂，检查试剂管路是否堵塞或存在气泡；按 SDS 防护，更换试剂后按手册执行零点校准/相关程序。
   o_reaction_pump:
-    level: confirmed
+    kind: concluded
     title: 反应错误——酸泵或碱泵工作异常
     finding: 手册将酸泵和/或碱泵工作不正常列为反应错误的可能原因。
     action: 按手册检查酸泵/碱泵及管路，必要时按维护程序处理；不自行带电拆泵，不套用其他型号脉冲/流量数值。
   o_reaction_reactor:
-    level: confirmed
+    kind: concluded
     title: 反应错误——混合器反应器工作异常
     finding: 手册将混合器反应器工作不正常列为可能原因，并给出执行 pH 值测试的处置。
     action: 由受训人员按手册执行 pH 值测试并检查混合器反应器；接触反应液按 SDS 防护，不自行拆修反应器。
   o_calibration_span:
-    level: confirmed
+    kind: concluded
     title: 量程校准/检查失败——标准液浓度或校准设置/分析仪状态异常
     finding: TIC/TOC/TC 量程校准或检查结果超出范围设置；手册处置为确保标准液浓度正确、校准设置正确并检查分析仪工作是否正常。
     action: 核对标准液配制与浓度、量程校准/检查设置和运行范围；按手册重新执行量程校准/检查；仍失败联系厂家/授权服务，不套用其他型号浓度或限值。
   o_calibration_zero:
-    level: confirmed
+    kind: concluded
     title: 零点校准/检查失败——零点反应稳定性、试剂质量或程序设置异常
     finding: 零点校准或检查结果不在零点范围设置内；手册处置为检查零点反应稳定性、试剂质量、零点程序设置并执行零点校准。
     action: 检查零点反应稳定性与试剂质量，核对零点程序设置并按手册执行零点校准；不自行修改标液/试剂配方或套用他牌数值。
   o_overflow:
-    level: confirmed
+    kind: concluded
     title: TIC/TOC/TC 读数过高或溢流——运行范围/样品量/喷扫时间不匹配
     finding: 读数超出检查设置或延长喷扫时间后仍过高；手册处置为查看系统范围数据、更改运行范围以减少进样量、增大喷扫时间。
     action: 核对系统范围数据与运行范围设置，按手册调整运行范围和喷扫时间；同时排查样品是否超出量程或试剂/标气异常；不盲目改输出或稀释。
   o_co2_fault:
-    level: confirmed
+    kind: concluded
     title: CO2 分析仪故障/警告——供电、信号或透镜异常
     finding: CO2 分析仪工作不正常/工作异常；手册处置为检查 24V 直流供电与信号、清洁透镜、断电重启或按故障排查信息表进一步测试。
     action: 由合格人员检查 CO2 分析仪供电与信号、按手册清洁透镜并重启；仍报警联系厂家/授权服务，不自行拆修 NDIR 部件或套用其他型号。
   o_co2_lens_dirty:
-    level: confirmed
+    kind: concluded
     title: CO2 分析仪透镜脏污
     finding: CO2 分析仪光学器件变脏；手册处置为清洁 CO2 分析仪及透镜。
     action: 按手册由受训人员清洁 CO2 分析仪透镜，避免划伤；清洁后仍异常按 CO2 分析仪故障处理。
   o_co2_in_o2:
-    level: confirmed
+    kind: concluded
     title: 输入氧气中 CO2 含量过高——供氧纯度或 CO2 分析仪异常
     finding: 输入氧气中 CO2 过高；手册处置为用模拟菜单核对 CO2 读数、检查氧气纯度、清洁透镜/更换过滤器或更换氧浓缩器。
     action: 按手册检查氧气纯度与供氧污染、清洁透镜、检查/更换 CO2 过滤器；仍不合格联系厂家处理氧浓缩器，不自行拆修。
   o_low_o2_flow:
-    level: confirmed
+    kind: concluded
     title: O2 流量过低/流量警告——供气、堵塞、阀或 MFC 问题
     finding: 流经排气或出样的 O2 流量低于 MFC 设定点/流量警告设置；手册列供氧压力、臭氧分解器堵塞、MFC 下游堵塞、阀故障或 MFC 故障。
     action: 按手册核对 O2 供气压力/MFC/O2 控制状态，检查臭氧分解器、阀与管路堵塞并执行流量测试；不自行带电拆阀或调高供气超限。
   o_high_o2_flow:
-    level: confirmed
+    kind: concluded
     title: O2 流量过高——MFC 或供氧压力问题
     finding: 排气 O2 流量高于 MFC 设定点；手册列 MFC 故障与氧气供应问题。
     action: 按手册核对 O2 供气压力与 O2 控制状态，执行流量测试检查 MFC；不自行拆修 MFC 或更改压力超限。
   o_pressure_test_fail:
-    level: confirmed
+    kind: concluded
     title: 压力测试失败/警告或压力检查失败——气路或液路泄漏
     finding: 压力测试/压力检查 MFC 流量未降至设置值；手册列分析仪气体/液体泄漏、阀门泄漏、反应器阀/系统接头或混合器反应器泄漏。
     action: 按手册执行压力测试/给反应器加压查漏，检查反应器阀、系统接头、混合器反应器；拆装前隔离气源/化学品并泄压，不自行带电拆阀。
   o_pressure_test_setting:
-    level: suspected
+    kind: blocked_on
     title: 压力/流量测试未执行或被关闭
     finding: 系统启动时快速启动未做压力测试，或日常压力测试和流量测试功能被设置为关闭。
     action: 按手册正常启动/执行压力测试，并在压力/流量测试菜单开启日常测试功能；确认测试通过前不要忽略泄漏风险。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_air_pressure:
-    level: confirmed
+    kind: concluded
     title: 仪表空气压力过高或过低——外部空气调压器/供气异常
     finding: 空气压力供应超出或低于设置；手册将外部空气调节器工作不正常列为原因，并给出调整外部空气供应压力的处置。
     action: 由合格人员检查外部空气调压器与供气，按手册在氧浓缩器不工作/停止分析仪时调整压力；解决问题后确认警告重置 O2 控制器板。
   o_o2_pressure:
-    level: confirmed
+    kind: concluded
     title: O2 压力过高或过低——氧气压力调节器/供气异常
     finding: 氧气压力供应超出或低于设置；手册处置为查看 O2 控制状态并用氧气压力调节器调整氧气压力。
     action: 由合格人员核对 O2 控制状态并用氧气压力调节器按手册调整；解决问题后确认警告重置 O2 控制器板，不自行改动供气安全装置。
   o_o2_controller:
-    level: confirmed
+    kind: concluded
     title: O2 控制器警告——主板与 O2 控制器板通信异常
     finding: 主板和 O2 控制器板之间存在通信问题；手册列检查 LED/24VDC 电源/带状电缆、重新上电或必要时更换 O2 控制器板。
     action: 由合格电工/受训人员检查 O2 控制器板供电、LED 与带状电缆连接并重新上电；必要时按手册由授权人员更换 O2 控制器板。
   o_reactor_purge:
-    level: confirmed
+    kind: concluded
     title: 反应器吹扫失败或警告——气路堵塞/供气或 MFC 异常
     finding: 反应器、反应器阀/样品阀或管路堵塞，MFC 或其管路异常，或空气/氧气供应问题；手册处置为检查 O2 压力并执行流量测试。
     action: 按手册检查 O2 供气压力与 O2 控制状态，执行流量测试并检查反应器/阀/管路堵塞；拆装前泄压隔离，不自行带电拆阀。
   o_rotary_valve:
-    level: confirmed
+    kind: concluded
     title: 旋转阀停止——旋转传感器持续显示打开或关闭
     finding: 旋转传感器在开启/关闭时停止或始终显示同一状态；手册处置为用模拟/诊断菜单检查旋转阀动作、信号与 O2 控制状态，必要时更换旋转阀。
     action: 由受训人员按手册用模拟与诊断菜单检查旋转阀及信号；确认故障时按手册更换旋转阀，不自行带电拆修或套用其他型号。
   o_liquid_leak:
-    level: confirmed
+    kind: concluded
     title: 液体检漏器动作——分析仪内部液体泄漏
     finding: 液体检漏器处于活动状态，存在液体泄漏；手册列主机柜底部、内机柜底部、混合器反应器底部、酸泵和碱泵下方四处检漏器及检查处置。
     action: 立即按化学品暴露防护处理泄漏，检查检漏器与泄漏位置（反应器/泵/管接头）；断电并隔离试剂/样品后由受训人员处理，不自行带电拆管。
   o_reagent_empty:
-    level: confirmed
+    kind: concluded
     title: 无试剂——试剂容器已空
     finding: 试剂液位计算值指示试剂容器已空；手册处置为更换试剂并重设试剂量/安装新试剂。
     action: 按手册停止分析仪后更换试剂，设置试剂量并执行安装新试剂程序；按 SDS 防护，废液按法规处置，不套用其他型号试剂配方。
   o_reagent_low:
-    level: confirmed
+    kind: concluded
     title: 试剂液位低——试剂容器液位偏低
     finding: 试剂液位计算值指示试剂容器液位偏低；手册处置为更换试剂并可按需调整低试剂提前天数设置。
     action: 按手册准备/更换试剂并重设试剂量；按现场规程安排更换，不自行延长报警天数掩盖缺液。
   o_reagent_co2_base:
-    level: confirmed
+    kind: concluded
     title: 碱试剂中 CO2 含量过高——CO2 过滤器、密封或碱试剂质量异常
     finding: 碱试剂中 CO2 含量超过碱试剂 CO2 报警设置；手册处置为检查碱试剂容器上 CO2 过滤器、容器气密性与碱试剂质量并更换碱试剂。
     action: 按手册检查 CO2 过滤器与碱试剂容器气密性、更换碱试剂；废液按法规处置，不自行改报警阈值。
   o_sample_pump:
-    level: confirmed
+    kind: concluded
     title: 样品泵停止——旋转传感器持续打开/关闭或泵不转
     finding: 样品泵旋转传感器被设置为打开/关闭时泵停止，或传感器工作不正常（持续打开/感测不到旋转）；手册处置为检查泵旋转、传感器信号与数字输入，必要时更换采样泵。
     action: 按手册检查样品泵旋转与旋转传感器信号/数字输入；确认泵故障时由受训人员按手册更换样品泵，不自行带电拆泵。
   o_external_sample:
-    level: confirmed
+    kind: concluded
     title: 外部样品故障输入或外置 Sigmatax 样品制备系统报警
     finding: 外部设备向分析仪发送样品故障输入信号，或可选 Sigmatax 样品制备系统发送无信号/故障状态；手册处置为检查外部样品液位、采样系统/监测设备及接线。
     action: 本项属于外置采样/样品制备系统边界，不按 TOC 分析仪本体原因处理；通知采样系统维护人员检查外部样品液位、采样系统、Sigmatax 及其光缆/接线，不拆修分析仪本体。
   o_mpu_temp_high:
-    level: confirmed
+    kind: concluded
     title: MPU 温度过高——风扇、通风过滤器或环境温度异常
     finding: MPU 温度高于手册设定值；手册处置为检查风扇和通风孔过滤器、风扇工作情况、环境温度和阳光直射。
     action: 检查/清洁通风过滤器与风扇运行，降低环境温度、避免阳光直射；持续高温或风扇故障时通知维护人员，不自行拆主板。
   o_analyzer_high_temp:
-    level: confirmed
+    kind: concluded
     title: 分析仪高温负载循环或高温待机——散热/环境温度问题
     finding: 分析仪温度高于设置值并持续超时；高温负载循环会增加分析延时或进入待机，手册处置为检查风扇/通风过滤器、环境温度与阳光直射。
     action: 检查清洁通风过滤网与风扇，确保环境温度在手册范围内并避免阳光直射；温度恢复后按手册自动恢复，持续异常联系维护人员。
   o_analyzer_low_temp:
-    level: confirmed
+    kind: concluded
     title: 分析仪低温待机——环境温度过低
     finding: 分析仪温度低于设置值并持续超时进入待机；手册处置为保持环境温度在手册规定范围内。
     action: 检查仪表间保温/环境温度并恢复到手册范围；温度恢复后按手册自动恢复，不自行改温度限值。
   o_temp_sensor_fault:
-    level: confirmed
+    kind: concluded
     title: 温度传感器故障——MPU 与分析仪温度传感器温差过大
     finding: MPU 与分析仪温度传感器温差超出设置；手册处置为确认主板罩安装、分析仪门关闭、环境温度与阳光直射。
     action: 确认主板罩和柜门关闭、环境温度正常且无阳光直射；仍报警由受训人员检查温度传感器/主板连接，不自行更换传感器或主板。
   o_fuse_fault:
-    level: confirmed
+    kind: concluded
     title: 主板保险丝 F4 或 F5 熔断
     finding: 主板保险丝 F4（保护冷却器/臭氧发生器）或 F5（保护泵、阀、混合器反应器、冷却器风扇、臭氧分解器、臭氧发生器风扇）熔断；手册处置为隔离电源后更换保险丝并检查连接设备。
     action: 隔离仪器所有电源并断开继电器连接电源，等待电容器放电后仅用同类型同额定电流保险丝更换；F5 熔断时按模拟菜单逐一检查所连设备，仍熔断联系厂家/授权服务。
   o_cooler_fault:
-    level: confirmed
+    kind: concluded
     title: 冷却器或冷却器风扇故障——供电、接线、风扇或珀尔帖元件异常
     finding: 冷却器电流低或冷却器风扇监测电压异常；手册处置为检查保险丝 F3、冷却器/风扇接线与供电，必要时更换风扇/冷却器套件。
     action: 断电隔离后由受训人员检查保险丝 F3、接线与供电，按手册用模拟菜单测试；必要时按手册更换冷却器风扇/冷却器套件，不自行带电拆冷却器。
   o_ozone_gen_fault:
-    level: confirmed
+    kind: concluded
     title: 臭氧发生器故障——电流低、保险丝 F4 或供电异常
     finding: 臭氧发生器电流低于设置并超时；手册处置为检查保险丝 F4、按主板复位、断电 30 秒重启并用模拟菜单检查臭氧发生器电流。
     action: 隔离电源后检查保险丝 F4 与供电、按手册复位/重启并测试臭氧发生器；臭氧有吸入危害，废气接通风柜或室外，不自行拆臭氧发生器。
   o_ozone_fan_fault:
-    level: confirmed
+    kind: concluded
     title: 臭氧风扇故障——风扇电压异常或风扇不转
     finding: 臭氧发生器风扇电压低于或高于设置并超时；手册处置为检查风扇运行及臭氧发生器板上端子接线。
     action: 断电隔离后由受训人员检查臭氧风扇运行与端子接线；必要时按手册更换风扇，不自行带电拆臭氧发生器。
   o_io_warning:
-    level: confirmed
+    kind: concluded
     title: 输入/输出警告——I/O 总线扩展器寄存器值变化，SPI 设备自动复位
     finding: 自动定期检查发现 I/O 总线扩展器寄存器值变化；手册处置为确认警告并告知技术支持人员，设备会自动复位并重新初始化。
     action: 确认故障存档中的警告并记录代码/现象，联系厂家或授权技术支持；若反复出现勿忽略，不自行拆焊或更换芯片。
   o_modbus_warning:
-    level: confirmed
+    kind: concluded
     title: MODBUS 警告——内部 Modbus 任务未知状态，电路自动重启
     finding: 内部 Modbus 任务处于未知状态；手册处置为确认警告并告知经销商或制造商，电路自动重启，仍存在时更换主板。
     action: 记录警告并确认，联系厂家/授权服务；持续存在时由授权人员按手册处理主板，不自行拆换主板或改通信设置。
   o_power_up_notice:
-    level: confirmed
+    kind: concluded
     title: 通电通知——处理器监视器超时后重新上电或恢复供电
     finding: 分析仪重新上电或恢复供电产生 86_POWER UP 通知；手册明确该通知自动确认、无需操作。
     action: 无需操作；若频繁出现或伴随测量中断，检查供电稳定性并记录，不盲目按故障拆修。
   o_service_time:
-    level: confirmed
+    kind: concluded
     title: 保养时间提醒或保养时间重置通知
     finding: 保养时间提醒表示需要进行保养；保养时间重置通知表示已选择重置保养计数器，自动确认无需操作。
     action: 按手册完成所需保养任务后在诊断/保养菜单重置保养计数器；按受训人员维护周期执行，不套用其他型号维护周期或耗材寿命。
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 现象或原因尚不明确——先安全核对报警与基础信息
     finding: 现有信息不足以确认报警类别、反应/校准/气路/液体/温度/电气或部件检查结果。
     action: 保持安全运行，输出异常时按现场规程改人工监测并通知运行人员；记录故障存档中的报警原文、代码、状态、测量值、校准/维护记录和现场照片；不猜测原因、不拆解分析仪、不输出未知型号阈值或备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

@@ -1,5 +1,4 @@
-# 通用在线硝酸盐氮（硝氮）分析仪（紫外吸收法传感器，未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
-schema_version: 1
+schema_version: 2
 id: nitrate-analyzer
 name: 在线硝酸盐氮（硝氮）分析仪（紫外吸收法在线传感器，未确认系列/型号）
 category: instrumentation
@@ -112,92 +111,190 @@ nodes:
         result: o_need_observation
 outcomes:
   o_moist:
-    level: suspected
+    kind: blocked_on
     title: 湿度错误 MOIST——先查传感器湿度信号并联系服务
     finding: ERROR LIST 显示 MOIST，表明传感器湿度信号异常/可能受潮；仅凭该信息不能确认具体进水部位或内部损坏。
     action: 按随机手册在诊断菜单核对湿度信号值，取出传感器检查电缆/连接器是否进水、密封是否完好；不要自行打开传感器本体，按手册要求联系厂家/授权服务处理。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_r_below_m:
-    level: suspected
+    kind: blocked_on
     title: 参比信号 R 小于测量信号 M（R < M）——联系服务检查光路/电子
     finding: ERROR LIST 显示 R < M，说明参比通道信号低于测量通道信号，可能涉及光学测量窗污染、校准或传感器内部光路/电子问题。
     action: 先按随机手册检查测量窗和擦拭器状态并记录诊断信号；按手册处置要求联系厂家/授权服务，不自行拆解光路或更换光源，不套用其他型号信号阈值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_dext_negative:
-    level: confirmed
+    kind: concluded
     title: 消光差 DEXT 小于 0.0——完成零点校准
     finding: ERROR LIST 显示 DEXT < 0.0，手册处置为完成零点校准；若零点校准条件不具备或失败，需进一步检查测量窗和校准条件。
     action: 按随机手册清洁测量窗后执行零点校准，按手册核对校准结果；仍出现 DEXT < 0.0 时记录校准记录并联系厂家/授权服务，不频繁盲目复校。
   o_wiper_position_unknown:
-    level: suspected
+    kind: blocked_on
     title: 擦拭器位置未知（W. POS. UNKNOWN）——检查测量路径并做擦拭器测试
     finding: ERROR LIST 显示 W. POS. UNKNOWN，手册处置为检查测量路径并完成擦拭器测试；可能为擦拭器受阻/机械卡滞或位置检测异常。
     action: 停机断电确认安全后检查测量路径有无污泥、杂物、结垢或异物阻挡，按随机手册执行擦拭器测试；仍报警或机械损坏时联系厂家/授权服务，不强行转动擦拭器。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_wiper_blocked:
-    level: suspected
+    kind: blocked_on
     title: 擦拭器堵塞/受阻（W. BLOCKED）——检查测量路径并做擦拭器测试
     finding: ERROR LIST 显示 W. BLOCKED，手册处置为检查测量路径并完成擦拭器测试；可能为擦拭器被异物/结垢卡阻。
     action: 停机断电确认安全后检查测量路径和擦拭器有无异物、污泥或结垢，按随机手册清洁并执行擦拭器测试；仍受阻或机械损坏时联系厂家/授权服务，不强行驱动。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_flash_failure:
-    level: suspected
+    kind: blocked_on
     title: 闪光失败（FLASH FAILURE）——联系服务检查光源/闪光电路
     finding: ERROR LIST 显示 FLASH FAILURE，表明闪光测量回路/光源异常；手册处置为联系服务，不写出具体光源损坏或电路板故障。
     action: 记录报警原文和诊断信号，确认供电与传感器连接正常后联系厂家/授权服务；不得自行拆解传感器或更换光源/电路板。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_r_too_high:
-    level: suspected
+    kind: blocked_on
     title: 参比信号过高（R TOO HIGH）——联系服务检查光路/电子
     finding: ERROR LIST 显示 R TOO HIGH，表明参比通道信号过高，可能涉及测量窗/参比窗污染、校准或传感器内部光路/电子问题。
     action: 按随机手册检查测量窗和擦拭器状态并记录诊断信号；按手册处置要求联系厂家/授权服务，不自行拆解光路或更换部件，不套用其他型号阈值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_wiper_sealing:
-    level: safety
+    kind: safety_stop
     title: 擦拭器密封故障（Wiper sealing）——擦拭器已停用，联系服务处理密封
     finding: ERROR LIST 显示 Wiper sealing，手册说明处置为联系服务且擦拭器已停用；擦拭器停用会影响测量窗自清洁，不能把报警当成普通提醒忽略。
     action: 保持安全并记录报警，停止依赖自动擦拭；按随机手册和厂家要求联系服务检查密封/更换密封件，不自行拆开擦拭器或强行启用，未修复前按现场规程加强人工核对。
   o_sensor_missing:
-    level: suspected
+    kind: blocked_on
     title: 传感器缺失/连接未确认（Sensor is missing）——检查传感器连接
     finding: ERROR LIST 显示 Sensor is missing，手册处置为确认/检查连接；可能为电缆/连接器未插好、松动、进水或控制器未识别传感器，不直接判为传感器损坏。
     action: 断电确认安全后检查传感器电缆、连接器与控制器/接线模块是否插到位、有无腐蚀或进水，按随机手册重新连接并确认识别；仍报缺失时联系厂家/授权服务，不短接或强行插拔。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_em_too_high:
-    level: confirmed
+    kind: concluded
     title: 测量信号 EM 过高——实验室比对并核对浊度/有机物/硝酸盐超量程
     finding: WARNING LIST 显示 EM TOO HIGH，手册原因列为浊度、有机物含量或硝酸盐浓度过高导致测量范围超出；说明当前工况可能超出传感器适用条件，不等于传感器损坏。
     action: 按随机手册取实验室样比对并核对水样浊度、有机物/悬浮物和硝酸盐浓度及量程设置；确认超量程时按现场工艺/手册要求调整测量点位、光程或量程（仅按随机手册和型号铭牌），不要用稀释样本直接推算在线值。
   o_conc_too_high:
-    level: confirmed
+    kind: concluded
     title: 硝酸盐浓度过高（CONC. TOO HIGH）——实验室比对确认是否超量程
     finding: WARNING LIST 显示 CONC. TOO HIGH，手册原因为硝酸盐浓度过高导致测量范围超出；应先确认实验室比对值是否确实超出当前光程/量程。
     action: 按随机手册取实验室样比对，核对当前量程/光程配置是否与水样浓度匹配；确属超量程时按手册/工艺要求调整安装点位或选用合适光程，未知型号不输出具体量程数值。
   o_check_calibration:
-    level: confirmed
+    kind: concluded
     title: 校准检查到期（CHECK CALIBR.）——核对校准间隔并按手册做校准检查
     finding: WARNING LIST 显示 CHECK CALIBR.，手册原因为校准测试间隔已到；属于校准到期提醒，不直接写成传感器损坏。
     action: 按随机手册检查校准历史/校准计数器，用标准液或实验室比对执行校准检查；必要时按手册做零点/单点校准，具体标准液浓度和周期以随机手册和现场规程为准。
   o_replace_profile:
-    level: confirmed
+    kind: concluded
     title: 擦拭器轮廓/刮刷组件更换到期（REPLACE PROFILE）——按手册更换并复位
     finding: WARNING LIST 显示 REPLACE PROFILE，手册原因为计数器到期，处置为更换擦拭器轮廓/刮刷组件。
     action: 停机断电确认安全后按随机手册更换擦拭器轮廓/刮刷组件，更换后按手册复位相应计数器并确认擦拭器动作正常；不套用其他品牌/型号寿命数值。
   o_service_required:
-    level: confirmed
+    kind: concluded
     title: 服务到期（SERVICE REQUIRED）——安排维护服务并检查传感器
     finding: WARNING LIST 显示 SERVICE REQUIRED，手册原因为服务计数器到期，处置为联系服务；属于预防性维护提醒，不直接判为当前故障。
     action: 记录计数器/维护历史，按随机手册和厂家服务计划安排检查与维护；在此期间按现场规程核对读数，出现其他错误/警告时按对应条目处理。
   o_replace_seals:
-    level: confirmed
+    kind: concluded
     title: 密封件更换到期（REPLACE SEALS）——联系服务更换密封件
     finding: WARNING LIST 显示 REPLACE SEALS，手册原因为计数器到期，处置为联系服务；密封件更换涉及传感器密封，不自行拆修。
     action: 记录报警与维护记录，按随机手册联系厂家/授权服务安排密封件更换；更换前按现场规程关注传感器进水/湿度风险，出现 MOIST 等错误时按对应条目处理。
   o_shaft_seals:
-    level: confirmed
+    kind: concluded
     title: 轴封更换到期（SHAFTSEALS REPL.）——联系服务更换轴封
     finding: WARNING LIST 显示 SHAFTSEALS REPL.，手册原因为计数器到期，处置为联系服务；轴封属于擦拭器驱动轴密封，不自行拆开擦拭器。
     action: 记录报警与维护记录，联系厂家/授权服务按随机手册更换轴封；不强行拆解擦拭器电机或轴封，不套用其他型号寿命数值。
   o_inspection_necessary:
-    level: confirmed
+    kind: concluded
     title: 检查到期提醒（Inspection necessary）——按手册安排检查维护
     finding: WARNING LIST 显示 Inspection necessary，手册原因为计数器到期，处置为联系服务；属于到期检查提醒，不直接判为传感器损坏。
     action: 记录报警与维护记录，按随机手册/厂家服务安排检查维护；若同时出现测量异常或其他错误/警告，按对应条目优先处理。
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 现象或原因尚不明确——先安全核对报警与基础信息
     finding: 现有信息不足以确认 ERROR LIST/WARNING LIST 报警原文、测量路径/擦拭器、连接、校准或维护状态。
     action: 保持安全运行，输出保持或测量异常时按现场规程改人工监测；先记录控制器报警原文、诊断菜单信号、测量值、实验室比对、校准/维护记录和现场照片，不猜测原因、不拆解传感器、不输出未知型号的阈值或备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 id: fluoride-analyzer
 name: 在线氟化物分析仪（未确认系列/型号）
 category: instrumentation
@@ -194,147 +194,162 @@ nodes:
         result: o_need_observation
 outcomes:
   o_noisy:
-    level: confirmed
+    kind: concluded
     title: 读数噪声大（Noisy）
     finding: 矩阵列参比液接界堵塞、氟/参比电极故障、温度探头故障、空气泵故障、校准标液残留或电极电缆故障。
-    action: 按手册 Troubleshooting Matrix 逐项核对：先查参比液接界与电解液流动、电极电缆和端子接线，断开 ATC 应显示 25 °C（E101），检查空气泵连续气泡并用去离子水冲洗流通池；确认故障件按原厂备件更换，引用本系列 noisy-reading 条目细分。
+    action: 按手册 Troubleshooting Matrix 逐项核对：先查参比液接界与电解液流动、电极电缆和端子接线，断开 ATC 应显示 25 °C（E101），检查空气泵连续气泡并用去离子水冲洗流通池；确认故障件按原厂备件更换，引用本系列
+      noisy-reading 条目细分。
   o_drift:
-    level: confirmed
+    kind: concluded
     title: 读数漂移过大（Excessive Drift）
     finding: 矩阵列样品浓度波动、参比液接界堵塞、氟/参比电极故障、参比填充液耗尽或误用、扩散管破裂或温度探头故障。
-    action: 先核对样品浓度并做量程核对；检查参比液接界、填充液（Cat. No. 181073）与瓶通气、试剂瓶液位（液位上升提示扩散管破裂）、ATC 断开显示 25 °C；按手册引用 excessive-drift 条目处理。
+    action: 先核对样品浓度并做量程核对；检查参比液接界、填充液（Cat. No. 181073）与瓶通气、试剂瓶液位（液位上升提示扩散管破裂）、ATC 断开显示 25 °C；按手册引用 excessive-drift
+      条目处理。
   o_high_reading:
-    level: confirmed
+    kind: concluded
     title: 读数偏高（High Readings）
     finding: 矩阵列分析仪未校准、流通池污染、刚换入口过滤器或试剂耗尽/稀释。
     action: 按手册重新校准、去离子水冲洗/校准液位过夜冲洗流通池、刚换入口过滤器时冲洗 1 小时并核对离线校准，或更换试剂；引用 high-readings 条目。
   o_low_reading:
-    level: confirmed
+    kind: concluded
     title: 读数偏低（Low Readings）
     finding: 矩阵列分析仪未校准、样品极纯或电子故障。
     action: 重新校准、核对样品状态并做量程核对，电子故障按手册第 VI 章尝试复位或联系技术支持；引用 low-readings 条目。
   o_over_range:
-    level: confirmed
+    kind: concluded
     title: 读数超量程（Over-Range Readings）
     finding: 矩阵列电极连接松动/接线错误、参比液接界堵塞、电极短路/开裂/损坏、电子故障/设置错误或未校准。
     action: 核对电极连接与端子排接线、参比电解液流动、电极外观与损坏情况，按手册复位/重新校准或换电极；若显示 E103 另见 measure-overrange-error 条目。
   o_default:
-    level: confirmed
+    kind: concluded
     title: 显示 Default
     finding: 矩阵列电池故障或电子故障。
     action: 电池故障按原文联系技术支持，不自行带电拆装电子模块；电子故障按手册第 VI 章复位，仍异常联系厂家。
   o_low_flow:
-    level: confirmed
+    kind: concluded
     title: 样品流量低（Low Flow Rate）
     finding: 矩阵列样品压力低于 8 psi、压力调节器设定过低、入口过滤器堵塞或限流管压扁/堵塞。
     action: 检查样品压力并按现场配置核对压力要求，调节压力调节器，清洗/更换 60 µm 入口过滤器，检查并更换限流管；引用 low-flow-rate 条目。
   o_no_air_bubbles:
-    level: confirmed
+    kind: concluded
     title: 流通池无空气气泡（No Air Bubbles）
     finding: 矩阵列空气管路压扁/断开或空气泵故障。
     action: 检查空气管路连接并修复，确认空气泵工作、必要时更换；引用 no-air-bubbles 条目。
   o_cal_general:
-    level: confirmed
+    kind: concluded
     title: 校准不成功（Does Not Calibrate Properly）
     finding: 矩阵列标准液/移液器/枪头污染、标准液顺序颠倒、温度探头故障、本底过高、移液技术错误、试剂稀释/污染、流通池污染或电子故障/设置错误。
     action: 按 calibration-not-proper 条目逐项核对标准液与顺序、移液技术、ATC 25 °C 判断、试剂与流通池清洗，必要时复位；不确认的原因不硬套。
   o_cal_timeout:
-    level: confirmed
+    kind: concluded
     title: E041 CALIBRATION TIMEOUT（校准超时）
     finding: 电极未在规定时间内达到稳定；代码表提示可能由超量程测量或先前校准无效引起。
     action: 按校准错误表清洗、活化/调理电极并排查故障后重新校准；核对是否超量程测量或上次校准无效；引用 calibration-timeout 条目。
   o_invalid_slope:
-    level: confirmed
+    kind: concluded
     title: E042 INVALID SLOPE（校准斜率无效）
     finding: 校准获得无效斜率；标准液/标准值输入顺序错误或电极/电缆/接头缺陷或短路均可能。
     action: 检查电极、电极电缆与接头，必要时更换电极；核对标准液与输入顺序，使用新标准液按正确顺序重校准；引用 invalid-slope 条目。
   o_bad_slope:
-    level: confirmed
+    kind: concluded
     title: E109 CH1 BAD SLOPE（CH1 斜率不良）
     finding: 上次校准产生的斜率超出 -48 至 -66 mV/decade 范围，或标准液可能交换。
     action: 使用新标准液按正确顺序重校准，清洗并活化/调理电极；仍不良则排查电极并联系技术支持；引用 bad-slope 条目。
   o_cal_data_close:
-    level: confirmed
+    kind: concluded
     title: E107 CALIBRATION DATA TOO CLOSE TOGETHER（校准数据过于接近）
     finding: 校准数据过于接近；手册校准错误表未单列 Cause。
     action: 按原文使用新标准液，进行电极清洗、活化/调理并排查故障；引用 calibration-data-too-close 条目。
   o_cal_due:
-    level: confirmed
+    kind: concluded
     title: E111 CH1 CAL DUE（CH1 需要校准）
     finding: 超过用户设定校准时间间隔未校准 CH1。
     action: 按原文重新校准分析仪；引用 cal-due 条目。
   o_power_fail:
-    level: confirmed
+    kind: concluded
     title: E028 POWER FAIL（电源失败）
     finding: 失电/欠压且系统已停止处理。
     action: 先查供电、保险丝与接线；恢复供电后按代码表核对自定义设置，必要时重新校准；引用 power-fail 条目。
   o_power_return:
-    level: confirmed
+    kind: concluded
     title: E037 POWER RETURN（电源恢复）
     finding: 失电/欠压后系统重新开始处理。
     action: 按代码表核对自定义设置；这是恢复事件，不按硬件损坏处理；引用 power-return 条目。
   o_keypad_failure:
-    level: confirmed
+    kind: concluded
     title: E033 KEYPAD FAILURE（键盘故障）
     finding: 诊断模式键盘测试期间未按键或键盘损坏。
     action: 按原文重复诊断模式键盘测试；确认键盘损坏再联系厂家，不直接判故障；引用 keypad-failure 条目。
   o_cal_password:
-    level: confirmed
+    kind: concluded
     title: E034 CAL PASS INCORRECT（校准密码错误）
     finding: 输入了错误的校准密码。
     action: 核对并重新输入校准密码；属操作输入错误，不按硬件故障处理；引用 cal-password-incorrect 条目。
   o_system_password:
-    level: confirmed
+    kind: concluded
     title: E035 SYSTEM PASS INCORRECT（系统密码错误）
     finding: 输入了错误的系统密码。
     action: 核对并重新输入系统密码；属操作输入错误；引用 system-password-incorrect 条目。
   o_user_value:
-    level: confirmed
+    kind: concluded
     title: E036 USER VALUE INCORRECT（输入值超出范围）
     finding: 用户输入值超出允许范围。
     action: 按手册/设置项允许范围核对后重新输入；不编造未列出的上下限；引用 user-value-incorrect 条目。
   o_blank_incorrect:
-    level: confirmed
+    kind: concluded
     title: E040 BLANK INCORRECT（空白值不正确）
     finding: 空白值大于 1 ppb。
     action: 核对滚动显示空白值应小于 1 ppb；必要时重做 DKA 校准；引用 blank-incorrect 条目。
   o_cal_overdue:
-    level: confirmed
+    kind: concluded
     title: E113 CH1 CAL OVERDUE（CH1 校准逾期）
     finding: CH1 校准超过用户设定时间间隔 50% 以上。
     action: 按原文重新校准分析仪；引用 cal-overdue 条目（仅 CH1，不含 CH2）。
   o_default_values:
-    level: confirmed
+    kind: concluded
     title: E004 DEFAULT VALUES（恢复默认值）
     finding: 分析仪已复位或新开箱。
     action: 按原文校准分析仪；核对设置并按需要恢复现场配置；引用 default-values 条目。
   o_hardware_fault:
-    level: confirmed
+    kind: concluded
     title: HARDWARE FAULT（E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038）
     finding: 系统错误，手册统一列为 HARDWARE FAULT。
     action: 按原文联系厂家中技术支持（1-800-225-1480）；不自行拆修电子模块/电路板，记录具体代码与状态灯；引用 hardware-fault 条目。
   o_temp_fault:
-    level: confirmed
+    kind: concluded
     title: CH1 温度探头超范围/损坏（E101/E121）
     finding: CH1 ISE 温度传感器超出 5–45 °C 范围或损坏/超出范围。
     action: 检查 ATC 电缆连接与探头是否损坏，必要时更换；可断开 ATC 观察是否显示 25 °C（E101）辅助判断；引用 temp-out-of-range/temp-broken 条目。
   o_measure_overrange_code:
-    level: confirmed
+    kind: concluded
     title: E103 CH1 MEAS OVER RANGE（CH1 测量超量程）
     finding: CH1 测量值超量程，显示同时闪烁 9999。
     action: 按原文检查电极是否未连接、电极电缆是否故障或电极液接界是否污染/堵塞；引用 measure-overrange-error 条目。
   o_ma_output_range:
-    level: confirmed
+    kind: concluded
     title: CH1 氟化物/温度 mA 输出越限（E127–E130）
     finding: 氟化物测量值（Sout）或温度值（Tout）超出用户设定高/低限，或低于低限。
-    action: 在 setup 模式核对用户可选的 Sout/Tout 高低限设置与量程，不套用其他型号限值；引用 sout-overrange/sout-underrange/tout-overrange/tout-underrange 条目。
+    action: 在 setup 模式核对用户可选的 Sout/Tout 高低限设置与量程，不套用其他型号限值；引用 sout-overrange/sout-underrange/tout-overrange/tout-underrange
+      条目。
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 信息不足或不属于上述现象——先核对现场信息
     finding: 未提供明确现象、E 代码、显示/报警原文、设备状态或是否为本体部件，无法对应 2109XP 手册矩阵/错误表。
     action: 先记录品牌/系列/型号铭牌、显示与 marquee 原文、状态 LED、样品流量/压力/温度、试剂与电极状态及最近校准维护情况；出现漏电、冒烟、试剂泄漏、异常声响时停机断电并通知合格人员；不凭猜测套用原因或数值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_bad_offset:
-    level: confirmed
+    kind: concluded
     title: E125 CH1 BAD OFFSET（CH1 校准 E0 偏移不良）
     finding: 上次校准产生不良 Eo 偏移。
     action: 使用新标准液重新校准，检查电极连接，必要时更换电极；按校准错误表核对标准液、标准值输入与顺序及电极工作状态；引用 bad-offset 条目。

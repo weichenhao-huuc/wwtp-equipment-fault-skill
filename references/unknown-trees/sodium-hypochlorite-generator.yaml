@@ -1,15 +1,14 @@
-# 通用次氯酸钠发生器未知型号排故树（不写品牌、型号、具体阈值）
-schema_version: 1
+schema_version: 2
 id: sodium-hypochlorite-generator
 name: 次氯酸钠发生器（未确认系列/型号）
 category: dosing-disinfection
 catalog_status: active
 safety:
-  - 现场电解食盐水制次氯酸钠会产生氢气；氢气报警、排氢通风不足或闻到刺激性氯味时，立即停止电解、在安全位置切断电源/急停、强制通风、人员撤离至上风向并设警戒，禁止动火、开关非防爆电器或使用非防爆工具；由受训人员用便携式氢气检测确认安全后再排查。
-  - 严禁在潜在爆炸性区域使用非防爆设备；打开控制柜或电解槽护门、拆检电解槽/电极/管路/传感器前必须停机、切断电源、验电并挂牌上锁（LOTO），关闭进出液阀、隔离并泄压/排空/冲洗，确认氢气已排尽、无残压和残余药液后再作业。
-  - 次氯酸钠、盐酸、盐水及电解槽残液具腐蚀性/刺激性；穿戴耐酸碱手套、护目镜/面屏、耐酸碱围裙和防化靴，现场设洗眼器和围堰/收集措施，防止药液喷溅和外溢；酸洗由受训人员按规程进行。
-  - 电气检查、电源/继电器/接线/传感器回路检查由合格电工进行，不得带电拆线或短接急停、门开关、氢气/温度/流量/空气流量/液位等安全联锁；不得短接保护强行电解。
-  - 报警不能复位或原因不明时保持安全停机并联系经认可的服务商；未知型号不输出电压、电流、盐度、流量、压力、温度、报警整定值、酸洗周期或备件型号等型号级参数。
+- 现场电解食盐水制次氯酸钠会产生氢气；氢气报警、排氢通风不足或闻到刺激性氯味时，立即停止电解、在安全位置切断电源/急停、强制通风、人员撤离至上风向并设警戒，禁止动火、开关非防爆电器或使用非防爆工具；由受训人员用便携式氢气检测确认安全后再排查。
+- 严禁在潜在爆炸性区域使用非防爆设备；打开控制柜或电解槽护门、拆检电解槽/电极/管路/传感器前必须停机、切断电源、验电并挂牌上锁（LOTO），关闭进出液阀、隔离并泄压/排空/冲洗，确认氢气已排尽、无残压和残余药液后再作业。
+- 次氯酸钠、盐酸、盐水及电解槽残液具腐蚀性/刺激性；穿戴耐酸碱手套、护目镜/面屏、耐酸碱围裙和防化靴，现场设洗眼器和围堰/收集措施，防止药液喷溅和外溢；酸洗由受训人员按规程进行。
+- 电气检查、电源/继电器/接线/传感器回路检查由合格电工进行，不得带电拆线或短接急停、门开关、氢气/温度/流量/空气流量/液位等安全联锁；不得短接保护强行电解。
+- 报警不能复位或原因不明时保持安全停机并联系经认可的服务商；未知型号不输出电压、电流、盐度、流量、压力、温度、报警整定值、酸洗周期或备件型号等型号级参数。
 start: q_symptom
 nodes:
   q_symptom:
@@ -200,162 +199,386 @@ nodes:
         result: o_air_unclear
 outcomes:
   o_estop_reset:
-    level: confirmed
+    kind: concluded
     title: 急停按钮被手动或意外触发
     finding: 急停按钮处于锁存状态，控制面板显示急停/系统故障。
     action: 确认现场安全、人员远离运动部件后，按规程重置急停开关并复位；仍未消除则断电挂牌检查急停回路，不得短接急停。
   o_estop_wiring:
-    level: suspected
+    kind: blocked_on
     title: 急停回路接线异常
     finding: 断电检查发现急停回路导线断线、端子松动或接头脱落。
     action: 由合格电工断电挂牌修复接线，确认系统正常时急停开关处于 NC 常闭位置后复位并试验；不得短接急停回路。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工/仪表维护人员
+      what: 检查供电、保险与接线
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_panel_filter_fan:
-    level: confirmed
+    kind: concluded
     title: 控制柜过滤器堵塞或冷却风扇故障
     finding: 入口/出口过滤器积尘堵塞，或面板冷却风扇不转、卡滞、损坏。
     action: 停机断电后清洁/更换过滤器，检查并更换故障风扇，复位后观察柜温恢复；不得短接温度保护。
   o_panel_temp_switch:
-    level: suspected
+    kind: blocked_on
     title: 面板温度开关误动作或损坏
     finding: 柜内实际温度未超限但温度开关误动作，或开关损坏。
     action: 断电挂牌检查并更换温度开关，复位后观察柜温与报警；不得长期屏蔽面板温度报警。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_panel_temp_wiring:
-    level: suspected
+    kind: blocked_on
     title: 温度开关回路接线异常
     finding: 断电检查发现温度开关回路导线断线、端子松动或接头脱落。
     action: 由合格电工断电挂牌修复接线，确认系统正常时开关处于 NC 常闭位置后复位。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工/仪表维护人员
+      what: 检查供电、保险与接线
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_tank_high_switch:
-    level: confirmed
+    kind: concluded
     title: 外部储罐启停开关失效
     finding: 储罐已到高液位但启动/停止开关未动作。
     action: 停止加注并隔离，检查并更换失效开关后复位；检查期间防止储罐溢流。
   o_tank_high_solenoid:
-    level: confirmed
+    kind: concluded
     title: 储罐进液电磁阀内漏/卡开
     finding: 储罐高液位伴随电磁阀内漏或卡在开启位，拆检见阀座/隔膜切屑或磨损。
     action: 停机隔离、泄压排空并穿戴耐酸碱防护后，检查清洁/更换阀座或隔膜并复位；确认无持续补液。
   o_tank_high_backflow:
-    level: suspected
+    kind: blocked_on
     title: 加药系统止回阀失效导致倒灌
     finding: 加药系统止回阀失效，药液经加药系统倒灌回外部产品储罐。
     action: 隔离加药管路，检查并清洁/更换加药系统止回阀，确认不再倒灌后复位；妥善处理溢流。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_tank_high_wiring:
-    level: suspected
+    kind: blocked_on
     title: 高液位开关回路接线异常
     finding: 断电检查发现高液位/启停开关回路导线断线、端子松动或接头脱落。
     action: 由合格电工断电挂牌修复接线，确认系统正常时开关处于 NC 常闭位置后复位。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工/仪表维护人员
+      what: 检查供电、保险与接线
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_tank_low_mode_fault:
-    level: confirmed
+    kind: concluded
     title: 系统处于禁止模式或其他故障状态
     finding: 系统处于手动禁止、远程禁止模式，或同时存在其他未复位系统故障，导致不产次氯酸钠。
     action: 解除手动/远程禁止并检查排除其他系统故障后复位；确认消毒/加药不间断的应急措施，未达标水按规程处置。
   o_tank_low_switch_wiring:
-    level: suspected
+    kind: blocked_on
     title: 储罐启停/低液位开关或回路异常
     finding: 储罐液位未到低限但启停/低液位开关误动作，或回路导线断线、端子松动。
     action: 核对储罐实际液位后，由合格电工断电挂牌检查/更换开关并修复接线，确认 NC 常闭状态后复位。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工/仪表维护人员
+      what: 检查供电、保险与接线
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_tank_low_demand:
-    level: confirmed
+    kind: concluded
     title: 下游取液/加药量过高
     finding: 产品加药速率或外部取液量超过发生器产水能力，储罐液位持续下降。
     action: 降低产品加药速率或平衡下游取液需求，确认储罐液位回升；不得短接低液位保护。
   o_aux_alarm:
-    level: confirmed
+    kind: concluded
     title: 外部辅助报警/联锁输入激活
     finding: 外部辅助报警或联锁触点处于激活状态，控制面板显示辅助报警。
     action: 检查外部联锁设备并复位其报警，确认辅助报警输入恢复后复位；不得短接或屏蔽辅助报警。
   o_door_fault:
-    level: confirmed
+    kind: concluded
     title: 外壳门被移除或门开关故障
     finding: 电解槽/脱气室门被手动移除，或门已关闭但门开关不动作/损坏。
     action: 停机断电并确认无氢气残留后，装回/更换门体或检查更换门开关并复位；不得短接门开关或开门运行。
   o_aux_door_wiring:
-    level: suspected
+    kind: blocked_on
     title: 辅助报警/门开关回路接线异常
     finding: 断电检查发现辅助报警或门开关回路导线断线、端子松动或接头脱落。
     action: 由合格电工断电挂牌修复接线，确认开关处于 NC 常闭位置后复位。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_h2_pipe:
-    level: confirmed
+    kind: concluded
     title: 氢气相关管道破裂或损坏
     finding: 氢气传感器报警并确认相关管道破裂/损坏或存在氢气泄漏。
     action: 立即停止电解、切断电源、强制通风并撤离人员；由受训人员隔绝泄漏源、更换损坏管道并试漏，便携式氢气检测确认安全后再复位；严禁动火。
   o_h2_vent:
-    level: confirmed
+    kind: concluded
     title: 排氢通风堵塞、氢气积聚
     finding: 通风设备或排气管路堵塞、通风不足，导致氢气滞留并触发氢气报警。
     action: 立即停止电解、强制通风并撤离；在安全位置排查清理通风管道/排风机，确认氢气降至安全范围后由受训人员复位，严禁在爆炸危险区开关电器。
   o_h2_sensor:
-    level: suspected
+    kind: blocked_on
     title: 氢气传感器未连接
     finding: 便携式氢气检测确认现场安全后，检查发现氢气传感器插头/电缆未连接。
     action: 确认无氢气泄漏后连接传感器并复位；仍报警则按回路/传感器故障继续排查，不得短接或屏蔽氢气报警。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_h2_wiring:
-    level: suspected
+    kind: blocked_on
     title: 氢气传感器回路接线异常
     finding: 确认现场氢气已降至安全范围后，断电检查发现氢气传感器回路导线断线、端子松动或接头脱落。
     action: 由受训人员/合格电工在便携式氢气检测确认安全后断电挂牌修复接线并复位；不得短接或屏蔽氢气报警。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_h2_unclear:
-    level: teardown
+    kind: blocked_on
     title: 氢气报警原因未明
     finding: 管道、通风、传感器连接与接线均未确认异常，或尚未完成安全排查。
     action: 保持停机、强制通风与人员撤离，禁止在爆炸危险区拆检；联系经认可的服务商，由受训人员用便携式氢气检测和泄漏检查进一步排查。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_voltage_high:
-    level: suspected
+    kind: blocked_on
     title: 电压高报警
     finding: 控制面板显示电压高，可能为电解槽盐度不足、电极结垢、报警点设置过低或回路接线异常。
     action: 先核对盐水/软水实际流量配比与盐度、检查盐水管路是否堵塞；再检查软水器/盐质量与电极结垢并按规程处理；核对电压报警设定与回路接线；不得擅自调高报警点或短接过压保护。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_voltage_low:
-    level: suspected
+    kind: blocked_on
     title: 电压低报警
     finding: 控制面板显示电压低，可能为电解槽盐度过高、电源故障或运转继电器故障。
     action: 核对盐设置与盐度；由合格电工断电挂牌检查电源/整流供电和运转继电器并按规程更换；不得短接继电器或强行送电。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_water_pressure:
-    level: confirmed
+    kind: concluded
     title: 进水压力/供水不足
     finding: 控制面板显示无水流，检查发现进水压力过低或供水不足。
     action: 停止电解并保持通风，联系供水方/检查供水系统恢复压力与水量；不得短接流量保护强行电解。
   o_water_pipe_softener:
-    level: confirmed
+    kind: concluded
     title: 水管路或软水器堵塞
     finding: 停机隔离后检查发现水管路（进水阀/过滤器/管路）堵塞，或软水器内堵塞、不产软水/压降异常。
     action: 停机断电挂牌、关闭进水阀并泄压排空后，清洁水管路/过滤器或检查维修/更换软水器，恢复水流后复位；穿戴耐酸碱防护。
   o_water_flowmeter:
-    level: suspected
+    kind: blocked_on
     title: 流量计故障
     finding: 实际有水流但流量计卡滞、无信号或损坏。
     action: 由仪控/电工断电挂牌检查流量计与接线，确认损坏后更换并复位；不得短接流量保护。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_water_wiring:
-    level: suspected
+    kind: blocked_on
     title: 流量计/水回路接线异常
     finding: 断电检查发现流量计/水回路导线断线、端子松动或接头脱落。
     action: 由合格电工断电挂牌修复接线并复位，确认对应开关处于 NC 常闭位置；不得短接流量保护。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工/仪表维护人员、持证电工
+      what: 检查供电、保险与接线；核对保护整定与接触器
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_air_duct:
-    level: confirmed
+    kind: concluded
     title: 通风管道堵塞/空气受限
     finding: 控制面板显示空气流量低，检查发现通风管道/进排气口堵塞或空气受限。
     action: 立即停止电解并保持安全通风，按规程断电挂牌后检查并移除堵塞物，确认通风恢复、无氢气滞留后复位；不得短接空气流量保护。
   o_air_blower:
-    level: confirmed
+    kind: concluded
     title: 鼓风机故障
     finding: 鼓风机不转、异响、风量明显不足或损坏，导致空气流量低。
     action: 停止电解并确保通风/人员安全，断电挂牌检查并更换鼓风机，确认风量恢复后复位；由合格电工/受训人员处理。
   o_air_sensor:
-    level: suspected
+    kind: blocked_on
     title: 空气流量传感器故障
     finding: 通风正常但空气流量传感器脏污/堵塞、损坏或读数异常。
     action: 停止电解并确认现场无氢气滞留后，断电挂牌检查、清洁或更换传感器并复位；不得短接空气流量保护。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_air_wiring:
-    level: suspected
+    kind: blocked_on
     title: 鼓风机/空气流量传感器回路接线异常
     finding: 断电检查发现鼓风机或空气流量传感器回路导线断线、端子松动或接头脱落。
     action: 确保现场通风/无氢气滞留后，由合格电工断电挂牌修复接线并复位；不得短接空气流量保护。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_air_unclear:
-    level: teardown
+    kind: blocked_on
     title: 空气流量低原因未明
     finding: 风管、鼓风机与传感器回路均未确认异常或尚未完成安全排查。
     action: 保持停机并确保安全通风、人员撤离，联系经认可的服务商排查；不得短接空气流量保护或强行电解。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足或原因未明
     finding: 报警原文、现场现象或安全检查不足以定位故障组，或已排查项目均未见异常。
     action: 保持安全停机并记录控制面板报警原文/事件记录，核对供电、通风、氢气检测、液位/流量/压力/接线与盐度；拍铭牌与控制面板照片，联系经认可的服务商，不得短接保护或强制复位；未知型号不输出型号级阈值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

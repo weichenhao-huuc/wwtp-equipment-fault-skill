@@ -4,7 +4,7 @@
 口径与 docs/unknown-tree-endpoints.md 一致：
 - v2：concluded / safety_stop / blocked_on（blocked_on 必须有判别合同，不记为违规）
 - v1：confirmed→已收口、safety→安全停机；suspected/teardown→违规（存量无判别）
-- 排序按违规终点数量降序，并列按违规占比降序。
+- 排序按违规终点数量降序，其次按 blocked_on 数量降序（违规清零后，用于找合同最多、最值得人工复核的树）。
 
 用法：
   python scripts/unknown_audit.py
@@ -63,7 +63,7 @@ def collect() -> list[dict]:
             "violation": violation,
             "rate": (violation * 100 / total) if total else 0.0,
         })
-    rows.sort(key=lambda r: (-r["violation"], -r["rate"], r["id"]))
+    rows.sort(key=lambda r: (-r["violation"], -r["blocked"], -r["rate"], r["id"]))
     return rows
 
 
@@ -85,9 +85,9 @@ def render(rows: list[dict]) -> str:
         f"- 树总数：{len(rows)}（v2 已迁移 {len(v2)}，存量 v1 {len(v1)}）",
         f"- 终点总数：{total}",
         f"- concluded：{concluded}；safety_stop：{safety}；blocked_on：{blocked}；违规（存量无判别）：{violation}",
-        f"- 违规占比：{violation * 100 / total:.1f}%（目标不是压到 0，而是迁移为带判别合同的 `blocked_on`）",
+        f"- 违规占比：{violation * 100 / total:.1f}%（违规为存量 v1 无判别终点；全部迁移 v2 后应为 0）",
         "",
-        "## 最差 10 棵树（按违规终点数量，其次按违规占比）",
+        "## 最差 10 棵树（按违规终点数量，其次按有判别挂起数量）",
         "",
         "| # | 树 id | 名称 | 版本 | 终点 | 已收口 | 安全 | 有判别挂起 | 违规 | 违规占比 |",
         "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -99,12 +99,12 @@ def render(rows: list[dict]) -> str:
         )
     lines += [
         "",
-        "## 迁移建议",
+        "## 迁移后复核建议",
         "",
-        "1. 先迁上表中违规数量最多、现场高频的设备树，一次只迁一棵，保留 v1 基线不新增；",
-        "2. 迁移时按 `docs/unknown-tree-endpoints.md`：confirmed→`concluded`、safety→`safety_stop`、suspected/teardown→`blocked_on` + 共享试验库 + who/what/resume_map；",
-        "3. 迁移后同步更新 `tests/unknown_paths.jsonl` 的路径/期望等级并跑全量 eval；",
-        "4. 未迁移的 v1 树继续受 `references/unknown-legacy-baseline.json` 冻结基线约束，CI 只拦新增无判别挂起。",
+        "1. 违规终点已清零，77 张树全部 v2；上表按 `blocked_on` 数量排序，是合同最多、最值得人工复核的树；",
+        "2. 批量迁移时 `blocked_on` 的判别试验按关键词从共享试验库选取，结果分支使用试验库默认分支；高频或现场复杂树建议人工细化判别试验与 `resume_map`；",
+        "3. 新增/修改树必须直接写 v2：`blocked_on` 带 `who/what/resume_map` 与 `discriminators`，共享试验 id 见 `references/unknown-discriminators.yaml`；",
+        "4. 改终点后同步更新 `tests/unknown_paths.jsonl` 期望并跑全量 eval；CI 用 `references/unknown-legacy-baseline.json` 拦截新增 v1 无判别挂起。",
         "",
         "## v2 样板",
         "",

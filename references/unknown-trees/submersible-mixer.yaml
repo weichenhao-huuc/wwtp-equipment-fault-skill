@@ -1,12 +1,12 @@
-schema_version: 1
+schema_version: 2
 id: submersible-mixer
 name: 潜水搅拌器（推流器）
 category: dosing-mixing
 catalog_status: active
 safety:
-  - 潜水设备带电，检查叶轮/提拉必须先断电挂牌，拉开现场隔离开关；严禁带电吊起或触碰叶轮。
-  - 吊装、提升导轨/浮筒作业使用合格吊具和人员配合，池边注意防滑防坠落，有限空间按现场要求执行。
-  - 频繁启停/过载未排除前不要反复合闸；检修后确认密封和绝缘再下水。
+- 潜水设备带电，检查叶轮/提拉必须先断电挂牌，拉开现场隔离开关；严禁带电吊起或触碰叶轮。
+- 吊装、提升导轨/浮筒作业使用合格吊具和人员配合，池边注意防滑防坠落，有限空间按现场要求执行。
+- 频繁启停/过载未排除前不要反复合闸；检修后确认密封和绝缘再下水。
 start: q_symptom
 nodes:
   q_symptom:
@@ -152,98 +152,229 @@ nodes:
         result: o_leak_teardown
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补充现场观察
     finding: 描述不足以判断搅拌效果、卡阻、过载还是密封问题。
     action: 安全观察池面搅拌/推流状态、控制柜报警和保护动作、叶轮是否转、有无漏油/进水。
     needs: 至少补充“搅拌效果、叶轮是否转、报警/保护、泄漏迹象”。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；至少补充“搅拌效果、叶轮是否转、报警/保护、泄漏迹象”。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_wrapped:
-    level: confirmed
+    kind: concluded
     title: 叶轮缠绕纤维/塑料袋或卡有杂物
     finding: 现场看到叶轮缠绕纤维/塑料袋或卡有杂物。
     action: 断电挂牌后提升设备清除缠绕物，检查叶轮和机械密封；上游加强格栅/除杂。
     needs: 清理后确认叶轮转动平稳、电流正常。
   o_blade_wear:
-    level: suspected
+    kind: blocked_on
     title: 叶轮磨损、腐蚀、变形或叶片缺损
     finding: 现场看到叶轮明显磨损、腐蚀、变形或叶片缺损。
     action: 按厂家资料检查叶轮间隙/磨损，必要时更换叶轮并复查密封。
     needs: 需要型号手册确认叶轮状态标准。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；需要型号手册确认叶轮状态标准。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_install:
-    level: confirmed
+    kind: concluded
     title: 安装角度/方向/深度不当或支架/浮筒松动移位
     finding: 现场看到角度、方向或深度明显不对，浮筒/支架松动或移位。
     action: 断电挂牌后按设备安装要求调整角度/深度并紧固支架/浮筒。
     needs: 调整后观察池面推流/搅拌效果。
   o_process:
-    level: suspected
+    kind: blocked_on
     title: 进水/回流/曝气变化或池内浮渣/沉泥过多
     finding: 现场看到进水、回流或曝气明显变化，或池内浮渣/沉泥很多。
     action: 核对工艺水量、回流和曝气，清理浮渣/沉泥，必要时调整搅拌运行方式。
     needs: 工艺参数记录和调整后池面观察。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；工艺参数记录和调整后池面观察。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_poor_teardown:
-    level: teardown
+    kind: blocked_on
     title: 搅拌/推流效果差原因未确认，需查叶轮与安装
     finding: 叶轮、安装和工艺条件外观未见明显异常，但效果仍差。
     action: 复核叶轮转向、实际转速/电流、安装位置和池型流态，必要时吊出检查叶轮/密封。
     needs: 转向确认、电流记录和吊出/拆检结果。
+    blocked_on:
+      who: 持证电工/仪表维护人员
+      what: 检查供电、保险与接线；转向确认、电流记录和吊出/拆检结果。
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_jam_debris:
-    level: confirmed
+    kind: concluded
     title: 叶轮/导流罩被泥块、硬物或缠绕物卡住
     finding: 现场看到叶轮/导流罩卡泥块、硬物或缠绕物，清理后能盘动。
     action: 断电挂牌后清除卡物，检查叶轮变形和密封；上游加强除杂。
     needs: 清理后确认转动平稳、电流正常。
   o_mech_stuck:
-    level: suspected
+    kind: blocked_on
     title: 叶轮/轴/轴承/减速箱机械卡死
     finding: 清理后仍盘不动，机械卡阻。
     action: 断电挂牌后由设备人员拆检叶轮、轴、轴承和密封/减速箱；禁止强行启动。
     needs: 拆检确认卡滞部位。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；拆检确认卡滞部位。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_electrical_control:
-    level: suspected
+    kind: blocked_on
     title: 电源/保护/急停/接触器/漏电回路异常
     finding: 控制柜无电、保护/急停动作、接触器不吸合或漏电报警。
     action: 由合格电工检查电源、接触器、热保护、漏电开关、急停回路和电缆绝缘。
     needs: 电工测量与报警记录。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；电工测量与报警记录。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_electrical_motor:
-    level: suspected
+    kind: blocked_on
     title: 电机/绕组/电缆故障嫌疑
     finding: 有电、机械能盘动但电机不转，或电机温升/绝缘异常。
     action: 由合格电工测量电机绝缘、缺相、绕组电阻和电缆；必要时吊出烘干/更换电机。
     needs: 电工测量结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_need_measure:
-    level: teardown
+    kind: blocked_on
     title: 不转原因未确认，需电工测量或吊出检查
     finding: 无法区分电气故障、机械卡阻或密封进水导致故障。
     action: 先测绝缘/缺相/保护，再断电挂牌后吊出检查叶轮、轴承和密封。
     needs: 电工测量记录或吊出拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；电工测量记录或吊出拆检结果。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_bearing_suspected:
-    level: suspected
+    kind: blocked_on
     title: 轴承/轴/减速箱故障嫌疑
     finding: 轴、轴承或减速箱处持续摩擦、温度高或嗡嗡声。
     action: 断电挂牌后检查密封、油室和轴承/减速箱磨损，必要时拆检更换。
     needs: 拆检确认；下水前确认密封和绝缘。
+    blocked_on:
+      who: 持证电工
+      what: 测电机绝缘电阻；拆检确认；下水前确认密封和绝缘。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
   o_mount_loose:
-    level: confirmed
+    kind: concluded
     title: 导轨/支架/浮筒松动导致晃动振动
     finding: 现场看到导轨、支架或浮筒松动，整机晃动或振动大。
     action: 断电挂牌后紧固导轨/支架/浮筒连接，检查池底固定和吊耳。
     needs: 紧固后试运确认无晃动。
   o_noise_teardown:
-    level: teardown
+    kind: blocked_on
     title: 异响/振动原因未确认，需复查叶轮与轴承
     finding: 叶轮、安装和轴承外观未见明显异常，异响仍存在。
     action: 断电挂牌后吊出检查叶轮间隙、碰擦、轴承和减速箱，试运测电流/振动。
     needs: 吊出检查和试运记录。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；吊出检查和试运记录。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_seal_leak:
-    level: confirmed
+    kind: concluded
     title: 油室进水/乳化、密封漏油或电缆/接线盒进水
     finding: 现场看到油室乳化/进水、密封漏油或电缆/接线盒进水。
     action: 断电挂牌后吊出，更换机械密封/油封和电缆密封，清洗油室并做绝缘检测；确认合格再下水。
     needs: 绝缘测试合格、密封无渗漏。
   o_leak_teardown:
-    level: teardown
+    kind: blocked_on
     title: 泄漏/进水来源未确认，需吊出检查
     finding: 池面只看到油迹/报警或密封外观无明显异常。
     action: 断电挂牌后吊出检查机械密封、油室、电缆护套和接线盒，做绝缘测试。
     needs: 吊出检查和绝缘测试结果。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；吊出检查和绝缘测试结果。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路

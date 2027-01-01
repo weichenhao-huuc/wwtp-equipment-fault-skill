@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 id: chlorine-analyzer
 name: 在线余氯/游离氯分析仪（DPD 比色法，未确认系列/型号）
 category: instrumentation
@@ -88,92 +88,200 @@ nodes:
         result: o_observe
 outcomes:
   o_display_dark_pump_stopped:
-    level: confirmed
+    kind: concluded
     title: 显示不亮且泵电机不转（无工作电源）
     finding: 分析仪显示不亮，泵电机也不运转，提示无工作电源。
     action: 由合格人员检查电源开关位置、保险丝与电源线连接；检查供电与本地断路器。未知型号不输出保险丝规格，按铭牌/随机手册核对；仍不能定位时联系厂家/技术支持，不自行拆解电路。
   o_display_dark_pump_running:
-    level: suspected
+    kind: blocked_on
     title: 显示不亮但泵电机仍运转（电源/显示供电问题）
     finding: 显示不亮但泵电机仍在运转，说明泵电机供电存在而显示/电源部分异常。
     action: 记录显示状态与供电检查结果，由合格人员按随机手册检查电源与主电路板相关连接；确认需要更换主电路板时联系厂家/技术支持，不自行拆解或带电检查。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_display_on_pump_stopped:
-    level: confirmed
+    kind: concluded
     title: 显示亮但泵电机不运转
     finding: 显示正常但泵电机不转，需区分供电电压、电压选择开关、电机电缆与电机本体。
     action: 由合格人员断电检查电压选择开关位置、输入线电压与电机电缆连接；以上正常而电机仍不转时，按随机手册判断电机故障并联系厂家/技术支持。未知型号不输出电压/频率数值或备件号。
   o_zero_reading:
-    level: confirmed
+    kind: concluded
     title: 零点读数（Zero reading）
     finding: 分析仪显示零读数；可能涉及搅拌棒缺失/多余、夹板螺钉未拧紧或样品未流入等机械/流路原因。
     action: 在安全条件下查看比色池搅拌棒数量、检查夹板手拧螺钉是否拧紧、检查样品预处理和供样管线是否流入；按随机手册恢复/清洁后复核显示。不要自行补入手册未列原因，未知型号不输出阈值。
   o_overflow:
-    level: confirmed
+    kind: concluded
     title: 比色池溢流
     finding: 样品从比色池溢出，提示排液管堵塞或排液管路气锁。
     action: 按随机手册清洁排液管并排除排液管路气锁；处理时注意样品/试剂排液，按法规处置废液，防止电气部件进水。
   o_condensation:
-    level: confirmed
+    kind: concluded
     title: 比色池凝露（样品与环境温差过大）
     finding: 比色池表面/内部出现冷凝水，提示样品温度与环境温度差过大。
     action: 在条件允许时让样品温度回升至接近室温后再进入分析仪；检查分析仪安装环境与防水，不得让水进入机箱；未知型号不输出温度限值。
   o_low_reading:
-    level: confirmed
+    kind: concluded
     title: 余氯/总氯读数偏低（Low reading）
     finding: 分析仪显示低读数，手册该现象对应检查管路是否堵塞。
     action: 按随机手册检查并更换堵塞的样品/试剂管路；同时按现场规程核对实际余氯/总氯与试剂状态，不自行新增手册未列高/低读数原因或套用其他型号阈值。
   o_ee_error:
-    level: suspected
+    kind: blocked_on
     title: EE Error / EE ERROR 系统报警
     finding: 分析仪显示 EE Error 或 EE ERROR，提示 EE ROM 写入/存储异常。
     action: 按随机手册按 EXIT 键重启；若复发，可能涉及主电路板并需联系厂家服务，不自行拆解电路板；未知型号不输出内部电路维修步骤或备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_a2d_error:
-    level: suspected
+    kind: blocked_on
     title: A2D Error / A/D ERROR 系统报警
     finding: 分析仪显示 A2D Error 或 A/D ERROR - EXIT TO RESTART，提示参比测量为零/色度计无光通量，可能为光电检测或模数转换异常。
     action: 按随机手册按 EXIT 键重启；若复发，按手册在断电安全条件下检查仪器与色度计连接器插针并重新安装色度计，仍异常时更换色度计/联系厂家，不自行拆解光路。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_led_failure:
-    level: suspected
+    kind: blocked_on
     title: LED Failure / LED ERROR 系统报警
     finding: 分析仪显示 LED Failure 或 LED ERROR - EXIT TO RESTART，提示参比光极低/色度计光电检测异常。
     action: 按随机手册按 EXIT 键重启后清洁比色池；仍未解决时按手册观察样品观察口白光、检查连接器插针与重新安装色度计，仍异常时更换色度计/联系厂家，不自行拆解光路。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_motor_failure:
-    level: suspected
+    kind: blocked_on
     title: Motor Failure / MOTOR ERROR 系统报警
     finding: 分析仪显示 Motor Failure 或 MOTOR ERROR - EXIT TO RESTART，提示未检测到泵电机原位标志。
     action: 按随机手册按 EXIT 键重启；若复发，由合格人员按手册区分电机不转（查电机是否插到主电路板/电机/主电路板）与电机转且联轴器转动（查光开关插接/位置/光开关/主电路板）两类分支处理，不自行拆解或带电检查。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_scr_error:
-    level: suspected
+    kind: blocked_on
     title: SCR Error / SCR ERROR 系统报警
     finding: 分析仪显示 SCR Error 或 SCR ERROR - EXIT TO RESTART，提示循环电机未在适当时间关闭、总循环时间过短。
     action: 按随机手册按 EXIT 键重启；若复发，按手册由合格人员处理主电路板（更换），不自行拆解电路板；未知型号不输出备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_power_warning:
-    level: suspected
+    kind: blocked_on
     title: POWER 警告（供电中断；默认可能禁用）
     finding: 分析仪显示 POWER 警告，提示供电中断；部分手册注明该警告默认配置为禁用。
     action: 检查向分析仪供电的线路与断路器；确认警告是否启用及报警历史。不得把 POWER 警告直接写成电源板硬件损坏，未知型号不输出阈值/备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_low_signal:
-    level: suspected
+    kind: blocked_on
     title: Low Signal / LOWSIG 警告（参比信号低）
     finding: 分析仪显示 Low Signal 或 LOWSIG，提示参比测量信号低/比色池污染或检测异常。
     action: 按随机手册先清洁比色池（仅用允许的清洁方式），仍低时按手册更换比色池/联系厂家；不得自行拆解光路，未知型号不输出 A/D 阈值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_marginal_gain:
-    level: confirmed
+    kind: concluded
     title: Marginal Gain / MARG G 校准警告（增益因子超范围/标准值不匹配）
     finding: 校准后显示 Marginal Gain / MARG G，提示增益校正因子超出允许范围，或校准标准值与操作者输入值不匹配。
     action: 按随机手册复测校准标准液、设 CAL Defaults、核对标准值并重新校准；若警告仍复发，记录校准记录并联系厂家服务。未知型号不输出增益阈值或标准液数值。
   o_marginal_zero:
-    level: confirmed
+    kind: concluded
     title: Marginal Zero / MARG Z 校准警告（偏移因子超范围）
     finding: 校准后显示 Marginal Zero / MARG Z，提示偏移校正因子超出允许范围。
     action: 按随机手册设 CAL Defaults、核对零值并重新校准；若警告仍复发，记录校准记录并联系厂家服务。未知型号不输出偏移阈值。
   o_marginal_offset:
-    level: confirmed
+    kind: concluded
     title: Marginal Offset / MARG 0 校准警告（LED 关闭时高偏移计数/漏光）
     finding: 校准后显示 Marginal Offset / MARG 0，提示 LED 关闭时测得高偏移计数，通常由漏光引起。
     action: 按随机手册检查比色池端盖是否牢固拧紧并检查光泄漏；处理后重新校准/复核。不得自行拆解光路，未知型号不输出偏移阈值。
   o_observe:
-    level: suspected
+    kind: blocked_on
     title: 现象或原因尚不明确——先安全核对报警与基础信息
     finding: 现有信息不足以确认具体显示/报警、校准、流路或电气原因。
     action: 保持安全运行或在输出异常期间采取人工监测，先记录显示/报警原文、试剂与标准液状态、样品流量与排液、比色池/搅拌棒、校准记录、供电与接线检查结果；涉及电气/化学安全时通知合格人员，不猜测原因、不拆解电路/光路、不输出未知型号的具体阈值/备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

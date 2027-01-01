@@ -1,14 +1,13 @@
-# 通用生物除臭设备未知型号排故树（不写品牌、型号、具体阈值）
-schema_version: 1
+schema_version: 2
 id: bio-odor-control
 name: 生物除臭设备（未确认系列/型号）
 category: odor-control
 catalog_status: active
 safety:
-  - 生物除臭装置可能连接污水泵站/预处理/污泥区臭气，含 H2S 等有毒有害气体；检查前先确认系统状态，需打开生物滤池检查盖、活性炭罐或进入湿井/池体时，按有限空间、气体检测、通风、防坠落和监护要求办理许可，禁止单独进入或运行中开盖。
-  - 检修风机、喷淋泵、电磁阀、仪表或控制柜前必须停机、断电、验电、挂牌上锁（LOTO），确认风机叶轮完全停转并防止误启动；电气/VFD 由合格电工或受训人员处理，不短接过流、风量、水流量或气体报警联锁。
-  - 喷淋水、集水槽液体和生物填料可能接触污水，按生物/化学防护佩戴手套、护目镜、口罩/呼吸防护；酸性集水槽/碳酸钙填料更换时防酸液、粉尘和皮肤眼睛接触；活性炭更换注意粉尘和有限空间，废弃物按项目规程处置。
-  - 出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或臭气大量外逸时立即按急停/停机程序处置并撤人；未知型号不输出压差、pH、H2S、风量、电流、转速、寿命等具体阈值，不套用其他项目或品牌数值，不自行拆床、拆炭罐或补造手册未列原因。
+- 生物除臭装置可能连接污水泵站/预处理/污泥区臭气，含 H2S 等有毒有害气体；检查前先确认系统状态，需打开生物滤池检查盖、活性炭罐或进入湿井/池体时，按有限空间、气体检测、通风、防坠落和监护要求办理许可，禁止单独进入或运行中开盖。
+- 检修风机、喷淋泵、电磁阀、仪表或控制柜前必须停机、断电、验电、挂牌上锁（LOTO），确认风机叶轮完全停转并防止误启动；电气/VFD 由合格电工或受训人员处理，不短接过流、风量、水流量或气体报警联锁。
+- 喷淋水、集水槽液体和生物填料可能接触污水，按生物/化学防护佩戴手套、护目镜、口罩/呼吸防护；酸性集水槽/碳酸钙填料更换时防酸液、粉尘和皮肤眼睛接触；活性炭更换注意粉尘和有限空间，废弃物按项目规程处置。
+- 出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或臭气大量外逸时立即按急停/停机程序处置并撤人；未知型号不输出压差、pH、H2S、风量、电流、转速、寿命等具体阈值，不套用其他项目或品牌数值，不自行拆床、拆炭罐或补造手册未列原因。
 start: q_symptom
 nodes:
   q_symptom:
@@ -211,152 +210,356 @@ nodes:
         result: o_ph_unclear
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补齐现场信息
     finding: 现有回答不足以把故障落到可控分支。
     action: 拍设备铭牌/成套说明、控制柜报警与事件记录、生物床/活性炭床压差、风机转速/电流、喷淋水流量、进出口 H2S 读数与集水槽 pH；保持安全停机，不反复复位或绕过联锁。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_bio_airflow:
-    level: confirmed
+    kind: concluded
     title: 生物滤床风量过大 / 风门开度异常
     finding: 风门/风量过大，或调小风门后生物滤床压差下降。
     action: 由受训人员按随机资料调整风门/风量，复核风机转速与风量保护；不得运行中打开检查盖，不套用其他项目风量数值。
   o_bio_bottom_water:
-    level: confirmed
+    kind: concluded
     title: 排气筒下方底罐满水或排水阀异常
     finding: 底罐满水或排水阀未保持常开/排水不畅。
     action: 检查排水阀并保持常开；拆排水管前停机断电挂牌（LOTO）并落实防污水外溢/生物防护，不自行改管。
   o_bio_wet:
-    level: confirmed
+    kind: concluded
     title: 生物滤床过湿或喷淋电磁阀/管道过量进水
     finding: 滤床湿度过大，或喷淋电磁阀、运行状态、管道异常导致过量进水。
     action: 检查滤床湿度并检查喷淋电磁阀、运行状态或管道破损；拆检喷淋管路前停机断电挂牌（LOTO），按随机资料处理，不自行调整未给出的喷淋参数。
   o_bio_blocked:
-    level: confirmed
+    kind: concluded
     title: 生物滤床被气溶胶或颗粒物堵塞
     finding: 停机检查发现滤床被气溶胶或颗粒物堵塞，导致压差升高。
     action: 保持停机并联系设备厂家/受训人员按随机资料检查处理；不要运行中打开检查盖，不自行拆床或补写未给处置。
   o_bio_degraded:
-    level: suspected
+    kind: blocked_on
     title: 生物滤床老化/降解，需评估更换填料
     finding: 滤床填料板结、腐烂、塌陷或明显破碎，结合运行/检查记录怀疑老化/降解。
     action: 联系设备厂家按随机资料检查评估，必要时更换填料；更换时按检查盖/受限空间/生物防护和废弃物要求执行，不套用其他项目填料种类、体积或寿命。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_bio_high_unclear:
-    level: teardown
+    kind: blocked_on
     title: 生物滤床压差高原因未确认，需复查滤床与仪表
     finding: 常见风量、底罐、湿度、堵塞、老化原因未确认，但生物滤床压差仍高。
     action: 核对压差表/取压管、实际风量/风机转速、滤床湿度与填料状态；停机断电挂牌后在安全条件下复查滤床或联系厂家，不反复复位或绕过联锁。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_bio_fan_low:
-    level: confirmed
+    kind: concluded
     title: 风机低速运行导致生物滤床压差偏低
     finding: 风机转速/频率低于设计值，生物滤床压差低于正常运行范围。
     action: 由受训人员按随机资料将风机转速提高到设计值，核对风量保护；不得超设计转速运行，不套用其他项目转速/频率数值。
   o_bio_dry:
-    level: confirmed
+    kind: concluded
     title: 生物滤床完全干燥、无喷淋或喷淋系统异常
     finding: 滤床完全干燥/无喷淋，或供水阀、过滤器、减压阀、喷淋电磁阀、水流量开关至少一项异常。
     action: 逐项检查供水是否开启、过滤器是否清洁、减压阀设定、喷淋电磁阀和水流量开关；拆洗过滤器/喷嘴/电磁阀前停机断电挂牌（LOTO），按随机资料处理，不套用其他项目压力/流量整定值。
   o_bio_channel:
-    level: suspected
+    kind: blocked_on
     title: 生物滤床沟流/短路或滤料铺设不均
     finding: 停机检查发现滤床存在沟流/短路或滤料明显不均。
     action: 停机断电挂牌并落实检查盖安全措施后，检查滤料并铺匀；若填料破损/老化同步评估更换，不自行补造滤料种类或层厚数值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_bio_low_unclear:
-    level: teardown
+    kind: blocked_on
     title: 生物滤床压差低原因未确认，需复查风机与滤床
     finding: 风机低速、喷淋干燥/异常、沟流均未确认，但生物滤床压差仍低。
     action: 复核压差表/取压管、实际风量/风机转速、喷淋水流量与滤床状态；安全停机后联系设备厂家/受训人员检查，不绕过风量或水流量联锁。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_carbon_gauge:
-    level: confirmed
+    kind: concluded
     title: 活性炭床压差表/取压异常
     finding: 压差表故障、取压管堵塞/泄漏或读数异常，检查仪表后压差正常。
     action: 由受训人员按随机资料检查/校准压差表与取压管，拆装前停机断电挂牌（LOTO），不套用其他项目压差阈值。
   o_carbon_fan_high:
-    level: confirmed
+    kind: concluded
     title: 风机转速高于设计值导致活性炭床压差高
     finding: 风机转速/频率高于设计值，或调回设计值后活性炭床压差下降。
     action: 由受训人员按随机资料将风机转速调回设计值，核对 VFD/风量保护，不得擅自改上限或超设计转速运行。
   o_carbon_wet:
-    level: confirmed
+    kind: concluded
     title: 活性炭床受潮/积水或排水不畅
     finding: 活性炭床受潮/积水或排水不畅，同时活性炭床压差升高。
     action: 检查排水是否畅通；拆排水管前停机断电挂牌（LOTO）并落实手册/项目防污水外溢和生物防护，不自行补写干燥/换炭步骤。
   o_carbon_blocked:
-    level: suspected
+    kind: blocked_on
     title: 活性炭床堵塞（需厂家确认，未给现场处置）
     finding: 排除压差表故障、风机超速和炭床受潮后，仍怀疑或确认活性炭床堵塞。
     action: 保持安全停机并联系设备厂家/受训人员按随机资料处理；不要在运行中打开活性炭罐，不自行拆炭床、换炭或补写厂家未给处置。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工
+      what: 测电机绝缘电阻
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
   o_carbon_unclear:
-    level: teardown
+    kind: blocked_on
     title: 活性炭床压差高原因未确认，需复查仪表与炭床
     finding: 压差表故障、风机超速、受潮和堵塞均未确认，但活性炭床压差仍高。
     action: 复核压差表/取压管、实际风量、风机转速、炭床湿度与排水；安全停机后联系设备厂家，不自行拆炭罐或绕过联锁。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工
+      what: 测电机绝缘电阻
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
   o_fan_power:
-    level: confirmed
+    kind: concluded
     title: 除臭风机电源故障
     finding: 供电中断、断路器跳闸或熔断器熔断导致风机停机。
     action: 由合格电工检查供电、断路器和熔断器，查明跳闸/熔断原因前不反复送电或短接保护；恢复前按停机/急停程序确认现场安全。
   o_fan_water_low:
-    level: confirmed
+    kind: concluded
     title: 喷淋水流量低导致风机停机
     finding: 主供水阀未打开或水流量低于设定值。
     action: 检查主供水阀是否打开并复位系统；若仍低流量，按喷淋系统检查供水、过滤器、减压阀、喷淋电磁阀与水流量开关，不套用其他项目流量值。
   o_fan_overload:
-    level: confirmed
+    kind: concluded
     title: 风机过载/电流过大或机械卡滞、积垢、进水
     finding: 风机电流过载、VFD 报过载，或检查发现轴承卡滞、风机积垢、进水。
     action: 停机断电挂牌（LOTO）并确认叶轮完全停转后，检查风机/电机轴承、风机壳积垢和进水情况；按随机资料在 VFD/系统复位过载，仍过载联系厂家，不反复复位或增大保护整定值。
   o_fan_airflow_switch:
-    level: suspected
+    kind: blocked_on
     title: 空气流量开关故障或信号异常
     finding: 空气流量开关故障、卡滞或信号异常，风机停机。
     action: 由受训/仪控人员按随机资料检查、调整或更换空气流量开关及取样/探头，不短接信号或绕过联锁。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_fan_airflow_low:
-    level: suspected
+    kind: blocked_on
     title: 实际风量低于设定值
     finding: 排除供电、水流量、风机过载和流量开关后，实际风量低于设定值。
     action: 保持安全停机并联系设备厂家/受训人员，按随机资料核查风管、风机、风量设定与保护逻辑；不自行拆机、不绕过风量联锁，不补写厂家未给处置。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 持证电工/仪表维护人员、持证电工
+      what: 检查供电、保险与接线；核对保护整定与接触器
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_fan_unclear:
-    level: teardown
+    kind: blocked_on
     title: 风机停机原因未确认，需复查电气与联锁
     finding: 供电、水流量、过载、流量开关和风量均未确认异常，但风机仍停机。
     action: 复核报警记录、VFD/PLC 状态、供电与联锁，联系设备厂家/受训人员检查；保持停机，不反复复位或绕过任何保护。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_analyser_power:
-    level: confirmed
+    kind: concluded
     title: 气体分析仪电源故障
     finding: 分析仪供电中断、断路器跳闸或熔断器熔断导致无读数。
     action: 由合格电工检查供电、断路器和熔断器，查明原因前不反复送电或短接保护；供电恢复仍无读数联系厂家/仪控人员，处理期间不得把无读数当作达标排放。
   o_analyser_unclear:
-    level: teardown
+    kind: blocked_on
     title: 气体分析仪无读数原因未确认，需检查仪表与信号
     finding: 供电、断路器和熔断器未见异常，但气体分析仪仍无读数。
     action: 按随机资料联系设备厂家或受训仪控人员检查分析仪、取样管路和信号回路；无读数期间按项目规程人工监测、隔离或停运，不得当作达标排放。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_outlet_calibration:
-    level: confirmed
+    kind: concluded
     title: 出口气体分析仪校准过期或失效
     finding: 校准过期/未校准，或重新校准后出口读数恢复。
     action: 由受训仪控人员按随机资料/厂家要求校准或送校；未确认前不用该读数判定达标，不套用其他仪表校准周期。
   o_outlet_bypass:
-    level: confirmed
+    kind: concluded
     title: 活性炭罐被旁通或蝶阀手柄位置不正确
     finding: 出口 H2S 高，现场发现活性炭罐被旁通或蝶阀手柄不在正确位置。
     action: 由受训人员按设备阀门标识/随机资料恢复正确阀位，严禁运行中误动旁通或未经确认切断气流；恢复后复核出口读数。
   o_outlet_carbon_consumed:
-    level: suspected
+    kind: blocked_on
     title: 活性炭耗尽，需评估更换
     finding: 排除校准与旁通后，出口 H2S 高，结合运行时间、入口负荷和采样检测高度怀疑活性炭耗尽。
     action: 联系设备厂家按随机资料确认并评估更换活性炭；更换时按粉尘/有限空间/废弃物防护要求执行，不套用其他项目活性炭型号、装填量、更换周期或出口阈值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查试剂/标液/耗材状态；清洗传感器并核查校准/标液
+      resume_map:
+        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
+    discriminators:
+    - test: consumable-check
+      outcomes:
+        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+    - test: sensor-calibration-check
+      outcomes:
+        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
   o_outlet_unclear:
-    level: teardown
+    kind: blocked_on
     title: 出口 H2S 高原因未确认，需复查仪表、阀门与生物段
     finding: 校准、旁通和活性炭耗尽均未确认，但出口 H2S 仍高。
     action: 复核分析仪校准/取样、入口 H2S 负荷、蝶阀位置、喷淋与生物段压差/pH；出口超标期间按项目规程处理，不直接当作达标；必要时联系厂家，不自行补造原因。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查试剂/标液/耗材状态；清洗传感器并核查校准/标液
+      resume_map:
+        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
+    discriminators:
+    - test: consumable-check
+      outcomes:
+        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+    - test: sensor-calibration-check
+      outcomes:
+        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
   o_ph_calcium:
-    level: suspected
+    kind: blocked_on
     title: 集水槽 pH 明显偏低/酸化，疑碳酸钙耗尽
     finding: 复核后集水槽/循环水 pH 明显偏低或呈酸化，结合运行与填料状态怀疑碳酸钙耗尽。
     action: 联系设备厂家/受训人员按随机资料评估更换填料；复核 pH 时戴耐酸手套/护目镜，更换填料前停机断电挂牌（LOTO）并落实检查盖/生物防护，不自行加药回调，不套用其他项目 pH 或填料寿命数值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_ph_unclear:
-    level: teardown
+    kind: blocked_on
     title: 集水槽 pH 情况未确认，需复核测量与填料
     finding: 复核后 pH 正常、pH 计异常或尚未复核，无法确认是否为碳酸钙耗尽。
     action: 用经校准的 pH 计/实验室方法复核，检查 pH 计校准与取样；pH 接近或低于正常运行范围时结合运行记录联系厂家评估，不自行加药或补写未列原因。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查试剂/标液/耗材状态；清洗传感器并核查校准/标液
+      resume_map:
+        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
+    discriminators:
+    - test: consumable-check
+      outcomes:
+        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+    - test: sensor-calibration-check
+      outcomes:
+        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务

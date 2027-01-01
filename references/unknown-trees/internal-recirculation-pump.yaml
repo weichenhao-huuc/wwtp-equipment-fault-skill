@@ -1,13 +1,13 @@
-schema_version: 1
+schema_version: 2
 id: internal-recirculation-pump
 name: 内回流泵/混合液回流泵
 category: pump
 catalog_status: active
 safety:
-  - 停泵、断电、挂牌上锁并确认叶轮/螺旋桨完全停止；进入池内或拆检前按有限空间规程通风、检测气体并设监护。
-  - 严禁带电清障、盘车或拆线；拆接线盒、电缆和电机前由合格电工确认无电。
-  - 运行中出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、电流/电压异常或大量漏水时立即停机。
-  - 不得反复强制复位电机保护；不得擅自切割或更换螺旋桨叶片。
+- 停泵、断电、挂牌上锁并确认叶轮/螺旋桨完全停止；进入池内或拆检前按有限空间规程通风、检测气体并设监护。
+- 严禁带电清障、盘车或拆线；拆接线盒、电缆和电机前由合格电工确认无电。
+- 运行中出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、电流/电压异常或大量漏水时立即停机。
+- 不得反复强制复位电机保护；不得擅自切割或更换螺旋桨叶片。
 start: q_symptom
 nodes:
   q_symptom:
@@ -165,140 +165,221 @@ nodes:
         result: o_leak_unknown
 outcomes:
   o_observe:
-    level: suspected
+    kind: blocked_on
     title: 现象不清楚，先补充现场观察
     finding: 未能区分不能启动、跳闸、频繁启停、回流量不足、振动或渗漏。
     action: 记录控制面板报警、电流/电压、启停状态、池间液位差和回流通道情况，确认泵为潜没式超低扬程内回流泵；异常振动/大量漏水/电机严重故障立即停机。
     needs: 铭牌、控制面板照片和运行参数。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；铭牌、控制面板照片和运行参数。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_alarm:
-    level: confirmed
+    kind: concluded
     title: 控制面板报警或热保护/过载保护动作
     finding: 面板有报警，热触点或过载保护动作或未复位。
     action: 由合格电工检查热触点和过载保护，查明动作原因并排除后按规程复位；反复报警不得短接保护。
     needs: 报警记录和保护整定值。
   o_power:
-    level: confirmed
+    kind: concluded
     title: 主回路/控制回路无电压、缺相或电缆损伤
     finding: 主开关未合、熔断器熔断、三相缺相、控制电压丢失或电机电缆损伤。
     action: 由合格电工断电后检查主开关、熔断器、控制电压、三相电源和电机电缆，修复或更换损坏件后试运。
     needs: 电工测量记录。
   o_control:
-    level: confirmed
+    kind: concluded
     title: 手/自动控制回路异常（不能自动启动）
     finding: 供电正常、手动可启动但自动不能启动，或手/自动开关、继电器、接触器线圈/接线异常。
     action: 检查并修复手/自动切换开关、接线、继电器和接触器线圈，确认两个位置均正确动作。
     needs: 控制回路检查记录。
   o_jam:
-    level: confirmed
+    kind: concluded
     title: 螺旋桨卡死或被纤维/杂物卡阻
     finding: 断电隔离后盘车转不动，螺旋桨或导流筒处有缠绕物/杂物。
     action: 断电、挂牌上锁并确认螺旋桨停稳后清除缠绕物和杂物，检查螺旋桨与吸入锥/导流筒间隙并手动盘车确认能自由转动；严禁带电清障。
     needs: 清障后盘车记录。
   o_no_start_teardown:
-    level: teardown
+    kind: blocked_on
     title: 不能启动原因未确认，需电气测量或拆检
     finding: 电源、保护和控制回路外观未见明显异常，盘车也未见卡滞，但仍不能启动。
     action: 由合格电工测量电压、电流和绝缘，停泵断电隔离后检查电机、电缆和轴承；不得反复强制启动。
     needs: 电气测量和拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；电气测量和拆检结果。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_trip_setting:
-    level: confirmed
+    kind: concluded
     title: 电机保护整定值过低
     finding: 保护整定值/热继电器设定低于铭牌规定或与铭牌不符。
     action: 由合格电工按铭牌规格重新整定电机保护并记录，再试运。
     needs: 整定记录和试运电流。
   o_trip_device:
-    level: confirmed
+    kind: concluded
     title: 过载保护装置故障/误动
     finding: 整定值正确、电流正常仍跳闸，怀疑过载保护器故障。
     action: 更换过载保护装置，按铭牌重新整定后试运。
     needs: 更换记录和试运电流。
   o_trip_mech:
-    level: confirmed
+    kind: concluded
     title: 螺旋桨/轴系卡滞或轴承磨损导致过载
     finding: 盘车困难、有缠绕物、桨叶/导流筒间隙异常或轴承磨损使轴间隙过大。
     action: 断电隔离后清理螺旋桨和轴，核对桨叶规格和导流部件间隙，轴承磨损/间隙过大时联系授权服务更换轴承。
     needs: 盘车和轴承检查记录。
   o_trip_voltage:
-    level: confirmed
+    kind: concluded
     title: 三相电压偏低或熔断器熔断
     finding: 三相电压均偏低，或电机熔断器熔断。
     action: 更换熔断的熔断器；若熔断器完好而三相电压仍偏低，联系合格电工检查供电。
     needs: 电压和熔断器检查记录。
   o_trip_electric:
-    level: confirmed
+    kind: concluded
     title: 相电流不平衡/过高或转速与铭牌不符
     finding: 三相运行电流不平衡或过高，或实际转速/频率与铭牌不符。
     action: 不得反复复位；记录三相电流、电压和频率，联系厂家销售或授权服务代表检查电机、电缆和供电。
     needs: 三相电流、电压、频率记录和铭牌。
   o_trip_density:
-    level: confirmed
+    kind: concluded
     title: 介质密度过高导致电机过载
     finding: 液体密度/含固量明显升高，可能超过允许值或订单工况。
     action: 按工艺条件稀释介质；联系厂家确认是否更换螺旋桨/叶片或改用适合高黏度介质的机型，不得自行切割叶片。
     needs: 介质密度/含固量和工艺调整记录。
   o_trip_teardown:
-    level: teardown
+    kind: blocked_on
     title: 电机保护动作原因未确认，需拆检和电气测试
     finding: 保护整定、供电、盘车、电流、转速和介质均未见明确异常。
     action: 停泵断电隔离后检查电机绝缘、轴承、密封和电缆，联系厂家授权服务；不得反复强制复位。
     needs: 绝缘、电流和拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；绝缘、电流和拆检记录。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_rapid_cycle:
-    level: confirmed
+    kind: concluded
     title: 接触器自保持故障导致快速启停
     finding: 启动后接触器随即释放、泵马上停又马上启动，控制回路电压/线圈或自保持触点异常。
     action: 由合格电工核对控制回路电压与线圈额定电压、检查并修复接触器接线和自保持功能，损坏元件更换。
     needs: 控制回路检查记录。
   o_rapid_logic:
-    level: suspected
+    kind: blocked_on
     title: 频繁启停疑为液位/控制逻辑切换
     finding: 非接触器自保持故障，液位开关、浮球或控制系统在频繁切换。
     action: 检查液位计/浮球设定、回差和控制逻辑，避免在死区附近频繁启停；最高启动次数不超过手册允许值（如 30 次/小时）。
     needs: 液位曲线和启停记录。
+    blocked_on:
+      who: 持证电工
+      what: 核对保护整定与接触器；液位曲线和启停记录。
+      resume_map:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_flow_path:
-    level: confirmed
+    kind: concluded
     title: 回流通道堵塞、止回卡住、叶轮磨损或转向/液位异常
     finding: 导流筒/穿墙孔/弯管堵塞、止回结构卡住、螺旋桨磨损、转向错误或液位低/吸入涡流。
     action: 停泵断电隔离后清理通道和止回结构，核对旋向（从螺旋桨侧看顺时针）、螺旋桨状态和最低液位/淹没深度，修复后试运。
     needs: 通道清理和试运流量记录。
   o_flow_unknown:
-    level: teardown
+    kind: blocked_on
     title: 回流量不足原因未确认
     finding: 通道、止回、转向和叶轮外观未见明显异常，回流量仍不足。
     action: 核对工艺液位差、回流阀/穿墙孔阻力和泵工况点，停泵隔离后拆检螺旋桨/轴承；不得用其他系列曲线套算。
     needs: 液位差、流量和拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；液位差、流量和拆检记录。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_vib_mech:
-    level: confirmed
+    kind: concluded
     title: 机械松动、缠绕、桨叶损伤或轴承磨损
     finding: 螺旋桨缠绕/损伤、导杆或导流筒松动、轴承磨损或穿墙连接松动。
     action: 停机断电隔离后清除缠绕物，紧固导杆/导流筒和穿墙连接，检查/更换损伤桨叶或磨损轴承。
     needs: 紧固和更换记录、试运振动。
   o_vib_process:
-    level: confirmed
+    kind: concluded
     title: 低液位、吸入涡流或通道堵塞引起振动
     finding: 液位低、吸入涡流/进气或回流通道堵塞。
     action: 提高液位/淹没深度，清理回流通道和止回结构，避免吸入空气；必要时联系厂家核对防涡措施。
     needs: 液位和通道清理记录。
   o_vib_unknown:
-    level: teardown
+    kind: blocked_on
     title: 振动原因未确认，需拆检和测振
     finding: 外观、通道和连接未见明显异常，振动仍大。
     action: 停机断电隔离后拆检轴承、螺旋桨和轴，测振并检查基础/导杆刚性；异常振动未消除不得继续运行。
     needs: 拆检和振动测量记录。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；拆检和振动测量记录。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_leak_cable:
-    level: confirmed
+    kind: concluded
     title: 电缆或进线密封进水
     finding: 电缆护套破损、进线密封不严或接线盒进水。
     action: 停泵断电并由合格电工检查电缆、进线密封和接线盒，修复或更换电缆/密封件，确认干燥绝缘合格后再送电。
     needs: 绝缘测试和密封检查记录。
   o_leak_seal:
-    level: confirmed
+    kind: concluded
     title: 机体/油室渗漏或泄漏传感器报警
     finding: 机体或油室渗漏、泄漏传感器报警，怀疑轴封或密封损坏。
     action: 停泵断电隔离后交由授权服务检查轴封、油室和壳体密封，按厂家要求更换密封并做泄漏/绝缘测试。
     needs: 轴封检查和传感器报警记录。
   o_leak_unknown:
-    level: suspected
+    kind: blocked_on
     title: 泄漏报警原因未确认
     finding: 电缆和机体外观干燥，仅传感器报警或渗漏点不明。
     action: 停泵断电后检查传感器回路、接线盒和油室；不得带电打开接线盒或忽略进水报警。
     needs: 传感器检查和绝缘测试记录。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；传感器检查和绝缘测试记录。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路

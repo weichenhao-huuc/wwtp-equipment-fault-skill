@@ -60,13 +60,14 @@ v2 树会额外检查：
 
 ## 5. 迁移说明
 
-- 新树/改树直接写 v2；存量 v1 树继续通过，按树的现场高频度分批迁移，不一次性批量改。
+- 新树/改树直接写 v2；存量 76 张 v1 树已完成批量迁移（77/77 均为 v2），批量工具见 `scripts/migrate_unknown_trees_v2.py`。
 - 改终点会影响 `tests/unknown_paths.jsonl` 的路径与期望等级（v2 `blocked_on` 沿用 `teardown` 兼容口径）；改完重跑 `python scripts/eval.py`。
 - 长轴液下泵样板：24 个终点中 `concluded` 9、`safety_stop` 1、`blocked_on` 14；原 `o_need_observation` 终点已拆为问题节点 `q_basic_observe` + `o_observe_blocked` 挂起合同。
+- 2027-01-02 已完成全部 77 张树迁移：`concluded` 1125 / `safety_stop` 22 / `blocked_on` 656 / 违规 0。
 
 ## 6. CI 冻结基线与统计
 
-- `references/unknown-legacy-baseline.json` 冻结当前存量 v1 树的 `suspected/teardown` 终点 ID（只拦新增，不要求一次清完）。
-- `python scripts/unknown_diagnose.py --check` 对 v1 树检查：出现基线外的新无判别挂起即失败；迁移到 v2 后自动不再计入违规。
+- `references/unknown-legacy-baseline.json` 为存量冻结基线；迁移完成后 `trees` 已清空，任何新增 v1 `suspected/teardown` 都会被拦。
+- `python scripts/unknown_diagnose.py --check` 对 v1 树检查：出现基线外的新无判别挂起即失败；当前 77 张树均为 v2，新增/修改树直接按 v2 校验。
 - `docs/STATUS.md` 的“未知树终点收口”一节公开四类占比：`concluded`、`safety_stop`、`blocked_on`、`违规（存量无判别）`，由 `python scripts/stats.py --write` 生成。
 - 最差 10 棵树清单由 `python scripts/unknown_audit.py --write` 生成到 `docs/audits/unknown-tree-endpoints-2027-01-02.md`；违规终点才进迁移队列，`blocked_on` 带合同不计违规。

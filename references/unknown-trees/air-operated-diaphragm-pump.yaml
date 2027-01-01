@@ -1,14 +1,14 @@
-schema_version: 1
+schema_version: 2
 id: air-operated-diaphragm-pump
 name: 气动隔膜泵（气动双隔膜泵，未确认系列/型号）
 category: pump
 catalog_status: active
 safety:
-  - 检查、维修或拆解前必须关闭气源并按现场程序泄压：关闭主气源/放气式主空气阀，打开分配阀和排液阀，用容器接液；滞留压缩空气会使泵意外动作，泵体和管路可能带压，未泄压不得拆接头、空气阀、隔膜、止回球/阀座或歧管。
-  - 隔膜破裂时被泵送流体可能随排气从消声器/排气口喷出；处理有毒、腐蚀、易燃、灼热或污染介质时按化学品和现场规程穿戴防护、接引排气并隔离警戒。铝制接液件禁用氯化烃溶剂；清洁塑料件只用相容水基溶剂；按随机手册可靠接地并只用接地软管。
-  - 不得节流或堵死排气口；不得超铭牌最大空气压力、最大流体压力及材质允许温度运行；拆检前隔离进/出料阀并排空残液；运动部件和带压流体可能造成夹伤/喷射伤害。
-  - 远程气控型号的远程先导气压力不得高于主泵气压力；气源应洁净、干燥并经过滤调压。出现大量漏液/漏气、异常声响/振动、泵体爆裂或介质外泄时立即停机、切断气源并撤人。
-  - 未确认型号不输出最大空气压力、流量、吸程、泵速、温度、扭矩、过滤精度等具体数值，不套用其他品牌/型号参数；确认铭牌和随机手册后再进入型号级条目。
+- 检查、维修或拆解前必须关闭气源并按现场程序泄压：关闭主气源/放气式主空气阀，打开分配阀和排液阀，用容器接液；滞留压缩空气会使泵意外动作，泵体和管路可能带压，未泄压不得拆接头、空气阀、隔膜、止回球/阀座或歧管。
+- 隔膜破裂时被泵送流体可能随排气从消声器/排气口喷出；处理有毒、腐蚀、易燃、灼热或污染介质时按化学品和现场规程穿戴防护、接引排气并隔离警戒。铝制接液件禁用氯化烃溶剂；清洁塑料件只用相容水基溶剂；按随机手册可靠接地并只用接地软管。
+- 不得节流或堵死排气口；不得超铭牌最大空气压力、最大流体压力及材质允许温度运行；拆检前隔离进/出料阀并排空残液；运动部件和带压流体可能造成夹伤/喷射伤害。
+- 远程气控型号的远程先导气压力不得高于主泵气压力；气源应洁净、干燥并经过滤调压。出现大量漏液/漏气、异常声响/振动、泵体爆裂或介质外泄时立即停机、切断气源并撤人。
+- 未确认型号不输出最大空气压力、流量、吸程、泵速、温度、扭矩、过滤精度等具体数值，不套用其他品牌/型号参数；确认铭牌和随机手册后再进入型号级条目。
 start: q_symptom
 nodes:
   q_symptom:
@@ -220,230 +220,443 @@ nodes:
         result: o_need_observation
 outcomes:
   o_prime_valve:
-    level: confirmed
+    kind: concluded
     title: 进料阀或出料阀关闭
     finding: 系统进料阀或出料阀处于关闭状态，泵循环但无法灌泵。
     action: 打开系统进/出料阀门，确认管路贯通后按随机手册重新灌泵；仍不灌泵时继续检查堵塞、接头和止回球/阀座。
     needs: 进/出口阀门开度和管路照片。
   o_prime_clog:
-    level: confirmed
+    kind: concluded
     title: 进出口或系统分配阀堵塞
     finding: 进料管、出料管、泵进出口或系统分配阀被杂物堵塞，泵循环但不上料。
     action: 停泵、关闭气源并泄压后清理堵塞物，恢复管路/分配阀畅通后试运；注意排尽残液并收集废液。
     needs: 堵塞位置和清理记录。
   o_prime_loose:
-    level: confirmed
+    kind: concluded
     title: 进口接头/歧管松动或歧管 O 形圈损坏
     finding: 进口接头或歧管松动，或歧管 O 形圈损坏，导致吸入漏气/不灌泵。
     action: 停泵泄压后按随机手册紧固接头/歧管或更换 O 形圈；未确认密封件规格前不要用其他材质代用。
     needs: 接头/歧管检查和 O 形圈更换记录。
   o_prime_cavitation:
-    level: confirmed
+    kind: concluded
     title: 启动过快/进气压力过高导致灌泵前气蚀
     finding: 启动时进气压力过高、泵循环过快，灌泵前出现空化/气蚀，吸不上料。
     action: 降低进气压力，按随机手册从低气压缓慢升压至刚好开始循环，排尽空气后再逐步调到工况；若仍不灌泵应调低气压并复查吸入侧。
     needs: 进气压力表和灌泵过程记录。
   o_prime_check_valve:
-    level: teardown
+    kind: blocked_on
     title: 止回球/阀座磨损或卡阻
     finding: 拆检发现止回球严重磨损或卡在阀座/歧管内，或阀座严重磨损，影响灌泵。
     action: 停泵泄压后按随机手册更换止回球和阀座，复装后试运；若伴随超压史，应按手册加装泄压装置并核对压力。
     needs: 止回球/阀座拆检照片和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；止回球/阀座拆检照片和更换记录。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_cycle_dispensing_valve:
-    level: confirmed
+    kind: concluded
     title: 系统分配阀关闭或堵塞
     finding: 系统出料分配阀关闭或堵塞，泵不循环或动一下即停。
     action: 停泵泄压后打开或清理系统分配阀，确认畅通后重新启动；不要把系统分配阀与泵内空气阀混为一体。
     needs: 分配阀开度/清理记录。
   o_cycle_remote_tubing:
-    level: confirmed
+    kind: concluded
     title: 远程气控管堵塞（仅远程气控型号）
     finding: 远程气控型号的远程气控管弯折、压扁或堵塞，导致空气阀不能换向。
     action: 停泵、关闭气源并泄压后疏通或更换远程气控管，确认接头牢固后试运；非远程气控型号不适用。
     needs: 铭牌上远程气控配置和管路检查记录。
   o_cycle_air_valve:
-    level: teardown
+    kind: blocked_on
     title: 空气阀卡滞、脏污或损坏
     finding: 空气阀阀芯卡滞、内有污垢或阀体损坏，泵不循环或动一下即停。
     action: 停泵、切断气源并泄压后按随机手册拆洗或更换空气阀，确认气源已装过滤调压器并使用洁净空气；复装时按手册扭矩紧固。
     needs: 空气阀拆检照片和气源过滤检查记录。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；空气阀拆检照片和气源过滤检查记录。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_cycle_pilot_gasket:
-    level: teardown
+    kind: blocked_on
     title: 先导阀或空气阀垫片损坏
     finding: 先导阀磨损/损坏/堵塞，或空气阀垫片损坏，导致泵不换向或动一下即停。
     action: 停泵泄压断气后按随机手册更换先导阀或空气阀垫片，复装后试运；不得带压拆装。
     needs: 先导阀/垫片拆检和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；先导阀/垫片拆检和更换记录。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_cycle_check_valve:
-    level: teardown
+    kind: blocked_on
     title: 止回球磨损/卡阻或超压压入阀座
     finding: 止回球严重磨损并卡在阀座/歧管，或曾超压导致球被压入阀座，泵不循环或动一下即停。
     action: 停泵泄压后按随机手册更换止回球和阀座；核对进气/出口压力并消除超压源，必要时按手册加装泄压组件。
     needs: 压力记录和止回球/阀座拆检照片。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；压力记录和止回球/阀座拆检照片。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_erratic_suction_clog:
-    level: confirmed
+    kind: concluded
     title: 吸料管堵塞
     finding: 吸料管或吸入口堵塞，泵动作忽快忽慢、出料不稳。
     action: 停泵、关气源并泄压后检查并清理吸料管/过滤器和入口，恢复畅通后试运。
     needs: 吸料管堵塞位置和清理记录。
   o_erratic_exhaust:
-    level: confirmed
+    kind: concluded
     title: 排气受限、堵塞或消声器结冰
     finding: 排气口/消声器被节流、堵塞或结冰，泵动作不稳。
     action: 停泵泄压后去除排气节流/堵塞物，消声器结冰时改用更干燥气源或更换防结冰消声器；按随机手册不得节流排气口。
     needs: 排气口/消声器和气源干燥度检查记录。
   o_erratic_air_supply:
-    level: confirmed
+    kind: concluded
     title: 气源不稳定
     finding: 气源压力忽高忽低、供气不稳，导致泵动作忽快忽慢。
     action: 检查并修复空压机/储气罐/气源过滤调压器和管路，确认供气稳定、压差和流量满足随机手册后试运。
     needs: 气源压力波动记录和检修记录。
   o_erratic_diaphragm:
-    level: teardown
+    kind: blocked_on
     title: 隔膜（及备用隔膜）破裂
     finding: 停泵泄压后拆检见隔膜或备用隔膜破裂/漏液，泵动作不稳。
     action: 停泵、关气源并泄压后按随机手册更换隔膜及备用隔膜，检查隔膜轴螺栓和 O 形圈，复装试运；处理有毒/腐蚀介质时做好接液和防护。
     needs: 隔膜拆检照片和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；隔膜拆检照片和更换记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_erratic_valve:
-    level: teardown
+    kind: blocked_on
     title: 止回球、先导阀或空气阀故障
     finding: 止回球发黏/泄漏，或先导阀/空气阀/空气阀垫片损坏，导致泵动作不稳定。
     action: 停泵泄压断气后按随机手册清理/更换止回球、先导阀、空气阀或垫片，复装试运；按手册使用洁净过滤空气。
     needs: 止回球/先导阀/空气阀拆检记录。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；止回球/先导阀/空气阀拆检记录。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_bubbles_suction_loose:
-    level: confirmed
+    kind: concluded
     title: 吸料管或接头松动漏气
     finding: 吸料管或接头松动，空气被吸入泵内，出料带气泡。
     action: 停泵泄压后紧固吸料管和接头，确认密封后试运；检查吸入管浸没深度和是否有漩涡。
     needs: 吸入管路紧固和试运记录。
   o_bubbles_cavitation:
-    level: confirmed
+    kind: concluded
     title: 泵速过高或吸程过大导致气蚀
     finding: 泵速过高或吸程过大，泵发生气蚀并导致出料带气泡。
     action: 停泵泄压后检查吸程和进料条件，按随机手册降低泵速/吸程，确保吸入侧充分供料后试运。
     needs: 泵速、吸程和吸入条件记录。
   o_bubbles_manifold:
-    level: confirmed
+    kind: concluded
     title: 歧管松动或阀座/歧管 O 形圈损坏
     finding: 歧管螺栓松动，或阀座/歧管 O 形圈损坏，空气进入液腔导致出料带气泡。
     action: 停泵泄压后按随机手册紧固歧管螺栓或更换阀座/O 形圈，复装试运；不要带压紧固。
     needs: 歧管紧固和 O 形圈检查记录。
   o_bubbles_diaphragm:
-    level: teardown
+    kind: blocked_on
     title: 隔膜（及备用隔膜）破裂
     finding: 隔膜或备用隔膜破裂，空气进入液腔，出料带气泡。
     action: 停泵、关气源并泄压后按随机手册更换隔膜及备用隔膜，复装试运；注意接液和防护。
     needs: 隔膜拆检照片和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；隔膜拆检照片和更换记录。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_bubbles_shaft_bolt:
-    level: teardown
+    kind: blocked_on
     title: 隔膜轴螺栓松动或 O 形圈损坏
     finding: 隔膜轴螺栓松动，或隔膜轴螺栓 O 形圈损坏，空气进入液腔导致出料带气泡。
     action: 停泵泄压后按随机手册紧固/更换隔膜轴螺栓并更换 O 形圈，复装试运。
     needs: 隔膜轴螺栓和 O 形圈拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；隔膜轴螺栓和 O 形圈拆检记录。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_exhaust_fluid_diaphragm:
-    level: teardown
+    kind: blocked_on
     title: 隔膜（及备用隔膜）破裂，泵送液体随排气带出
     finding: 隔膜或备用隔膜破裂，被泵送液体进入空气腔并随排气从消声器/排气口排出。
     action: 立即停泵、关气源并泄压，按手册接引排气并收集漏液；处理有毒/腐蚀/灼热介质时穿戴防护并隔离警戒；按随机手册更换隔膜及备用隔膜，检查隔膜轴螺栓/O 形圈后试运。
     needs: 隔膜拆检照片、介质安全和废液处置记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；隔膜拆检照片、介质安全和废液处置记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_exhaust_fluid_shaft_bolt:
-    level: teardown
+    kind: blocked_on
     title: 隔膜轴螺栓松动，泵送液体随排气带出
     finding: 隔膜轴螺栓松动，被泵送液体经空气腔随排气排出。
     action: 停泵、关气源并泄压，接引排气并收集漏液；按随机手册紧固或更换隔膜轴螺栓，复装试运。
     needs: 隔膜轴螺栓拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；隔膜轴螺栓拆检记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_exhaust_fluid_shaft_orings:
-    level: teardown
+    kind: blocked_on
     title: 隔膜轴螺栓 O 形圈损坏，泵送液体随排气带出
     finding: 隔膜轴螺栓 O 形圈损坏，被泵送液体经空气腔随排气排出。
     action: 停泵、关气源并泄压，接引排气并收集漏液；按随机手册更换隔膜轴螺栓 O 形圈，复装试运。
     needs: 隔膜轴螺栓 O 形圈拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；隔膜轴螺栓 O 形圈拆检记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_moisture_humid:
-    level: confirmed
+    kind: concluded
     title: 进气湿度高
     finding: 进气湿度过高或气源干燥器/过滤器失效、管路积水，排气口出现水汽/凝结水。
     action: 检查并修复气源干燥器/过滤器，排放储气罐和管路积水，使用更干燥的压缩空气后观察；若排气带出的是被泵送液体，应按“排气带液”分支处理。
     needs: 气源干燥/过滤器和排水记录。
   o_stall_normal:
-    level: confirmed
+    kind: concluded
     title: 换向过程中停转少量排气属正常
     finding: 泵在换向过程中停转时排出少量空气，符合随机手册表脚注描述。
     action: 无需按故障处理；如现场希望减少停转排气，可按随机手册评估加装阀升级组件。若排气持续大量或伴泵不循环，重新观察并进入排气过量分支。
     needs: 停转排气观察记录和随机手册脚注核对。
   o_stall_remote_pressure:
-    level: confirmed
+    kind: concluded
     title: 远程先导气压力高于主泵气压力（仅远程气控型号）
     finding: 远程气控型号的远程先导气压力高于主泵气压力，导致停转后排气过多。
     action: 停泵泄压后按随机手册将远程先导气压力调至等于或低于主泵气压力，复测后试运；非远程气控型号不适用。
     needs: 铭牌配置和远程/主气压力记录。
   o_stall_remote_tubing:
-    level: confirmed
+    kind: concluded
     title: 远程气控管损坏或松动（仅远程气控型号）
     finding: 远程气控型号的远程气控管损坏或接头松动，停转后排气过多。
     action: 停泵、关气源并泄压后更换远程气控管或紧固接头，复测后试运；非远程气控型号不适用。
     needs: 远程气控管检查记录。
   o_stall_air_valve:
-    level: teardown
+    kind: blocked_on
     title: 空气阀杯/板磨损或空气阀垫片损坏
     finding: 拆检见空气阀杯/板磨损或空气阀垫片损坏，停转后排气过多。
     action: 停泵、关气源并泄压后按随机手册更换空气阀杯/板或垫片，复装时按手册扭矩紧固，复测后试运。
     needs: 空气阀拆检和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；空气阀拆检和更换记录。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_stall_pilot_seal:
-    level: teardown
+    kind: blocked_on
     title: 先导阀损坏或中心体轴封/轴承磨损
     finding: 拆检见先导阀损坏，或中心体轴封/轴承磨损，停转后排气过多。
     action: 停泵、关气源并泄压后按随机手册更换先导阀或轴封/轴承，复装试运；中心体内部拆检按随机手册步骤执行。
     needs: 先导阀/中心体拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；先导阀/中心体拆检记录。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_air_leak_screws:
-    level: confirmed
+    kind: concluded
     title: 空气阀或流体盖螺钉松动
     finding: 空气阀或流体盖螺钉松动，泵体外部漏气。
     action: 停泵、切断气源并泄压后按随机手册规定扭矩紧固螺钉，复测漏气后试运；不得带压紧固。
     needs: 螺钉紧固记录和漏气复测。
   o_air_leak_remote_pressure:
-    level: confirmed
+    kind: concluded
     title: 远程先导气压力高于主泵气压力（仅远程气控型号）
     finding: 远程气控型号的远程先导气压力高于主泵气压力，泵体外部漏气。
     action: 停泵泄压后按随机手册将远程先导气压力调至等于或低于主泵气压力，复测漏气后试运；非远程气控型号不适用。
     needs: 铭牌配置和压力记录。
   o_air_leak_gasket:
-    level: teardown
+    kind: blocked_on
     title: 空气阀垫片损坏
     finding: 拆检见空气阀垫片损坏，泵体外部漏气。
     action: 停泵、关气源并泄压后按随机手册更换空气阀垫片，复装试运并复测漏气。
     needs: 空气阀垫片拆检和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；空气阀垫片拆检和更换记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_air_leak_diaphragm:
-    level: teardown
+    kind: blocked_on
     title: 隔膜损坏
     finding: 拆检见隔膜损坏，泵体外部漏气。
     action: 停泵、关气源并泄压后按随机手册更换隔膜，检查隔膜轴螺栓/O 形圈，复装试运并复测漏气；注意接液防护。
     needs: 隔膜拆检和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；隔膜拆检和更换记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_fluid_leak_screws:
-    level: confirmed
+    kind: concluded
     title: 歧管或流体盖螺钉松动
     finding: 接头/接缝处漏液，歧管螺钉或流体盖螺钉松动。
     action: 停泵、隔离介质并泄压后按随机手册规定扭矩紧固歧管/流体盖螺钉，复测漏液后试运；不要带压紧固。
     needs: 螺钉紧固和漏液复测记录。
   o_fluid_leak_orings:
-    level: teardown
+    kind: blocked_on
     title: 歧管 O 形圈磨损
     finding: 接头/接缝处漏液，拆检见歧管 O 形圈磨损。
     action: 停泵、隔离介质并泄压后按随机手册更换歧管 O 形圈，复装试运；确认材质与介质相容。
     needs: 歧管 O 形圈拆检和更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；歧管 O 形圈拆检和更换记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_fluid_leak_manifold_cover:
-    level: suspected
+    kind: blocked_on
     title: 泵速过高或进料不足，歧管/流体盖本体漏液
     finding: 歧管或流体盖本体漏液，伴泵速过高或进料不足；随机手册将其列为需更换歧管并降速/改善供料。
     action: 停泵、隔离介质并泄压后核对泵速和进料条件；按随机手册降低泵速/改善供料并更换歧管，不得只按更换 O 形圈处理；找不到同规格歧管时联系厂家。
     needs: 泵速/进料条件、漏点照片和歧管更换记录。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；泵速/进料条件、漏点照片和歧管更换记录。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_other:
-    level: suspected
+    kind: blocked_on
     title: 其他现象（流量低/出口压力低等）
     finding: 现场现象不属于“不灌泵、不循环、动作不稳、出料带气泡、排气带液/水汽、停转排气过多、外部漏气/漏液”九类，或属于流量低/出口压力低但随机手册未列为独立 Problem。
     action: 停泵泄压后核对铭牌、随机手册故障表和实际工况；不要从其他品牌/泵型补原因或套阈值。可先按“不灌泵”与“停转保压”分支做基础检查，仍无法归类时联系厂家。
     needs: 铭牌、随机手册故障表、流量/压力记录和厂家联系方式。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；铭牌、随机手册故障表、流量/压力记录和厂家联系方式。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 现象或检查结果不足，需补充现场观察
     finding: 目前描述无法确定属于哪一类现象，或关键检查尚未完成。
     action: 在确保已停机、切断气源并泄压的前提下，补充观察：泵是否往复、有无排气声、进/出口阀是否打开、管路是否堵塞、气源压力是否稳定、排气口是否带液/水汽、泵体何处漏气/漏液；拍铭牌和泄漏处照片后再判断。
     needs: 现场视频/照片、气源压力读数、铭牌和随机手册。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；现场视频/照片、气源压力读数、铭牌和随机手册。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

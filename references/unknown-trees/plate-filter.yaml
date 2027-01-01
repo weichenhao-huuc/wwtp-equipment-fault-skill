@@ -1,12 +1,12 @@
-schema_version: 1
+schema_version: 2
 id: plate-filter
 name: 板框压滤机
 category: dewatering
 catalog_status: planned
 safety:
-  - 压紧/拉板动作区域有挤压风险，检查必须停机断电挂牌；严禁将手或工具伸入滤板之间。
-  - 液压系统检查前必须停机泄压，禁止带压拆卸油管、油缸或阀件；油液泄漏按防滑/防火要求处理。
-  - 卸泥平台湿滑，注意防滑防坠落；电气、变频器和保护复位由电工/设备人员处理。
+- 压紧/拉板动作区域有挤压风险，检查必须停机断电挂牌；严禁将手或工具伸入滤板之间。
+- 液压系统检查前必须停机泄压，禁止带压拆卸油管、油缸或阀件；油液泄漏按防滑/防火要求处理。
+- 卸泥平台湿滑，注意防滑防坠落；电气、变频器和保护复位由电工/设备人员处理。
 start: q_symptom
 nodes:
   q_symptom:
@@ -176,128 +176,281 @@ nodes:
         result: o_noise_teardown
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补充现场观察
     finding: 描述不足以判断加药、进泥、压紧、拉板还是泄漏问题。
     action: 安全观察加药/絮凝、进泥、压紧压力、滤板/拉板动作和泄漏点。
     needs: 至少补充“加药/进泥是否正常、压紧压力、拉板是否卡、哪里漏”。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；至少补充“加药/进泥是否正常、压紧压力、拉板是否卡、哪里漏”。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_dosing_fault:
-    level: confirmed
+    kind: concluded
     title: 加药中断、药液不足或絮凝变差
     finding: 加药泵没在打药、药液不足、加药管堵或絮凝明显变差。
     action: 恢复加药、清理加药管/混合器，按工艺调整药量并做烧杯试验。
     needs: 恢复后观察絮体和泥饼。
   o_feed_fault:
-    level: confirmed
+    kind: concluded
     title: 进泥浓度/流量突变、进泥管堵或进泥超负荷
     finding: 现场看到进泥浓度/流量明显变化、进泥管堵或进泥量超设备能力。
     action: 调整进泥流量/浓度、清理进泥管，检查上游浓缩池/储泥池。
     needs: 调整后观察泥饼和滤液；负荷按设备资料确认。
   o_cloth_fault:
-    level: confirmed
+    kind: concluded
     title: 滤布堵泥、结垢、破损或接缝开
     finding: 现场看到滤布堵泥/结垢/破损/接缝开。
     action: 停机后清洗或更换滤布，检查滤板表面是否划伤滤布。
     needs: 清洗/更换后观察滤液和泥饼。
   o_plate_damage:
-    level: confirmed
+    kind: concluded
     title: 滤板破损、变形、密封面损坏或进泥孔堵
     finding: 现场看到滤板破损、变形、密封面损坏或进泥孔堵。
     action: 停机断电泄压后更换损坏滤板，清理进泥孔和滤液孔。
     needs: 更换后试压检查密封面是否漏泥。
   o_hydraulic_pressure:
-    level: suspected
+    kind: blocked_on
     title: 压紧压力不足、保压掉压或密封面漏泥
     finding: 压紧压力不足、保压掉压或滤板密封面漏泥。
     action: 停机泄压后检查液压油位、油缸/阀件内漏和滤板密封面；按设备资料调整压力。
     needs: 具体压力值/保压标准需查型号手册；必要时更换油缸密封。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；具体压力值/保压标准需查型号手册；必要时更换油缸密封。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_dewater_teardown:
-    level: teardown
+    kind: blocked_on
     title: 泥饼含水率高原因未确认，需复查滤布/进泥/压力
     finding: 加药、进泥、滤板和压紧压力外观未见明显异常，但泥饼仍湿。
     action: 复核进泥负荷、药量/絮凝、滤布透气性、压紧压力和过滤时间。
     needs: 进泥/药量/压力/时间记录和滤布检查。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；进泥/药量/压力/时间记录和滤布检查。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_hydraulic_leak:
-    level: confirmed
+    kind: concluded
     title: 液压油位低或油管/油缸/接头漏油
     finding: 现场看到油位低、油管/油缸/接头明显漏油。
     action: 停机泄压后更换油封/油管/接头，补油到规定范围并排查漏点。
     needs: 修复后检查保压是否正常；禁止带压拆油管。
   o_hydraulic_valve:
-    level: suspected
+    kind: blocked_on
     title: 溢流阀/换向阀卡滞、压力调得过低或油泵异常
     finding: 溢流阀/换向阀卡滞、压力低或油泵异常/噪声。
     action: 停机泄压后由设备人员检查清洗阀件、油泵和压力整定，禁止随意调高安全压力。
     needs: 需要型号资料确认压力整定；必要时更换阀件/油泵。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；需要型号资料确认压力整定；必要时更换阀件/油泵。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_pressure_teardown:
-    level: teardown
+    kind: blocked_on
     title: 压不紧原因未确认，需检查油缸/阀件内漏
     finding: 油位、油质、油管和阀件外观正常，但仍压不紧/掉压。
     action: 检查油缸密封内漏、换向阀内漏、压力表准确性和滤板是否变形。
     needs: 保压测试记录和拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；保压测试记录和拆检结果。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_plate_jam:
-    level: confirmed
+    kind: concluded
     title: 滤板或拉板小车被泥块/硬物卡住
     finding: 现场看到泥块、硬物卡住滤板或拉板小车，清理后能动作。
     action: 停机断电挂牌后清除泥块/硬物，检查滤板和小车轨道是否变形。
     needs: 清理后点动确认拉板到位。
   o_plate_seized:
-    level: suspected
+    kind: blocked_on
     title: 滤板/拉板机构机械卡死或滤板变形
     finding: 清理后仍卡死或滤板明显变形卡住。
     action: 停机断电泄压后由设备人员拆检拉板机构、轨道和变形滤板；禁止强行拉板。
     needs: 拆检确认卡滞/变形部位。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；拆检确认卡滞/变形部位。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_lap_drive_fault:
-    level: suspected
+    kind: blocked_on
     title: 拉板链条/钢丝绳松动/磨损、打滑或限位不对
     finding: 拉板链条/钢丝绳松动/磨损、打滑或限位开关位置不对。
     action: 停机断电后调整张紧、更换磨损件，校正限位开关位置。
     needs: 调整后点动确认拉板行程到位。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；调整后点动确认拉板行程到位。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_plate_teardown:
-    level: teardown
+    kind: blocked_on
     title: 拉板/滤板异常原因未确认，需复查传动与限位
     finding: 滤板、小车、轨道和拉板传动外观未见明显异常。
     action: 检查拉板链条/钢丝绳实际张力、限位动作、轨道变形和滤板数量/排列。
     needs: 传动/限位检查记录或厂家检查。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；传动/限位检查记录或厂家检查。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_electrical_control:
-    level: suspected
+    kind: blocked_on
     title: 电源/保护/急停/限位控制异常
     finding: 控制柜无电、保护/急停/限位动作或接触器不吸合。
     action: 由合格电工检查电源、接触器、热保护、限位和电机报警。
     needs: 电工测量与保护/限位状态记录。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；电工测量与保护/限位状态记录。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_electrical_motor:
-    level: suspected
+    kind: blocked_on
     title: 电气回路或电机故障嫌疑
     finding: 有电、无保护动作、机械能动作但电机不转。
     action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
     needs: 电工测量结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_need_measure:
-    level: teardown
+    kind: blocked_on
     title: 不动作原因未确认，需电工测量或拆检
     finding: 无法区分电气故障和机械/液压卡阻。
     action: 先由电工测绝缘、缺相和电流，再停机泄压拆检拉板/液压机构。
     needs: 电工测量记录或拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；电工测量记录或拆检结果。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_seal_leak:
-    level: confirmed
+    kind: concluded
     title: 滤板密封面/滤布处漏泥或滤液浑
     finding: 现场看到滤板密封面或滤布处漏泥、滤液浑。
     action: 停机断电泄压后检查滤布是否夹泥/破损、密封面是否损伤、压力是否不足。
     needs: 清理/更换后试压观察是否还漏。
   o_pipe_leak:
-    level: confirmed
+    kind: concluded
     title: 进泥管、滤液管或接头漏泥/漏水
     finding: 现场看到进泥管、滤液管或接头漏泥/漏水。
     action: 停机隔离泄压后更换密封/修复管接头，清理外溢泥水。
     needs: 修复后确认无渗漏。
   o_leak_teardown:
-    level: teardown
+    kind: blocked_on
     title: 泄漏来源未确认，需隔离/泄压后检查
     finding: 只看到漏泥/漏水/油迹，无法判断来源。
     action: 停机断电泄压、清理外部后观察漏点，必要时检查滤板、管路或油缸。
     needs: 泄漏点照片或拆检结果。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；泄漏点照片或拆检结果。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_noise_teardown:
-    level: teardown
+    kind: blocked_on
     title: 异响/振动原因未确认，需复查液压与拉板传动
     finding: 外部未发现明显卡物、液压异常或结构松动。
     action: 检查液压泵/阀件、油缸、拉板轨道、滤板排列和机架焊缝。
     needs: 拆检与试运记录。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；拆检与试运记录。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件

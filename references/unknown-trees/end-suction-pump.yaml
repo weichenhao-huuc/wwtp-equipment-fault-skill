@@ -1,12 +1,12 @@
-schema_version: 1
+schema_version: 2
 id: end-suction-pump
 name: 干式安装端吸离心泵
 category: pump
 catalog_status: active
 safety:
-  - 停泵、断电、挂牌上锁，关闭进出口阀并泄压；拆泵壳、轴封或联轴器前确认泵已隔离且无残余压力。
-  - 运行中如出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道大量漏水，立即停机。
-  - 不得在未灌液/未排尽空气时启动；不得拆下联轴器来确认旋向；不得带电测量或擅自拆除防护罩。
+- 停泵、断电、挂牌上锁，关闭进出口阀并泄压；拆泵壳、轴封或联轴器前确认泵已隔离且无残余压力。
+- 运行中如出现断轴、电机严重故障、突发异常声响/振动、轴承温升过高、仪表显示过低/过高或管道大量漏水，立即停机。
+- 不得在未灌液/未排尽空气时启动；不得拆下联轴器来确认旋向；不得带电测量或擅自拆除防护罩。
 start: q_symptom
 nodes:
   q_symptom:
@@ -227,140 +227,234 @@ nodes:
         result: o_vib_teardown
 outcomes:
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 现象不清楚，先补充现场观察
     finding: 未能说清流量、电流、温度、泄漏或振动中的主要异常。
     action: 先记录出口压力/流量、电机电流、轴承温度、泄漏点和振动情况，确认设备是否干式地面安装、能否看到联轴器；有异常声响/振动/大量漏水按安全红线先停机。
     needs: 现场照片、仪表读数和铭牌。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；现场照片、仪表读数和铭牌。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_not_primed:
-    level: confirmed
+    kind: concluded
     title: 泵或吸入管路未灌液/未排尽空气
     finding: 启动前未灌泵或未排气，排气后流量恢复。
     action: 停泵后给泵和吸入管路充分灌液、排尽空气，再按规程启动；检查吸入管是否存在高点气囊。
     needs: 重新灌泵排气后确认流量和压力正常。
   o_inlet_blocked:
-    level: confirmed
+    kind: concluded
     title: 吸入侧堵塞或管路气囊
     finding: 吸入阀未全开、过滤器/叶轮堵塞，或吸入管路高点积气。
     action: 停泵断电、关阀泄压后清理滤网、吸入管和叶轮；调整管路并加装/使用排气阀。
     needs: 清理后复测流量和吸入真空/压力。
   o_npsh:
-    level: confirmed
+    kind: concluded
     title: 吸上过高或有效汽蚀余量不足
     finding: 液位过低、泵吸上过高、吸入阀未全开或吸入管阻力大，可伴汽蚀噪声和振动。
     action: 提高吸入液位或降低泵安装高度，全开吸入阀，清理滤网，必要时加粗/缩短吸入管，降低吸入阻力。
     needs: 调整后确认汽蚀声消失、流量恢复。
   o_drive:
-    level: suspected
+    kind: blocked_on
     title: 旋向错误或转速偏低
     finding: 从驱动端看未顺时针旋转、接线相序不对，或电源/变频器导致转速偏低。
     action: 由合格电工检查电源电压、相序和变频器设定，在允许范围内纠正；严禁拆联轴器试转向。
     needs: 电工确认旋向、电压和频率正常。
+    blocked_on:
+      who: 持证电工/仪表维护人员
+      what: 检查供电、保险与接线；电工确认旋向、电压和频率正常。
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_internal_wear:
-    level: confirmed
+    kind: concluded
     title: 内部过流件磨损或轴封/轴套损伤
     finding: 拆检发现叶轮、口环、泵壳磨损，或轴套有划痕、轴封损坏。
     action: 停机隔离泄压后更换磨损部件、轴套和轴封，按随机文件核对间隙并重新对中。
     needs: 拆检记录和更换后试运数据。
   o_low_flow_teardown:
-    level: teardown
+    kind: blocked_on
     title: 流量不足原因未确认，需拆检并核对工况
     finding: 外部吸入、排气、旋向和转速检查均正常，流量仍不足。
     action: 停机隔离泄压后拆检叶轮/口环/泵壳，核对实际工况点和泵铭牌；涉及叶轮改型或提高转速时联系厂家。
     needs: 拆检结果和工况参数。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；拆检结果和工况参数。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_electrical:
-    level: confirmed
+    kind: concluded
     title: 电机缺相或电源/接线异常
     finding: 三相电压/电流不平衡、熔断器熔断或电缆接线松动。
     action: 由合格电工断电后更换熔断器、紧固接线并查明缺相原因，确认三相电源正常后再启动。
     needs: 电工测量记录。
   o_overload_process:
-    level: confirmed
+    kind: concluded
     title: 工况偏离或填料压盖过紧导致过载
     finding: 出口背压过低、流量偏大、介质密度/黏度升高、转速过高或填料压盖过紧/压偏。
     action: 按订单工况重新调整运行点，核对介质参数和转速；按手册调整填料压盖；需改变叶轮时联系厂家。
     needs: 调整后复测电流、压力和流量。
   o_overload_mech:
-    level: confirmed
+    kind: concluded
     title: 机械卡滞、轴承损坏或对中不良
     finding: 停泵盘车卡滞、轴承异响/损坏或联轴器明显不对中。
     action: 停机断电后检查并更换损坏轴承，清理卡滞部位，重新对中泵机组。
     needs: 修复后盘车灵活、试运电流正常。
   o_overload_teardown:
-    level: teardown
+    kind: blocked_on
     title: 电机过载原因未确认，需电气测量或拆检
     finding: 电源和工况未见明显异常，机械外观也未确认故障。
     action: 由电工测量电压、电流和绝缘，停泵隔离泄压后拆检轴承、叶轮和密封；不得反复强行复位热保护。
     needs: 电气测量和拆检结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电气测量和拆检结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_lube:
-    level: confirmed
+    kind: concluded
     title: 轴承润滑异常
     finding: 润滑剂量不足/过多、油质变质或润滑剂牌号不适用。
     action: 停泵断电后按手册补充、排出多余或更换适用润滑剂，检查油位/脂量。
     needs: 更换后复测轴承温度和运行声音。
   o_low_flow_heat:
-    level: confirmed
+    kind: concluded
     title: 流量过低导致泵体/轴承温升
     finding: 泵长期低于允许最小流量运行，或出口阀关得过小。
     action: 按工艺和手册要求提高最小流量，调整出口阀/回流或运行泵组合，禁止长时间憋泵。
     needs: 调整后确认流量和温度正常。
   o_alignment:
-    level: confirmed
+    kind: concluded
     title: 对中不良、联轴器间距不对或管路共振
     finding: 联轴器对中/间距异常、底座松动、泵变形或管路共振。
     action: 停机断电后按总布置图纠正联轴器间距并重新对中，紧固底座，检查管路支架并采取减振/防共振措施。
     needs: 对中记录和试运振动/温度结果。
   o_bearing_teardown:
-    level: teardown
+    kind: blocked_on
     title: 轴承温度高原因未确认，需拆检轴承和转子
     finding: 润滑、流量、对中和管路检查未发现明确原因，轴承温度仍高。
     action: 停泵断电后拆检轴承、转子和平衡孔/口环，更换损坏件并重新对中；不得在轴承温升过高时继续运行。
     needs: 拆检记录和试运温度。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；拆检记录和试运温度。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_casing_leak:
-    level: confirmed
+    kind: concluded
     title: 泵体结合面/连接螺栓处泄漏
     finding: 蜗壳与泵盖结合面、连接螺栓或密封垫处渗漏，螺栓可能松动或垫片损坏。
     action: 停泵断电、关阀泄压后更换蜗壳与泵盖之间的密封元件，并按规定紧固连接螺栓。
     needs: 修复后检查结合面无渗漏。
   o_seal_leak:
-    level: confirmed
+    kind: concluded
     title: 轴封/填料泄漏
     finding: 填料压盖压偏/过紧、冲洗或循环液异常、轴套有划痕，或轴封明显磨损。
     action: 停泵隔离泄压后调整填料压盖或更换轴封/轴套，恢复冲洗/循环液；机械密封不得强行压紧止漏。
     needs: 修复后确认泄漏量在允许范围。
   o_leak_teardown:
-    level: teardown
+    kind: blocked_on
     title: 泄漏来源未确认，需隔离后检查
     finding: 只看到泵附近渗漏，无法判断来自泵体结合面、轴封还是外部管路。
     action: 停泵断电、关阀泄压并擦干外部，观察漏点；必要时拆检结合面密封或轴封。
     needs: 漏点照片或拆检结果。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；漏点照片或拆检结果。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_seal_teardown:
-    level: teardown
+    kind: blocked_on
     title: 轴封泄漏原因未确认，需拆检
     finding: 轴封外观和冲洗液检查未见明显异常，但泄漏量仍大。
     action: 停泵隔离泄压后拆检轴封、轴套和冲洗/循环通道，更换损坏件并恢复正确冲洗流量。
     needs: 拆检记录和修复后泄漏检查。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；拆检记录和修复后泄漏检查。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_vib_supply:
-    level: confirmed
+    kind: concluded
     title: 吸入条件/流量异常导致振动
     finding: 未灌泵/未排气、吸上过高或 NPSH 不足、流量过低或出口背压过低。
     action: 停泵后灌泵排气，调整液位/吸入管路和出口工况，清除滤网堵塞；确认汽蚀消除后再运行。
     needs: 调整后复测流量、压力和振动。
   o_vib_alignment:
-    level: confirmed
+    kind: concluded
     title: 对中不良、底座松动或管路共振
     finding: 联轴器对中不良、底座松动、泵变形或管路产生共振/牵连振动。
     action: 停机断电后重新对中泵机组，紧固底座和地脚螺栓，检查管路连接和支架，必要时缩短管卡间距或加防振材料。
     needs: 对中记录和试运振动结果。
   o_vib_rotor:
-    level: confirmed
+    kind: concluded
     title: 叶轮不平衡、磨损或轴承损坏
     finding: 叶轮附着杂物/结垢/磨损，轴承损坏，或内部间隙过大。
     action: 停泵断电后清理并检查叶轮，必要时重新平衡；更换损坏轴承和磨损件，按手册核对间隙。
     needs: 拆检/动平衡记录和试运结果。
   o_vib_teardown:
-    level: teardown
+    kind: blocked_on
     title: 振动原因未确认，需拆检并测振
     finding: 吸入条件、对中、底座、管路和叶轮外观均未见明显异常，振动仍大。
     action: 停泵断电后拆检轴承、转子和口环，测振动并核对基础刚性；不得在异常振动下继续运行。
     needs: 拆检记录、振动测量和基础检查结果。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；拆检记录、振动测量和基础检查结果。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块

@@ -1,5 +1,4 @@
-# 通用在线总氮分析仪（湿化学光度比色法，未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
-schema_version: 1
+schema_version: 2
 id: total-nitrogen-analyzer
 name: 在线总氮分析仪（湿化学光度比色法，未确认系列/型号）
 category: instrumentation
@@ -259,212 +258,224 @@ nodes:
         result: o_need_observation
 outcomes:
   o_display_power:
-    level: confirmed
+    kind: concluded
     title: 显示屏不亮——未接通电源或基本模块故障
     finding: 设备错误表将未接通电源和基本模块故障列为显示屏不亮的可能原因。
     action: 先由合格人员确认供电电源与接线；若供电正常仍不亮，记录报警并联系厂家/授权服务处理基本模块，不自行带电拆修。
   o_display_freeze:
-    level: confirmed
+    kind: concluded
     title: 有数值但恒定不变或仪表不能工作——模块接线错误或操作系统禁用
     finding: 设备错误表将模块接线错误和操作系统处于禁用状态列为该现象的可能原因。
     action: 断电确认安全后由授权人员检查模块和接线；必要时关闭仪表后重启，仍异常联系厂家/授权服务。
   o_reagent_supply:
-    level: confirmed
+    kind: concluded
     title: 无试剂/试样——检查液位、试剂软管、试样和连接头
     finding: 设备错误表将无试剂/试样列为测量值不合理的可能原因，处置为检查液位、试剂软管、试样和所有连接器。
     action: 按随机手册检查试剂/标液/清洗液液位与供给、试剂软管、试样和连接头，必要时拧紧；更换液体后按手册复位液位/工作小时并重新标定，不套用其他型号周期。
   o_calibration_failed:
-    level: confirmed
+    kind: concluded
     title: 标定/调节失败或标定失败——重新标定并查试剂软管
     finding: 设备错误表和标定诊断均提示标定失败/调节失败；可能原因为不满足稳定性标准，处置为检查设置并重新执行手动标定、检查试剂软管。
     action: 检查设置并重新执行手动标定，同时检查试剂软管；仍失败联系厂家/授权服务，不自行修改标定因子或套用其他型号稳定性数值。
   o_reagent_wrong:
-    level: confirmed
+    kind: concluded
     title: 试剂错误——核对测量参数设置和使用的试剂
     finding: 设备错误表将试剂错误列为测量值不合理的可能原因，处置为检查测量参数设置和使用的试剂。
     action: 由授权人员核对测量参数、试剂型号和有效配置；不混用其他参数试剂，不改用未经验证的配比。
   o_standard_wrong:
-    level: confirmed
+    kind: concluded
     title: 标液浓度错误——检查标液浓度设定值
     finding: 设备错误表将标液浓度错误列为测量值不合理的可能原因，处置为检查标液浓度设定值。
     action: 核对标液瓶标签、标液浓度设定值和所选量程/标定方法，按随机手册改正后重新标定；不套用其他型号标液浓度。
   o_reagent_expired:
-    level: confirmed
+    kind: concluded
     title: 试剂已超过质保期
     finding: 设备错误表将试剂已经超过质保期列为测量值不合理的可能原因，该行未给补救措施。
     action: 按随机手册核对试剂生产/效期与保存条件，联系厂家/授权服务确认更换和重新标定要求；手册该行未给处置，不补造具体步骤。
   o_tubing_connection:
-    level: confirmed
+    kind: concluded
     title: 软管系统连接错误——对照软管安装连接图检查
     finding: 设备错误表将软管系统连接错误列为测量值不合理的可能原因，处置为对照软管安装连接图检查软管系统。
     action: 切换手动模式并确认无运行/即将启动程序后，按随机手册软管连接图逐项核对软管走向和接头，发现错接/松脱按图恢复并重新标定。
   o_input_check:
-    level: confirmed
+    kind: concluded
     title: 输入故障——按随机手册做输入信号功能检查
     finding: 设备错误表将输入故障列为测量值不合理的可能原因，要求先进行测试并做输入信号功能检查。
     action: 按随机手册过程类错误章节测试，并由授权人员使用规定输入模拟器/检查方法核对输入信号；不把可选传感器或外部控制器故障并入分析仪本体原因。
   o_calibration_expired:
-    level: confirmed
+    kind: concluded
     title: 最近一次标定已失效——仍可测量，需手动标定并检查设置
     finding: 诊断提示最近一次标定已失效或最近一次标定日期过于久远，仍可进行测量；可能原因包括手动干预自动标定。
     action: 按随机手册执行手动标定并检查设备设置/自动标定条件；标定未完成前按现场规程评估数据有效性，不把失效标定写成正常校准状态。
   o_process_out_of_spec_warning:
-    level: confirmed
+    kind: concluded
     title: 过程值超出规格范围（S）——测量值不确定
     finding: 诊断提示测量值超出规格范围，测量值不确定，状态为 S 超出规格。
     action: 按随机手册检查测量范围设置并标定系统；输出保持或数据异常期间改人工监测，不盲目用于自动控制/加药。
   o_process_out_of_spec_fault:
-    level: confirmed
+    kind: concluded
     title: 过程值超出规格范围（F）——测量值无效
     finding: 诊断提示测量值超出规格范围，测量值无效，状态为 F 故障。
     action: 按随机手册检查测量范围设置并标定系统；在恢复有效测量前按现场规程改人工监测，必要时联系厂家/授权服务。
   o_operation_in_progress:
-    level: confirmed
+    kind: concluded
     title: 操作仍在进行中——等待当前程序结束
     finding: 设备错误表将操作仍在进行中列为无法启动测量/标定的可能原因，该行未给补救措施。
     action: 查看运行状态，等待当前测量/标定/清洗程序结束再操作；不强行断电或重复启动，手册未给处置时不自行补造。
   o_sample_bottle:
-    level: confirmed
+    kind: concluded
     title: 未正确使用采样瓶——检查状态
     finding: 设备错误表将未正确使用采样瓶列为无法启动测量/标定的可能原因，处置为检查状态。
     action: 切换手动模式后按随机手册检查采样瓶安装、瓶位识别/确认状态并重新确认；不把外置采样瓶或预处理单元配置错误并入本体原因。
   o_no_sample:
-    level: confirmed
+    kind: concluded
     title: 无样品——检查水样供给与吸液管路
     finding: 设备错误表将无水样列为无法启动测量/标定的可能原因；诊断提示抽吸过程进样中断，可能为吸液管道堵塞或泄漏、无进样。
     action: 检查水样供给是否充足；切换手动模式并确认安全后按随机手册检查吸液管道、粗过滤和进样，排除外部采样/预处理边界后再查分析仪进样单元。
   o_fieldbus_mode:
-    level: confirmed
+    kind: concluded
     title: 仪表处于现场总线模式，无法进行手动操作
     finding: 设备错误表将仪表处于现场总线模式、无法进行手动操作列为无法启动测量/标定的可能原因，该行未给补救措施。
     action: 由授权人员在现场或控制系统确认当前控制模式，按随机手册切回允许手动操作的模式后再操作；不擅自断开现场总线或改 PLC 逻辑。
   o_pump_count_limit:
-    level: confirmed
+    kind: concluded
     title: 柱塞泵使用次数超限
     finding: 设备错误表将柱塞泵使用次数超限列为无法启动测量/标定的可能原因，该行未给补救措施。
     action: 记录柱塞泵使用次数/维护提示，按随机手册安排检查或更换柱塞泵并复位工作计数器；不自行补造次数限值或泵寿命。
   o_photo_connection:
-    level: confirmed
+    kind: concluded
     title: 光度计无法通信/连接错误
     finding: 诊断提示光度计无法通信，可能原因为光度计连接错误，手册处置为检查连接并联系服务部门。
     action: 断电确认安全后由授权人员检查光度计连接与线缆，仍报警联系厂家/授权服务；不自行带电插拔或拆解光度计。
   o_photo_failure:
-    level: confirmed
+    kind: concluded
     title: 光度计失效/故障——光源断电或未接通电源
     finding: 诊断提示光度计故障，可能原因为光源断电或光源未接通电源，状态为故障。
     action: 记录诊断代码并联系厂家/授权服务，由授权人员检查光源供电与光度计；不自行带电拆光源或补造更换周期。
   o_cuvette_contamination:
-    level: confirmed
+    kind: concluded
     title: 比色皿脏污——手动清洗并用标液重新标定
     finding: 设备错误表将比色皿脏污列为测量值不合理的可能原因，处置为用标液标定、进行手动清洗并随后重新使用标液标定。
     action: 按随机手册进行手动清洗分析仪并用标液重新标定；清洗/维护前切换手动模式、断电并遵守化学品防护，禁止浓酸浓碱、有机清洗液和高压蒸汽；清洗后仍报警联系厂家/授权服务。
   o_liquid_low:
-    level: confirmed
+    kind: concluded
     title: 液体即将耗尽（M 警告或 F 报警）——液位低或质保期已过
     finding: 诊断提示一种或多种液体液位低或质保期已过，仍可测量，处置为加满或更换有问题液体并复位工作小时计数器。
     action: 核对试剂/标液/清洗液液位与效期，按随机手册加满或更换有问题液体并复位工作小时；更换后按手册重新标定，不套用其他型号更换周期。
   o_leak:
-    level: safety
+    kind: safety_stop
     title: 检测到泄漏——立即按安全流程处置并查软管、接头、电磁阀、泄漏传感器和排水口
     finding: 诊断提示检测到样品预处理单元或分析仪泄漏，状态为故障；手册要求检查软管和连接、电磁阀、泄漏传感器、分析仪排水口并更换故障部件。
     action: 立即停止相关操作并按现场应急规程处理泄漏，防止试剂/样品接触和电气风险；确认安全后由授权人员检查分析仪侧软管、连接、电磁阀、泄漏传感器和排水口；若泄漏来自外置样品预处理单元，转按其手册和边界处理，不并入本体原因。
   o_metering_failure:
-    level: confirmed
+    kind: concluded
     title: 定量失败——检查软管/接头/液位、更换进样柱塞泵并联系服务
     finding: 诊断提示进样过程出现错误（定量失败），手册处置为检查软管和连接头、检查液位、更换进样柱塞泵、联系服务部门。
     action: 切换手动模式并确认无运行程序后，按随机手册检查软管/接头和液位，由授权人员按手册更换进样柱塞泵并复位工作计数器，仍失败联系厂家/授权服务。
   o_wear_warning:
-    level: confirmed
+    kind: concluded
     title: 泵管/过滤垫/磨损件接近寿命（维护提醒）
     finding: 诊断提示接近泵软管使用寿命、过滤垫超过工作小时限定值需要更换滤网，或损耗部件几乎接近使用寿命，状态为 M 需要维护。
     action: 按随机手册安排检查/更换泵管、滤网或磨损件并复位工作小时计数器；不等到故障报警再处理，不套用其他型号寿命周期。
   o_wear_exceeded:
-    level: confirmed
+    kind: concluded
     title: 磨损件超过使用寿命——更换并复位工作小时
     finding: 诊断提示一个或多个磨损件超过使用寿命，状态为故障；手册处置为更换问题磨损件并复位工作小时计数器。
     action: 切换手动模式并确认安全后，按随机手册更换问题泵管/磨损件并复位工作小时计数器，更换后按手册检查测量与标定；不套用其他型号寿命数值。
   o_cooling_env:
-    level: confirmed
+    kind: concluded
     title: 超出外壳温度范围（功能检查）
     finding: 诊断提示超出外壳温度范围，状态为 C 功能检查；可能为安装条件或环境温度超出允许范围。
     action: 检查安装条件和环境温度，改善通风/环境后观察；必要时按随机手册联系厂家/授权服务，不套用其他型号温度限值。
   o_cooling_fault:
-    level: confirmed
+    kind: concluded
     title: 冷却/加热单元故障——未达到设定温度范围
     finding: 诊断提示冷却/加热单元故障，未达到设定温度范围，可能影响试剂功能，状态为故障；手册要求检查试剂瓶保温盖是否正确密封安装、更换冷却/加热单元或联系厂家。
     action: 按随机手册检查试剂瓶保温盖是否密封安装，必要时更换冷却/加热单元或联系厂家/授权服务；不自行拆解温控单元。
   o_preheat_low:
-    level: confirmed
+    kind: concluded
     title: 未达到样品预热温度（超出规格）
     finding: 诊断提示未达到样品预热温度，状态 S；手册处置为检查保险丝、电缆和连接头。
     action: 断电确认安全后由合格人员检查保险丝、电缆和连接头，按随机手册处理；不确定时联系厂家/授权服务，不擅自加大加热功率。
   o_preheat_high:
-    level: safety
+    kind: safety_stop
     title: 样品预热温度过高——监测样品温度并按需切断电源
     finding: 诊断提示样品预热温度过高，状态 S；手册要求监测样品温度，如果样品温度持续上升，切断电源。
     action: 立即监测样品温度，若持续上升按随机手册切断电源并通知合格人员检查；未确认安全前不得继续运行或触碰加热部件。
   o_temp_sensor:
-    level: confirmed
+    kind: concluded
     title: 温度传感器故障——反应器、比色皿或样品预热系统
     finding: 诊断提示反应器、比色皿或样品预热系统中的温度传感器发生故障；手册处置为联系服务部门并提供诊断代码。
     action: 记录诊断代码并联系厂家/授权服务；由授权人员检查温度传感器及连接，不自行拆解加热/反应部件。
   o_valve_fault:
-    level: confirmed
+    kind: concluded
     title: 电磁阀故障
     finding: 诊断提示电磁阀故障，状态为故障，手册处置为联系服务部门并提供诊断代码。
     action: 记录诊断代码并联系厂家/授权服务；由授权人员检查电磁阀及连接，不自行带电拆阀。
   o_current_output_regulation:
-    level: confirmed
+    kind: concluded
     title: 电流输出调节错误
     finding: 设备错误表将调节错误列为电流输出故障电流值的可能原因，处置为通过内置电流仿真检查、电流表直接连接电流输出。
     action: 由合格人员按随机手册使用内置电流仿真和电流表核对电流输出，检查调节设置；不自行更改控制输出或带电拆线。
   o_current_output_overload:
-    level: confirmed
+    kind: concluded
     title: 电流输出负载过大
     finding: 设备错误表将负载过大列为电流输出故障电流值的可能原因，处置为通过内置电流仿真检查、电流表直接连接电流输出。
     action: 由合格人员核对输出负载和回路，按随机手册用内置电流仿真检查电流输出；不擅自短接或加大负载。
   o_current_output_short:
-    level: confirmed
+    kind: concluded
     title: 电流回路存在泄漏电流或对地短路
     finding: 设备错误表将电流回路存在泄漏电流或对地短路列为电流输出故障电流值的可能原因，处置为通过内置电流仿真检查、电流表直接连接电流输出。
     action: 由合格电工按随机手册检查电流回路绝缘、泄漏或对地短路，不带电拆线；必要时联系厂家/授权服务，不擅自旁路保护。
   o_no_current_output:
-    level: confirmed
+    kind: concluded
     title: 无电流输出信号——可能基本模块故障
     finding: 设备错误表将基本模块故障列为无电流输出信号的可能原因，处置为通过内置电流仿真检查、电流表直接连接电流输出。
     action: 由合格人员按随机手册用内置电流仿真检查电流输出；确认基本模块故障时联系厂家/授权服务，不自行更换模块或带电拆线。
   o_output_hold:
-    level: confirmed
+    kind: concluded
     title: 输出/测量通道处于保持状态（功能检查）
     finding: 诊断提示保持激活或通道保持，输出值和测量通道状态保持不变；属于功能检查/保持状态，不直接判为分析仪故障。
     action: 确认是否处于校准/维护/自检流程，等待保持关闭；保持期间按现场规程改人工监测，不盲目依赖该信号做自动控制，不把保持写成测量值有效。
   o_power_fault:
-    level: confirmed
+    kind: concluded
     title: 总功耗过高或内部电压超出有效范围
     finding: 诊断提示总功耗过高或内部电压超出有效范围，可能涉及安装、供电或输入输出短路；手册处置为检查供电电压、检查输入和输出是否短路（或检查安装、拆除传感器/模块）。
     action: 由合格电工按随机手册检查供电电压、安装和输入输出是否短路，必要时拆除传感器/模块排查；不自行带电作业，仍报警联系厂家/授权服务。
   o_fan_fault:
-    level: confirmed
+    kind: concluded
     title: 风扇故障
     finding: 诊断提示风扇故障，状态为故障；手册处置为更换风扇并联系服务部门。
     action: 断电确认安全后按随机手册由授权人员更换风扇或联系厂家/授权服务；不自行带电拆风扇，不套用其他型号维护周期。
   o_module_temp:
-    level: confirmed
+    kind: concluded
     title: 电子模块温度高（维护级）
     finding: 诊断提示电子插件温度高（高电子模块温度），状态 M 需要维护；手册处置为检查环境温度和能耗。
     action: 按随机手册检查环境温度和能耗，改善通风/散热；持续升高或伴随其他报警时联系厂家/授权服务。
   o_device_fault:
-    level: confirmed
+    kind: concluded
     title: 设备故障/设备内部错误、固件不兼容或内部固件错误
     finding: 诊断提示设备故障、设备内部错误、固件不兼容或内部固件错误；合并单元格手册处置为升级软件、联系服务部门、更换背板；软件错误处置为联系服务部门。
     action: 记录诊断代码并联系厂家/授权服务；按随机手册由授权人员排查软件/背板等，不自行拆修或补造处置。
   o_module_fault:
-    level: confirmed
+    kind: concluded
     title: 电子模块/模块连接/模块数据故障
     finding: 诊断提示电子模块故障、电子模块不能正常通信、电子模块类型错误或模块参数设置错误；手册处置涉及检查模块/系统信息、更换显示单元或联系厂家。
     action: 记录诊断代码，断电确认安全后由授权人员检查模块连接/系统信息或按随机手册更换模块；不自行带电插拔模块或补造模块寿命。
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 现象或原因尚不明确——先安全核对报警与基础信息
     finding: 现有信息不足以确认报警类别、测量/标定/流体/光度/温控/进样或部件检查结果。
     action: 保持安全运行，输出保持或测量异常时按现场规程改人工监测；先记录报警原文、问题/诊断代码、状态信号、测量值、标定/维护记录和现场照片，不猜测原因、不拆解分析仪、不输出未知型号的阈值或备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

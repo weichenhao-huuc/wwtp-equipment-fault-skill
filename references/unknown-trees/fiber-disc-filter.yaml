@@ -1,13 +1,13 @@
-schema_version: 1
+schema_version: 2
 id: fiber-disc-filter
 name: 纤维转盘滤池/纤维转盘过滤装置（未确认系列/型号）
 category: filtration-membrane
 catalog_status: active
 safety:
-  - 纤维转盘滤池为带水水池，池深、湿滑并有转动滤盘/链条夹点；检查前先停机断电并挂牌上锁，关闭进水/出水阀、隔离水流；进入池内或池边作业按有限空间和防坠落要求审批，检测硫化氢/沼气并设监护人。
-  - 严禁运行中把手、工具或高压水枪伸入滤盘、链条、电动阀和泵体；拆检减速机、链条、滤盘、吸口、泵阀前必须停稳、断电、泄压/排空并确认无残余转动。
-  - 电气、PLC、浮球/液位开关和电动阀检查由合格电工进行，禁止带电拆线；厂家未给 PLC 报警代码、反洗压差/液位定值、轴承温度/振动/电流阈值，未知型号不输出型号级参数或定值。
-  - 电动阀未打开前，不许启动反抽吸水泵；水面淹不住滤盘时不得启动反抽吸泵/旋转驱动；滤盘试运转前检查联接件固定并确认旋转方向。
+- 纤维转盘滤池为带水水池，池深、湿滑并有转动滤盘/链条夹点；检查前先停机断电并挂牌上锁，关闭进水/出水阀、隔离水流；进入池内或池边作业按有限空间和防坠落要求审批，检测硫化氢/沼气并设监护人。
+- 严禁运行中把手、工具或高压水枪伸入滤盘、链条、电动阀和泵体；拆检减速机、链条、滤盘、吸口、泵阀前必须停稳、断电、泄压/排空并确认无残余转动。
+- 电气、PLC、浮球/液位开关和电动阀检查由合格电工进行，禁止带电拆线；厂家未给 PLC 报警代码、反洗压差/液位定值、轴承温度/振动/电流阈值，未知型号不输出型号级参数或定值。
+- 电动阀未打开前，不许启动反抽吸水泵；水面淹不住滤盘时不得启动反抽吸泵/旋转驱动；滤盘试运转前检查联接件固定并确认旋转方向。
 start: q_symptom
 nodes:
   q_symptom:
@@ -210,175 +210,329 @@ nodes:
         result: o_gauge_normal
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补充现场观察
     finding: 描述不足以判断传动、反抽吸泵、滤布、反洗控制还是仪表问题。
     action: 在安全位置观察减速机/链条是否转、泵阀是否动作、进出水/水位、滤布和仪表。
     needs: 至少补充“减速机/链条、泵阀、进出水/水位、滤布、仪表”中哪类异常。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；至少补充“减速机/链条、泵阀、进出水/水位、滤布、仪表”中哪类异常。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_power:
-    level: suspected
+    kind: blocked_on
     title: 电源/保护或控制回路异常
     finding: 电源/保护异常、未上电或控制回路无电，减速机不运转。
     action: 由合格电工检查电源、缺相、保护/急停和接触器/控制回路，禁止强行送电试转。
     needs: 电工测量与保护/报警记录。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；电工测量与保护/报警记录。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_chain:
-    level: confirmed
+    kind: concluded
     title: 链条过松/过紧、链轮磨损或卡阻
     finding: 停机后看到链条张紧不合适、链轮磨损或链条卡阻。
     action: 停机断电挂牌后调整减速机位置使链条松紧合适，检查链轮/扣件磨损并清理卡物。
     needs: 调整后手动盘车、点动确认转向和声音。
   o_drive_mech:
-    level: suspected
+    kind: blocked_on
     title: 减速机/轴承/齿轮机械故障
     finding: 减速机卡死、漏油、轴承异响或齿轮异常。
     action: 停机断电挂牌后按配套减速机资料拆检、换油/换密封，必要时联系厂家。
     needs: 减速机拆检和油质/磨损检查结果。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；减速机拆检和油质/磨损检查结果。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_drive_teardown:
-    level: teardown
+    kind: blocked_on
     title: 传动不转/异响原因未确认
     finding: 电源、链条和减速机外观未见异常，但传动仍不转或异响。
     action: 复查电源/保护、链条张紧、链轮/中心管轴承和减速机内部，必要时拆检。
     needs: 拆检与试运记录；具体间隙/扭矩按型号资料。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；拆检与试运记录；具体间隙/扭矩按型号资料。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_valve_closed:
-    level: confirmed
+    kind: concluded
     title: 电动阀未全开或出水阀未打开
     finding: 现场看到电动阀未全开或出水阀未打开，泵不抽水/有噪音。
     action: 检查电动阀电源/到位反馈并全开，打开出水阀；确认电动阀打开后再启动反抽吸泵。
     needs: 阀门全开、到位反馈正常后复测泵出水和噪音。
   o_pump_drive:
-    level: suspected
+    kind: blocked_on
     title: 泵转向不对、未起动或电源/保护异常
     finding: 泵反转、未起动或电源/保护异常，泵不抽水/有噪音。
     action: 由电工检查电源/保护并纠正旋向；禁止无水干转。
     needs: 电工测量与转向确认。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；电工测量与转向确认。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_pump_mech:
-    level: teardown
+    kind: blocked_on
     title: 泵不出水/异响原因未确认
     finding: 转向和阀门正常，但泵仍不出水或有噪音。
     action: 停机隔离后检查泵体、叶轮、密封、管路和吸水条件，必要时拆泵；禁止带压拆泵。
     needs: 泵拆检/管路检查结果；扬程/流量按铭牌和资料。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；泵拆检/管路检查结果；扬程/流量按铭牌和资料。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_influent:
-    level: confirmed
+    kind: concluded
     title: 进水水质明显变差/SS 升高
     finding: 进水浑浊、SS 升高或上游跑泥，出水变小/出水不清。
     action: 查上游工艺和进水，按厂内操作票关小/关进水闸门或开旁通直排，稳定进水后恢复。
     needs: 进水/出水 SS 和上游运行记录。
   o_backwash_setting:
-    level: confirmed
+    kind: concluded
     title: 反吸间隔过长或反洗程序异常
     finding: 反吸时间间隔过长、反洗不及时，出水量下降或溢流。
     action: 检查反洗程序/时间设定，按设备资料缩短反洗间隔；不得套用未确认型号的定值。
     needs: 反洗程序记录和厂家设定范围。
   o_cloth_clog:
-    level: confirmed
+    kind: concluded
     title: 滤布脏堵、板结或挂泥
     finding: 停机后看到滤布脏堵、板结或挂泥，透水通量下降/出水量小。
     action: 停机断电挂牌后清理或按厂家要求更换滤布，检查反洗效果和进水负荷。
     needs: 清理/更换后复测出水量和过滤阻力。
   o_low_teardown:
-    level: teardown
+    kind: blocked_on
     title: 出水量小原因未确认
     finding: 进水、反洗和滤布外观未见异常，但出水量仍小。
     action: 复核进水 SS、反洗程序、滤布实际堵塞程度和水位差，必要时清洗/更换滤布。
     needs: 进出水流量、SS、反洗记录和滤布拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；进出水流量、SS、反洗记录和滤布拆检结果。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_imbalance:
-    level: confirmed
+    kind: concluded
     title: 进水与出水量不平衡
     finding: 进水明显大于出水、池水位降不下来，反吸不停。
     action: 调小进水量，核对进/出水流量和反洗程序，防止溢流。
     needs: 调小进水后确认反吸能停止、水位稳定。
   o_suction_gap:
-    level: confirmed
+    kind: concluded
     title: 吸口未贴合滤盘或支架松动
     finding: 停机后看到吸口未贴合滤盘、翘起或支架松动。
     action: 停机断电挂牌后调整/紧固吸口支架，使吸口贴合滤盘；检查螺栓是否锈蚀。
     needs: 调整后反吸负压和滤布清洗效果确认。
   o_air_leak:
-    level: confirmed
+    kind: concluded
     title: 反吸管道/接头漏气
     finding: 停机后看到管道或接头漏气。
     action: 停机隔离后更换密封/紧固接头，恢复管道气密。
     needs: 修复后反吸负压确认。
   o_valve_throttle:
-    level: confirmed
+    kind: concluded
     title: 出水闸阀开得太小
     finding: 出水闸阀开度太小，反吸负压不足。
     action: 适当开大出水闸阀，确认反吸负压和泵运行正常。
     needs: 开大后复测反吸负压和出水。
   o_cloth_damage:
-    level: confirmed
+    kind: concluded
     title: 滤布破损、撕裂或脱边
     finding: 停机后看到滤布破损、撕裂或脱边，出水不清或反吸无负压。
     action: 停机断电挂牌后按厂家要求更换破损滤布/模块，检查吸嘴支架和紧固件，清理池内杂物。
     needs: 更换后通水/反洗确认出水水质和负压。
   o_vacuum_teardown:
-    level: teardown
+    kind: blocked_on
     title: 反吸无负压原因未确认
     finding: 吸口、管道、出水闸阀和滤布外观未见异常，但反吸仍无负压。
     action: 复查真空表、泵/管路、反洗程序和吸口实际贴合，必要时拆检。
     needs: 反吸时真空表读数、泵运行记录和拆检结果；负压定值按型号资料。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；反吸时真空表读数、泵运行记录和拆检结果；负压定值按型号资料。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_high_inflow:
-    level: confirmed
+    kind: concluded
     title: 进水量过大
     finding: 进水量过大、液位持续上升，溢流口总是溢流。
     action: 按厂内操作票减小进水量/调节进水阀，必要时开旁通，防止池体溢流。
     needs: 调整后水位稳定、溢流停止。
   o_level_diff:
-    level: suspected
+    kind: blocked_on
     title: 水位差过小/过滤阻力大
     finding: 水位差过小，过滤不畅、溢流。
     action: 检查滤布堵塞和反洗效果，核对水位差设定；清理/更换滤布后复测。
     needs: 水位差记录和滤布状态确认。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；水位差记录和滤布状态确认。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_overflow_teardown:
-    level: teardown
+    kind: blocked_on
     title: 溢流原因未确认
     finding: 进水量、反吸间隔和水位差均未见明显异常但仍溢流。
     action: 复核进水流量、液位开关/浮球、反洗程序和出水畅通情况，必要时联系厂家。
     needs: 进/出水流量、液位和反洗记录。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；进/出水流量、液位和反洗记录。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_backwash_teardown:
-    level: teardown
+    kind: blocked_on
     title: 反吸/溢流异常原因未确认
     finding: 进出水量基本平衡、进水量/反洗间隔/水位差异常未确认，但反吸仍不停或异常。
     action: 复核浮球/液位开关、反洗程序/阀门、进水流量和泵运行记录，必要时联系厂家。
     needs: 进/出水流量、液位、反洗程序记录和仪表检查结果。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；进/出水流量、液位、反洗程序记录和仪表检查结果。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_turbid_teardown:
-    level: teardown
+    kind: blocked_on
     title: 出水不清原因未确认
     finding: 进水与滤布外观未见异常，但出水仍不清/SS 高。
     action: 复查进水 SS、滤布实际破损/密封、出水水位差和取样代表性，必要时做滤布检查。
     needs: 进出水 SS 检测、滤布/密封拆检结果。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；进出水 SS 检测、滤布/密封拆检结果。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_float_fouled:
-    level: confirmed
+    kind: concluded
     title: 污物使浮球卡住、上下不动
     finding: 停机检查看到水里污物使浮球卡住、导杆脏堵，浮球开关不发信号。
     action: 清理导杆和浮球周围污物，恢复浮球活动；复查液位信号。
     needs: 清理后模拟液位变化确认信号正常。
   o_instrument_teardown:
-    level: teardown
+    kind: blocked_on
     title: 仪表/信号异常原因未确认
     finding: 浮球活动正常或仪表外观未见异常，但信号/指示仍不正常。
     action: 由电工/仪表人员检查浮球开关、液位控制器、接线和信号，必要时更换仪表。
     needs: 电气/信号测量记录；不输出未确认型号的报警定值。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；电气/信号测量记录；不输出未确认型号的报警定值。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_gauge_blocked:
-    level: confirmed
+    kind: concluded
     title: 取压管/测压口堵塞
     finding: 停机隔离后看到取压管或测压口堵塞，压力表/真空表无指示。
     action: 停机隔离泄压后疏通/清理取压管和测压口，复装后确认表计指示。
     needs: 疏通后压力/真空表指示确认。
   o_gauge_damaged:
-    level: confirmed
+    kind: concluded
     title: 压力表或真空表损坏
     finding: 取压管通畅但压力表/真空表损坏、无指示。
     action: 停机隔离泄压后更换同量程/同用途表计，确认量程和介质适用。
     needs: 更换后表计指示确认；量程按原表/铭牌。
   o_gauge_normal:
-    level: teardown
+    kind: blocked_on
     title: 压力/真空表无指示原因未确认或属负压正常现象
     finding: 取压管通畅、表外观未见损坏；若反吸负压时仅压力表无指示，可能属正常。
     action: 核对运行工况、表计用途和真空表是否有负压；仍异常时由仪表人员校验/更换。
     needs: 反吸时真空表读数、工况和表计校验结果。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；反吸时真空表读数、工况和表计校验结果。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_disc_dry:
-    level: confirmed
+    kind: concluded
     title: 进水量不足，水面淹不住滤盘
     finding: 进水量不足、池水位低，水面淹不住滤盘。
     action: 加大进水量/检查进水阀和来水，使水面恢复正常过滤液位；滤盘未淹没前不得启动反吸泵/旋转驱动。

@@ -1,13 +1,13 @@
-schema_version: 1
+schema_version: 2
 id: integrated-dosing-system
 name: 一体化加药装置/加药撬（未确认系列/型号）
 category: dosing-mixing
 catalog_status: active
 safety:
-  - 加药撬/加药系统可能输送酸、碱、混凝剂、次氯酸钠等化学品；检查前先停泵、切断电源并挂牌上锁，关闭进出口阀、隔离药剂并泄压/排空/冲洗，穿戴与介质相容的化学品防护用品（面罩/护目镜、手套、围裙等），按现场规程设洗眼器/应急淋浴和二次围堰。
-  - 电气测量、接线、查电源电缆/控制器电缆必须由合格电工进行；不得带电拆线或带压拆计量头、隔膜、阀门、压力管/吸入管；设备不得在爆炸危险区域运行或输送爆炸性介质。
-  - 拆检计量头、吸入阀/压力阀、隔膜、计量管前先确认泵已停稳、进出口阀关闭、压力已泄放；正常运行时冲洗/排空接头应保持关闭，不得误开。
-  - 未知型号只做通用初筛，不输出隔膜/阀球/管路规格、脉冲阻尼器预充压力、压力峰值、注入点背压、隔膜/干转保护动作值或厂家参数；确认品牌、系列、型号后再按对应手册核查。
+- 加药撬/加药系统可能输送酸、碱、混凝剂、次氯酸钠等化学品；检查前先停泵、切断电源并挂牌上锁，关闭进出口阀、隔离药剂并泄压/排空/冲洗，穿戴与介质相容的化学品防护用品（面罩/护目镜、手套、围裙等），按现场规程设洗眼器/应急淋浴和二次围堰。
+- 电气测量、接线、查电源电缆/控制器电缆必须由合格电工进行；不得带电拆线或带压拆计量头、隔膜、阀门、压力管/吸入管；设备不得在爆炸危险区域运行或输送爆炸性介质。
+- 拆检计量头、吸入阀/压力阀、隔膜、计量管前先确认泵已停稳、进出口阀关闭、压力已泄放；正常运行时冲洗/排空接头应保持关闭，不得误开。
+- 未知型号只做通用初筛，不输出隔膜/阀球/管路规格、脉冲阻尼器预充压力、压力峰值、注入点背压、隔膜/干转保护动作值或厂家参数；确认品牌、系列、型号后再按对应手册核查。
 start: q_symptom
 nodes:
   q_symptom:
@@ -384,206 +384,360 @@ nodes:
         result: o_field_check
 outcomes:
   o_observe:
-    level: teardown
+    kind: blocked_on
     title: 现象描述不足，需补充现场观察
     finding: 未说明是吸气管气泡、不输送/流量下降、压力表偏离、管路振动敲击还是计量头漏液。
     action: 先记录泵显示/报警、压力表与流量、吸入/压力管路振动和计量头渗漏情况，确认介质和安全条件后再按对应分支检查。
     needs: 现场现象描述、泵显示/报警记录、压力/流量读数和泄漏照片。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；现场现象描述、泵显示/报警记录、压力/流量读数和泄漏照片。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_suction_leak:
-    level: confirmed
+    kind: concluded
     title: 吸入管漏气/密封不严
     finding: 停泵泄压后检查发现吸入管、吸液枪或接头漏气、松动或密封不严。
     action: 停泵断电、关闭进出口阀并隔离药剂后，紧固或更换漏气接头/管段，复查吸入密封性；不得带压拆管。
     needs: 漏气部位照片、紧固/更换记录和复查结果。
   o_suction_height:
-    level: suspected
+    kind: blocked_on
     title: 吸入高度过高或运行条件接近介质蒸发压力
     finding: 吸液口/抽吸高度过高，或药液温度等运行条件接近介质蒸发/析气条件。
     action: 在安全前提下核对液位和吸程，按厂家要求降低吸入高度或使用适配吸入辅助/脱气措施；不套用其他品牌吸程或温度阈值。
     needs: 药箱液位、吸液口高度、药液温度记录和厂家要求。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；药箱液位、吸液口高度、药液温度记录和厂家要求。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_medium_gas:
-    level: suspected
+    kind: blocked_on
     title: 介质有释气倾向
     finding: 药液易分解产气（如次氯酸钠），或在计量头/管路最高点持续积气。
     action: 按介质安全数据表和厂家要求核对温度/避光/排气措施，必要时在最高点排气或冲洗吸入接口；不得在未确认介质相容性时操作。
     needs: 药液名称/浓度、温度、积气位置照片和厂家排气/冲洗要求。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；药液名称/浓度、温度、积气位置照片和厂家排气/冲洗要求。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_power:
-    level: confirmed
+    kind: concluded
     title: 电压下降或断电
     finding: 合格电工测量发现进线电压明显低于铭牌额定值或断电。
     action: 由合格电工排查供电回路、开关、保护器并恢复供电；不得短接保护或带电拆线。
     needs: 电压测量记录、供电回路检查记录和恢复后运行确认。
   o_power_cable:
-    level: confirmed
+    kind: concluded
     title: 电源电缆未正确连接
     finding: 切断电源后检查发现电源电缆未正确连接、松动或接错。
     action: 由合格电工按接线图重新连接并测量确认供电正确；不得带电作业。
     needs: 接线照片、接线图、绝缘/供电测量记录。
   o_control:
-    level: suspected
+    kind: blocked_on
     title: 控制器功能故障或无控制信号
     finding: 测量发现控制器无控制信号或控制器功能异常。
     action: 由电气/自控人员按控制系统图检查控制模块、信号源和参数，必要时联系厂家；不把外部控制信号故障扩写成控制柜内部元件故障。
     needs: 控制信号测量记录、控制器报警/参数和厂家支持记录。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；控制信号测量记录、控制器报警/参数和厂家支持记录。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_control_cable:
-    level: confirmed
+    kind: concluded
     title: 控制器电缆松动或未正确连接
     finding: 检查发现控制器电缆、接口或信号线松动/未正确连接。
     action: 停泵断电后由合格电工检查接口和信号线并重新接线，复查控制信号。
     needs: 接线照片、控制信号测量记录和复查结果。
   o_setting:
-    level: confirmed
+    kind: concluded
     title: 冲程频率或冲程长度设为“0”
     finding: 查看设定发现冲程频率或冲程长度被调到“0”。
     action: 按工艺要求和厂家说明将冲程频率/长度调至期望值，观察流量和压力；不得盲目超额定参数运行。
     needs: 原设定、调整后设定和流量/压力复查记录。
   o_standby:
-    level: confirmed
+    kind: concluded
     title: 泵处于待机或暂停模式
     finding: 查看运行状态发现泵被设为待机模式或暂停模式。
     action: 核对控制/暂停信号和工艺允许后恢复正常运行模式，复查泵动作。
     needs: 运行模式记录、控制/暂停信号检查和恢复后确认。
   o_operation:
-    level: suspected
+    kind: blocked_on
     title: 泵/计量系统操作错误
     finding: 核对操作记录和参数设置，发现明显操作错误或人员对系统不熟悉。
     action: 按厂家操作说明书和现场规程培训操作人员、纠正参数；不把操作问题当作硬件损坏。
     needs: 操作记录、参数清单和培训/纠正记录。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；操作记录、参数清单和培训/纠正记录。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_electronic:
-    level: confirmed
+    kind: concluded
     title: 电子连接/触点腐蚀或松动
     finding: 断电检查发现接线端子或触点腐蚀、松动、接触不良。
     action: 由合格电工清洁/更换腐蚀端子并紧固触点，复查绝缘和信号。
     needs: 端子照片、清洁/更换记录和复测结果。
   o_suction_block:
-    level: confirmed
+    kind: concluded
     title: 吸入管堵塞
     finding: 停泵泄压后检查发现吸入管、吸液枪或过滤器堵塞/脏污。
     action: 停泵断电、关闭进出口阀并隔离药剂后在安全前提下清除堵塞/脏污，复查吸入，废液按现场规程处置。
     needs: 堵塞部位照片、清理记录和复查结果。
   o_suction_flush:
-    level: confirmed
+    kind: concluded
     title: 吸入侧冲洗/排空阀打开
     finding: 检查发现吸入侧冲洗或排空装置处于打开状态。
     action: 按正常模式关闭吸入侧冲洗/排空配件并确认密封，复查泵吸入。
     needs: 阀门照片、关闭确认和复查结果。
   o_vacuum_latch:
-    level: confirmed
+    kind: concluded
     title: 抽真空容器闭锁附件未闭合
     finding: 检查发现抽真空容器/真空筒的闭锁附件未闭合。
     action: 按厂家要求关闭闭锁附件，必要时重新抽真空吸入管，复查系统。
     needs: 附件位置照片、关闭/抽真空记录和复查结果。
   o_dry_protect:
-    level: confirmed
+    kind: concluded
     title: 液位过低、空料或干转保护动作
     finding: 药箱液位过低、空料或干转保护动作，可能使泵停止输送。
     action: 补充药液至安全液位并确认液位传感器浸入介质，复位前核查保护原因；不得屏蔽干转保护强行运行。
     needs: 液位记录、药液补充记录和传感器检查结果。
   o_suction_resistance:
-    level: suspected
+    kind: blocked_on
     title: 所需抽吸压力过大
     finding: 吸入管偏长/偏细、弯头或附件多，判断吸入阻力大、所需抽吸压力过高。
     action: 按厂家要求评估缩短/改大吸入管、减少弯头或使用适配吸入脉冲阻尼器；不套用其他品牌管径/长度阈值。
     needs: 吸入管路布置图、管径/长度/弯头记录和厂家要求。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；吸入管路布置图、管径/长度/弯头记录和厂家要求。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_diaphragm:
-    level: confirmed
+    kind: concluded
     title: 隔膜撕裂/破裂或隔膜破裂传感器动作
     finding: 停泵断电、关阀泄压后检查发现隔膜撕裂/破裂，或隔膜破裂传感器动作。
     action: 按厂家要求更换适配隔膜和密封组件，按正确力矩复装并试压查漏；不得带压拆计量头。
     needs: 隔膜照片、备件规格、更换记录和试压/运行复查。
   o_valve_stuck:
-    level: confirmed
+    kind: concluded
     title: 吸入阀/压力阀球体卡住或粘住
     finding: 拆检吸入阀或压力阀发现球体卡住或粘在阀座位置。
     action: 按厂家要求拆卸、清洁阀门或更换受损阀件，复装后试运行；不得强行敲击或带压拆阀。
     needs: 阀球/阀座照片、清洁或更换记录和试运行结果。
   o_valve_loose:
-    level: confirmed
+    kind: concluded
     title: 吸入阀/压力阀球体松动
     finding: 拆检吸入阀或压力阀发现球体松动，或阀件已损毁。
     action: 按厂家要求更换适配阀门并检查是否损毁，复装后试运行。
     needs: 阀件照片、备件规格、更换记录和试运行结果。
   o_pressure_valve:
-    level: confirmed
+    kind: concluded
     title: 压力侧截止阀关闭
     finding: 检查发现压力侧截止阀处于关闭状态。
     action: 按运行规程确认工艺允许后打开压力侧截止阀并锁定/标识，复查压力与流量。
     needs: 阀门开度照片、恢复后压力/流量记录。
   o_pressure_flush:
-    level: confirmed
+    kind: concluded
     title: 压力侧冲洗/排空接口打开
     finding: 检查发现压力侧冲洗或排空接口处于打开状态。
     action: 按正常模式关闭冲洗/排空接口并确认密封，复查压力与流量。
     needs: 接口照片、关闭确认和复查结果。
   o_pressure_air:
-    level: suspected
+    kind: blocked_on
     title: 压力管中存在空气
     finding: 观察压力管/计量管发现空气或气泡。
     action: 按厂家要求隔离泄压后在管路最高点排气，复查流量/压力；不得带压拆管。
     needs: 积气位置照片、排气记录和复查结果。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；积气位置照片、排气记录和复查结果。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_metering_block:
-    level: confirmed
+    kind: concluded
     title: 配量管道堵塞
     finding: 停泵泄压后检查发现配量管道堵塞。
     action: 停泵断电、关阀隔离并泄压后清除堵塞，检查溢流阀/安全阀开启压力；废液按规程处置。
     needs: 堵塞部位照片、清理记录和压力/流量复查。
   o_injection_block:
-    level: confirmed
+    kind: concluded
     title: 注射点堵塞
     finding: 检查发现注射点/投加口结晶或沉积堵塞。
     action: 停泵断电、关阀隔离并泄压后清洁注射点，复查流量/压力；不得带压疏通。
     needs: 注射点照片、清理记录和复查结果。
   o_backpressure:
-    level: suspected
+    kind: blocked_on
     title: 注入点背压过大
     finding: 核对注入点压力发现背压过大。
     action: 按工艺和厂家要求降低背压，或评估使用更高压力等级的适配泵；不得超泵允许压力运行。
     needs: 注入点压力记录、管路/阀门检查和厂家压力要求。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；注入点压力记录、管路/阀门检查和厂家压力要求。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_line_break:
-    level: confirmed
+    kind: concluded
     title: 计量管断裂/破损
     finding: 停泵泄压后检查发现计量管断裂或破损。
     action: 停泵断电、关阀隔离并泄压后按厂家要求维修或更换计量管，复查密封和压力。
     needs: 破损部位照片、维修/更换记录和试压复查。
   o_relief_low:
-    level: suspected
+    kind: blocked_on
     title: 溢流阀/安全阀开启压力过低
     finding: 检查发现溢流阀/安全阀开启压力设定过低。
     action: 按厂家要求和系统允许压力正确调节开启压力，复查泵输送；不得随意提高超过允许压力。
     needs: 原设定、调整后设定和压力复查记录。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；原设定、调整后设定和压力复查记录。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_gauge_damper:
-    level: suspected
+    kind: blocked_on
     title: 脉冲阻尼器预充压力/设置与系统不匹配
     finding: 压力表读数偏离/波动，检查发现脉冲阻尼器预充压力或设置与系统不匹配。
     action: 停泵断电、关阀泄压后按厂家要求检查/调整脉冲阻尼器，必要时加装适配阻尼器，复查压力表读数。
     needs: 压力表读数、阻尼器预充压力/设置记录和厂家要求。
+    blocked_on:
+      who: 设备人员
+      what: 性能测试与工况核对；压力表读数、阻尼器预充压力/设置记录和厂家要求。
+      resume_map:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    discriminators:
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_pressure_peak:
-    level: suspected
+    kind: blocked_on
     title: 压力峰值过高（压力管强烈振动/敲击）
     finding: 压力管强烈振动或“敲击”，检查发现脉冲阻尼器设置不当、压力峰值过高。
     action: 停泵断电、关阀泄压后按厂家要求检查脉冲阻尼器设置，必要时加装适配阻尼器；不得带压拆管。
     needs: 压力管振动/敲击记录、阻尼器检查记录和厂家要求。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；压力管振动/敲击记录、阻尼器检查记录和厂家要求。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_suction_peak:
-    level: suspected
+    kind: blocked_on
     title: 压力峰值过高（吸入管强烈振动/敲击）
     finding: 吸入管强烈振动或“敲击”，检查发现脉冲阻尼器设置不当、压力峰值过高。
     action: 停泵断电、关阀泄压后按厂家要求检查脉冲阻尼器设置，必要时加装适配阻尼器；不得带压拆管。
     needs: 吸入管振动/敲击记录、阻尼器检查记录和厂家要求。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；吸入管振动/敲击记录、阻尼器检查记录和厂家要求。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_head_leak:
-    level: confirmed
+    kind: concluded
     title: 计量泵顶部垫片/计量头漏液（输送单元不密封）
     finding: 停泵断电、关阀泄压后查看计量泵顶部垫片/计量头，发现渗液或密封不严。
     action: 按厂家要求使用正确力矩交错拧紧计量头螺丝，必要时更换适配计量隔膜/密封组件；不得带压紧固或拆开计量头，废液按规程收集处置。
     needs: 漏液部位照片、紧固力矩/更换记录和试压复查。
   o_field_check:
-    level: teardown
+    kind: blocked_on
     title: 现场条件不足，需进一步检查
     finding: 缺少安全观察、测量或拆检条件，无法确认吸入侧、电气控制、阀门/隔膜、管路或计量头状态。
     action: 停泵、切断电源并挂牌上锁，关闭进出口阀、隔离药剂并泄压，按化学品防护和电气安全要求组织检查；测量/接线由合格电工进行，必要时联系厂家。
     needs: 现场照片、泵显示/报警、压力/流量记录、检查记录和必要时厂家支持。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；现场照片、泵显示/报警、压力/流量记录、检查记录和必要时厂家支持。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_teardown:
-    level: teardown
+    kind: blocked_on
     title: 原因未确认，需进一步检查或联系厂家
     finding: 已检查的项目未见明确异常，或现场无法在不拆检情况下确认原因。
     action: 按六个分支复查吸入管漏气/吸程/介质释气、电源/控制/设定/电子连接、吸入管及阀门/隔膜/干转保护、压力侧阀门/空气/堵塞/背压/计量管、脉冲阻尼器及计量头密封；仍无法确认时联系厂家，不套用其他机型阈值。
     needs: 现场照片、铭牌/型号、完整检查记录或厂家拆检结果。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；现场照片、铭牌/型号、完整检查记录或厂家拆检结果。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路

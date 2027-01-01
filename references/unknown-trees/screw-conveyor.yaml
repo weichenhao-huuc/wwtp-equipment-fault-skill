@@ -1,12 +1,12 @@
-schema_version: 1
+schema_version: 2
 id: screw-conveyor
 name: 螺旋输送机
 category: conveying
 catalog_status: planned
 safety:
-  - 螺旋叶片旋转时有卷入/剪切危险，打开盖板、清堵或检查叶片必须先停机断电挂牌；严禁运行中伸手或工具入槽。
-  - 清堵使用工具并做好防滑、防坠落；密闭机槽/料仓作业按有限空间要求执行。
-  - 禁止在卡阻/过载未排除时反复合闸；检修后确认盖板和防护罩复位。
+- 螺旋叶片旋转时有卷入/剪切危险，打开盖板、清堵或检查叶片必须先停机断电挂牌；严禁运行中伸手或工具入槽。
+- 清堵使用工具并做好防滑、防坠落；密闭机槽/料仓作业按有限空间要求执行。
+- 禁止在卡阻/过载未排除时反复合闸；检修后确认盖板和防护罩复位。
 start: q_symptom
 nodes:
   q_symptom:
@@ -140,92 +140,212 @@ nodes:
         result: o_leak_teardown
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补充现场观察
     finding: 描述不足以判断堵料、卡阻、过载还是泄漏问题。
     action: 安全观察进料/物料状态、螺旋是否转、控制柜报警和泄漏点。
     needs: 至少补充“进料/出料状态、螺旋是否转、报警/保护、哪里漏”。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；至少补充“进料/出料状态、螺旋是否转、报警/保护、哪里漏”。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_feed_block:
-    level: confirmed
+    kind: concluded
     title: 进料过量、物料结块/过湿粘附或入口/卸料口/机槽堵塞
     finding: 现场看到进料过量、物料结块/过湿，或入口、卸料口、机槽堵塞。
     action: 停机断电挂牌后清理入口、机槽和卸料口，控制进料量，检查上游除杂/脱水。
     needs: 清理后空载点动确认螺旋转动平稳。
   o_jam_debris:
-    level: confirmed
+    kind: concluded
     title: 螺旋叶片被泥块、硬物或缠绕物卡住
     finding: 现场看到叶片卡泥块/硬物/缠绕物，清理后能盘动。
     action: 停机断电挂牌后清除卡物，检查叶片是否变形、机槽是否刮擦；上游加强除杂。
     needs: 清理后点动确认转向、电流和出料正常。
   o_flight_wear:
-    level: suspected
+    kind: blocked_on
     title: 螺旋叶片磨损/变形/间隙大或积泥顶住螺旋
     finding: 现场看到叶片明显磨损、变形、间隙大，或积泥顶住螺旋。
     action: 停机断电挂牌后清理积泥，按厂家资料检查叶片磨损/间隙，必要时更换叶片或螺旋轴。
     needs: 需要型号手册确认磨损/间隙标准。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；需要型号手册确认磨损/间隙标准。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_no_convey_teardown:
-    level: teardown
+    kind: blocked_on
     title: 不输送原因未确认，需复核转向/转速与物料
     finding: 叶片和机槽外观未见明显异常，但物料仍不出料。
     action: 复核电机转向、螺旋转速、叶片旋向、机身倾角和物料含水/粘性，必要时空载/负载试运。
     needs: 转向确认、转速记录和试运观察。
+    blocked_on:
+      who: 持证电工
+      what: 测电机绝缘电阻；转向确认、转速记录和试运观察。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
   o_mech_stuck:
-    level: suspected
+    kind: blocked_on
     title: 螺旋/减速机/轴承机械卡死
     finding: 清理后仍盘不动，机械卡阻。
     action: 断电挂牌后由设备人员拆检螺旋轴、叶片、轴承和减速机；禁止强行启动。
     needs: 拆检确认卡滞部位。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；拆检确认卡滞部位。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_electrical_control:
-    level: suspected
+    kind: blocked_on
     title: 电源/保护/急停/接触器/变频器控制异常
     finding: 控制柜无电、过载/急停动作、接触器不吸合或变频器报警。
     action: 由合格电工检查电源、接触器、热保护、急停回路和变频器报警。
     needs: 电工测量与报警记录。
+    blocked_on:
+      who: 值班人员/仪表维护人员
+      what: 核对报警/诊断代码与日志原文；电工测量与报警记录。
+      resume_map:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    discriminators:
+    - test: fault-code-crosscheck
+      outcomes:
+        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
   o_electrical_motor:
-    level: suspected
+    kind: blocked_on
     title: 电机/绕组/电缆故障嫌疑
     finding: 有电、机械能盘动但电机不转，或电机温升/绝缘异常。
     action: 由合格电工测量绝缘、缺相、绕组电阻和电缆，必要时更换/修复电机。
     needs: 电工测量结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_need_measure:
-    level: teardown
+    kind: blocked_on
     title: 不转原因未确认，需电工测量或拆检
     finding: 无法区分电气故障和机械卡阻。
     action: 先由电工测绝缘、缺相和电流，再断电挂牌后拆检螺旋、轴承和减速机。
     needs: 电工测量记录或拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；电工测量记录或拆检结果。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_drive_suspected:
-    level: suspected
+    kind: blocked_on
     title: 减速机/轴承/轴故障嫌疑
     finding: 减速机、轴承或轴处持续摩擦、温度高或嗡嗡声。
     action: 断电挂牌后检查减速机油位/油质、轴承间隙、螺旋轴是否弯曲或碰槽，必要时拆检更换。
     needs: 拆检确认。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；拆检确认。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_mount_loose:
-    level: confirmed
+    kind: concluded
     title: 支架/吊挂/基础松动或皮带/联轴器异常
     finding: 现场看到支架、吊挂或基础松动，整机晃动，或皮带/联轴器异常。
     action: 停机断电挂牌后紧固支架/吊挂/地脚，检查皮带张紧/联轴器对中和护罩。
     needs: 紧固后试运确认无晃动/异响。
   o_noise_teardown:
-    level: teardown
+    kind: blocked_on
     title: 异响/振动原因未确认，需复查螺旋与机槽间隙
     finding: 外部未见明显卡物、驱动或固定问题，异响仍存在。
     action: 断电挂牌后检查叶片与机槽间隙、轴直线度、轴承和减速机，空载试运测电流/振动。
     needs: 拆检与试运记录。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；拆检与试运记录。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_trough_leak:
-    level: confirmed
+    kind: concluded
     title: 机槽/盖板/卸料口漏泥水或物料外溢
     finding: 现场看到机槽、盖板或卸料口漏泥水/物料外溢。
     action: 停机清理后更换密封垫、紧固盖板/卸料口法兰，修复变形机槽。
     needs: 修复后确认无渗漏。
   o_oil_leak:
-    level: confirmed
+    kind: concluded
     title: 减速机/轴承座漏油
     finding: 现场看到减速机或轴承座漏油。
     action: 停机后更换油封/垫片，补油到规定范围并清理通气孔。
     needs: 修复后确认无渗漏、油位正常。
   o_leak_teardown:
-    level: teardown
+    kind: blocked_on
     title: 泄漏来源未确认，需清理后检查
     finding: 只看到泥水/油迹，无法判断来自机槽、卸料口还是减速机。
     action: 停机清理外部后观察漏点，必要时更换盖板密封或检查减速机油封。
     needs: 泄漏点照片或拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；泄漏点照片或拆检结果。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检

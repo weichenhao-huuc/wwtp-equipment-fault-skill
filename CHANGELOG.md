@@ -9,6 +9,7 @@
 - `scripts/stats.py` 增加未知树终点四类占比（concluded / safety_stop / blocked_on / 违规），`docs/STATUS.md` 自动生成“未知树终点收口”一节。
 - 新增 `references/unknown-legacy-baseline.json`，`unknown_diagnose.py --check` 只拦 v1 树新增无判别 suspected/teardown，存量冻结不一次清完。
 - 新增 `scripts/unknown_audit.py` 与 `docs/audits/unknown-tree-endpoints-2027-01-02.md`，按违规终点数量/占比排出最差 10 棵树迁移队列。
+- 存量 76 张 v1 树全部迁移至 schema v2（`scripts/migrate_unknown_trees_v2.py`）：全库 77 张树 / 1803 个终点，`concluded` 1125、`safety_stop` 22、`blocked_on` 656、违规 0；`tests/unknown_paths.jsonl` 354 条 suspected 期望同步改为 teardown，共享试验库新增 5 条仪表类试验与默认分支。
 
 > 这里只保留按版本/日期整理的变更摘要；逐任务主审整合记录与历史状态快照已归档到 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)。当前仓库统计以自动生成的 [`docs/STATUS.md`](docs/STATUS.md) 为准。
 

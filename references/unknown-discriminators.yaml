@@ -11,48 +11,119 @@ tests:
     instrument: flashlight
     who: 值班人员
     how: 在安全位置查看控制柜指示/电流表、听电机声音、看出口阀开度与液位、观察有无异响或漏水；不接触转动部位、不带电开柜。
+    default_outcomes:
+      观察到明确现象: 按对应现象分支继续判断
+      仍无法观察: 保持停机，报请电工/设备人员到场检查
   manual-barring:
     name: 断电挂牌后盘车
     instrument: none
     who: 设备人员
     how: 停机断电、验电并挂牌上锁后，按规程手动盘动联轴器或传动轴，记录能否盘动、有无卡滞或摩擦声；禁止强行加力。
+    default_outcomes:
+      可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+      卡阻: 机械卡阻 → 清理入口或拆检
+      无法盘车: 保持停机，安排电工与设备人员联合检查
   insulation-resistance:
     name: 测电机绝缘电阻
     instrument: megger
     who: 持证电工
     how: 断电挂牌后拆开接线盒，用兆欧表测绕组对地绝缘并记录数值；禁止带电测量。
+    default_outcomes:
+      绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+      绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
   phase-voltage:
     name: 测三相电压与缺相
     instrument: multimeter
     who: 持证电工
     how: 由电工在安全位置测量三相电压、检查熔断器/接触器/缺相保护，不带电开柜。
+    default_outcomes:
+      缺相/电压异常: 供电缺相或电压异常 → 修复供电回路
+      三相正常: 供电正常 → 查保护整定与控制回路
   running-current:
     name: 测三相运行电流
     instrument: multimeter
     who: 持证电工
     how: 由电工用钳形电流表测三相运行电流，与铭牌/保护整定核对；禁止跨接保护强行启动。
+    default_outcomes:
+      电流偏高: 机械过载或出口受阻 → 查入口/阀门/拆检
+      电流正常: 电流正常 → 查保护整定、接触器或控制回路
   protection-setting:
     name: 核对保护整定与接触器
     instrument: multimeter
     who: 持证电工
     how: 由电工核对热保护/过载整定值、接触器动作及控制回路，不擅自放大整定。
+    default_outcomes:
+      整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+      整定正常: 保护整定正常 → 查其他电气或机械原因
   leak-trace:
     name: 擦干后观察渗漏点
     instrument: flashlight
     who: 设备人员
     how: 停泵、断电、隔离并泄压后擦干外部，观察渗水/渗油起点；禁止带压紧固。
+    default_outcomes:
+      找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+      找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   noise-localize:
     name: 分区听诊定位噪声来源
     instrument: none
     who: 设备人员
     how: 停机过程或点动时在安全位置听诊/观察电机、联轴器、传动轴、泵体的噪声和振动来源；不靠近转动部位。
+    default_outcomes:
+      定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+      无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   disassembly-inspect:
     name: 拆检检查
     instrument: teardown
     who: 设备人员
     how: 按规程停机断电、隔离、吊装或拆立柱后检查叶轮、泵壳、传动轴、轴承、密封和间隙，拍照记录；有限空间、吊装按专项规程执行。
+    default_outcomes:
+      发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+      未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   performance-test:
     name: 性能测试与工况核对
     instrument: multimeter
     who: 设备人员
     how: 在安全条件下记录出口压力、流量、电流和液位，与铭牌/选型工况核对；不擅自改变工艺运行。
+    default_outcomes:
+      性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+      性能正常: 性能正常 → 复查工艺条件与测量仪表
+  fault-code-crosscheck:
+    name: 核对报警/诊断代码与日志原文
+    instrument: flashlight
+    who: 值班人员/仪表维护人员
+    how: 记录显示屏、报警/警告日志、诊断代码与设备状态，对照随机手册故障表核对；不自行拆解模块。
+    default_outcomes:
+      代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
+      代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+  consumable-check:
+    name: 检查试剂/标液/耗材状态
+    instrument: flashlight
+    who: 仪表维护人员
+    how: 核对试剂/标液有效期、余量、管路连接和耗材更换记录；按手册更换并重新校准，不混用其他型号试剂。
+    default_outcomes:
+      耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
+      耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
+  wiring-power-check:
+    name: 检查供电、保险与接线
+    instrument: multimeter
+    who: 持证电工/仪表维护人员
+    how: 断电确认安全后检查供电电压、保险丝、接地和接线端子；不带电拆装，按随机手册恢复。
+    default_outcomes:
+      供电或接线异常: 修复供电/接线 → 复电复查
+      供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+  sample-path-check:
+    name: 检查采样管路与流通池
+    instrument: flashlight
+    who: 仪表维护人员
+    how: 检查采样管、软管、过滤、流通池、吸液/排液管路是否堵塞、漏液或连接错误；按手册清洗或纠正。
+    default_outcomes:
+      管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+      管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+  sensor-calibration-check:
+    name: 清洗传感器并核查校准/标液
+    instrument: flashlight
+    who: 仪表维护人员
+    how: 按手册清洗传感器/测量窗，检查标液与校准记录，重新校准并观察是否收敛；不套用其他型号阈值。
+    default_outcomes:
+      清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
+      仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务

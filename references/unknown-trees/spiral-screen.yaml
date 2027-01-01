@@ -1,13 +1,13 @@
-schema_version: 1
+schema_version: 2
 id: spiral-screen
 name: 螺旋格栅一体机（螺旋格栅除污机/螺旋筛）
 category: screening
 catalog_status: active
 safety:
-  - 停机、切断电源、挂牌上锁并确认设备完全停稳后再检查；机器可能自动启动，严禁带电拆检或把手、工具伸入筛网筒、螺旋、出料口。
-  - 清理筛网/螺旋/下游堵塞前按有限空间和临水防滑要求执行，设监护人；不得把手伸入固体出口或进料口清堵。
-  - 电气、变频器、电压/频率/相序和旋转方向由合格电工在断电挂牌后检查；不得短接过载/热保护或带电调相。
-  - 手册未给振动、温度、电流、绝缘、筛缝/孔径等阈值，不套用其他机型数值；确认或需要拆检时联系厂家。
+- 停机、切断电源、挂牌上锁并确认设备完全停稳后再检查；机器可能自动启动，严禁带电拆检或把手、工具伸入筛网筒、螺旋、出料口。
+- 清理筛网/螺旋/下游堵塞前按有限空间和临水防滑要求执行，设监护人；不得把手伸入固体出口或进料口清堵。
+- 电气、变频器、电压/频率/相序和旋转方向由合格电工在断电挂牌后检查；不得短接过载/热保护或带电调相。
+- 手册未给振动、温度、电流、绝缘、筛缝/孔径等阈值，不套用其他机型数值；确认或需要拆检时联系厂家。
 start: q_symptom
 nodes:
   q_symptom:
@@ -174,116 +174,183 @@ nodes:
         result: o_teardown
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 现象描述不足，需补充现场观察
     finding: 未说明是不启动、空机/运行振动、空机耗电高、快速停机还是除渣差且螺旋连续运行。
     action: 先停机断电挂牌后补充观察：电源/保护状态、振动出现时机、电机是否快速停机、刷子/筛网/螺旋是否堵塞或卡异物、格栅后水位。
     needs: 现场现象、控制柜状态、照片或运行记录。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；现场现象、控制柜状态、照片或运行记录。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_no_power:
-    level: confirmed
+    kind: concluded
     title: 无电源或电源未接通
     finding: 主电源进线无电、主开关未合或控制电源未接通。
     action: 由合格电工检查主电源、主开关、急停和控制电源回路；恢复正常供电并确认电压/相序符合电机铭牌后再试机。
     needs: 供电回路检查记录；仍无电时排查上游供电。
   o_wrong_wiring:
-    level: confirmed
+    kind: concluded
     title: 电气接线错误或端子松动
     finding: 断电挂牌后按电气图核对发现接线错误、端子松动或相序/回路接错。
     action: 由合格电工按电气图和电机铭牌纠正接线并紧固端子，确认后送电试机。
     needs: 接线核对记录和试机结果。
   o_motor_install:
-    level: confirmed
+    kind: concluded
     title: 电机安装不正确或固定松动
     finding: 空机振动，检查发现电机安装不正确或固定螺栓/连接松动、缺失。
     action: 断电挂牌后按厂家安装要求复位、紧固电机并确认连接；再空机试运行观察振动是否消失。
     needs: 电机安装/固定检查记录；仍振动时检查轴线对中。
   o_misalignment:
-    level: confirmed
+    kind: concluded
     title: 螺旋输送机部件对中不良或法兰螺栓松动
     finding: 空机振动，检查发现法兰连接螺栓松动/缺失或螺旋输送机部件明显不对中。
     action: 断电挂牌后紧固法兰连接螺栓，按厂家要求复核螺旋输送机部件对中；确认后试机。
     needs: 法兰螺栓和对中检查记录；不符合要求时联系厂家。
   o_power_quality:
-    level: confirmed
+    kind: concluded
     title: 电压过低或频率过高
     finding: 空机耗电高，电工测量发现进线电压过低或频率过高（或变频器输出频率过高）。
     action: 由合格电工检查供电电压/频率及变频器参数，恢复至电机铭牌要求后复测空载电流。
     needs: 电压/频率测量记录和变频器参数。
   o_nameplate_mismatch:
-    level: confirmed
+    kind: concluded
     title: 电压、相数或相位与电机铭牌不符
     finding: 空机耗电高，核对发现现场供电电压/相数/相位或接线方式与电机铭牌不一致。
     action: 由合格电工按电机铭牌纠正供电和接线方式，确认后送电复测。
     needs: 铭牌与供电参数核对记录。
   o_drive:
-    level: suspected
+    kind: blocked_on
     title: 减速电机或连接异常嫌疑
     finding: 运行中振动，电机连接松动/未连接或减速电机有明显异响、振动、损坏迹象。
     action: 检查电机连接和固定；减速电机异常时按手册维护要求检查并联系厂家，不自行拆解减速机，不长时间强行运行。
     needs: 减速电机振动/噪声/温升记录和厂家拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；减速电机振动/噪声/温升记录和厂家拆检结果。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
   o_wrong_direction:
-    level: confirmed
+    kind: concluded
     title: 螺旋输送机旋转方向错误
     finding: 运行中振动，减速电机外观无明显异常，但点动发现螺旋旋转方向与厂家要求相反。
     action: 断电挂牌后由合格电工调换电机相序/极相，再点动确认旋向符合厂家要求。
     needs: 旋向确认和相序调整记录。
   o_screw_blocked:
-    level: confirmed
+    kind: concluded
     title: 过载——螺旋输送机被栅渣/污泥堵塞
     finding: 运行后电机快速停机，断电挂牌后看到筛网筒/螺旋输送段被栅渣或污泥堵满。
     action: 断电挂牌后清除堵塞物并查找堵塞原因；按手册启动前检查后再启动，不得旁路过载/热保护。
     needs: 清理记录和运行电流；反复堵塞时查上游固体负荷。
   o_foreign_object:
-    level: confirmed
+    kind: concluded
     title: 异物卡住螺旋
     finding: 运行后电机快速停机，断电挂牌后看到木片、塑料袋等不可通过异物卡在螺旋处。
     action: 断电挂牌后清除异物，必要时按手册反转螺旋方向；严禁手伸入筛网/螺旋/出料口，清理后按启动前检查试机。
     needs: 异物清理记录；反复卡异物时检查上游格栅拦截。
   o_brush_worn:
-    level: confirmed
+    kind: concluded
     title: 清网刷子磨损或效率不足
     finding: 螺旋连续运行但除渣差，断电挂牌后检查发现刷子明显磨损、损坏或清孔效率不足。
     action: 断电挂牌后按手册更换刷子，使用原厂备件；更换后确认刷子能有效清孔。
     needs: 刷子更换记录和除渣效果复查。
   o_screen_clog:
-    level: confirmed
+    kind: concluded
     title: 筛网堵塞
     finding: 螺旋连续运行但除渣差，检查发现筛孔/筛缝被栅渣、污泥或油污明显堵塞。
     action: 断电挂牌后清理筛网，确认筛孔/筛缝通畅后再启动；查找堵塞来源。
     needs: 清理记录和筛网过水情况。
   o_excess_solids:
-    level: suspected
+    kind: blocked_on
     title: 进水固体废物过多或固体负荷过高
     finding: 除渣差且螺旋连续运行，进水栅渣/固体明显增多或超出原设计负荷；刷子和筛网未见异常。
     action: 核对厂进水端固体浓度/栅渣量，按厂内工艺和上游拦截措施处理；不得自行改大筛孔或长期连续运行。
     needs: 进水固体浓度/栅渣量记录和上游运行情况。
+    blocked_on:
+      who: 设备人员
+      what: 拆检检查；进水固体浓度/栅渣量记录和上游运行情况。
+      resume_map:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+    discriminators:
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_high_flow:
-    level: confirmed
+    kind: concluded
     title: 进水流量过高
     finding: 除渣差且螺旋连续运行，进水流量明显高于设计/正常流量。
     action: 按厂内调度/上游调蓄降低进水流量，复观察除渣效果；不得以产品样本流量数值当作本机阈值。
     needs: 流量记录和调度措施。
   o_downstream:
-    level: confirmed
+    kind: concluded
     title: 格栅后水位高或下游堵塞
     finding: 除渣差且螺旋连续运行，格栅后水位明显偏高或检查发现下游渠道/管道堵塞。
     action: 停机断电挂牌后排查并清除下游堵塞，确认下游通畅后再运行；结合格栅前后水位差判断（运行提示值 0.3 m 来自规程，不是设备手册阈值）。
     needs: 下游渠道/管道检查记录和前后水位记录。
   o_wrong_mesh:
-    level: confirmed
+    kind: concluded
     title: 过滤网尺寸/类型不适合当前废物
     finding: 刷子、筛网、进水负荷、流量和下游水位均未见异常，核对发现过滤网尺寸/类型不适合该废物或与客户规格不符。
     action: 联系设备厂家/按客户规格确认并必要时更换筛网，不得自行改孔或套用其他机型筛缝数值。
     needs: 铭牌/随机文件/订货规格与厂家确认结果。
   o_electrical:
-    level: suspected
+    kind: blocked_on
     title: 电源、电气参数或接线异常嫌疑
     finding: 无法安全测量/不确定是否存在无电、接线错误、电压频率异常或相数与铭牌不符。
     action: 停机断电挂牌后由合格电工按电气图和电机铭牌检查主电源、控制电源、急停、接线、电压/频率和相序，记录测量结果；禁止带电拆线或短接保护。
     needs: 电工测量记录与控制柜照片。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电工测量记录与控制柜照片。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_teardown:
-    level: teardown
+    kind: blocked_on
     title: 原因未确认，需进一步检查或联系厂家
     finding: 已检查的项目未见明确异常，或现场无法在不拆机情况下确认。
     action: 停机断电挂牌后复查电源/接线、安装/对中、刷子/筛网/螺旋堵塞与异物、减速电机和转向、进水负荷/流量/下游水位及筛网规格；仍无法确认时联系厂家，不套用其他机型参数。
     needs: 现场照片、检查记录或厂家拆检结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；现场照片、检查记录或厂家拆检结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务

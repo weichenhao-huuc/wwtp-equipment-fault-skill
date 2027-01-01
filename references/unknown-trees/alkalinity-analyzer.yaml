@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 id: alkalinity-analyzer
 name: 在线碱度分析仪（未确认系列/型号）
 category: instrumentation
@@ -138,97 +138,109 @@ nodes:
         result: o_need_observation
 outcomes:
   o_power_failure:
-    level: confirmed
+    kind: concluded
     title: 电源失败警告——供电暂时断开或关闭
     finding: 警告原文为 POWER FAILURE：电源暂时断开或关闭。
     action: 确认是否为计划停电/断电；如为异常断电检查供电与连接；可按手册关闭电源失败警告，不屏蔽真实供电故障。
   o_cal_repeatability:
-    level: confirmed
+    kind: concluded
     title: 校准标准液重复性/合格性警告——疑似机械故障
     finding: CAL STD1 (or 2) REPEATABILITY 或 STD1 (or 2) FAIL ACC/REP；标准液读数波动或超差且不可重复，手册提示通常由机械故障引起。
     action: 按手册通用故障排除程序检查试剂/标准液瓶、吸管长度、软管是否压扁/堵塞/有气泡、旋转阀与阀转子、泵活塞密封/过滤块、管路泄漏及排放背压；不要只重复校准或改数值。
   o_std_accuracy:
-    level: confirmed
+    kind: concluded
     title: 标准液准确度警告——标准液读数超出可接受范围
     finding: STD1 (or 2) FAIL ACCURACY：标准液读数不在可接受限内。
     action: 按手册更换试剂和/或标准溶液，重新校准并核对标准液读数；不自行修改斜率或套用他牌标液浓度。
   o_reagent_low:
-    level: confirmed
+    kind: concluded
     title: 标准液/试剂/清洗液液位低警告
     finding: STD1 (or 2) LOW、REAGENT1 (or 2) LOW 或 CLEANER LOW：液位低于 5%（仅液位监测启用时）。
     action: 逐个检查分析仪瓶液位；接近空瓶则更换，液位并非接近空则把液位设置到实际值；按 SDS 防护并处置废液。
   o_light_leak:
-    level: confirmed
+    kind: concluded
     title: 检测器漏光警告——光线进入比色计
     finding: DETECTOR LIGHT LEAKAGE：光线进入比色计。
     action: 检查并恢复比色计/分析仪遮光与门密封，按手册更换比色计模块；不得带电拆装。
   o_led_low:
-    level: confirmed
+    kind: concluded
     title: 比色计 LED 输出过低警告
     finding: LED OUTPUT LOW：比色计 LED 光输出过低。
     action: 按手册检查比色计光路/污染并更换比色计模块（若问题持续）；不调整未规定的光学参数。
   o_led_high:
-    level: confirmed
+    kind: concluded
     title: 比色计 LED 输出过高警告
     finding: LED OUTPUT HIGH：比色计 LED 光输出过高。
     action: 按手册检查比色计并更换比色计模块（若问题持续）；不自行调整未规定的光学参数。
   o_adc_failure:
-    level: confirmed
+    kind: concluded
     title: A/D 转换失败报警——比色计模块主模数转换器故障
     finding: A/D FAILURE：比色计模块主模数转换器故障；分析仪进入待机。
     action: 按手册重新启动分析仪恢复运行；若问题持续更换比色计模块，由授权人员处理。
   o_ram_failure:
-    level: confirmed
+    kind: concluded
     title: RAM 测试失败报警——主板 RAM 故障
     finding: RAM TEST FAILED：APA 主电路板 RAM 故障；分析仪进入待机。
     action: 按手册重新启动分析仪；若问题持续联系厂家/技术支持，不自行更换主板或改拨码。
   o_invalid_dip_switch:
-    level: confirmed
+    kind: concluded
     title: 拨码开关无效报警——化学分析 DIP 开关位置非法
     finding: INVALID DIP SWITCH：化学分析 DIP 开关置于非法位置。
     action: 联系厂家/技术支持核对正确 DIP 设置；不凭猜测拨动开关。
   o_valve_comm:
-    level: confirmed
+    kind: concluded
     title: 阀模块通信失败报警
     finding: VALVE COMM FAIL：阀模块与控制器通信中断。
     action: 检查所有电缆连接；若背板线束腐蚀，清洁触点；可见腐蚀则更换线束/背板；问题持续更换阀模块。
   o_burette_comm:
-    level: confirmed
+    kind: concluded
     title: 自动滴定管通信失败报警
     finding: BURETTE1 COMM FAIL：自动滴定管（泵）模块与控制器通信中断。
     action: 按手册更换自动滴定管/泵模块；由授权人员断电操作。
   o_mixer_comm:
-    level: confirmed
+    kind: concluded
     title: 混合模块通信失败报警
     finding: MIXER COMM FAIL：混合模块与控制器通信中断。
     action: 按手册更换混合模块；由授权人员断电操作。
   o_detector_comm:
-    level: confirmed
+    kind: concluded
     title: 检测器通信失败报警
     finding: DETECTOR COMM FAIL：比色计/检测器模块与控制器通信中断。
     action: 按手册更换比色计模块；由授权人员断电操作。
   o_internal_comm:
-    level: confirmed
+    kind: concluded
     title: 内部通信失败报警
     finding: INTERNAL COMM FAIL：分析仪内部通信问题。
     action: 联系厂家/技术支持；不自行拆修电路板或改接线。
   o_valve_position:
-    level: confirmed
+    kind: concluded
     title: 阀位置/原点报警——阀找不到原点、原点信号常通或移动错误
     finding: VALVE NO HOME、VLV HOME SIG ON 或 VLV MOVE ERR；按原表更换阀模块（问题持续时）。
     action: 先核对阀模块供电/连接与机械卡阻（按手册由合格人员断电检查）；问题持续则更换阀模块，不反复通电强推阀。
   o_burette_home:
-    level: confirmed
+    kind: concluded
     title: 自动滴定管回零报警——回零超限/漂移/找不到原点/原点信号常通
     finding: BURETTE1 HOME ERR/HOME DRIFT/BURETTE1 NO HOME/BURETTE1 HOME ON；原表四行共用处置。
     action: 检查管路是否堵塞或流路连接错误；若问题持续更换泵（自动滴定管）模块；不自行改回零参数。
   o_sample_flow_out:
-    level: confirmed
+    kind: concluded
     title: 样品流量中断报警——样品1或样品2无流量
     finding: SAMPLE1 (or SAMPLE2) OUT：分析仪无样品流，分析仪进入待机。
     action: 检查样品预处理单元/样品管路是否堵塞，确认样品流到达分析仪并满足现场样品流量要求；按现场规程处理，不套用其他型号流量数值。
   o_need_observation:
-    level: suspected
+    kind: blocked_on
     title: 信息不足或不属于上述报警——先核对报警日志原文
     finding: 未提供报警/警告日志原文、消息代码或设备状态，无法对应表2/表3具体行。
     action: 先记录报警/警告日志原文与代码、分析仪状态（是否待机）、最近校准/换试剂/维护和供电情况；出现漏电、化学品泄漏、异常声响或待机无法恢复时停机断电并通知合格人员；不凭猜测套用原因或数值。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查

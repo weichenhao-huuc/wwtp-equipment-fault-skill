@@ -1,12 +1,12 @@
-schema_version: 1
+schema_version: 2
 id: drum-screen
 name: 转鼓格栅（转鼓式细格栅）
 category: screening
 catalog_status: planned
 safety:
-  - 停机断电挂牌后检查转鼓和内部螺旋，严禁把手伸入转鼓/格栅缝隙或螺旋输送段。
-  - 清理堵料用长柄工具；进入格栅渠/转鼓内部按有限空间规程，冲洗水作业防滑倒。
-  - 过载保护、限位和电机由设备人员/电工处理，禁止短接保护强启。
+- 停机断电挂牌后检查转鼓和内部螺旋，严禁把手伸入转鼓/格栅缝隙或螺旋输送段。
+- 清理堵料用长柄工具；进入格栅渠/转鼓内部按有限空间规程，冲洗水作业防滑倒。
+- 过载保护、限位和电机由设备人员/电工处理，禁止短接保护强启。
 start: q_symptom
 nodes:
   q_symptom:
@@ -143,80 +143,197 @@ nodes:
         result: o_need_measure
 outcomes:
   o_need_observation:
-    level: teardown
+    kind: blocked_on
     title: 信息不足，先补充现场观察
     finding: 描述不足以判断栅缝堵塞、冲洗不足还是传动问题。
     action: 先安全观察转鼓前后水位差、栅缝是否堵、冲洗水压、转鼓是否转动。
     needs: 至少补充“是否堵塞/水位差、冲洗水压、转鼓是否在转、有无报警”。
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察；至少补充“是否堵塞/水位差、冲洗水压、转鼓是否在转、有无报警”。
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_drum_clog:
-    level: confirmed
+    kind: concluded
     title: 转鼓滤网/栅缝被纤维或杂物堵塞
     finding: 停机断电后看到纤维、布条、塑料袋或油脂泥堵住滤网/栅缝。
     action: 用工具清理转鼓滤网/栅缝，检查上游来渣是否异常；必要时调整冲洗程序。
     needs: 清理后观察过水是否恢复，必要时测前后水位差。
   o_spray_fault:
-    level: confirmed
+    kind: concluded
     title: 冲洗水阀未开、压力低或喷头堵塞
     finding: 现场看到冲洗水阀关闭、压力低、喷头堵或喷淋没覆盖转鼓。
     action: 打开冲洗水阀，清理喷头/过滤器，检查冲洗泵和管路压力。
     needs: 恢复冲洗后观察转鼓是否不再粘渣。
   o_internal_block:
-    level: confirmed
+    kind: concluded
     title: 内部螺旋或排渣口被栅渣堵塞
     finding: 检查看到内部螺旋或排渣口被栅渣堵住，排渣不畅。
     action: 停机断电后清理内部螺旋和排渣口，检查下游排渣通道。
     needs: 清理后点动确认排渣顺畅。
   o_clog_teardown:
-    level: teardown
+    kind: blocked_on
     title: 堵塞原因未确认，需复查栅缝/内部螺旋
     finding: 滤网外观、冲洗水和内部螺旋未见明显异常，但过水仍差。
     action: 检查栅缝实际堵塞、转鼓内部积渣、排渣口和上游来渣量。
     needs: 前后水位差记录、转鼓内部照片或拆检结果。
+    blocked_on:
+      who: 仪表维护人员
+      what: 检查采样管路与流通池；前后水位差记录、转鼓内部照片或拆检结果。
+      resume_map:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+    discriminators:
+    - test: sample-path-check
+      outcomes:
+        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
+        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
   o_rotor_jam:
-    level: confirmed
+    kind: concluded
     title: 转鼓/内部螺旋被杂物卡住
     finding: 看到纤维、硬物或排渣口堵料卡住转鼓/螺旋，清理后能盘动。
     action: 用工具清理转鼓/螺旋和排渣口；检查上游大块杂物拦截。
     needs: 清理后点动确认转向、电流和排渣正常。
   o_drive_fault:
-    level: suspected
+    kind: blocked_on
     title: 减速机/轴承/电机故障或过载整定不当
     finding: 减速机漏油/卡滞、轴承异常、电机过热或过载保护整定过小。
     action: 检查减速机油位油质、轴承和电机；由电工核对过载保护整定。
     needs: 减速机/轴承拆检或电工测量确认。
+    blocked_on:
+      who: 设备人员
+      what: 擦干后观察渗漏点；减速机/轴承拆检或电工测量确认。
+      resume_map:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+    discriminators:
+    - test: leak-trace
+      outcomes:
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_overload_teardown:
-    level: teardown
+    kind: blocked_on
     title: 外部未发现卡阻，需复查传动与保护整定
     finding: 转鼓、螺旋、减速机和电机外观正常，但运行仍过载。
     action: 复查过载保护整定、运行电流、减速机内部和转鼓实际阻力。
     needs: 运行电流、保护整定值和减速机拆检记录。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；运行电流、保护整定值和减速机拆检记录。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_mech_seized:
-    level: suspected
+    kind: blocked_on
     title: 转鼓/螺旋传动机械卡死
     finding: 清理杂物后仍盘不动，机械卡阻。
     action: 停机断电挂牌后拆检转鼓轴承、密封、螺旋和减速机；禁止强行启动。
     needs: 拆检确认卡滞部位。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；拆检确认卡滞部位。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_electrical_control:
-    level: suspected
+    kind: blocked_on
     title: 电源/保护/急停/限位控制异常
     finding: 控制柜无电、保护/急停/限位动作或接触器不吸合。
     action: 由合格电工检查电源、接触器、热保护和限位开关；不要短接保护强启。
     needs: 电工测量与保护/限位状态记录。
+    blocked_on:
+      who: 持证电工/仪表维护人员、持证电工
+      what: 检查供电、保险与接线；核对保护整定与接触器；电工测量与保护/限位状态记录。
+      resume_map:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
+    discriminators:
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: protection-setting
+      outcomes:
+        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
+        整定正常: 保护整定正常 → 查其他电气或机械原因
   o_electrical_motor:
-    level: suspected
+    kind: blocked_on
     title: 电气回路或电机故障嫌疑
     finding: 有电、无保护动作、机械能盘动但电机不转。
     action: 由合格电工检查缺相、接触器、绕组绝缘和接线。
     needs: 电工测量结果。
+    blocked_on:
+      who: 持证电工、持证电工/仪表维护人员
+      what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
+      resume_map:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    discriminators:
+    - test: insulation-resistance
+      outcomes:
+        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
+        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+    - test: wiring-power-check
+      outcomes:
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
   o_need_measure:
-    level: teardown
+    kind: blocked_on
     title: 不转原因未确认，需电工测量或拆检传动
     finding: 无法区分电气故障和机械卡阻。
     action: 先由电工测绝缘、缺相和电流，再停机拆检转鼓/螺旋/减速机。
     needs: 电工测量记录或传动拆检结果。
+    blocked_on:
+      who: 设备人员
+      what: 断电挂牌后盘车；电工测量记录或传动拆检结果。
+      resume_map:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
+    discriminators:
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_noise_teardown:
-    level: teardown
+    kind: blocked_on
     title: 异响/振动原因未确认，需拆检
     finding: 外部未发现明显卡物、减速机异常或轴承问题。
     action: 检查转鼓轴承、螺旋摩擦、链轮/齿轮磨损和机架振动。
     needs: 拆检与试运记录。
+    blocked_on:
+      who: 设备人员
+      what: 分区听诊定位噪声来源；拆检与试运记录。
+      resume_map:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    discriminators:
+    - test: noise-localize
+      outcomes:
+        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
+        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件

@@ -1,14 +1,15 @@
-# 通用在线锰分析仪/在线总锰/溶解锰分析仪（比色法，未确认系列/型号）未知型号排故树（不写品牌、型号、具体阈值）
-schema_version: 1
+schema_version: 2
 id: manganese-analyzer
 name: 在线锰分析仪/在线总锰/溶解锰分析仪（比色法，未确认系列/型号）
 category: instrumentation
 catalog_status: active
 safety:
-- 本类型为在线锰分析仪（含总锰/溶解锰/锰离子，湿化学比色法等）；安装、调试、操作、维护和故障排除仅允许合格人员，进入分析仪内部或接线前必须断电并挂牌，维护前断电并防止运动部件夹手，化学品暴露风险须穿戴防护服/护目镜/防护手套、查阅 SDS/MSDS，废液按当地法规处置。
+- 本类型为在线锰分析仪（含总锰/溶解锰/锰离子，湿化学比色法等）；安装、调试、操作、维护和故障排除仅允许合格人员，进入分析仪内部或接线前必须断电并挂牌，维护前断电并防止运动部件夹手，化学品暴露风险须穿戴防护服/护目镜/防护手套、查阅
+  SDS/MSDS，废液按当地法规处置。
 - 安装于室内、非危险、无腐蚀性流体、清洁干燥通风温控环境，远离直射阳光/热源；使用易燃试剂时远离热源火花明火、禁止饮食吸烟、使用局部排风与防爆电器/照明、防静电；不混合新旧试剂，使用合格试剂，旧试剂按法规处置；更换玻璃组件（注射器等）防割伤；更换保险丝前断电并使用同类型同电流规格，先查熔断原因。
 - 样品/溢流/排液/排气管对大气开放，不得加背压、堵塞或浸没；排液管向下连续倾斜，空气供给应干燥无油；出现漏电、冒烟、焦糊、大量泄漏、异常声响、化学品飞溅或异常高温时立即停机断电并通知合格人员；测量异常/报警期间改人工监测，不盲目依赖信号做锰去除、过滤或加药控制。
-- 未知品牌/型号不输出测量范围、检出限、精度/重复性、测量波长、试剂/标液/清洗液配方与浓度、清洗液酸化浓度、样品温度/压力/流量/浊度/颗粒/锰浓度限值、校准/清洗/验证/维护/试剂更换周期、泵管/单向阀/注射器/阀/电池寿命、报警默认上下限、仪表空气压力、输出/继电器/通信参数或备件号；按铭牌和随机手册核对，不跨品牌/型号/原理（高锰酸盐指数 CODMn、实验室或便携式锰仪）套数值。
+- 未知品牌/型号不输出测量范围、检出限、精度/重复性、测量波长、试剂/标液/清洗液配方与浓度、清洗液酸化浓度、样品温度/压力/流量/浊度/颗粒/锰浓度限值、校准/清洗/验证/维护/试剂更换周期、泵管/单向阀/注射器/阀/电池寿命、报警默认上下限、仪表空气压力、输出/继电器/通信参数或备件号；按铭牌和随机手册核对，不跨品牌/型号/原理（高锰酸盐指数
+  CODMn、实验室或便携式锰仪）套数值。
 start: q_symptom
 nodes:
   q_symptom:
@@ -121,87 +122,99 @@ nodes:
         result: o_observation
 outcomes:
   o_unstable_micropump:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——微型泵故障
     finding: 测量结果不稳定/重复性差；可能为微型泵故障（试剂计量不正确或管路中有空气）。
     action: 按随机手册确认试剂计量正确且管路无空气，检查微型泵动作、单向阀堵塞/结垢，按手册清洁或更换；读数不稳定期间改人工监测。
   o_unstable_peristaltic:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——蠕动泵故障
     finding: 测量结果不稳定；可能为蠕动泵（排液/样品泵）故障。
     action: 确认排液泵和样品泵运行正常，检查蠕动泵管卡位、堵塞、老化或泄漏，必要时按随机手册更换泵管。
   o_unstable_valve:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——阀故障
     finding: 测量结果不稳定；可能为样品阀、参比/标液阀或清洗阀动作异常。
     action: 确认样品阀、REF1、REF2、清洗阀均动作正常；检查阀堵塞/泄漏/接线，按随机手册清洁或更换。
   o_unstable_dispenser:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——分配器故障
     finding: 测量结果不稳定；可能为分配器（注射器/分配阀）故障或管路有空气。
     action: 确认分配器活塞充满液体、管路无空气；检查注射器/分配阀泄漏、气泡或堵塞，按随机手册排气、清洁或更换。
   o_unstable_stirrer:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——搅拌器故障
     finding: 测量结果不稳定；可能为搅拌器故障或测量池内无磁力搅拌子/未搅拌。
     action: 检查反应测量池内有无磁力搅拌子、分析过程是否搅拌，清理卡阻或按随机手册处理搅拌器。
   o_unstable_tubing:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——测量池内管路位置不正确
     finding: 测量结果不稳定；可能为测量池内管路位置不正确。
     action: 检查测量池内管路：排液管应在后侧并卡在环槽内，其他管应位于液面以上；按随机手册复位。
   o_unstable_reagent:
-    level: confirmed
+    kind: concluded
     title: 分析结果不稳定——试剂过期
     finding: 测量结果不稳定；可能为试剂过期或试剂瓶空。
     action: 试剂瓶空或过期时按随机手册配制/更换新试剂，不混合新旧试剂；测量前冲洗/灌注所有管路。
   o_result_alarm:
-    level: confirmed
+    kind: concluded
     title: 结果报警——测量结果超出设定上下限
     finding: 结果报警，测量值高于或低于结果报警设定值。
     action: 核对上次校准是否正确（斜率正常）、样品浓度是否合适、测量池是否清洁（必要时清洗），并检查结果报警设置；不自行把报警上下限当通用值。
   o_estop_dispenser:
-    level: confirmed
+    kind: concluded
     title: 急停后分配器停止——需重新初始化分配器
     finding: 按下急停后分配器停止，必须重新启动。
     action: 检查分配器并复位急停，按随机手册在状态/分配器菜单重新启动分配器。
   o_sample_alarm:
-    level: confirmed
+    kind: concluded
     title: 样品报警——分析开始时测量池内无样品
     finding: 分析开始时测量池内未检测到样品。
     action: 检查样品管路来样、堵塞、阀动作、夹管阀软管泄漏或关不严；确认进样充足且光度计工作正常。
   o_no_stream:
-    level: confirmed
+    kind: concluded
     title: 未选择样品流——方法启动时自动序列未选择 stream
     finding: 方法启动时自动序列未选择任何样品流。
     action: 按随机手册在方法/自动序列播放列表中选择一个或多个 stream 后重新启动，核对多流路配置。
   o_dispenser_alarm:
-    level: confirmed
+    kind: concluded
     title: 分配器报警——分配器故障
     finding: 出现分配器报警；可能为分配器故障。
     action: 检查分配器并按随机手册重新启动；检查注射器/阀/管路，仍未恢复联系厂家服务。
   o_air_event:
-    level: confirmed
+    kind: concluded
     title: 事件报警——无压缩空气
     finding: 出现事件报警：无压缩空气。
     action: 检查压缩空气/仪表空气是否连接并开启、压力是否符合随机手册要求；无仪表空气时按现场规程停机并通知合格人员。
   o_di_alarm:
-    level: confirmed
+    kind: concluded
     title: 数字量输入报警——无气压/流量报警（外部部件）
     finding: 出现 DI 报警（无气压、流量报警），可能为外部流量传感器、气压传感器等部件故障。
     action: 检查外部部件连接和状态；不自行拆换外部传感器，按现场规程处理并通知仪表维护人员。
   o_calculation_alarm:
-    level: confirmed
+    kind: concluded
     title: 计算报警——计算结果编程错误或出现无穷大/除零
     finding: 出现计算报警；可能为计算结果编程错误或测得无穷大结果（除零）。
     action: 检查计算公式与测量值（AI），核对是否除零/无穷大；不擅自改写计算公式，必要时联系厂家服务。
   o_battery_discharged:
-    level: confirmed
+    kind: concluded
     title: 显示器电池电量耗尽——时间日期可能丢失
     finding: 显示器电池电量耗尽；断电时时间和日期设置可能丢失。
     action: 由合格人员断电后按随机手册更换显示器电池，重新核对设置日期时间，更换前记录配置并防静电。
   o_observation:
-    level: suspected
+    kind: blocked_on
     title: 现象或原因尚不明确——先核对报警原文与基础信息
     finding: 现有信息不足以确认报警消息、诊断状态、检查结果或现场安全条件。
     action: 保持安全运行，测量异常/报警期间改人工监测；先记录显示/记录中的报警原文、状态画面、设备型号/序列号/量程、上次校准与斜率、试剂/标液/清洗液液位与有效期、样品供给与管路、泵/阀/搅拌/光度计状态、仪表空气压力、维护记录和现场照片；不猜测原因、不拆机、不输出未知型号阈值或备件号。
+    needs: 先完成判别试验并回报结果
+    blocked_on:
+      who: 值班人员
+      what: 现场五项安全观察
+      resume_map:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
+    discriminators:
+    - test: visual-basic
+      outcomes:
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
