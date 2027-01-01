@@ -17,6 +17,7 @@ cause_key、阈值、quote 或案例。
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TREES_DIR = ROOT / "references" / "unknown-trees"
 CATALOG = ROOT / "references" / "catalog.yaml"
 DISCRIMINATORS = ROOT / "references" / "unknown-discriminators.yaml"
+LEGACY_BASELINE = ROOT / "references" / "unknown-legacy-baseline.json"
 
 LEVELS = {
     "confirmed": "已确认",
@@ -187,6 +189,12 @@ def load_discriminators() -> dict[str, dict]:
     """共享判别试验库：未知树 blocked_on 终点按 test id 引用，不各写一遍。"""
     data = yaml.safe_load(DISCRIMINATORS.read_text(encoding="utf-8")) or {}
     return data.get("tests") or {}
+
+
+def load_legacy_baseline() -> dict:
+    if not LEGACY_BASELINE.exists():
+        return {}
+    return json.loads(LEGACY_BASELINE.read_text(encoding="utf-8"))
 
 
 def outcome_level(tree: dict, oid: str) -> str:
@@ -405,6 +413,20 @@ def validate_tree(tree: dict, path: Path, catalog_types: dict[str, dict]) -> lis
             if brand.lower() in low:
                 errs.append(f"通用树不得出现品牌/系列名 {brand!r}: {text[:60]}")
                 break
+
+    # CI 门禁：只拦新增无判别挂起（v1 suspected/teardown 超出冻结基线即失败）
+    if schema_version < 2 and tid:
+        pending = sorted(
+            oid for oid, out in outcomes.items()
+            if isinstance(out, dict) and out.get("level") in ("suspected", "teardown")
+        )
+        allowed = set((load_legacy_baseline().get("trees") or {}).get(tid, {}).get("pending") or [])
+        new_pending = [oid for oid in pending if oid not in allowed]
+        if new_pending:
+            errs.append(
+                f"新增无判别挂起终点（v1 冻结基线外）: {new_pending}；"
+                "请迁移为 schema_version 2 的 blocked_on（带 blocked_on 合同与 discriminators）"
+            )
     return errs
 
 

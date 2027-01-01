@@ -5,6 +5,11 @@
 - `long-shaft-pump.yaml` 升为 `schema_version: 2`：24 个终点改为 `concluded` 9 / `safety_stop` 1 / `blocked_on` 14，全部 `blocked_on` 带 `blocked_on` 合同与 `discriminators`；`o_need_observation` 拆为问题节点 `q_basic_observe` + 挂起终点 `o_observe_blocked`。
 - `scripts/unknown_diagnose.py` 支持 v2 校验与渲染（并列嫌疑保留、必须带判别试验/谁做/结果映射）；v1 树兼容不变；更新 `tests/unknown_paths.jsonl` 11 条长轴路径期望。
 
+## 2027-01-02 — 未知树终点收口统计、CI 基线与最差 10 棵树清单
+- `scripts/stats.py` 增加未知树终点四类占比（concluded / safety_stop / blocked_on / 违规），`docs/STATUS.md` 自动生成“未知树终点收口”一节。
+- 新增 `references/unknown-legacy-baseline.json`，`unknown_diagnose.py --check` 只拦 v1 树新增无判别 suspected/teardown，存量冻结不一次清完。
+- 新增 `scripts/unknown_audit.py` 与 `docs/audits/unknown-tree-endpoints-2027-01-02.md`，按违规终点数量/占比排出最差 10 棵树迁移队列。
+
 > 这里只保留按版本/日期整理的变更摘要；逐任务主审整合记录与历史状态快照已归档到 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)。当前仓库统计以自动生成的 [`docs/STATUS.md`](docs/STATUS.md) 为准。
 
 ## v2.1.0（2027-01-01）并发连锁层与长轴液下泵通用树

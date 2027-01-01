@@ -81,6 +81,38 @@ def compute() -> dict:
     ]
     cascade_sources = sum(len(p.get("sources") or []) for p in cascade_patterns)
 
+    endpoint = Counter()
+    migrated_trees = 0
+    legacy_trees = 0
+    for path in sorted((ROOT / "references" / "unknown-trees").glob("*.yaml")):
+        tree = _load_yaml(path)
+        version = int(tree.get("schema_version") or 1)
+        if version >= 2:
+            migrated_trees += 1
+        else:
+            legacy_trees += 1
+        for out in (tree.get("outcomes") or {}).values():
+            if version >= 2:
+                kind = str(out.get("kind") or "")
+                if kind == "concluded":
+                    endpoint["concluded"] += 1
+                elif kind == "safety_stop":
+                    endpoint["safety_stop"] += 1
+                elif kind == "blocked_on":
+                    endpoint["blocked_on"] += 1
+                else:
+                    endpoint["violation"] += 1
+            else:
+                level = str(out.get("level") or "")
+                if level == "confirmed":
+                    endpoint["concluded"] += 1
+                elif level == "safety":
+                    endpoint["safety_stop"] += 1
+                elif level == "suspected" or level == "teardown":
+                    endpoint["violation"] += 1
+                else:
+                    endpoint["violation"] += 1
+
     prov = load_provenance()
     prov_manuals = prov.get("manuals") or {}
     prov_cases = prov.get("cases") or {}
@@ -131,6 +163,10 @@ def compute() -> dict:
         "case_cit_tiers": dict(case_cit_tiers),
         "provenance_date": prov.get("verified_at", ""),
         "unknown_trees": unknown_trees,
+        "unknown_migrated_trees": migrated_trees,
+        "unknown_legacy_trees": legacy_trees,
+        "unknown_endpoints": dict(endpoint),
+        "unknown_endpoint_total": sum(endpoint.values()),
         "cascade_patterns": len(cascade_patterns),
         "cascade_sources": cascade_sources,
         "tests_total": sum(test_counts.values()),
@@ -143,6 +179,21 @@ def _tier_summary(counts: dict) -> str:
     if counts.get("未登记"):
         parts.append(f"未登记 {counts['未登记']}")
     return "、".join(parts) or "无"
+
+
+def _endpoint_summary(s: dict) -> str:
+    ep = s["unknown_endpoints"]
+    total = max(s["unknown_endpoint_total"], 1)
+    labels = [
+        ("concluded", "concluded（已收口）"),
+        ("safety_stop", "safety_stop（安全停机）"),
+        ("blocked_on", "blocked_on（有判别挂起）"),
+        ("violation", "违规（存量无判别）"),
+    ]
+    return "、".join(
+        f"{label} {ep.get(key, 0)}（{ep.get(key, 0) * 100 / total:.1f}%）"
+        for key, label in labels
+    )
 
 
 def render(s: dict) -> str:
@@ -164,6 +215,12 @@ def render(s: dict) -> str:
         f"- 未知型号通用诊断树：**{s['unknown_trees']} 张**\n"
         f"- 多设备连锁模式（`references/cascade.yaml`）：**{s['cascade_patterns']} 条 active**"
         f"（来源引用 {s['cascade_sources']} 条；无未挂源 draft）\n\n"
+        "## 未知树终点收口（schema v2 口径）\n\n"
+        f"- 已迁移 v2：**{s['unknown_migrated_trees']} 张**；存量 v1：**{s['unknown_legacy_trees']} 张**\n"
+        f"- 终点合计 **{s['unknown_endpoint_total']} 个**："
+        f"{_endpoint_summary(s)}；"
+        "违规=存量 v1 中尚未迁移的 suspected/teardown（无判别合同）；"
+        "CI 只拦新增无判别挂起，存量按树分批迁移。\n\n"
         f"## 来源分层（`references/provenance.yaml`，盘点日 {s['provenance_date']}）\n\n"
         f"- 手册摘录 **{s['manuals']} 份**：{_tier_summary(s['manual_tiers'])}；"
         f"直接引文 **{s['manual_citations']} 条**（{_tier_summary(s['manual_cit_tiers'])}）\n"
