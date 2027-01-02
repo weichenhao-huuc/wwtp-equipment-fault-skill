@@ -768,6 +768,12 @@ cases:
     source_url: http://m.cnreagent.com/show1047652/newsdetail_5167.html
     note: 试剂仪器网（m.cnreagent.com）2022-05-12 第三方耗材汇总文章，把 GLI 3400 / 3700 系列电导率合并列出并给出三种标液货号与“耗材未定期更换影响校准、数据可靠性下降”的通用提示；无具体厂站、故障现象、检查原因和处置结果，非 3400 子系列专项记录，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  lingtai-wwtp-ca80cod-commissioning-report-2020:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: http://gsjrjc.com/upload/files/2020/11/2288542ffc7920e1.pdf
+    note: 安徽亿元环保科技有限公司《灵台县城区生活污水处理厂水污染源在线监测仪器安装调试报告》，2020-10-01，第三方 PDF 托管页（gsjrjc.com，third_party_copy）。报告列厂区进口/出口安装 E+H 分析仪器（苏州）CA80COD，调试日期 2020-09-24 至 09-28，20%/80% 量程 24h 漂移、重复性、示值误差、实际水样比对等考核项均记合格；无故障现象、无故障检查原因、无维修处置，属同型号安装调试验收报告而非故障案例，只作 C3 边界，不挂载、不计覆盖；不把报告“重铬酸钾消解法”及现场设置量程写成手册原文或阈值。
+    excerpt_date: '2027-01-02'
   hach-tu5300-yunnan-waterworks-2018:
     source_tier: manufacturer_article
     verified_at: '2027-01-02'

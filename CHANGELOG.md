@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2027-01-02 任务 214：Endress+Hauser CA80COD 化学需氧量分析仪存量补案例（新增 1 篇无型号弱旁证，1 篇边界）
+
+- 对象：active 线 `cod-analyzer-eh-ca80cod`（27 条故障、63 条原因、0 条同型号四要素案例；原有 4 条无品牌/无型号跨品牌弱旁证保持不动）。按 8 类渠道逐类复核，未发现 CA80COD 同型号四要素公开现场故障案例；不新增原因、不改条目、不硬挂。
+- 新增 1 篇跨品牌/无型号弱旁证：`references/cases/kwzk-cod-metering-failure-light-barrier-fouling-2025.md`（KWZK 科威自控集团 2025-03-10 企业门户文章，正文只写“光度比色法化学需氧量分析仪”，未确认 CA80COD；报定量失败报警、计量管光源处白色附着物遮挡无法定量、清除后报警消失；仅旁证 372 定量失败/进样过程错误，挂 `cod-analyzer-eh-ca80cod-metering-failure` c1，不计型号级覆盖，`industry_media`，已登记 `references/provenance.yaml`）。
+- 新增 1 篇 C3 边界记录：`references/case-boundaries/lingtai-wwtp-ca80cod-commissioning-report-2020.md`（灵台县城区生活污水处理厂 CA80COD 安装调试报告，同型号但为验收报告，各项考核合格、无故障事件，不挂载、不计覆盖，`third_party_copy`，已登记 `references/case-boundaries/provenance.yaml`）。
+- 文档：`references/catalog.yaml` 本线 note 同步为 5 条弱旁证；`docs/roadmap.md` 更新案例/边界计数（416→417 篇案例、123→128 篇边界，含并发任务 213 的 4 篇边界）并记录任务 213/214；`CHANGELOG.md` 新增任务 214 条目；全量校验通过。
+
 ## 2027-01-02 任务 212：Hach 3400 系列接触式电导率传感器存量补案例（0 案例，3 篇边界）
 
 - 对象：active 线 `conductivity-analyzer-hach-3400`（16 条故障、20 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + Hach 3400 系列（3422/3433/3444/3455）接触式电导率传感器 + 本线 20 条故障/警告（ADC 失败、校准进行中/到期/未校准、电导率过高/过低、零点过高/过低、温度过高/过低、测量超范围、传感器缺失、更换提醒、输出保持、线性温度补偿/补偿表超范围等）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
