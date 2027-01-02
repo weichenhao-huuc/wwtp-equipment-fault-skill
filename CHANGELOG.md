@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2027-01-02 任务 210：Endress+Hauser CA76NA 钠离子分析仪存量补案例（0 案例，3 篇边界）
+
+- 对象：active 线 `sodium-analyzer-eh-ca76na`（15 条故障、19 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + CA76NA + 钠离子分析仪本体故障/诊断（E1 初始浓度或 MBF 通道、E2 ∆U 过高、E3 标定重复性、E4/E5 钠电极斜率、E6/E7 pH 电极斜率、E10 无样品、E20 超限、E30/E31 无标液、E32 pH 过低、调试首次标定误差、更换标液后管路空气、H+ 干扰等）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
+- 新增 3 篇 C3 边界记录并在 `references/case-boundaries/provenance.yaml` 登记：`endress-ca76na-product-page-2027.md`（E+H 官网产品介绍页，正向说明与选型参数，无现场故障，`manufacturer_article`）；`ainstru-eh-ca76na-product-page-2027.md`（阿仪科技第三方产品页，服务案例为匿名模板化 EH-ONLINE 通用应用，未写 CA76NA 型号与现场故障，`third_party_copy`）；`huaneng-mall-ca76na-listing-2027.md`（华能商城 CA76NA-AAAD6E41/AAAE1E41 上架商品页，仅目录/供货信息，无故障四要素，`official_public`）。
+- 文档：`docs/roadmap.md` 更新边界记录 115→119 篇（含并发任务 209 的 1 篇与任务 210 的 3 篇）并记录任务 209/210；`CHANGELOG.md` 新增任务 210 条目；全量校验通过。
+
 ## 2027-01-02 任务 208：Endress+Hauser CA80CR 六价铬分析仪存量补案例（0 案例，3 篇边界）
 
 - 对象：active 线 `chromium-analyzer-eh-ca80cr`（21 条故障、61 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + CA80CR + 六价铬分析仪设备类故障/常规诊断（标定失败、比色皿污染、光度计故障、无样品、液体不足、泵管/过滤垫寿命、泄漏检测、冷却/加热温度等）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
