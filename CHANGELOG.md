@@ -13,6 +13,7 @@
 - 按审计清单人工细化前 3 棵高风险树（`dry-powder-dosing`、`dry-scrubber`、`bar-screen`）的 `blocked_on` 判别试验与结果分支；共享判别试验库扩充至 32 条（新增加药参数/供水/输入信号/阀门/驱动/总线/机械卡阻/安装边界/系统静压/工况/介质/风机机械/电机/格栅机械控制工艺等试验）。
 - 继续人工细化 `air-operated-diaphragm-pump`、`dissolved-air-flotation`、`sodium-hypochlorite-generator` 共 55 个 `blocked_on` 合同（气动隔膜泵液端/空气阀拆检、溶气泵/真空/刮渣/排泥/加药/出水工艺、次氯酸钠发生器安全联锁/氢气/空气流量/盐度电极），共享判别试验库扩充至 52 条。
 - 完成审计队列最差 10 棵树的 `blocked_on` 合同人工细化：本轮处理 `bio-odor-control`、`roots-blower`、`centrifugal-blower`、`fiber-disc-filter` 共 58 个终点（生物床/活性炭床/分析仪、罗茨与离心风机拆检/承压安全阀/转向、纤维转盘滤布/反洗/液位仪表），共享判别试验库扩充至 67 条；最差 10 棵累计 178 个 `blocked_on` 全部改为针对性试验与结果分支。
+- 继续细化 `submersible-sewage-pump`、`integrated-dosing-system`、`gate-valve`、`uv-disinfection` 共 55 个 `blocked_on` 合同（潜污泵吊泵/密封/过载测量、加药系统吸程/背压/阻尼器/控制与现场检查、闸阀阀板/密封面/密封试验/水锤汽蚀、UV灯管/石英套管/UVT/流量/冷却/信号/擦拭系统），共享判别试验库扩充至 84 条；累计完成 14 棵树 233 个 `blocked_on` 的人工细化。
 
 > 这里只保留按版本/日期整理的变更摘要；逐任务主审整合记录与历史状态快照已归档到 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)。当前仓库统计以自动生成的 [`docs/STATUS.md`](docs/STATUS.md) 为准。
 
