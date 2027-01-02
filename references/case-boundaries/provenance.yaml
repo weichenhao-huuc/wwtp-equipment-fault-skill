@@ -858,3 +858,9 @@ cases:
     source_url: http://jssl.paperopen.com/OA/pdfdow.aspx?Sid=202404015
     note: 何云轩、李扬、陈宇潮、沈炜皓、张歆《PLC 在螺杆式启闭机预防螺杆压弯保护中的应用》，《江苏水利》2024 年第 4 期第 66–69 页，文章编号 1007-7839（2024）04-0066-0004；以匿名“淮河入江水道某进水闸”螺杆式启闭机改造为例，分析下行卡阻（门槽/底板异物或下限位开关未及时动作）可致螺杆压弯、电动机过载，提出拉绳编码器+PLC 测速断电保护并做短接限位开关试验；未写厂家/型号（不能确认江苏蔚联 QLD），无具名站、无实际故障检查修复过程，开关未动作不等于凸轮松动/微动开关损坏，不能挂行程控制、电机烧毁等任一 cause；只作 C3 边界，不挂载、不计覆盖，文中 200 mm/r、4 mm/s、40 Hz、200 mm/min、1.5 mm 等为示例试验参数与整定值，不套用。
     excerpt_date: '2027-01-02'
+  hach-ezsc-mineral-water-manganese-application-2025:
+    source_tier: official_pdf
+    verified_at: '2027-01-02'
+    source_url: https://cdn.hach.com/7FYZVWYB/at/bsv4cp79jh545x87nsr48tw/DOC0405210274.pdf
+    note: Hach 官方公开文章《Iron and Manganese Analysis in Mineral Water Industry》（文档号 DOC0405210274，未标日期，检索平台标注 2025-10）；介绍矿泉水行业铁锰监测与去除工艺，表中列 EZ1025sc（450 nm 甲醛肟比色法，典型量程 0.01–0.5 mg/L），并泛述自动校准/清洗/报警和试剂监测；无具名厂/站、无故障现象/检查原因/处置结果，未写 EZ2725sc，只作 C3 边界，不挂载、不计覆盖，文中典型量程不得写成该线通用参数。
+    excerpt_date: '2027-01-02'
