@@ -880,4 +880,14 @@ cases:
     verified_at: '2027-01-02'
     source_url: https://www.zyktservice.com/shanghai/26184.html
     note: 京乐企服 2026-09-20 文章《上海青浦区某广场｜冷却塔减速机轴承损坏更换：从异响诊断到满载试车》，商业维修服务商官网案例文，未署名；匿名“某商业广场”，无品牌/系列/型号/设备编号，不能确认上海斯频德 CT/CTT；现象为异常声响/振动，解体见减速机轴承卡滞点蚀、电机轴承间隙变大、皮带磨损松弛；处置为更换轴承/电机轴承/皮带、复位找正试运，但原文自述具体检修记录需补录；匿名项目且证据链不完整，不能挂 abnormal-noise c1/c2，只作 C3 边界，不挂载、不计覆盖。
+  tongxiang-guoyuanqiao-2009-cooling-water-retrofit:
+    source_tier: industry_media
+    verified_at: '2027-01-02'
+    source_url: https://m.dowater.com/jishu/2009-10-12/14242.html
+    note: 中国污水处理工程网 2009-10-12 技术文章《臭氧发生器循环冷却水系统改造案例》，未署个人作者及原刊；桐乡市果园桥水厂 WEDECO CFL-10 ×2、OZONIA SMO750 ×1（非 ProMinent OZMa），外部直流冷却水压力波动/夏季高温/微生物结垢腐蚀导致臭氧发生器跳闸，2006 年改为内/外循环闭式冷却水系统，运行三个多月未再因冷却水跳闸；无 OZMa 12-r8 冷却水出口 >45 °C 或温度过高报警、无 12-r18 流量最低值报警记录，处置为外部冷却水系统改造而非 OZMa 主机处置，不能挂 12-r8 或 12-r18，只作 C3 边界，不挂载、不计覆盖，原文温度/流量/换热面积等不套用。
     excerpt_date: '2027-01-02'
+  taihe-refinery-2023-ozone-generator-water-ingress:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: http://www.yycljd.com/OASubCompany/informationdetails?id=3505
+    note: 岳阳长炼机电工程技术有限公司官网 2023-07-11 张捷（塔维分公司）《连续作战 保一池碧水》；塔河炼化 2# 污水三套臭氧发生器 B 套过电流跳闸、罐内进水，解体清洗 500 多根电极玻璃管、干燥回装后臭氧产量 4.0 kg/h、VOC 达标；品牌/系列/型号未写，过电流未说明为 HS 变压器初级电流，OZMa 故障表无“罐内进水/工艺操作进水”原因及电极管清洗处置，不能挂 12-r10 或 12-r19，只作 C3 边界，不挂载、不计覆盖，原文数值/数量不套用。
