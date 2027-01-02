@@ -846,3 +846,9 @@ cases:
     source_url: https://bdih-download.endress.com/files/DLA/005056A500261ED988F873AAB941D62E/SD02143CEN_0218.pdf
     note: Endress+Hauser 官方 BDIH Download 托管 CY80HA 试剂配制专用说明（SD02143C/07/EN/02.18，71429981，2018-12-03），适用 Liquiline System CA80HA；内容为即用型试剂冷藏 3 个月、因试剂着色渐增需每月零点校准、配制步骤与正常颜色紫色无味；仅试剂配制与储存说明，无故障事件/检查原因/处置结果，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  haowen-water-pipeline-avk-soft-seal-gate-valve-2023:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.haoqikan.com/haowen/50910.html
+    note: 好期刊网 2023-09-27 转载的给水管道工程范文（未署作者/原刊），某未具名给水输水管道测流口安装 DN100 mm AVK 软密封闸阀，原文未写 S36/S570 系列、无该 AVK 闸阀故障现象/检查/处置；仅正向配套提及，其他 DN2400 mm 主蝶阀缺陷不得张冠李戴，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
