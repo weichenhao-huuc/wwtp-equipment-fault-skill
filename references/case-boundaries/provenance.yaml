@@ -750,3 +750,21 @@ cases:
     source_url: https://www.hach.com.cn/case/ez3004lulizizai
     note: Hach 中国官网案例《EZ3004 氯离子在石化企业空分空压装置透平凝液中的应用》（2022-12-05）；某石化企业空分空压装置 4 台旧版 EZ3004 氯离子分析仪 2021–2022 正向运行，称数据异常由前端工艺导致、仪表稳定，非本线 EZ3005sc，且无分析仪故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  hach-china-3400-product-page-2027:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/product/shuzihua3400
+    note: 哈希（HACH）中国官网 GLI 3400 系列接触式电导率传感器产品页，正向介绍 3422/3433/3444/3455 子系列、材质/安装方式、DRY-CAL 校准方法与资料下载；无具体厂站、故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  ainstru-hach-3400-product-page-2027:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.ainstru.com/product/hach/3400.html
+    note: 阿仪科技（ainstru.com）第三方 HACH 3400 产品页，自述来源为哈希水质网站公开信息；服务案例栏为匿名、模板化“控制器和传感器”通用应用（市政/食品/化工/电力），未写 3400 系列/子型号、具体厂站、时间、故障现象、检查原因与处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  cnreagent-hach-3400-consumables-2022:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: http://m.cnreagent.com/show1047652/newsdetail_5167.html
+    note: 试剂仪器网（m.cnreagent.com）2022-05-12 第三方耗材汇总文章，把 GLI 3400 / 3700 系列电导率合并列出并给出三种标液货号与“耗材未定期更换影响校准、数据可靠性下降”的通用提示；无具体厂站、故障现象、检查原因和处置结果，非 3400 子系列专项记录，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
