@@ -576,3 +576,45 @@ cases:
     source_url: https://www.hach.com.cn/case/tssti7sczaixian
     note: Hach 中国官网《TSS Ti7 SC在线浊度/悬浮物分析仪在工业浓盐水中的应用》（2019-07-19），江苏某匿名化工厂精制盐水工段（55–60 ℃ 饱和盐水）试用 TSS Ti7 SC（LXV330.99.10002），与实验室 SS 称重比对误差均在 20% 以内、运行正常；TSS Ti7 SC 为工业异场景正向试用，无传感器故障四要素，厂名匿名且非市政污水，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  hach-ldo-sc-model-2-odu-vip-cap-water-ingress-2026:
+    source_tier: official_pdf
+    verified_at: '2027-01-02'
+    source_url: https://digitalcommons.odu.edu/cgi/viewcontent.cgi?article=1228&context=cee_etds
+    note: Old Dominion University 硕士学位论文（Hailey Bradshaw，2026-08），同型号 Hach LDO sc Model 2 低溶解氧测试平均相对误差 >100%，更换传感器帽后仍不确定且探头因进水和温度读数偏低 3–5 °C 废弃；无 RED/BLUE AMPL LOW/HIGH、CAP CODE FAULT、EEPROM、TEMP >50 C/<0 C 六类报警对应 cause，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  northport-wwtp-ldo-sc-model-2-probe-quote-2024:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://villageofnorthport.net/wp-content/uploads/2024/08/NLTUA-PACKET-MAY-2024-1.pdf
+    note: Northport/Leelanau Township Utilities Authority 2024-05 会议资料包及 Hach 报价 Q719128，旧 DO 探头失效且与 SC4500 不兼容，拟采购 Hach LDO sc Model 2（9020000）及帽套件（9021100）；仅采购报价，原因不属本线六类故障，无安装验收结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  sanya-gaoxin-ldo-ii-cap-damaged-2023:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: http://tysy.hncwgk.com/uploadfile/20230704163813882003.pdf
+    note: 三亚环境投资集团有限公司 2023 年资本性支出采购项目清单（第三方托管），高新水质净化厂 Hach LDO II 探头（配 SC200）荧光帽损坏拟采购 2 个；异型号、仅采购清单，无检查原因与更换验收结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-ldo-ii-amplitude-low-faq-2021:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/sc200jierongjie
+    note: 哈希中国支持中心 FAQ（2021-12-20），SC200 接 Hach LDO II 探头蓝光或红光幅值低时更换传感器帽 9021100；异型号、通用 FAQ，无具体厂/站/机和现场确诊/验证结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-ldo2-temp-50c-faq-2026:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/sc1000cerongjie
+    note: 哈希中国支持中心 FAQ（2026-09-22），SC1000 溶解氧探头空气标定偏低、温度显示 50 度，回答猜测 LDO2 温度传感器故障并建议先清洗；无具体厂站、无过程温度 >50 °C 或 TEMP > 50 C 报警确认，也无后续结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  ysi-6600v2-fluorescence-cap-bubble-forum-2026:
+    source_tier: community_ugc
+    verified_at: '2027-01-02'
+    source_url: https://bbs.instrument.com.cn/topic/9583873
+    note: 仪器信息网论坛帖（2026-12-25），YSI 6600V2 多参数水质监测仪 DO 曲线一周内 9→5 mg/L，检查见荧光帽表面白垢与帽内小气泡，换新荧光帽后恢复 8.8 mg/L；跨品牌、论坛 UGC、无具名厂站，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  bromma-wrrf-optical-do-biofilm-faults-2018:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: https://iwaponline.com/wst/article-pdf/78/5/1034/494808/wst078051034.pdf
+    note: Water Science & Technology 78(5):1034-1044（2018），Bromma WRRF 通用 OPT/MEC 溶解氧传感器生物膜污堵与人工划伤试验；无品牌型号、非本线六类故障机理与现场维修四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
