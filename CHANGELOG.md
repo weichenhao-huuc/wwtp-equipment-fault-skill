@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2027-01-02 任务 218：Endress+Hauser CA80HA 总硬度分析仪存量补案例（0 案例，2 篇边界）
+
+- 对象：active 线 `hardness-analyzer-eh-ca80ha`（24 条故障、56 条原因、0 条案例）。复核中文/英文/多语种/官网站点与招标验收渠道，未发现 CA80HA 同品牌同型号四要素公开现场故障案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，24 条条目 / 56 条原因维持零案例。
+- 新增 2 篇 C3 边界记录：`references/case-boundaries/endress-ca80ha-cav800-maintenance-kit-2025.md`（E+H 官方 CAV800 维护套件安装说明 71223025，2025-05，仅部件清单与维护说明，无故障事件，`official_pdf`）；`references/case-boundaries/endress-ca80ha-cy80ha-reagent-mixing-2018.md`（E+H 官方 CY80HA 试剂配制专用说明 SD02143C/07/EN/02.18，2018-12-03，仅配制/储存说明，无故障事件，`official_pdf`）。两篇均已登记 `references/case-boundaries/provenance.yaml`，不挂载、不计覆盖。
+- 文档：`docs/roadmap.md` C3 边界计数 132→136（含任务 217 的 2 篇边界与本任务 2 篇）并记录任务 217/218；`CHANGELOG.md` 新增任务 218 条目；全量校验通过。
+
 ## 2027-01-02 任务 216：Endress+Hauser CA80FE 铁离子分析仪存量补案例（0 案例，2 篇边界）
 
 - 对象：active 线 `iron-analyzer-eh-ca80fe`（25 条故障、58 条原因、0 条案例）。按 8 类渠道复核，未发现 CA80FE 同品牌同型号四要素公开现场故障案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，25 条条目 / 58 条原因维持零案例。

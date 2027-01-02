@@ -834,3 +834,15 @@ cases:
     source_url: https://www.endress.com/en/endress-hauser-group/Case-studies-application-notes/swas-getec
     note: Endress+Hauser 官方案例研究（CA80SI 文档列表版本 10/22，2022-10；网页未标具体日期），瑞士 Muttenz（Schweizerhalle）GETEC PARK.SWISS AG 能源中心水/蒸汽回路 SWAS 面板，产品栏列出 Liquiline System CA80SI（同型号）测硅酸盐；正向应用与系统级收益，无 CA80SI 故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖；不把 SWAS 其他仪表或系统问题拼入本线。
     excerpt_date: '2027-01-02'
+  endress-ca80ha-cav800-maintenance-kit-2025:
+    source_tier: official_pdf
+    verified_at: '2027-01-02'
+    source_url: https://bdih-download.endress.com/file/005056A5E3831FE08DDF5B1E7087B9B3/71223025%20Anleitung%20Kits%20CAV800%20Wartung%202025-05.pdf
+    note: Endress+Hauser 官方 BDIH Download 托管 CA80 维护套件 CAV800 安装说明（文件 71223025，2025-05）；列 CA80HA 对应 CAV800-R2 年度维护套件、维护作业与间隔提醒、CA80HA 光度计软管 125 mm；仅维护部件清单与操作说明，无具名厂站、故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖；不把套件内容/软管长度写成故障原因、备件寿命或维修步骤。
+    excerpt_date: '2027-01-02'
+  endress-ca80ha-cy80ha-reagent-mixing-2018:
+    source_tier: official_pdf
+    verified_at: '2027-01-02'
+    source_url: https://bdih-download.endress.com/files/DLA/005056A500261ED988F873AAB941D62E/SD02143CEN_0218.pdf
+    note: Endress+Hauser 官方 BDIH Download 托管 CY80HA 试剂配制专用说明（SD02143C/07/EN/02.18，71429981，2018-12-03），适用 Liquiline System CA80HA；内容为即用型试剂冷藏 3 个月、因试剂着色渐增需每月零点校准、配制步骤与正常颜色紫色无味；仅试剂配制与储存说明，无故障事件/检查原因/处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
