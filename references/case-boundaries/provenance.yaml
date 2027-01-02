@@ -875,3 +875,9 @@ cases:
     source_url: https://www.ofwat.gov.uk/wp-content/uploads/2026/05/WwTW-Inlet-Works-Technical-Note_Final.pdf
     note: 英国水监管机构 Ofwat《Wastewater Inlet Works – A Technical Guide》（March 2026，PDF 2026-05 上传）通用技术指南，介绍进水泵站沉砂（含涡流沉砂池原理）、泵/格栅/液位流量监测、失效模式与 BAU 维护/翻新改造活动；未提 SPIRAC/SPIROSEP/VGXX，无具名厂站、无故障事件、无检查原因、无处置结果，仅泛提更换老化电机/叶轮、检修轴承/齿轮箱，不能映射本线 22 条原因；只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  zyktservice-2026-qingpu-cooling-tower-bearing:
+    source_tier: industry_media
+    verified_at: '2027-01-02'
+    source_url: https://www.zyktservice.com/shanghai/26184.html
+    note: 京乐企服 2026-09-20 文章《上海青浦区某广场｜冷却塔减速机轴承损坏更换：从异响诊断到满载试车》，商业维修服务商官网案例文，未署名；匿名“某商业广场”，无品牌/系列/型号/设备编号，不能确认上海斯频德 CT/CTT；现象为异常声响/振动，解体见减速机轴承卡滞点蚀、电机轴承间隙变大、皮带磨损松弛；处置为更换轴承/电机轴承/皮带、复位找正试运，但原文自述具体检修记录需补录；匿名项目且证据链不完整，不能挂 abnormal-noise c1/c2，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'

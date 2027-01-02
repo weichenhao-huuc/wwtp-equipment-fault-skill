@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2027-01-02 任务 225：上海斯频德 CT/CTT 螺杆式逆流冷却塔存量补案例（1 篇跨型号弱旁证，1 篇边界）
+
+- 对象：active 线 `cooling-tower-sprintf-ct`（3 条故障、8 条原因、原 0 条案例）。复核中文、英文、期刊、政府采购/维保、厂商与行业媒体公开渠道，未发现上海斯频德 CT/CTT 同品牌同系列四要素公开案例；新增 1 篇同品牌名称但不同法人主体、系列/型号未明写的跨型号弱旁证，仅覆盖 1/8 原因，不计同型号/型号级覆盖。
+- 新增案例 `references/cases/sprintf-cub-cooling-tower-belt-slip-2025.md`（case_id `sprintf-cub-cooling-tower-belt-slip-2025`）：制冷快报 2025-08-12《售后服务快速响应解难题，获得客户高度认可》（“斯频德”供稿，`industry_media`）。服务方为大连斯频德环境设备有限公司（非本线手册主体上海斯频德），表扬信确认客户为江苏金斯瑞生物科技有限公司 CUB 冷却塔项目，未写 CT/CTT 系列/型号；现象为降温效果不佳及风机异响，现场判断皮带张力过松导致电机电流减小、风机叶片“丢转”（打滑）、风量不足，现场调节皮带张力后转速与风量提升、恢复降温工况。在 `references/faults/cooling-tower-sprintf-ct-fan-not-running-reverse.yaml` c4（风机皮带断开、裂纹或打滑）新增 case 来源，并登记 `references/provenance.yaml`；不挂其余 c1/c2/c3/c5，不挂冷却能力条目 c1，不套数值/日期/步骤，明确为非型号级弱旁证。
+- 新增 1 篇 C3 边界记录：`references/case-boundaries/zyktservice-2026-qingpu-cooling-tower-bearing.md`（京乐企服 2026-09-20《上海青浦区某广场｜冷却塔减速机轴承损坏更换：从异响诊断到满载试车》，`industry_media`）：匿名某商业广场、无品牌/系列/型号，混述减速机本体/减速机轴承/电机轴承/皮带磨损，且原文自述具体检修记录需补录，不能挂 `abnormal-noise` c1/c2，只列边界。已登记 `references/case-boundaries/provenance.yaml`。
+- 近失仅记录不建边界：SPX F400 冷却塔用户手册（其他品牌）、通用冷却塔维修教材/上海良一与京乐 FAQ、安庆经开区/京客隆/华润怡宝/南京一院/华润等斯频德冷却塔维保/填料/风机采购公告（无具体故障四要素）；既有 B1–B9 近失不重复。
+- 文档：`references/catalog.yaml` 更新本线 note；`docs/roadmap.md` 更新案例/故障/原因/边界统计（新增 1 篇案例、1 处原因/1 条条目有弱旁证、C3 边界 141→142）并记录任务 225；`docs/STATUS.md` 由 stats 刷新；`CHANGELOG.md` 新增任务 225 条目；全量校验通过。
+
 ## 2027-01-02 任务 224：SPIRAC SPIROSEP® Grit Vortex 旋流沉砂器存量补案例（0 案例，1 篇边界）
 
 - 对象：active 线 `vortex-grit-separator-spirac-spirosep`（7 条故障、22 条原因、0 条案例）。复核英文、中文/型号及政府水务公开来源（含市政议程与监管技术指南），未发现 SPIRAC SPIROSEP VGXX 同品牌同系列/同型号四要素公开现场故障案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，7 条条目 / 22 条原因维持零案例。
