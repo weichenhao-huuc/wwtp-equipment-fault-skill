@@ -798,3 +798,15 @@ cases:
     source_url: https://www.tceq.texas.gov/downloads/drinking-water/plan-technical-review/challenge-studies/pws-cg_travis_co_20240508_clarification.pdf
     note: 美国得州 TCEQ 公开技术审查/澄清函（2024-05-08），TU5300 sc 作为膜过滤替代浊度监测方法的比对与加标回收率审查，个别 spike recovery 超 90–110% 但结论为方法满足 0.15 NTU 范围要求；非分析仪故障事件，无四要素，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  endress-pasfrost-ca80ph-industrial-wwtp-2019:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://bdih-download.endress.com/files/DLA/005056A500261EDA9AD2E1E230807AA4/CS01610C_Phosphate%20monitoring%20at%20Pasfrost.pdf
+    note: Endress+Hauser 官方案例研究 CS01610C/07/EN/01.19（PDF 与中文案例页均未标具体发布日期），比利时 Passendale 的 Pasfrost NV 冷冻蔬菜加工厂工业废水处理装置安装两台 CA80PH 正磷酸盐分析仪（同型号），测厌氧后与反硝化后磷酸盐，正向合规应用；无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖；不把文中 3 mg/L、0.75 mg/L 排放限值与 250 m³/h 处理能力写成手册量程/阈值。
+    excerpt_date: '2027-01-02'
+  endress-tu-darmstadt-ca80ph-orthophosphate-study:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://bdih-download.endress.com/files/DLA/005056A500261EEA97D95F030A66C620/WP01112C_EN_1.19_On_the_trail_of_orthophosphate.pdf
+    note: Endress+Hauser 官方技术白皮书 WP01112C_EN_1.19（Dr Petra Gahr，PDF 正文未标具体发布日期），德国 TU Darmstadt 试验污水处理厂生物反应器出水 CA80PH 正磷酸盐分析仪约四个月长期测量，与实验室 DIN EN ISO 6878 钼蓝法比对结果均值差异不显著；原文 measured value fluctuations 为在线与实验室平行测定的测量波动而非故障，无故障四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
