@@ -720,3 +720,27 @@ cases:
     source_url: https://www.research-collection.ethz.ch/bitstream/20.500.11850/518961/3/1-s2.0-S0043135421010526-main.pdf
     note: Walpen, Joss & von Gunten, Water Research 209 (2022) 117858，DOI 10.1016/j.watres.2021.117858；瑞士苏黎世 Werdhölzli 市政污水厂臭氧工段进水使用同型号 Endress+Hauser CA80NO 在线亚硝酸盐监测，在线浓度 0.06–0.33 mgN/L、呈日变化；同型号有具体厂/站/机但无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  jigang-gas-power-apa6000-alkalinity-2005:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: http://fs.gongkong.com/files/technicalData/200901/2009011214262400003.pdf
+    note: 《哈希水质分析通讯》2005 年 10 月 Hach 客户通讯/项目应用文（北京安恒公司提供资料）；济钢集团济钢动力厂在济钢燃气发电厂净环水系统使用 HACH 碱度 APA6000 等在线分析仪做循环水正向监测，仅有正向应用效果，无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  endress-ca76na-product-page-2027:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.endress.com.cn/zh/Field-instruments-overview/yetifenxi/ca76na
+    note: Endress+Hauser 中国官网 CA76NA 钠离子分析仪产品页，正向说明测量原理、量程、过程条件、应用领域、备件与资料下载；无具体厂站、故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  ainstru-eh-ca76na-product-page-2027:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.ainstru.com/product/1318798-ca76na.html
+    note: 阿仪科技（ainstru.com）第三方 CA76NA 产品页，自述来源为 Endress+Hauser 网站公开信息；服务案例栏为匿名、模板化 EH-ONLINE 通用应用（市政/食品/化工/电力），未写 CA76NA 型号、具体厂站、时间、故障现象、检查原因与处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  huaneng-mall-ca76na-listing-2027:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://mall.ec.chng.com.cn/item?price=0&productId=24116351
+    note: 华能商城 E+H CA76NA-AAAD6E41 钠离子分析仪上架商品页（同商城另有单通道 CA76NA-AAAE1E41），仅列物料编码、规格型号、适用范围与供应商，无具体厂站、故障现象、检查原因和处置结果，非采购/中标公告，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
