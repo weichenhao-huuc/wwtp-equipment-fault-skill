@@ -558,3 +558,21 @@ cases:
     source_url: http://sthj.pingliang.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileName=%E5%9F%8E%E5%8C%BA%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86%E5%8E%82%EF%BC%88COD%E3%80%81%E6%80%BB%E7%A3%B7%E3%80%81%E6%B0%A8%E6%B0%AE%E3%80%81PH%EF%BC%89.pdf
     note: 平凉市生态环境局公开的庄浪县城区生活污水处理厂污染源自动监控设施自主验收公告（2023-04-03），出水口因旧总氮设备老化无法准确稳定测量，更换 E+H CA80TN 1 台，2022-05-23 安装、06-15 至 18 调试合格、06-19 起 168 小时试运行正常；CA80TN 为新机验收无故障，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-01'
+  wioa-2022-yarra-valley-tss-reliability:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: https://wioa.org.au/wp-content/uploads/2025/01/2022_VIC_WIOA_Conf_James_Portlock.pdf
+    note: WIOA Victoria Conference 2022 会议论文（James Portlock, Yarra Valley Water），澳大利亚墨尔本 9 座污水厂约 20 台 TSS/MLSS 在线传感器（4 厂商、2 测量原理，参考文献列 WTW、Endress+Hauser、Cerlic，无 Hach TSS sc）；记录读数失准/校准间漂移，原因为单点直线校准曲线不适合混合液，改多斜率曲线后 80% 以上结果误差 <10%。跨品牌、无 Hach TSS sc 及本线表 1/表 2 报警代码，原因不在本线 cause 表，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-tissue-mills-tss-sc-fiber-loss-2023:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://cdn.bfldr.com/7FYZVWYB/at/fhfhzwbw6mcpwxqp5gcst6h/DOC0435330773.pdf
+    note: Hach 官方案例文《Fiber Loss Challenges at Tissue Mills》（DOC043.53.30773.Aug23，2023），美国东南部匿名纸巾厂在每台纸机废水流及排水沟筛前安装 6 台带擦拭器 Hach TSS sc + SC200；原文只写旧循环采样方案堵塞/泡沫问题及安装后的纤维流失与排水量改善，无 TSS sc 传感器故障、报警或维修处置，耗材更换仅属服务协议范围；匿名且无故障四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-tss-ti7-brine-2019:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/case/tssti7sczaixian
+    note: Hach 中国官网《TSS Ti7 SC在线浊度/悬浮物分析仪在工业浓盐水中的应用》（2019-07-19），江苏某匿名化工厂精制盐水工段（55–60 ℃ 饱和盐水）试用 TSS Ti7 SC（LXV330.99.10002），与实验室 SS 称重比对误差均在 20% 以内、运行正常；TSS Ti7 SC 为工业异场景正向试用，无传感器故障四要素，厂名匿名且非市政污水，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'

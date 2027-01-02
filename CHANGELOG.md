@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2027-01-02 任务 202：Hach TSS sc 悬浮物/污泥浓度传感器存量补案例（0 案例，3 篇边界）
+
+- 对象：active 线 `suspended-solids-analyzer-hach-tss-sc`（7 条故障、11 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名污水厂 + Hach TSS sc 系列 + 表 1/表 2 报警或告警 + 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
+- 新增 3 篇 C3 边界记录并在 `references/case-boundaries/provenance.yaml` 登记：`wioa-2022-yarra-valley-tss-reliability.md`（WIOA Victoria Conference 2022 会议论文，Yarra Valley Water 9 座污水厂 TSS/MLSS 传感器，跨 4 厂商、2 原理，无 Hach TSS sc，问题是单点/多斜率校准曲线而非本线报警原因，`journal_article`）；`hach-tissue-mills-tss-sc-fiber-loss-2023.md`（Hach 官方纸巾厂 TSS sc 正向应用，匿名纸厂，无传感器故障四要素，`manufacturer_article`）；`hach-china-tss-ti7-brine-2019.md`（Hach 中国 TSS Ti7 SC 工业浓盐水正向试用，匿名化工厂、工业异场景，无故障四要素，`manufacturer_article`）。
+- 文档：`docs/roadmap.md` 更新边界记录 88→91 篇并记录任务 202 边界清单；`validate.py` 1287/1287 全通过。
+
 ## 2027-01-02 补 1 篇公开维修案例（Grundfos CR 运行异响—清理叶轮异物）
 
 - 新增案例 `references/cases/suqian-jintianhu-cr-noise-foreign-object.md`：宿迁供水公司官网“员工天地”《金田湖畔增压水泵拆修小结》（机电设备部 曹锴，原页未标注发布日期，`official_public`）。对象金田湖畔一台增压泵，原文仅称“格兰富CR泵”（同品牌同系列、非具体型号级）；前期运行有异响，拆修时清理叶轮中的异物，两次调整后达到预想运行效果。
