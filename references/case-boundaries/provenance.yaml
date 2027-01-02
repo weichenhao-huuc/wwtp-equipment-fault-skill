@@ -768,3 +768,27 @@ cases:
     source_url: http://m.cnreagent.com/show1047652/newsdetail_5167.html
     note: 试剂仪器网（m.cnreagent.com）2022-05-12 第三方耗材汇总文章，把 GLI 3400 / 3700 系列电导率合并列出并给出三种标液货号与“耗材未定期更换影响校准、数据可靠性下降”的通用提示；无具体厂站、故障现象、检查原因和处置结果，非 3400 子系列专项记录，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  hach-tu5300-yunnan-waterworks-2018:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/case/tu5300sczhuoduy
+    note: Hach 中国官网工程案例《TU5300 sc 浊度仪在自来水厂出厂水中的应用》（2018-11-13）；云南某设计规模 36 万 m3/d 自来水厂出厂水安装 1 台 TU5300 sc，连续两个多月无维护仍保持稳定工作，同型号正向应用，无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-tu5300-czech-raw-water-evaluation-2019:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://cdn.hach.com/7FYZVWYB/at/5488f48rc5wpk8htm5ts9n/DOC0435230427.pdf
+    note: Hach 应用研究文 DOC043.52.30427（2019-04），捷克某地表水厂原水 4 个月评估 TU5300 sc+ACM（纤维擦拭器），小瓶 115 天保持清洁；流量波动源于厂内检修样品损失后手动球阀恢复，无分析仪故障/报警/维修及四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  jiahuazhongxin-tu5300-water-ingress-pump-2024:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.jiahuazhongxin.com.cn/news/1543.html
+    note: 北京嘉华众信官网《故障解析-HACH哈希TU5300报警进水& 泵电流?》（2024-03-24），第三方服务商通用故障解析短文，配图 sc200“进水/泵电流”与 TU5300 内部，仅列可能原因和通用排查/解决建议；无具体厂站、时间、位号、实际检查记录与修后验证，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  tceq-tu5300-travis-county-clarification-2024:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://www.tceq.texas.gov/downloads/drinking-water/plan-technical-review/challenge-studies/pws-cg_travis_co_20240508_clarification.pdf
+    note: 美国得州 TCEQ 公开技术审查/澄清函（2024-05-08），TU5300 sc 作为膜过滤替代浊度监测方法的比对与加标回收率审查，个别 spike recovery 超 90–110% 但结论为方法满足 0.15 NTU 范围要求；非分析仪故障事件，无四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
