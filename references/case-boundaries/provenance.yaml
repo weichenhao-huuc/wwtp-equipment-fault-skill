@@ -654,3 +654,21 @@ cases:
     source_url: https://iwaponline.com/wst/article-pdf/78/5/1034/494808/wst078051034.pdf
     note: Water Science & Technology 78(5):1034-1044（2018），Bromma WRRF 通用 OPT/MEC 溶解氧传感器生物膜污堵与人工划伤试验；无品牌型号、非本线六类故障机理与现场维修四要素，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  native-texas-nursery-filtomat-m104xlp-m106xlp-positive-2017:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://au.amiad.com/case-studies/weed-elimination-for-large-nursery-usa/
+    note: Amiad 官网客户案例《Weed Elimination for Large Nursery, USA》（原页未标注发布日期），美国 Native Texas Nursery 苗圃灌溉安装 M106XLP + M104XLP 电子控制版（2 台、130 micron、2017-02），安装后杂草显著减少、节省人工近 36000 美元、ROI <1 年；同型号同系列但为正向应用，无 Filtomat 本体故障现象、检查原因和维修处置，不满足四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  erie-colorado-amiad-automatic-filter-service-2009:
+    source_tier: industry_media
+    verified_at: '2027-01-02'
+    source_url: https://www.wwdmag.com/case-studies/article/10977241/efficient-filtration
+    note: Water & Wastes Digest 2009-10-23《Efficient Filtration》，美国科罗拉多州 Town of Erie 的 Lynn R. Morgan Water Treatment Plant 使用 Amiad 自动自清洗筛网过滤器（300 micron）和 Amiad EBS screen filter（500 micron）；原文称 9 年服务需求很少、仅更换几个电磁阀和顶部几个 O 型圈、后改用填料一直正常；异系列、无具体型号、饮用水厂场景，无故障现象/诊断/处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  singapore-changi2-amiad-self-cleaning-filter-2021:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://www.cuwa.org.cn/category/hangyeredian/6367.html
+    note: 中国城镇供水排水协会官网 2021-12-13 转载《给水排水》2021 年第 11 期《微滤+反渗透：新加坡樟宜2新生水厂双膜系统运行实践》（朱曜曜、吴云生、安莹玉）；新加坡樟宜2新生水厂设 Amiad（Israel）自清洗过滤系统 11 套、0.5 mm，仅工艺配置与 MF/RO 膜运行清洗数据，无具体型号、无 Amiad 过滤器故障四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
