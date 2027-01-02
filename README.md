@@ -43,6 +43,8 @@ python scripts/cascade.py --match "1号进水泵停了以后，2号泵启停特�
 ├── LICENSE                      # MITNC-1.0（MIT + NO CLAUDE）
 ├── docs/
 │   ├── STATUS.md                # 自动生成的当前统计（单一真源）
+│   ├── one-pager.md             # 产品一页纸：定位、成果、差异、边界与所需支持
+│   ├── demo-3min.md             # 3 分钟演示脚本（真实命令与输出讲法）
 │   ├── roadmap.md               # 后续路线图
 │   ├── framework.md             # 框架与目录设计说明
 │   ├── cascade.md               # 多设备并发/连锁故障层说明、来源表与未启用种子说明
@@ -180,6 +182,8 @@ python scripts/triage.py pump-grundfos-se-sl-no-start --answers "q1=a"
 
 - 版本变更摘要：[`CHANGELOG.md`](CHANGELOG.md)；逐任务主审整合记录与历史状态快照归档在 [`docs/archive/CHANGELOG-history.md`](docs/archive/CHANGELOG-history.md)
 - 后续优先级与待做事项：[`docs/roadmap.md`](docs/roadmap.md)
+- 产品一页纸：[`docs/one-pager.md`](docs/one-pager.md)
+- 3 分钟演示脚本：[`docs/demo-3min.md`](docs/demo-3min.md)
 - 当前仓库统计：[`docs/STATUS.md`](docs/STATUS.md)
 
 ## 免责声明

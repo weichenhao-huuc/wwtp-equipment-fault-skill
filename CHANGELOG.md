@@ -7,6 +7,7 @@
 - 种子：`tests/unknown_paths.jsonl` 60 条入口兜底种子改为 `[原选项, "no_idea"]` 仍落原挂起终点，新增 6 条经网关进入具体现象分支的种子（`up1262`–`up1267`）；路径总数 5445→9241，跳答事实种子 41074→69759；`eval.py` 9767/9767 全过，`stats.py --write` 已同步 `docs/STATUS.md`。
 - 校验：`unknown_diagnose.py --check` 77/77、`--check-paths` 77 类型/9241 路径/1803 终点、`--check-facts` 69759 组全过；`registry_tests.py --check`、`validate.py` 1287/1287、`stats.py --check` 全过。迁移脚本 `scripts/migrate_unknown_observe_gateway.py`；说明见 `docs/audits/unknown-tree-observe-gateway-2027-01-02.md`。
 - 边界：`blocked_on` 总数不变；现场确实无人观察、需要仪表测量或拆检的终点仍按原合同挂起，不为了“清零”编造结论；104 个仅靠 `visual-basic`/`fault-code-crosscheck` 的弱判别终点继续等现场真实数据校准。
+- 产品化整理（不改知识/引擎）：新增 `docs/one-pager.md`（一页纸：定位/成果/差异/边界/所需支持）与 `docs/demo-3min.md`（3 分钟演示脚本，命令与关键输出均实跑核对），README 增加入口链接。
 
 ## 2027-01-02 终点合同去重、分析仪物理判别与试验注册表
 
