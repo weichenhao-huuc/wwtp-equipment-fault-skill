@@ -822,3 +822,15 @@ cases:
     source_url: https://bdih-download.endress.com/files/DLA/005056A500261EEA97D95F030A66C620/WP01112C_EN_1.19_On_the_trail_of_orthophosphate.pdf
     note: Endress+Hauser 官方技术白皮书 WP01112C_EN_1.19（Dr Petra Gahr，PDF 正文未标具体发布日期），德国 TU Darmstadt 试验污水处理厂生物反应器出水 CA80PH 正磷酸盐分析仪约四个月长期测量，与实验室 DIN EN ISO 6878 钼蓝法比对结果均值差异不显著；原文 measured value fluctuations 为在线与实验室平行测定的测量波动而非故障，无故障四要素，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  endress-mpw-ca80si-case-study-2024:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.us.endress.com/_storage/asset/10172170/storage/master/file/53872443/download/CS01947C24EN012400%20-%20MPW%20CA80SI%20Case%20Study.pdf
+    note: Endress+Hauser 官方案例研究 CS01947C24EN012400（2024-12），美国俄亥俄州 Hebron 的 MPW Industrial Services 移动式 UF/RO 水处理系统选用 Liquiline System CA80SI 硅酸盐分析仪（同型号）；原文故障对象是 another manufacturer’s silica analyzers（他厂无品牌无型号，管路漏工艺水到主电路板、频繁启停致反应池染色影响比色准确度），CA80SI 侧只有正向替代结果、无故障四要素，不挂载、不计覆盖、不作跨品牌弱旁证。
+    excerpt_date: '2027-01-02'
+  endress-getec-swiss-ca80si-swas-2022:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.endress.com/en/endress-hauser-group/Case-studies-application-notes/swas-getec
+    note: Endress+Hauser 官方案例研究（CA80SI 文档列表版本 10/22，2022-10；网页未标具体日期），瑞士 Muttenz（Schweizerhalle）GETEC PARK.SWISS AG 能源中心水/蒸汽回路 SWAS 面板，产品栏列出 Liquiline System CA80SI（同型号）测硅酸盐；正向应用与系统级收益，无 CA80SI 故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖；不把 SWAS 其他仪表或系统问题拼入本线。
+    excerpt_date: '2027-01-02'
