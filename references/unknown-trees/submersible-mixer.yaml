@@ -181,10 +181,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查；需要型号手册确认叶轮状态标准。
     discriminators:
-    - test: disassembly-inspect
+    - test: pump-internal-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        叶轮磨损/腐蚀/变形或叶片缺损: 吊出后按厂家资料更换叶轮
+        未见磨损/缺损: 查安装角度、导流环与工况
   o_install:
     kind: concluded
     title: 安装角度/方向/深度不当或支架/浮筒松动移位
@@ -215,10 +215,10 @@ outcomes:
       who: 持证电工/仪表维护人员
       what: 检查供电、保险与接线；转向确认、电流记录和吊出/拆检结果。
     discriminators:
-    - test: wiring-power-check
+    - test: pump-internal-check
       outcomes:
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+        叶轮/导流罩/安装角度异常: 吊出后按厂家资料调整安装或更换叶轮/导流罩
+        叶轮与安装正常: 核对池内流态、回流/曝气量与介质浓度
   o_jam_debris:
     kind: concluded
     title: 叶轮/导流罩被泥块、硬物或缠绕物卡住
@@ -250,10 +250,10 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；电工测量与报警记录。
     discriminators:
-    - test: fault-code-crosscheck
+    - test: drive-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
   o_electrical_motor:
     kind: blocked_on
     title: 电机/绕组/电缆故障嫌疑
@@ -282,11 +282,11 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；电工测量记录或吊出拆检结果。
     discriminators:
-    - test: manual-barring
+    - test: motor-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        供电/接线/保护异常: 由电工修复供电或保护回路
+        电机绕组/绝缘/机械故障: 按手册维修或更换电机
+        电机电气与机械均正常: 均正常 → 查系统阻力、工况或控制指令
   o_bearing_suspected:
     kind: blocked_on
     title: 轴承/轴/减速箱故障嫌疑
@@ -297,10 +297,10 @@ outcomes:
       who: 持证电工
       what: 测电机绝缘电阻；拆检确认；下水前确认密封和绝缘。
     discriminators:
-    - test: insulation-resistance
+    - test: noise-localize
       outcomes:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
+        听诊定位到轴承/减速箱噪声: 按对应部位润滑、更换轴承或拆检减速箱
+        无法定位声源: 吊出后拆检轴承/轴/减速箱
   o_mount_loose:
     kind: concluded
     title: 导轨/支架/浮筒松动导致晃动振动
@@ -337,7 +337,8 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；吊出检查和绝缘测试结果。
     discriminators:
-    - test: fault-code-crosscheck
+    - test: pump-seal-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        油室乳化/油位异常或机械密封渗漏: 吊泵按规程更换机械密封和油
+        电缆入口/管接头渗水: 修复密封或紧固接头 → 复查
+        油室正常且外部未见渗点: 吹干后运行观察，必要时联系厂家拆检

@@ -208,10 +208,10 @@ outcomes:
       who: 设备人员
       what: 分区听诊定位噪声来源；需要型号资料和更换件；修复后试运测振动。
     discriminators:
-    - test: noise-localize
+    - test: disassembly-inspect
       outcomes:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+        叶轮/叶片变形/缺失/断裂/松脱: 停机断电挂牌后检查并更换/修复叶轮或紧固连接件
+        叶轮/叶片外观正常: 查转速、浸没深度与液位工况
   o_immersion:
     kind: concluded
     title: 叶轮浸没深度不当或浮筒倾斜/下沉
@@ -269,10 +269,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点；减速机/轴承拆检或电工测量确认。
     discriminators:
-    - test: leak-trace
+    - test: blower-bearing-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        减速机缺油/轴承磨损或齿轮异常: 停机断电后按手册换油、更换轴承/齿轮
+        轴承与齿轮正常: 查电机、过载保护整定与传动负荷
   o_overload_teardown:
     kind: blocked_on
     title: 外部未发现卡阻，需复查过载保护与传动
@@ -283,11 +283,10 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；运行电流、保护整定值和拆检记录。
     discriminators:
-    - test: manual-barring
+    - test: drive-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
   o_float_loose:
     kind: concluded
     title: 浮筒/支架/绳索松动、腐蚀或倾斜
@@ -318,10 +317,10 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；电工测量/报警记录。
     discriminators:
-    - test: fault-code-crosscheck
+    - test: drive-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
   o_electrical_motor:
     kind: blocked_on
     title: 电气回路或电机故障嫌疑
@@ -350,11 +349,11 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；电工测量记录或拆检结果。
     discriminators:
-    - test: manual-barring
+    - test: motor-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        供电/接线/保护异常: 由电工修复供电或保护回路
+        电机绕组/绝缘/机械故障: 按手册维修或更换电机
+        电机电气与机械均正常: 均正常 → 查系统阻力、工况或控制指令
   o_oil_leak:
     kind: concluded
     title: 减速机/油封处漏油或油位异常

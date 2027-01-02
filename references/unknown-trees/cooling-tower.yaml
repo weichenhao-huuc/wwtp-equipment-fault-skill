@@ -223,6 +223,10 @@ outcomes:
         可盘动: 机械未卡死 → 查电气、工艺或汽蚀
         卡阻: 机械卡阻 → 清理入口或拆检
         无法盘车: 保持停机，安排电工与设备人员联合检查
+    - test: blower-reverse-check
+      outcomes:
+        转向与标识相反: 电工调整相序/接线 → 点动确认后复运
+        转向正确: 转向正常 → 查风量/压力/内部与管路
   o_bearing:
     kind: blocked_on
     title: 风机轴承润滑不良或磨损
@@ -233,10 +237,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查；润滑记录、轴承温度/拆检结果。
     discriminators:
-    - test: disassembly-inspect
+    - test: blower-bearing-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        轴承卡滞/松旷/润滑不良或齿轮磨损: 按手册更换/润滑 → 复装试运
+        轴承与齿轮正常: 复查负荷、内部间隙或温度测点准确性
   o_mount:
     kind: concluded
     title: 风机/电机底脚螺栓、支架或减振垫松动
@@ -253,10 +257,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查；结构和紧固检查记录。
     discriminators:
-    - test: disassembly-inspect
+    - test: installation-boundary-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        塔体/风筒/外壳连接松动或共振: 停机后由责任方紧固/加固连接并调整隔振
+        结构连接正常: 查风机轴承、动平衡与基础
   o_noise_teardown:
     kind: blocked_on
     title: 异响/振动原因未确认，需进一步测振和拆检
@@ -305,10 +309,15 @@ outcomes:
       who: 设备人员
       what: 拆检检查；热负荷、水温和仪表校验记录。
     discriminators:
-    - test: disassembly-inspect
+    - test: performance-test
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    - test: gauge-check
+      outcomes:
+        取压管堵塞/泄漏: 清理/密封取压管 → 复查
+        表计损坏或失准: 校验或更换压力/真空表
+        表计与取压管正常: 属对应工况正常现象或查控制/工艺
   o_cooling_teardown:
     kind: blocked_on
     title: 冷却能力不足原因未确认，需系统复查
@@ -319,10 +328,14 @@ outcomes:
       who: 设备人员
       what: 拆检检查；风量、水量、水温和热平衡记录。
     discriminators:
-    - test: disassembly-inspect
+    - test: performance-test
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    - test: water-supply-check
+      outcomes:
+        供水不足/波动/过滤堵塞: 恢复供水、清洗过滤或调整减压阀 → 复查
+        供水正常: 供水正常 → 查流量计、参数设定或下游设备
   o_makeup:
     kind: concluded
     title: 集水盘液位低、补水不足或补水管/阀异常
@@ -351,10 +364,14 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；液位变化和管路检查记录。
     discriminators:
-    - test: sample-path-check
+    - test: water-supply-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        供水不足/波动/过滤堵塞: 恢复供水、清洗过滤或调整减压阀 → 复查
+        供水正常: 供水正常 → 查流量计、参数设定或下游设备
+    - test: level-path-check
+      outcomes:
+        仪表/开关读数与实液位不一致: 清洁校核或更换液位仪表/开关
+        仪表正常但仍液位上升: 查出水管路/出水堰堵塞与进水量增大
   o_oil_leak:
     kind: concluded
     title: 减速机/轴承座漏油

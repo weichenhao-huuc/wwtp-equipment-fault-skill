@@ -196,10 +196,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查；具体张紧/磨损标准需查型号手册。
     discriminators:
-    - test: disassembly-inspect
+    - test: rake-mechanical-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        刮板卡泥/链条松弛/链轮磨损: 停机清理卡泥、调紧链条或更换磨损链轮/刮板 → 点动试运
+        机械可盘动无明显异常: 查驱动轮同步、张紧与轨道/导向
   o_blade_fault:
     kind: blocked_on
     title: 刮板变形/缺失/松脱、卡泥或离池底间隙过大
@@ -210,10 +210,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查；需要型号手册确认间隙标准。
     discriminators:
-    - test: disassembly-inspect
+    - test: rake-mechanical-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        刮板变形/缺失/松脱或离池底间隙过大: 停机断电挂牌后校正/更换刮板并调整间隙 → 试运
+        刮板与链条正常: 查池底积泥、排泥量与运行周期
   o_sludge_block:
     kind: concluded
     title: 泥斗/排泥管堵塞或排泥阀未开
@@ -230,10 +230,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查；池内观察记录（不下池）、刮板间隙和排泥记录。
     discriminators:
-    - test: disassembly-inspect
+    - test: rake-mechanical-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        刮板变形/间隙大或链条不同步: 停机调整/更换刮板或链条 → 试运
+        刮泥机构未见明显异常: 查池底积泥、排泥阀/排泥周期与进泥量
   o_drive_fault:
     kind: blocked_on
     title: 减速机/轴承/电机故障或过载整定不当
@@ -244,10 +244,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点；减速机/轴承拆检或电工测量确认。
     discriminators:
-    - test: leak-trace
+    - test: filter-drive-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        减速机卡死/漏油/油质异常或齿轮异常: 停机断电挂牌按减速机资料换油/换密封/拆检
+        传动链条/轴承/机械正常: 查电机、过载保护整定与运行负荷
   o_overload_teardown:
     kind: blocked_on
     title: 外部未发现卡阻/驱动异常，需复查负荷与保护
@@ -258,11 +258,11 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；运行电流、保护整定值和清池记录。
     discriminators:
-    - test: manual-barring
+    - test: filter-drive-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        减速机卡死/漏油/油质异常或齿轮异常: 按减速机资料换油/换密封/拆检 → 复运
+        链条松弛/链轮磨损或中心管轴承异常: 调整张紧/更换链轮或轴承 → 点动试运
+        机械可盘动无异常: 查电源/保护/控制回路
   o_track_teardown:
     kind: blocked_on
     title: 行走跑偏原因未确认，需复查轨道与驱动同步
@@ -370,11 +370,11 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；电工测量记录或拆检结果。
     discriminators:
-    - test: manual-barring
+    - test: motor-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        供电/接线/保护异常: 由电工修复供电或保护回路
+        电机绕组/绝缘/机械故障: 按手册维修或更换电机
+        电机电气与机械均正常: 均正常 → 查系统阻力、工况或控制指令
   o_noise_teardown:
     kind: blocked_on
     title: 异响/振动原因未确认，需复查行走与结构

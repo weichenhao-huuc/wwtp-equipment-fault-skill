@@ -155,10 +155,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点
     discriminators:
-    - test: leak-trace
+    - test: chlorine-system-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        定位到阀门填料/阀杆泄漏点: 仅由受训人员在监护防护下核实，按手册仅适度拧紧填料螺母；不能消除则关闭瓶/汇流排阀并联系供应商，不得敲击或强扭；无法关闭/冻结时假定阀开启、撤离并联系供应商
+        未防护或无法安全定位: 立即撤离、隔离并按应急规程联系供应商/授权服务
   o_lead_gasket_leak:
     kind: concluded
     title: 瓶/容器/汇流排阀与真空调节器之间铅垫密封泄漏
@@ -184,10 +184,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点
     discriminators:
-    - test: leak-trace
+    - test: chlorine-system-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        定位到瓶阀填料/铅垫/vent/适配器端面泄漏点: 立即关闭气源、撤离通风，按应急规程由受训人员/供应商处置，未消除不得复机
+        未防护或无法安全定位: 禁止未防护靠近或带压拆检，撤离并联系供应商/授权服务
   o_no_vacuum:
     kind: concluded
     title: 水射器无真空/喷嘴可能堵塞
@@ -218,10 +218,10 @@ outcomes:
       who: 设备人员
       what: 拆检检查
     discriminators:
-    - test: disassembly-inspect
+    - test: visual-basic
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        观察到通风遮挡/瓶体结霜或瓶压偏低: 改善周围通风与空气循环、移除遮挡，按现场规程均温（禁止明火或敲击阀门）；瓶体结霜/瓶压异常暂停使用并联系供应商
+        仍无法判断: 保持停机并联系受训人员/供应商检查
   o_feed_field_check:
     kind: blocked_on
     title: 供气中断原因未确认——分段检查真空、水压、气源、滤芯和通风
@@ -232,10 +232,11 @@ outcomes:
       who: 设备人员
       what: 性能测试与工况核对
     discriminators:
-    - test: performance-test
+    - test: chlorine-system-check
       outcomes:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
+        水射器无吸力/供水压力流量不足: 核对并恢复水射器供水 → 复查吸力
+        气源/瓶阀/余量不足或滤芯堵塞: 按手册换瓶/开阀或更换滤芯（受训人员防护）
+        通风/结霜异常或仍无法定位: 按应急规程撤离或联系供应商，未恢复不得承诺正常投加
   o_meter_tube_deposits:
     kind: concluded
     title: 计量管/浮子有机物黏性沉积
@@ -251,10 +252,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点
     discriminators:
-    - test: leak-trace
+    - test: disassembly-inspect
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        计量管/浮子有水汽或发黏: 先关气源与供水，由受训人员按手册拆检/干燥计量管与浮子并复验
+        未见进水/潮湿证据: 先按真空泄漏分支查漏，或检查换瓶湿气/既往水淹
   o_flooding_check_valve:
     kind: concluded
     title: 系统进水——水射器止回阀失效
@@ -281,10 +282,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点
     discriminators:
-    - test: leak-trace
+    - test: chlorine-system-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        真空保持试验显示泄漏: 按常见漏点分支防护下检查或联系授权服务
+        瓶阀无法严密关闭或试验结果不明: 停止试验并联系授权服务，不强行操作
   o_dirty_meter_rate_valve:
     kind: concluded
     title: 计量管或加氯量调节阀脏污导致重复性差
@@ -312,5 +313,5 @@ outcomes:
     discriminators:
     - test: visual-basic
       outcomes:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
+        观察到明确泄漏/吸力/水压/结霜/进水现象: 按对应现象分支继续判断（涉及氯气泄漏立即撤离）
+        仍无法观察: 保持安全停机，由受训人员佩戴防护并监护后补充观察

@@ -190,10 +190,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点；需要型号和配合尺寸标准确认是否超限。
     discriminators:
-    - test: leak-trace
+    - test: disassembly-inspect
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        定子/转子磨损或间隙增大: 停机断电挂牌后按随机手册拆检泵头，发现定子/转子磨损或间隙增大 → 按厂家资料更换
+        拆检未见明显磨损: 查介质、转速、出口阻力与运行工况
   o_foreign_jam:
     kind: concluded
     title: 异物卡住转子/定子或入口
@@ -222,10 +222,10 @@ outcomes:
       who: 设备人员
       what: 性能测试与工况核对；拆检测量数据、铭牌型号和介质参数。
     discriminators:
-    - test: performance-test
+    - test: disassembly-inspect
       outcomes:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
+        定子/转子/衬套磨损或异常: 停机断电挂牌拆检并更换磨损件
+        拆检未见异常: 核对工况、转速与出口管路阻力，必要时做性能测试
   o_electrical_control:
     kind: blocked_on
     title: 电源/保护/变频器故障
@@ -236,10 +236,10 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；电工测量/变频器记录；未确认前不判电机烧毁。
     discriminators:
-    - test: fault-code-crosscheck
+    - test: drive-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
   o_electrical_motor:
     kind: blocked_on
     title: 电气回路或电机故障嫌疑
@@ -283,11 +283,11 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；电工测量记录。
     discriminators:
-    - test: manual-barring
+    - test: motor-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        供电/接线/保护异常: 由电工修复供电或保护回路
+        电机绕组/绝缘/机械故障: 按手册维修或更换电机
+        电机电气与机械均正常: 均正常 → 查系统阻力、工况或控制指令
   o_shaft_seal_leak:
     kind: concluded
     title: 轴封/机械密封或万向节处泄漏
@@ -310,10 +310,10 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；泄漏点照片或拆检结果。
     discriminators:
-    - test: sample-path-check
+    - test: leak-trace
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_bearing_gear_suspected:
     kind: blocked_on
     title: 轴承或减速机故障嫌疑
@@ -328,6 +328,10 @@ outcomes:
       outcomes:
         定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
         无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_noise_teardown:
     kind: blocked_on
     title: 异响/振动原因未确认，需拆检

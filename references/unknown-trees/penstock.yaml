@@ -178,10 +178,15 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；电工测量与报警记录。
     discriminators:
-    - test: fault-code-crosscheck
+    - test: drive-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
+    - test: safety-wiring-check
+      outcomes:
+        导线断线/端子松动/接头脱落: 断电挂牌修复并确认 NC 复位 → 试验
+        接线正常但开关误动作: 核对实际工况后检查/更换开关或传感器
+        开关与回路均正常: 查控制输入/程序或联系厂家
   o_hydraulic_fault:
     kind: blocked_on
     title: 液压站/油泵/阀组/油缸故障（油位低、压力不足或阀组异常）
@@ -192,11 +197,15 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；液压压力记录、阀组检查和油质结果。
     discriminators:
-    - test: manual-barring
+    - test: gauge-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        取压管堵塞/泄漏: 清理/密封取压管 → 复查
+        表计损坏或失准: 校验或更换压力/真空表
+        表计与取压管正常: 属对应工况正常现象或查控制/工艺
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_brake:
     kind: concluded
     title: 卷扬制动器未松开/抱死或手制动未松
@@ -238,6 +247,10 @@ outcomes:
         可盘动: 机械未卡死 → 查电气、工艺或汽蚀
         卡阻: 机械卡阻 → 清理入口或拆检
         无法盘车: 保持停机，安排电工与设备人员联合检查
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_no_run_teardown:
     kind: blocked_on
     title: 闸门不动作原因未确认，需复查控制与机械/液压执行
@@ -252,6 +265,11 @@ outcomes:
       outcomes:
         供电或接线异常: 修复供电/接线 → 复电复查
         供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: manual-barring
+      outcomes:
+        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
+        卡阻: 机械卡阻 → 清理入口或拆检
+        无法盘车: 保持停机，安排电工与设备人员联合检查
   o_jam_teardown:
     kind: blocked_on
     title: 卡涩原因未确认，需复查门槽、门体与启闭机
@@ -262,10 +280,10 @@ outcomes:
       who: 持证电工/仪表维护人员
       what: 检查供电、保险与接线；检查和试运记录。
     discriminators:
-    - test: wiring-power-check
+    - test: disassembly-inspect
       outcomes:
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+        门槽/门体/滚轮卡涩或变形: 停机隔离泄压后清理/校正或更换，必要时放空检查
+        门槽与门体未见异常: 查启闭机/钢丝绳/螺杆与液压执行
   o_seal_worn:
     kind: concluded
     title: 止水橡胶老化、撕裂、脱落或止水面损坏
@@ -320,10 +338,14 @@ outcomes:
       who: 设备人员
       what: 拆检检查；全行程测试和信号记录。
     discriminators:
-    - test: disassembly-inspect
+    - test: wiring-power-check
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: drive-check
+      outcomes:
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
   o_hydraulic_leak:
     kind: concluded
     title: 油缸/活塞杆密封、油管、接头、阀块或油箱漏油
@@ -350,6 +372,10 @@ outcomes:
       outcomes:
         定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
         无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
+    - test: drive-check
+      outcomes:
+        电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
+        电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
   o_noise_teardown:
     kind: blocked_on
     title: 异响/振动原因未确认，需复查启闭机与门体

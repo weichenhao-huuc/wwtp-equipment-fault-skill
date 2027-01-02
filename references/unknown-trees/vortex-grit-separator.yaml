@@ -294,10 +294,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点
     discriminators:
-    - test: leak-trace
+    - test: blower-bearing-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        齿轮箱缺油/油质异常或渗漏: 按手册补油/换油并检查油封渗漏
+        齿轮箱油位油质正常: 查轴承/齿轮磨损与卡阻
   o_protection_setting:
     kind: concluded
     title: 电机保护装置整定设置不正确
@@ -347,6 +347,11 @@ outcomes:
       outcomes:
         性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
         性能正常: 性能正常 → 复查工艺条件与测量仪表
+    - test: pump-internal-check
+      outcomes:
+        叶轮缠绕/磨损/变形或耐磨板/口环磨损: 清理杂物并按厂家资料更换磨损件
+        轴承松旷/卡滞/摩擦或机械密封损坏: 按型号手册更换轴承/密封并查油室进水
+        内部未见明显异常: 核对实际工况扬程/流量或做性能测试，联系厂家
   o_material_mismatch:
     kind: concluded
     title: 被输送物料与原始设计规格不符
@@ -389,8 +394,8 @@ outcomes:
     discriminators:
     - test: disassembly-inspect
       outcomes:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
+        桨叶与驱动管对中偏差/连接松动: 停机断电挂牌后按手册调整对中/紧固
+        对中与连接正常: 查桨叶磨损、驱动轴/轴承与叶轮间隙
   o_wrong_direction:
     kind: concluded
     title: 电机电缆接线错误导致转向错误

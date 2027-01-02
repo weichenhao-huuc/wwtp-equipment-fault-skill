@@ -184,10 +184,11 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；前后水位差记录、转鼓内部照片或拆检结果。
     discriminators:
-    - test: sample-path-check
+    - test: screen-mechanical-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        栅缝/螺旋/内壁堵塞: 停机断电挂牌清理栅缝/螺旋/内壁杂物 → 复查
+        机械磨损或卡阻: 按厂家资料修复或更换磨损件
+        机械未见异常: 查来水量、浮渣负荷与驱动转速
   o_rotor_jam:
     kind: concluded
     title: 转鼓/内部螺旋被杂物卡住
@@ -204,10 +205,10 @@ outcomes:
       who: 设备人员
       what: 擦干后观察渗漏点；减速机/轴承拆检或电工测量确认。
     discriminators:
-    - test: leak-trace
+    - test: screen-mechanical-check
       outcomes:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
+        减速机缺油/油质异常/轴承损坏: 停机按厂家要求换油或维修/更换
+        减速机油质与轴承正常: 查电机、过载保护整定与传动负荷
   o_overload_teardown:
     kind: blocked_on
     title: 外部未发现卡阻，需复查传动与保护整定
@@ -218,11 +219,10 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；运行电流、保护整定值和减速机拆检记录。
     discriminators:
-    - test: manual-barring
+    - test: screen-mechanical-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        传动阻力或磨损异常: 按厂家资料检修或更换传动部件
+        机械无明显异常: 由电工复查过载保护整定、运行电流与缺相
   o_mech_seized:
     kind: blocked_on
     title: 转鼓/螺旋传动机械卡死
@@ -289,6 +289,11 @@ outcomes:
         可盘动: 机械未卡死 → 查电气、工艺或汽蚀
         卡阻: 机械卡阻 → 清理入口或拆检
         无法盘车: 保持停机，安排电工与设备人员联合检查
+    - test: motor-check
+      outcomes:
+        供电/接线/保护异常: 由电工修复供电或保护回路
+        电机绕组/绝缘/机械故障: 按手册维修或更换电机
+        电机电气与机械均正常: 均正常 → 查系统阻力、工况或控制指令
   o_noise_teardown:
     kind: blocked_on
     title: 异响/振动原因未确认，需拆检

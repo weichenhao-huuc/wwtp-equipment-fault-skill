@@ -131,10 +131,14 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；随机手册、压差表/开关、控制器手册与现场压力读数
     discriminators:
-    - test: fault-code-crosscheck
+    - test: sensor-signal-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        传感器脏污/松动/信号异常: 清洁、紧固或更换传感器并复核信号
+        信号正常: 信号正常 → 查模块、程序参数或工艺条件
+    - test: parameter-setting-check
+      outcomes:
+        设定偏离/超出设备能力: 按手册与工艺要求调整设定 → 复查运行
+        设定合理: 设定合理 → 查供水、传感器、执行器或机械部分
   o_flush_teardown:
     kind: blocked_on
     title: 不冲洗但阀门、压差与手动冲洗表面正常，待进一步检查
@@ -145,10 +149,15 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
     discriminators:
-    - test: fault-code-crosscheck
+    - test: valve-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        阀卡滞/关不严/开度错误: 清洗、更换或按手册调整阀门 → 复查
+        阀门动作正常: 阀门正常 → 查控制信号、参数设定或液位传感器
+    - test: filter-backwash-check
+      outcomes:
+        反洗程序/阀门误动作或设定不当: 按厂家资料核对调整程序/阀门
+        真空表/泵/管路异常: 校表、查泵与管路或吸口贴合
+        均正常但仍反吸异常/溢流: 复核进水流量与浮球/液位开关，联系厂家
   o_drain_blocked:
     kind: concluded
     title: 已确认排水/排污管不畅
@@ -164,10 +173,10 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
     discriminators:
-    - test: fault-code-crosscheck
+    - test: disassembly-inspect
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        转子/密封磨损或卡阻: 隔离泄压后按手册拆检/更换，必要时联系厂家
+        拆检未见明显异常: 联系厂家复核转子腔压力与结构
   o_inlet_valve:
     kind: concluded
     title: 已确认进口阀未全开
@@ -183,10 +192,10 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；随机手册、进口压力表/控制器读数、上游供水状态
     discriminators:
-    - test: fault-code-crosscheck
+    - test: water-supply-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        供水不足/波动/过滤堵塞: 恢复供水、清洗过滤或调整减压阀 → 复查
+        供水正常: 供水正常 → 查流量计、参数设定或下游设备
   o_inlet_other:
     kind: blocked_on
     title: 进口阀与压力看似正常，需复核压力表/工况
@@ -197,10 +206,11 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
     discriminators:
-    - test: fault-code-crosscheck
+    - test: gauge-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        取压管堵塞/泄漏: 清理/密封取压管 → 复查
+        表计损坏或失准: 校验或更换压力/真空表
+        表计与取压管正常: 属对应工况正常现象或查控制/工艺
   o_coarse_blocked:
     kind: concluded
     title: 已确认粗滤网堵塞
@@ -216,10 +226,14 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
     discriminators:
-    - test: fault-code-crosscheck
+    - test: disassembly-inspect
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        粗滤网/滤芯堵塞或损坏: 隔离泄压后清理/更换滤网并复查压差
+        滤网未见堵塞: 查压差变送器/取压管与信号
+    - test: sensor-signal-check
+      outcomes:
+        传感器脏污/松动/信号异常: 清洁、紧固或更换传感器并复核信号
+        信号正常: 信号正常 → 查模块、程序参数或工艺条件
   o_isolating_closed:
     kind: concluded
     title: 已确认进出口隔离阀关闭
@@ -240,10 +254,12 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
     discriminators:
-    - test: fault-code-crosscheck
+    - test: valve-operation-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        上游泵/工况变化或旁通打开: 调整运行方式并关闭/复位旁通 → 复查流量
+        阀门实际开度不足/执行器行程异常: 按手册调整执行器/阀杆行程或检修
+        阀腔/滤网结垢或管道堵塞: 隔离清理结垢/滤网/管道 → 复查
+        均正常但流量仍低: 拆检阀门并核对泵性能
   o_controller:
     kind: blocked_on
     title: 高度怀疑控制器本体故障（需按控制器手册确认）
@@ -254,10 +270,14 @@ outcomes:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；控制器操作手册、控制器报警原文、供电/接线检查记录
     discriminators:
-    - test: fault-code-crosscheck
+    - test: wiring-power-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        供电或接线异常: 修复供电/接线 → 复电复查
+        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
+    - test: electrical-control-check
+      outcomes:
+        线圈/接线/输出异常: 由电工修复或更换 → 试验动作
+        电磁阀动作正常: 电气正常 → 查气源/自动阀/溶气供气
   o_external_control:
     kind: concluded
     title: 已发现供电/接线/急停/电磁阀等外部问题

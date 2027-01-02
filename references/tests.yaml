@@ -88,7 +88,11 @@ tests:
       轴承与齿轮正常: 复查负荷、内部间隙或温度测点准确性
     used_by:
     - centrifugal-blower
+    - cooling-tower
     - roots-blower
+    - screw-conveyor
+    - surface-aerator
+    - vortex-grit-separator
   blower-internal-check:
     name: 停机泄压后拆检转子/机壳/叶轮/内部间隙
     instrument: teardown
@@ -143,7 +147,9 @@ tests:
       转向正确: 转向正常 → 查风量/压力/内部与管路
     used_by:
     - centrifugal-blower
+    - cooling-tower
     - roots-blower
+    - screw-conveyor
   bus-check:
     name: 检查总线物理层/地址/参数
     instrument: multimeter
@@ -247,7 +253,6 @@ tests:
     - chlorinator
     - chlorine-analyzer
     - continuous-sand-filter
-    - cooling-tower
     - decanter
     - flap-gate
     - knife-gate-valve
@@ -259,9 +264,10 @@ tests:
     - scraper
     - screw-conveyor
     - screw-press
+    - screw-pump
+    - self-cleaning-filter
     - spiral-screen
     - submersible-cutting-pump
-    - submersible-mixer
     - suction-dredger
     - surface-aerator
     - vortex-grit-separator
@@ -346,7 +352,13 @@ tests:
       电气/变频器/整定异常: 按手册修复或按铭牌恢复整定 → 试运
       电气与整定正常: 电气正常 → 查机械卡阻、工艺负荷或参数设定
     used_by:
+    - belt-filter
     - dry-powder-dosing
+    - penstock
+    - screw-conveyor
+    - screw-pump
+    - submersible-mixer
+    - surface-aerator
   electrical-control-check:
     name: 检查电磁阀线圈/接线/控制输出
     instrument: multimeter
@@ -359,6 +371,7 @@ tests:
       电磁阀动作正常: 电气正常 → 查气源/自动阀/溶气供气
     used_by:
     - dissolved-air-flotation
+    - self-cleaning-filter
   fan-mechanical-check:
     name: 检查叶轮/轴/轴承/平衡/擦壳
     instrument: teardown
@@ -387,7 +400,6 @@ tests:
     - aluminum-analyzer
     - ammonia-analyzer
     - belt-conveyor
-    - belt-filter
     - chloride-analyzer
     - chlorine-analyzer
     - chlorine-dioxide-generator
@@ -403,17 +415,11 @@ tests:
     - nitrate-analyzer
     - nitrite-analyzer
     - ozone-generator
-    - penstock
     - ph-orp-analyzer
     - plate-filter
     - rotary-drum-thickener
-    - screw-conveyor
     - screw-press
-    - screw-pump
-    - self-cleaning-filter
-    - submersible-mixer
     - suction-dredger
-    - surface-aerator
     - turbidity-analyzer
   filter-backwash-check:
     name: 核对反洗程序/阀门/真空表/吸口贴合与泵记录
@@ -428,6 +434,7 @@ tests:
       均正常但仍反吸异常/溢流: 复核进水流量与浮球/液位开关，联系厂家
     used_by:
     - fiber-disc-filter
+    - self-cleaning-filter
   filter-cloth-check:
     name: 检查滤布堵塞/破损/密封与反洗效果
     instrument: flashlight
@@ -453,7 +460,9 @@ tests:
       链条松弛/链轮磨损或中心管轴承异常: 调整张紧/更换链轮或轴承 → 点动试运
       机械可盘动无异常: 查电源/保护/控制回路
     used_by:
+    - belt-filter
     - fiber-disc-filter
+    - scraper
   filter-level-check:
     name: 核对浮球/液位开关/液位控制器与接线信号
     instrument: multimeter
@@ -534,7 +543,10 @@ tests:
       表计损坏或失准: 校验或更换压力/真空表
       表计与取压管正常: 属对应工况正常现象或查控制/工艺
     used_by:
+    - cooling-tower
     - fiber-disc-filter
+    - penstock
+    - self-cleaning-filter
   h2-safety-check:
     name: 便携氢气检测确认安全后查氢气报警回路/传感器
     instrument: none
@@ -575,6 +587,7 @@ tests:
       安装/结构/风管不符合设计: 由责任方按手册与设计整改 → 复查
       安装与结构符合设计: 边界符合 → 查滤材/介质、系统静压或风机本体
     used_by:
+    - cooling-tower
     - dry-scrubber
   insulation-resistance:
     name: 测电机绝缘电阻
@@ -625,11 +638,9 @@ tests:
     used_by:
     - belt-conveyor
     - belt-filter
-    - chlorinator
     - continuous-sand-filter
     - cooling-tower
     - dosing-pump
-    - drum-screen
     - end-suction-pump
     - flap-gate
     - knife-gate-valve
@@ -648,7 +659,6 @@ tests:
     - surface-aerator
     - toc-analyzer
     - vertical-multistage-pump
-    - vortex-grit-separator
   level-path-check:
     name: 核对液位仪表/开关/出水堰/下游管路
     instrument: none
@@ -660,6 +670,7 @@ tests:
       仪表/开关读数与实液位不一致: 清洁校核或更换液位仪表/开关
       仪表正常但仍液位上升: 查出水管路/出水堰堵塞与进水量增大
     used_by:
+    - cooling-tower
     - dissolved-air-flotation
   manual-barring:
     name: 断电挂牌后盘车
@@ -709,6 +720,7 @@ tests:
       机械可转动无异常: 机械正常 → 查电机、供电、保护整定或工艺负荷
     used_by:
     - dry-powder-dosing
+    - screw-conveyor
   media-check:
     name: 核对滤材/介质选型与装填状态
     instrument: flashlight
@@ -734,10 +746,17 @@ tests:
       电机电气与机械均正常: 均正常 → 查系统阻力、工况或控制指令
     used_by:
     - bar-screen
+    - belt-filter
     - centrifugal-blower
+    - drum-screen
     - dry-scrubber
     - roots-blower
+    - scraper
+    - screw-conveyor
+    - screw-pump
+    - submersible-mixer
     - submersible-sewage-pump
+    - surface-aerator
   noise-localize:
     name: 分区听诊定位噪声来源
     instrument: none
@@ -796,6 +815,7 @@ tests:
       设定合理: 设定合理 → 查供水、传感器、执行器或机械部分
     used_by:
     - dry-powder-dosing
+    - self-cleaning-filter
   performance-test:
     name: 性能测试与工况核对
     instrument: multimeter
@@ -808,16 +828,15 @@ tests:
       性能正常: 性能正常 → 复查工艺条件与测量仪表
     used_by:
     - belt-filter
-    - chlorinator
     - chlorine-dioxide-generator
     - continuous-sand-filter
+    - cooling-tower
     - end-suction-pump
     - internal-recirculation-pump
     - long-shaft-pump
     - mbr-membrane
     - plate-filter
     - rotary-drum-thickener
-    - screw-pump
     - submersible-cutting-pump
     - vortex-grit-separator
   phase-voltage:
@@ -876,7 +895,9 @@ tests:
       轴承松旷/卡滞/摩擦或机械密封损坏: 按型号手册更换轴承/密封并查油室进水
       内部未见明显异常: 核对实际工况扬程/流量或做性能测试，联系厂家
     used_by:
+    - submersible-mixer
     - submersible-sewage-pump
+    - vortex-grit-separator
   pump-outlet-check:
     name: 核对出口/白水注射阀/管路阻力与压力表
     instrument: multimeter
@@ -903,6 +924,7 @@ tests:
       电缆入口/管接头渗水: 修复密封或紧固接头 → 复查
       油室正常且外部未见渗点: 吹干后运行观察，必要时联系厂家拆检
     used_by:
+    - submersible-mixer
     - submersible-sewage-pump
   rake-mechanical-check:
     name: 盘车并检查刮板/链条/链轮/浮渣卡阻
@@ -917,6 +939,7 @@ tests:
       机械可盘动无卡阻: 机械正常 → 查控制回路/电机/供电
     used_by:
     - dissolved-air-flotation
+    - scraper
   redox-ph-check:
     name: 校准pH分析仪并与手工比对
     instrument: multimeter
@@ -954,6 +977,7 @@ tests:
       接线正常但开关误动作: 核对实际工况后检查/更换开关或传感器
       开关与回路均正常: 查控制输入/程序或联系厂家
     used_by:
+    - penstock
     - sodium-hypochlorite-generator
   sample-path-check:
     name: 检查采样管路与流通池
@@ -968,14 +992,11 @@ tests:
     used_by:
     - aluminum-analyzer
     - ammonia-analyzer
-    - belt-filter
     - chromium-analyzer
     - cod-analyzer
     - continuous-sand-filter
-    - cooling-tower
     - decanter
     - double-suction-pump
-    - drum-screen
     - end-suction-pump
     - mbr-membrane
     - microporous-diffuser
@@ -983,7 +1004,6 @@ tests:
     - plate-filter
     - rotary-drum-thickener
     - rotary-lobe-pump
-    - screw-pump
     - submersible-cutting-pump
   screen-control-check:
     name: 检查限位/急停/接触器/启停回路与传感器
@@ -1011,6 +1031,7 @@ tests:
       机械外观未见明显异常: 机械正常 → 查过载保护整定、电气或运行工况
     used_by:
     - bar-screen
+    - drum-screen
   screen-process-check:
     name: 核对流量/水位差/启动液位与启动频率
     instrument: none
@@ -1064,6 +1085,7 @@ tests:
       信号正常: 信号正常 → 查模块、程序参数或工艺条件
     used_by:
     - dry-powder-dosing
+    - self-cleaning-filter
   system-static-pressure-check:
     name: 核对系统静压、风量与滤材完整性
     instrument: none
@@ -1168,6 +1190,7 @@ tests:
       阀门动作正常: 阀门正常 → 查控制信号、参数设定或液位传感器
     used_by:
     - dry-powder-dosing
+    - self-cleaning-filter
   valve-dynamics-check:
     name: 复核阀门水锤/汽蚀/松动异响的工况与内部
     instrument: none
@@ -1224,6 +1247,7 @@ tests:
       均正常但流量仍低: 拆检阀门并核对泵性能
     used_by:
     - gate-valve
+    - self-cleaning-filter
   valve-seat-test:
     name: 隔离后做阀门密封试验/压降检查
     instrument: none
@@ -1348,7 +1372,9 @@ tests:
       供水不足/波动/过滤堵塞: 恢复供水、清洗过滤或调整减压阀 → 复查
       供水正常: 供水正常 → 查流量计、参数设定或下游设备
     used_by:
+    - cooling-tower
     - dry-powder-dosing
+    - self-cleaning-filter
   wiring-power-check:
     name: 检查供电、保险与接线
     instrument: multimeter
@@ -1377,6 +1403,7 @@ tests:
     - screw-conveyor
     - screw-press
     - screw-pump
+    - self-cleaning-filter
     - spiral-screen
     - submersible-cutting-pump
     - submersible-mixer
@@ -1527,3 +1554,19 @@ tests:
     - ph-orp-analyzer
     - sludge-blanket-analyzer
     - turbidity-analyzer
+  chlorine-system-check:
+    name: 氯气系统分段核对/真空保持/防护下检漏
+    instrument: none
+    requires_power_off: false
+    who: 受训人员（佩戴规定防护并监护）/授权服务
+    safety_note: 氯气剧毒：先关闭气源、疏散通风并按应急规程处置；仅受训人员在规定防护和监护下作业；禁止未防护靠近、带压拆检、敲击阀门、明火或超大扳手强扭；未定位/未消除不得复机。
+    how: 保持安全停机并确认气源阀状态；由受训人员在监护和规定防护下，按随机手册分段核对水射器吸力、供水压力/流量、气瓶余量/瓶阀、进口滤芯、通风/结霜；用允许方法逐点查瓶阀填料、铅垫、vent、适配器端面，必要时做真空保持试验（时长按随机手册，不套具体分钟数）；不输出阈值或备件号。
+    default_outcomes:
+      未防护或无法安全定位: 立即撤离、隔离并按应急规程联系供应商/授权服务
+      定位到氯气泄漏点: 关闭气源后按手册由受训人员/供应商处置，未消除不得复机
+      供水/水射器真空/滤芯/气源异常: 按手册分段恢复供水、清理滤芯或换瓶
+      通风差/结霜或瓶压异常: 改善通风、移除遮挡并均温，禁止明火敲击；仍异常停用并联系供应商
+      真空保持试验有泄漏: 按常见漏点分支检查或联系供应商
+      分段核对均正常: 复查调节阀、计量管、仪表或联系授权服务
+    used_by:
+    - chlorinator
