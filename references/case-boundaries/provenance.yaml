@@ -798,6 +798,18 @@ cases:
     source_url: https://www.tceq.texas.gov/downloads/drinking-water/plan-technical-review/challenge-studies/pws-cg_travis_co_20240508_clarification.pdf
     note: 美国得州 TCEQ 公开技术审查/澄清函（2024-05-08），TU5300 sc 作为膜过滤替代浊度监测方法的比对与加标回收率审查，个别 spike recovery 超 90–110% 但结论为方法满足 0.15 NTU 范围要求；非分析仪故障事件，无四要素，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  ainstru-ca80fe-cav800-maintenance-kit-2027:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.ainstru.com/product/eh/cav800-mm11.html
+    note: 阿仪科技（ainstru.com）第三方产品页《E+H CAV800-MM11 在线分析仪配件》，未署名、未标注发布日期；只说明 CA80FE 年度维护套件 CAV800-MM11（参数 Fe、数量 1、取样点 1x）及“到期换上分析仪继续在线出数”等销售配置说明，无具名厂站、无故障现象、无检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖；不把“年度/一年量”当作手册维护周期。
+    excerpt_date: '2027-01-02'
+  endress-analyzers-brochure-ca80fe-mineral-water-2022:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://bdih-download.endress.com/files/DLA/005056A500261EDDA5DDBA27C30E2990/FA00012CEN_Analyzer_20.22_LowRes.pdf
+    note: Endress+Hauser 官方 BDIH Download 托管产品总样本 PDF（FA00012CEN_Analyzer_20.22_LowRes.pdf），仅列 CA80FE“Application example Mineral water monitoring, limit value 30 µg/l iron”及除铁优化应用说明；无具名厂站、无故障事件/检查原因/维修处置，只作 C3 边界，不挂载、不计覆盖；不把样本示例的 30 µg/l 当作手册量程/检出限/报警阈值。
+    excerpt_date: '2027-01-02'
   endress-pasfrost-ca80ph-industrial-wwtp-2019:
     source_tier: manufacturer_article
     verified_at: '2027-01-02'
