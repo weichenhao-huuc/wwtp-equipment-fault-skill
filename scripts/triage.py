@@ -10,12 +10,15 @@
 
 用法：
     python scripts/triage.py <fault_id> --answers "q1=a,q2=c"
+    python scripts/triage.py <fault_id> --facts '{"q1":"a","q2":"c"}'
+    python scripts/triage.py <fault_id> --hypotheses   # 老手模式：原因排序 + 一击确认法
     python scripts/triage.py <fault_id>                  # 只打印第一问
 退出码 0；need_answer 时打印下一问。
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -64,10 +67,48 @@ def print_question(node: dict) -> None:
         print(f"  {o['key']}. {o['text']}")
 
 
+def parse_facts(raw: str) -> dict[str, str]:
+    """--facts：JSON 对象字符串，或 @文件 / 存在的 JSON 文件路径。"""
+    s = raw.strip()
+    if s.startswith("@"):
+        s = Path(s[1:]).read_text(encoding="utf-8")
+    elif not s.startswith("{") and Path(s).is_file():
+        s = Path(s).read_text(encoding="utf-8")
+    data = json.loads(s)
+    if not isinstance(data, dict):
+        raise ValueError("--facts 必须是 JSON 对象（节点 id → 选项 key）")
+    return {str(k): str(v) for k, v in data.items()}
+
+
+def print_hypotheses(fault_id: str, fault: dict) -> None:
+    """C 模式：按条目 prior + 证据记录数排序；明确不是现场概率。"""
+    order = {"high": 0, "medium": 1, "low": 2}
+    causes = list(fault.get("causes") or [])
+    ranked = sorted(
+        enumerate(causes),
+        key=lambda it: (
+            order.get(str(it[1].get("prior")), 9),
+            -sum(1 for s in it[1].get("sources") or [] if s.get("type") == "case"),
+            it[0],
+        ),
+    )
+    print(f"假设排序（{fault_id} — {fault.get('title', '')}）")
+    print("说明：按条目 prior 与已录入证据记录数排序，不是现场发生概率；未给出现场事实时仍需按确认方法逐条核实。")
+    for rank, (_idx, c) in enumerate(ranked, 1):
+        cases = sum(1 for s in c.get("sources") or [] if s.get("type") == "case")
+        manuals = sum(1 for s in c.get("sources") or [] if s.get("type") == "manual")
+        print(f"{rank}. [{c.get('prior')}] {c.get('cause')}")
+        print(f"   一击确认：{c.get('confirm')}")
+        print(f"   处置：{c.get('fix')}")
+        print(f"   证据记录：手册来源 {manuals} 条 / 案例来源 {cases} 条（仅为条目引用数，不代表现场概率）")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("fault_id")
     ap.add_argument("--answers", default="")
+    ap.add_argument("--facts", help="JSON 对象（节点 id→选项 key）或 @JSON 文件")
+    ap.add_argument("--hypotheses", action="store_true", help="C 模式：输出原因排序 + 每条确认方法与证据记录数")
     args = ap.parse_args()
 
     faults = load_faults()
@@ -75,11 +116,21 @@ def main() -> int:
         print(f"没有这条故障：{args.fault_id}")
         print("可用：" + ", ".join(sorted(faults)))
         return 1
+    if args.hypotheses:
+        print_hypotheses(args.fault_id, faults[args.fault_id])
+        return 0
     answers = {}
-    for part in args.answers.replace("，", ",").split(","):
-        if "=" in part:
-            k, v = part.split("=", 1)
-            answers[k.strip()] = v.strip()
+    if args.facts:
+        try:
+            answers = parse_facts(args.facts)
+        except Exception as e:  # noqa: BLE001
+            print(f"--facts 解析失败: {e}", file=sys.stderr)
+            return 2
+    else:
+        for part in args.answers.replace("，", ",").split(","):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                answers[k.strip()] = v.strip()
 
     res = walk(args.fault_id, answers, faults)
     fault = faults[args.fault_id]

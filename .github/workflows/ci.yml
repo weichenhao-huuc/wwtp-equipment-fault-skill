@@ -23,5 +23,7 @@ jobs:
         run: python scripts/registry_tests.py --check
       - name: 实跑未知型号诊断树全部根→终点路径
         run: python scripts/unknown_diagnose.py --check-paths
+      - name: 校验跳答引擎事实种子（前缀/全量/非法/多余）
+        run: python scripts/unknown_diagnose.py --check-facts
       - name: 跑种子测试集
         run: python scripts/eval.py

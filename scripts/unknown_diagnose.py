@@ -11,6 +11,8 @@ cause_key、阈值、quote 或案例。
   python scripts/unknown_diagnose.py --check-paths
   python scripts/unknown_diagnose.py --check-type submersible-sewage-pump
   python scripts/unknown_diagnose.py --type submersible-sewage-pump --answers "yes,no,yes"
+  python scripts/unknown_diagnose.py --type submersible-sewage-pump --facts '{"q_symptom":"low_flow"}'
+  python scripts/unknown_diagnose.py --check-facts
   python scripts/unknown_diagnose.py "潜水泵在水下，出水很小，有平稳嗡嗡声，阀门全开，没漏水" --answers "low_flow,running,open_low_pressure,enough,blocked"
   python scripts/unknown_diagnose.py --type submersible-sewage-pump    # 交互式逐问
 """
@@ -671,6 +673,125 @@ def enumerate_paths(tree: dict) -> list[tuple[str, list[str]]]:
     return paths
 
 
+def walk_with_facts(tree: dict, facts: dict[str, object]) -> dict:
+    """跳答引擎（纯函数）：facts = {节点 id: 选项 key/序号}。
+
+    只沿树走已答节点，不猜缺失事实；停在一个未答节点（need_answer）或终点（concluded）。
+    facts 里多余的键不会生效，并在 unused_facts 中原样报告，便于发现节点 id 写错。
+    """
+    fs = {str(k): str(v) for k, v in (facts or {}).items()}
+    node_id = str(tree["start"])
+    used: list[str] = []
+    consumed: set[str] = set()
+    while True:
+        node = tree["nodes"][node_id]
+        if node_id not in fs:
+            return {
+                "status": "need_answer",
+                "node_id": node_id,
+                "node": node,
+                "path": used,
+                "unused_facts": sorted(set(fs) - consumed),
+            }
+        chosen = choose_answer(node, fs[node_id])
+        if chosen is None:
+            return {
+                "status": "bad_answer",
+                "node_id": node_id,
+                "node": node,
+                "path": used,
+                "given": fs[node_id],
+                "allowed": list(node["options"]),
+                "unused_facts": sorted(set(fs) - consumed),
+            }
+        consumed.add(node_id)
+        used.append(f"{node_id}={chosen}")
+        opt = node["options"][chosen]
+        if opt.get("result"):
+            rid = str(opt["result"])
+            return {
+                "status": "concluded",
+                "outcome": rid,
+                "level": outcome_level(tree, rid),
+                "path": used,
+                "unused_facts": sorted(set(fs) - consumed),
+            }
+        node_id = str(opt["next"])
+
+
+def check_facts_all(catalog_types: dict[str, dict]) -> tuple[list[str], int, int]:
+    """种子覆盖：对全部根→终点路径验证跳答引擎的前缀、全量、非法与多余事实。"""
+    errs, _loaded = check_all(catalog_types)
+    if errs:
+        return errs, 0, 0
+    total_paths = 0
+    total_checks = 0
+    for p in sorted(TREES_DIR.glob("*.yaml")):
+        tree = load_tree(p)
+        for expected, answers in enumerate_paths(tree):
+            total_paths += 1
+            steps: list[tuple[str, str]] = []
+            node_id = str(tree["start"])
+            for key in answers:
+                steps.append((node_id, key))
+                opt = tree["nodes"][node_id]["options"][key]
+                if opt.get("result"):
+                    break
+                node_id = str(opt["next"])
+            facts = {nid: key for nid, key in steps}
+
+            # 全量事实：一次走到底，终点必须与路径枚举一致
+            res = walk_with_facts(tree, facts)
+            total_checks += 1
+            if res.get("status") != "concluded" or res.get("outcome") != expected:
+                errs.append(
+                    f"{p.stem}: 全量事实期望 {expected}，实际 {res.get('status')}/{res.get('outcome')}"
+                )
+            elif any(not x.startswith(f"{nid}={key}") for x, (nid, key) in zip(res.get("path", []), steps)):
+                errs.append(f"{p.stem}: 全量事实路径顺序不一致 {res.get('path')}")
+
+            # 前缀事实：已答 k 步必须跳过 k 步并停在下一个未答节点
+            for k in range(len(steps)):
+                prefix = {nid: key for nid, key in steps[:k]}
+                res = walk_with_facts(tree, prefix)
+                total_checks += 1
+                if res.get("status") != "need_answer" or res.get("node_id") != steps[k][0] or len(res.get("path", [])) != k:
+                    errs.append(
+                        f"{p.stem}: 前缀 {k} 步期望停在 {steps[k][0]}，实际 "
+                        f"{res.get('status')}/{res.get('node_id')}/path={len(res.get('path', []))}"
+                    )
+
+            # 非法回答：必须报 bad_answer，不能静默跳过或编造分支
+            res = walk_with_facts(tree, {steps[0][0]: "__invalid__"})
+            total_checks += 1
+            if res.get("status") != "bad_answer" or res.get("node_id") != steps[0][0]:
+                errs.append(f"{p.stem}: 非法回答未报 bad_answer，实际 {res.get('status')}")
+
+            # 多余事实：不影响走到终点，但必须列入 unused_facts
+            res = walk_with_facts(tree, dict(facts, __extra_fact__="x"))
+            total_checks += 1
+            if res.get("status") != "concluded" or res.get("outcome") != expected or "__extra_fact__" not in res.get("unused_facts", []):
+                errs.append(f"{p.stem}: 多余事实处理异常 {res.get('status')}/{res.get('unused_facts')}")
+    return errs, total_paths, total_checks
+
+
+def parse_facts(raw: str | None) -> dict[str, str]:
+    """解析 --facts：JSON 对象字符串，或 @文件 / 存在的 JSON 文件路径。"""
+    if raw is None:
+        return {}
+    s = raw.strip()
+    if not s:
+        return {}
+    if s.startswith("@"):
+        s = Path(s[1:]).read_text(encoding="utf-8")
+    elif not s.startswith("{") and Path(s).is_file():
+        s = Path(s).read_text(encoding="utf-8")
+    data = json.loads(s)
+    if not isinstance(data, dict):
+        raise ValueError("--facts 必须是 JSON 对象（节点 id → 选项 key/序号）")
+    return {str(k): str(v) for k, v in data.items()}
+
+
 def check_all_paths(catalog_types: dict[str, dict]) -> tuple[list[str], int, int]:
     """对所有类型对应的决策树枚举全部根→终点路径并用 simulate_tree 实跑。"""
     errs, loaded = check_all(catalog_types)
@@ -772,6 +893,29 @@ def run_tree(tree: dict, answers: list[str] | None, interactive: bool) -> int:
         node_id = str(opt["next"])
 
 
+def run_facts(tree: dict, facts: dict[str, str]) -> int:
+    """一次性收集事实后的跳答输出。"""
+    res = walk_with_facts(tree, facts)
+    if res["path"]:
+        print(f"已跳过已答节点：{' → '.join(res['path'])}")
+    if res.get("unused_facts"):
+        print(f"提示：以下事实键未被当前路径使用（检查节点 id 或缺失前置回答）：{res['unused_facts']}")
+    status = res["status"]
+    if status == "bad_answer":
+        print(
+            f"无效回答 {res['given']!r}；节点 {res['node_id']} 可选项：{res['allowed']}",
+            file=sys.stderr,
+        )
+        return 2
+    if status == "need_answer":
+        node = res["node"]
+        print(f"仍需判别 [{res['node_id']}]：{node['ask']}")
+        print_options(tree, res["node_id"])
+        return 0
+    print(render_outcome(tree, res["outcome"]))
+    return 0
+
+
 def print_type_list(catalog_types: dict[str, dict]) -> None:
     by_cat: dict[str, list[dict]] = {}
     for t in catalog_types.values():
@@ -787,10 +931,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("text", nargs="?", help="现场描述（不带 --type 时用于推断类型）")
     parser.add_argument("--type", dest="type_id", help="catalog 子类 id")
     parser.add_argument("--answers", help="逗号分隔的选项 key/序号，如 yes,no,yes 或 q1=yes,q2=no")
+    parser.add_argument("--facts", help="JSON 对象（节点 id→选项 key/序号）或 @JSON 文件；一次收口后跳过已答节点")
     parser.add_argument("--interactive", action="store_true", help="交互式逐问")
     parser.add_argument("--list", action="store_true", help="列出全部类型")
     parser.add_argument("--check", action="store_true", help="校验全部决策树与 catalog 类型覆盖")
     parser.add_argument("--check-paths", action="store_true", help="枚举全部根→终点路径并逐条实跑校验")
+    parser.add_argument("--check-facts", action="store_true", help="校验跳答引擎：全部路径的前缀/全量/非法/多余事实种子")
     parser.add_argument("--check-type", help="只校验一个类型的决策树")
     args = parser.parse_args(argv)
 
@@ -820,6 +966,18 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  ... 共 {len(errs)} 条错误")
             return 1
         print(f"[ OK ] 未知型号决策树：{len(catalog_types)}/{len(catalog_types)} 类型、{n_paths} 条根→终点路径全部实跑通过，覆盖 {n_outcomes} 个终点")
+        return 0
+
+    if args.check_facts:
+        errs, n_paths, n_checks = check_facts_all(catalog_types)
+        if errs:
+            print("[FAIL] 未知型号跳答引擎校验")
+            for e in errs[:50]:
+                print(f"  - {e}")
+            if len(errs) > 50:
+                print(f"  ... 共 {len(errs)} 条错误")
+            return 1
+        print(f"[ OK ] 未知型号跳答引擎：{n_paths} 条路径、{n_checks} 组事实种子（前缀/全量/非法/多余）全部通过")
         return 0
 
     if args.check_type:
@@ -893,6 +1051,13 @@ def main(argv: list[str] | None = None) -> int:
     answers = None
     if args.answers is not None:
         answers = [x.strip() for x in args.answers.split(",") if x.strip()]
+    if args.facts is not None:
+        try:
+            facts = parse_facts(args.facts)
+        except Exception as e:  # noqa: BLE001
+            print(f"[FAIL] --facts 解析失败: {e}", file=sys.stderr)
+            return 2
+        return run_facts(tree, facts)
     return run_tree(tree, answers, args.interactive)
 
 
