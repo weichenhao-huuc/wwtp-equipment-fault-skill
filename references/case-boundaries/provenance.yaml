@@ -869,4 +869,9 @@ cases:
     verified_at: '2027-01-02'
     source_url: https://iwaponline.com/wpt/article/19/5/1836/101699/Prefiltration-pilot-study-with-drum-filters
     note: Tobias Asp、Joana Nunes、Susanne Tumlin《Prefiltration pilot study with drum filters》，《Water Practice and Technology》2024 年 19 卷 5 期 1836–1848 页，DOI 10.2166/wpt.2024.094；瑞典 Rya 污水厂 HDF1604（Hydrotech Veolia）中试，报告高进水流量或高 SS 致滤元堵塞、鼓内水位超 490 mm 自动旁路及例行维护，无“水位到传感器仍不启动/时间继电器到点仍不停机”故障及本线 8 条原因诊断；型号 HDF1604 是否对应 HDF16 变体原文未说明，数值为论文中试条件，只作 C3 边界，不挂载、不计覆盖。
+  ofwat-2026-inlet-works-technical-guide:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://www.ofwat.gov.uk/wp-content/uploads/2026/05/WwTW-Inlet-Works-Technical-Note_Final.pdf
+    note: 英国水监管机构 Ofwat《Wastewater Inlet Works – A Technical Guide》（March 2026，PDF 2026-05 上传）通用技术指南，介绍进水泵站沉砂（含涡流沉砂池原理）、泵/格栅/液位流量监测、失效模式与 BAU 维护/翻新改造活动；未提 SPIRAC/SPIROSEP/VGXX，无具名厂站、无故障事件、无检查原因、无处置结果，仅泛提更换老化电机/叶轮、检修轴承/齿轮箱，不能映射本线 22 条原因；只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'

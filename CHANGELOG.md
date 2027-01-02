@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2027-01-02 任务 224：SPIRAC SPIROSEP® Grit Vortex 旋流沉砂器存量补案例（0 案例，1 篇边界）
+
+- 对象：active 线 `vortex-grit-separator-spirac-spirosep`（7 条故障、22 条原因、0 条案例）。复核英文、中文/型号及政府水务公开来源（含市政议程与监管技术指南），未发现 SPIRAC SPIROSEP VGXX 同品牌同系列/同型号四要素公开现场故障案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，7 条条目 / 22 条原因维持零案例。
+- 新增 1 篇 C3 边界记录：`references/case-boundaries/ofwat-2026-inlet-works-technical-guide.md`（英国水监管机构 Ofwat《Wastewater Inlet Works – A Technical Guide》，2026-03，`official_public`）：通用介绍进水泵站沉砂（含涡流沉砂池原理）、泵/格栅/液位流量监测、失效模式与 BAU 维护/翻新改造活动；未提 SPIRAC/SPIROSEP/VGXX，无具名厂站、无故障事件、无检查原因、无处置结果，仅泛提更换老化电机/叶轮、检修轴承/齿轮箱，不能映射本线 22 条原因。已登记 `references/case-boundaries/provenance.yaml`，不挂载、不计覆盖。
+- 近失仅记录不建边界：Pelican Rapids City Council 2026-11-24 agenda packet 的月度维护记录（2026-10-19 “Grit Vortex — oil level ok”，例行巡检正常项，无厂家/型号/故障）、SPIRAC 官网 SPIROSEP IOM QR 版（与主源同文手册）、SPIRAC Product Catalogue 2022（产品样本）、Envirotec/Water Projects/Modern Pumping Today 的 SPIRAC 供货与 FINEGUARD 格栅应用新闻、Readington-Lebanon 基础设计报告（Lakeside SpiraGrit 新建选型）、Wastewater Engineering 教材与 NAU 2024 学生设计；既有近失 The Dalles/Marshall PISTA 年报、重庆水务鱼洞厂扬州天雨气提式旋流沉砂器维修项目、宝应同方氾水厂管道维修采购等不重复。
+- 文档：`docs/roadmap.md` C3 边界计数 140→141 并记录任务 224；`CHANGELOG.md` 新增任务 224 条目；全量校验通过。
+
 ## 2027-01-02 任务 223：Hydrotech HDF 12/16/20/24 转鼓微滤机存量补案例（0 案例，1 篇边界）
 
 - 对象：active 线 `microfilter-hydrotech-hdf12`（2 条故障、8 条原因、0 条案例）。复核中文、英文、北欧多语种、水协、开放获取期刊与水务公开材料，未发现 HDF 12/16/20/24 同品牌同系列四要素公开案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，2 条条目 / 8 条原因维持零案例。
