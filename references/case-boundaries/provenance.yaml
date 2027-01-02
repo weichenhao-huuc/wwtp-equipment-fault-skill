@@ -744,3 +744,9 @@ cases:
     source_url: https://mall.ec.chng.com.cn/item?price=0&productId=24116351
     note: 华能商城 E+H CA76NA-AAAD6E41 钠离子分析仪上架商品页（同商城另有单通道 CA76NA-AAAE1E41），仅列物料编码、规格型号、适用范围与供应商，无具体厂站、故障现象、检查原因和处置结果，非采购/中标公告，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  hach-ez3004-petrochemical-condensate-2022:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/case/ez3004lulizizai
+    note: Hach 中国官网案例《EZ3004 氯离子在石化企业空分空压装置透平凝液中的应用》（2022-12-05）；某石化企业空分空压装置 4 台旧版 EZ3004 氯离子分析仪 2021–2022 正向运行，称数据异常由前端工艺导致、仪表稳定，非本线 EZ3005sc，且无分析仪故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
