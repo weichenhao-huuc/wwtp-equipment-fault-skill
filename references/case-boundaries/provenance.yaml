@@ -915,6 +915,25 @@ cases:
     source_url: https://m.jinchutou.com/shtml/view-226523010.html
     note: 金锄头文库 2021-12-19 公开文档《加药罐自动化改进设计》（作者单位：鄂尔多斯市中北煤化工有限公司色连二号矿井，未署个人作者，无期刊/会议出处）；矿井水及生活污水处理站 PAM 自动加药罐（螺旋器+鼓风机投加、电动补水阀、PLC 控制，无品牌/型号），PLC 程序时序设计不合理（螺旋器与鼓风机只能同时增减、不能单独延长鼓风机）→输药管积粉堵塞→螺旋器频繁跳电/损坏、水质下降甚至出黑水，后用时间继电器/中间继电器改造旧控制柜；根因不在 ULFa 52 条目标原因内、非 ULFa 结构，不能挂 check-dry-feeder-vfd、powder-feeder-empty、stirrer-motor-protection 或熔断器/总线等任一 cause；只作 C3 边界，不挂载、不计覆盖，原文报价/适用泥质等不套用。
     excerpt_date: '2027-01-02'
+
+  beijing-9-wtp-blower-bearing-housing-2023:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://www.cuwa.org.cn/category/zonghexinwen/9727.html
+    note: '中国城镇供水排水协会官网 2023-09-24《情系供水三十余载 矢志守护“生命之源” --北京市自来水集团第九水厂检修分厂杨玉民》（来源：北京水协）；北京市自来水集团第九水厂净三分厂综合池鼓风机（只写“美国产品”，无品牌/系列/型号，不能确认 Cincinnati Fan Arrangement 4D）故障，经检测为设备轴承盒长期运行磨损、轴承间产生间隙；采用轴承盒去尺寸+镶配两个铜套修复，运行正常并提高效率、节约维修经费 3 万余元。仅写“鼓风机发生故障”，无噪声/振动/风量/过热/无法启动等具体现象；非 Cincinnati 4D、非型号级，轴承盒不等于 motor bearings，无法挂 excessive-noise c6 或其他 34 条目标原因；只作 C3 边界，不挂载、不计覆盖，原文 171 万 m³/d、3 万余元等数值不套用。'
+    excerpt_date: '2027-01-02'
+  wang-feng-2014-primary-air-fan-vibration:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: http://html.rhhz.net/nmgdljs/201403019.htm
+    note: '王锋、刘新民、郎建新、李俊刚、王晓光《一次风机振动大原因分析与处理》，《内蒙古电力技术》2014, 32(03): 81-85，DOI:10.3969/j.issn.1008-6218.2014.03.006；神华内蒙古国华准格尔发电有限责任公司 1 号炉 A 一次风机（上海鼓风机厂 1788AB/1340 双支撑单吸离心风机，有独立轴承箱/联轴器，非 Cincinnati 4D）水平振动持续增大/波动最高超 100 μm，频谱与现场排查确定根本原因为质量不平衡及基础支撑刚度差，A 修紧固基础螺栓及动平衡后消除，最终水平 34 μm/垂直 22 μm。四要素完整但属跨行业跨结构；基础灌浆/地脚螺栓松动、轴承座支撑刚度变弱最接近 vibration c9（已覆盖、不重挂），原文不能分别证实 c7 Inadequate structural support/c8 cross bracing/c10 foundation not flat and level，也不能挂 c4 Bent motor shaft 或 c6 Motor out of balance；只作 C3 边界，不挂载、不计覆盖，原文数值/标准/检修步骤不套用。'
+    excerpt_date: '2027-01-02'
+  hangzhou-qige-blower-duct-expansion-joint:
+    source_tier: industry_media
+    verified_at: '2027-01-02'
+    source_url: http://www.cnwaternews.com/article/63921.html
+    note: '中国城镇水务报《抢抓有利时机，杭州七格污水处理厂三期完成“一停多检”检修作业》（杭州排水供稿，页面未显示发布日期）；杭州七格污水处理厂三期鼓风机房 24 小时运行风机在割接停运窗口更换风管上漏气的伸缩节并紧固螺丝，避免漏气能源浪费并降低设备运行噪音。未写风机品牌/系列/型号（不能确认 Cincinnati 4D），未写风量过低/静压/噪声测量或故障现象；不能挂 low-airflow c5（Leaks or obstructions in duct work）或 excessive-noise 任一原因；只作 C3 边界，不挂载、不计覆盖，原文 5 小时/13 人/90 万吨等数值不套用。'
+    excerpt_date: '2027-01-02'
   gastonia-2002-sulfatreat-media-bypass:
     source_tier: journal_article
     verified_at: '2027-01-02'
