@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2027-01-02 任务 227：Xylem/WEDECO Spektron 闭式管道 UV 反应器存量补案例（0 案例，2 篇边界）
+
+- 对象：active 线 `uv-disinfection-wedeco`（24 条故障、65 条原因；4 篇跨品牌/同品牌不同型号低置信弱旁证覆盖 8 条原因，其余 57 条零案例；整条已覆盖的 `lamp-fault-alarm`、`lamp-lifetime-expired-warning` 及已覆盖原因保持不动）。复核英文、德文、中文及水厂/水务集团/监管审计/开放期刊/厂商公开渠道，未发现 Spektron 同品牌同系列四要素公开维修案例，也未发现可挂到 22 条目标故障 / 57 条目标原因的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，目标条目与原因维持零案例。
+- 新增 2 篇 C3 边界记录：`references/case-boundaries/epa-boyle-2026-spektron900e-wiper-warning.md`（爱尔兰 EPA 2026-05-01《Site Visit Report - SV34902 - Uisce Éireann（Boyle Regional）》，`official_public`）：同型号 Spektron 900e，审计时显示 19,180 h 和 `'wiper blade' warning alarm`，灯管小时超过 11,000 h（报告另处写 19,800 h）；未对擦拭片报警拆检/说明根因，审计后仅回复次日更换 UV 灯管，无擦拭环更换/复位/复测，不能挂 `wiper-ring-lifetime-expired-warning` c1 或 `wiper-fault-warning` c1/c2；`references/case-boundaries/falls-creek-2022-spektron250e-power-outage.md`（Falls Creek Alpine Resort Management Board《Water Quality Annual Report 2021-2022》，`official_public`）：2 台 Spektron 250e，2021-12-31 外部停电、备用发电机未启动、UPS 80 分钟后耗尽，UV 停机 57 分钟并供 8,000 L 未处理水，处置为恢复 UV、启用次氯酸钠、排查电气/SCADA/服务器并连续两天水质检测；属外部供电及备用电源失效，不属本线任何目标原因，不能挂 `power-signal-fault-warning` 或其他报警。两篇均已登记 `references/case-boundaries/provenance.yaml`，不挂载、不计覆盖。
+- 近失仅记录不建边界：爱尔兰 EPA Abbeyleix 1 PWS 2025（Wedeco LBX 90e，非 Spektron 系列；14,484 h 超 14,000 h 服务阈值，56 m³/h 与 UVT 95% 验证条件同 75% 报警/70% inhibit 配置不一致，无故障处置结果）、Ballyclough WTP 2025（Spektron 25，审计日 UVT 95%、UVI 362 W/m²、流量 16.91 m³/h 均在验证范围内，无故障）、Xylem 9×Spektron 4000e 海水 RO 产水消毒正向案例、Xylem OptiDetect Cambridge 石英套管破损检测加装案例（非本线原因）、Water & Wastewater 2026 Wedeco vs Atlantium 与 Top 10 UV 通用文章（无具名厂站/型号/处置结果）。
+- 文档：`docs/roadmap.md` C3 边界计数 144→146 并记录任务 227；`CHANGELOG.md` 新增任务 227 条目；`docs/STATUS.md` 由 stats 刷新；全量校验通过。
+
 ## 2027-01-02 任务 226：ProMinent OZONFILT® OZMa 1-6 A/O 臭氧发生设备局部零案例回补（0 案例，2 篇边界）
 
 - 对象：active 线 `ozone-generator-prominent-ozma`（29 条故障、29 条原因；3 条原因已有跨品牌/无型号低置信弱旁证，其余 26 条零案例）。复核中文、英文、德文及水务/期刊/监管/厂商/行业媒体渠道，未发现 OZMa 1-6 A/O 同品牌同系列四要素公开维修案例，也未发现可挂到 26 条目标原因的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，26 条条目 / 26 条原因维持零案例。既有 3 篇弱旁证（常州二厂 OZONIA CFL-5 滤网脏堵→r17、苏州相城水厂机柜水冷却板结垢→r18、常熟三水厂工艺用水流量低/断流→r20）及对应条目保持不动、不重挂。

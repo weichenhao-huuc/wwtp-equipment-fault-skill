@@ -891,3 +891,15 @@ cases:
     verified_at: '2027-01-02'
     source_url: http://www.yycljd.com/OASubCompany/informationdetails?id=3505
     note: 岳阳长炼机电工程技术有限公司官网 2023-07-11 张捷（塔维分公司）《连续作战 保一池碧水》；塔河炼化 2# 污水三套臭氧发生器 B 套过电流跳闸、罐内进水，解体清洗 500 多根电极玻璃管、干燥回装后臭氧产量 4.0 kg/h、VOC 达标；品牌/系列/型号未写，过电流未说明为 HS 变压器初级电流，OZMa 故障表无“罐内进水/工艺操作进水”原因及电极管清洗处置，不能挂 12-r10 或 12-r19，只作 C3 边界，不挂载、不计覆盖，原文数值/数量不套用。
+  epa-boyle-2026-spektron900e-wiper-warning:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://www.epa.ie/publications/compliance--enforcement/drinking-water/audit-reports/roscommon/Boyle-Regional-Audit-02032026.pdf
+    note: 爱尔兰 EPA《Site Visit Report - SV34902 - Uisce Éireann（Boyle Regional）》，检查 2026-03-02、签发 2026-05-01；Boyle Regional WTP 单台 Spektron 900e，审计时显示 19,180 运行小时和 'wiper blade' warning alarm，灯管小时超过建议 11,000 h；审计后仅回复次日更换 UV 灯管；未对 wiper blade 报警拆检/说明根因，未写擦拭环更换/复位/复测，四要素不完整，不能挂 wiper-ring-lifetime-expired-warning c1 或 wiper-fault-warning c1/c2；报告 19,180 与 19,800 h 不一致，lamp-lifetime 已覆盖本轮不动，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  falls-creek-2022-spektron250e-power-outage:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://www.alpineresorts.vic.gov.au/__data/assets/pdf_file/0031/680179/Falls-Creek-2021-22-Drinking-Water-Report.pdf
+    note: Falls Creek Alpine Resort Management Board《Water Quality Annual Report 2021-2022》；Falls Creek 饮用水处理厂 2 台 Wedeco Spektron 250e；2021-12-31 停电、备用发电机未启动、UPS 80 分钟后耗尽，UV 消毒系统停机 57 分钟并供 8,000 L 未处理水，启用次氯酸钠、恢复 UV、排查电气/SCADA/服务器并连续两天水质检测后解除通告；外部供电及备用电源失效，不属本线 57 条原因（非 power-signal-fault-warning、流量/温度/UVT/通信/空调/擦拭器等），只作 C3 边界，不挂载、不计覆盖，不套数值。
+    excerpt_date: '2027-01-02'
