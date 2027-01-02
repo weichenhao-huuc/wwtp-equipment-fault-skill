@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2027-01-02 任务 203：Hach SONATAX sc 污泥界面仪存量补案例（0 案例，6 篇边界）
+
+- 对象：active 线 `sludge-blanket-analyzer-hach-sonatax-sc`（7 条故障、12 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + SONATAX sc + 表 5/表 6 错误/警告（SENSOR MEASURE、POS. UNKNOWN、AMPL DIAG、MOIST、SENSOR ANGLE、SYSTEM ERROR、REPLACE PROFILE）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
+- 新增 6 篇 C3 边界记录并在 `references/case-boundaries/provenance.yaml` 登记：`hach-china-sonatax-angle-alarm-faq-2018.md`、`hach-china-sonatax-measure-error-faq-2018.md`、`hach-china-sonatax-replace-profile-faq-2018.md`、`hach-china-sonatax-application-faq-2018.md`、`hach-china-chongqing-wwtp-sonatax-application-2018.md`（均 `manufacturer_article`，Hach 中国支持中心通用 FAQ/正向应用）；`donghua-steel-sonatax-repair-tender-2026.md`（采招网转载东华钢铁修复招标公告，仅采购需求且规格与 SONATAX sc 手册不一致，`third_party_copy`）。
+- 文档：`docs/roadmap.md` 更新边界记录 91→97 篇并记录任务 203；`CHANGELOG.md` 新增任务 203 条目；`validate.py` 1287/1287 全通过。
+
 ## 2027-01-02 任务 202：Hach TSS sc 悬浮物/污泥浓度传感器存量补案例（0 案例，3 篇边界）
 
 - 对象：active 线 `suspended-solids-analyzer-hach-tss-sc`（7 条故障、11 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名污水厂 + Hach TSS sc 系列 + 表 1/表 2 报警或告警 + 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。

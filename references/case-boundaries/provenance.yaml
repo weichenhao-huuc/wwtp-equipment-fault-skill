@@ -576,6 +576,42 @@ cases:
     source_url: https://www.hach.com.cn/case/tssti7sczaixian
     note: Hach 中国官网《TSS Ti7 SC在线浊度/悬浮物分析仪在工业浓盐水中的应用》（2019-07-19），江苏某匿名化工厂精制盐水工段（55–60 ℃ 饱和盐水）试用 TSS Ti7 SC（LXV330.99.10002），与实验室 SS 称重比对误差均在 20% 以内、运行正常；TSS Ti7 SC 为工业异场景正向试用，无传感器故障四要素，厂名匿名且非市政污水，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  hach-china-sonatax-angle-alarm-faq-2018:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/sonataxjiaoduba
+    note: 哈希中国支持中心 FAQ《sonatax 角度报警》（2018-11-08），SONATAX sc 探头倾斜 >20° 持续 180 秒出现角度报警，检查倾斜并调垂直，若已近垂直仍报警则送修；通用 FAQ，无具体厂站/日期/检查过程/处置结果，不确认 sensor-angle-fault c1 或 c2，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-sonatax-measure-error-faq-2018:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/sonataxbaojingc
+    note: 哈希中国支持中心 FAQ《SONATAX 报警 测量错误》（2018-11-08），分两种通用情况：传感器脏或未浸没导致无法显示污泥界面；THRESHOLD 或 FADE-OUT 设定错误需检查用户设置；无具体厂站/日期/检查/处置结果，不区分 sensor-measure-fault c2/c3 且“阈值/FADE-OUT 设定错误”无独立 cause，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-sonatax-replace-profile-faq-2018:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/sonataxtishigen
+    note: 哈希中国支持中心 FAQ《sonatax 提示更换配置文件》（2018-11-08），擦拭器计数器已满，需到菜单内选择更换配置文件并复位计数器；无具体厂站/日期/实际更换或复位结果，REPLACE PROFILE 为警告，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-sonatax-application-faq-2018:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/haxisonata
+    note: 哈希中国支持中心《哈希SONATAX sc污泥界面仪在饮用水厂沉淀池中的使用》（2018-02-24），汇总大量客户经验的应用建议（安装位置、低浊度阈值、安装支架与探头接口漏水缺 O 型密封圈垫、排泥控制建议）；无具体厂站/日期/整改结果，接口漏水未写 MOIST 报警或探头内部湿气/维修结果，不挂 moisture-ingress-fault c1，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  hach-china-chongqing-wwtp-sonatax-application-2018:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.hach.com.cn/supportcenter/sonataxsczaiwus
+    note: 哈希中国支持中心《SONATAX sc在污水厂二沉池的应用》（2018-02-24），重庆市某匿名污水处理厂（氧化沟+滤布池，16 万 m³/d，2016-09 投运）二沉池安装 SC200 + SONATAX sc，连续几个月运行良好、与便携式 TSS 比对接近；正向应用无故障，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  donghua-steel-sonatax-repair-tender-2026:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://m.bidcenter.com.cn/news-1-413578515.html
+    note: 采招网转载《超声波污泥界面仪修复招标公告》（项目编号 ZB-26.04.11-0011，项目名称 26-04-超声波污泥界面仪修复-WH，发布 2026-04-11），东华钢铁动力厂安装位置“(略)理站高密池”标称 SONATAX sc 3 台拟外委修复；无故障现象/报警/检查/原因/维修内容/结果，且尚未开标；公告规格 DN450 PN25、量程 0.7–30 m、220 VAC、盲区 0.436 m 与 SONATAX sc 手册不一致不可采信；只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
   hach-ldo-sc-model-2-odu-vip-cap-water-ingress-2026:
     source_tier: official_pdf
     verified_at: '2027-01-02'
