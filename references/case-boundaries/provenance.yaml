@@ -696,3 +696,9 @@ cases:
     source_url: https://szecp.com.cn/first_jggg/2025-01-14/2997626.html
     note: 华润守正采购交易平台 2025-01-14 深汕公司（深圳市深汕特别合作区华润电力有限公司）氯化钾溶液等询比采购结果公告，第 4 项为与 ORION 2109XP 氟离子仪表配套的氟离子仪表试剂；仅试剂采购结果，无仪表故障现象、检查原因和维修处置，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  eth-zurich-werdhoelzli-ca80no-monitoring-2022:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: https://www.research-collection.ethz.ch/bitstream/20.500.11850/518961/3/1-s2.0-S0043135421010526-main.pdf
+    note: Walpen, Joss & von Gunten, Water Research 209 (2022) 117858，DOI 10.1016/j.watres.2021.117858；瑞士苏黎世 Werdhölzli 市政污水厂臭氧工段进水使用同型号 Endress+Hauser CA80NO 在线亚硝酸盐监测，在线浓度 0.06–0.33 mgN/L、呈日变化；同型号有具体厂/站/机但无故障现象、检查原因和处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
