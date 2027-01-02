@@ -4,7 +4,7 @@
 
 - 对象：active 线 `chromium-analyzer-eh-ca80cr`（21 条故障、61 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + CA80CR + 六价铬分析仪设备类故障/常规诊断（标定失败、比色皿污染、光度计故障、无样品、液体不足、泵管/过滤垫寿命、泄漏检测、冷却/加热温度等）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
 - 新增 3 篇 C3 边界记录并在 `references/case-boundaries/provenance.yaml` 登记：`endress-ca80cr-product-page-2027.md`（E+H 官网产品介绍页，正向说明与选型参数，无现场故障，`manufacturer_article`）；`ainstru-eh-ca80cr-diagnostic-codes-2027.md`（阿仪科技第三方诊断代码库，自述摘自 BA01245CZH_0822-00.pdf，140 条 Liquiline 代码且混有传感器/扩展通道，无现场事件，`third_party_copy`）；`xmsiyb-cr6-analyzer-anonymous-cases-2027.md`（厦门欣仰邦 S-CGWQCR601 方案页，非 CA80CR，成功案例自述为示例且匿名，无四要素，`third_party_copy`）。
-- 文档：`docs/roadmap.md` 更新边界记录 109→114 篇并记录任务 205/208；`CHANGELOG.md` 新增任务 208 条目；全量校验通过。
+- 文档：`docs/roadmap.md` 更新边界记录 109→115 篇（含任务 205/207/208）并记录任务 205/207/208；`CHANGELOG.md` 新增任务 208 条目；全量校验通过。
 
 ## 2027-01-02 任务 206：Endress+Hauser CA80AL 铝分析仪存量补案例（0 案例，2 篇边界）
 
