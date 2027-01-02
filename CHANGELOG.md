@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2027-01-02 任务 229：AAF SAAF PORTA-Scrubber 干式化学除臭装置存量补案例（1 篇弱旁证，2 篇边界）
+
+- 对象：active 线 `dry-scrubber-aaf-porta`（AAF International SAAF PORTA-Scrubber PS-200 / PS-200NP / PS-500 / PS-500NP；7 条故障、47 条原因；既有 2 篇跨行业/跨设备弱旁证仅覆盖 `odors-smells` c1，其余 46 条原因零案例）。本轮按 8 类公开渠道检索 AAF/PORTA-Scrubber 同型号及干式化学洗涤器、水务监管、政府运行报告、开放期刊、中文文献与厂商/行业资料；未发现 AAF SAAF PORTA-Scrubber PS 系列同型号四要素公开案例。既有 2 篇弱旁证与 `odors-smells` c1 保持不动。
+- 新增 1 篇跨品牌、其他干式化学洗涤器低置信弱旁证：`references/cases/gastonia-purafil-dry-scrubber-media-mismatch-2002.md`（Forbes 等，Proceedings of the Water Environment Federation 2002: 98–108，DOI 10.2175/193864702785140447，`journal_article`；题录经 Crossref 核对）。美国 Gastonia 市污水收集系统 junction manhole 的 Purafil 干式化学洗涤器（约 250 cfm，带风机）装入主要针对 H2S 的专用介质后 H2S 去除成功，但排气中硫醇和其他还原态硫化物仍残留；Purafil 提供可去除硫醇和低浓度 H2S 的不同介质混料后仍有二甲基硫醚（DMS）残留，再加二级浸渍活性炭后去除 DMS、成为该点位除臭方案。只挂 `dry-scrubber-aaf-porta-odors-smells` c3“Incorrect media installed.”（6.1-r3）中介质功能选型与臭气成分不匹配→更换适配介质的定性方向；原文并非装错床层/包装错标/滤材破损，不挂 c1/c2，不确认本线症状、不套 250 cfm/6 个月/费用/H2S 浓度或增加二级活性炭等步骤，不计型号级覆盖。
+- 新增 2 篇 C3 边界：`references/case-boundaries/gastonia-2002-sulfatreat-media-bypass.md`（同论文 force main discharge point 的 SulfaTreat 500 cfm 干式化学洗涤器 H2S 去除仅约 90%，近查为气流沿罐体内壁短路旁通，加聚乙烯挡板条后 H2S 达标，再配二级浸渍活性炭除硫醇/DMS；旁通不属本线 46 条原因，不能挂 c2 或风量条目）；`references/case-boundaries/aaf-china-hospital-helipad-2009.md`（AAF 中国官网医疗中心屋顶 AHU 化学过滤改造案例：直升机尾气触发火警与恶臭，原标准化学过滤系统保护不足，AAF 称发现劣等化学过滤产品并改用定制金属模块填装 SAAFBlend GP；非 PORTA-Scrubber、匿名项目、厂商营销稿，原因不落 c2/c3，只作边界）。两篇均已登记 `references/case-boundaries/provenance.yaml`，不挂载、不计覆盖。
+- 近失仅记录不建边界：AAF 中国官网 SAAFBlend GP/SAAFCarb MB/VariSorb HC 等产品页（纯产品宣传）、水协/水务报与法规维护条款（无具体厂/机故障处置）、City of Nevada 2020/2015 水务运行月报（湿式臭气洗涤器喷嘴/酸洗或泵站运行维护，非干式化学洗涤器，无故障归因）。
+- 文档：`docs/roadmap.md` 基线与任务 229 摘要；`CHANGELOG.md` 新增任务 229 条目；`docs/STATUS.md` 由 stats 刷新；全量校验通过。
+
 ## 2027-01-02 任务 228：ProMinent Ultromat ULFa 连续流干粉絮凝剂制备装置局部零案例回补（0 案例，2 篇边界）
 
 - 对象：active 线 `powder-dosing-prominent-ulfa`（ProMinent 普罗名特 Ultromat ULFa 连续流干粉絮凝剂制备装置，Powder feeder P1–P4，ULFa 0400/1000/2000/4000/6000/8000；16 条故障、55 条原因；1 篇跨型号低置信弱旁证 `jining-wwtp-atf4000-polymer-prep-2011` 覆盖 15-r1、15-r12、15-r24，整条 `dry-feeder-not-calibrated` 已覆盖，其余 15 条目标故障 / 52 条目标原因零案例）。复核中文、英文、德文及水协、开放获取期刊、水务集团/水司、行业协会、厂商技术文、会议/学位/专业书、政府监管与公开运行报告等 8 类渠道，未发现 ULFa 同品牌同系列四要素公开维修案例，也未发现可挂到 52 条目标原因的跨品牌/跨型号/跨结构同机理弱旁证；不新增原因、不改条目、不硬挂，15 条目标故障 / 52 条目标原因维持零案例。既有 `jining-wwtp-atf4000-polymer-prep-2011` 及已覆盖原因/条目保持不动、不重挂。

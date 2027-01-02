@@ -3577,6 +3577,12 @@ cases:
     source_url: http://www.united-sqwater.com/listpage.aspx?id=3800&item=001003
     note: '江苏联合水务科技股份有限公司宿迁供水公司官网“员工天地”维修小结《金田湖畔增压水泵拆修小结》（机电设备部 曹锴；原页未标注发布日期）；供水企业官网公开维修记录，非期刊、非独立第三方检测报告。对象宿迁金田湖畔一台增压泵，原文称“格兰富CR泵”，未写具体型号/规格/参数；泵运行有异响，拆修时清理叶轮中的异物，经两次调整后达到预想运行效果。同品牌同系列 CR、非严格型号级；仅作 Grundfos CR 噪音 c4“叶轮内异物/堵塞（10.9 噪音表未列，案例补充）”的 L2 同系列旁证，不挂 c1–c3，不套用拆装步骤/时间/未给出的数值，不计型号级覆盖。'
     excerpt_date: '2027-01-02'
+  gastonia-purafil-dry-scrubber-media-mismatch-2002:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: https://doi.org/10.2175/193864702785140447
+    note: 'Robert H. Forbes、David Hux、Larry Cummings、Steven M. Goodwin《Three-Step Process to Success in Controlling Wastewater Collection System Odors in Gastonia, North Carolina》，Proceedings of the Water Environment Federation 2002: 98–108，DOI 10.2175/193864702785140447（题录经 Crossref 核对，全文原文经检索索引取得）。美国 Gastonia 市污水收集系统 junction manhole 的 Purafil 干式化学洗涤器（约 250 cfm，带风机）：装入主要针对 H2S 的专用介质后 H2S 去除成功，但排气中硫醇和其他还原态硫化物仍残留；Purafil 提供可去除硫醇和低浓度 H2S 的不同介质混料，仍有 DMS 残留；再加装浸渍活性炭二级洗涤器后去除 DMS、成为该点位除臭方案。跨品牌、非型号级低置信弱旁证（Purafil，非 AAF PORTA-Scrubber PS 系列），只挂 dry-scrubber-aaf-porta-odors-smells c3“Incorrect media installed.”中介质选型与臭气成分不匹配的定性方向；原文并非装错床层/包装错标/滤材破损；不挂 c1/c2，不套用 250 cfm、6 个月、费用等数值，不计型号级覆盖。'
+    excerpt_date: '2027-01-02'
   sprintf-cub-cooling-tower-belt-slip-2025:
     source_tier: industry_media
     verified_at: '2027-01-02'

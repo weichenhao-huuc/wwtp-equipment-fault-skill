@@ -87,6 +87,14 @@ causes:
     doc: dry-scrubber-aaf-porta
     section: 第 6 章 Troubleshooting，6.1 Odors and Smells（PDF p11），6.1-r3
     quote: Incorrect media installed.
+  - type: case
+    case_id: gastonia-purafil-dry-scrubber-media-mismatch-2002
+    title: "Three-Step Process to Success in Controlling Wastewater Collection System Odors in Gastonia, North Carolina"
+    author: "Robert H. Forbes、David Hux、Larry Cummings、Steven M. Goodwin"
+    year: 2002
+    venue: "Proceedings of the Water Environment Federation（WEFTEC 2002），第 98–108 页，DOI 10.2175/193864702785140447"
+    note: 跨品牌、其他干式化学洗涤器低置信弱旁证（美国 Gastonia 市污水收集系统检修井 Purafil 干式化学洗涤器，约 250 cfm，非 AAF PORTA-Scrubber PS 系列，未写 PS 型号）；原文装入主要针对 H2S 的专用介质后 H2S 去除成功，但硫醇和其他还原态硫化物仍残留；Purafil 提供针对硫醇+低浓度 H2S 的不同介质混料后仍有 DMS 残留，再加二级浸渍活性炭才完全除臭。只支持“介质功能选型与臭气成分不匹配→更换适配介质”的定性方向，属于介质选错（functional media selection mismatch），并非装错床层/包装错标或滤材破损；不确认本线症状，不挂 c1（既有弱旁证已覆盖且本轮不动）、不挂 c2，不套 250 cfm、6 个月、费用、H2S 浓度或增加二级活性炭等步骤，不计型号级覆盖。
+    quote: "A different media mix was provided by Purafil, designed to remove the mercaptans as well as low levels of hydrogen sulfide."
 safety:
 - clause: 3.2.5
   quote: 3 突然发生异常声响或振动；4 轴承温升过高；5 电压表、电流表、流量计的显示值过低或过高；6 机房进（出）水管道、闸阀发生大量漏水。

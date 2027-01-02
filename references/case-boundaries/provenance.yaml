@@ -915,3 +915,15 @@ cases:
     source_url: https://m.jinchutou.com/shtml/view-226523010.html
     note: 金锄头文库 2021-12-19 公开文档《加药罐自动化改进设计》（作者单位：鄂尔多斯市中北煤化工有限公司色连二号矿井，未署个人作者，无期刊/会议出处）；矿井水及生活污水处理站 PAM 自动加药罐（螺旋器+鼓风机投加、电动补水阀、PLC 控制，无品牌/型号），PLC 程序时序设计不合理（螺旋器与鼓风机只能同时增减、不能单独延长鼓风机）→输药管积粉堵塞→螺旋器频繁跳电/损坏、水质下降甚至出黑水，后用时间继电器/中间继电器改造旧控制柜；根因不在 ULFa 52 条目标原因内、非 ULFa 结构，不能挂 check-dry-feeder-vfd、powder-feeder-empty、stirrer-motor-protection 或熔断器/总线等任一 cause；只作 C3 边界，不挂载、不计覆盖，原文报价/适用泥质等不套用。
     excerpt_date: '2027-01-02'
+  gastonia-2002-sulfatreat-media-bypass:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: https://doi.org/10.2175/193864702785140447
+    note: 'Forbes 等《Three-Step Process to Success in Controlling Wastewater Collection System Odors in Gastonia, North Carolina》，Proceedings of the Water Environment Federation 2002: 98–108；Gastonia 市 force main discharge point 的 SulfaTreat 500 cfm 干式化学洗涤器，H2S 去除仅约 90% 未达 99% 保证值，近查为部分臭气沿洗涤器罐体内壁短路绕过介质床；罐体内周加装约 18 英寸宽聚乙烯挡板条并硅胶固定后 H2S 达标，但排气中硫醇/DMS 仍需二级浸渍活性炭。核心机理为罐内气流旁通，不是本线 46 条原因（非滤材缺失/破损 c2，非风量过低，非 Purafil 介质选型不匹配 c3）；只作 C3 边界，不挂载、不计覆盖，不套数值或挡板做法。'
+    excerpt_date: '2027-01-02'
+  aaf-china-hospital-helipad-2009:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.aafchina.com/product/%e5%8c%bb%e7%96%97%e4%b8%ad%e5%bf%83%e7%9b%b4%e5%8d%87%e6%9c%ba%e5%81%9c%e6%9c%ba%e5%9d%aa%e8%bf%87%e6%bb%a4%e8%a7%a3%e5%86%b3%e6%96%b9%e6%a1%88/
+    note: 'AAF 中国官网《医疗中心直升机停机坪过滤解决方案》（厂商应用案例，页面未署作者/发布日期）；美国南卡罗来纳州匿名医疗中心屋顶 AHU 新风口邻近直升机停机坪，直升机尾气触发火警、医院恶臭和 IAQ 投诉，原标准化学过滤系统保护不足，AAF 现场评估称发现劣等化学过滤产品，改用定制金属化学过滤模块填装 SAAFBlend GP，2009-07 安装后停机坪重新开放、后全部 17 套 AHU 采用。对象为建筑 AHU 定制化学过滤，非 AAF SAAF PORTA-Scrubber PS-200/PS-200NP/PS-500/PS-500NP；匿名项目+厂商营销案例，未写滤材缺失/破损或介质错装床层，不落本线 46 条原因；只作 C3 边界，不挂载、不计覆盖，不套 17 套/日期/火警/罚单表述。'
+    excerpt_date: '2027-01-02'
