@@ -31,7 +31,7 @@
   - `python scripts/registry_tests.py --check`：90 条试验通过
   - `python scripts/validate.py`：1287/1287 通过（目录/来源分层/连锁层通过）
   - `python scripts/stats.py --check`：一致
-  - `python scripts/eval.py`：9767/9767 通过
+  - `python scripts/eval.py`：9768/9768 通过（含后来新增的 Grundfos CR 案例路径用例）
 
 ## 边界与后续
 

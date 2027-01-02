@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2027-01-02 补 1 篇公开维修案例（Grundfos CR 运行异响—清理叶轮异物）
+
+- 新增案例 `references/cases/suqian-jintianhu-cr-noise-foreign-object.md`：宿迁供水公司官网“员工天地”《金田湖畔增压水泵拆修小结》（机电设备部 曹锴，原页未标注发布日期，`official_public`）。对象金田湖畔一台增压泵，原文仅称“格兰富CR泵”（同品牌同系列、非具体型号级）；前期运行有异响，拆修时清理叶轮中的异物，两次调整后达到预想运行效果。
+- `references/faults/vertical-multistage-pump-grundfos-cr-noise.yaml`：新增 `c4`“叶轮内异物/堵塞（10.9 噪音表未列，案例补充）”，triage 增 `q4` 拆检叶轮分支（`q3` 的 b/c 转入 `q4`；`q4=a` → `c4`，其余 → `other`）。手册 `10.5-r2/10.6-r1` 仅作“泵内杂质堵塞→清洁”机理旁证，不把 10.5 原因改写成 10.9 噪音表原因；同系列 CR 非具体型号级，不套用拆装步骤/时间/未给数值，不挂 c1–c3。
+- 种子：`tests/triage_paths.jsonl` 更新 `t3918`/`t3919` 补 `q4`，新增 `t5722`（`q1=b,q2=b,q3=b,q4=a` → `conclude:c4`）；`eval.py` 9768/9768。`stats.py --write` 更新：案例 415→416 篇，原因 4052→4053 条，有案例条目 428→429，零案例条目 859→858；零案例整线 34→33（非仪表 12→11，Grundfos CR 出列）。
+- 同步复核 KSB Etanorm SYT 机封弹簧污泥案例：沿用 2026-12-31 边界结论（变型不同、匿名项目、原因不在现有 cause 表，不可强挂 c9），维持 `references/case-boundaries/ksb-etanorm-syt-seal-leak-spring-sludge.md` 不挂载；本轮未改该边界文件。
+- 文档：更新 `docs/roadmap.md` 基线数字、`docs/one-pager.md` 与 `docs/demo-3min.md` 的 `eval` 项。
+
 ## 2027-01-02 入口兜底改接安全观察网关（71 棵树）
 
 - 针对“77 棵树都有 `blocked_on`、入口说‘说不清’直接挂起”的体验问题，只做数据迁移、不新增 schema/登记表/知识条目：照长轴液下泵 `q_basic_observe` 样板，为 71 棵树新增安全观察网关节点，把入口 `unclear/other` 的“说不清/观察不足”分支由直连 `blocked_on` 改为先进入网关；复用原入口现象分类作为观察选项，只有“现场没人能实际观察”才落到原挂起终点（`no_idea`）。

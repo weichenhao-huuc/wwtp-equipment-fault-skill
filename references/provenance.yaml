@@ -3565,3 +3565,9 @@ cases:
     source_url: https://www.ksb.com/en-ca/magazine/news-on-applications/ksb-guard-for-compressed-air-supply-at-the-kalle-albert
     note: 'KSB 官网 News on Applications 客户案例《Predictive maintenance at the Kalle-Albert Industrial Park》，页面 2025-07-24（事件 2019-10）；业主 InfraServ Wiesbaden（ISW），地点德国 Kalle-Albert Industrial Park，设备 2×KSB Etanorm 200-150-400 冷却水泵 + 2×KSB Guard。2019-10 KSB Guard 检测到异常偏高振动并预警，ISW-Technik 早期识别即将发生的轴承损伤（impending bearing damage），在非关键时段于自有车间修复，避免突然故障和非计划停机。同品牌同系列（Etanorm 200-150-400；原文未写 ETN/ETNF 后缀、未给拆检结果/振动实测值/修后复测），系列级旁证、非严格型号级，只挂 pump-ksb-etanorm-vibration 8-r27，不挂其他原因，不套数值、不计型号级覆盖。'
     excerpt_date: '2026-12-31'
+  suqian-jintianhu-cr-noise-foreign-object:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: http://www.united-sqwater.com/listpage.aspx?id=3800&item=001003
+    note: '江苏联合水务科技股份有限公司宿迁供水公司官网“员工天地”维修小结《金田湖畔增压水泵拆修小结》（机电设备部 曹锴；原页未标注发布日期）；供水企业官网公开维修记录，非期刊、非独立第三方检测报告。对象宿迁金田湖畔一台增压泵，原文称“格兰富CR泵”，未写具体型号/规格/参数；泵运行有异响，拆修时清理叶轮中的异物，经两次调整后达到预想运行效果。同品牌同系列 CR、非严格型号级；仅作 Grundfos CR 噪音 c4“叶轮内异物/堵塞（10.9 噪音表未列，案例补充）”的 L2 同系列旁证，不挂 c1–c3，不套用拆装步骤/时间/未给出的数值，不计型号级覆盖。'
+    excerpt_date: '2027-01-02'
