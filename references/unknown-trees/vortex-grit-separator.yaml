@@ -265,11 +265,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻；核对保护整定与接触器
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
-        整定正常: 保护整定正常 → 查其他电气或机械原因
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -298,9 +293,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -350,9 +342,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 性能测试与工况核对
-      resume_map:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
     discriminators:
     - test: performance-test
       outcomes:
@@ -397,9 +386,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -419,9 +405,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

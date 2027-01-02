@@ -119,14 +119,16 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-sample-flow-check
+      outcomes:
+        取样流量不足/断流或管路堵塞/漏气/气泡: 清理/密封/排气并恢复取样流量 → 复查读数
+        探头未浸没/流通池空或有气泡: 恢复浸没/排气/调整安装位置 → 复查
+        取样流量与浸没正常: 查传感器/校准/试剂或信号传输
   o_r_below_m:
     kind: blocked_on
     title: 参比信号 R 小于测量信号 M（R < M）——联系服务检查光路/电子
@@ -136,14 +138,21 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-calibration-check
+      outcomes:
+        标液校准后读数恢复或偏差消除: 传感器漂移或校准条件问题 → 记录并复查
+        标液校准失败/斜率或响应超差: 电极/传感器污染或失效 → 清洁或更换后重校
+        标液校准正常但过程读数仍异常: 查取样、过程工况或信号传输
+    - test: analyzer-clean-check
+      outcomes:
+        清洗后读数恢复或报警消除: 污染结垢导致 → 记录并纳入维护周期
+        清洗后仍漂移或报警: 查校准/试剂/传感器损坏，必要时联系厂家
+        现场无法执行清洗或需拆解: 联系厂家/授权服务
   o_dext_negative:
     kind: concluded
     title: 消光差 DEXT 小于 0.0——完成零点校准
@@ -158,14 +167,21 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-clean-check
+      outcomes:
+        清洗后读数恢复或报警消除: 污染结垢导致 → 记录并纳入维护周期
+        清洗后仍漂移或报警: 查校准/试剂/传感器损坏，必要时联系厂家
+        现场无法执行清洗或需拆解: 联系厂家/授权服务
+    - test: analyzer-sample-flow-check
+      outcomes:
+        取样流量不足/断流或管路堵塞/漏气/气泡: 清理/密封/排气并恢复取样流量 → 复查读数
+        探头未浸没/流通池空或有气泡: 恢复浸没/排气/调整安装位置 → 复查
+        取样流量与浸没正常: 查传感器/校准/试剂或信号传输
   o_wiper_blocked:
     kind: blocked_on
     title: 擦拭器堵塞/受阻（W. BLOCKED）——检查测量路径并做擦拭器测试
@@ -175,10 +191,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -194,14 +206,22 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-clean-check
+      outcomes:
+        清洗后读数恢复或报警消除: 污染结垢导致 → 记录并纳入维护周期
+        清洗后仍漂移或报警: 查校准/试剂/传感器损坏，必要时联系厂家
+        现场无法执行清洗或需拆解: 联系厂家/授权服务
+    - test: analyzer-display-power-check
+      outcomes:
+        未上电/保险丝熔断/供电接线异常: 由电工修复供电/保险并复位 → 观察
+        模块或显示接线松动/受潮: 断电干燥并紧固 → 重启观察
+        供电与接线正常仍黑屏/冻结/内部错误: 记录报警与序列号，联系厂家服务
+        重启后恢复: 记录偶发事件并继续观察
   o_r_too_high:
     kind: blocked_on
     title: 参比信号过高（R TOO HIGH）——联系服务检查光路/电子
@@ -211,14 +231,21 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-calibration-check
+      outcomes:
+        标液校准后读数恢复或偏差消除: 传感器漂移或校准条件问题 → 记录并复查
+        标液校准失败/斜率或响应超差: 电极/传感器污染或失效 → 清洁或更换后重校
+        标液校准正常但过程读数仍异常: 查取样、过程工况或信号传输
+    - test: analyzer-clean-check
+      outcomes:
+        清洗后读数恢复或报警消除: 污染结垢导致 → 记录并纳入维护周期
+        清洗后仍漂移或报警: 查校准/试剂/传感器损坏，必要时联系厂家
+        现场无法执行清洗或需拆解: 联系厂家/授权服务
   o_wiper_sealing:
     kind: safety_stop
     title: 擦拭器密封故障（Wiper sealing）——擦拭器已停用，联系服务处理密封
@@ -233,14 +260,22 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-sample-flow-check
+      outcomes:
+        取样流量不足/断流或管路堵塞/漏气/气泡: 清理/密封/排气并恢复取样流量 → 复查读数
+        探头未浸没/流通池空或有气泡: 恢复浸没/排气/调整安装位置 → 复查
+        取样流量与浸没正常: 查传感器/校准/试剂或信号传输
+    - test: analyzer-display-power-check
+      outcomes:
+        未上电/保险丝熔断/供电接线异常: 由电工修复供电/保险并复位 → 观察
+        模块或显示接线松动/受潮: 断电干燥并紧固 → 重启观察
+        供电与接线正常仍黑屏/冻结/内部错误: 记录报警与序列号，联系厂家服务
+        重启后恢复: 记录偶发事件并继续观察
   o_em_too_high:
     kind: concluded
     title: 测量信号 EM 过高——实验室比对并核对浊度/有机物/硝酸盐超量程
@@ -290,9 +325,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

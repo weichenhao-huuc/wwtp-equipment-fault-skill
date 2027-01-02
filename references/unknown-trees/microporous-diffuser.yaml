@@ -146,9 +146,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；池面观察记录、鼓风机运行参数、溶解氧分布和进水负荷记录。
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:
@@ -181,9 +178,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；鼓风机运行参数记录、过滤器/管路检查记录和维修记录。
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -210,9 +204,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；进出水水量、水质化验和运行负荷记录。
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -227,9 +218,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；鼓风机运行参数、保养记录和故障代码。
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -244,9 +232,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；池面曝气分布视频/照片、支管阀门检查记录和上述分支检查结果。
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -267,9 +252,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；现场照片、检查记录、鼓风机运行参数和必要时厂家支持。
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -284,9 +266,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；现场照片、铭牌/型号、完整检查记录或厂家拆检结果。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:

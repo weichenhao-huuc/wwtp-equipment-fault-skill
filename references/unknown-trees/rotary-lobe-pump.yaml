@@ -219,9 +219,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；铭牌、进出口压力/流量、介质参数和现场照片。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -278,10 +275,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；工况参数、间隙测量和厂家核对结果。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -309,10 +302,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；电流/电压、绝缘、拆检和厂家核对记录。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -340,9 +329,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻；温度、电流和拆检记录。
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -363,9 +349,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；皮带张紧测量和泵腔检查记录。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -398,9 +381,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；泄漏点照片、铭牌和缓冲腔压力/液位记录。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -415,9 +395,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；缓冲腔压力/液位趋势记录。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -444,9 +421,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；振动测量、轴承和拆检记录。
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:

@@ -26,7 +26,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 TREES_DIR = ROOT / "references" / "unknown-trees"
 CATALOG = ROOT / "references" / "catalog.yaml"
-DISCRIMINATORS = ROOT / "references" / "unknown-discriminators.yaml"
+DISCRIMINATORS = ROOT / "references" / "tests.yaml"
 LEGACY_BASELINE = ROOT / "references" / "unknown-legacy-baseline.json"
 
 LEVELS = {
@@ -191,6 +191,17 @@ def load_discriminators() -> dict[str, dict]:
     return data.get("tests") or {}
 
 
+def merged_discriminator_outcomes(out: dict) -> dict[str, str]:
+    """判别结果映射的唯一真源：按顺序汇总 discriminators[].outcomes。
+    blocked_on.resume_map 仅为旧字段，不再手写；出现时必须与汇总结果一致。"""
+    merged: dict[str, str] = {}
+    for disc in out.get("discriminators") or []:
+        if isinstance(disc, dict) and isinstance(disc.get("outcomes"), dict):
+            for k, v in disc["outcomes"].items():
+                merged[str(k)] = str(v)
+    return merged
+
+
 def load_legacy_baseline() -> dict:
     if not LEGACY_BASELINE.exists():
         return {}
@@ -239,7 +250,7 @@ def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict]) -> list[st
     elif kind == "blocked_on":
         bo = out.get("blocked_on")
         if not isinstance(bo, dict):
-            errs.append(f"outcome[{oid}] blocked_on 必须是映射（who/what/resume_map）")
+            errs.append(f"outcome[{oid}] blocked_on 必须是映射（who/what）")
         else:
             extra_bo = set(bo) - {"who", "what", "resume_map"}
             if extra_bo:
@@ -248,16 +259,12 @@ def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict]) -> list[st
                 if not bo.get(k) or not str(bo[k]).strip():
                     errs.append(f"outcome[{oid}].blocked_on 缺 {k}")
             rm = bo.get("resume_map")
-            if not isinstance(rm, dict) or len(rm) < 2:
-                errs.append(f"outcome[{oid}].blocked_on.resume_map 至少要有 2 个结果映射")
-            else:
-                for k, v in rm.items():
-                    if not str(k).strip() or not str(v).strip():
-                        errs.append(f"outcome[{oid}].blocked_on.resume_map 键值不得为空")
         discs = out.get("discriminators")
         if not isinstance(discs, list) or not discs:
             errs.append(f"outcome[{oid}] blocked_on 必须至少挂 1 条 discriminators 判别试验")
         else:
+            merged: dict[str, str] = {}
+            conflicts: list[str] = []
             for i, disc in enumerate(discs, 1):
                 if not isinstance(disc, dict):
                     errs.append(f"outcome[{oid}].discriminators[{i}] 不是映射")
@@ -278,6 +285,24 @@ def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict]) -> list[st
                     for k, v in oc.items():
                         if not str(k).strip() or not str(v).strip():
                             errs.append(f"outcome[{oid}].discriminators[{i}].outcomes 键值不得为空")
+                            continue
+                        if k in merged and merged[k] != str(v):
+                            conflicts.append(f"{k}（discriminators[{i}] 与前面分支结果不一致）")
+                        merged[k] = str(v)
+            if len(merged) < 2:
+                errs.append(f"outcome[{oid}] 判别结果汇总后至少要有 2 个结果分支")
+            if conflicts:
+                errs.append(f"outcome[{oid}] 跨判别试验的结果键冲突: {'; '.join(conflicts)}")
+            if isinstance(bo, dict) and "resume_map" in bo:
+                rm2 = bo.get("resume_map")
+                if not isinstance(rm2, dict) or len(rm2) < 2:
+                    errs.append(f"outcome[{oid}].blocked_on.resume_map 已废弃（由 discriminators 自动汇总），若保留须与汇总一致")
+                else:
+                    for k, v in rm2.items():
+                        if not str(k).strip() or not str(v).strip():
+                            errs.append(f"outcome[{oid}].blocked_on.resume_map 键值不得为空")
+                    if rm2 != merged:
+                        errs.append(f"outcome[{oid}].blocked_on.resume_map 与 discriminators 汇总结果不一致；请删除 resume_map，由 discriminators 自动生成")
     return errs
 
 
@@ -541,8 +566,9 @@ def render_outcome(tree: dict, oid: str) -> str:
     bo = out.get("blocked_on")
     if isinstance(bo, dict):
         lines.append(f"挂起待办：{bo.get('who', '')} 负责 {bo.get('what', '')}")
-        lines.append("结果对应：")
-        for k, v in (bo.get("resume_map") or {}).items():
+        merged_rm = merged_discriminator_outcomes(out)
+        lines.append("结果对应（自动汇总自判别试验）：")
+        for k, v in merged_rm.items():
             lines.append(f"- {k}：{v}")
     tests = load_discriminators()
     discs = out.get("discriminators") or []

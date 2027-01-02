@@ -143,9 +143,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；控制柜供电/保险检查记录、接线与指示灯状态照片
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -160,9 +157,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；液位继电器指示灯状态照片/视频、铭牌、随机手册
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -189,9 +183,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；铭牌、随机手册、控制柜接线与传感器安装照片、供电/水质检查记录
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -212,9 +203,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；液位继电器指示灯状态照片/视频、铭牌、随机手册
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -229,9 +217,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；时间继电器指示灯时序视频/照片、铭牌、随机手册
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -246,9 +231,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；灵敏度旋钮/范围照片、水质记录、随机手册
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -263,9 +245,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；铭牌、随机手册、控制柜接线与传感器安装照片、指示灯时序视频
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -280,9 +259,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；铭牌、故障部位照片/视频、随机手册
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -297,9 +273,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；铭牌、控制柜与传感器照片、指示灯状态视频、水质/电导率记录、随机手册
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

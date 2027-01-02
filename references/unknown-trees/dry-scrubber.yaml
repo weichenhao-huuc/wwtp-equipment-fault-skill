@@ -260,9 +260,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对滤材/介质选型与装填状态
-      resume_map:
-        介质与设计不符/受潮/混用: 按设计更换为指定介质，不混用 → 复查除臭效果
-        介质与装填正确: 查风量、系统静压与滤材完整性
     discriminators:
     - test: media-check
       outcomes:
@@ -313,9 +310,6 @@ outcomes:
     blocked_on:
       who: 设计/安装责任方
       what: 复核风管/支架/基础/隔振边界
-      resume_map:
-        弯头距风机出口过近: 由责任方调整弯头距离或风管走向 → 复查风量
-        风管安装符合设计: 查滤材/静压与风机本体
     discriminators:
     - test: installation-boundary-check
       outcomes:
@@ -330,9 +324,6 @@ outcomes:
     blocked_on:
       who: 设计/安装责任方
       what: 复核风管/支架/基础/隔振边界
-      resume_map:
-        风管管径/阻力/走向不合理: 由设计/责任方复核整改风管设计
-        风管符合设计: 查系统静压、滤材与风机
     discriminators:
     - test: installation-boundary-check
       outcomes:
@@ -359,9 +350,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对系统静压、风量与滤材完整性
-      resume_map:
-        静压偏高/阻力过大: 查并清理滤材/介质床/风管/阀件阻力 → 复查
-        静压正常: 查风机本体、选型或工况
     discriminators:
     - test: system-static-pressure-check
       outcomes:
@@ -376,9 +364,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对系统静压、风量与滤材完整性
-      resume_map:
-        静压偏低/旁通/滤材缺失: 恢复滤材/密封并按设计调整系统
-        静压正常: 查风机本体、选型或工况
     discriminators:
     - test: system-static-pressure-check
       outcomes:
@@ -417,9 +402,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        叶轮磨蚀/变形: 按手册更换叶轮
-        轴/轴承/平衡异常: 按对应项目修复或更换
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -440,9 +422,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        轴弯曲/对中不良: 按手册校准或更换电机/轴
-        轴与对中正常: 查轴承、转子平衡或基础
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -457,9 +436,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        轴承磨损/游隙过大: 按手册更换电机轴承或电机
-        轴承正常: 查转子平衡、对中或基础支撑
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -474,9 +450,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        转子/电机不平衡: 做平衡检查、校正或更换电机
-        平衡正常: 查轴承、轴弯曲或基础支撑
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -491,9 +464,6 @@ outcomes:
     blocked_on:
       who: 设计/安装责任方
       what: 复核风管/支架/基础/隔振边界
-      resume_map:
-        基础/支架/平台支撑不足: 由结构/安装责任方补强支撑
-        支撑符合要求: 查转子、轴承或系统共振
     discriminators:
     - test: installation-boundary-check
       outcomes:
@@ -508,9 +478,6 @@ outcomes:
     blocked_on:
       who: 设计/安装责任方
       what: 复核风管/支架/基础/隔振边界
-      resume_map:
-        缺少交叉支撑/明显晃动: 由责任方增设或整改交叉支撑
-        支撑完整: 查基础、转子或系统共振
     discriminators:
     - test: installation-boundary-check
       outcomes:
@@ -525,9 +492,6 @@ outcomes:
     blocked_on:
       who: 设计/安装责任方
       what: 复核风管/支架/基础/隔振边界
-      resume_map:
-        基础薄弱或与设备共振: 由设计/土建责任方加固基础、调整隔振
-        基础正常: 查转子、轴承或支撑结构
     discriminators:
     - test: installation-boundary-check
       outcomes:
@@ -548,9 +512,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对系统静压、风量与滤材完整性
-      resume_map:
-        静压偏低/滤材缺失/旁通: 恢复系统阻力与滤材安装，按设计调整
-        静压正常: 查电机、转速或工况
     discriminators:
     - test: system-static-pressure-check
       outcomes:
@@ -571,10 +532,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        转速过高: 核对电源频率/控制与选型 → 按手册处理
-        电机故障或绝缘异常: 由电工/受训人员维修或更换电机
-        电机状态正常: 查系统阻力、工况或控制指令
     discriminators:
     - test: motor-check
       outcomes:
@@ -590,9 +547,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备/设计人员
       what: 核对空气密度/温度/海拔/转速等工况
-      resume_map:
-        空气密度/温度/海拔超设计: 先降负荷或停机，由责任方复核选型与工况
-        工况正常: 查电机、系统静压或机械摩擦
     discriminators:
     - test: work-condition-check
       outcomes:
@@ -613,9 +567,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        叶轮擦壳/摩擦: 断电挂牌后调整、修复或更换叶轮/损坏部件
-        无擦壳: 查轴承、轴弯曲或转子平衡
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -630,9 +581,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        叶轮磨损/腐蚀/变形: 按手册更换叶轮
-        叶轮正常: 查轴、轴承或转子平衡
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -659,9 +607,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        轴弯曲/对中不良: 按手册修复或更换电机/轴
-        轴正常: 查轴承、转子平衡或共振
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -676,9 +621,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        轴承磨损/异常: 按手册更换轴承或电机
-        轴承正常: 查轴弯曲、平衡或系统共振
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -693,9 +635,6 @@ outcomes:
     blocked_on:
       who: 设备/受训人员
       what: 检查叶轮/轴/轴承/平衡/擦壳
-      resume_map:
-        转子/叶轮不平衡: 做平衡检查/校正或更换
-        平衡正常: 查轴承、轴或系统共振
     discriminators:
     - test: fan-mechanical-check
       outcomes:
@@ -716,9 +655,6 @@ outcomes:
     blocked_on:
       who: 设计/安装责任方
       what: 复核风管/支架/基础/隔振边界
-      resume_map:
-        风管/支架/连接共振或气流脉动: 由责任方隔振、加固或调整风管
-        系统无共振: 查风机本体、轴承或叶轮
     discriminators:
     - test: installation-boundary-check
       outcomes:
@@ -757,10 +693,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        供电/保护异常: 由电工修复供电/保护回路
-        供电保护正常但电机不转/绕组绝缘异常: 按手册维修或更换电机
-        电机正常: 查控制指令、机械卡阻或工况
     discriminators:
     - test: motor-check
       outcomes:
@@ -776,9 +708,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充观察并获得关键现象: 按对应现象分支继续判断
-        仍无法观察/缺关键检查: 保持安全停机断电挂牌并隔离气流，补拍铭牌/报警/现场照片后回报
     discriminators:
     - test: visual-basic
       outcomes:

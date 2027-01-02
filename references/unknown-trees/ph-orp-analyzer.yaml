@@ -236,14 +236,27 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-electrode-check
+      outcomes:
+        电极未浸没/保护帽未拆/液位不足: 恢复浸没/拆除保护帽或补充介质 → 复查读数
+        电极污染/球泡或膜损坏/参比液干涸: 按手册清洁或更换电极/参比液 → 重校
+        电缆接头受潮或松动: 断电干燥并重新连接 → 复核信号
+        电极与安装正常: 查校准/取样/变送模块
+    - test: analyzer-sample-flow-check
+      outcomes:
+        取样流量不足/断流或管路堵塞/漏气/气泡: 清理/密封/排气并恢复取样流量 → 复查读数
+        探头未浸没/流通池空或有气泡: 恢复浸没/排气/调整安装位置 → 复查
+        取样流量与浸没正常: 查传感器/校准/试剂或信号传输
+    - test: analyzer-calibration-check
+      outcomes:
+        标液校准后读数恢复或偏差消除: 传感器漂移或校准条件问题 → 记录并复查
+        标液校准失败/斜率或响应超差: 电极/传感器污染或失效 → 清洁或更换后重校
+        标液校准正常但过程读数仍异常: 查取样、过程工况或信号传输
   o_impedance_low:
     kind: blocked_on
     title: 电极阻抗过低（脏污、受潮或电极损坏）
@@ -253,14 +266,27 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-electrode-check
+      outcomes:
+        电极未浸没/保护帽未拆/液位不足: 恢复浸没/拆除保护帽或补充介质 → 复查读数
+        电极污染/球泡或膜损坏/参比液干涸: 按手册清洁或更换电极/参比液 → 重校
+        电缆接头受潮或松动: 断电干燥并重新连接 → 复核信号
+        电极与安装正常: 查校准/取样/变送模块
+    - test: analyzer-clean-check
+      outcomes:
+        清洗后读数恢复或报警消除: 污染结垢导致 → 记录并纳入维护周期
+        清洗后仍漂移或报警: 查校准/试剂/传感器损坏，必要时联系厂家
+        现场无法执行清洗或需拆解: 联系厂家/授权服务
+    - test: analyzer-calibration-check
+      outcomes:
+        标液校准后读数恢复或偏差消除: 传感器漂移或校准条件问题 → 记录并复查
+        标液校准失败/斜率或响应超差: 电极/传感器污染或失效 → 清洁或更换后重校
+        标液校准正常但过程读数仍异常: 查取样、过程工况或信号传输
   o_sensor_missing:
     kind: concluded
     title: 传感器未连接或电缆/模块/数字网关连接异常
@@ -275,14 +301,13 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
-    - test: fault-code-crosscheck
+    - test: analyzer-display-power-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        未上电/保险丝熔断/供电接线异常: 由电工修复供电/保险并复位 → 观察
+        模块或显示接线松动/受潮: 断电干燥并紧固 → 重启观察
+        供电与接线正常仍黑屏/冻结/内部错误: 记录报警与序列号，联系厂家服务
+        重启后恢复: 记录偶发事件并继续观察
   o_cal_required:
     kind: concluded
     title: 校准逾期或传感器尚未校准
@@ -312,9 +337,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

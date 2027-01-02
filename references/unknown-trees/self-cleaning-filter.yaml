@@ -130,9 +130,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；随机手册、压差表/开关、控制器手册与现场压力读数
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -147,9 +144,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -169,9 +163,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -191,9 +182,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；随机手册、进口压力表/控制器读数、上游供水状态
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -208,9 +196,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -230,9 +215,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -257,9 +239,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -274,9 +253,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；控制器操作手册、控制器报警原文、供电/接线检查记录
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -296,9 +272,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；铭牌、控制器报警原文与现场照片；进出口压力/压差/流量读数；阀门和排污管检查记录
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

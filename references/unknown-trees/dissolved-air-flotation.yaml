@@ -209,9 +209,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充溶气泵/真空/刮渣/液位/出水观察: 按对应现象分支继续判断
-        仍无法观察: 拍铭牌与控制柜报警画面后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -238,11 +235,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查泵吸入阀/滤网/灌注/机械密封
-      resume_map:
-        进水阀未开/滤网或管路堵塞: 清理滤网/开阀并灌泵 → 复查
-        未灌注/吸入不足/气蚀: 排气灌泵并查吸入管路 → 复查
-        机械密封泄漏: 按设备资料更换机械密封 → 试运
-        吸入侧正常: 核对压力表/变送器与泵本体
     discriminators:
     - test: pump-inlet-check
       outcomes:
@@ -259,9 +251,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 核对出口/白水注射阀/管路阻力与压力表
-      resume_map:
-        白水注射阀节流/出口管路堵塞: 按设备资料缓慢调节或清理 → 复查
-        出口管路正常: 核对压力表/变送器与泵本体
     discriminators:
     - test: pump-outlet-check
       outcomes:
@@ -276,11 +265,6 @@ outcomes:
     blocked_on:
       who: 设备人员/持证电工
       what: 核对溶气泵过载/压力表与HMI/灌注
-      resume_map:
-        过载/电流异常: 电工查电机与机械卡阻 → 排除后复位
-        压力表与HMI不一致: 校表或查变送器接线/更换
-        低压且未灌注/吸入不足: 灌泵、清理吸入滤网/阀门 → 复查
-        高压/出口受阻: 查白水注射阀与出口管路
     discriminators:
     - test: daf-pump-check
       outcomes:
@@ -303,10 +287,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 核对空气流量/真空/白水压力
-      resume_map:
-        真空偏离允许范围: 按资料调吸入侧闸阀并查泄漏/堵塞
-        真空正常但供气不足: 查空气供气与管路
-        真空与供气正常: 查白水压力与溶气泵
     discriminators:
     - test: daf-air-check
       outcomes:
@@ -322,9 +302,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 核对出口/白水注射阀/管路阻力与压力表
-      resume_map:
-        压力表与变送器不一致: 校表或查接线/更换变送器
-        一致但白水压力低: 按资料调白水注射阀并查泵与供气
     discriminators:
     - test: pump-outlet-check
       outcomes:
@@ -339,11 +316,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 核对空气流量/真空/白水压力
-      resume_map:
-        空气流量不足: 查供气与空气管路
-        真空不足: 调吸入闸阀并查泄漏/堵塞
-        白水压力不足: 查溶气泵与注射阀
-        三项正常: 溶气参数正常 → 查刮渣/加药/出水堰
     discriminators:
     - test: daf-air-check
       outcomes:
@@ -366,9 +338,6 @@ outcomes:
     blocked_on:
       who: 持证电工/设备人员
       what: 检查电磁阀线圈/接线/控制输出
-      resume_map:
-        电磁阀不按启动程序延时动作: 电工查线圈/接线/控制输出 → 修复
-        电磁阀动作正常: 转查溶气供气/压力/真空
     discriminators:
     - test: electrical-control-check
       outcomes:
@@ -389,9 +358,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 检查变频器报警/接线/参数
-      resume_map:
-        VFD报警/参数或接线异常: 电工按电气资料修复 → 复位试运
-        VFD显示正常无输出: 查控制回路、电机与机械卡阻
     discriminators:
     - test: vfd-control-check
       outcomes:
@@ -418,9 +384,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 盘车并检查刮板/链条/链轮/浮渣卡阻
-      resume_map:
-        刮板卡滩台/链条松弛/链轮磨损: 停机清理、调紧或更换 → 点动试运
-        机械可盘动无卡阻: 查控制回路/电机本体/供电
     discriminators:
     - test: rake-mechanical-check
       outcomes:
@@ -441,9 +404,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对进水负荷/溶气效果/刮渣排泥/加药
-      resume_map:
-        浮渣过稠/过干: 按设备资料调整出水堰使固体更湿并延长刮渣时间
-        聚合物投加需调整: 经烧杯试验确认后调整聚合物投加量并查排渣
     discriminators:
     - test: flotation-process-check
       outcomes:
@@ -458,10 +418,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 盘车并检查刮板/链条/链轮/浮渣卡阻
-      resume_map:
-        刮板卡滩台/链条松弛/链轮磨损: 停机清理、调紧或更换 → 点动试运
-        浮渣过稠/过干: 按设备资料调整出水堰与刮渣时间
-        机械可盘动无卡阻: 查电机/供电/控制
     discriminators:
     - test: rake-mechanical-check
       outcomes:
@@ -501,10 +457,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 按定时器→气源→电磁阀→自动阀检查排泥阀
-      resume_map:
-        定时器未到/输出异常: 由仪控/电工核对定时器与程序
-        气源不足/电磁阀不动作: 查气源、电磁阀线圈/接线
-        气源与电磁阀正常但自动阀不开: 隔离泄压拆检自动阀
     discriminators:
     - test: discharge-valve-check
       outcomes:
@@ -532,9 +484,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 核对液位仪表/开关/出水堰/下游管路
-      resume_map:
-        仪表/开关读数与实液位不一致: 清洁校核或更换液位仪表/开关
-        仪表正常但仍液位上升: 查出水管路/出水堰堵塞与进水量增大
     discriminators:
     - test: level-path-check
       outcomes:
@@ -549,9 +498,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对进水负荷/溶气效果/刮渣排泥/加药
-      resume_map:
-        进水流量/悬浮物负荷超设计: 协调降低或稳定进水负荷后再观察
-        负荷正常: 查溶气/刮渣/加药/出水堰
     discriminators:
     - test: flotation-process-check
       outcomes:
@@ -584,9 +530,6 @@ outcomes:
     blocked_on:
       who: 仪控/工艺人员
       what: 校准pH分析仪并与手工比对
-      resume_map:
-        在线与手工比对偏差大或需校准: 清洗校准 pH 分析仪或更换电极
-        比对一致但 pH 超运行范围: 按现场工艺调整 pH 与加药
     discriminators:
     - test: redox-ph-check
       outcomes:
@@ -601,11 +544,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 检查药剂供应/加药泵灌注/投加量与烧杯试验
-      resume_map:
-        药剂不足/断供: 恢复药剂供应
-        加药泵失灌/不投加: 灌泵、检修加药泵
-        实际投加量与目标不符: 用液位下降法核对并按烧杯试验调整投加量
-        烧杯试验显示加药不当: 按烧杯结果调整并检查混合/加药点
     discriminators:
     - test: chemical-feed-check
       outcomes:
@@ -622,11 +560,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对进水负荷/溶气效果/刮渣排泥/加药
-      resume_map:
-        溶气/微气泡异常: 查溶气泵/空气/真空/白水系统
-        斜板/出水堰/刮渣排泥异常: 清理调整斜板/出水堰/刮渣排泥
-        加药或 pH 异常: 按烧杯试验/工艺调整
-        均未见异常: 取样验证出水悬浮物并联系厂家/服务商
     discriminators:
     - test: flotation-process-check
       outcomes:

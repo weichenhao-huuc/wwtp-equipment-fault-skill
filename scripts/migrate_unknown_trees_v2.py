@@ -4,7 +4,7 @@
 迁移规则：
 - confirmed -> concluded，safety -> safety_stop；
 - suspected/teardown -> blocked_on，从共享判别试验库按关键词选择 1-2 条试验，
-  生成 blocked_on.who/what/resume_map 与 discriminators（结果分支取试验库 default_outcomes）；
+  生成 blocked_on.who/what 与 discriminators（结果分支取注册表 default_outcomes，resume_map 由 discriminators 自动汇总）；
 - 保留原 title/finding/action/needs 与节点结构，不改路径和终点 ID。
 用法：python scripts/migrate_unknown_trees_v2.py
 """
@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TREES = ROOT / "references" / "unknown-trees"
-LIB = ROOT / "references" / "unknown-discriminators.yaml"
+LIB = ROOT / "references" / "tests.yaml"
 
 
 class Dumper(yaml.SafeDumper):
@@ -86,7 +86,6 @@ def migrate_outcome(oid: str, out: dict, lib: dict) -> collections.OrderedDict:
     for tid in test_ids:
         meta = (lib.get("tests") or {}).get(tid) or {}
         tests.append((tid, meta))
-    resume = collections.OrderedDict()
     discs = []
     whos = []
     names = []
@@ -99,11 +98,6 @@ def migrate_outcome(oid: str, out: dict, lib: dict) -> collections.OrderedDict:
         who = str(meta.get("who") or "设备人员")
         if who not in whos:
             whos.append(who)
-        for k, v in oc.items():
-            key = str(k)
-            if key in resume:
-                key = f"{key}（{tid}）"
-            resume[key] = str(v)
     what = "；".join(names)
     if needs:
         what += "；" + needs[:80]
@@ -116,7 +110,6 @@ def migrate_outcome(oid: str, out: dict, lib: dict) -> collections.OrderedDict:
         blocked_on=collections.OrderedDict(
             who="、".join(whos[:2]),
             what=what,
-            resume_map=resume,
         ),
         discriminators=discs,
     )

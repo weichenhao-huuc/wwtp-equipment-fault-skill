@@ -131,14 +131,13 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
-    - test: fault-code-crosscheck
+    - test: analyzer-electrode-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电极未浸没/保护帽未拆/液位不足: 恢复浸没/拆除保护帽或补充介质 → 复查读数
+        电极污染/球泡或膜损坏/参比液干涸: 按手册清洁或更换电极/参比液 → 重校
+        电缆接头受潮或松动: 断电干燥并重新连接 → 复核信号
+        电极与安装正常: 查校准/取样/变送模块
   o_amplitude_high:
     kind: blocked_on
     title: 传感器幅值过高（超过该型号手册上限）
@@ -148,14 +147,18 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
-    - test: fault-code-crosscheck
+    - test: analyzer-electrode-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电极未浸没/保护帽未拆/液位不足: 恢复浸没/拆除保护帽或补充介质 → 复查读数
+        电极污染/球泡或膜损坏/参比液干涸: 按手册清洁或更换电极/参比液 → 重校
+        电缆接头受潮或松动: 断电干燥并重新连接 → 复核信号
+        电极与安装正常: 查校准/取样/变送模块
+    - test: analyzer-calibration-check
+      outcomes:
+        标液校准后读数恢复或偏差消除: 传感器漂移或校准条件问题 → 记录并复查
+        标液校准失败/斜率或响应超差: 电极/传感器污染或失效 → 清洁或更换后重校
+        标液校准正常但过程读数仍异常: 查取样、过程工况或信号传输
   o_eeprom_error:
     kind: concluded
     title: 传感器存储器/EEPROM 错误或参数被恢复默认
@@ -185,14 +188,28 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
-    - test: fault-code-crosscheck
+    - test: analyzer-electrode-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        电极未浸没/保护帽未拆/液位不足: 恢复浸没/拆除保护帽或补充介质 → 复查读数
+        电极污染/球泡或膜损坏/参比液干涸: 按手册清洁或更换电极/参比液 → 重校
+        电缆接头受潮或松动: 断电干燥并重新连接 → 复核信号
+        电极与安装正常: 查校准/取样/变送模块
+    - test: analyzer-calibration-check
+      outcomes:
+        标液校准后读数恢复或偏差消除: 传感器漂移或校准条件问题 → 记录并复查
+        标液校准失败/斜率或响应超差: 电极/传感器污染或失效 → 清洁或更换后重校
+        标液校准正常但过程读数仍异常: 查取样、过程工况或信号传输
+    - test: analyzer-clean-check
+      outcomes:
+        清洗后读数恢复或报警消除: 污染结垢导致 → 记录并纳入维护周期
+        清洗后仍漂移或报警: 查校准/试剂/传感器损坏，必要时联系厂家
+        现场无法执行清洗或需拆解: 联系厂家/授权服务
+    - test: analyzer-sample-flow-check
+      outcomes:
+        取样流量不足/断流或管路堵塞/漏气/气泡: 清理/密封/排气并恢复取样流量 → 复查读数
+        探头未浸没/流通池空或有气泡: 恢复浸没/排气/调整安装位置 → 复查
+        取样流量与浸没正常: 查传感器/校准/试剂或信号传输
   o_need_observation:
     kind: blocked_on
     title: 现象或原因尚不明确——先安全核对报警与基础信息
@@ -202,9 +219,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

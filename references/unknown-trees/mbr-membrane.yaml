@@ -123,9 +123,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 性能测试与工况核对；随机手册、曝气均匀性/风量检查记录、膜面照片、化学清洗方案
-      resume_map:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
     discriminators:
     - test: performance-test
       outcomes:
@@ -158,9 +155,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；随机手册、膜面/产水线检查记录、清洗方案
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -175,9 +169,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；铭牌（品牌/系列/型号）、随机手册；产水流量/TMP/浊度/TSS 读数；曝气与污泥性状记录；膜组件/产水管路照片
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

@@ -218,9 +218,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充传动/泵阀/水位/滤布/仪表观察: 按对应故障分支继续判断
-        仍无法判断: 停机断电挂牌拍铭牌与现场照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -235,9 +232,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 检查变频器报警/接线/参数
-      resume_map:
-        电源/保护/急停/接触器/控制回路异常: 由合格电工修复，禁止强行送电试转
-        供电与控制回路正常: 查减速机/链条机械与仪表
     discriminators:
     - test: vfd-control-check
       outcomes:
@@ -258,10 +252,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 盘车检查减速机/链条/链轮/中心管轴承
-      resume_map:
-        减速机卡死/漏油/油质异常或齿轮异常: 停机断电挂牌后按配套减速机资料拆检、换油/换密封
-        链条/链轮/中心管轴承异常: 调整张紧或按资料更换 → 点动试运
-        机械正常: 查电源/保护与控制回路
     discriminators:
     - test: filter-drive-check
       outcomes:
@@ -277,9 +267,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 盘车检查减速机/链条/链轮/中心管轴承
-      resume_map:
-        减速机内部/链条/链轮/中心管轴承异常: 停机断电挂牌后按资料检修或联系厂家
-        机械可盘动无异常: 复查电源/保护/控制回路与仪表信号
     discriminators:
     - test: filter-drive-check
       outcomes:
@@ -300,9 +287,6 @@ outcomes:
     blocked_on:
       who: 电工/设备人员
       what: 检查反吸泵转向/电源/管路/泵体密封与吸水条件
-      resume_map:
-        泵反转或电源/保护异常: 电工检查电源/保护并纠正旋向，禁止无水干转
-        供电与转向正常: 查泵体/管路/吸水条件
     discriminators:
     - test: filter-pump-check
       outcomes:
@@ -317,9 +301,6 @@ outcomes:
     blocked_on:
       who: 电工/设备人员
       what: 检查反吸泵转向/电源/管路/泵体密封与吸水条件
-      resume_map:
-        叶轮/密封/泵体或吸入条件异常: 停机隔离泄压后清理/更换并查管路，禁止带压拆泵
-        泵与管路正常但不出水: 查阀门动作与反洗程序
     discriminators:
     - test: filter-pump-check
       outcomes:
@@ -352,9 +333,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查滤布堵塞/破损/密封与反洗效果
-      resume_map:
-        滤布堵塞/反洗效果差: 清洗或更换滤布 → 复测出水量
-        滤布外观正常: 复核进水 SS、反洗程序与水位差
     discriminators:
     - test: filter-cloth-check
       outcomes:
@@ -399,10 +377,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 核对反洗程序/阀门/真空表/吸口贴合与泵记录
-      resume_map:
-        反洗程序/阀门异常: 按厂家资料核对调整程序/阀门
-        真空表/泵/管路/吸口贴合异常: 校表、查泵与管路或吸口贴合
-        均未见异常但无反吸负压: 必要时停机拆检并联系厂家
     discriminators:
     - test: filter-backwash-check
       outcomes:
@@ -424,9 +398,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查滤布堵塞/破损/密封与反洗效果
-      resume_map:
-        滤布堵塞/反洗效果差: 清洗/更换滤布 → 复测水位差
-        滤布完好: 核对水位差设定与反洗效果
     discriminators:
     - test: filter-cloth-check
       outcomes:
@@ -441,9 +412,6 @@ outcomes:
     blocked_on:
       who: 电工/仪表人员
       what: 核对浮球/液位开关/液位控制器与接线信号
-      resume_map:
-        浮球/液位开关不动作或卡滞: 清理调整或更换 → 复核
-        仪表正常: 复核进水流量、反洗程序与出水畅通情况
     discriminators:
     - test: filter-level-check
       outcomes:
@@ -458,10 +426,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 核对反洗程序/阀门/真空表/吸口贴合与泵记录
-      resume_map:
-        反洗程序/阀门误动作: 按厂家资料核对调整程序/阀门
-        泵运行记录/真空表异常: 查泵/管路/真空表并复核
-        均正常但反吸不停或异常: 复核浮球/液位开关与进水量，必要时联系厂家
     discriminators:
     - test: filter-backwash-check
       outcomes:
@@ -477,9 +441,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查滤布堵塞/破损/密封与反洗效果
-      resume_map:
-        滤布破损/脱边/密封不良: 停机后按厂家资料更换/修复密封 → 复测出水
-        滤布完好: 复查进水 SS、水位差与取样代表性，必要时做滤布检查
     discriminators:
     - test: filter-cloth-check
       outcomes:
@@ -500,9 +461,6 @@ outcomes:
     blocked_on:
       who: 电工/仪表人员
       what: 核对浮球/液位开关/液位控制器与接线信号
-      resume_map:
-        浮球开关/液位控制器/接线异常: 由电工/仪表人员检查更换或修复接线
-        仪表与接线正常: 查信号回路/控制输入，必要时联系厂家
     discriminators:
     - test: filter-level-check
       outcomes:
@@ -529,10 +487,6 @@ outcomes:
     blocked_on:
       who: 仪表/设备人员
       what: 核对压力表/真空表用途、取压管与工况
-      resume_map:
-        取压管堵塞/泄漏: 清理/密封取压管 → 复查
-        表计损坏或失准: 校验/更换压力表或真空表
-        表计与取压管正常: 核对工况与表计用途，反吸负压时压力表无指示可能属正常
     discriminators:
     - test: gauge-check
       outcomes:

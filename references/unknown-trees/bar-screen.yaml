@@ -253,9 +253,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充报警/链条/耙齿/卸渣口观察: 按对应现象分支继续判断
-        仍无法观察: 保持停机断电挂牌，补拍现场/报警照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -282,9 +279,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        减速机漏油/缺油/卡滞或轴承异常: 停机按厂家要求换油或维修/更换
-        减速机油质与轴承正常: 由电工核对过载保护整定与电机电流
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -299,9 +293,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        减速机/链条阻力或磨损异常: 按厂家资料检修或更换传动部件
-        机械无明显异常: 由电工复查过载保护整定、电流与缺相
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -322,9 +313,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        链条/链轮/销轴磨损或偏斜: 成对更换磨损链条/链轮并校正对中
-        磨损轻微且对中正常: 复查张紧与运行阻力
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -339,9 +327,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        耙齿/导向块/导轨变形或磨损: 校正/更换耙齿、导向块和导轨并查两侧间隙
-        导向件正常: 复查链条对中与机架变形
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -356,9 +341,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        机架变形/链轮对中或导轨平行度异常: 校正机架/链轮/导轨并复查跑偏
-        对中与导轨正常: 复查耙齿受力与链条张紧
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -385,9 +367,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        耙齿变形/缺损或间隙过大: 按厂家资料校正/更换耙齿并调整间隙
-        耙齿正常: 复查链条同步与运行行程
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -402,9 +381,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        耙齿行程/限位或链条同步异常: 按厂家资料调整行程/限位与同步
-        耙齿与行程正常: 查栅条间距与来渣量是否超负荷
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -419,9 +395,6 @@ outcomes:
     blocked_on:
       who: 持证电工/设备人员
       what: 检查限位/急停/接触器/启停回路与传感器
-      resume_map:
-        电源/接触器/热保护/急停/限位异常: 由电工修复，不短接保护 → 复位试运
-        控制回路与保护正常: 查传感器/触发器与机械阻力
     discriminators:
     - test: screen-control-check
       outcomes:
@@ -436,9 +409,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        缺相/接触器/绕组绝缘/接线异常: 由电工修复供电或电机 → 试运
-        电气正常但电机不转: 查机械卡阻与控制指令
     discriminators:
     - test: motor-check
       outcomes:
@@ -453,9 +423,6 @@ outcomes:
     blocked_on:
       who: 持证电工/设备人员
       what: 检查限位/急停/接触器/启停回路与传感器
-      resume_map:
-        绝缘/缺相/电流测量异常: 由电工按结果修复，再停机拆检链条/减速机
-        电气测量正常: 停机拆检链条/减速机与传动阻力
     discriminators:
     - test: screen-control-check
       outcomes:
@@ -470,9 +437,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        链条/链轮磨损或耙齿刮擦: 按厂家资料调整/更换并复运
-        导轮轴承或机架振动异常: 检查/更换轴承或加固机架
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -499,9 +463,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对流量/水位差/启动液位与启动频率
-      resume_map:
-        高流量或水位差/启动频率异常: 待流量回落后复查，按厂家要求整定启动液位/水位差
-        工况与设定正常: 查栅片/提升行程/机械传动
     discriminators:
     - test: screen-process-check
       outcomes:
@@ -516,9 +477,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对流量/水位差/启动液位与启动频率
-      resume_map:
-        低流量/间隙或启动液位异常: 按厂家要求复查整定并联系厂家/服务商
-        工况与设定正常: 查连杆/轴承磨损与栅片间隙，联系厂家
     discriminators:
     - test: screen-process-check
       outcomes:
@@ -545,9 +503,6 @@ outcomes:
     blocked_on:
       who: 持证电工/设备人员
       what: 检查限位/急停/接触器/启停回路与传感器
-      resume_map:
-        控制柜/过载监视器/启停回路异常: 由电工修复控制回路与过载监视
-        控制回路正常但传感器/触发器不动作: 调整/更换传感器或触发器并复核过载整定
     discriminators:
     - test: screen-control-check
       outcomes:
@@ -568,9 +523,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查格栅链条/链轮/耙齿/导轨/减速机
-      resume_map:
-        油液进水浑浊/缺油或轴承蜗轮蜗杆异常: 停机换油或按厂家要求维修/更换
-        油液与轴承正常: 复查负载与安装对中
     discriminators:
     - test: screen-mechanical-check
       outcomes:
@@ -585,9 +537,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 测减速机温度并听诊轴承/齿轮
-      resume_map:
-        超温/金属摩擦撞击/油液异常: 停机换油或按厂家检查轴承/蜗轮蜗杆
-        温度与声音正常: 复查工况、负载与控制整定
     discriminators:
     - test: screen-temp-noise-check
       outcomes:
@@ -602,9 +551,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        提升行程/停放台阶/底部卡砂已确认: 按现场观察结果调整行程/清砂或联系厂家
-        仍无法判断行程或停放位置: 让格栅连续运行观察并拍参照物照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -619,9 +565,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对流量/水位差/启动液位与启动频率
-      resume_map:
-        流量/水位差/启动记录异常: 核对启动液位设定并联系厂家处理
-        记录与设定正常: 复查栅片/提升行程/机械传动
     discriminators:
     - test: screen-process-check
       outcomes:

@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2027-01-02 终点合同去重、分析仪物理判别与试验注册表
+
+- `blocked_on.resume_map` 不再手写：656 个挂起终点的结果映射统一由 `discriminators[].outcomes` 自动汇总；校验器检查跨试验同键冲突与残留 `resume_map` 一致性，渲染器直接输出汇总结果。
+- 13 棵分析仪树补齐物理判别（`analyzer-calibration-check`、`analyzer-sample-flow-check`、`analyzer-electrode-check`、`analyzer-clean-check`、`analyzer-display-power-check`），其余短分析仪树也至少挂 2 条取样/标液校准试验，减少对 `fault-code-crosscheck` 的单一依赖。
+- 判别试验库升级为正式注册表 `references/tests.yaml`：每条登记 `instrument`、`requires_power_off`、`who`、`safety_note`、`how`、`default_outcomes`、`used_by`；新增 `scripts/registry_tests.py --write/--check` 并接入 CI。共享试验共 89 条，全部被树引用。
+
 ## 2027-01-01 — 未知树终点 schema v2（样板：长轴液下泵）
 - 新增 `docs/unknown-tree-endpoints.md` 与共享判别试验库 `references/unknown-discriminators.yaml`。
 - `long-shaft-pump.yaml` 升为 `schema_version: 2`：24 个终点改为 `concluded` 9 / `safety_stop` 1 / `blocked_on` 14，全部 `blocked_on` 带 `blocked_on` 合同与 `discriminators`；`o_need_observation` 拆为问题节点 `q_basic_observe` + 挂起终点 `o_observe_blocked`。

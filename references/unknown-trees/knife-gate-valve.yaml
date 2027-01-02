@@ -140,9 +140,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；现场照片、铭牌/执行器类型、泄漏部位和动作/压力记录。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -169,9 +166,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；螺栓紧固记录、管线对中检查和复查结果。
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -216,11 +210,6 @@ outcomes:
     blocked_on:
       who: 持证电工、持证电工/仪表维护人员
       what: 测电机绝缘电阻；检查供电、保险与接线；执行器类型/铭牌、检查记录、备件规格和修复后动作确认。
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -281,9 +270,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；现场照片、铭牌/型号、泄漏或动作记录、检查结果和厂家支持记录。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:

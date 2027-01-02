@@ -294,11 +294,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 复查联轴器对中与紧固、传动轴直线度、轴承润滑和间隙
-      resume_map:
-        对中不良/松动: 按规程重新对中紧固
-        轴弯曲: 更换/校直传动轴
-        轴承磨损或缺油: 更换或补脂
-        拆不开: 吊泵拆检
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -315,11 +310,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测三相电压/缺相并核对保护整定与控制回路
-      resume_map:
-        进线无电: 查上级电源/熔断器
-        缺相/电压不平衡: 查熔断器、接触器与接线
-        控制回路不通: 查按钮/急停/控制电源
-        保护整定过小: 按铭牌核对整定
     discriminators:
     - test: phase-voltage
       outcomes:
@@ -340,10 +330,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 清理入口/叶轮杂物并断电盘车复测；仍卡则拆检传动轴
-      resume_map:
-        清理杂物后能盘动: 入口卡阻
-        仍卡且叶轮无杂物: 传动轴/轴承卡死或弯曲
-        叶轮摩擦泵壳: 拆检叶轮与泵壳
     discriminators:
     - test: manual-barring
       outcomes:
@@ -364,11 +350,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测绝缘与三相电压、核对保护整定
-      resume_map:
-        绝缘低: 电机受潮或绕组故障
-        缺相/电压异常: 电源回路
-        保护动作未复位: 查保护
-        均正常: 查接触器/控制回路
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -387,11 +368,6 @@ outcomes:
     blocked_on:
       who: 持证电工 + 设备人员
       what: 先测绝缘与三相电压，再断电挂牌盘车
-      resume_map:
-        盘车卡阻: 机械卡阻
-        盘车轻松且绝缘低: 电机受潮/绕组
-        盘车轻松绝缘正常但缺相: 电源回路
-        均正常仍不转: 保护/控制回路
     discriminators:
     - test: manual-barring
       outcomes:
@@ -411,10 +387,6 @@ outcomes:
     blocked_on:
       who: 设备人员 + 持证电工
       what: 清杂物/全开出口阀后盘车，测运行电流并核对保护整定
-      resume_map:
-        盘车卡阻: 清杂物/拆检
-        盘车轻松但电流高: 机械过载或出口受阻
-        电流正常仍跳: 保护整定或电气故障
     discriminators:
     - test: manual-barring
       outcomes:
@@ -433,11 +405,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测绝缘、运行电流、三相电压并核对保护整定
-      resume_map:
-        绝缘低: 受潮/绕组
-        缺相: 电源回路
-        电流高: 机械过载
-        电流正常且绝缘正常: 保护整定/接触器误动
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -456,11 +423,6 @@ outcomes:
     blocked_on:
       who: 持证电工 + 设备人员
       what: 先测绝缘和三相电压，再断电挂牌盘车并测运行电流
-      resume_map:
-        盘车卡阻: 机械卡阻
-        绝缘低: 电机受潮/绕组
-        缺相: 电源回路
-        盘车轻松绝缘正常仍跳: 保护整定/接触器
     discriminators:
     - test: manual-barring
       outcomes:
@@ -484,10 +446,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 查入口液位/吸气并断电后盘叶轮；必要时吊泵拆检
-      resume_map:
-        入口吸空/液位低: 汽蚀或吸空
-        叶轮缠绕/卡物: 清理
-        叶轮与泵壳摩擦或磨损: 拆检更换
     discriminators:
     - test: manual-barring
       outcomes:
@@ -507,10 +465,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位，仍无法定位则断电拆检
-      resume_map:
-        电机本体: 电工查轴承/风扇
-        联轴器/传动轴: 查对中/直线度/轴承
-        泵体/液下: 吊泵查叶轮/泵壳/汽蚀
     discriminators:
     - test: noise-localize
       outcomes:
@@ -532,11 +486,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察漏点并轻查填料压盖/轴封；仍不明拆检
-      resume_map:
-        填料压盖松: 按规程调整
-        填料/密封磨损: 更换
-        轴弯曲或轴套磨损: 拆检修复
-        漏点不明: 拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -556,11 +505,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 停泵隔离泄压后擦干，观察渗漏点并追溯
-      resume_map:
-        轴封/填料处: 密封泄漏
-        泵体或管接头: 垫片/接头修复
-        接线盒: 按进水处理
-        仍不明: 拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -577,10 +521,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检叶轮/泵壳/密封/轴承并做流量-压力-电流性能测试
-      resume_map:
-        叶轮/密封磨损: 按手册更换
-        间隙异常: 按手册调整
-        拆检正常但流量扬程不足: 核对选型/工况或记录性能曲线
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -607,12 +547,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 按五项安全观察清单核查并回报
-      resume_map:
-        在转: 查出口阀/液位/入口
-        跳闸/不转: 查电源与保护
-        异响: 定位声源
-        漏水: 查漏点
-        仍无法确认: 转电工/设备人员现场检查
     discriminators:
     - test: visual-basic
       outcomes:

@@ -19,6 +19,8 @@ jobs:
         run: python scripts/validate.py
       - name: 校验未知型号通用诊断树（全覆盖/可达/无环）
         run: python scripts/unknown_diagnose.py --check
+      - name: 校验共享判别试验注册表（字段/引用一致）
+        run: python scripts/registry_tests.py --check
       - name: 实跑未知型号诊断树全部根→终点路径
         run: python scripts/unknown_diagnose.py --check-paths
       - name: 跑种子测试集

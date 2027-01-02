@@ -445,9 +445,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -474,9 +471,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -515,9 +509,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -532,9 +523,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -567,9 +555,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -596,9 +581,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -613,9 +595,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -654,9 +633,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -677,9 +653,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -694,9 +667,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -711,9 +681,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；检查结果、运行参数（压力/流量/电流/温度/振动）与拆检记录；确认型号后按对应系列条目和随机手册核对，不套用其他品牌/型号阈值。
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -728,9 +695,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；铭牌、运行参数记录、现场照片/视频和拆检结果；不得在型号不明时输出电压电流、间隙、轴承温度或振动限值。
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

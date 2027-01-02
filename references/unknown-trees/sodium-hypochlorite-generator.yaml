@@ -212,9 +212,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        急停回路导线断线/端子松动/接头脱落: 断电挂牌修复，确认 NC 常闭后复位试验，不得短接
-        急停回路接线正常: 查急停开关本体与机械复位
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -234,9 +231,6 @@ outcomes:
     blocked_on:
       who: 持证电工/设备人员
       what: 核对柜温与面板温度开关
-      resume_map:
-        柜温未超限但温度开关误动作/损坏: 断电更换温度开关 → 复位观察
-        柜温确实超限: 查柜内散热风扇/环境温度并排除热源
     discriminators:
     - test: panel-temp-check
       outcomes:
@@ -251,9 +245,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        温度开关回路断线/端子松动/接头脱落: 断电挂牌修复，确认 NC 常闭后复位
-        接线正常: 查温度开关本体与柜温
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -278,9 +269,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 按定时器→气源→电磁阀→自动阀检查排泥阀
-      resume_map:
-        加药系统止回阀失效/倒灌: 隔离加药管路，清洁或更换止回阀 → 确认不再倒灌后复位
-        止回阀正常: 查加药泵与管路虹吸，妥善处理溢流
     discriminators:
     - test: discharge-valve-check
       outcomes:
@@ -295,9 +283,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        高液位/启停开关回路断线/端子松动/接头脱落: 断电挂牌修复，确认 NC 常闭后复位
-        接线正常: 核对实液位并查液位开关本体
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -317,9 +302,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        液位未到低限但开关误动作或回路断线/松动: 核对实液位后断电检查/更换开关并修复接线，确认 NC 复位
-        开关与回路正常: 查控制输入与程序
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -349,9 +331,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        辅助报警/门开关回路断线/端子松动/接头脱落: 断电挂牌修复，确认 NC 常闭后复位
-        接线正常: 查门开关本体/辅助报警模块
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -376,9 +355,6 @@ outcomes:
     blocked_on:
       who: 受训人员/持证电工/认可服务商
       what: 便携氢气检测确认安全后查氢气报警回路/传感器
-      resume_map:
-        传感器插头/电缆未连接: 确认无氢气泄漏后连接并复位 → 复查报警
-        传感器已连接但仍报警: 查传感器/回路或泄漏，联系认可服务商
     discriminators:
     - test: h2-safety-check
       outcomes:
@@ -393,9 +369,6 @@ outcomes:
     blocked_on:
       who: 受训人员/持证电工/认可服务商
       what: 便携氢气检测确认安全后查氢气报警回路/传感器
-      resume_map:
-        回路导线断线/端子松动/接头脱落: 确认现场氢气已降至安全范围后断电挂牌修复并复位
-        接线正常但仍报警: 查传感器/标定或泄漏，联系认可服务商
     discriminators:
     - test: h2-safety-check
       outcomes:
@@ -410,9 +383,6 @@ outcomes:
     blocked_on:
       who: 受训人员/持证电工/认可服务商
       what: 便携氢气检测确认安全后查氢气报警回路/传感器
-      resume_map:
-        管道/通风/传感器/接线均未见异常: 保持停机、强制通风、人员撤离，联系经认可的服务商
-        发现泄漏或通风不足: 立即撤离隔离，联系经认可的服务商
     discriminators:
     - test: h2-safety-check
       outcomes:
@@ -427,11 +397,6 @@ outcomes:
     blocked_on:
       who: 设备人员/持证电工
       what: 核对盐水盐度/软水/电极结垢/电源与继电器
-      resume_map:
-        盐水/软水流量配比或盐度不足: 按规程核对并调整配比/盐度 → 复查
-        盐水管路堵塞/软水器或盐质量异常: 清理管路、检修软水器或更换盐 → 复查
-        电极结垢: 按规程除垢 → 复查电压
-        均正常: 核对电压报警设定与回路接线，联系厂家
     discriminators:
     - test: hypochlorite-process-check
       outcomes:
@@ -448,10 +413,6 @@ outcomes:
     blocked_on:
       who: 设备人员/持证电工
       what: 核对盐水盐度/软水/电极结垢/电源与继电器
-      resume_map:
-        盐度过高/盐设置错误: 核对并调整盐度/盐设置 → 复查
-        电源/整流供电异常: 电工断电挂牌检查维修 → 复位
-        运转继电器故障: 电工按规程更换，不得短接或强行送电
     discriminators:
     - test: hypochlorite-process-check
       outcomes:
@@ -477,9 +438,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工
       what: 检查流量计卡滞/信号/接线
-      resume_map:
-        流量计卡滞/损坏/无信号: 断电挂牌清洁或更换流量计 → 复位
-        流量计与接线正常: 查实际水流/水源阀/管路堵塞
     discriminators:
     - test: flowmeter-check
       outcomes:
@@ -494,9 +452,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        流量计/水回路导线断线/端子松动/接头脱落: 断电挂牌修复并确认 NC 常闭后复位，不得短接流量保护
-        接线正常: 查流量计与水源/水流
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -521,10 +476,6 @@ outcomes:
     blocked_on:
       who: 受训人员/持证电工/认可服务商
       what: 确认无氢气后检查空气流量传感器/鼓风机/风管
-      resume_map:
-        传感器脏污/堵塞: 停止电解并确认无氢气滞留后断电清洁 → 复位
-        传感器损坏/读数异常: 确认安全后更换传感器 → 复位
-        传感器正常: 查鼓风机/风管/通风
     discriminators:
     - test: airflow-safety-check
       outcomes:
@@ -540,9 +491,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 断电检查安全联锁/开关回路接线
-      resume_map:
-        鼓风机/空气流量传感器回路断线/端子松动/接头脱落: 确认通风/无氢气滞留后断电挂牌修复并复位，不得短接保护
-        接线正常: 查空气流量传感器与鼓风机
     discriminators:
     - test: safety-wiring-check
       outcomes:
@@ -557,9 +505,6 @@ outcomes:
     blocked_on:
       who: 受训人员/持证电工/认可服务商
       what: 确认无氢气后检查空气流量传感器/鼓风机/风管
-      resume_map:
-        风管/鼓风机/传感器均未见异常: 保持停机、确保安全通风、人员撤离，联系经认可的服务商
-        发现鼓风机/风管/传感器异常: 按对应项目处理，不得短接保护或强行电解
     discriminators:
     - test: airflow-safety-check
       outcomes:
@@ -574,9 +519,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充报警原文/现场现象/安全检查: 按对应故障组分支继续判断
-        仍无法定位故障组: 保持安全停机，拍铭牌与控制面板/事件记录后联系经认可的服务商
     discriminators:
     - test: visual-basic
       outcomes:

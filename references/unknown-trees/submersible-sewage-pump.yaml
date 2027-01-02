@@ -256,10 +256,6 @@ outcomes:
     blocked_on:
       who: 设备/仪控人员
       what: 核对出口/白水注射阀/管路阻力与压力表
-      resume_map:
-        出口止回阀卡住: 先泄压再拆检止回阀，清理/修复或更换
-        下游管道堵塞: 泄压后清理疏通下游管道 → 复查出口压力
-        止回阀与下游管路正常: 核对泵扬程、叶轮磨损与运行工况
     discriminators:
     - test: pump-outlet-check
       outcomes:
@@ -299,9 +295,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
-      resume_map:
-        叶轮/蜗壳/耐磨板磨损变形或间隙大: 吊泵拍磨损部位与铭牌，按厂家资料核对并更换磨损件
-        未见明显磨损: 查管路阻力/转向/工况与泵性能
     discriminators:
     - test: pump-internal-check
       outcomes:
@@ -316,9 +309,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
-      resume_map:
-        叶轮/蜗壳/口环/密封磨损或异常: 吊泵按厂家资料更换磨损件
-        内部未见明显异常: 核对实际工况扬程与流量，做性能测试并联系厂家
     discriminators:
     - test: pump-internal-check
       outcomes:
@@ -333,10 +323,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        电源/缺相/保护整定异常: 由合格电工修复，不跨接保护强行启动
-        供电正常但无启动信号: 查浮球/液位开关与控制回路 → 恢复信号
-        电气与信号正常: 查机械卡阻/叶轮缠绕
     discriminators:
     - test: motor-check
       outcomes:
@@ -364,9 +350,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
-      resume_map:
-        轴承/机械密封/叶轮摩擦卡阻: 停机隔离后拆泵检查轴承、密封、叶轮与泵壳摩擦并修复，禁止强行加力盘车
-        内部未见卡阻: 查异物/外部卡阻与电气保护
     discriminators:
     - test: pump-internal-check
       outcomes:
@@ -381,9 +364,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        绝缘/缺相/电流/保护器动作异常: 电工按测量结果修复后再决定是否吊泵
-        电气测量正常: 吊泵拆检机械/密封/叶轮
     discriminators:
     - test: motor-check
       outcomes:
@@ -398,9 +378,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        运行电流偏高/过载保护动作: 查叶轮卡滞、污泥包裹散热与保护整定匹配
-        电流与保护正常: 查散热污泥包裹/接触器/机械摩擦
     discriminators:
     - test: motor-check
       outcomes:
@@ -415,9 +392,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        缺相/接触器/热保护/挡位/绕组绝缘异常: 由合格电工断电检查修复，不带电开接线盒
-        电气正常但叶轮能盘动而不转: 查控制/挡位/机械耦合与叶轮卡滞
     discriminators:
     - test: motor-check
       outcomes:
@@ -432,10 +406,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
-      resume_map:
-        叶轮缠绕杂物: 吊泵清理杂物并检查磨损
-        叶轮磨损或与泵壳/耐磨板摩擦: 按厂家资料更换叶轮/耐磨板
-        未见异常: 查轴承/耦合导轨/基础共振
     discriminators:
     - test: pump-internal-check
       outcomes:
@@ -457,9 +427,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
-      resume_map:
-        轴承松旷/卡滞/明显摩擦感: 吊泵按型号手册更换轴承，并检查密封是否进水导致损坏
-        轴承正常: 查叶轮平衡/耦合导轨/基础共振
     discriminators:
     - test: pump-internal-check
       outcomes:
@@ -474,9 +441,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
-      resume_map:
-        轴承/叶轮平衡/泵壳摩擦异常: 吊泵按厂家资料修复/更换
-        内部未见异常: 检查耦合导轨、基础与管道共振
     discriminators:
     - test: pump-internal-check
       outcomes:
@@ -491,9 +455,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查油室/机械密封/电缆入口及外部渗漏点
-      resume_map:
-        油室乳化/油位异常且疑机械密封泄漏: 停机断电挂牌后按规程检查油室/密封/电缆入口，更换密封和油
-        油室正常: 复查渗漏来源与油位记录
     discriminators:
     - test: pump-seal-check
       outcomes:
@@ -520,10 +481,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查油室/机械密封/电缆入口及外部渗漏点
-      resume_map:
-        管接头渗水: 紧固/更换密封 → 复查
-        电缆入口/油室/机械密封渗水: 吊泵做密封检查并修复
-        外部吹干后未见渗点: 运行观察，必要时联系厂家
     discriminators:
     - test: pump-seal-check
       outcomes:
@@ -545,9 +502,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充泵运行/出口阀/液位/漏水/异响观察: 按对应故障分支继续判断
-        仍无法观察: 停机断电挂牌拍铭牌与现场照片后回报
     discriminators:
     - test: visual-basic
       outcomes:

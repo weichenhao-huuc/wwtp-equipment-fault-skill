@@ -121,9 +121,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；漏点位置、门板/门框照片和关闭状态记录。
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:
@@ -138,9 +135,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；安装形式照片和铭牌信息。
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -179,9 +173,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；安装图纸、墙面验收记录和拆检结果。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -214,9 +205,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；法兰拆检记录和复装后渗漏检查。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -249,9 +237,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；密封面清洁记录和拆检结果。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -272,10 +257,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；铰链/门体拆检记录和启闭试验结果。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:

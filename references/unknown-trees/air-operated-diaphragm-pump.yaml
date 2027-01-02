@@ -252,9 +252,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        止回球/阀座磨损或卡阻: 按手册更换止回球和阀座 → 复装试运
-        止回球与阀座正常: 查灌泵/吸入侧及超压源
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -281,9 +278,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检空气阀/先导阀/垫片/中心体轴封
-      resume_map:
-        空气阀阀芯卡滞/脏污/阀体损坏: 按手册拆洗或更换 → 试运
-        空气阀正常: 查先导阀/垫片与气源洁净、过滤调压
     discriminators:
     - test: aodd-air-valve-check
       outcomes:
@@ -298,9 +292,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检空气阀/先导阀/垫片/中心体轴封
-      resume_map:
-        先导阀磨损/堵塞或空气阀垫片损坏: 按手册更换并复装试运
-        先导阀与垫片正常: 查止回球与气源
     discriminators:
     - test: aodd-air-valve-check
       outcomes:
@@ -315,9 +306,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        止回球磨损/卡阻/被压入阀座: 更换止回球和阀座并消除超压源 → 试运
-        止回球正常: 查空气阀/先导阀
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -350,9 +338,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜/备用隔膜破裂: 按手册更换隔膜与备用隔膜 → 试运
-        隔膜与备用隔膜完好: 查止回球/先导阀/空气阀
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -367,9 +352,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检空气阀/先导阀/垫片/中心体轴封
-      resume_map:
-        止回球发黏/泄漏: 泄压后清理或更换止回球
-        先导阀/空气阀/垫片损坏: 按手册更换 → 复装试运
     discriminators:
     - test: aodd-air-valve-check
       outcomes:
@@ -402,9 +384,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜或备用隔膜破裂: 按手册更换隔膜 → 试运
-        隔膜完好: 查隔膜轴螺栓/O形圈与进料条件
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -419,10 +398,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜轴螺栓松动: 按手册紧固或更换 → 试运
-        隔膜轴螺栓O形圈损坏: 更换 O 形圈 → 试运
-        轴螺栓与O形圈正常: 查隔膜与进料条件
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -438,9 +413,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜/备用隔膜破裂: 停泵隔离接液，按手册更换隔膜与备用隔膜并检查轴螺栓/O形圈
-        隔膜完好: 查隔膜轴螺栓与O形圈
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -455,9 +427,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜轴螺栓松动: 停泵泄压后紧固或更换轴螺栓 → 试运
-        轴螺栓正常: 查轴螺栓 O 形圈与隔膜
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -472,9 +441,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜轴螺栓O形圈损坏: 按手册更换 O 形圈 → 试运
-        O形圈正常: 查隔膜与轴螺栓
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -513,9 +479,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检空气阀/先导阀/垫片/中心体轴封
-      resume_map:
-        空气阀杯/板磨损或空气阀垫片损坏: 按手册更换并紧固 → 试运
-        空气阀与垫片正常: 查先导阀/中心体轴封/轴承
     discriminators:
     - test: aodd-air-valve-check
       outcomes:
@@ -530,9 +493,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检空气阀/先导阀/垫片/中心体轴封
-      resume_map:
-        先导阀损坏: 按手册更换 → 试运
-        中心体轴封/轴承磨损: 按手册更换轴封/轴承 → 试运
     discriminators:
     - test: aodd-air-valve-check
       outcomes:
@@ -559,9 +519,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检空气阀/先导阀/垫片/中心体轴封
-      resume_map:
-        空气阀垫片损坏: 按手册更换 → 复测漏气
-        空气阀垫片正常: 查隔膜与外部接头
     discriminators:
     - test: aodd-air-valve-check
       outcomes:
@@ -576,9 +533,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        隔膜损坏: 按手册更换并查轴螺栓/O形圈 → 复测漏气
-        隔膜完好: 查空气阀垫片与外部接头
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -599,9 +553,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        歧管O形圈磨损: 更换与介质相容的 O 形圈 → 试运
-        O形圈正常: 查歧管/流体盖本体泄漏
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -616,10 +567,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
-      resume_map:
-        泵速过高或进料不足: 核对并降低泵速/改善供料，按手册更换歧管
-        歧管/流体盖本体漏液: 按手册更换歧管，不得只换 O 形圈
-        找不到同规格歧管: 停泵隔离介质并联系厂家
     discriminators:
     - test: aodd-wet-end-check
       outcomes:
@@ -635,9 +582,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        核对铭牌/随机手册后可归入九类: 按对应现象分支继续判断
-        仍无法归类: 停泵泄压，记录型号/手册与工况并联系厂家/服务商
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -652,9 +596,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充往复/排气声/阀门/气源/排气带液等观察: 按对应九类现象分支继续判断
-        仍无法观察: 停机断气泄压，拍铭牌/现场照片后回报
     discriminators:
     - test: visual-basic
       outcomes:

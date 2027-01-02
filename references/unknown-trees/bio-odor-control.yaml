@@ -218,9 +218,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补齐铭牌/报警/压差/转速电流/喷淋/H2S/pH现场信息: 按对应故障分支继续判断
-        仍无法补齐: 保持安全停机，拍铭牌/报警/仪表照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -255,9 +252,6 @@ outcomes:
     blocked_on:
       who: 受训人员/设备厂家
       what: 检查生物滤床压差/湿度/填料/沟流
-      resume_map:
-        填料板结/腐烂/塌陷/破碎: 联系厂家评估并按随机资料更换填料，按检查盖/受限空间/生物防护执行
-        填料未见明显老化/降解: 查风量、喷淋湿度、pH 与入口负荷
     discriminators:
     - test: biofilter-bed-check
       outcomes:
@@ -272,10 +266,6 @@ outcomes:
     blocked_on:
       who: 受训人员/设备厂家
       what: 检查生物滤床压差/湿度/填料/沟流
-      resume_map:
-        压差表/取压管异常: 校表/清理取压管 → 复查压差
-        风量偏高/滤床湿度或填料异常: 按对应项目调整风量/喷淋或联系厂家处理滤床
-        仪表与滤床均正常: 停机联系设备厂家复查，不绕过联锁
     discriminators:
     - test: biofilter-bed-check
       outcomes:
@@ -301,9 +291,6 @@ outcomes:
     blocked_on:
       who: 受训人员/设备厂家
       what: 检查生物滤床压差/湿度/填料/沟流
-      resume_map:
-        沟流/短路或滤料明显不均: 停机后铺匀滤料；破损/老化同步联系厂家评估更换
-        滤料均匀无沟流: 查喷淋布水、填料结构与滤床压差
     discriminators:
     - test: biofilter-bed-check
       outcomes:
@@ -318,10 +305,6 @@ outcomes:
     blocked_on:
       who: 受训人员/设备厂家
       what: 检查生物滤床压差/湿度/填料/沟流
-      resume_map:
-        压差表/取压管异常: 校表/清理取压管 → 复查
-        风机低速或喷淋干燥/异常: 查风机/喷淋水流量并按随机资料处理
-        仪表与喷淋正常但仍压差低: 安全停机联系设备厂家/受训人员检查
     discriminators:
     - test: biofilter-bed-check
       outcomes:
@@ -352,9 +335,6 @@ outcomes:
     blocked_on:
       who: 设备厂家/受训人员
       what: 复核活性炭床压差/湿度/堵塞并联系厂家
-      resume_map:
-        确认活性炭床堵塞/受潮: 保持安全停机联系厂家/受训人员按随机资料处理，运行中不打开炭罐、不自行拆炭床换炭
-        炭床未见堵塞: 查压差表、风量与风机转速
     discriminators:
     - test: carbon-bed-check
       outcomes:
@@ -369,11 +349,6 @@ outcomes:
     blocked_on:
       who: 设备厂家/受训人员
       what: 复核活性炭床压差/湿度/堵塞并联系厂家
-      resume_map:
-        压差表/取压管异常: 校表/清理取压管 → 复查
-        风机超速/风量偏大: 核对风机转速与风量设定
-        炭床受潮或堵塞迹象: 安全停机联系设备厂家处理
-        均未确认仍压差高: 安全停机联系设备厂家，不自行拆炭罐或绕过联锁
     discriminators:
     - test: carbon-bed-check
       outcomes:
@@ -405,9 +380,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工/设备厂家
       what: 复查风机供电/VFD/空气流量开关/风量/联锁
-      resume_map:
-        空气流量开关故障/卡滞/信号异常: 受训/仪控人员按资料调整或更换开关/探头，不短接信号或绕过联锁
-        流量开关与取样正常: 查供电/风量/风机与联锁
     discriminators:
     - test: biofilter-fan-check
       outcomes:
@@ -422,10 +394,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工/设备厂家
       what: 复查风机供电/VFD/空气流量开关/风量/联锁
-      resume_map:
-        实际风量低或风管/风机异常: 保持安全停机联系设备厂家核查风管/风机/风量设定，不自行拆机
-        供电/保护/VFD异常: 电工按电气资料排查 → 复位
-        均正常但仍风量低: 不绕过风量联锁，联系厂家核查保护逻辑
     discriminators:
     - test: biofilter-fan-check
       outcomes:
@@ -441,9 +409,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工/设备厂家
       what: 复查风机供电/VFD/空气流量开关/风量/联锁
-      resume_map:
-        发现供电/VFD/流量开关异常: 按对应项目处理，不反复复位或绕过保护
-        均未见明显异常: 保持停机联系设备厂家检查 VFD/PLC 与联锁
     discriminators:
     - test: biofilter-fan-check
       outcomes:
@@ -463,10 +428,6 @@ outcomes:
     blocked_on:
       who: 受训仪控人员/厂家
       what: 检查气体分析仪/取样管路/信号回路
-      resume_map:
-        供电/断路器/熔断器异常: 电工修复供电 → 复位
-        取样管路堵塞/泄漏: 清理或密封取样管路 → 复核读数
-        分析仪或信号回路故障: 联系厂家/受训仪控检查分析仪与信号回路；无读数期间按规程人工监测/隔离/停运
     discriminators:
     - test: gas-analyser-check
       outcomes:
@@ -492,9 +453,6 @@ outcomes:
     blocked_on:
       who: 设备厂家/受训人员
       what: 复核活性炭床压差/湿度/堵塞并联系厂家
-      resume_map:
-        厂家确认活性炭耗尽需更换: 按厂家随机资料更换活性炭，按粉尘/有限空间/废弃物防护执行，不套型号/装填量/周期
-        炭床未见耗尽迹象: 复查分析仪校准/旁通与入口 H2S 负荷
     discriminators:
     - test: carbon-bed-check
       outcomes:
@@ -509,10 +467,6 @@ outcomes:
     blocked_on:
       who: 受训仪控人员/厂家
       what: 检查气体分析仪/取样管路/信号回路
-      resume_map:
-        分析仪校准/取样异常: 重新校准/清理取样管路 → 复核出口 H2S
-        入口负荷/蝶阀位置/喷淋/生物段异常: 按对应系统处理并复核出口
-        均未见异常但仍出口高: 按项目规程处理超标（不当作达标），联系厂家复查
     discriminators:
     - test: gas-analyser-check
       outcomes:
@@ -528,9 +482,6 @@ outcomes:
     blocked_on:
       who: 仪控/工艺人员
       what: 校准pH分析仪并与手工比对
-      resume_map:
-        经校准复测 pH 仍明显偏低/酸化且疑碳酸钙耗尽: 停机断电挂牌并戴耐酸防护，联系厂家/受训人员评估更换填料
-        复测 pH 正常或属仪表偏差: 清洗校准 pH 计并复核，不自行加药
     discriminators:
     - test: redox-ph-check
       outcomes:
@@ -545,10 +496,6 @@ outcomes:
     blocked_on:
       who: 仪控/工艺人员
       what: 校准pH分析仪并与手工比对
-      resume_map:
-        pH 计校准异常/电极故障: 清洗校准或更换 pH 计/电极 → 复核
-        经校准复测 pH 接近或低于运行范围且疑耗尽: 联系厂家评估，不自行加药或补写数值
-        复测 pH 正常: 结合运行记录继续观察
     discriminators:
     - test: redox-ph-check
       outcomes:

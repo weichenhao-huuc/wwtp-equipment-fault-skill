@@ -170,9 +170,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -187,9 +184,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -231,9 +225,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 性能测试与工况核对
-      resume_map:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
     discriminators:
     - test: performance-test
       outcomes:
@@ -249,9 +240,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -266,9 +254,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 性能测试与工况核对
-      resume_map:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
     discriminators:
     - test: performance-test
       outcomes:
@@ -283,9 +268,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -305,9 +287,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

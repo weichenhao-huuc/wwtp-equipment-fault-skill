@@ -142,9 +142,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；至少补充“药箱有无药、进出口阀状态、有无气泡/泄漏、设定值”。
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:
@@ -189,11 +186,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查试剂/标液/耗材状态；清洗传感器并核查校准/标液；流量标定结果、泵头拆检记录和铭牌型号。
-      resume_map:
-        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
-        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
-        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
-        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
     discriminators:
     - test: consumable-check
       outcomes:
@@ -212,9 +204,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；电工测量/报警记录。
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -235,11 +224,6 @@ outcomes:
     blocked_on:
       who: 持证电工、持证电工/仪表维护人员
       what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -258,10 +242,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；电工测量记录或泵头拆检结果。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -283,9 +263,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；泄漏点照片或拆检结果。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -300,9 +277,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；拆检或振动/温度测量确认。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -317,9 +291,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；拆检及试运记录。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:

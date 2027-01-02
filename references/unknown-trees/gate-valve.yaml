@@ -157,9 +157,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充阀门型式/开关状态/内漏外漏/流量声音: 按对应故障分支继续判断
-        仍无法观察: 停机隔离泄压拍铭牌与现场照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -198,9 +195,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 隔离泄压后拆检阀板/阀杆/阀座/密封面/止回阀瓣
-      resume_map:
-        阀板变形/松动/脱落或阀座损坏: 隔离泄压后拆检阀板/阀杆连接/阀座，必要时更换或整阀
-        内部未见异常: 查阀腔卡物、执行器行程与工况
     discriminators:
     - test: valve-internal-check
       outcomes:
@@ -215,9 +209,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 隔离泄压后拆检阀板/阀杆/阀座/密封面/止回阀瓣
-      resume_map:
-        阀杆/阀板/阀座/填料结垢或损坏: 隔离泄压后解体检修或更换
-        内部未见明显异常: 复核执行器输出/手轮力矩/行程限位/填料压紧度
     discriminators:
     - test: valve-internal-check
       outcomes:
@@ -244,9 +235,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 隔离泄压后拆检阀板/阀杆/阀座/密封面/止回阀瓣
-      resume_map:
-        密封面/阀座磨损/冲刷/划伤/老化: 隔离泄压后研磨修复或更换阀座/密封件，必要时整阀更换
-        密封面完好: 复核关闭方向/安装方向与内漏来源
     discriminators:
     - test: valve-internal-check
       outcomes:
@@ -261,9 +249,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 隔离泄压后拆检阀板/阀杆/阀座/密封面/止回阀瓣
-      resume_map:
-        阀瓣卡开/关不严/拍击/销轴弹簧损坏: 隔离泄压后清理卡物，修复/更换阀瓣/销轴/弹簧
-        未见缓冲装置: 按厂家资料评估增设缓冲装置
     discriminators:
     - test: valve-internal-check
       outcomes:
@@ -278,10 +263,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 隔离后做阀门密封试验/压降检查
-      resume_map:
-        关闭到位仍内漏/压降大: 拆检密封面修复或更换密封件/整阀
-        密封试验合格: 复核关闭方向/安装方向或上下游工艺倒流
-        现场无法做密封试验: 隔离后联系厂家/专业人员复查
     discriminators:
     - test: valve-seat-test
       outcomes:
@@ -309,9 +290,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对泵/旁通/管网阻力/阀门实际开度与滤网结垢
-      resume_map:
-        上游泵/工况变化或旁通打开: 核对泵运行与旁通状态，调整运行方式并复位旁通
-        泵/旁通正常但管网条件异常: 查管网阻力/堵塞与工况需求
     discriminators:
     - test: valve-operation-check
       outcomes:
@@ -326,10 +304,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对泵/旁通/管网阻力/阀门实际开度与滤网结垢
-      resume_map:
-        阀门实际开度不足/执行器异常: 修复执行器/阀杆行程
-        阀腔/滤网结垢或管道堵塞: 隔离清理 → 复查流量
-        均正常但流量仍低: 拆检阀门并核对泵性能
     discriminators:
     - test: valve-operation-check
       outcomes:
@@ -357,9 +331,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 隔离泄压后定位填料/法兰/阀体泄漏点
-      resume_map:
-        阀体砂眼/裂纹/接合面泄漏: 隔离泄压确认部位，轻微砂眼按规程处理，裂纹/严重缺陷更换阀体或整阀
-        接合面/法兰泄漏: 更换垫片/密封并紧固 → 复查
     discriminators:
     - test: valve-leak-check
       outcomes:
@@ -374,11 +345,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 隔离泄压后定位填料/法兰/阀体泄漏点
-      resume_map:
-        填料处泄漏: 按规程紧固/更换填料
-        法兰接合面泄漏: 更换垫片并紧固
-        阀体砂眼/裂纹: 更换阀体/整阀
-        清理后未见漏点: 运行观察
     discriminators:
     - test: valve-leak-check
       outcomes:
@@ -395,10 +361,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 复核阀门水锤/汽蚀/松动异响的工况与内部
-      resume_map:
-        启闭过快或停泵水锤: 缓慢启闭并检查止回阀/缓闭装置、管道支撑与排气，必要时增设水锤消除措施
-        止回阀/缓闭装置异常: 隔离检修或更换
-        管道支撑/排气不足: 加固支撑并排气
     discriminators:
     - test: valve-dynamics-check
       outcomes:
@@ -414,10 +376,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 复核阀门水锤/汽蚀/松动异响的工况与内部
-      resume_map:
-        阀后汽蚀/长期小开度节流: 复核阀前后压差/开度/流量，避免长期小开度节流
-        阀门选型/管道条件不符: 联系厂家/设计复核选型与管道
-        压差与开度正常: 查介质含气/上游泵工况
     discriminators:
     - test: valve-dynamics-check
       outcomes:
@@ -433,10 +391,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 复核阀门水锤/汽蚀/松动异响的工况与内部
-      resume_map:
-        内部零件松动/阀板晃动: 停机隔离泄压后拆检阀板/销轴/连接件并紧固或更换
-        管道支撑松动: 紧固管道支撑 → 复查异响
-        未见松动: 查水锤/汽蚀/阀内结垢
     discriminators:
     - test: valve-dynamics-check
       outcomes:
@@ -452,11 +406,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 复核阀门水锤/汽蚀/松动异响的工况与内部
-      resume_map:
-        开度/压差工况异常: 记录工况并调整开度/压差 → 复查
-        内部零件松动/支撑不足: 拆检紧固
-        介质含气或水锤特征: 排气并检查缓闭装置
-        均未见异常: 联系厂家拆检
     discriminators:
     - test: valve-dynamics-check
       outcomes:

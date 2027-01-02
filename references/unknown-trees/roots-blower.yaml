@@ -247,9 +247,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补充压力/风量/油位/过滤器/声音振动观察: 按对应故障分支继续判断
-        仍无法判断: 停机泄压拍铭牌与现场照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -294,10 +291,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 停机泄压后拆检转子/机壳/叶轮/内部间隙
-      resume_map:
-        安全阀关不严/漏气: 停机后由专业人员检查安全阀密封面
-        转子/机壳明显磨损或内部间隙大: 停机泄压后按厂家资料修复
-        未见明显磨损/漏气: 查工况、压力与管路阻力
     discriminators:
     - test: blower-internal-check
       outcomes:
@@ -313,9 +306,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 停机泄压后拆检转子/机壳/叶轮/内部间隙
-      resume_map:
-        转子间隙/密封/机壳磨损: 停机泄压后按厂家资料修复
-        内部未见明显异常: 核对出口压力/管路阻力，必要时做性能测试
     discriminators:
     - test: blower-internal-check
       outcomes:
@@ -342,10 +332,6 @@ outcomes:
     blocked_on:
       who: 设备人员/专业人员
       what: 复查下游阀门/管路/曝气头/压力表与安全阀
-      resume_map:
-        下游阀门误关/管路堵塞/曝气头堵塞: 清理或开启下游阀门 → 复查压力，禁止关阀憋压
-        安全阀卡住: 停机由专业人员检查处理
-        下游与安全阀正常: 核查实际压力/电流与工况
     discriminators:
     - test: blower-pressure-check
       outcomes:
@@ -361,9 +347,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 检查轴承/齿轮箱润滑/间隙/温度/振动
-      resume_map:
-        轴承卡滞/松旷/润滑不良或齿轮磨损: 停机断电后按手册更换轴承/润滑/齿轮
-        轴承与齿轮正常: 复查负荷、内部间隙与温度测点
     discriminators:
     - test: blower-bearing-check
       outcomes:
@@ -378,9 +361,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 检查轴承/齿轮箱润滑/间隙/温度/振动
-      resume_map:
-        轴承/齿轮润滑或油质异常: 按手册更换/润滑
-        轴承与油质正常: 复查实际压力/电流、机头内部间隙与温度测点准确性
     discriminators:
     - test: blower-bearing-check
       outcomes:
@@ -401,9 +381,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 停机泄压后拆检转子/机壳/叶轮/内部间隙
-      resume_map:
-        轴承/齿轮/转子卡死或间隙异常: 停机断电后由设备人员拆检维修/更换，禁止强行盘车
-        内部未见卡死: 查皮带/联轴器/电气与保护
     discriminators:
     - test: blower-internal-check
       outcomes:
@@ -424,9 +401,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 停机泄压后拆检转子/机壳/叶轮/内部间隙
-      resume_map:
-        转子间隙/齿轮磨损/机壳摩擦: 停机泄压后按厂家资料修复
-        内部未见明显异常: 查轴承、振动测试与管道/基础共振
     discriminators:
     - test: blower-internal-check
       outcomes:
@@ -447,9 +421,6 @@ outcomes:
     blocked_on:
       who: 设备人员/专业人员
       what: 复查下游阀门/管路/曝气头/压力表与安全阀
-      resume_map:
-        安全阀卡死/漏气/整定异常/排放口堵塞: 停机后由专业人员校验/清理，不得随意提高整定值或封堵排放口
-        安全阀正常: 查下游压力、管路与工况
     discriminators:
     - test: blower-pressure-check
       outcomes:
@@ -464,10 +435,6 @@ outcomes:
     blocked_on:
       who: 设备人员/专业人员
       what: 复查下游阀门/管路/曝气头/压力表与安全阀
-      resume_map:
-        下游曝气头堵塞/管道积水/阀门误动作: 清理曝气头/积水并复位阀门 → 复查
-        压力表失准: 校验/更换压力表
-        下游与压力表正常: 查安全阀整定与实际工况
     discriminators:
     - test: blower-pressure-check
       outcomes:
@@ -483,10 +450,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 检查变频器报警/接线/参数
-      resume_map:
-        变频器报警/参数/接线异常: 电工按变频器报警记录检查修复
-        控制柜无电/保护动作/缺相: 电工检查电源、缺相与热保护 → 复位
-        控制与变频器正常: 查电机与机械负载
     discriminators:
     - test: vfd-control-check
       outcomes:
@@ -502,9 +465,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        缺相/接触器/绕组绝缘/接线异常: 由合格电工修复供电或电机 → 试运
-        电气正常但电机不转: 查机械卡阻与控制指令
     discriminators:
     - test: motor-check
       outcomes:
@@ -519,9 +479,6 @@ outcomes:
     blocked_on:
       who: 持证电工/受训人员
       what: 检查电机供电/绝缘/绕组/转速与机械状态
-      resume_map:
-        绝缘/缺相/电流测量异常: 电工按结果修复后再停机拆检皮带/联轴器/转子
-        电气测量正常: 停机拆检皮带/联轴器/转子与机头阻力
     discriminators:
     - test: motor-check
       outcomes:
@@ -542,9 +499,6 @@ outcomes:
     blocked_on:
       who: 持证电工/设备人员
       what: 断电点动核对转向标识与实际转向
-      resume_map:
-        转向与标识相反: 电工调整相序/接线 → 点动确认后复运
-        转向正确: 转向正常 → 查风量/压力/内部与管路
     discriminators:
     - test: blower-reverse-check
       outcomes:
@@ -571,10 +525,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 清理油迹/漏气痕迹后观察渗漏点
-      resume_map:
-        油封/端盖/油位计渗油: 按手册更换密封/油封或修复端盖
-        管道接头/法兰漏气: 按规程紧固/更换密封 → 复查
-        清理后未见渗漏: 复查油位/油质并运行观察
     discriminators:
     - test: blower-leak-observe
       outcomes:

@@ -164,9 +164,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已补齐铭牌/报警/灯管小时/流量UVT/UV强度趋势/照片: 按对应故障分支继续判断
-        仍无法补齐: 保持安全停机，拍铭牌/控制柜报警/灯管石英套管照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -181,12 +178,6 @@ outcomes:
     blocked_on:
       who: 受训人员/厂家
       what: 停机冷却后核查UV灯管/石英套管/传感器/UVT/流量
-      resume_map:
-        灯管寿命到期/失效/不亮: 停机冷却后按手册更换灯管 → 复位观察
-        石英套管或UV传感器结垢: 按手册清洗/更换 → 复核强度
-        实际流量过高: 降流量并检查流量计/信号校准
-        UVT低或异常: 实验室复核UVT并检查上游预处理
-        均正常但仍UV强度低: 联系厂家按资料复查，不旁路报警
     discriminators:
     - test: uv-lamp-check
       outcomes:
@@ -219,9 +210,6 @@ outcomes:
     blocked_on:
       who: 化验/工艺人员
       what: 实验室复核UVT并检查上游过滤/预处理
-      resume_map:
-        实验室复核UVT低于设计/验证限值: 检查上游过滤/预处理，必要时降流量或停供并处置off-spec水
-        实验室UVT正常: 查灯管/石英套管/流量与传感器
     discriminators:
     - test: uv-water-check
       outcomes:
@@ -236,10 +224,6 @@ outcomes:
     blocked_on:
       who: 仪控/工艺人员
       what: 核对实际流量/流量计信号校准/设计流量设定
-      resume_map:
-        实际流量超设计限值: 降低流量并妥善处置off-spec水
-        流量正常但流量计/信号故障: 仪控校准/检修流量计与信号
-        流量与信号正常: 查UVT/灯管/石英套管
     discriminators:
     - test: uv-flow-check
       outcomes:
@@ -255,9 +239,6 @@ outcomes:
     blocked_on:
       who: 电工/设备人员
       what: 检查EVG/控制柜风扇、过滤垫、风扇保险与空调
-      resume_map:
-        EVG/柜内风扇或过滤垫脏堵/风扇保险异常: 断电挂牌清理/更换并恢复通风散热后按手册复位，不旁路过温保护
-        散热风扇与过滤垫正常仍过温: 查空调/环境温度/负载并联系厂家
     discriminators:
     - test: uv-cooling-check
       outcomes:
@@ -277,9 +258,6 @@ outcomes:
     blocked_on:
       who: 电工/设备人员
       what: 检查EVG/控制柜风扇、过滤垫、风扇保险与空调
-      resume_map:
-        空调/制冷装置不工作或故障: 查空调电源/运行状态/故障显示，修复或联系服务
-        核对无空调配置: 核对机型配置是否误报
     discriminators:
     - test: uv-cooling-check
       outcomes:
@@ -299,9 +277,6 @@ outcomes:
     blocked_on:
       who: 仪控/工艺人员
       what: 核对实际流量/流量计信号校准/设计流量设定
-      resume_map:
-        实际流量超设计限值: 降低流量后观察警告是否复位并处置off-spec水
-        设计流量设定/流量计信号偏差: 核对EcoTouch设计流量设定与流量计校准
     discriminators:
     - test: uv-flow-check
       outcomes:
@@ -321,10 +296,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工
       what: 检查4–20mA/接线插头/校准/总线与板卡通信
-      resume_map:
-        流量计电缆/插头/接线/屏蔽异常: 仪控/电工断电检查修复信号电缆与接线
-        流量计故障或信号校准异常: 校准/更换流量计后复核，处置off-spec水
-        总线Link/通信异常: 检查总线地址/线路/板卡，损坏联系厂家
     discriminators:
     - test: uv-signal-check
       outcomes:
@@ -340,9 +311,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工
       what: 检查4–20mA/接线插头/校准/总线与板卡通信
-      resume_map:
-        UVT仪表接线/校准/信号异常: 仪控/电工检查接线校准，并用实验室分光光度计复核，清洗或更换故障仪表
-        仪表与信号正常但UVT仍低: 按进水UVT分支查上游预处理/降流量
     discriminators:
     - test: uv-signal-check
       outcomes:
@@ -362,10 +330,6 @@ outcomes:
     blocked_on:
       who: 设备人员/厂家
       what: 检查擦拭系统启用设置与擦拭机构卡阻
-      resume_map:
-        擦拭系统未启用: 核对带擦拭箱机型配置并按手册启用
-        擦拭机构卡阻: 断电挂牌停稳后检查清理，需拆修联系厂家服务
-        擦拭系统正常但UV仍低: 查灯管/石英套管/UVT/流量
     discriminators:
     - test: uv-wiper-check
       outcomes:
@@ -381,9 +345,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工
       what: 检查4–20mA/接线插头/校准/总线与板卡通信
-      resume_map:
-        传感器/功率计接线/屏蔽/校准异常: 仪控/电工检查修复接线屏蔽与信号校准
-        仪表故障或总线通信异常: 修复或更换故障件后复核，损坏联系厂家
     discriminators:
     - test: uv-signal-check
       outcomes:
@@ -398,10 +359,6 @@ outcomes:
     blocked_on:
       who: 仪控/持证电工
       what: 检查4–20mA/接线插头/校准/总线与板卡通信
-      resume_map:
-        通信电缆/插头/总线地址异常: 断电检查修复电缆插头并核对总线地址
-        EA板/EVG/控制器损坏: 联系厂家服务
-        线路地址正常但通信仍中断: 查供电/屏蔽/板卡状态并联系厂家
     discriminators:
     - test: uv-signal-check
       outcomes:
@@ -417,9 +374,6 @@ outcomes:
     blocked_on:
       who: 仪控/工艺人员
       what: 核对实际流量/流量计信号校准/设计流量设定
-      resume_map:
-        降流量/处置off-spec水后UV强度与功率恢复达标: 继续观察趋势
-        持续不恢复达标: 按UV强度低分支查灯管/石英套管/UVT/流量与传感器
     discriminators:
     - test: uv-flow-check
       outcomes:

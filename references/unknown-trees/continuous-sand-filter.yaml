@@ -336,9 +336,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；随机手册、运行日志（废料/压差/空气/SS/pH）、滤料与取样记录
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -359,9 +356,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；气举顶部/喷溅罩观察记录、空气流量与供气压记录、随机手册
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -394,9 +388,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；随机手册、运行日志、滤料/砂面检查记录
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -423,9 +414,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；砂床/砂面检查照片、随机手册
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -452,9 +440,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；铭牌、空气面板与水位开关状态、随机手册
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -481,9 +466,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；砂面高度/装砂记录、钙沉积检查照片、随机手册
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -498,9 +480,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；喷溅罩/洗沙机照片、砂面测量记录、随机手册
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:
@@ -521,9 +500,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 性能测试与工况核对；流量/压头损失记录、随机手册
-      resume_map:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
     discriminators:
     - test: performance-test
       outcomes:
@@ -544,9 +520,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；回压表/空气面板状态、气管检查照片、随机手册
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -561,9 +534,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池；铭牌、故障部位照片/视频、随机手册
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -578,9 +548,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；铭牌、随机手册、运行日志、仪表读数与故障部位照片/视频
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

@@ -173,9 +173,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；铭牌、控制面板照片和运行参数。
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -214,10 +211,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；电气测量和拆检结果。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -269,10 +262,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；绝缘、电流和拆检记录。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -294,9 +283,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 核对保护整定与接触器；液位曲线和启停记录。
-      resume_map:
-        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
-        整定正常: 保护整定正常 → 查其他电气或机械原因
     discriminators:
     - test: protection-setting
       outcomes:
@@ -317,9 +303,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 性能测试与工况核对；液位差、流量和拆检记录。
-      resume_map:
-        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
-        性能正常: 性能正常 → 复查工艺条件与测量仪表
     discriminators:
     - test: performance-test
       outcomes:
@@ -346,9 +329,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；拆检和振动测量记录。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -375,9 +355,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；传感器检查和绝缘测试记录。
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:

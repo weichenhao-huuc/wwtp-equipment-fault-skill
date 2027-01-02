@@ -284,9 +284,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已获取铭牌/报警原文/现场照片: 按现象进入对应分支核查 → 记录并回报
-        仍缺少关键信息: 保持安全停机，按 action 清单补拍铭牌/HMI/料斗/管路照片后回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -306,9 +303,6 @@ outcomes:
     blocked_on:
       who: 仪表/电工
       what: 清洁检查传感器与输入/模拟量信号
-      resume_map:
-        清洁紧固后恢复: 粉料传感器脏污/松动 → 清洁紧固并复核料位显示
-        仍误报/无信号: 传感器或接线故障 → 更换传感器并复核灵敏度
     discriminators:
     - test: sensor-signal-check
       outcomes:
@@ -328,9 +322,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对HMI/工艺设定与设备能力
-      resume_map:
-        校准/浓度/供水设定偏离: 按手册复核校准并调整设定至设备能力内
-        设定与校准正常仍超能力: 设备能力不足或选型不匹配 → 降低负荷并联系厂家核对
     discriminators:
     - test: parameter-setting-check
       outcomes:
@@ -345,9 +336,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 检查变频器/电机/供电与保护整定
-      resume_map:
-        变频器报警/参数异常: 按手册恢复参数或检修/更换变频器
-        供电或电机异常: 由电工修复供电/电机 → 试运
     discriminators:
     - test: drive-check
       outcomes:
@@ -367,9 +355,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查供水压力/流量与过滤减压阀
-      resume_map:
-        供水压力/流量不足或波动: 查上游供水阀/泵/管网及进气 → 恢复稳定供水
-        供水正常仍报警: 查水表/流量计显示与参数设定
     discriminators:
     - test: water-supply-check
       outcomes:
@@ -384,10 +369,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查供水压力/流量与过滤减压阀
-      resume_map:
-        水表/流量计卡滞或显示与实际不符: 清洗检修或更换水表/流量计 → 复核
-        减压阀设定不当: 按手册调整减压阀 → 复测供水压力
-        水表与减压阀正常: 查供水条件与最小供水参数
     discriminators:
     - test: water-supply-check
       outcomes:
@@ -408,9 +389,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对HMI/工艺设定与设备能力
-      resume_map:
-        最小供水/浓度设定高于实际供水能力: 按手册与工艺要求下调或恢复供水 → 复查
-        设定合理仍报警: 查供水压力/流量计与数字量输入
     discriminators:
     - test: parameter-setting-check
       outcomes:
@@ -425,9 +403,6 @@ outcomes:
     blocked_on:
       who: 仪表/电工
       what: 清洁检查传感器与输入/模拟量信号
-      resume_map:
-        输入模块/端子异常: 断电修复或更换输入模块/端子 → 复位复查
-        接线与信号正常: 查供水条件与程序逻辑，不长期旁路
     discriminators:
     - test: sensor-signal-check
       outcomes:
@@ -447,9 +422,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查电磁阀/针阀与管路状态
-      resume_map:
-        针阀开度错误或沉积: 按手册调整针阀并冲洗润湿锥 → 观察冲洗面
-        调整后仍不均: 查供水压力/润湿锥堵塞并拆检
     discriminators:
     - test: valve-check
       outcomes:
@@ -464,9 +436,6 @@ outcomes:
     blocked_on:
       who: 仪表/电工
       what: 清洁检查传感器与输入/模拟量信号
-      resume_map:
-        传感器脏污/松动/误触发: 清洁紧固或更换润湿锥传感器 → 复核
-        信号正常仍误报: 查针阀开度、供水与相关参数
     discriminators:
     - test: sensor-signal-check
       outcomes:
@@ -486,9 +455,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查供水压力/流量与过滤减压阀
-      resume_map:
-        过滤杯/减压阀/供水异常: 清洗过滤杯、调整减压阀或恢复供水 → 观察液位回升
-        供水正常仍报空: 查储液箱液位传感器与压力信号
     discriminators:
     - test: water-supply-check
       outcomes:
@@ -503,9 +469,6 @@ outcomes:
     blocked_on:
       who: 仪表/电工
       what: 清洁检查传感器与输入/模拟量信号
-      resume_map:
-        传感器脏污/接线/模拟量异常: 清洁、紧固或更换传感器并复核模拟量通道
-        信号正常仍误报: 查相关参数与储液箱实际液位/压力
     discriminators:
     - test: sensor-signal-check
       outcomes:
@@ -520,9 +483,6 @@ outcomes:
     blocked_on:
       who: 工艺/设备人员
       what: 核对HMI/工艺设定与设备能力
-      resume_map:
-        后冲洗/冲洗时间设定过长: 按手册调整时间参数 → 复查液位
-        参数正常仍过满: 查电磁阀关不严与液位信号
     discriminators:
     - test: parameter-setting-check
       outcomes:
@@ -537,9 +497,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查电磁阀/针阀与管路状态
-      resume_map:
-        电磁阀卡开/关不严: 隔离泄压后清洗或更换电磁阀 → 复测
-        电磁阀动作正常: 查冲洗时间参数与液位传感器
     discriminators:
     - test: valve-check
       outcomes:
@@ -554,9 +511,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 检查搅拌/给料机构机械卡阻
-      resume_map:
-        机械卡阻/沉积: 断电挂牌清除卡阻或拆检 → 复装试运
-        机械可转动: 查电机供电/绝缘/绕组并核对保护整定
     discriminators:
     - test: mechanical-jam-check
       outcomes:
@@ -576,9 +530,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 核对保护整定与接触器
-      resume_map:
-        整定偏低/被误调: 按电机铭牌/手册恢复保护整定 → 试运
-        整定正常仍动作: 查电机/机械卡阻及供电回路
     discriminators:
     - test: protection-setting
       outcomes:
@@ -593,9 +544,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻
-      resume_map:
-        绝缘低/短路: 断电查线缆、进水点与短路点 → 排除后恢复原规格熔断器
-        绝缘正常: 查熔断器规格与下游设备
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -610,9 +558,6 @@ outcomes:
     blocked_on:
       who: 持证电工/仪表维护人员
       what: 检查供电、保险与接线
-      resume_map:
-        分路隔离定位到故障设备: 修复或更换故障设备 → 复电
-        各分路正常: 查熔断器规格与主回路接线
     discriminators:
     - test: wiring-power-check
       outcomes:
@@ -627,9 +572,6 @@ outcomes:
     blocked_on:
       who: 仪表/电工
       what: 清洁检查传感器与输入/模拟量信号
-      resume_map:
-        输入模块/接线异常: 断电修复或更换模块/接线 → 复位
-        接线与信号正常: 查程序逻辑与现场开关，不长期旁路
     discriminators:
     - test: sensor-signal-check
       outcomes:
@@ -644,9 +586,6 @@ outcomes:
     blocked_on:
       who: 仪表/自控人员
       what: 检查总线物理层/地址/参数
-      resume_map:
-        电缆/插头/终端电阻异常: 断电修复或更换 PROFIBUS 部件 → 复核通信
-        物理层正常仍通信异常: 查地址/参数与主站配置
     discriminators:
     - test: bus-check
       outcomes:
@@ -661,9 +600,6 @@ outcomes:
     blocked_on:
       who: 仪表/自控人员
       what: 检查总线物理层/地址/参数
-      resume_map:
-        地址或参数不一致/冲突: 核对 PLC 与从站地址参数并改正 → 重新确认通信
-        地址参数正常: 查物理层电缆/终端与主站程序
     discriminators:
     - test: bus-check
       outcomes:
@@ -678,9 +614,6 @@ outcomes:
     blocked_on:
       who: 仪表/自控人员
       what: 检查总线物理层/地址/参数
-      resume_map:
-        网线/RJ45/交换机端口异常: 修复或更换网线/插头/端口 → 确认链路
-        物理层正常仍异常: 查 IP/设备名与主站配置
     discriminators:
     - test: bus-check
       outcomes:
@@ -695,9 +628,6 @@ outcomes:
     blocked_on:
       who: 仪表/自控人员
       what: 检查总线物理层/地址/参数
-      resume_map:
-        IP 或设备名未分配/不一致: 按工程分配正确 IP 与设备名 → 重新连接
-        IP/设备名正常: 查网线、交换机端口与主站程序
     discriminators:
     - test: bus-check
       outcomes:

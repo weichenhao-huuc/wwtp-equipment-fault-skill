@@ -27,10 +27,10 @@
 ## 迁移后复核建议
 
 1. 违规终点已清零，77 张树全部 v2；上表按 `blocked_on` 数量排序，是合同最多、最值得人工复核的树；
-2. 批量迁移时 `blocked_on` 的判别试验按关键词从共享试验库选取，结果分支使用试验库默认分支；高频或现场复杂树建议人工细化判别试验与 `resume_map`；
-3. 新增/修改树必须直接写 v2：`blocked_on` 带 `who/what/resume_map` 与 `discriminators`，共享试验 id 见 `references/unknown-discriminators.yaml`；
+2. 批量迁移时 `blocked_on` 的判别试验按关键词从共享试验注册表选取，结果分支使用注册表默认分支；高频或现场复杂树建议人工细化判别试验与结果分支；
+3. 新增/修改树必须直接写 v2：`blocked_on` 带 `who/what` 与 `discriminators`（结果映射只写在 `discriminators[].outcomes`，挂起结果由脚本自动汇总，不再手写 `resume_map`），共享试验 id 见 `references/tests.yaml`；
 4. 改终点后同步更新 `tests/unknown_paths.jsonl` 期望并跑全量 eval；CI 用 `references/unknown-legacy-baseline.json` 拦截新增 v1 无判别挂起。
 
 ## v2 样板
 
-- `long-shaft-pump`：24 个终点，concluded 9 / safety_stop 1 / blocked_on 14 / 违规 0；共享试验库见 `references/unknown-discriminators.yaml`。
+- `long-shaft-pump`：24 个终点，concluded 9 / safety_stop 1 / blocked_on 14 / 违规 0；共享试验注册表见 `references/tests.yaml`。

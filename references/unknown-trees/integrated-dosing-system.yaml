@@ -392,9 +392,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        已记录显示/报警/压力流量/振动/计量头渗漏: 按对应分支继续判断
-        仍无法描述: 停泵断电挂牌并确认介质安全后拍铭牌/报警/现场照片回报
     discriminators:
     - test: visual-basic
       outcomes:
@@ -415,9 +412,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对吸程/液位/吸入管阻力/漏气/介质释气
-      resume_map:
-        吸程过高/液位过低或近蒸发压力: 按厂家要求降低吸入高度或使用适配吸入辅助/脱气措施
-        吸程与液位正常: 查吸入管漏气/阻力与介质释气
     discriminators:
     - test: dosing-suction-check
       outcomes:
@@ -432,9 +426,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对吸程/液位/吸入管阻力/漏气/介质释气
-      resume_map:
-        药液分解放气/最高点积气: 按SDS和厂家要求核对温度/避光并在最高点排气或冲洗吸入接口
-        介质稳定无积气: 查吸入管漏气/吸程与接头
     discriminators:
     - test: dosing-suction-check
       outcomes:
@@ -461,9 +452,6 @@ outcomes:
     blocked_on:
       who: 电气/自控人员
       what: 检查控制模块/信号源/参数/电子连接
-      resume_map:
-        控制器无控制信号或模块/信号源异常: 电气/自控按控制系统图检查修复
-        控制信号正常: 查泵设定/电子连接/计量头
     discriminators:
     - test: dosing-control-check
       outcomes:
@@ -496,9 +484,6 @@ outcomes:
     blocked_on:
       who: 电气/自控人员
       what: 检查控制模块/信号源/参数/电子连接
-      resume_map:
-        操作记录/参数设置错误: 按厂家操作说明书培训并纠正参数，不当作硬件损坏
-        参数与操作正常: 查硬件/管路/计量头
     discriminators:
     - test: dosing-control-check
       outcomes:
@@ -543,9 +528,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对吸程/液位/吸入管阻力/漏气/介质释气
-      resume_map:
-        吸入管偏长/偏细/弯头附件多: 按厂家评估缩短/改大吸入管、减少弯头或使用适配脉冲阻尼器
-        吸入管阻力正常: 查吸程/漏气/介质释气/计量头
     discriminators:
     - test: dosing-suction-check
       outcomes:
@@ -590,9 +572,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对注入点背压/压力管空气/溢流阀/脉冲阻尼器
-      resume_map:
-        压力管/计量管有空气或气泡: 按厂家要求隔离泄压后在最高点排气 → 复查流量/压力，不带压拆管
-        压力管无气但压力异常: 查背压/阻尼器/溢流阀
     discriminators:
     - test: dosing-pressure-check
       outcomes:
@@ -619,9 +598,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对注入点背压/压力管空气/溢流阀/脉冲阻尼器
-      resume_map:
-        注入点背压过大: 按工艺/厂家降低背压或评估更高压力等级泵，不得超压运行
-        背压正常: 查压力管空气/阻尼器/溢流阀/计量头
     discriminators:
     - test: dosing-pressure-check
       outcomes:
@@ -642,9 +618,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对注入点背压/压力管空气/溢流阀/脉冲阻尼器
-      resume_map:
-        溢流阀/安全阀开启压力过低: 按厂家与系统允许压力正确调节 → 复查输送，不得超允许压力
-        开启压力正常: 查阻尼器/背压/泵
     discriminators:
     - test: dosing-pressure-check
       outcomes:
@@ -659,9 +632,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对注入点背压/压力管空气/溢流阀/脉冲阻尼器
-      resume_map:
-        脉冲阻尼器预充压力/设置不匹配: 停泵断电关阀泄压后按厂家调整或加装适配阻尼器 → 复查压力
-        阻尼器正常: 查压力表/背压/溢流阀
     discriminators:
     - test: dosing-pressure-check
       outcomes:
@@ -676,9 +646,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对注入点背压/压力管空气/溢流阀/脉冲阻尼器
-      resume_map:
-        压力管脉冲峰値高且阻尼器设置不当: 停泵断电关阀泄压后按厂家调整或加装阻尼器，不带压拆管
-        阻尼器正常: 查背压/阀门误动作/溢流阀
     discriminators:
     - test: dosing-pressure-check
       outcomes:
@@ -693,9 +660,6 @@ outcomes:
     blocked_on:
       who: 设备/工艺人员
       what: 核对吸程/液位/吸入管阻力/漏气/介质释气
-      resume_map:
-        脉冲阻尼器设置不当致吸入管敲击: 停泵断电关阀泄压后按厂家调整或加装适配阻尼器，不带压拆管
-        阻尼器正常: 查吸入管漏气/阻力/吸程与阀门
     discriminators:
     - test: dosing-suction-check
       outcomes:
@@ -716,12 +680,6 @@ outcomes:
     blocked_on:
       who: 设备/电气/自控人员
       what: 停泵断电挂牌隔离泄压后逐分支检查加药系统
-      resume_map:
-        吸入侧漏气/吸程高/介质释气异常: 按对应项目处理吸入管/排气/吸程
-        电源/控制/设定/电子连接异常: 电工/自控按图检查修复
-        阀门/隔膜/干转保护异常或计量头漏液: 隔离泄压后拆检更换
-        压力侧阀门/空气/堵塞/阻尼器异常: 按压力侧项目处理
-        各分支均未见异常: 记录型号/介质/工况并联系厂家复查
     discriminators:
     - test: dosing-field-check
       outcomes:
@@ -739,9 +697,6 @@ outcomes:
     blocked_on:
       who: 设备/电气/自控人员
       what: 停泵断电挂牌隔离泄压后逐分支检查加药系统
-      resume_map:
-        复查发现某一分支异常: 按对应项目处理
-        各分支均未见明确异常: 停泵隔离泄压，记录型号/介质/工况并联系厂家按随机资料复查
     discriminators:
     - test: dosing-field-check
       outcomes:

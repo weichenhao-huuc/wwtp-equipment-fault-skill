@@ -148,9 +148,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；至少补充“进料/出料状态、螺旋是否转、报警/保护、哪里漏”。
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:
@@ -177,9 +174,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；需要型号手册确认磨损/间隙标准。
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -194,9 +188,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻；转向确认、转速记录和试运观察。
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -211,10 +202,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；拆检确认卡滞部位。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -230,9 +217,6 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文；电工测量与报警记录。
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
@@ -247,11 +231,6 @@ outcomes:
     blocked_on:
       who: 持证电工、持证电工/仪表维护人员
       what: 测电机绝缘电阻；检查供电、保险与接线；电工测量结果。
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -270,10 +249,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 断电挂牌后盘车；电工测量记录或拆检结果。
-      resume_map:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     discriminators:
     - test: manual-barring
       outcomes:
@@ -289,9 +264,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 拆检检查；拆检确认。
-      resume_map:
-        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
-        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
     discriminators:
     - test: disassembly-inspect
       outcomes:
@@ -312,9 +284,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；拆检与试运记录。
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -341,9 +310,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；泄漏点照片或拆检结果。
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:

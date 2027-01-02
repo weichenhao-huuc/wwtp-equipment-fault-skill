@@ -201,11 +201,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻；核对保护整定与接触器；保护断路器接点/线圈检查照片、控制回路记录、铭牌、随机手册
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
-        整定正常: 保护整定正常 → 查其他电气或机械原因
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -224,11 +219,6 @@ outcomes:
     blocked_on:
       who: 持证电工、持证电工/仪表维护人员
       what: 测电机绝缘电阻；检查供电、保险与接线；控制回路接线/按钮/继电器照片、控制原理图、铭牌、随机手册
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -247,11 +237,6 @@ outcomes:
     blocked_on:
       who: 持证电工、持证电工/仪表维护人员
       what: 测电机绝缘电阻；检查供电、保险与接线；电机检查记录、电机铭牌、随机电机说明书、随机手册
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -276,11 +261,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻；核对保护整定与接触器；保护断路器触点检查照片、铭牌、随机手册
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
-        整定正常: 保护整定正常 → 查其他电气或机械原因
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -305,11 +285,6 @@ outcomes:
     blocked_on:
       who: 持证电工
       what: 测电机绝缘电阻；核对保护整定与接触器；电机检查记录、电机铭牌、随机电机说明书、随机手册
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        整定或元件异常: 保护整定/热元件不匹配 → 按铭牌核对并更换
-        整定正常: 保护整定正常 → 查其他电气或机械原因
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -334,11 +309,6 @@ outcomes:
     blocked_on:
       who: 持证电工、持证电工/仪表维护人员
       what: 测电机绝缘电阻；检查供电、保险与接线；保护断路器设定照片、电机铭牌、随机电机说明书、随机手册
-      resume_map:
-        绝缘低: 电机受潮或绕组故障 → 断电干燥或检修
-        绝缘正常: 绝缘正常 → 继续查供电、保护与机械部分
-        供电或接线异常: 修复供电/接线 → 复电复查
-        供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
     discriminators:
     - test: insulation-resistance
       outcomes:
@@ -435,9 +405,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；泵轴/转动部件检查照片、盘车记录、铭牌、随机手册
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -452,9 +419,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 分区听诊定位噪声来源；变频器配置/运行频率照片、电机铭牌、噪音视频、随机手册
-      resume_map:
-        定位到声源: 定位到噪声声源 → 按对应部位紧固/润滑/拆检
-        无法定位: 无法定位声源 → 停机后拆检传动与旋转部件
     discriminators:
     - test: noise-localize
       outcomes:
@@ -469,9 +433,6 @@ outcomes:
     blocked_on:
       who: 设备人员
       what: 擦干后观察渗漏点；铭牌、故障部位照片/视频、随机手册
-      resume_map:
-        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
-        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
     discriminators:
     - test: leak-trace
       outcomes:
@@ -486,9 +447,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察；铭牌、控制柜与泵体/轴封照片、运行与检查记录、随机手册
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:

@@ -330,14 +330,13 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
-    - test: fault-code-crosscheck
+    - test: analyzer-display-power-check
       outcomes:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+        未上电/保险丝熔断/供电接线异常: 由电工修复供电/保险并复位 → 观察
+        模块或显示接线松动/受潮: 断电干燥并紧固 → 重启观察
+        供电与接线正常仍黑屏/冻结/内部错误: 记录报警与序列号，联系厂家服务
+        重启后恢复: 记录偶发事件并继续观察
   o_reagent_supply:
     kind: concluded
     title: 无试剂/试样或试剂/标液抽取不足
@@ -377,11 +376,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查试剂/标液/耗材状态；清洗传感器并核查校准/标液
-      resume_map:
-        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
-        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
-        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
-        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
     discriminators:
     - test: consumable-check
       outcomes:
@@ -400,9 +394,6 @@ outcomes:
     blocked_on:
       who: 仪表维护人员
       what: 检查采样管路与流通池
-      resume_map:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
     discriminators:
     - test: sample-path-check
       outcomes:
@@ -417,14 +408,22 @@ outcomes:
     blocked_on:
       who: 值班人员/仪表维护人员
       what: 核对报警/诊断代码与日志原文
-      resume_map:
-        代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
-        代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
     discriminators:
     - test: fault-code-crosscheck
       outcomes:
         代码与现象对应本原因: 按对应故障表处置 → 继续执行本端点 action
         代码不对应或无代码: 代码不对应 → 查供电、接线、耗材和采样管路
+    - test: analyzer-display-power-check
+      outcomes:
+        未上电/保险丝熔断/供电接线异常: 由电工修复供电/保险并复位 → 观察
+        模块或显示接线松动/受潮: 断电干燥并紧固 → 重启观察
+        供电与接线正常仍黑屏/冻结/内部错误: 记录报警与序列号，联系厂家服务
+        重启后恢复: 记录偶发事件并继续观察
+    - test: analyzer-sample-flow-check
+      outcomes:
+        取样流量不足/断流或管路堵塞/漏气/气泡: 清理/密封/排气并恢复取样流量 → 复查读数
+        探头未浸没/流通池空或有气泡: 恢复浸没/排气/调整安装位置 → 复查
+        取样流量与浸没正常: 查传感器/校准/试剂或信号传输
   o_calibration_expired:
     kind: concluded
     title: 最近一次标定已失效或日期过久
@@ -609,9 +608,6 @@ outcomes:
     blocked_on:
       who: 值班人员
       what: 现场五项安全观察
-      resume_map:
-        观察到明确现象: 按对应现象分支继续判断
-        仍无法观察: 保持停机，报请电工/设备人员到场检查
     discriminators:
     - test: visual-basic
       outcomes:
