@@ -903,3 +903,15 @@ cases:
     source_url: https://www.alpineresorts.vic.gov.au/__data/assets/pdf_file/0031/680179/Falls-Creek-2021-22-Drinking-Water-Report.pdf
     note: Falls Creek Alpine Resort Management Board《Water Quality Annual Report 2021-2022》；Falls Creek 饮用水处理厂 2 台 Wedeco Spektron 250e；2021-12-31 停电、备用发电机未启动、UPS 80 分钟后耗尽，UV 消毒系统停机 57 分钟并供 8,000 L 未处理水，启用次氯酸钠、恢复 UV、排查电气/SCADA/服务器并连续两天水质检测后解除通告；外部供电及备用电源失效，不属本线 57 条原因（非 power-signal-fault-warning、流量/温度/UVT/通信/空调/擦拭器等），只作 C3 边界，不挂载、不计覆盖，不套数值。
     excerpt_date: '2027-01-02'
+  cao-yongjun-2023-integrated-dosing-commissioning:
+    source_tier: journal_article
+    verified_at: '2027-01-02'
+    source_url: https://jpm.front-sci.com/index.php/jpm/article/view/6082
+    note: 曹永军、张德明、赵飞《一体化加药装置安装及调试技术》，《工程管理》2023 年第 4 卷第 7 期，ISSN 2737-4580(P)/2737-4599(O)，DOI:10.12238/jpm.v4i7.6082；匿名某县城乡一体化净水厂项目一体化加药装置（三格箱体+干粉进料机+PLC，无品牌/型号），表二 9 条通用安装调试故障/原因/处理方法；非 ProMinent ULFa、无具名厂站/单次事件，第 2 行变频器控制方法/本地转远程不等于 check-dry-feeder-vfd c1/c2，第 3 行减压阀滤腔堵塞或压力改变→稀释水流量变小未写供水过低报警/停机，第 8 行 PLC 电源熔断器烧坏不等于 1F2/1F6，第 9 行 PLC 编程器插口开关不属本线原因；只作 C3 边界，不挂载、不计覆盖，原文 3 bar/AC380 等安装参数不套用。
+    excerpt_date: '2027-01-02'
+  selian-2-mine-pam-dosing-tank-2021:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://m.jinchutou.com/shtml/view-226523010.html
+    note: 金锄头文库 2021-12-19 公开文档《加药罐自动化改进设计》（作者单位：鄂尔多斯市中北煤化工有限公司色连二号矿井，未署个人作者，无期刊/会议出处）；矿井水及生活污水处理站 PAM 自动加药罐（螺旋器+鼓风机投加、电动补水阀、PLC 控制，无品牌/型号），PLC 程序时序设计不合理（螺旋器与鼓风机只能同时增减、不能单独延长鼓风机）→输药管积粉堵塞→螺旋器频繁跳电/损坏、水质下降甚至出黑水，后用时间继电器/中间继电器改造旧控制柜；根因不在 ULFa 52 条目标原因内、非 ULFa 结构，不能挂 check-dry-feeder-vfd、powder-feeder-empty、stirrer-motor-protection 或熔断器/总线等任一 cause；只作 C3 边界，不挂载、不计覆盖，原文报价/适用泥质等不套用。
+    excerpt_date: '2027-01-02'
