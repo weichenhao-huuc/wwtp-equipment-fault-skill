@@ -684,3 +684,15 @@ cases:
     source_url: https://www.endress.com.cn/zh/field-instruments-overview/yetifenxi/ca80al
     note: Endress+Hauser 中国官网 Liquiline System CA80AL 产品介绍页，正向说明测量范围、应用领域与产品优势；成功案例栏所列 Butoniga 水库、IDEA CA80PH、AVR Waste pH 均非 CA80AL 现场故障案例，页面无具体厂站/故障现象/检查原因/处置结果，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  ic-controls-orion-2109xp-startup-applications-2024:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://iccontrols.com/product/model-2109xp/
+    note: IC Controls 产品页/现场启动短文，记录加拿大 Ontario 某汽车制造厂废水处理站 DAF 出水 Orion 2109XP 监测（2024-02）和 Alberta 饮用水应用（2023-10）两处同型号正向启动/培训，均未公开具体厂名；无故障现象、检查原因和维修处置，无四要素，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  huarun-shenshan-orion-2109xp-reagent-procurement-2025:
+    source_tier: official_public
+    verified_at: '2027-01-02'
+    source_url: https://szecp.com.cn/first_jggg/2025-01-14/2997626.html
+    note: 华润守正采购交易平台 2025-01-14 深汕公司（深圳市深汕特别合作区华润电力有限公司）氯化钾溶液等询比采购结果公告，第 4 项为与 ORION 2109XP 氟离子仪表配套的氟离子仪表试剂；仅试剂采购结果，无仪表故障现象、检查原因和维修处置，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
