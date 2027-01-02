@@ -672,3 +672,15 @@ cases:
     source_url: https://www.cuwa.org.cn/category/hangyeredian/6367.html
     note: 中国城镇供水排水协会官网 2021-12-13 转载《给水排水》2021 年第 11 期《微滤+反渗透：新加坡樟宜2新生水厂双膜系统运行实践》（朱曜曜、吴云生、安莹玉）；新加坡樟宜2新生水厂设 Amiad（Israel）自清洗过滤系统 11 套、0.5 mm，仅工艺配置与 MF/RO 膜运行清洗数据，无具体型号、无 Amiad 过滤器故障四要素，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  ainstru-eh-ca80al-diagnostic-codes-2026:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.ainstru.com/en/support/eh/liquiline-system-ca80al/diagnostic-codes.html
+    note: 阿仪科技（ainstru.com）第三方诊断代码库页，自述摘自手册 BA01245CZH_0822-00.pdf，列 210 条 Liquiline 诊断代码并链接 Liquiline Edge Module CYY7；含大量传感器/扩展通道代码，无具名厂站、日期、故障现象、检查过程或处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  endress-ca80al-product-page-2026:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.endress.com.cn/zh/field-instruments-overview/yetifenxi/ca80al
+    note: Endress+Hauser 中国官网 Liquiline System CA80AL 产品介绍页，正向说明测量范围、应用领域与产品优势；成功案例栏所列 Butoniga 水库、IDEA CA80PH、AVR Waste pH 均非 CA80AL 现场故障案例，页面无具体厂站/故障现象/检查原因/处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'

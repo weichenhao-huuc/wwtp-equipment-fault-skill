@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2027-01-02 任务 206：Endress+Hauser CA80AL 铝分析仪存量补案例（0 案例，2 篇边界）
+
+- 对象：active 线 `aluminum-analyzer-eh-ca80al`（21 条故障、61 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + CA80AL + 设备类故障/常规诊断（标定失败、比色皿污染、光度计故障、无样品、液体不足、泵管/过滤垫寿命、泄漏检测、冷却/加热温度等）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
+- 新增 2 篇 C3 边界记录并在 `references/case-boundaries/provenance.yaml` 登记：`endress-ca80al-product-page-2026.md`（E+H 官网产品介绍页，正向说明与选型参数，成功案例栏无 CA80AL 现场故障，`manufacturer_article`）；`ainstru-eh-ca80al-diagnostic-codes-2026.md`（阿仪科技第三方诊断代码库，自述摘自 BA01245CZH_0822-00.pdf，210 条 Liquiline 代码且混有传感器/扩展通道，无现场事件，`third_party_copy`）。
+- 文档：`docs/roadmap.md` 更新边界记录 97→109 篇（补齐前几轮未同步的边界数）并记录任务 206；`CHANGELOG.md` 新增任务 206 条目；全量校验通过。
+
 ## 2027-01-02 任务 203：Hach SONATAX sc 污泥界面仪存量补案例（0 案例，6 篇边界）
 
 - 对象：active 线 `sludge-blanket-analyzer-hach-sonatax-sc`（7 条故障、12 条原因、0 条案例）；按 8 类渠道逐类复核，未找到具名厂站 + SONATAX sc + 表 5/表 6 错误/警告（SENSOR MEASURE、POS. UNKNOWN、AMPL DIAG、MOIST、SENSOR ANGLE、SYSTEM ERROR、REPLACE PROFILE）+ 检查原因 + 处置结果的公开四要素案例，不新增原因、不改条目、不硬挂，维持 0 案例。
