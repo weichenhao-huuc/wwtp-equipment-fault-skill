@@ -156,10 +156,10 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；随机手册、膜面/产水线检查记录、清洗方案
     discriminators:
-    - test: sample-path-check
+    - test: parameter-setting-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        清洗/消毒程序或药剂浓度不符合手册: 按随机手册与化学品规程调整清洗/消毒程序（浓度/接触时间不混用，次氯酸钠严禁与酸类混合）
+        程序符合手册但菌类仍滋生: 联系厂家/授权服务复核膜与产水线，受训人员按化学品规程清洗
   o_need_observation:
     kind: blocked_on
     title: 现场信息不足，先观察并补齐关键读数

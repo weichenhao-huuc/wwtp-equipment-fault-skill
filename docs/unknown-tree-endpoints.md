@@ -37,10 +37,11 @@ outcomes:
 
 ## 3. 共享判别试验库
 
-`references/tests.yaml` 是共享判别试验**注册表**（唯一真源），树里只写 `test: <id>`，不重复写做法；每条试验登记 `name`、`instrument`、`requires_power_off`、`who`、`safety_note`、`how`、`default_outcomes` 与 `used_by`（引用它的树清单）：
+`references/tests.yaml` 是共享判别试验**注册表**（唯一真源），树里只写 `test: <id>`，不重复写做法；每条试验登记 `name`、`instrument`、`applies_to_categories`、`requires_power_off`、`who`、`safety_note`、`how`、`default_outcomes` 与 `used_by`（引用它的树清单）：
 
-- 必填：`name`、`instrument`（`none | flashlight | multimeter | megger | teardown`）、`requires_power_off`、`who`、`safety_note`、`how`、`default_outcomes`、`used_by`
-- 维护：`python scripts/registry_tests.py --write` 重算 `used_by`，`--check` 校验字段齐全、无未注册引用、引用清单与树一致（CI 已接入）
+- 必填：`name`、`instrument`（`none | flashlight | multimeter | megger | teardown`）、`applies_to_categories`、`requires_power_off`、`who`、`safety_note`、`how`、`default_outcomes`、`used_by`
+- `applies_to_categories`：该试验可适用的设备大类 id 列表（取自 `references/catalog.yaml` 的 15 个大类，非空、不重复）；树挂的每条 `test` 必须包含该树 `category`，否则 `registry_tests.py --check` 与 `unknown_diagnose.py --check` 均报错（CI 已接入）
+- 维护：`python scripts/registry_tests.py --write` 重算 `used_by`，`--check` 校验字段齐全、无未注册引用、`applies_to_categories` 合法且匹配树大类、引用清单与树一致（CI 已接入）
 - `discriminators[]` 每项：`test`（必须存在于库）、`outcomes`（至少 2 个分支，键值非空）；可选 `instrument` 覆盖库值、`note`
 - 无仪表快路径：`instrument: none` 的试验只做安全观察/盘车；需要仪表时由 `blocked_on.who` 明确谁去测
 
@@ -51,7 +52,7 @@ v2 树会额外检查：
 1. `kind` 只能是 `concluded | safety_stop | blocked_on`；
 2. `concluded`/`safety_stop` 不得带 `discriminators` 或 `blocked_on`；
 3. `blocked_on` 必须有 `blocked_on.who`、`blocked_on.what`；结果映射只写在 `discriminators[].outcomes`，由校验器/渲染器自动汇总，**不再手写 `resume_map`**（旧字段若残留须等于汇总结果，否则报错）；
-4. `blocked_on` 必须至少 1 条 `discriminators`；每条的 `test` 必须在共享试验注册表，`outcomes` 至少 2 个非空分支；汇总后至少 2 个结果分支，跨试验不得出现同键冲突；
+4. `blocked_on` 必须至少 1 条 `discriminators`；每条的 `test` 必须在共享试验注册表，且该试验的 `applies_to_categories` 必须包含树的大类 `category`；`outcomes` 至少 2 个非空分支；汇总后至少 2 个结果分支，跨试验不得出现同键冲突；
 5. 所有终点仍须被至少一条根→终点路径走到，树无环、无品牌名、无孤立终点；
 6. 不做“关键词禁‘或’”门禁：并列嫌疑可保留，靠 `blocked_on` 的结构字段要求判别动作；`concluded` 只是不允许再挂判别挂起字段。
 
@@ -69,3 +70,4 @@ v2 树会额外检查：
 - `python scripts/unknown_diagnose.py --check` 对 v1 树检查：出现基线外的新无判别挂起即失败；当前 77 张树均为 v2，新增/修改树直接按 v2 校验。
 - `docs/STATUS.md` 的“未知树终点收口”一节公开四类占比：`concluded`、`safety_stop`、`blocked_on`、`违规（存量无判别）`，由 `python scripts/stats.py --write` 生成。
 - 最差 10 棵树清单由 `python scripts/unknown_audit.py --write` 生成到 `docs/audits/unknown-tree-endpoints-2027-01-02.md`；违规终点才进迁移队列，`blocked_on` 带合同不计违规。
+- 2027-01-02 机械收口：给 90 条共享试验登记 `applies_to_categories` 并接入两条校验；全库扫描出的 14 棵树 / 23 个错配终点已按规则改挂适用试验（`sample-path-check` 误挂非分析仪、`manual-barring` 误挂拍门/闸门/分析仪擦拭器等）。至此未知型号树子系统封版：schema、试验注册表（含适用大类门禁）、现场可行性复核、安全修正四层齐备；后续只接受现场真实记录回来后的数据校准，不再新增 schema/注册表/cascade 能力。

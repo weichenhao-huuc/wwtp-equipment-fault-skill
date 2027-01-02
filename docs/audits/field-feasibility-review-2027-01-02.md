@@ -33,6 +33,14 @@
 
 `references/tests.yaml` 新增 1 条 `chlorine-system-check`（氯气系统分段核对/真空保持/防护下检漏），原因：通用 `leak-trace` 的默认程序是“擦干后观察渗漏点”，对氯气泄漏既不符合安全防护要求，也不能覆盖真空保持与供气分段核对。新条目录入 `instrument: none`、`who: 受训人员（佩戴规定防护并监护）/授权服务`、剧毒/禁带压拆检/禁敲击/禁明火安全注记与 6 条默认分支；具体时长、阈值仍要求按随机手册，不写死数值。
 
+## 机械收口：`applies_to_categories` 适用大类门禁
+
+在复核报告之后，给 `tests.yaml` 全部 90 条试验补 `applies_to_categories`（取自 `catalog.yaml` 15 个大类），并在 `registry_tests.py --check` 与 `unknown_diagnose.py --check` 增加规则：树上 `blocked_on` 挂的每条试验，其 `applies_to_categories` 必须包含该树大类，否则报错。
+
+- 首次全库扫描命中：14 棵树 / 23 个终点；已按规则机械改挂适用试验，复扫 0 违规。
+- 主要错配：`sample-path-check`（采样管路/流通池）被误挂到非分析仪树（连续砂滤、离心机、MBR、微孔曝气器、板框压滤、转鼓浓缩机、多级泵、转子泵、潜污切割泵等）；`manual-barring`（盘车）被误挂到拍门、闸门和硝酸盐分析仪擦拭器。
+- 替换规则保持原意：管路/泄漏→`leak-trace`/`pump-inlet-check`/`pump-outlet-check`；拆检/卡阻→`disassembly-inspect`/`valve-internal-check`；风量/分配→`blower-pressure-check`+`performance-test`；擦拭器→`analyzer-clean-check`；工艺参数→`parameter-setting-check`；不在树覆盖范围的现象→`visual-basic` 分流提示。
+
 ## 校验
 
 - `python scripts/unknown_diagnose.py --check`：77/77 通过
@@ -46,5 +54,5 @@
 
 1. 本轮只判断“现场试验选择是否可执行、分支是否对应”，未补任何手册缺失阈值/备件号；需按手册数值的步骤仍保留“按随机手册/厂家资料”。
 2. 氯气相关操作必须服从现场 EHS 与供应商规程；`chlorine-system-check` 是流程性安全判别，不替代受训资质、检测仪或应急演练。
-3. 其余 62 棵树中可能还有同类错配（尤其批量迁移时按关键词挂试验的树），本轮按用户要求只抽 15 棵代表树，不扩大清理面。
+3. 其余 62 棵树已通过新增的 `applies_to_categories` 适用大类规则做全库机械扫描（命中 14 棵树 / 23 个终点并已改挂，复扫 0 违规）；该规则只拦“大类级错配”，不替代未来按现场记录做端点级语义复核。
 4. 现场数据反哺仍待寒假厂内记录回来后校准 `tests.yaml`（特别是仪表可得性分级与结果分支措辞）。

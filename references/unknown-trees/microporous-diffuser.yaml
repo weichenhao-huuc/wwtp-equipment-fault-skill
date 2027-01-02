@@ -179,10 +179,16 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；鼓风机运行参数记录、过滤器/管路检查记录和维修记录。
     discriminators:
-    - test: sample-path-check
+    - test: blower-pressure-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        下游阀门误关/管路堵塞/曝气头堵塞或积水: 按规程清理/开启下游 → 复查压力，禁止憋压
+        压力表/测点不准: 校验或更换压力表
+        安全阀卡住/漏气/整定异常/排放堵塞: 停机由专业人员校验/清理，不得随意提整定或封堵
+        下游与阀门正常但压力异常: 查风机内部间隙/安全阀与工况
+    - test: performance-test
+      outcomes:
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
   o_valve_throttled:
     kind: concluded
     title: 空气总管/下降管隔离阀误关或关小
@@ -233,10 +239,12 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；池面曝气分布视频/照片、支管阀门检查记录和上述分支检查结果。
     discriminators:
-    - test: sample-path-check
+    - test: blower-pressure-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        下游阀门误关/管路堵塞/曝气头堵塞或积水: 按规程清理/开启下游 → 复查压力，禁止憋压
+        压力表/测点不准: 校验或更换压力表
+        安全阀卡住/漏气/整定异常/排放堵塞: 停机由专业人员校验/清理，不得随意提整定或封堵
+        下游与阀门正常但压力异常: 查风机内部间隙/安全阀与工况
   o_system_leak:
     kind: concluded
     title: 系统漏气
@@ -253,10 +261,10 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；现场照片、检查记录、鼓风机运行参数和必要时厂家支持。
     discriminators:
-    - test: sample-path-check
+    - test: visual-basic
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        观察到明确现象: 按对应现象分支继续判断
+        仍无法观察: 保持停机，报请电工/设备人员到场检查
   o_teardown:
     kind: blocked_on
     title: 原因未确认，需进一步检查或联系厂家

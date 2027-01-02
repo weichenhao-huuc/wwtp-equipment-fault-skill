@@ -422,7 +422,7 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；振动测量、轴承和拆检记录。
     discriminators:
-    - test: sample-path-check
+    - test: disassembly-inspect
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表

@@ -227,7 +227,7 @@ def iter_strings(obj):
             yield from iter_strings(v)
 
 
-def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict]) -> list[str]:
+def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict], category: str = "") -> list[str]:
     """schema_version 2 终点校验：三类 kind；blocked_on 必须有判别合同。"""
     errs: list[str] = []
     allowed = {"kind", "title", "finding", "action", "needs", "discriminators", "blocked_on"}
@@ -275,6 +275,13 @@ def _validate_v2_outcome(oid: str, out: dict, tests: dict[str, dict]) -> list[st
                 tid = str(disc.get("test") or "")
                 if tid not in tests:
                     errs.append(f"outcome[{oid}].discriminators[{i}] test={tid!r} 不在共享判别试验库")
+                elif category:
+                    applies = tests[tid].get("applies_to_categories")
+                    if isinstance(applies, list) and category not in applies:
+                        errs.append(
+                            f"outcome[{oid}].discriminators[{i}] test={tid!r} 不适用于大类 {category} "
+                            f"（applies_to_categories: {','.join(str(x) for x in applies)}）"
+                        )
                 inst = disc.get("instrument")
                 if inst is not None and inst not in INSTRUMENTS:
                     errs.append(f"outcome[{oid}].discriminators[{i}].instrument 必须是 {sorted(INSTRUMENTS)} 之一")
@@ -336,13 +343,14 @@ def validate_tree(tree: dict, path: Path, catalog_types: dict[str, dict]) -> lis
         errs.append(f"start({start!r}) 不在 nodes 中")
 
     schema_version = int(tree.get("schema_version") or 1)
+    category = str(tree.get("category") or "")
     discriminator_tests = load_discriminators()
     for oid, out in outcomes.items():
         if not isinstance(out, dict):
             errs.append(f"outcome[{oid}] 不是映射")
             continue
         if schema_version >= 2:
-            errs.extend(_validate_v2_outcome(oid, out, discriminator_tests))
+            errs.extend(_validate_v2_outcome(oid, out, discriminator_tests, category))
             continue
         extra = set(out) - {"level", "title", "finding", "action", "needs"}
         if extra:

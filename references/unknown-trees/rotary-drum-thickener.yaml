@@ -271,10 +271,10 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；铭牌、故障部位照片/视频、随机手册
     discriminators:
-    - test: sample-path-check
+    - test: visual-basic
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        明确属于本树六类之一: 返回对应故障分支继续判断
+        仍属滤网/减速机/控制/电机或其他: 停机断电挂牌上锁确认转鼓停稳后按随机手册维护与故障章节检查；联系厂家/授权服务，不输出具体参数数值
   o_need_observation:
     kind: blocked_on
     title: 现场信息不足，先观察并补齐关键状态

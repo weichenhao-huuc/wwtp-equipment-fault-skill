@@ -354,7 +354,7 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；泄漏点照片或拆检结果。
     discriminators:
-    - test: sample-path-check
+    - test: leak-trace
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检

@@ -6,6 +6,7 @@
 - 13 棵分析仪树补齐物理判别（`analyzer-calibration-check`、`analyzer-sample-flow-check`、`analyzer-electrode-check`、`analyzer-clean-check`、`analyzer-display-power-check`），其余短分析仪树也至少挂 2 条取样/标液校准试验，减少对 `fault-code-crosscheck` 的单一依赖。
 - 判别试验库升级为正式注册表 `references/tests.yaml`：每条登记 `instrument`、`requires_power_off`、`who`、`safety_note`、`how`、`default_outcomes`、`used_by`；新增 `scripts/registry_tests.py --write/--check` 并接入 CI。共享试验共 89 条，全部被树引用。
 - 15 个设备大类各抽 1 棵代表树做现场可行性人工复核（共 156 个 `blocked_on` 终点）：12 棵树修正错配的判别试验与结果分支（如 `screw-pump`、`drum-screen`、`surface-aerator`、`scraper`、`belt-filter`、`self-cleaning-filter`、`submersible-mixer`、`chlorinator`、`screw-conveyor`、`penstock`、`cooling-tower`、`vortex-grit-separator`），3 棵复核通过（`bio-odor-control`、`dissolved-air-flotation`、`turbidity-analyzer`）；新增 1 条 `chlorine-system-check` 试验（氯气系统分段核对/真空保持/防护下检漏，要求受训人员佩戴规定防护并监护，禁止未防护靠近、带压拆检、敲击或明火；通用 `leak-trace` 不适用于氯气），共享试验 90 条；复核报告见 `docs/audits/field-feasibility-review-2027-01-02.md`。
+- 未知树子系统机械收口：`references/tests.yaml` 90 条试验全部新增 `applies_to_categories`（15 个大类 id），`registry_tests.py --check` 与 `unknown_diagnose.py --check` 校验“树上挂的试验必须适用于该树大类”，CI 同步生效；全库扫描出的 14 棵树 / 23 个错配终点（`sample-path-check` 误挂非分析仪、`manual-barring` 误挂拍门/闸门/分析仪擦拭器等）已改挂适用试验，复扫 0 违规。至此未知型号树子系统封版，后续仅接受现场真实数据校准。
 
 ## 2027-01-01 — 未知树终点 schema v2（样板：长轴液下泵）
 - 新增 `docs/unknown-tree-endpoints.md` 与共享判别试验库 `references/unknown-discriminators.yaml`。

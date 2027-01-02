@@ -237,10 +237,15 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；进泥/药量/压力/时间记录和滤布检查。
     discriminators:
-    - test: sample-path-check
+    - test: filter-cloth-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        滤布堵塞/反洗效果差: 清洗或按厂家资料更换滤布 → 复测水位差
+        滤布破损/脱边/密封不良: 按厂家资料更换/修复密封 → 复测出水
+        滤布完好: 查进水 SS、反洗程序与水位差设定
+    - test: parameter-setting-check
+      outcomes:
+        设定偏离/超出设备能力: 按手册与工艺要求调整设定 → 复查运行
+        设定合理: 设定合理 → 查供水、传感器、执行器或机械部分
   o_hydraulic_leak:
     kind: concluded
     title: 液压油位低或油管/油缸/接头漏油
@@ -393,10 +398,10 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；泄漏点照片或拆检结果。
     discriminators:
-    - test: sample-path-check
+    - test: leak-trace
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检
   o_noise_teardown:
     kind: blocked_on
     title: 异响/振动原因未确认，需复查液压与拉板传动

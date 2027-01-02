@@ -10,6 +10,8 @@ tests:
   airflow-safety-check:
     name: 确认无氢气后检查空气流量传感器/鼓风机/风管
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 受训人员/持证电工/认可服务商
     safety_note: 停止电解并确认无氢气滞留、通风正常后方可作业；禁止短接空气流量保护或强行电解。
@@ -24,6 +26,8 @@ tests:
   aodd-air-valve-check:
     name: 拆检空气阀/先导阀/垫片/中心体轴封
     instrument: teardown
+    applies_to_categories:
+    - pump
     requires_power_off: true
     who: 设备人员
     safety_note: 停泵、切断气源并泄压；不带压拆装，按手册扭矩复装。
@@ -38,6 +42,8 @@ tests:
   aodd-wet-end-check:
     name: 拆检止回球/阀座/隔膜/轴螺栓/O形圈/歧管
     instrument: teardown
+    applies_to_categories:
+    - pump
     requires_power_off: true
     who: 设备人员
     safety_note: 停泵、关气源并泄压，隔离介质并做接液/化学品防护；按随机手册拆装。
@@ -52,6 +58,8 @@ tests:
   biofilter-bed-check:
     name: 检查生物滤床压差/湿度/填料/沟流
     instrument: none
+    applies_to_categories:
+    - odor-control
     requires_power_off: false
     who: 受训人员/设备厂家
     safety_note: 停机断电挂牌并落实检查盖/受限空间/生物防护；不编造填料种类、厚度或寿命。
@@ -65,6 +73,8 @@ tests:
   biofilter-fan-check:
     name: 复查风机供电/VFD/空气流量开关/风量/联锁
     instrument: multimeter
+    applies_to_categories:
+    - odor-control
     requires_power_off: true
     who: 仪控/持证电工/设备厂家
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -79,6 +89,21 @@ tests:
   blower-bearing-check:
     name: 检查轴承/齿轮箱润滑/间隙/温度/振动
     instrument: none
+    applies_to_categories: &id001
+    - pump
+    - screening
+    - blower-aeration
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - dosing-disinfection
+    - odor-control
+    - conveying
+    - valve-gate
+    - heat-exchange
+    - flotation
+    - grit-removal
     requires_power_off: false
     who: 设备人员/厂家
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -96,6 +121,8 @@ tests:
   blower-internal-check:
     name: 停机泄压后拆检转子/机壳/叶轮/内部间隙
     instrument: teardown
+    applies_to_categories:
+    - blower-aeration
     requires_power_off: true
     who: 设备人员/厂家
     safety_note: 停机、断电挂牌上锁（LOTO）、隔离介质并泄压；按随机手册拆装与防护，不编造间隙/扭矩/阈值。
@@ -109,6 +136,8 @@ tests:
   blower-leak-observe:
     name: 清理油迹/漏气痕迹后观察渗漏点
     instrument: flashlight
+    applies_to_categories:
+    - blower-aeration
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -123,6 +152,8 @@ tests:
   blower-pressure-check:
     name: 复查下游阀门/管路/曝气头/压力表与安全阀
     instrument: none
+    applies_to_categories:
+    - blower-aeration
     requires_power_off: false
     who: 设备人员/专业人员
     safety_note: 禁止关阀憋压；安全阀校验由专业人员执行，不随意提高整定值或封堵排放口。
@@ -134,10 +165,12 @@ tests:
       下游与阀门正常但压力异常: 查风机内部间隙/安全阀与工况
     used_by:
     - centrifugal-blower
+    - microporous-diffuser
     - roots-blower
   blower-reverse-check:
     name: 断电点动核对转向标识与实际转向
     instrument: none
+    applies_to_categories: *id001
     requires_power_off: false
     who: 持证电工/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -153,6 +186,10 @@ tests:
   bus-check:
     name: 检查总线物理层/地址/参数
     instrument: multimeter
+    applies_to_categories:
+    - dosing-mixing
+    - dosing-disinfection
+    - instrumentation
     requires_power_off: true
     who: 仪表/自控人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -166,6 +203,8 @@ tests:
   carbon-bed-check:
     name: 复核活性炭床压差/湿度/堵塞并联系厂家
     instrument: none
+    applies_to_categories:
+    - odor-control
     requires_power_off: false
     who: 设备厂家/受训人员
     safety_note: 运行中不得打开活性炭罐；安全停机后由设备厂家/受训人员按资料处理，不自行拆炭床/换炭。
@@ -180,6 +219,9 @@ tests:
   chemical-feed-check:
     name: 检查药剂供应/加药泵灌注/投加量与烧杯试验
     instrument: none
+    applies_to_categories:
+    - dosing-mixing
+    - flotation
     requires_power_off: false
     who: 工艺/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -194,6 +236,11 @@ tests:
   consumable-check:
     name: 检查试剂/标液/耗材状态
     instrument: flashlight
+    applies_to_categories:
+    - dosing-mixing
+    - dosing-disinfection
+    - flotation
+    - instrumentation
     requires_power_off: false
     who: 仪表维护人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -206,11 +253,12 @@ tests:
     - ammonia-analyzer
     - chromium-analyzer
     - cod-analyzer
-    - dosing-pump
     - nitrite-analyzer
   daf-air-check:
     name: 核对空气流量/真空/白水压力
     instrument: none
+    applies_to_categories:
+    - flotation
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -225,6 +273,8 @@ tests:
   daf-pump-check:
     name: 核对溶气泵过载/压力表与HMI/灌注
     instrument: multimeter
+    applies_to_categories:
+    - flotation
     requires_power_off: true
     who: 设备人员/持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -239,6 +289,22 @@ tests:
   disassembly-inspect:
     name: 拆检检查
     instrument: teardown
+    applies_to_categories: &id002
+    - pump
+    - screening
+    - blower-aeration
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - dosing-disinfection
+    - odor-control
+    - conveying
+    - valve-gate
+    - heat-exchange
+    - flotation
+    - instrumentation
+    - grit-removal
     requires_power_off: true
     who: 设备人员
     safety_note: 停机、断电挂牌上锁（LOTO）、隔离介质并泄压；按随机手册拆装与防护，不编造间隙/扭矩/阈值。
@@ -254,6 +320,9 @@ tests:
     - chlorine-analyzer
     - continuous-sand-filter
     - decanter
+    - dosing-pump
+    - double-suction-pump
+    - end-suction-pump
     - flap-gate
     - knife-gate-valve
     - long-shaft-pump
@@ -261,6 +330,7 @@ tests:
     - mixer
     - penstock
     - plate-filter
+    - rotary-lobe-pump
     - scraper
     - screw-conveyor
     - screw-press
@@ -274,6 +344,10 @@ tests:
   discharge-valve-check:
     name: 按定时器→气源→电磁阀→自动阀检查排泥阀
     instrument: none
+    applies_to_categories:
+    - dewatering
+    - dosing-disinfection
+    - flotation
     requires_power_off: false
     who: 设备/仪控人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -288,6 +362,9 @@ tests:
   dosing-control-check:
     name: 检查控制模块/信号源/参数/电子连接
     instrument: multimeter
+    applies_to_categories:
+    - dosing-mixing
+    - dosing-disinfection
     requires_power_off: true
     who: 电气/自控人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -300,6 +377,8 @@ tests:
   dosing-field-check:
     name: 停泵断电挂牌隔离泄压后逐分支检查加药系统
     instrument: multimeter
+    applies_to_categories:
+    - dosing-mixing
     requires_power_off: true
     who: 设备/电气/自控人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -315,6 +394,8 @@ tests:
   dosing-pressure-check:
     name: 核对注入点背压/压力管空气/溢流阀/脉冲阻尼器
     instrument: none
+    applies_to_categories:
+    - dosing-mixing
     requires_power_off: false
     who: 设备/工艺人员
     safety_note: 停泵断电、关阀隔离泄压后按厂家要求调整；不超允许压力，不带压拆管。
@@ -330,6 +411,8 @@ tests:
   dosing-suction-check:
     name: 核对吸程/液位/吸入管阻力/漏气/介质释气
     instrument: none
+    applies_to_categories:
+    - dosing-mixing
     requires_power_off: false
     who: 设备/工艺人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -344,6 +427,7 @@ tests:
   drive-check:
     name: 检查变频器/电机/供电与保护整定
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -362,6 +446,7 @@ tests:
   electrical-control-check:
     name: 检查电磁阀线圈/接线/控制输出
     instrument: multimeter
+    applies_to_categories: *id002
     requires_power_off: true
     who: 持证电工/设备人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -375,6 +460,10 @@ tests:
   fan-mechanical-check:
     name: 检查叶轮/轴/轴承/平衡/擦壳
     instrument: teardown
+    applies_to_categories:
+    - blower-aeration
+    - odor-control
+    - heat-exchange
     requires_power_off: true
     who: 设备/受训人员
     safety_note: 停机、断电挂牌上锁（LOTO）、隔离介质并泄压；按随机手册拆装与防护，不编造间隙/扭矩/阈值。
@@ -388,6 +477,7 @@ tests:
   fault-code-crosscheck:
     name: 核对报警/诊断代码与日志原文
     instrument: flashlight
+    applies_to_categories: *id002
     requires_power_off: false
     who: 值班人员/仪表维护人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -424,6 +514,8 @@ tests:
   filter-backwash-check:
     name: 核对反洗程序/阀门/真空表/吸口贴合与泵记录
     instrument: none
+    applies_to_categories:
+    - filtration-membrane
     requires_power_off: false
     who: 设备/仪控人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -438,6 +530,9 @@ tests:
   filter-cloth-check:
     name: 检查滤布堵塞/破损/密封与反洗效果
     instrument: flashlight
+    applies_to_categories:
+    - dewatering
+    - filtration-membrane
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -448,9 +543,15 @@ tests:
       滤布完好: 查进水 SS、反洗程序与水位差设定
     used_by:
     - fiber-disc-filter
+    - plate-filter
   filter-drive-check:
     name: 盘车检查减速机/链条/链轮/中心管轴承
     instrument: none
+    applies_to_categories:
+    - screening
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -466,6 +567,13 @@ tests:
   filter-level-check:
     name: 核对浮球/液位开关/液位控制器与接线信号
     instrument: multimeter
+    applies_to_categories:
+    - pump
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - odor-control
+    - flotation
     requires_power_off: true
     who: 电工/仪表人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -479,6 +587,8 @@ tests:
   filter-pump-check:
     name: 检查反吸泵转向/电源/管路/泵体密封与吸水条件
     instrument: multimeter
+    applies_to_categories:
+    - filtration-membrane
     requires_power_off: true
     who: 电工/设备人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -492,6 +602,8 @@ tests:
   flotation-process-check:
     name: 核对进水负荷/溶气效果/刮渣排泥/加药
     instrument: none
+    applies_to_categories:
+    - flotation
     requires_power_off: false
     who: 工艺/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -508,6 +620,14 @@ tests:
   flowmeter-check:
     name: 检查流量计卡滞/信号/接线
     instrument: multimeter
+    applies_to_categories:
+    - pump
+    - dosing-mixing
+    - dosing-disinfection
+    - filtration-membrane
+    - heat-exchange
+    - flotation
+    - instrumentation
     requires_power_off: true
     who: 仪控/持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -520,6 +640,8 @@ tests:
   gas-analyser-check:
     name: 检查气体分析仪/取样管路/信号回路
     instrument: multimeter
+    applies_to_categories:
+    - odor-control
     requires_power_off: true
     who: 受训仪控人员/厂家
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -534,6 +656,19 @@ tests:
   gauge-check:
     name: 核对压力表/真空表用途、取压管与工况
     instrument: multimeter
+    applies_to_categories:
+    - pump
+    - blower-aeration
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - dosing-disinfection
+    - odor-control
+    - valve-gate
+    - heat-exchange
+    - flotation
+    - grit-removal
     requires_power_off: true
     who: 仪表/设备人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -550,6 +685,8 @@ tests:
   h2-safety-check:
     name: 便携氢气检测确认安全后查氢气报警回路/传感器
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 受训人员/持证电工/认可服务商
     safety_note: 保持停机、强制通风、人员撤离；便携氢气检测确认无泄漏后方可作业；禁止短接/屏蔽氢气报警，爆炸危险区禁止拆检。
@@ -564,6 +701,8 @@ tests:
   hypochlorite-process-check:
     name: 核对盐水盐度/软水/电极结垢/电源与继电器
     instrument: multimeter
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: true
     who: 设备人员/持证电工
     safety_note: 氢气风险区按规程强制通风/检测；电气作业由持证电工断电挂牌，不短接继电器，不擅改报警设定。
@@ -579,6 +718,16 @@ tests:
   installation-boundary-check:
     name: 复核风管/支架/基础/隔振边界
     instrument: none
+    applies_to_categories:
+    - screening
+    - blower-aeration
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - odor-control
+    - conveying
+    - heat-exchange
+    - flotation
     requires_power_off: false
     who: 设计/安装责任方
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -592,6 +741,7 @@ tests:
   insulation-resistance:
     name: 测电机绝缘电阻
     instrument: megger
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -628,6 +778,7 @@ tests:
   leak-trace:
     name: 擦干后观察渗漏点
     instrument: flashlight
+    applies_to_categories: *id002
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -640,6 +791,7 @@ tests:
     - belt-filter
     - continuous-sand-filter
     - cooling-tower
+    - decanter
     - dosing-pump
     - end-suction-pump
     - flap-gate
@@ -648,6 +800,7 @@ tests:
     - microporous-diffuser
     - mixer
     - penstock
+    - plate-filter
     - rotary-drum-thickener
     - rotary-lobe-pump
     - scraper
@@ -662,6 +815,15 @@ tests:
   level-path-check:
     name: 核对液位仪表/开关/出水堰/下游管路
     instrument: none
+    applies_to_categories:
+    - pump
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - odor-control
+    - flotation
+    - heat-exchange
+    - grit-removal
     requires_power_off: false
     who: 设备/仪控人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -675,6 +837,19 @@ tests:
   manual-barring:
     name: 断电挂牌后盘车
     instrument: none
+    applies_to_categories:
+    - pump
+    - screening
+    - blower-aeration
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - odor-control
+    - conveying
+    - heat-exchange
+    - flotation
+    - grit-removal
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -690,13 +865,10 @@ tests:
     - decanter
     - dosing-pump
     - drum-screen
-    - flap-gate
     - internal-recirculation-pump
     - long-shaft-pump
     - mesh-screen
     - mixer
-    - nitrate-analyzer
-    - penstock
     - plate-filter
     - rotary-drum-thickener
     - rotary-lobe-pump
@@ -711,6 +883,15 @@ tests:
   mechanical-jam-check:
     name: 检查搅拌/给料机构机械卡阻
     instrument: none
+    applies_to_categories:
+    - pump
+    - screening
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - conveying
+    - grit-removal
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -724,6 +905,8 @@ tests:
   media-check:
     name: 核对滤材/介质选型与装填状态
     instrument: flashlight
+    applies_to_categories:
+    - odor-control
     requires_power_off: false
     who: 设备/工艺人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -736,6 +919,7 @@ tests:
   motor-check:
     name: 检查电机供电/绝缘/绕组/转速与机械状态
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工/受训人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -760,6 +944,7 @@ tests:
   noise-localize:
     name: 分区听诊定位噪声来源
     instrument: none
+    applies_to_categories: *id001
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -794,6 +979,8 @@ tests:
   panel-temp-check:
     name: 核对柜温与面板温度开关
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 持证电工/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -806,6 +993,7 @@ tests:
   parameter-setting-check:
     name: 核对HMI/工艺设定与设备能力
     instrument: none
+    applies_to_categories: *id002
     requires_power_off: false
     who: 工艺/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -815,10 +1003,13 @@ tests:
       设定合理: 设定合理 → 查供水、传感器、执行器或机械部分
     used_by:
     - dry-powder-dosing
+    - mbr-membrane
+    - plate-filter
     - self-cleaning-filter
   performance-test:
     name: 性能测试与工况核对
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 设备人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -831,10 +1022,12 @@ tests:
     - chlorine-dioxide-generator
     - continuous-sand-filter
     - cooling-tower
+    - dosing-pump
     - end-suction-pump
     - internal-recirculation-pump
     - long-shaft-pump
     - mbr-membrane
+    - microporous-diffuser
     - plate-filter
     - rotary-drum-thickener
     - submersible-cutting-pump
@@ -842,6 +1035,7 @@ tests:
   phase-voltage:
     name: 测三相电压与缺相
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -854,6 +1048,7 @@ tests:
   protection-setting:
     name: 核对保护整定与接触器
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -872,6 +1067,13 @@ tests:
   pump-inlet-check:
     name: 检查泵吸入阀/滤网/灌注/机械密封
     instrument: none
+    applies_to_categories:
+    - pump
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - heat-exchange
+    - flotation
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -883,9 +1085,17 @@ tests:
       吸入侧均正常: 查压力表/变送器或泵本体
     used_by:
     - dissolved-air-flotation
+    - double-suction-pump
   pump-internal-check:
     name: 吊泵/拆泵检查叶轮/蜗壳/口环/密封/轴承
     instrument: teardown
+    applies_to_categories:
+    - pump
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - flotation
+    - grit-removal
     requires_power_off: true
     who: 设备人员/厂家
     safety_note: 停机、断电挂牌上锁（LOTO）、隔离介质并泄压；按随机手册拆装与防护，不编造间隙/扭矩/阈值。
@@ -901,6 +1111,9 @@ tests:
   pump-outlet-check:
     name: 核对出口/白水注射阀/管路阻力与压力表
     instrument: multimeter
+    applies_to_categories:
+    - pump
+    - flotation
     requires_power_off: true
     who: 设备/仪控人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -911,10 +1124,18 @@ tests:
       出口管路正常但压力仍异常: 查泵本体/供气/溶气系统
     used_by:
     - dissolved-air-flotation
+    - submersible-cutting-pump
     - submersible-sewage-pump
   pump-seal-check:
     name: 检查油室/机械密封/电缆入口及外部渗漏点
     instrument: none
+    applies_to_categories:
+    - pump
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - flotation
+    - grit-removal
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -929,6 +1150,9 @@ tests:
   rake-mechanical-check:
     name: 盘车并检查刮板/链条/链轮/浮渣卡阻
     instrument: none
+    applies_to_categories:
+    - sludge-scraper
+    - flotation
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -943,6 +1167,11 @@ tests:
   redox-ph-check:
     name: 校准pH分析仪并与手工比对
     instrument: multimeter
+    applies_to_categories:
+    - dosing-disinfection
+    - odor-control
+    - flotation
+    - instrumentation
     requires_power_off: true
     who: 仪控/工艺人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -956,6 +1185,7 @@ tests:
   running-current:
     name: 测三相运行电流
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -968,6 +1198,7 @@ tests:
   safety-wiring-check:
     name: 断电检查安全联锁/开关回路接线
     instrument: multimeter
+    applies_to_categories: *id002
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工断电挂牌作业；确认 NC 常闭后复位试验；禁止短接或屏蔽安全联锁。
@@ -982,6 +1213,8 @@ tests:
   sample-path-check:
     name: 检查采样管路与流通池
     instrument: flashlight
+    applies_to_categories:
+    - instrumentation
     requires_power_off: false
     who: 仪表维护人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -994,20 +1227,12 @@ tests:
     - ammonia-analyzer
     - chromium-analyzer
     - cod-analyzer
-    - continuous-sand-filter
-    - decanter
-    - double-suction-pump
-    - end-suction-pump
-    - mbr-membrane
-    - microporous-diffuser
     - nitrite-analyzer
-    - plate-filter
-    - rotary-drum-thickener
-    - rotary-lobe-pump
-    - submersible-cutting-pump
   screen-control-check:
     name: 检查限位/急停/接触器/启停回路与传感器
     instrument: multimeter
+    applies_to_categories:
+    - screening
     requires_power_off: true
     who: 持证电工/设备人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -1021,6 +1246,8 @@ tests:
   screen-mechanical-check:
     name: 检查格栅链条/链轮/耙齿/导轨/减速机
     instrument: teardown
+    applies_to_categories:
+    - screening
     requires_power_off: true
     who: 设备人员
     safety_note: 停机、断电挂牌上锁（LOTO）、隔离介质并泄压；按随机手册拆装与防护，不编造间隙/扭矩/阈值。
@@ -1035,6 +1262,8 @@ tests:
   screen-process-check:
     name: 核对流量/水位差/启动液位与启动频率
     instrument: none
+    applies_to_categories:
+    - screening
     requires_power_off: false
     who: 设备/工艺人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1047,6 +1276,8 @@ tests:
   screen-temp-noise-check:
     name: 测减速机温度并听诊轴承/齿轮
     instrument: none
+    applies_to_categories:
+    - screening
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1059,6 +1290,8 @@ tests:
   sensor-calibration-check:
     name: 清洗传感器并核查校准/标液
     instrument: flashlight
+    applies_to_categories:
+    - instrumentation
     requires_power_off: false
     who: 仪表维护人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1071,11 +1304,14 @@ tests:
     - ammonia-analyzer
     - chromium-analyzer
     - cod-analyzer
-    - dosing-pump
     - nitrite-analyzer
   sensor-signal-check:
     name: 清洁检查传感器与输入/模拟量信号
     instrument: multimeter
+    applies_to_categories:
+    - dosing-mixing
+    - filtration-membrane
+    - instrumentation
     requires_power_off: true
     who: 仪表/电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -1089,6 +1325,8 @@ tests:
   system-static-pressure-check:
     name: 核对系统静压、风量与滤材完整性
     instrument: none
+    applies_to_categories:
+    - odor-control
     requires_power_off: false
     who: 工艺/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1101,6 +1339,8 @@ tests:
   uv-cooling-check:
     name: 检查EVG/控制柜风扇、过滤垫、风扇保险与空调
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 电工/设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1114,6 +1354,8 @@ tests:
   uv-flow-check:
     name: 核对实际流量/流量计信号校准/设计流量设定
     instrument: multimeter
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: true
     who: 仪控/工艺人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -1127,6 +1369,8 @@ tests:
   uv-lamp-check:
     name: 停机冷却后核查UV灯管/石英套管/传感器/UVT/流量
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 受训人员/厂家
     safety_note: 停机断电挂牌并冷却后检查；妥善处置 off-spec 水，不旁路报警。
@@ -1142,6 +1386,8 @@ tests:
   uv-signal-check:
     name: 检查4–20mA/接线插头/校准/总线与板卡通信
     instrument: multimeter
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: true
     who: 仪控/持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -1156,6 +1402,8 @@ tests:
   uv-water-check:
     name: 实验室复核UVT并检查上游过滤/预处理
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 化验/工艺人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1168,6 +1416,8 @@ tests:
   uv-wiper-check:
     name: 检查擦拭系统启用设置与擦拭机构卡阻
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 设备人员/厂家
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1181,6 +1431,12 @@ tests:
   valve-check:
     name: 检查电磁阀/针阀与管路状态
     instrument: none
+    applies_to_categories:
+    - dosing-mixing
+    - dosing-disinfection
+    - filtration-membrane
+    - valve-gate
+    - flotation
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1194,6 +1450,8 @@ tests:
   valve-dynamics-check:
     name: 复核阀门水锤/汽蚀/松动异响的工况与内部
     instrument: none
+    applies_to_categories:
+    - valve-gate
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1208,6 +1466,8 @@ tests:
   valve-internal-check:
     name: 隔离泄压后拆检阀板/阀杆/阀座/密封面/止回阀瓣
     instrument: teardown
+    applies_to_categories:
+    - valve-gate
     requires_power_off: true
     who: 设备人员
     safety_note: 停机、断电挂牌上锁（LOTO）、隔离介质并泄压；按随机手册拆装与防护，不编造间隙/扭矩/阈值。
@@ -1222,6 +1482,8 @@ tests:
   valve-leak-check:
     name: 隔离泄压后定位填料/法兰/阀体泄漏点
     instrument: flashlight
+    applies_to_categories:
+    - valve-gate
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1236,6 +1498,11 @@ tests:
   valve-operation-check:
     name: 核对泵/旁通/管网阻力/阀门实际开度与滤网结垢
     instrument: none
+    applies_to_categories:
+    - pump
+    - dosing-mixing
+    - filtration-membrane
+    - valve-gate
     requires_power_off: false
     who: 设备/工艺人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1251,6 +1518,8 @@ tests:
   valve-seat-test:
     name: 隔离后做阀门密封试验/压降检查
     instrument: none
+    applies_to_categories:
+    - valve-gate
     requires_power_off: false
     who: 设备人员/厂家
     safety_note: 隔离阀门并泄压后按规程试验；不编造泄漏率限值。
@@ -1264,6 +1533,7 @@ tests:
   vfd-control-check:
     name: 检查变频器报警/接线/参数
     instrument: multimeter
+    applies_to_categories: *id001
     requires_power_off: true
     who: 持证电工
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -1279,6 +1549,7 @@ tests:
   visual-basic:
     name: 现场五项安全观察
     instrument: flashlight
+    applies_to_categories: *id002
     requires_power_off: false
     who: 值班人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1364,6 +1635,15 @@ tests:
   water-supply-check:
     name: 检查供水压力/流量与过滤减压阀
     instrument: flashlight
+    applies_to_categories:
+    - sludge-scraper
+    - dewatering
+    - filtration-membrane
+    - dosing-mixing
+    - dosing-disinfection
+    - odor-control
+    - heat-exchange
+    - flotation
     requires_power_off: false
     who: 设备人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1378,6 +1658,7 @@ tests:
   wiring-power-check:
     name: 检查供电、保险与接线
     instrument: multimeter
+    applies_to_categories: *id002
     requires_power_off: true
     who: 持证电工/仪表维护人员
     safety_note: 由持证电工执行；断电挂牌后作业（按规程需带电测量除外），不带电拆线，不短接保护。
@@ -1413,6 +1694,10 @@ tests:
   work-condition-check:
     name: 核对空气密度/温度/海拔/转速等工况
     instrument: none
+    applies_to_categories:
+    - blower-aeration
+    - odor-control
+    - heat-exchange
     requires_power_off: false
     who: 工艺/设备/设计人员
     safety_note: 先确认停机/隔离/泄压及介质与电气安全；仅做安全观察/外部检查，不触碰运行部件，不编造阈值。
@@ -1425,6 +1710,8 @@ tests:
   analyzer-calibration-check:
     name: 标准液/缓冲液校准前后读数对比
     instrument: none
+    applies_to_categories:
+    - instrumentation
     requires_power_off: false
     who: 化验/仪控人员
     safety_note: 先确认样液/标液与介质安全，按化学品防护操作；不套用其他型号斜率或偏差限值。
@@ -1457,6 +1744,8 @@ tests:
   analyzer-sample-flow-check:
     name: 检查取样流量/进样管/过滤/泵阀/气泡/探头浸没
     instrument: none
+    applies_to_categories:
+    - instrumentation
     requires_power_off: false
     who: 设备/工艺人员
     safety_note: 先确认介质与化学品安全；隔离泄压后清理管路/过滤，不编造流量阈值。
@@ -1495,6 +1784,8 @@ tests:
   analyzer-electrode-check:
     name: 检查电极浸没/球泡/参比液/膜/电缆接头
     instrument: flashlight
+    applies_to_categories:
+    - instrumentation
     requires_power_off: false
     who: 仪控/化验人员
     safety_note: 停机确认安全并遵守介质防护；按手册清洁/更换电极，不用硬物刮擦，不拆解传感器本体。
@@ -1512,6 +1803,8 @@ tests:
   analyzer-clean-check:
     name: 清洗电极/流通池/光学窗口/擦拭后复查
     instrument: none
+    applies_to_categories:
+    - instrumentation
     requires_power_off: false
     who: 受训人员/化验人员
     safety_note: 按随机手册使用允许的清洁剂/工具，佩戴介质防护；不拆解光学/传感器本体，不旁路报警。
@@ -1532,6 +1825,8 @@ tests:
   analyzer-display-power-check:
     name: 检查供电/保险/显示/接线/输入模块并重启
     instrument: multimeter
+    applies_to_categories:
+    - instrumentation
     requires_power_off: true
     who: 持证电工/仪控人员
     safety_note: 由持证电工断电挂牌检查供电/保险/接线，不带电拆装主板/基本模块；按规程确认无电后作业。
@@ -1557,6 +1852,8 @@ tests:
   chlorine-system-check:
     name: 氯气系统分段核对/真空保持/防护下检漏
     instrument: none
+    applies_to_categories:
+    - dosing-disinfection
     requires_power_off: false
     who: 受训人员（佩戴规定防护并监护）/授权服务
     safety_note: 氯气剧毒：先关闭气源、疏散通风并按应急规程处置；仅受训人员在规定防护和监护下作业；禁止未防护靠近、带压拆检、敲击阀门、明火或超大扳手强扭；未定位/未消除不得复机。

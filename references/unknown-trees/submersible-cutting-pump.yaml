@@ -217,10 +217,11 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；拆检或清理后看压力是否回落。
     discriminators:
-    - test: sample-path-check
+    - test: pump-outlet-check
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        压力表与变送器不一致: 校表或查变送器接线/更换
+        出口阀节流/管路堵塞: 按资料缓慢调整或清理管路
+        出口管路正常但压力仍异常: 查泵本体/供气/溶气系统
   o_low_level_air:
     kind: concluded
     title: 液位过低或吸入空气
@@ -412,7 +413,7 @@ outcomes:
       who: 仪表维护人员
       what: 检查采样管路与流通池；渗漏点照片或拆检结果。
     discriminators:
-    - test: sample-path-check
+    - test: leak-trace
       outcomes:
-        管路堵塞/泄漏/接错: 清洗、修复或按图纠正 → 复测
-        管路正常: 管路正常 → 查泵阀、试剂、传感器或模块
+        找到漏点: 找到泄漏点 → 按位置隔离后修复或更换密封
+        找不到漏点: 擦干观察仍找不到漏点 → 停机隔离后拆检

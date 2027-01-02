@@ -187,14 +187,14 @@ outcomes:
       who: 仪表维护人员
       what: 检查试剂/标液/耗材状态；清洗传感器并核查校准/标液；流量标定结果、泵头拆检记录和铭牌型号。
     discriminators:
-    - test: consumable-check
+    - test: performance-test
       outcomes:
-        耗材过期/缺失或连接错误: 更换耗材并重新校准 → 复查读数
-        耗材正常: 耗材正常 → 查采样、泵阀、传感器与模块
-    - test: sensor-calibration-check
+        性能低于工况: 性能低于工况 → 核对铭牌选型与运行工况
+        性能正常: 性能正常 → 复查工艺条件与测量仪表
+    - test: disassembly-inspect
       outcomes:
-        清洗重校后恢复: 传感器污染或校准漂移 → 记录并复查
-        仍漂移/失败: 清洗重校无效 → 查试剂/管路/模块或联系厂家服务
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_electrical_control:
     kind: blocked_on
     title: 电源/保护/控制信号异常

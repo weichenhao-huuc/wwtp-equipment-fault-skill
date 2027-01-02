@@ -242,11 +242,6 @@ outcomes:
       who: 设备人员
       what: 断电挂牌后盘车；拆检确认；钢丝绳/吊具按报废标准检查。
     discriminators:
-    - test: manual-barring
-      outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
     - test: disassembly-inspect
       outcomes:
         发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
@@ -265,11 +260,15 @@ outcomes:
       outcomes:
         供电或接线异常: 修复供电/接线 → 复电复查
         供电接线正常: 供电接线正常 → 查模块、传感器或联系厂家服务
-    - test: manual-barring
+    - test: gauge-check
       outcomes:
-        可盘动: 机械未卡死 → 查电气、工艺或汽蚀
-        卡阻: 机械卡阻 → 清理入口或拆检
-        无法盘车: 保持停机，安排电工与设备人员联合检查
+        取压管堵塞/泄漏: 清理/密封取压管 → 复查
+        表计损坏或失准: 校验或更换压力/真空表
+        表计与取压管正常: 属对应工况正常现象或查控制/工艺
+    - test: disassembly-inspect
+      outcomes:
+        发现磨损/损坏: 发现磨损或损坏 → 按手册要求更换或修复
+        未见异常: 拆检未见明显异常 → 复查工况、电气或仪表
   o_jam_teardown:
     kind: blocked_on
     title: 卡涩原因未确认，需复查门槽、门体与启闭机
