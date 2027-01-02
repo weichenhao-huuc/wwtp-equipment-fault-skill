@@ -696,6 +696,24 @@ cases:
     source_url: https://szecp.com.cn/first_jggg/2025-01-14/2997626.html
     note: 华润守正采购交易平台 2025-01-14 深汕公司（深圳市深汕特别合作区华润电力有限公司）氯化钾溶液等询比采购结果公告，第 4 项为与 ORION 2109XP 氟离子仪表配套的氟离子仪表试剂；仅试剂采购结果，无仪表故障现象、检查原因和维修处置，只作 C3 边界，不挂载、不计覆盖。
     excerpt_date: '2027-01-02'
+  endress-ca80cr-product-page-2027:
+    source_tier: manufacturer_article
+    verified_at: '2027-01-02'
+    source_url: https://www.endress.com.cn/zh/Field-instruments-overview/yetifenxi/CA80CR
+    note: Endress+Hauser 中国官网 Liquiline System CA80CR 产品介绍页，正向说明测量原理、测量范围、应用领域与备件；页面无具名厂站、故障现象、检查原因或处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  ainstru-eh-ca80cr-diagnostic-codes-2027:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.ainstru.com/en/support/eh/liquiline-system-ca80cr/diagnostic-codes.html
+    note: 阿仪科技（ainstru.com）第三方诊断代码库页，自述摘自手册 BA01245CZH_0822-00.pdf，列 140 条 Liquiline 诊断代码并链接 Liquiline Edge Module CYY7；含大量传感器/扩展通道代码，无具名厂站、日期、故障现象、检查过程或处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
+  xmsiyb-cr6-analyzer-anonymous-cases-2027:
+    source_tier: third_party_copy
+    verified_at: '2027-01-02'
+    source_url: https://www.xmsiyb.com/m/view.php?aid=3249
+    note: 厦门欣仰邦科技有限公司 S-CGWQCR601 六价铬在线分析仪方案页；设备非 CA80CR，页面“成功案例”自述为示例、不作为未经确认的真实客户项目业绩，均为匿名某项目/某车间/某生产线，无具体厂站、时间、现场检查与处置结果，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'
   eth-zurich-werdhoelzli-ca80no-monitoring-2022:
     source_tier: journal_article
     verified_at: '2027-01-02'
