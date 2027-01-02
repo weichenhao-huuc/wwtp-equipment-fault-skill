@@ -29,7 +29,7 @@ nodes:
         next: q_noise
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_operate:
     ask: 先看阀门型式和驱动：是手动、电动还是气动？电动/气动的电源、气源、信号、限位是否正常？手动时手轮/阀杆能不能动？
     options:
@@ -147,6 +147,28 @@ nodes:
       unknown:
         text: 说不清
         result: o_noise_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      cannot_operate:
+        text: 阀门打不开/关不上、卡涩、手轮或执行器不动作
+        next: q_operate
+      not_shut:
+        text: 关不严、内漏、止回阀倒流或关闭后仍有流量
+        next: q_internal
+      poor_flow:
+        text: 流量不足、阻力大、开度不对或怀疑阀板/滤网堵
+        next: q_flow
+      leak_external:
+        text: 外漏：填料/阀杆、法兰/接头或阀体漏
+        next: q_ext_leak
+      noise:
+        text: 振动、水锤、敲击、啸叫或异响
+        next: q_noise
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

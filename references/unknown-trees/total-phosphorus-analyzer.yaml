@@ -42,7 +42,7 @@ nodes:
         next: q_safety
       other:
         text: 其他现象或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_display:
     ask: 在保证安全的前提下核对显示屏与供电、接线状态：最符合哪一项？
     options:
@@ -279,6 +279,37 @@ nodes:
         result: o_cover_fault
       unclear:
         text: 未核对或无法确认
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      display:
+        text: 显示屏不亮、数值恒定不变、仪表不能工作
+        next: q_display
+      value:
+        text: 测量值不合理、标定失败/失效、测量值超出规格、无法启动测量/标定
+        next: q_value
+      photometer:
+        text: 光度计连接/失效报警，或比色皿污染/覆盖报警
+        next: q_photometer
+      liquid:
+        text: 试剂/标液/清洗液液位低或过期、无样品、泄漏
+        next: q_liquid
+      dosing:
+        text: 进样单元/定量失败、柱塞泵次数或泵管/磨损件寿命、电磁阀故障
+        next: q_dosing
+      thermal:
+        text: 消解反应器温度、冷却/加热单元、样品预热温度或温度传感器异常
+        next: q_thermal
+      electrical:
+        text: 电流输出故障/无电流输出、输出保持、功耗/内部电压、风扇/模块温度、设备内部或电子模块报警
+        next: q_electrical
+      safety:
+        text: 反应器安全盖板/防护罩打开或故障
+        next: q_safety
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_display_power:

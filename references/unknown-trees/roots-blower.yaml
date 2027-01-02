@@ -35,7 +35,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_filter:
     ask: 停机后检查入口过滤器/消音器：是否被灰尘、纤维或杂物堵塞？
     options:
@@ -237,6 +237,34 @@ nodes:
       unknown:
         text: 不知道漏点
         result: o_oil_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      low_flow:
+        text: 风量不足、曝气差或出口压力低
+        next: q_filter
+      overheat:
+        text: 风机/轴承/润滑油过热
+        next: q_oil
+      noise:
+        text: 异响、撞击、振动大
+        next: q_noise
+      surge:
+        text: 排气压力突然上升、安全阀起跳或压力波动
+        next: q_surge
+      no_run:
+        text: 风机或电机不转、启动不了
+        next: q_power
+      reverse:
+        text: 电机反转或转向不对
+        next: q_reverse
+      leak:
+        text: 漏油、油位异常或油质变差
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

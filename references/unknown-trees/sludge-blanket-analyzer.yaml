@@ -25,7 +25,7 @@ nodes:
         result: o_controller_boundary
       other:
         text: 其他现象或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_error:
     ask: 核对控制器错误列表报警原文：最符合哪一项？
     options:
@@ -100,6 +100,22 @@ nodes:
         result: o_replace_profile
       unclear:
         text: 未核对或无法确认
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      error:
+        text: 控制器错误列表有报警（测量错误、刮刷位置、幅值诊断、湿气、角度、系统错误等）
+        next: q_error
+      warning:
+        text: 控制器警告列表有报警（刮刷条/刮刷计数器到期等）
+        next: q_warning
+      no_display:
+        text: 控制器无显示或传感器状态灯灭/读数异常但没有错误或警告
+        result: o_controller_boundary
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_no_read_setting:

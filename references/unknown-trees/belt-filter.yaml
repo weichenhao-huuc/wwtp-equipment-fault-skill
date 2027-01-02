@@ -32,7 +32,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_dose:
     ask: 先看加药/絮凝：加药泵是否在打药、药液是否够、加药管/混合器是否堵，絮凝反应是否明显变差？
     options:
@@ -195,6 +195,31 @@ nodes:
       unknown:
         text: 不知道漏点
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      wet_cake:
+        text: 泥饼含水率高、跑泥、不成饼或滤液浑
+        next: q_dose
+      cloth_run:
+        text: 滤布跑偏、褶皱、打滑或破损
+        next: q_cloth_align
+      no_run:
+        text: 整机不转、滤布不走或启动不了
+        next: q_power
+      trip:
+        text: 过载、跳停、卡阻或启动即停
+        next: q_jam
+      noise:
+        text: 异响、刮擦、振动或辊筒处撞击
+        next: q_noise
+      leak:
+        text: 漏泥、滤液外溢、管道漏或减速机漏油
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

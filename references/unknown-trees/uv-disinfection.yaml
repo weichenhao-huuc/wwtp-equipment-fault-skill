@@ -39,7 +39,7 @@ nodes:
         next: q_offspec
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_uv:
     ask: 先看灯管运行小时、灯管状态、石英套管/UV 传感器、进水 UVT 和流量：最符合哪一项？
     options:
@@ -154,6 +154,37 @@ nodes:
       unclear:
         text: 无法判断或不确定
         result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      uv_low:
+        text: UV 强度/剂量低、UV 低报警或警告、消毒不达标
+        next: q_uv
+      lamp:
+        text: UV 灯管故障、灯管不亮或灯管使用寿命到期
+        next: q_lamp
+      temp:
+        text: 控制柜、镇流器或反应器过温，或空调装置警告
+        next: q_temp
+      flow:
+        text: 流量过低、流量过高、超设计流量或流量信号故障
+        next: q_flow
+      uvt:
+        text: UVT 过低/警告，或 UVT 信号故障
+        next: q_uvt
+      wiper:
+        text: 擦拭系统故障，或擦拭环使用寿命到期
+        next: q_wiper
+      signal:
+        text: 温度/功率信号故障，或 EA 板、机架、镇流器通信故障
+        next: q_signal
+      offspec:
+        text: 消毒不达标/off-spec，或 UV 正在自动调整功率
+        next: q_offspec
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on
@@ -173,7 +204,8 @@ outcomes:
     kind: blocked_on
     title: UV 强度/剂量低，需现场逐项核查
     finding: UV 强度或剂量低，但现有信息无法区分灯管寿命、灯管失效、石英套管脏、UVT 低或流量高。
-    action: 停机断电挂牌并冷却后核查灯管运行小时与点亮状态、石英套管/UV 传感器结垢、进水 UVT、实际流量和流量信号；未知型号不套用具体强度、UVT 或流量阈值。
+    action: 停机断电挂牌并冷却后核查灯管运行小时与点亮状态、石英套管/UV 传感器结垢、进水 UVT、实际流量和流量信号；未知型号不套用具体强度、UVT
+      或流量阈值。
     needs: 按判别试验回报结果；执行前保持安全停机/断电挂牌/泄压
     blocked_on:
       who: 受训人员/厂家
@@ -354,7 +386,8 @@ outcomes:
     kind: blocked_on
     title: EA 板/机架/镇流器通信故障
     finding: EA 板、机架或 EVG 镇流器通信中断，可能为电缆/插头、板卡、总线地址或控制器故障。
-    action: 由仪控/电工断电检查通信电缆、插头与总线地址，排查 Flex/EA 板与 EVG 状态；板卡或控制器损坏时联系厂家服务，妥善处置 off-spec 水。
+    action: 由仪控/电工断电检查通信电缆、插头与总线地址，排查 Flex/EA 板与 EVG 状态；板卡或控制器损坏时联系厂家服务，妥善处置 off-spec
+      水。
     needs: 按判别试验回报结果；执行前保持安全停机/断电挂牌/泄压
     blocked_on:
       who: 仪控/持证电工

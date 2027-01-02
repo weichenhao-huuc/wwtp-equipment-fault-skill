@@ -24,7 +24,7 @@ nodes:
         next: q_alarm
       other:
         text: 其他现象或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_warning:
     ask: 核对警告日志原文与消息代码：最符合哪一项？
     options:
@@ -135,6 +135,19 @@ nodes:
         result: o_burette_home
       unclear:
         text: 未核对或无法确认
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      warning:
+        text: 传感器警告：电源失败、校准标准液重复性/准确度警告、试剂/标准液/清洗液液位低、检测器漏光或 LED 输出高/低
+        next: q_warning
+      alarm:
+        text: 传感器报警/分析仪待机：A/D、RAM、拨码开关、阀/滴定管/混合/检测器/内部通信、阀或滴定管回零、样品流量中断
+        next: q_alarm
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_power_failure:

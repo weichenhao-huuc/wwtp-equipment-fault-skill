@@ -46,7 +46,7 @@ nodes:
         result: o_other
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_prime:
     ask: 检查进出口阀、管路/分配阀、接头紧固和进气压力（必要时按手册泄压后拆检 O 形圈、止回球/阀座）：最符合哪一项？
     options:
@@ -217,6 +217,43 @@ nodes:
         result: o_fluid_leak_manifold_cover
       unknown:
         text: 不确定，未检查或看不出来
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_prime:
+        text: 泵在往复动作/有排气声，但吸不上料、不上水或不排液
+        next: q_prime
+      no_cycle:
+        text: 泵完全不动作，或动一下马上停
+        next: q_cycle
+      erratic:
+        text: 泵动作忽快忽慢、出料不稳定或间歇停顿
+        next: q_erratic
+      bubbles:
+        text: 出料中夹带气泡或出料混空气
+        next: q_bubbles
+      exhaust_fluid:
+        text: 排气口或消声器带出被泵送液体
+        next: q_exhaust_fluid
+      moisture:
+        text: 排气口有水汽/凝结水，但没有被泵送液体带出
+        next: q_moisture
+      excessive_air:
+        text: 停转后持续大量排气，或耗气量明显大
+        next: q_stall_amount
+      air_leak:
+        text: 泵体外部漏气/有持续漏气声
+        next: q_air_leak
+      fluid_leak:
+        text: 泵体接头、歧管或流体盖外部漏液
+        next: q_fluid_leak
+      other:
+        text: 其他现象（如运行但流量低/出口压力低，不属本树九类）
+        result: o_other
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_prime_valve:
@@ -408,7 +445,8 @@ outcomes:
     kind: blocked_on
     title: 隔膜（及备用隔膜）破裂，泵送液体随排气带出
     finding: 隔膜或备用隔膜破裂，被泵送液体进入空气腔并随排气从消声器/排气口排出。
-    action: 立即停泵、关气源并泄压，按手册接引排气并收集漏液；处理有毒/腐蚀/灼热介质时穿戴防护并隔离警戒；按随机手册更换隔膜及备用隔膜，检查隔膜轴螺栓/O 形圈后试运。
+    action: 立即停泵、关气源并泄压，按手册接引排气并收集漏液；处理有毒/腐蚀/灼热介质时穿戴防护并隔离警戒；按随机手册更换隔膜及备用隔膜，检查隔膜轴螺栓/O
+      形圈后试运。
     needs: 按判别试验回报结果；执行前保持安全停机/断电挂牌/泄压
     blocked_on:
       who: 设备人员
@@ -576,7 +614,8 @@ outcomes:
   o_other:
     kind: blocked_on
     title: 其他现象（流量低/出口压力低等）
-    finding: 现场现象不属于“不灌泵、不循环、动作不稳、出料带气泡、排气带液/水汽、停转排气过多、外部漏气/漏液”九类，或属于流量低/出口压力低但随机手册未列为独立 Problem。
+    finding: 现场现象不属于“不灌泵、不循环、动作不稳、出料带气泡、排气带液/水汽、停转排气过多、外部漏气/漏液”九类，或属于流量低/出口压力低但随机手册未列为独立
+      Problem。
     action: 停泵泄压后核对铭牌、随机手册故障表和实际工况；不要从其他品牌/泵型补原因或套阈值。可先按“不灌泵”与“停转保压”分支做基础检查，仍无法归类时联系厂家。
     needs: 按判别试验回报结果；执行前保持安全停机/断电挂牌/泄压
     blocked_on:

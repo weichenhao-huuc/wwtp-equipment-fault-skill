@@ -32,7 +32,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_jam:
     ask: 停机断电挂牌后，在池边安全位置观察或用工具检查：行走轮/轨道/链条/刮板是否卡泥、卡硬物或卡阻？
     options:
@@ -159,6 +159,31 @@ nodes:
       unknown:
         text: 不知道漏点
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      trip:
+        text: 过载、跳停、卡阻或启动即停
+        next: q_jam
+      no_run:
+        text: 整机不走、不转或没反应
+        next: q_power
+      slip:
+        text: 行走跑偏、打滑、走不动或单边磨损
+        next: q_track
+      poor:
+        text: 刮泥不净、池底积泥、泥斗/排泥管堵
+        next: q_blade
+      noise:
+        text: 异响、刮擦、振动或结构晃动
+        next: q_noise
+      leak:
+        text: 减速机漏油或油位异常
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

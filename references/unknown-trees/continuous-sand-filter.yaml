@@ -37,7 +37,7 @@ nodes:
         result: o_other_symptom
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_quality_reject:
     ask: 核对运行记录：废料（洗砂水）流率是否明显偏低、不足或几乎无废料流？
     options:
@@ -302,6 +302,34 @@ nodes:
       unknown:
         text: 不确定，未拆检气室筛网
         result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      low_quality:
+        text: 滤液质量低/出水浊度或出水 SS 高
+        next: q_quality_reject
+      high_headloss:
+        text: 压头损失读数高或不断增大
+        next: q_hl_gauge
+      airlift:
+        text: 气举工作不正常（不泵砂、泵砂少、气提异常）
+        next: q_air_supply
+      washer:
+        text: 洗沙机堵塞（气举顶部/喷溅外罩底部堆砂、洗沙机不下砂）
+        next: q_wash_top
+      flow_low:
+        text: 过滤器流量极大降低/几乎不出水
+        next: q_flow_cause
+      backpressure:
+        text: 空气控制面板回压高或不断增大
+        next: q_bp_high
+      other:
+        text: 其他现象（如滤料异常、管路/泵/加药问题、液位控制等）
+        result: o_other_symptom
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_reject_low:
     kind: concluded
@@ -377,7 +405,8 @@ outcomes:
     kind: concluded
     title: 聚合电解质（混凝/絮凝剂）投加过量
     finding: 聚合电解质配量偏高，可增大压头损失甚至阻塞砂床。
-    action: 按随机手册确保聚合电解质配量尽可能低，检查化学预处理系统是否设计不当，用悬浮物分离/烧杯实验确定最低所需剂量后再调整；不要用其他项目 mg/L 数值。
+    action: 按随机手册确保聚合电解质配量尽可能低，检查化学预处理系统是否设计不当，用悬浮物分离/烧杯实验确定最低所需剂量后再调整；不要用其他项目 mg/L
+      数值。
     needs: 加药记录/烧杯试验、随机手册
   o_headloss_other:
     kind: blocked_on
@@ -509,7 +538,8 @@ outcomes:
     kind: concluded
     title: 气举底部气室筛网被脏物/沉积物堵塞
     finding: 空气控制面板回压高或不断升高，拆下气举检查发现底部气室筛网积泥/沉积物。
-    action: 按随机手册停机、停止进料、隔离泄压后拆下气举（气举拆卸/清洗气室筛网章节），清理筛网脏物/沉积物并检查 O 形环/密封后复装；若反复堵塞检查上游 SS/预处理与供气品质，不丢筛网运行。
+    action: 按随机手册停机、停止进料、隔离泄压后拆下气举（气举拆卸/清洗气室筛网章节），清理筛网脏物/沉积物并检查 O 形环/密封后复装；若反复堵塞检查上游
+      SS/预处理与供气品质，不丢筛网运行。
     needs: 回压读数、筛网堵塞照片、随机手册
   o_bp_other:
     kind: blocked_on

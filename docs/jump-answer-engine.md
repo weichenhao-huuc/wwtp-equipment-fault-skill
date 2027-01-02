@@ -70,16 +70,17 @@ C 模式说明：排序只依据条目已有的 `prior`（high/medium/low）与�
 python scripts/unknown_diagnose.py --check-facts
 ```
 
-对全部 77 棵树、5445 条根→终点路径，逐条验证：
+对全部 77 棵树、9241 条根→终点路径，逐条验证：
 
 - **全量事实**：一次走到底，终点与路径枚举一致、顺序一致；
 - **前缀事实**：任意 k 步已答必须跳过 k 步并停在下一步节点；
 - **非法回答**：必须报 `bad_answer`；
 - **多余事实**：仍走到正确终点，且多余键列入 `unused_facts`。
 
-当前共 41074 组事实种子全部通过；已接入 CI（`.github/workflows/ci.yml`）。
+当前共 69759 组事实种子全部通过；已接入 CI（`.github/workflows/ci.yml`）。
 
 ## 7. 边界
 
 - 本轮不动 `references/unknown-trees/*.yaml`、`references/faults/*.yaml`、`references/tests.yaml`（未知树子系统继续封版）。
 - `--facts` 是确定性跳答，不做自由文本匹配/猜测；自由文本到节点事实的映射由宿主 LLM 依据 SKILL.md 完成。
+- 2027-01-02 入口兜底修正：71 棵树把入口“说不清/其他现象”由直连 `blocked_on` 改接 `q_basic_observe` 安全观察网关（纯数据迁移，不新增 schema/登记表/知识条目，终点总数不变）；`up03` 等 60 条兜底种子改为走网关 `no_idea`，新增 6 条经网关进入具体见现象分支的种子。

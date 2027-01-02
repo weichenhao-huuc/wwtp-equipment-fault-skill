@@ -24,7 +24,7 @@ nodes:
         next: q_do1
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_local:
     ask: 池边观察（不要无防护下池）：局部大气量处是否见曝气支管或接头明显漏气、破损或松动？
     options:
@@ -136,6 +136,22 @@ nodes:
       unknown:
         text: 无法检查或不确定
         result: o_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      localized:
+        text: 局部区域气泡/翻腾明显变大，气量集中在局部
+        next: q_local
+      low_activity:
+        text: 曝气活性/气泡明显下降，且鼓风机出口压力或背压升高
+        next: q_low1
+      poor_do:
+        text: 全池溶解氧分布不均，或整体/局部溶解氧不理想
+        next: q_do1
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

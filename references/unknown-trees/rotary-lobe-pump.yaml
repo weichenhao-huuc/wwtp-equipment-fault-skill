@@ -37,7 +37,7 @@ nodes:
         next: q_vib
       unclear:
         text: 说不清具体现象
-        result: o_observe
+        next: q_basic_observe
   q_suction:
     ask: 检查泵腔和吸入侧：泵腔/吸入管是否未灌液排气，吸入过滤器、阀门或管路是否堵塞/漏气？
     options:
@@ -209,6 +209,34 @@ nodes:
       unknown:
         text: 无法检查或判断振源
         result: o_vib_unknown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_flow:
+        text: 泵无输送量、流量低、输送不稳定或启动后吸入流中断
+        next: q_suction
+      stop:
+        text: 启动后随即停机、泵卡死或电流/功耗过高
+        next: q_power
+      hot:
+        text: 泵体、齿轮箱或电机过热
+        next: q_hot
+      belt:
+        text: 驱动皮带打滑或有皮带异响
+        next: q_belt
+      leak:
+        text: 泵体、机械密封或缓冲腔泄漏/液位异常
+        next: q_leak
+      buffer:
+        text: 缓冲腔压力或液位波动/剧烈变化
+        next: q_buffer
+      vib:
+        text: 噪声大或振动大
+        next: q_vib
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_observe
 outcomes:
   o_observe:
     kind: blocked_on

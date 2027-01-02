@@ -43,7 +43,7 @@ nodes:
         next: q_air
       unclear:
         text: 说不清具体报警或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_estop:
     ask: 查看急停按钮并断电挂牌后检查急停回路：最符合哪一项？
     options:
@@ -197,6 +197,40 @@ nodes:
       no_fault:
         text: 风管、鼓风机与传感器回路均正常或尚无法确认
         result: o_air_unclear
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      estop:
+        text: 急停/系统故障急停报警
+        next: q_estop
+      panel_temp:
+        text: 面板温度/控制柜过温报警
+        next: q_panel_temp
+      tank_high:
+        text: 外部产品储罐高液位报警或储罐溢流
+        next: q_tank_high
+      tank_low:
+        text: 外部产品储罐低液位报警
+        next: q_tank_low
+      aux_door:
+        text: 辅助报警或外壳门报警
+        next: q_aux_door
+      hydrogen:
+        text: 氢气传感器报警或怀疑氢气积聚/排氢不畅
+        next: q_hydrogen
+      voltage:
+        text: 电压高或电压低报警
+        next: q_voltage
+      water:
+        text: 无水流/进水流量低报警
+        next: q_water
+      air:
+        text: 空气流量低/通风不足报警
+        next: q_air
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_estop_reset:
     kind: concluded

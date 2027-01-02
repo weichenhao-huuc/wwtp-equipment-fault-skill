@@ -33,7 +33,7 @@ nodes:
         next: q_elec
       unclear:
         text: 说不清具体现象或现场无法分类
-        result: o_field_check
+        next: q_basic_observe
   q_feed:
     ask: 先看进料斗：是否有粉料，料位/粉料检测显示是否与实际一致？
     options:
@@ -273,6 +273,31 @@ nodes:
         result: o_bus_profinet_alloc
       unknown:
         text: 无法判断或不确定
+        result: o_field_check
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      feed:
+        text: 干粉投加量/浓度不准，或投加机/进料斗/变频器报警
+        next: q_feed
+      water:
+        text: 供水不足、低流量报警，或因此停机
+        next: q_water
+      cone:
+        text: 润湿锥过满、溢水、粉料结块或堵塞
+        next: q_cone
+      tank:
+        text: 储液箱空/取不出液，或储液箱过满/溢流
+        next: q_tank
+      stirrer:
+        text: 搅拌器电机保护动作或搅拌异常
+        next: q_stirrer
+      elec:
+        text: 控制柜熔断器动作或 PROFIBUS/PROFINET 通信报警
+        next: q_elec
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_field_check
 outcomes:
   o_field_check:

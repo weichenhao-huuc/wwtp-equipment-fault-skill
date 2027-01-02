@@ -29,7 +29,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_turning:
     ask: 先确认搅拌机是否在转：电机是否转、搅拌轴/桨叶是否跟着转？是平稳转动还是只响不转？
     options:
@@ -147,6 +147,28 @@ nodes:
       unknown:
         text: 不知道漏点
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      poor_mixing:
+        text: 池/罐内搅拌效果差、药剂絮凝不好、局部不均匀或沉泥
+        next: q_turning
+      no_run:
+        text: 搅拌轴不转、电机不动作或启动不了
+        next: q_power
+      trip:
+        text: 过载、跳闸、卡阻或启动即停
+        next: q_jam
+      noise:
+        text: 异响、振动、桨叶碰擦或减速机声异常
+        next: q_noise
+      leak:
+        text: 漏油、轴封漏液或罐顶渗漏
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

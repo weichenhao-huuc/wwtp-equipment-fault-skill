@@ -37,7 +37,7 @@ nodes:
         next: q7
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q1:
     ask: 停机断电并上锁后，由合格电工检查供电、保护装置和电机接线：最符合哪一项？
     options:
@@ -244,6 +244,34 @@ nodes:
         result: o_wrong_direction
       ok_or_unclear:
         text: 接线未见错误或尚未检查
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      fails_start:
+        text: 无法启动/启动无反应（合闸后电机不转）
+        next: q1
+      trips:
+        text: 启动后电机保护装置立即跳闸/启动瞬间保护动作
+        next: q2_1
+      vibration:
+        text: 运行中异常振动（驱动头、桨叶、支撑或基础部位）
+        next: q3_1
+      low_output:
+        text: 出砂/输出偏低或输出不足
+        next: q4_1
+      overheat:
+        text: 电机过热/温升异常
+        next: q5_1
+      jamming:
+        text: 桨叶卡阻/卡死（转不动或盘车卡滞）
+        next: q6_1
+      wrong_direction:
+        text: 转向错误/反转（旋流方向相反）
+        next: q7
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_fuse:

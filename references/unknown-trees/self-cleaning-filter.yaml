@@ -33,7 +33,7 @@ nodes:
         next: q_control
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_flush:
     ask: 停机并安全隔离后，核对相关阀门开度、压差信号/设定与手动冲洗动作：最符合哪项？
     options:
@@ -114,6 +114,31 @@ nodes:
         result: o_external_control
       unknown:
         text: 不确定，未按控制器手册检查
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      not_flush:
+        text: 过滤器不冲洗、不自动清洗或不排污
+        next: q_flush
+      rotor_high:
+        text: 转子腔压力过高，或冲洗时转子腔压力不下降
+        next: q_drain
+      low_inlet:
+        text: 进口压力不足或进口压力低
+        next: q_inlet
+      high_dp:
+        text: 正常运行时压差高或压差报警
+        next: q_coarse
+      no_flow:
+        text: 水不流过过滤器、不出水或断流
+        next: q_flow
+      controller:
+        text: 控制器故障、控制面板报警或无显示
+        next: q_control
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_valve_closed:

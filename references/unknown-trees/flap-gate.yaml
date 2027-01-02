@@ -23,7 +23,7 @@ nodes:
         next: q_stuck
       unclear:
         text: 说不清具体现象或看不清漏点
-        result: o_need_observation
+        next: q_basic_observe
   q_mount:
     ask: 先确认安装形式：门框是壁挂式或墙洞式贴合混凝土墙，还是标准法兰式与管道/墙体法兰连接？
     options:
@@ -111,6 +111,22 @@ nodes:
       unknown:
         text: 看不清或无法检查
         result: o_stuck_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      wall_leak:
+        text: 门框与混凝土墙/墙体结合处渗漏
+        next: q_mount
+      seal_leak:
+        text: 门板与门框密封条接触处渗漏、关闭不严或出口回水倒灌
+        next: q_seal
+      stuck:
+        text: 门板卡住、关不上、打不开或铰链/转轴卡滞
+        next: q_stuck
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

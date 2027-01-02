@@ -29,7 +29,7 @@ nodes:
         next: q_noise
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_tank:
     ask: 先看药箱液位和吸入侧：药箱是否抽空、进口阀是否没开、过滤器/单向阀是否堵塞或吸入管漏气？
     options:
@@ -132,6 +132,28 @@ nodes:
       unknown:
         text: 说不清
         result: o_noise_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_flow:
+        text: 不出药、流量明显不足或加药量不准
+        next: q_tank
+      fluctuate:
+        text: 流量波动大、忽大忽小或出口压力不稳
+        next: q_air
+      no_run:
+        text: 电机/泵不动作、不启动或跳闸
+        next: q_power
+      leak:
+        text: 泵头、接头或药管泄漏
+        next: q_leak
+      noise:
+        text: 异响、敲击、振动或明显发热
+        next: q_noise
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

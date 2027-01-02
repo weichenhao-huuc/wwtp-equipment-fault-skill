@@ -32,7 +32,7 @@ nodes:
         next: q_step_symptom
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_overload:
     ask: 停机断电挂牌后，用工具/观察检查栅条、耙齿之间是否卡有大块杂物、纤维、木条或布条？
     options:
@@ -243,6 +243,31 @@ nodes:
       unknown:
         text: 说不清、不会测温或不敢靠近
         result: o_step_drive_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      overload:
+        text: 过载报警停机、卡阻跳停或启动即跳
+        next: q_overload
+      chain:
+        text: 链条跑偏、单边磨损或耙齿歪斜
+        next: q_chain_tension
+      poor:
+        text: 卸渣不净、耙齿粘渣或栅渣带水多
+        next: q_sticky
+      noise:
+        text: 运行异响、金属摩擦或振动大
+        next: q_noise
+      no_run:
+        text: 电机不转、完全不动或没反应
+        next: q_power
+      step:
+        text: 阶梯格栅：栅渣提升差/栅渣毯不成形、停放位置不对、连续运行不停或减速机异响发热
+        next: q_step_symptom
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

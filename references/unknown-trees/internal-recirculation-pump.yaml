@@ -33,7 +33,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_observe
+        next: q_basic_observe
   q_power:
     ask: 检查控制面板和电源：是否有报警/热保护动作，主开关、熔断器、三相电压、控制电压是否正常？
     options:
@@ -163,6 +163,31 @@ nodes:
       unknown:
         text: 不确定
         result: o_leak_unknown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_start:
+        text: 泵不能启动，或不能自动启动但能手动启动
+        next: q_power
+      trip:
+        text: 启动后电机保护动作/跳闸，或电流过高
+        next: q_trip_setting
+      rapid:
+        text: 启动后马上停、随后又自动启动，快速循环
+        next: q_rapid
+      low_flow:
+        text: 运行但回流量不足、池间液位差大或流量小
+        next: q_flow_path
+      vibrate:
+        text: 振动大、异响或电流波动
+        next: q_vib
+      leak:
+        text: 接线盒/电缆进线或机体渗漏、进水报警
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_observe
 outcomes:
   o_observe:
     kind: blocked_on

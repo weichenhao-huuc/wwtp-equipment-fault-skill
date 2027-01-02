@@ -36,7 +36,7 @@ nodes:
         next: q_ph_low
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_bio_high:
     ask: 先不拆床，核对风门/风量是否过大、排气筒下方底罐是否满水/排水阀未开、滤床是否过湿或喷淋电磁阀/管道异常：最符合哪项？
     options:
@@ -208,6 +208,34 @@ nodes:
       unknown:
         text: 不确定，尚未复核
         result: o_ph_unclear
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      bio_dp_high:
+        text: 生物滤床压差明显升高（超过正常运行范围）
+        next: q_bio_high
+      bio_dp_low:
+        text: 生物滤床压差明显偏低、阻力很小
+        next: q_bio_low
+      carbon_dp_high:
+        text: 活性炭床/活性炭罐压差明显升高（如配置活性炭段）
+        next: q_carbon_high
+      fan_stop:
+        text: 除臭风机停机、跳停或不运行
+        next: q_fan_stop
+      analyser_none:
+        text: 气体分析仪无读数、不显示或无信号
+        next: q_analyser_none
+      outlet_high:
+        text: 出口气体分析仪读数高、出口 H2S 超标或出口异味明显
+        next: q_outlet_high
+      ph_low:
+        text: 集水槽/循环水 pH 明显偏低或酸化
+        next: q_ph_low
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on
@@ -477,7 +505,8 @@ outcomes:
     kind: blocked_on
     title: 集水槽 pH 明显偏低/酸化，疑碳酸钙耗尽
     finding: 复核后集水槽/循环水 pH 明显偏低或呈酸化，结合运行与填料状态怀疑碳酸钙耗尽。
-    action: 联系设备厂家/受训人员按随机资料评估更换填料；复核 pH 时戴耐酸手套/护目镜，更换填料前停机断电挂牌（LOTO）并落实检查盖/生物防护，不自行加药回调，不套用其他项目 pH 或填料寿命数值。
+    action: 联系设备厂家/受训人员按随机资料评估更换填料；复核 pH 时戴耐酸手套/护目镜，更换填料前停机断电挂牌（LOTO）并落实检查盖/生物防护，不自行加药回调，不套用其他项目
+      pH 或填料寿命数值。
     needs: 按判别试验回报结果；执行前保持安全停机/断电挂牌/泄压
     blocked_on:
       who: 仪控/工艺人员

@@ -35,7 +35,7 @@ nodes:
         next: q_quality
       unclear:
         text: 说不清具体报警或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_low:
     ask: 在安全条件下检查传感器帽安装和帽内/透镜光路：最符合哪一项？
     options:
@@ -110,6 +110,31 @@ nodes:
         result: o_field_check
       unclear:
         text: 尚未完成基础检查或无法确认
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      amplitude_low:
+        text: 幅值过低报警（如 RED/BLUE AMPL LOW）、测量停止、屏幕红闪或读数保持
+        next: q_low
+      amplitude_high:
+        text: 幅值过高警告（如 RED/BLUE AMPL HIGH）
+        next: q_high
+      eeprom:
+        text: EEPROM/存储器错误（如 EE SETUP ERR、EE RSRVD ERR）或参数被恢复默认
+        next: q_eeprom
+      temperature:
+        text: 过程温度低于/高于允许范围或温度警告（如 TEMP < 0 C、TEMP > 50 C）
+        next: q_temperature
+      cap_code:
+        text: 传感器帽代码/批次码缺失或损坏（如 CAP CODE FAULT）
+        next: q_cap_code
+      quality:
+        text: 读数漂移、偏高/偏低、响应慢、校准异常或读数不准
+        next: q_quality
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_cap_install:

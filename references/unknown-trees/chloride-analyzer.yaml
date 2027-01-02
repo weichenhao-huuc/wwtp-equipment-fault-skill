@@ -19,25 +19,27 @@ nodes:
     ask: 现场显示/记录的消息或现象属于哪一类？
     options:
       measure:
-        text: Examine sensor 1.、mV values are out of range. 或 Validation value is out of range!
+        text: Examine sensor 1.、mV values are out of range. 或 Validation value is
+          out of range!
         next: q_measure
       reagent:
         text: Reagent level is low. 或 Reagent replacement is overdue!
         next: q_reagent
       range_temp:
-        text: Measurement channel 1–8 out of range 或 Electrode temperature is too high / too low
+        text: Measurement channel 1–8 out of range 或 Electrode temperature is too
+          high / too low
         next: q_range_temp
       hardware:
-        text: I/O communication has failed!、Temperature sensor 1 connection has failed! 或 Parameter 1 calibration
-          has failed!
+        text: I/O communication has failed!、Temperature sensor 1 connection has failed!
+          或 Parameter 1 calibration has failed!
         next: q_hardware
       status:
-        text: Prognosys 消息（管路/微泵/试剂/电极更换提醒、Instrument error/warning、Measurement system error、Measurement error、Measurements
-          within limits、Questionable measurement）
+        text: Prognosys 消息（管路/微泵/试剂/电极更换提醒、Instrument error/warning、Measurement system
+          error、Measurement error、Measurements within limits、Questionable measurement）
         next: q_status
       other:
         text: 其他现象、未显示消息或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_measure:
     ask: 信号/测量类消息原文最符合哪一项？
     options:
@@ -108,7 +110,8 @@ nodes:
         text: Instrument warning（仪器警告，指向 Warning list）
         result: o_instrument_warning
       blank_solution:
-        text: Measurement system error、Measurement error 或 Measurements within limits（原文 Solution 为空）
+        text: Measurement system error、Measurement error 或 Measurements within limits（原文
+          Solution 为空）
         next: q_status_blank
       questionable:
         text: Questionable measurement（上次测量环境存疑）
@@ -149,12 +152,39 @@ nodes:
       unclear:
         text: 未核对、说不清或不是上述情况
         result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      measure:
+        text: Examine sensor 1.、mV values are out of range. 或 Validation value is
+          out of range!
+        next: q_measure
+      reagent:
+        text: Reagent level is low. 或 Reagent replacement is overdue!
+        next: q_reagent
+      range_temp:
+        text: Measurement channel 1–8 out of range 或 Electrode temperature is too
+          high / too low
+        next: q_range_temp
+      hardware:
+        text: I/O communication has failed!、Temperature sensor 1 connection has failed!
+          或 Parameter 1 calibration has failed!
+        next: q_hardware
+      status:
+        text: Prognosys 消息（管路/微泵/试剂/电极更换提醒、Instrument error/warning、Measurement system
+          error、Measurement error、Measurements within limits、Questionable measurement）
+        next: q_status
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_sensor_signal:
     kind: concluded
     title: 电极信号不稳定（Examine sensor 1.）
     finding: mV1/mV2 测量标准差高于 0.5 mV（正常应低于 0.1 mV），可能由电极安装/运行、电极气泡、缓冲液未正确加入或电子部件异常引起。
-    action: 检查电极运行与安装、查看电极上是否有气泡、确认缓冲液是否正确加入并检查电子部件；维护前断电，仍无法恢复联系厂家服务；对应 sensor-signal-unstable 条目。
+    action: 检查电极运行与安装、查看电极上是否有气泡、确认缓冲液是否正确加入并检查电子部件；维护前断电，仍无法恢复联系厂家服务；对应 sensor-signal-unstable
+      条目。
   o_mv_range:
     kind: concluded
     title: mV 值超出范围（mV values are out of range.）
@@ -164,8 +194,8 @@ outcomes:
     kind: concluded
     title: 验证值超出范围（Validation value is out of range!）
     finding: 测得验证值高于或低于规定限值；Warning list 与 Error list 均列同一消息，可能与管路安装、参比液未加入流通池或未校准有关。
-    action: 检查管路安装（Warning 指向 p22 组件测试，Error 指向 p35 溶液与样品管路）、确认参比液已加入流通池且分析仪已校准；按手册重新验证/校准；对应 validation-out-of-range
-      条目。
+    action: 检查管路安装（Warning 指向 p22 组件测试，Error 指向 p35 溶液与样品管路）、确认参比液已加入流通池且分析仪已校准；按手册重新验证/校准；对应
+      validation-out-of-range 条目。
   o_reagent_low:
     kind: concluded
     title: 试剂液位低于警告液位（Reagent level is low.）
@@ -180,13 +210,14 @@ outcomes:
     kind: concluded
     title: 测量通道超出范围（Measurement channel 1–8 out of range）
     finding: 指定通道上次测量超出范围，需核对并配置测量范围（p37）；通道 2–8 仅在选配 Moduplex 多流路配置时出现。
-    action: 按手册 Configure the analyzer settings（p37）核对并配置对应通道量程，确认量程与样品氯化物浓度匹配；不把外置 Moduplex 阀组当成本体部件，不套其他机型量程；对应
-      measurement-channel-out-of-range 条目。
+    action: 按手册 Configure the analyzer settings（p37）核对并配置对应通道量程，确认量程与样品氯化物浓度匹配；不把外置
+      Moduplex 阀组当成本体部件，不套其他机型量程；对应 measurement-channel-out-of-range 条目。
   o_temp_high:
     kind: concluded
     title: 电极加热块温度过高（Electrode temperature is too high）
     finding: 电极加热块温度过高，可能与加热器连接、温度传感器/电气连接或环境温度超规格有关。
-    action: 检查加热器连接、温度传感器及电气连接，并核对环境温度是否在规格内（手册 p4–5 运行温度 10–30 °C）；电气检查由合格人员执行；对应 electrode-temp-high-low 条目。
+    action: 检查加热器连接、温度传感器及电气连接，并核对环境温度是否在规格内（手册 p4–5 运行温度 10–30 °C）；电气检查由合格人员执行；对应
+      electrode-temp-high-low 条目。
   o_temp_low:
     kind: concluded
     title: 电极加热块温度过低（Electrode temperature is too low）
@@ -217,7 +248,8 @@ outcomes:
     kind: concluded
     title: 参数 1 校准失败（Parameter 1 calibration has failed!）
     finding: 校准斜率超限和/或 REF1/REF2 溶液超限；校准失败时原校准配置保留。
-    action: 检查管路安装（p35）、分析仪运行（参比液是否加入流通池）、REF1/REF2 是否匹配正确量程且配制正确；按手册重新校准，不把失败写成沿用新参数；对应 calibration-failed 条目。
+    action: 检查管路安装（p35）、分析仪运行（参比液是否加入流通池）、REF1/REF2 是否匹配正确量程且配制正确；按手册重新校准，不把失败写成沿用新参数；对应
+      calibration-failed 条目。
   o_tubing:
     kind: concluded
     title: 管路更换到期（Tubing replacement）
@@ -232,13 +264,14 @@ outcomes:
     kind: concluded
     title: 试剂更换到期（Chemicals replacement）
     finding: 距离下次试剂更换的倒计时已到（Prognosys 维护提醒）。
-    action: 按手册 p51 更换试剂并复位容器体积，不混合新旧试剂；仅用认证/厂家专用试剂或按 Method & Reagent Sheet 配制；对应 replacement-due 条目。
+    action: 按手册 p51 更换试剂并复位容器体积，不混合新旧试剂；仅用认证/厂家专用试剂或按 Method & Reagent Sheet 配制；对应
+      replacement-due 条目。
   o_electrode:
     kind: concluded
     title: 电极更换到期（Electrode replacement）
     finding: 距离下次电极更换的倒计时已到（Prognosys 维护提醒）。
-    action: 按手册 p56 更换氯化物电极（EZ3005sc 用氯离子电极 APPAF0001805，不套用氟化物电极 APPAF0001802），计数器设 6 个月并校准；对应 replacement-due
-      条目。
+    action: 按手册 p56 更换氯化物电极（EZ3005sc 用氯离子电极 APPAF0001805，不套用氟化物电极 APPAF0001802），计数器设
+      6 个月并校准；对应 replacement-due 条目。
   o_instrument_error:
     kind: blocked_on
     title: 仪器错误（Instrument error，聚合入口）
@@ -257,7 +290,8 @@ outcomes:
     kind: blocked_on
     title: 仪器警告（Instrument warning，聚合入口）
     finding: 分析仪发生仪器警告，Prognosys 仅提示聚合消息，原文指向 Warning list（p60）。
-    action: 按原文查看 Warning list（p60）中的具体警告并逐条处理；本消息不单独编造具体原因；对应 instrument-warning 条目。
+    action: 按原文查看 Warning list（p60）中的具体警告并逐条处理；本消息不单独编造具体原因；对应 instrument-warning
+      条目。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 设备人员
@@ -271,7 +305,8 @@ outcomes:
     kind: blocked_on
     title: 测量系统错误（Measurement system error，原文无处置）
     finding: 原文仅说明发生测量系统错误，Solution 栏为空，未给具体原因或处置。
-    action: 原文 Solution 为空，不补造；记录消息与诊断/日志信息，按随机手册安全检查并联系厂家/授权服务；对应 measurement-system-error 条目。
+    action: 原文 Solution 为空，不补造；记录消息与诊断/日志信息，按随机手册安全检查并联系厂家/授权服务；对应 measurement-system-error
+      条目。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 值班人员/仪表维护人员
@@ -300,7 +335,8 @@ outcomes:
     kind: blocked_on
     title: 测量错误（Measurement error，原文无处置）
     finding: 原文仅说明发生测量错误，Solution 栏为空，未给具体原因或处置。
-    action: 原文 Solution 为空，不补造；记录消息与诊断/日志信息，按随机手册安全检查并联系厂家/授权服务；对应 measurement-error 条目。
+    action: 原文 Solution 为空，不补造；记录消息与诊断/日志信息，按随机手册安全检查并联系厂家/授权服务；对应 measurement-error
+      条目。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 值班人员/仪表维护人员
@@ -329,7 +365,8 @@ outcomes:
     kind: blocked_on
     title: 测量限值警告（Measurements within limits，原文无处置）
     finding: 原文说明发生测量限值警告，Solution 栏为空；消息原文为 Measurements within limits，照录不统一。
-    action: 原文 Solution 为空，不补造；记录消息并核对诊断/日志信息，按随机手册处理，无法定位时联系厂家/授权服务；对应 measurement-limit-warning 条目。
+    action: 原文 Solution 为空，不补造；记录消息并核对诊断/日志信息，按随机手册处理，无法定位时联系厂家/授权服务；对应 measurement-limit-warning
+      条目。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 值班人员/仪表维护人员
@@ -353,12 +390,14 @@ outcomes:
     kind: concluded
     title: 测量环境存疑（Questionable measurement）
     finding: 上次测量在存疑环境下完成；原文未给具体环境阈值，仅说明环境回到规格后下次测量会自动消除警告。
-    action: 核对环境温度/湿度等运行条件是否回到规格；按原文环境回到规格后下次测量自动消除，不补造未给阈值；对应 questionable-measurement 条目。
+    action: 核对环境温度/湿度等运行条件是否回到规格；按原文环境回到规格后下次测量自动消除，不补造未给阈值；对应 questionable-measurement
+      条目。
   o_need_observation:
     kind: blocked_on
     title: 信息不足或不属于上述现象——先核对现场信息
     finding: 未提供明确消息原文、诊断信息或设备状态，无法对应 EZ3005sc 本类型手册的 Warning/Error/Prognosys 表。
-    action: 先记录铭牌（品牌/系列/型号/序列号）、SC4500 上黄色/红色测量屏幕或 Notifications 的 Warning/Error 原文、Prognosys 消息、诊断菜单 Signals/Counters、试剂/参比液/清洗液液位与效期、电极/流通池/加热块/管路状态、环境温度及最近校准维护记录；出现漏电、冒烟、化学品泄漏、异常声响时停机断电并通知合格人员；不凭猜测套用原因或数值。
+    action: 先记录铭牌（品牌/系列/型号/序列号）、SC4500 上黄色/红色测量屏幕或 Notifications 的 Warning/Error 原文、Prognosys
+      消息、诊断菜单 Signals/Counters、试剂/参比液/清洗液液位与效期、电极/流通池/加热块/管路状态、环境温度及最近校准维护记录；出现漏电、冒烟、化学品泄漏、异常声响时停机断电并通知合格人员；不凭猜测套用原因或数值。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 值班人员

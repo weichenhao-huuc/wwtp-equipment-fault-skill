@@ -61,6 +61,7 @@ v2 树会额外检查：
 - 新树/改树直接写 v2；存量 76 张 v1 树已完成批量迁移（77/77 均为 v2），批量工具见 `scripts/migrate_unknown_trees_v2.py`。
 - 改终点会影响 `tests/unknown_paths.jsonl` 的路径与期望等级（v2 `blocked_on` 沿用 `teardown` 兼容口径）；改完重跑 `python scripts/eval.py`。
 - 长轴液下泵样板：24 个终点中 `concluded` 9、`safety_stop` 1、`blocked_on` 14；原 `o_need_observation` 终点已拆为问题节点 `q_basic_observe` + `o_observe_blocked` 挂起合同。
+- 2027-01-02 入口兜底统一：其余 71 棵树照长轴液下泵样板新增 `q_basic_observe` 安全观察网关（`scripts/migrate_unknown_observe_gateway.py`）。入口“说不清/其他现象”不再直连 `blocked_on`，而是复用原入口现象分类作为安全观察选项；只有“现场没人能实际观察”选 `no_idea` 才落原挂起终点。1 棵已有网关、5 棵入口无模糊兜底不动；终点集合与 kind 不变（1803 个，`blocked_on` 仍 656），路径 5445→9241；60 条兜底种子改为走网关，新增 6 条经网关分支种子；报告见 `docs/audits/unknown-tree-observe-gateway-2027-01-02.md`。
 - 分析仪类树：14 棵原依赖 `fault-code-crosscheck` 的树补齐标液校准前后对比、取样流量/浸没、电极与参比检查、清洗后复查、供电/显示/接线检查等物理判别；其余短分析仪树也至少挂 2 条上述物理试验，不再只做信息不足观察。
 - 2027-01-02 已完成全部 77 张树迁移：`concluded` 1125 / `safety_stop` 22 / `blocked_on` 656 / 违规 0。
 

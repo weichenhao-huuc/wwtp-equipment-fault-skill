@@ -33,7 +33,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_observe
+        next: q_basic_observe
   q_bubbles:
     ask: 停泵泄压后检查吸入管、吸液枪和接头：是否漏气、松动或密封不严？
     options:
@@ -382,6 +382,31 @@ nodes:
       unknown:
         text: 无法检查或不确定
         result: o_field_check
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      bubbles:
+        text: 吸气管/吸入侧有气泡
+        next: q_bubbles
+      no_delivery:
+        text: 计量泵不输送、不出药或流量下降
+        next: q_no1
+      gauge:
+        text: 压力表读数偏离或波动
+        next: q_gauge
+      pressure_knock:
+        text: 压力管强烈振动/敲击
+        next: q_pknock
+      suction_knock:
+        text: 吸入管强烈振动/敲击
+        next: q_sknock
+      leak:
+        text: 液体从计量泵顶部垫片/计量头漏出
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_observe
 outcomes:
   o_observe:
     kind: blocked_on

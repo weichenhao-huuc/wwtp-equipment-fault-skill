@@ -26,7 +26,7 @@ nodes:
         next: q_noise
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_feed:
     ask: 停机前先看吸入侧：料斗/吸入管是否缺料、堵塞，或吸入管/法兰漏气？
     options:
@@ -147,6 +147,25 @@ nodes:
       unknown:
         text: 说不清
         result: o_noise_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      low_flow:
+        text: 流量不足、不出料或出口压力不稳
+        next: q_feed
+      no_run:
+        text: 电机不转、转不动或启动跳闸
+        next: q_power
+      leak:
+        text: 轴封、接头或定子处泄漏
+        next: q_leak
+      noise:
+        text: 异响、振动或明显发热
+        next: q_noise
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

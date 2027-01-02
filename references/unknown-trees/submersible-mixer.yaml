@@ -29,7 +29,7 @@ nodes:
         next: q_seal
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_wrapped:
     ask: 停机断电挂牌后（或通过可靠观察）检查叶轮：是否缠绕纤维/塑料袋/杂物，叶片是否被泥块或硬物卡住？
     options:
@@ -150,6 +150,28 @@ nodes:
       unknown:
         text: 不确定
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      poor_mixing:
+        text: 搅拌/推流效果差、死区、污泥上浮或池面不均匀
+        next: q_wrapped
+      no_run:
+        text: 完全不转、启动不了或跳闸后不动作
+        next: q_power
+      trip:
+        text: 过载、跳闸、漏电保护动作或启动即停
+        next: q_jam
+      noise:
+        text: 异响、振动、金属摩擦或齿轮箱声异常
+        next: q_noise
+      leak:
+        text: 漏油、进水、密封报警或电缆/接线盒进水
+        next: q_seal
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

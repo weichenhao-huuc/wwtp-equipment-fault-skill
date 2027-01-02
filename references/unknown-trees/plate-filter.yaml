@@ -32,7 +32,7 @@ nodes:
         next: q_noise
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_dose:
     ask: 先看加药/絮凝和进泥：加药泵是否在打药、药液是否够、加药管/混合器是否堵，进泥浓度/流量是否突变？
     options:
@@ -174,6 +174,31 @@ nodes:
       unknown:
         text: 说不清
         result: o_noise_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      wet_cake:
+        text: 泥饼含水率高、不成饼、漏泥或滤液浑
+        next: q_dose
+      no_pressure:
+        text: 压不紧、液压站压力上不去或保不住压
+        next: q_hydraulic
+      plate_shift:
+        text: 滤板错位、拉板小车卡、不拉板或滤板不齐
+        next: q_plate_jam
+      no_run:
+        text: 整机不动、液压泵/拉板不动作或启动不了
+        next: q_power
+      leak:
+        text: 漏泥、滤液外溢、油管/油缸漏油
+        next: q_leak
+      noise:
+        text: 异响、液压冲击声、拉板撞击或振动
+        next: q_noise
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

@@ -42,7 +42,7 @@ nodes:
         next: q_icing
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_gas_leak:
     ask: 在安全位置观察/由受训人员查漏后，泄漏最接近哪一处？
     options:
@@ -138,6 +138,37 @@ nodes:
         result: o_liquid_chlorine_icing
       unclear:
         text: 否/看不出来/尚未安全观察
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      emergency:
+        text: 有氯味、刺激症状、漏氯报警、大量喷气或氯气云/人员不适
+        result: o_chlorine_emergency
+      gas_leak:
+        text: 气体压力侧泄漏：瓶阀填料、铅垫连接、vent 冒气或调节器本体/适配器漏气
+        next: q_gas_leak
+      no_feed:
+        text: 无加氯量/加不进氯、浮子不抬起、供给指示针凹入或水射器无真空/真空不足
+        next: q_no_feed
+      sticky:
+        text: 计量管球/浮子发黏、跳动或加氯量指示不稳定
+        next: q_sticky
+      flooding:
+        text: 计量管或系统组件内见到水、水射器回水或停机后倒灌
+        next: q_flooding
+      vacuum:
+        text: 真空保持试验失败、关瓶阀浮子不降零或关水射器供给指示针复位
+        next: q_vacuum
+      repeat:
+        text: 启动后无法复现设定加氯量或加氯量重复性差
+        next: q_repeat
+      icing:
+        text: 计量管组件结冰/结霜，怀疑液氯进入真空调节器
+        next: q_icing
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_chlorine_emergency:
@@ -270,8 +301,8 @@ outcomes:
     kind: concluded
     title: 真空泄漏——检查常见密封/连接点
     finding: 真空保持试验显示系统漏气（关瓶阀浮子不降零，或关水射器后供给指示针复位凸出），或已发现计量管密封、调节阀 O 形圈、主膜片密封面、真空管路/接头漏点。
-    action: 关闭所有瓶/容器/汇流排阀并抽空系统、关闭水射器供水并泄压后，由受训人员按随机手册逐段隔离检查并更换/清洁漏点：计量管 O 形圈/垫片、调节阀 O 形圈、主膜片密封面污物/缺陷、真空软管/管道裂纹及活接头
-      O 形圈；修后按真空保持试验复验；禁止带压拆检。
+    action: 关闭所有瓶/容器/汇流排阀并抽空系统、关闭水射器供水并泄压后，由受训人员按随机手册逐段隔离检查并更换/清洁漏点：计量管 O 形圈/垫片、调节阀
+      O 形圈、主膜片密封面污物/缺陷、真空软管/管道裂纹及活接头 O 形圈；修后按真空保持试验复验；禁止带压拆检。
   o_vacuum_field_check:
     kind: blocked_on
     title: 真空泄漏未确认——先做真空保持试验

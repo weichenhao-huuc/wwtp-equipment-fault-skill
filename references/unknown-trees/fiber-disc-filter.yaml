@@ -36,7 +36,7 @@ nodes:
         result: o_disc_dry
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_drive:
     ask: 停机断电挂牌后检查：电源/保护是否正常？链条张紧度、链轮/减速机有无卡阻或旷动？
     options:
@@ -208,6 +208,34 @@ nodes:
       unknown:
         text: 看不清或无法检查
         result: o_gauge_normal
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      drive:
+        text: 减速机不运转、链条有异常声或传动不转
+        next: q_drive
+      pump:
+        text: 反抽吸泵不抽水、有噪音
+        next: q_pump
+      low_output:
+        text: 出水量小、透水通量下降
+        next: q_low
+      backwash:
+        text: 反吸不停止、反吸无负压或溢流口总是溢流
+        next: q_backwash
+      turbid:
+        text: 出水不清、出水 SS 高
+        next: q_turbid
+      instrument:
+        text: 浮球开关不发信号或压力/真空表无指示
+        next: q_instrument
+      disc_dry:
+        text: 水面淹不住滤盘、滤盘露出水面
+        result: o_disc_dry
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

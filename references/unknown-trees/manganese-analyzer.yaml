@@ -38,7 +38,7 @@ nodes:
         result: o_battery_discharged
       other:
         text: 其他现象或说不清
-        result: o_observation
+        next: q_basic_observe
   q_unstable:
     ask: 分析结果不稳定时，核对泵/阀/分配器、搅拌与管路、试剂状态：最符合哪一项？
     options:
@@ -119,6 +119,34 @@ nodes:
         result: o_di_alarm
       unclear:
         text: 未核对或无法确认
+        result: o_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      unstable:
+        text: 分析结果不稳定/重复性差
+        next: q_unstable
+      result:
+        text: 结果报警（Result alarm）
+        result: o_result_alarm
+      dispenser:
+        text: 急停后分配器停止、需重新初始化或分配器报警
+        next: q_dispenser
+      sample:
+        text: 样品报警（无样品）或未选择样品流（No stream selected）
+        next: q_sample
+      air:
+        text: 事件报警无压缩空气或 DI 报警（无气压/流量报警）
+        next: q_air
+      calc:
+        text: 计算报警（Calculation alarm）
+        result: o_calculation_alarm
+      battery:
+        text: 显示器电池电量耗尽（Battery discharged）
+        result: o_battery_discharged
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_observation
 outcomes:
   o_unstable_micropump:

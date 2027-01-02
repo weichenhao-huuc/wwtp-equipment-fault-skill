@@ -30,7 +30,7 @@ nodes:
         next: q_screen1
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_no_power:
     ask: 先看控制柜：主电源进线是否有电，主开关、急停和控制电源是否合上/接通？
     options:
@@ -172,6 +172,28 @@ nodes:
       unknown:
         text: 无法核对或不确定
         result: o_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_start:
+        text: 设备完全不启动、合闸没反应或电机不工作
+        next: q_no_power
+      vibration:
+        text: 振动（空机或运行中）
+        next: q_vibration
+      high_power:
+        text: 空机运行时耗电高、空载电流大
+        next: q_electrical
+      rapid_stop:
+        text: 机器运行后电机很快停机/跳开
+        next: q_trip
+      poor_removal:
+        text: 除渣差、固体未被去除，但螺旋连续运行
+        next: q_screen1
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

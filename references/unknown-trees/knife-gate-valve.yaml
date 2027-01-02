@@ -27,7 +27,7 @@ nodes:
         next: q_supply
       unclear:
         text: 说不清具体现象
-        result: o_observe
+        next: q_basic_observe
   q_leak_site:
     ask: 主要泄漏部位在哪里？
     options:
@@ -130,6 +130,25 @@ nodes:
       unknown:
         text: 不确定
         result: o_field_check
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      leak:
+        text: 外漏或通孔内漏（阀体 chest/横向密封、两片阀体接合面、关闭后通孔漏）
+        next: q_leak_site
+      not_movable:
+        text: 阀门完全不动作/闸板无法移动（打不开也关不上、卡死）
+        next: q_move
+      stroke_stop:
+        text: 开关行程中止或停滞（动作中途停住、走走停停）
+        next: q_stroke
+      supply_loss:
+        text: 气动/液动供压管网失压或压力保持不住
+        next: q_supply
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_observe
 outcomes:
   o_observe:
     kind: blocked_on

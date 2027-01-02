@@ -30,7 +30,7 @@ nodes:
         next: q_power
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_pin:
     ask: 停机断电挂牌上锁后，卸载顶部安全罩检查梅花轮上的过载安全销：是否已截断或损坏？
     options:
@@ -121,6 +121,28 @@ nodes:
       unknown:
         text: 看不出来或不确定
         result: o_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      motor_runs_stopped:
+        text: 电机正常运转但网板不运转、网板不动或电机空转
+        next: q_pin
+      chain_wear:
+        text: 检查发现格栅链条中的链板磨损、链板条需更换
+        next: q_chain
+      clog:
+        text: 网板过水差、格栅前后水位差大，或喷淋冲洗不净
+        next: q_clog
+      noise:
+        text: 运行有异响、金属摩擦或振动
+        next: q_noise
+      no_run:
+        text: 设备完全不动作、电机没反应或启动即跳
+        next: q_power
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

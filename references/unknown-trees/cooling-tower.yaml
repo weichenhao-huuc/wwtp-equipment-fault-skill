@@ -30,7 +30,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_fan_power:
     ask: 先停机断电挂牌并待风机完全停稳；检查电源、控制柜、保护/急停和保险丝。供电是否缺相/断电/保护跳闸，还是电源正常但电机不转？
     options:
@@ -145,6 +145,28 @@ nodes:
       unknown:
         text: 找不到漏点或看不清
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      fan_not_run:
+        text: 风机不转、反转、启动不了或保护跳闸
+        next: q_fan_power
+      noise:
+        text: 风机/电机异响、振动、摩擦或塔体共振
+        next: q_noise
+      cooling_low:
+        text: 出水温度高、冷却能力不足、水温降不下来
+        next: q_cooling
+      water_abnormal:
+        text: 水量异常、集水盘液位异常、溢水、缺水或漂水
+        next: q_water
+      leak:
+        text: 漏油、漏水或闭式盘管泄漏
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

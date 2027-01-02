@@ -29,7 +29,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_feed:
     ask: 先看物料和出入口：进料是否突然过量、物料含水大/结块/粘附，入口、卸料口或机槽排料口是否堵？
     options:
@@ -138,6 +138,28 @@ nodes:
       unknown:
         text: 不知道漏点
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_convey:
+        text: 不输送、物料堵在入口/机槽内不出料、卸料口不下料
+        next: q_feed
+      no_run:
+        text: 螺旋不转、电机不动作或启动不了
+        next: q_power
+      trip:
+        text: 过载、跳停、卡阻或启动即停
+        next: q_jam
+      noise:
+        text: 异响、振动、叶片碰擦机槽或减速机声异常
+        next: q_noise
+      leak:
+        text: 机槽/盖板/卸料口漏泥水，或减速机/轴承漏油
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

@@ -25,7 +25,7 @@ nodes:
         result: o_other_symptom
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_start_selector:
     ask: 停机断电挂牌后，先看液位继电器/控制面板上的 FILL/EMPTY 选择开关：它是否停在 FILL 位？
     options:
@@ -127,6 +127,22 @@ nodes:
         result: o_stop_other
       unknown:
         text: 不确定，未查看灵敏度旋钮或范围
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      not_start:
+        text: 鼓内水位已到液位传感器，但滤机不启动、不转或不反洗
+        next: q_start_selector
+      not_stop:
+        text: 时间继电器设定时间到后滤机仍不停，转鼓/反洗一直运行
+        next: q_stop_contact
+      other:
+        text: 其他现象（如滤布堵塞/破损、喷嘴堵塞、链条/驱动问题等）
+        result: o_other_symptom
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_fill_position:

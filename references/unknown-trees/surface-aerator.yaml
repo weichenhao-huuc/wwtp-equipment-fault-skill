@@ -29,7 +29,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_running:
     ask: 叶轮/转刷在不在转？看水面翻花、轴转动或听运行声音。
     options:
@@ -177,6 +177,28 @@ nodes:
       unknown:
         text: 不知道漏点
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      low_aeration:
+        text: 曝气差、无翻花、推流弱或充氧不足
+        next: q_running
+      overload:
+        text: 过载、跳停、启动即停或卡阻
+        next: q_jam
+      noise:
+        text: 异响、振动大、叶轮刮擦或设备倾斜
+        next: q_noise
+      no_run:
+        text: 完全不转、没反应或电机不转
+        next: q_power
+      leak:
+        text: 减速机漏油、电缆密封进水或浮筒破损进水
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

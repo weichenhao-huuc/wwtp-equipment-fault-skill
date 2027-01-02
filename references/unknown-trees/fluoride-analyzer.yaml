@@ -8,7 +8,8 @@ safety:
 - 出现漏电、冒烟、焦糊、进水、化学品或样品大量泄漏、异常声响或分析仪异常时，立即停机断电、撤离人员并通知合格人员，按现场应急规程处理。
 - 甲酸试剂有腐蚀/刺激性：按手册和 SDS 佩戴防护眼镜、防护手套，在通风处/通风橱操作；更换试剂前关闭空气泵，避免试剂飞溅；废试剂、废标准液和样品按当地法规处置。
 - 不得带电拆装电子模块、电源、电极接线或流通池；样品管路可能带压或带腐蚀性液体，拆装前先停止样品流并隔离泄压；电极/参比填充液按 SDS 和现场规程防护。
-- 未知品牌/型号不输出测量范围、准确度、响应时间、斜率/E0 范围、试剂/标准液浓度、校准/维护周期、样品流量/温度/压力/碱度限值或备件号；不把 2109XP 数值套用到其他品牌/型号。
+- 未知品牌/型号不输出测量范围、准确度、响应时间、斜率/E0 范围、试剂/标准液浓度、校准/维护周期、样品流量/温度/压力/碱度限值或备件号；不把 2109XP
+  数值套用到其他品牌/型号。
 - 报警或输出异常期间不得盲目依赖测量值/继电器做自动加氟或过程控制，按现场规程改人工监测并通知运行人员；饮用水加氟/除氟加药设备故障不在本树范围。
 start: q_symptom
 nodes:
@@ -29,7 +30,7 @@ nodes:
         next: q_code
       other:
         text: 其他现象、设备不明确或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_reading:
     ask: 现场读数异常最符合哪一项？
     options:
@@ -178,7 +179,8 @@ nodes:
         text: E004 DEFAULT VALUES（分析仪已复位或新开箱）
         result: o_default_values
       hw:
-        text: E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038 HARDWARE FAULT（系统错误）
+        text: E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038 HARDWARE
+          FAULT（系统错误）
         result: o_hardware_fault
       temp:
         text: E101 CH1 TEMP OUT OF RANGE 或 E121 CH1 TEMP BROKEN（ATC 温度探头超范围/损坏）
@@ -192,24 +194,44 @@ nodes:
       unclear:
         text: 未核对或无法确认
         result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      reading:
+        text: 读数异常：噪声大、漂移、偏高、偏低、超量程或显示 Default
+        next: q_reading
+      flow:
+        text: 样品流量低、流通池无空气气泡
+        next: q_flow
+      calibration:
+        text: 校准不成功或校准过程中出现错误代码
+        next: q_cal
+      alarm:
+        text: 显示 E### 错误/事件代码、HARDWARE FAULT 或输出越限
+        next: q_code
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_noisy:
     kind: concluded
     title: 读数噪声大（Noisy）
     finding: 矩阵列参比液接界堵塞、氟/参比电极故障、温度探头故障、空气泵故障、校准标液残留或电极电缆故障。
-    action: 按手册 Troubleshooting Matrix 逐项核对：先查参比液接界与电解液流动、电极电缆和端子接线，断开 ATC 应显示 25 °C（E101），检查空气泵连续气泡并用去离子水冲洗流通池；确认故障件按原厂备件更换，引用本系列
-      noisy-reading 条目细分。
+    action: 按手册 Troubleshooting Matrix 逐项核对：先查参比液接界与电解液流动、电极电缆和端子接线，断开 ATC 应显示 25
+      °C（E101），检查空气泵连续气泡并用去离子水冲洗流通池；确认故障件按原厂备件更换，引用本系列 noisy-reading 条目细分。
   o_drift:
     kind: concluded
     title: 读数漂移过大（Excessive Drift）
     finding: 矩阵列样品浓度波动、参比液接界堵塞、氟/参比电极故障、参比填充液耗尽或误用、扩散管破裂或温度探头故障。
-    action: 先核对样品浓度并做量程核对；检查参比液接界、填充液（Cat. No. 181073）与瓶通气、试剂瓶液位（液位上升提示扩散管破裂）、ATC 断开显示 25 °C；按手册引用 excessive-drift
-      条目处理。
+    action: 先核对样品浓度并做量程核对；检查参比液接界、填充液（Cat. No. 181073）与瓶通气、试剂瓶液位（液位上升提示扩散管破裂）、ATC
+      断开显示 25 °C；按手册引用 excessive-drift 条目处理。
   o_high_reading:
     kind: concluded
     title: 读数偏高（High Readings）
     finding: 矩阵列分析仪未校准、流通池污染、刚换入口过滤器或试剂耗尽/稀释。
-    action: 按手册重新校准、去离子水冲洗/校准液位过夜冲洗流通池、刚换入口过滤器时冲洗 1 小时并核对离线校准，或更换试剂；引用 high-readings 条目。
+    action: 按手册重新校准、去离子水冲洗/校准液位过夜冲洗流通池、刚换入口过滤器时冲洗 1 小时并核对离线校准，或更换试剂；引用 high-readings
+      条目。
   o_low_reading:
     kind: concluded
     title: 读数偏低（Low Readings）
@@ -219,7 +241,8 @@ outcomes:
     kind: concluded
     title: 读数超量程（Over-Range Readings）
     finding: 矩阵列电极连接松动/接线错误、参比液接界堵塞、电极短路/开裂/损坏、电子故障/设置错误或未校准。
-    action: 核对电极连接与端子排接线、参比电解液流动、电极外观与损坏情况，按手册复位/重新校准或换电极；若显示 E103 另见 measure-overrange-error 条目。
+    action: 核对电极连接与端子排接线、参比电解液流动、电极外观与损坏情况，按手册复位/重新校准或换电极；若显示 E103 另见 measure-overrange-error
+      条目。
   o_default:
     kind: concluded
     title: 显示 Default
@@ -229,7 +252,8 @@ outcomes:
     kind: concluded
     title: 样品流量低（Low Flow Rate）
     finding: 矩阵列样品压力低于 8 psi、压力调节器设定过低、入口过滤器堵塞或限流管压扁/堵塞。
-    action: 检查样品压力并按现场配置核对压力要求，调节压力调节器，清洗/更换 60 µm 入口过滤器，检查并更换限流管；引用 low-flow-rate 条目。
+    action: 检查样品压力并按现场配置核对压力要求，调节压力调节器，清洗/更换 60 µm 入口过滤器，检查并更换限流管；引用 low-flow-rate
+      条目。
   o_no_air_bubbles:
     kind: concluded
     title: 流通池无空气气泡（No Air Bubbles）
@@ -314,12 +338,14 @@ outcomes:
     kind: concluded
     title: HARDWARE FAULT（E021/E001/E002/E018/E019/E020/E024/E026/E027/E029/E030/E038）
     finding: 系统错误，手册统一列为 HARDWARE FAULT。
-    action: 按原文联系厂家中技术支持（1-800-225-1480）；不自行拆修电子模块/电路板，记录具体代码与状态灯；引用 hardware-fault 条目。
+    action: 按原文联系厂家中技术支持（1-800-225-1480）；不自行拆修电子模块/电路板，记录具体代码与状态灯；引用 hardware-fault
+      条目。
   o_temp_fault:
     kind: concluded
     title: CH1 温度探头超范围/损坏（E101/E121）
     finding: CH1 ISE 温度传感器超出 5–45 °C 范围或损坏/超出范围。
-    action: 检查 ATC 电缆连接与探头是否损坏，必要时更换；可断开 ATC 观察是否显示 25 °C（E101）辅助判断；引用 temp-out-of-range/temp-broken 条目。
+    action: 检查 ATC 电缆连接与探头是否损坏，必要时更换；可断开 ATC 观察是否显示 25 °C（E101）辅助判断；引用 temp-out-of-range/temp-broken
+      条目。
   o_measure_overrange_code:
     kind: concluded
     title: E103 CH1 MEAS OVER RANGE（CH1 测量超量程）

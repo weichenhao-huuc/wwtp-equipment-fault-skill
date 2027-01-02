@@ -33,7 +33,7 @@ nodes:
         next: q_h
       other:
         text: 其他现象、设备不明确或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_cal:
     ask: 标定/校准相关现象最符合哪一项？
     options:
@@ -121,6 +121,28 @@ nodes:
       unclear:
         text: 未核对或无法确认
         result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      cal:
+        text: 标定相关：标定后报错、标定失败或标定结果不准确
+        next: q_cal
+      no_sample:
+        text: 样品流量低、无样品或供给管道泄漏
+        next: q_no_sample
+      limit:
+        text: 显示钠浓度超限报警（Limit）
+        result: o_limit
+      reagent:
+        text: 标液不足、校准无标液或提示 pH 过低/碱化异常
+        next: q_reagent
+      h_interference:
+        text: 钠读数异常偏低/怀疑氢离子干扰
+        next: q_h
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_c0:
     kind: concluded
@@ -161,7 +183,8 @@ outcomes:
     kind: blocked_on
     title: 调试后首次标定误差
     finding: 新安装/调试后首次标定受运输、安装、调试过程杂质影响。
-    action: 按手册运行足够时间并吹扫系统后重新标定，不以首次标定误差直接判定电极故障；若反复出现具体错误代码按对应条目排查；引用 commissioning-first-calibration-error 条目。
+    action: 按手册运行足够时间并吹扫系统后重新标定，不以首次标定误差直接判定电极故障；若反复出现具体错误代码按对应条目排查；引用 commissioning-first-calibration-error
+      条目。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 值班人员/仪表维护人员
@@ -186,7 +209,8 @@ outcomes:
     kind: concluded
     title: 更换标液后管路有空气
     finding: 刚更换标液后进样管路混入空气，导致标定结果不准确或后续测量误差偏大。
-    action: 按手册执行 Fill 程序排出软管空气，确认管路无空气后重新标定；更换标液时不得触碰软管；引用 standard-replacement-air 条目。
+    action: 按手册执行 Fill 程序排出软管空气，确认管路无空气后重新标定；更换标液时不得触碰软管；引用 standard-replacement-air
+      条目。
   o_no_sample:
     kind: concluded
     title: 无样品/集液器流量偏低
@@ -196,7 +220,8 @@ outcomes:
     kind: concluded
     title: 钠浓度超限报警（Limit）
     finding: 测量钠浓度超出设定限定值；可能是真实工艺升高，也可能与限定值设置或测量条件有关。
-    action: 核对限定值设置、测量趋势与实验室样品/比对结果，检查当前测量条件；按工艺规程降低水中钠浓度；不凭单点高值断定分析仪故障；引用 e20-limit 条目。
+    action: 核对限定值设置、测量趋势与实验室样品/比对结果，检查当前测量条件；按工艺规程降低水中钠浓度；不凭单点高值断定分析仪故障；引用 e20-limit
+      条目。
   o_reagent_low:
     kind: concluded
     title: 供标液不足（No Reagent）
@@ -231,7 +256,8 @@ outcomes:
     kind: blocked_on
     title: 水样 pH 偏低/碱化不足，氢离子干扰钠测量
     finding: 水样 pH 未达到手册要求，H+ 干扰 Na+ 测量，可表现为钠读数异常/偏低。
-    action: 检查 pH 测量值与碱化试剂液位/管路/泵；按手册添加碱化试剂并通过 pH 测量调节添加量；若出现 pH too small 报警按对应条目处置；引用 h-interference-low-ph 条目。
+    action: 检查 pH 测量值与碱化试剂液位/管路/泵；按手册添加碱化试剂并通过 pH 测量调节添加量；若出现 pH too small 报警按对应条目处置；引用
+      h-interference-low-ph 条目。
     needs: 先完成判别试验并回报结果
     blocked_on:
       who: 值班人员/仪表维护人员

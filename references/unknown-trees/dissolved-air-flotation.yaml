@@ -7,7 +7,8 @@ safety:
 - 气浮池/溶气系统可能带电、带压并含污水与化学药剂；检查溶气泵、控制柜、VFD、压力/真空仪表或拆检管路前必须停机、断电、验电并挂牌上锁（LOTO），隔离溶气水路/压缩空气并泄压，电气与仪控由合格电工/受训人员处理，不得短接压力、过载或安全联锁。
 - 进入气浮池内、池边平台或清理集泥锥/出水支管前，执行停水/隔离、有限空间、通风、气体检测、防坠落和监护要求，禁止单独入池或运行中伸手清理刮板/链条。
 - 接触污水、浮渣、pH 调节剂或混凝/絮凝药剂时佩戴手套、护目镜/面罩和相应防护；检查加药供应/加药泵前先隔离化学品并防喷溅，药液配制与处置按项目化学品规程。
-- 出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或刮渣机卡死时立即按急停/停机程序处置并撤人；未知型号不输出压力、真空、液位、VFD 频率、定时器、药量或 pH 等具体阈值，不套用其他项目或品牌数值，不自行拆泵、拆阀或补造手册未列原因。
+- 出现漏电、冒烟、焦糊、严重过热、异常声响/振动、大量漏水或刮渣机卡死时立即按急停/停机程序处置并撤人；未知型号不输出压力、真空、液位、VFD 频率、定时器、药量或
+  pH 等具体阈值，不套用其他项目或品牌数值，不自行拆泵、拆阀或补造手册未列原因。
 start: q_symptom
 nodes:
   q_symptom:
@@ -39,7 +40,7 @@ nodes:
         next: q_effluent
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_pump_alarm:
     ask: 先不拆线，查看控制柜过载热继电器和泵出口压力表/HMI 压力读数：最符合哪项？
     options:
@@ -199,6 +200,37 @@ nodes:
       unknown:
         text: 不确定，尚未逐项核对
         result: o_eff_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      pump_alarm:
+        text: 溶气泵/溶气系统故障报警、压力异常或电机过载
+        next: q_pump_alarm
+      low_dissolved_air:
+        text: 溶气不足、微气泡少或浮渣薄
+        next: q_air
+      solenoid_fail:
+        text: 溶气/气路电磁阀不动作或延时异常
+        next: q_solenoid
+      rake_not_run:
+        text: 刮渣电机不转、刮渣机不运行
+        next: q_rake_run
+      rake_stall:
+        text: 刮渣机堵转、卡阻或失速
+        next: q_rake_stall
+      cone_not_open:
+        text: 底部集泥锥/自动排泥阀打不开
+        next: q_cone
+      level_rise:
+        text: 气浮池液位上升/满水
+        next: q_level
+      solids_carryover:
+        text: 出水带泥、出水悬浮物超标或出水浑浊
+        next: q_effluent
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

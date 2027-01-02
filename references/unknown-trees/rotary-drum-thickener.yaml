@@ -37,7 +37,7 @@ nodes:
         result: o_other
       unclear:
         text: 说不清具体现象或无法分类
-        result: o_need_observation
+        next: q_basic_observe
   q_not_turn:
     ask: 停机断电挂牌后，先查供电与驱动链：断路器/熔断器是否跳开或熔断、接线是否松脱；驱动链条是否断裂？
     options:
@@ -124,6 +124,34 @@ nodes:
         result: o_overflow_polymer
       unknown:
         text: 不确定，未逐项核对或看不出来
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      not_turn:
+        text: 转鼓筛筒不转、不启动或无法转动
+        next: q_not_turn
+      erratic:
+        text: 转鼓筛筒转动异常、忽快忽慢或打滑
+        next: q_erratic
+      nozzle:
+        text: 喷淋喷嘴堵塞、不出水或喷淋不足
+        next: q_nozzle
+      uneven:
+        text: 进转鼓筛筒布水不均、进料偏流
+        next: q_influent
+      trunnion:
+        text: 托轮不转动或怀疑托轮卡死
+        next: q_trunnion
+      overflow:
+        text: 正常运行中溢流、跑泥或出泥变稀
+        next: q_overflow
+      other:
+        text: 其他现象（滤网破损、减速机漏油、控制回路等）
+        result: o_other
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_power:

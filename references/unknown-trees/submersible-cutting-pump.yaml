@@ -29,7 +29,7 @@ nodes:
         next: q_leak
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_running:
     ask: 泵在不在转？贴近听声音或看电流/出水脉动。
     options:
@@ -186,6 +186,28 @@ nodes:
       unknown:
         text: 不知道漏源
         result: o_leak_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      low_flow:
+        text: 出水少、流量小或抽不上水
+        next: q_running
+      no_run:
+        text: 完全不转、没声音或启动不了
+        next: q_power
+      trip:
+        text: 跳闸、保护动作或启动即停
+        next: q_jam_trip
+      noise:
+        text: 金属撞击/摩擦、振动或间歇喘振
+        next: q_noise
+      leak:
+        text: 漏油、油室乳化或外部漏水
+        next: q_leak
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

@@ -49,7 +49,7 @@ nodes:
         next: q_cal
       other:
         text: 其他、读数漂移/异常或说不清
-        result: o_observe
+        next: q_basic_observe
   q_alarm:
     ask: 对照显示/报警原文，系统报警最接近哪一项？
     options:
@@ -85,6 +85,46 @@ nodes:
         result: o_marginal_offset
       unclear:
         text: 未查看/说不清或不是上述校准警告
+        result: o_observe
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      display_dark_pump_stopped:
+        text: 显示不亮且泵电机不转（无工作电源）
+        result: o_display_dark_pump_stopped
+      display_dark_pump_running:
+        text: 显示不亮但泵电机仍在运转
+        result: o_display_dark_pump_running
+      display_on_pump_stopped:
+        text: 显示亮但泵电机不运转
+        result: o_display_on_pump_stopped
+      zero_reading:
+        text: 显示零读数（Zero reading）
+        result: o_zero_reading
+      overflow:
+        text: 比色池溢流（样品从比色池溢出）
+        result: o_overflow
+      condensation:
+        text: 比色池表面/内部凝露
+        result: o_condensation
+      low_reading:
+        text: 余氯/总氯读数偏低（Low reading）
+        result: o_low_reading
+      system_alarm:
+        text: 系统报警（EE / A2D / LED / Motor / SCR 等英文报警）
+        next: q_alarm
+      power_warning:
+        text: 显示 POWER 警告（电源故障警告）
+        result: o_power_warning
+      low_signal:
+        text: 显示 Low Signal / LOWSIG（参比信号低）
+        result: o_low_signal
+      calibration_warning:
+        text: 校准后出现 Marginal Gain / Zero / Offset 警告
+        next: q_cal
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_observe
 outcomes:
   o_display_dark_pump_stopped:

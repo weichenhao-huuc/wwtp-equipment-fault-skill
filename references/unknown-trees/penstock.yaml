@@ -32,7 +32,7 @@ nodes:
         next: q_noise
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_power:
     ask: 先看驱动型式和动力源：电动控制柜有没有电/保护动作/急停/限位报警？液压站油泵是否转、油位和压力是否正常？卷扬/螺杆手动手柄是否在手动位？
     options:
@@ -153,6 +153,31 @@ nodes:
       unknown:
         text: 说不清
         result: o_noise_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      no_run:
+        text: 闸门提不起/落不下，启闭机不动作或启动不了
+        next: q_power
+      jam:
+        text: 启闭机能响/能动但闸门不动、卡涩、异响、抖动或卡槽
+        next: q_jam
+      not_shut:
+        text: 关不严、漏水/渗漏、门体没落到底
+        next: q_seal
+      position:
+        text: 开度/闸位不对、限位失灵、自动/远程不动作
+        next: q_control
+      leak:
+        text: 液压系统漏油、油管漏、减速机/齿轮箱漏油
+        next: q_hyd
+      noise:
+        text: 启闭机减速机/电机/液压系统异响或振动
+        next: q_noise
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

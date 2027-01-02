@@ -33,7 +33,7 @@ nodes:
         next: q_electrical
       other:
         text: 其他现象或说不清
-        result: o_need_observation
+        next: q_basic_observe
   q_display:
     ask: 在保证安全的前提下核对供电、保险丝与显示状态：最符合哪一项？
     options:
@@ -237,6 +237,28 @@ nodes:
         result: o_ozone_fan_fault
       unclear:
         text: 未核对或无法确认
+        result: o_need_observation
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看显示与报警原文、看试剂/标样和样品液位、看取样/泵阀是否动作、留意泄漏或异常声音；不拆解分析仪、不带电开柜。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      display:
+        text: 显示屏不亮、无显示或上电后无反应
+        next: q_display
+      reading:
+        text: 测量值异常、反应错误、校准/检查失败、读数过高/溢流，或 CO2 分析仪报警
+        next: q_reading
+      gas:
+        text: O2 流量/压力、仪表空气压力、压力测试、反应器吹扫、旋转阀或 O2 控制器报警
+        next: q_gas
+      liquid:
+        text: 液体泄漏、试剂异常、样品泵停止、外部样品故障或分析仪温度异常
+        next: q_liquid
+      electrical:
+        text: 保险丝、冷却器/风扇、臭氧发生器/风扇、I/O、Modbus、保养提醒或通电通知
+        next: q_electrical
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
         result: o_need_observation
 outcomes:
   o_display_power:

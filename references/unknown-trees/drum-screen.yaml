@@ -29,7 +29,7 @@ nodes:
         next: q_power
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_drum_clog:
     ask: 停机断电挂牌后检查转鼓滤网/栅缝：是否被纤维、布条、塑料袋或油脂泥堵塞？
     options:
@@ -141,6 +141,28 @@ nodes:
       unknown:
         text: 无法盘车或看不到
         result: o_need_measure
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      clog:
+        text: 转鼓过水差、格栅前后水位差大或栅缝堵塞
+        next: q_drum_clog
+      spray:
+        text: 冲洗水压力低、喷头堵塞或冲洗不净
+        next: q_spray
+      overload:
+        text: 转鼓过载、卡阻、跳停或启动即跳
+        next: q_overload
+      noise:
+        text: 运行异响、金属摩擦或振动
+        next: q_noise
+      no_run:
+        text: 转鼓完全不转、没反应
+        next: q_power
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on

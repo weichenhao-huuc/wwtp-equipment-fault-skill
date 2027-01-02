@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2027-01-02 入口兜底改接安全观察网关（71 棵树）
+
+- 针对“77 棵树都有 `blocked_on`、入口说‘说不清’直接挂起”的体验问题，只做数据迁移、不新增 schema/登记表/知识条目：照长轴液下泵 `q_basic_observe` 样板，为 71 棵树新增安全观察网关节点，把入口 `unclear/other` 的“说不清/观察不足”分支由直连 `blocked_on` 改为先进入网关；复用原入口现象分类作为观察选项，只有“现场没人能实际观察”才落到原挂起终点（`no_idea`）。
+- 覆盖：71 棵树迁移；1 棵（`long-shaft-pump`）已有网关；5 棵入口无此模糊兜底分支不动。终点集合与 kind 不变：77 棵树 / 1803 个终点，`concluded` 1125 / `safety_stop` 22 / `blocked_on` 656 / 违规 0。
+- 种子：`tests/unknown_paths.jsonl` 60 条入口兜底种子改为 `[原选项, "no_idea"]` 仍落原挂起终点，新增 6 条经网关进入具体现象分支的种子（`up1262`–`up1267`）；路径总数 5445→9241，跳答事实种子 41074→69759；`eval.py` 9767/9767 全过，`stats.py --write` 已同步 `docs/STATUS.md`。
+- 校验：`unknown_diagnose.py --check` 77/77、`--check-paths` 77 类型/9241 路径/1803 终点、`--check-facts` 69759 组全过；`registry_tests.py --check`、`validate.py` 1287/1287、`stats.py --check` 全过。迁移脚本 `scripts/migrate_unknown_observe_gateway.py`；说明见 `docs/audits/unknown-tree-observe-gateway-2027-01-02.md`。
+- 边界：`blocked_on` 总数不变；现场确实无人观察、需要仪表测量或拆检的终点仍按原合同挂起，不为了“清零”编造结论；104 个仅靠 `visual-basic`/`fault-code-crosscheck` 的弱判别终点继续等现场真实数据校准。
+
 ## 2027-01-02 终点合同去重、分析仪物理判别与试验注册表
 
 - `blocked_on.resume_map` 不再手写：656 个挂起终点的结果映射统一由 `discriminators[].outcomes` 自动汇总；校验器检查跨试验同键冲突与残留 `resume_map` 一致性，渲染器直接输出汇总结果。

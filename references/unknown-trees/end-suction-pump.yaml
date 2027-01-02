@@ -29,7 +29,7 @@ nodes:
         next: q_vib_supply
       unclear:
         text: 说不清具体现象
-        result: o_need_observation
+        next: q_basic_observe
   q_primed:
     ask: 泵和吸入管路启动前是否灌满液体并排尽空气？
     options:
@@ -225,6 +225,28 @@ nodes:
       not_open:
         text: 尚未拆检
         result: o_vib_teardown
+  q_basic_observe:
+    ask: 现场能先确认哪一项？只做安全观察：看运行指示/显示与报警原文、听异响或振动、看液位/流量/压力、看泄漏/堵塞或出水；不接触转动部件、不带电开柜，遇泄漏/有毒气体先撤离并上报。
+    why: 把“说不清/其他现象”改成可继续回答的安全观察问题节点，只有现场确实无人能观察时才挂起。
+    options:
+      low_flow:
+        text: 流量不足、抽不上量或出口压力低
+        next: q_primed
+      overload:
+        text: 电机过载、电流高、热保护跳闸或频繁跳闸
+        next: q_electric
+      overheat:
+        text: 轴承温度高或泵体异常发热
+        next: q_lube
+      leak:
+        text: 泵体结合面或轴封处泄漏
+        next: q_leak_where
+      vibration:
+        text: 泵运行振动大、异响或管路抖动
+        next: q_vib_supply
+      no_idea:
+        text: 现场没人能实际观察，或观察后仍无法确认现象
+        result: o_need_observation
 outcomes:
   o_need_observation:
     kind: blocked_on
