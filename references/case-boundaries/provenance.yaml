@@ -864,3 +864,9 @@ cases:
     source_url: https://cdn.hach.com/7FYZVWYB/at/bsv4cp79jh545x87nsr48tw/DOC0405210274.pdf
     note: Hach 官方公开文章《Iron and Manganese Analysis in Mineral Water Industry》（文档号 DOC0405210274，未标日期，检索平台标注 2025-10）；介绍矿泉水行业铁锰监测与去除工艺，表中列 EZ1025sc（450 nm 甲醛肟比色法，典型量程 0.01–0.5 mg/L），并泛述自动校准/清洗/报警和试剂监测；无具名厂/站、无故障现象/检查原因/处置结果，未写 EZ2725sc，只作 C3 边界，不挂载、不计覆盖，文中典型量程不得写成该线通用参数。
     excerpt_date: '2027-01-02'
+  as-2024-hydrotech-hdf1604-prefiltration-pilot:
+    source_tier: journal_oa
+    verified_at: '2027-01-02'
+    source_url: https://iwaponline.com/wpt/article/19/5/1836/101699/Prefiltration-pilot-study-with-drum-filters
+    note: Tobias Asp、Joana Nunes、Susanne Tumlin《Prefiltration pilot study with drum filters》，《Water Practice and Technology》2024 年 19 卷 5 期 1836–1848 页，DOI 10.2166/wpt.2024.094；瑞典 Rya 污水厂 HDF1604（Hydrotech Veolia）中试，报告高进水流量或高 SS 致滤元堵塞、鼓内水位超 490 mm 自动旁路及例行维护，无“水位到传感器仍不启动/时间继电器到点仍不停机”故障及本线 8 条原因诊断；型号 HDF1604 是否对应 HDF16 变体原文未说明，数值为论文中试条件，只作 C3 边界，不挂载、不计覆盖。
+    excerpt_date: '2027-01-02'

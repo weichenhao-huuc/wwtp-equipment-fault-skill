@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2027-01-02 任务 223：Hydrotech HDF 12/16/20/24 转鼓微滤机存量补案例（0 案例，1 篇边界）
+
+- 对象：active 线 `microfilter-hydrotech-hdf12`（2 条故障、8 条原因、0 条案例）。复核中文、英文、北欧多语种、水协、开放获取期刊与水务公开材料，未发现 HDF 12/16/20/24 同品牌同系列四要素公开案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，2 条条目 / 8 条原因维持零案例。
+- 新增 1 篇 C3 边界记录：`references/case-boundaries/as-2024-hydrotech-hdf1604-prefiltration-pilot.md`（Tobias Asp、Joana Nunes、Susanne Tumlin《Prefiltration pilot study with drum filters》，《Water Practice and Technology》2024, 19(5): 1836–1848，DOI 10.2166/wpt.2024.094，`journal_oa`）：瑞典 Rya 污水厂 HDF1604（Hydrotech Veolia）中试，报告高进水流量或高 SS 导致滤元堵塞与 490 mm 自动旁路及例行维护，无“水位到液位传感器仍不启动/时间继电器设定时间到仍不停机”故障和本线 8 条原因诊断；HDF1604 是否对应 HDF16 变体原文未说明，不能硬挂、不套数值。已登记 `references/case-boundaries/provenance.yaml`，不挂载、不计覆盖。
+- 近失仅记录不建边界：ManualsLib 与人人文档 HDF12/16/20/24 手册副本/中文译稿（重复 p37 故障表，非现场案例）、Veolia 官方鼓式过滤器中文样本、Tidskriften Vatten 微筛综述、SINTEF 2021 Hias/IVAR 示范厂报告（反洗喷嘴/热水冲洗/结构件开裂/主驱螺栓断裂）、徐仲辉 2017 AQUA 滤布滤池改 PLC 定时反洗、POWERSTEP D1.2 中试、中信环境 GLK1600-06 纤维转盘滤池采购公告。
+- 文档：`docs/roadmap.md` C3 边界计数 139→140 并记录任务 223；`CHANGELOG.md` 新增任务 223 条目；全量校验通过。
+
 ## 2027-01-02 任务 221：Hach EZ sc 系列在线锰分析仪存量补案例（0 案例，1 篇边界）
 
 - 对象：active 线 `manganese-analyzer-hach-ez-sc`（12 条故障、16 条原因、0 条案例）。复核中文、英文、水协、期刊、水务与监管公开渠道，未发现 EZ1025sc / EZ2725sc 同品牌同型号四要素公开现场故障案例，也未发现可挂的跨品牌同机理弱旁证；不新增原因、不改条目、不硬挂，12 条条目 / 16 条原因维持零案例。
